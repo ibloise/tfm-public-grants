@@ -49,11 +49,13 @@ def main(argv=None):
     reconcile.add_argument('--directory', default='corpus')
     rag = sub.add_parser('rag', help='construye e inspecciona el catálogo documental RAG')
     rag_commands = rag.add_subparsers(dest='rag_command', required=True)
-    rag_build = rag_commands.add_parser('build', help='reconstruye el catálogo RAG desde el corpus local')
+    rag_build = rag_commands.add_parser('build', help='sincroniza el catálogo RAG desde el corpus local')
     rag_build.add_argument('--directory', default='corpus')
     rag_build.add_argument('--source', choices=['bdns', 'sedia'])
     rag_build.add_argument('--id', dest='identifiers', action='append')
     rag_build.add_argument('--capture-id')
+    rag_build.add_argument('--rebuild', action='store_true',
+                           help='descarta los datos derivados del índice RAG y lo reconstruye')
     rag_status = rag_commands.add_parser('status', help='muestra el estado del catálogo RAG')
     rag_status.add_argument('--directory', default='corpus')
     args = parser.parse_args(argv)
@@ -93,7 +95,8 @@ def main(argv=None):
     if args.command == 'rag':
         if args.rag_command == 'build':
             result = build_catalog(args.directory, source=args.source,
-                                   identifiers=args.identifiers, capture_id=args.capture_id)
+                                   identifiers=args.identifiers, capture_id=args.capture_id,
+                                   rebuild=args.rebuild)
         else:
             result = RAGIndex(args.directory).status()
         print(json.dumps(result, ensure_ascii=False, indent=2))

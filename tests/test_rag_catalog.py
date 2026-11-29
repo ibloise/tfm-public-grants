@@ -1,11 +1,13 @@
 import hashlib
 import json
+import sqlite3
 
 import pytest
 
 from public_grants.corpus import CorpusIndex, ObjectStore
 from public_grants.processing import DocumentProcessingService
-from public_grants.rag import Chunk, ChunkOccurrence, IndexedDocument, RAGIndex, build_catalog
+from public_grants.rag import (Chunk, ChunkOccurrence, DocumentRelation, IndexedDocument,
+                               RAGIndex, build_catalog)
 
 
 PDF = b'%PDF-1.7 shared corpus object'
@@ -106,6 +108,29 @@ def _seed(root):
         _process_manifest(root, 'sedia', source_id, capture_id, document_id, topic_source_sha,
                           normalized_kind='normalized_sedia_consolidated_capture')
     return index
+
+
+def _add_chunk(index, document_id, *, occurrence=True):
+    chunk_id = f'chunk-{document_id[:12]}'
+    with index.connect() as db:
+        db.execute('''INSERT OR IGNORE INTO chunks(
+            chunk_id,indexed_document_id,text,position,block_type,section_hierarchy_json,
+            locator_json,page_start,page_end,chunking_version)
+            VALUES (?,?,?,?,?,?,?,?,?,?)''',
+            (chunk_id, document_id, 'fixture', 0, 'paragraph', '[]', '{}', None, None, 'test-v1'))
+        if occurrence:
+            relation = db.execute('''SELECT * FROM document_relations
+                WHERE indexed_document_id=? ORDER BY source,source_id LIMIT 1''',
+                (document_id,)).fetchone()
+            db.execute('''INSERT OR IGNORE INTO chunk_occurrences(
+                occurrence_id,chunk_id,source,source_id,capture_id,corpus_document_id,
+                document_occurrence_key,relation,language,provenance_json)
+                VALUES (?,?,?,?,?,?,?,?,?,?)''',
+                (f'occ-{chunk_id}', chunk_id, relation['source'], relation['source_id'],
+                 relation['capture_id'], relation['corpus_document_id'],
+                 relation['document_occurrence_key'], relation['relation'], relation['language'],
+                 relation['provenance_json']))
+    return chunk_id
 
 
 def test_rag_index_creates_schema_and_typed_chunk_contracts(tmp_path):
@@ -220,3 +245,197 @@ def test_missing_selection_does_not_destroy_existing_catalog(tmp_path):
     with pytest.raises(ValueError, match='no coincide'):
         build_catalog(tmp_path, source='bdns', identifiers=['absent'])
     assert RAGIndex(tmp_path).status() == prior
+
+
+def test_scoped_sync_preserves_other_sources_shared_docs_and_chunks(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    docs = index.list_documents()
+    shared = next(row for row in docs if row['representation_type'] == 'docling_json')
+    chunk_id = _add_chunk(index, shared['document_id'])
+    bdns_json = next(row for row in docs if row['representation_type'] == 'normalized_json')
+    bdns_chunk = _add_chunk(index, bdns_json['document_id'])
+
+    build_catalog(tmp_path, source='sedia')
+    with index.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM document_relations WHERE source='bdns'").fetchone()[0] == 2
+        assert db.execute('SELECT COUNT(*) FROM chunks WHERE chunk_id IN (?,?)',
+                          (chunk_id, bdns_chunk)).fetchone()[0] == 2
+        assert db.execute('SELECT COUNT(*) FROM chunk_occurrences WHERE occurrence_id=?',
+                          (f'occ-{chunk_id}',)).fetchone()[0] == 1
+        assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+
+
+def test_scoped_topic_sync_removes_only_its_old_relations(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    shared = next(row for row in index.list_documents()
+                  if row['representation_type'] == 'docling_json')
+    chunk_id = _add_chunk(index, shared['document_id'])
+    build_catalog(tmp_path, source='sedia', identifiers=['TOPIC-A'])
+    with index.connect() as db:
+        topics = {row[0] for row in db.execute(
+            "SELECT DISTINCT source_id FROM document_relations WHERE source='sedia'")}
+        assert topics == {'TOPIC-A', 'TOPIC-B'}
+        # La relación seleccionada se repone de forma determinista y la de TOPIC-B sigue presente.
+        assert db.execute('SELECT COUNT(*) FROM chunks WHERE chunk_id=?', (chunk_id,)).fetchone()[0] == 1
+        assert db.execute('SELECT COUNT(*) FROM chunk_occurrences WHERE chunk_id=?',
+                          (chunk_id,)).fetchone()[0] == 1
+        assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+
+
+def test_filtered_bdns_sync_preserves_sedia_and_single_identifier(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    build_catalog(tmp_path, source='bdns', identifiers=['101'])
+    index = RAGIndex(tmp_path)
+    with index.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM document_relations WHERE source='sedia'").fetchone()[0] == 5
+        assert db.execute("SELECT COUNT(*) FROM document_relations WHERE source='bdns'").fetchone()[0] == 2
+
+
+def test_explicit_historical_capture_replaces_only_its_call_and_keeps_shared_chunk(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    shared = next(row for row in index.list_documents()
+                  if row['representation_type'] == 'docling_json')
+    chunk_id = _add_chunk(index, shared['document_id'])
+    build_catalog(tmp_path, source='bdns', identifiers=['101'], capture_id='bdns-old')
+    with index.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM document_relations "
+                          "WHERE source='bdns' AND corpus_document_id IS NOT NULL").fetchone()[0] == 0
+        assert db.execute("SELECT COUNT(*) FROM document_relations "
+                          "WHERE source='sedia' AND indexed_document_id=?",
+                          (shared['document_id'],)).fetchone()[0] == 3
+        assert db.execute('SELECT COUNT(*) FROM chunks WHERE chunk_id=?', (chunk_id,)).fetchone()[0] == 1
+        assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+
+
+def test_removed_topic_relation_does_not_remove_shared_document_or_chunk(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    shared = next(row for row in index.list_documents()
+                  if row['representation_type'] == 'docling_json')
+    chunk_id = _add_chunk(index, shared['document_id'], occurrence=False)
+    with index.connect() as db:
+        relation = db.execute("SELECT * FROM document_relations WHERE source='sedia' "
+                              "AND source_id='TOPIC-A' AND corpus_document_id IS NOT NULL LIMIT 1").fetchone()
+        db.execute('''INSERT INTO chunk_occurrences(
+            occurrence_id,chunk_id,source,source_id,capture_id,corpus_document_id,
+            document_occurrence_key,relation,language,provenance_json)
+            VALUES (?,?,?,?,?,?,?,?,?,?)''',
+            ('occ-topic-a', chunk_id, relation['source'], relation['source_id'],
+             relation['capture_id'], relation['corpus_document_id'],
+             relation['document_occurrence_key'], relation['relation'], relation['language'],
+             relation['provenance_json']))
+    folder = tmp_path / 'derived/calls/sedia/TOPIC-A/sedia-a'
+    manifest_path = folder / 'manifest.json'
+    manifest = json.loads(manifest_path.read_text())
+    manifest['documents'] = [entry for entry in manifest['documents']
+                             if entry.get('document_id') is None]
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False))
+    build_catalog(tmp_path, source='sedia', identifiers=['TOPIC-A'])
+    with index.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM document_relations WHERE source='sedia' "
+                          "AND source_id='TOPIC-A' AND corpus_document_id IS NOT NULL").fetchone()[0] == 0
+        assert db.execute("SELECT COUNT(*) FROM document_relations WHERE source='sedia' "
+                          "AND source_id='TOPIC-B' AND indexed_document_id=?",
+                          (shared['document_id'],)).fetchone()[0] == 1
+        assert db.execute("SELECT COUNT(*) FROM chunk_occurrences WHERE occurrence_id='occ-topic-a'").fetchone()[0] == 0
+        assert db.execute('SELECT COUNT(*) FROM chunks WHERE chunk_id=?', (chunk_id,)).fetchone()[0] == 1
+        assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+
+
+def test_explicit_rebuild_drops_chunks_but_not_corpus(tmp_path):
+    corpus = _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    document = next(row for row in index.list_documents()
+                    if row['representation_type'] == 'docling_json')
+    _add_chunk(index, document['document_id'])
+    before = hashlib.sha256(corpus.path.read_bytes()).hexdigest()
+    result = build_catalog(tmp_path, rebuild=True)
+    assert result['mode'] == 'rebuild'
+    assert RAGIndex(tmp_path).status()['chunks'] == 0
+    assert hashlib.sha256(corpus.path.read_bytes()).hexdigest() == before
+
+
+def test_markdown_alternative_change_does_not_change_document_identity(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    old = next(row for row in index.list_documents() if row['representation_type'] == 'docling_json')
+    chunk_id = _add_chunk(index, old['document_id'])
+    md_path = tmp_path / 'derived/documents/shared/docling/document.md'
+    md_hash = _write(tmp_path, 'derived/documents/shared/docling/document.md', '# revised markdown')
+    for manifest in tmp_path.glob('derived/calls/*/*/*/manifest.json'):
+        data = json.loads(manifest.read_text())
+        for entry in data['documents']:
+            for artifact in entry.get('representations', []):
+                if artifact.get('kind') == 'markdown':
+                    artifact['sha256'] = md_hash
+        manifest.write_text(json.dumps(data, ensure_ascii=False))
+    build_catalog(tmp_path)
+    new = next(row for row in index.list_documents() if row['representation_type'] == 'docling_json')
+    assert new['document_id'] == old['document_id']
+    assert json.loads(new['alternate_representations_json'])[0]['sha256'] == md_hash
+    assert index.status()['chunks'] == 1
+    assert index.status()['chunk_occurrences'] == 1
+
+
+def test_primary_representation_change_creates_new_identity_and_prunes_old_derivatives(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    old = next(row for row in index.list_documents() if row['representation_type'] == 'docling_json')
+    _add_chunk(index, old['document_id'])
+    new_hash = _write(tmp_path, 'derived/documents/shared/docling/document.json', {'texts': ['changed']})
+    for manifest in tmp_path.glob('derived/calls/*/*/*/manifest.json'):
+        data = json.loads(manifest.read_text())
+        for entry in data['documents']:
+            for artifact in entry.get('representations', []):
+                if artifact.get('kind') == 'docling_json':
+                    artifact['sha256'] = new_hash
+        manifest.write_text(json.dumps(data, ensure_ascii=False))
+    build_catalog(tmp_path)
+    docs = [row for row in index.list_documents() if row['representation_type'] == 'docling_json']
+    assert len(docs) == 1 and docs[0]['document_id'] != old['document_id']
+    assert index.status()['chunks'] == 0
+
+
+def test_cli_rebuild_flag_and_source_filter_keep_catalog_scope(tmp_path, capsys):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    from public_grants.cli import main
+    assert main(['rag', 'build', '--directory', str(tmp_path), '--source', 'sedia']) == 0
+    ordinary = json.loads(capsys.readouterr().out)
+    assert ordinary['mode'] == 'sync'
+    assert main(['rag', 'build', '--directory', str(tmp_path), '--rebuild']) == 0
+    rebuilt = json.loads(capsys.readouterr().out)
+    assert rebuilt['mode'] == 'rebuild'
+    with RAGIndex(tmp_path).connect() as db:
+        assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+
+
+def test_failed_scoped_sync_rolls_back_all_changes(tmp_path):
+    _seed(tmp_path)
+    build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    with index.connect() as db:
+        before = [tuple(row) for row in db.execute(
+            "SELECT relation_id,indexed_document_id FROM document_relations "
+            "WHERE source='bdns' ORDER BY relation_id")]
+    invalid = DocumentRelation('invalid-relation', 'missing-document', 'bdns', '101',
+                               'new-capture', None, None, 'notice', 'es')
+    with pytest.raises(sqlite3.IntegrityError):
+        index.sync([], [invalid], [], config_version='test', scope_calls={('bdns', '101')})
+    with index.connect() as db:
+        after = [tuple(row) for row in db.execute(
+            "SELECT relation_id,indexed_document_id FROM document_relations "
+            "WHERE source='bdns' ORDER BY relation_id")]
+        assert before == after
+        assert db.execute('PRAGMA foreign_key_check').fetchall() == []

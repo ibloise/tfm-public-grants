@@ -82,42 +82,115 @@ class RAGIndex:
         db.execute('CREATE INDEX IF NOT EXISTS idx_rag_relations_corpus_document '
                    'ON document_relations(corpus_document_id)')
 
+    @staticmethod
+    def _insert_documents(db, documents, config_version):
+        for item in documents:
+            values = (item.document_id, item.source_content_id, item.source_content_sha256,
+                      item.representation_id, item.representation_sha256, item.representation_type,
+                      item.path, item.language, item.processing_fingerprint,
+                      json.dumps(item.metadata, ensure_ascii=False, sort_keys=True),
+                      json.dumps([artifact.__dict__ for artifact in item.alternate_representations],
+                                 ensure_ascii=False, sort_keys=True), config_version)
+            db.execute('''INSERT INTO indexed_documents(
+                document_id,source_content_id,source_content_sha256,representation_id,
+                representation_sha256,representation_type,path,language,processing_fingerprint,
+                metadata_json,alternate_representations_json,config_version)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(document_id) DO UPDATE SET
+                    path=excluded.path,language=excluded.language,metadata_json=excluded.metadata_json,
+                    alternate_representations_json=excluded.alternate_representations_json,
+                    config_version=excluded.config_version''', values)
+
+    @staticmethod
+    def _insert_relations(db, relations):
+        for item in relations:
+            db.execute('''INSERT INTO document_relations(
+                relation_id,indexed_document_id,source,source_id,capture_id,corpus_document_id,
+                document_occurrence_key,relation,language,provenance_json)
+                VALUES (?,?,?,?,?,?,?,?,?,?)''',
+                (item.relation_id, item.indexed_document_id, item.source, item.source_id,
+                 item.capture_id, item.corpus_document_id, item.document_occurrence_key,
+                 item.relation, item.language,
+                 json.dumps(item.provenance, ensure_ascii=False, sort_keys=True)))
+
+    @staticmethod
+    def _insert_limitations(db, limitations):
+        for item in limitations:
+            db.execute('''INSERT OR REPLACE INTO catalog_limitations(
+                limitation_id,code,source,source_id,capture_id,path,detail)
+                VALUES (?,?,?,?,?,?,?)''',
+                (item['limitation_id'], item['code'], item.get('source'), item.get('source_id'),
+                 item.get('capture_id'), item.get('path'), item['detail']))
+
+    @staticmethod
+    def _prune_orphan_documents(db):
+        db.execute('''DELETE FROM chunk_occurrences WHERE chunk_id IN (
+            SELECT chunk_id FROM chunks WHERE indexed_document_id IN (
+                SELECT d.document_id FROM indexed_documents d WHERE NOT EXISTS (
+                    SELECT 1 FROM document_relations r WHERE r.indexed_document_id=d.document_id)))''')
+        db.execute('''DELETE FROM chunks WHERE indexed_document_id IN (
+            SELECT d.document_id FROM indexed_documents d WHERE NOT EXISTS (
+                SELECT 1 FROM document_relations r WHERE r.indexed_document_id=d.document_id))''')
+        db.execute('''DELETE FROM indexed_documents WHERE NOT EXISTS (
+            SELECT 1 FROM document_relations r WHERE r.indexed_document_id=indexed_documents.document_id)''')
+
+    def sync(self, documents: list[IndexedDocument], relations: list[DocumentRelation],
+             limitations: list[dict], *, config_version: str,
+             scope_sources=None, scope_calls=None):
+        """Sincroniza un ámbito y conserva documentos y chunks que siguen relacionados.
+
+        ``None`` en ambos parámetros significa catálogo completo. ``scope_calls`` contiene
+        pares (fuente, identificador); ``scope_sources`` sustituye todos los calls de esas fuentes.
+        """
+        with self.connect() as db:
+            if scope_sources is None and scope_calls is None:
+                db.execute('DELETE FROM document_relations')
+                db.execute('DELETE FROM catalog_limitations')
+            else:
+                sources = set(scope_sources or ())
+                calls = set(scope_calls or ())
+                predicates, params = [], []
+                if sources:
+                    placeholders = ','.join('?' for _ in sources)
+                    predicates.append(f'source IN ({placeholders})')
+                    params.extend(sorted(sources))
+                if calls:
+                    predicates.extend('(source=? AND source_id=?)' for _ in calls)
+                    for source, source_id in sorted(calls):
+                        params.extend((source, source_id))
+                where = ' OR '.join(predicates) or '0'
+                db.execute(f'DELETE FROM document_relations WHERE {where}', params)
+                # Limitations can be capture scoped or call/source scoped.
+                db.execute(f'DELETE FROM catalog_limitations WHERE {where}', params)
+            self._insert_documents(db, documents, config_version)
+            self._insert_relations(db, relations)
+            self._insert_limitations(db, limitations)
+            db.execute('''DELETE FROM chunk_occurrences AS o WHERE NOT EXISTS (
+                SELECT 1 FROM chunks c JOIN document_relations r
+                  ON r.indexed_document_id=c.indexed_document_id
+                WHERE c.chunk_id=o.chunk_id AND r.source=o.source AND r.source_id=o.source_id
+                  AND r.capture_id=o.capture_id
+                  AND r.corpus_document_id IS o.corpus_document_id
+                  AND r.document_occurrence_key IS o.document_occurrence_key
+                  AND r.relation=o.relation AND r.language IS o.language
+                  AND r.provenance_json=o.provenance_json)''')
+            self._prune_orphan_documents(db)
+            db.execute('INSERT OR REPLACE INTO rag_meta(key,value) VALUES (?,?)',
+                       ('build_config_version', config_version))
+        return self.status()
+
     def rebuild(self, documents: list[IndexedDocument], relations: list[DocumentRelation],
                 limitations: list[dict], *, config_version: str):
-        """Reemplaza el catálogo entero en una transacción reproducible."""
+        """Descarta explícitamente todos los datos derivados y reconstruye el catálogo."""
         with self.connect() as db:
             db.execute('DELETE FROM chunk_occurrences')
             db.execute('DELETE FROM chunks')
             db.execute('DELETE FROM document_relations')
             db.execute('DELETE FROM indexed_documents')
             db.execute('DELETE FROM catalog_limitations')
-            for item in documents:
-                db.execute('''INSERT INTO indexed_documents(
-                    document_id,source_content_id,source_content_sha256,representation_id,
-                    representation_sha256,representation_type,path,language,processing_fingerprint,
-                    metadata_json,alternate_representations_json,config_version)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)''',
-                    (item.document_id, item.source_content_id, item.source_content_sha256,
-                     item.representation_id, item.representation_sha256, item.representation_type,
-                     item.path, item.language, item.processing_fingerprint,
-                     json.dumps(item.metadata, ensure_ascii=False, sort_keys=True),
-                     json.dumps([artifact.__dict__ for artifact in item.alternate_representations],
-                                ensure_ascii=False, sort_keys=True), config_version))
-            for item in relations:
-                db.execute('''INSERT INTO document_relations(
-                    relation_id,indexed_document_id,source,source_id,capture_id,corpus_document_id,
-                    document_occurrence_key,relation,language,provenance_json)
-                    VALUES (?,?,?,?,?,?,?,?,?,?)''',
-                    (item.relation_id, item.indexed_document_id, item.source, item.source_id,
-                     item.capture_id, item.corpus_document_id, item.document_occurrence_key,
-                     item.relation, item.language,
-                     json.dumps(item.provenance, ensure_ascii=False, sort_keys=True)))
-            for item in limitations:
-                db.execute('''INSERT INTO catalog_limitations(
-                    limitation_id,code,source,source_id,capture_id,path,detail)
-                    VALUES (?,?,?,?,?,?,?)''',
-                    (item['limitation_id'], item['code'], item.get('source'), item.get('source_id'),
-                     item.get('capture_id'), item.get('path'), item['detail']))
+            self._insert_documents(db, documents, config_version)
+            self._insert_relations(db, relations)
+            self._insert_limitations(db, limitations)
             db.execute('INSERT OR REPLACE INTO rag_meta(key,value) VALUES (?,?)',
                        ('build_config_version', config_version))
         return self.status()

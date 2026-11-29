@@ -77,7 +77,7 @@ class CorpusCatalogBuilder:
         self.documents: dict[str, IndexedDocument] = {}
         self.relations: dict[str, DocumentRelation] = {}
 
-    def build(self, *, source=None, identifiers=None, capture_id=None):
+    def build(self, *, source=None, identifiers=None, capture_id=None, rebuild=False):
         self.limitations.clear()
         self.documents.clear()
         self.relations.clear()
@@ -88,9 +88,22 @@ class CorpusCatalogBuilder:
             for capture in selected:
                 self._read_capture(db, capture, has_occurrences)
         limitations = list(self.limitations.values())
-        status = self.rag_index.rebuild(
-            list(self.documents.values()), list(self.relations.values()), limitations,
-            config_version=BUILD_CONFIG_VERSION)
+        if rebuild:
+            status = self.rag_index.rebuild(
+                list(self.documents.values()), list(self.relations.values()), limitations,
+                config_version=BUILD_CONFIG_VERSION)
+        else:
+            scope_sources = {source} if source and not identifiers and not capture_id else None
+            scope_calls = None
+            if source is not None and (identifiers or capture_id):
+                scope_calls = {(source, str(capture['source_id'])) for capture in selected}
+            elif identifiers or capture_id:
+                scope_calls = {(str(capture['source']), str(capture['source_id']))
+                               for capture in selected}
+            status = self.rag_index.sync(
+                list(self.documents.values()), list(self.relations.values()), limitations,
+                config_version=BUILD_CONFIG_VERSION, scope_sources=scope_sources,
+                scope_calls=scope_calls)
         related_topics = defaultdict(set)
         for relation in self.relations.values():
             related_topics[relation.indexed_document_id].add(
@@ -99,7 +112,8 @@ class CorpusCatalogBuilder:
         index_path = (self.rag_index.path.relative_to(self.root).as_posix()
                       if self.rag_index.path.is_relative_to(self.root) else str(self.rag_index.path))
         return {
-            'status': 'completed', 'build_config_version': BUILD_CONFIG_VERSION,
+            'status': 'completed', 'mode': 'rebuild' if rebuild else 'sync',
+            'build_config_version': BUILD_CONFIG_VERSION,
             'selected_captures': [{'source': c['source'], 'source_id': c['source_id'],
                                    'capture_id': c['id'], 'status': c['status']} for c in selected],
             'excluded_historical_captures': excluded,
@@ -391,10 +405,9 @@ class CorpusCatalogBuilder:
         return entry.get('sha256')
 
     def _add_document(self, representation):
-        alt_identity = [(item.kind, item.sha256) for item in representation['alternate']]
         representation_id = _sha256(_canonical([
             representation['representation_type'], representation['representation_hash'],
-            representation['fingerprint'], alt_identity]).encode())
+            representation['fingerprint']]).encode())
         document_id = _sha256(_canonical([
             representation['source_content_id'], representation_id]).encode())
         item = IndexedDocument(
@@ -428,6 +441,7 @@ def entry_hash(representation, actual_hash):
     return representation.get('sha256') or actual_hash
 
 
-def build_catalog(directory, *, source=None, identifiers=None, capture_id=None, index_path=None):
+def build_catalog(directory, *, source=None, identifiers=None, capture_id=None,
+                  index_path=None, rebuild=False):
     return CorpusCatalogBuilder(directory, index_path=index_path).build(
-        source=source, identifiers=identifiers, capture_id=capture_id)
+        source=source, identifiers=identifiers, capture_id=capture_id, rebuild=rebuild)
