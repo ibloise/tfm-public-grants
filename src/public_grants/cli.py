@@ -9,6 +9,7 @@ from .services import AcquisitionService
 from .corpus import CorpusIndex
 from .processing import DocumentProcessingService
 from .sedia_reconciliation import reconcile_sedia
+from .rag import RAGIndex, build_catalog
 
 
 def main(argv=None):
@@ -46,6 +47,15 @@ def main(argv=None):
     reconcile.add_argument('--id', dest='identifiers', action='append')
     reconcile.add_argument('--capture-id')
     reconcile.add_argument('--directory', default='corpus')
+    rag = sub.add_parser('rag', help='construye e inspecciona el catálogo documental RAG')
+    rag_commands = rag.add_subparsers(dest='rag_command', required=True)
+    rag_build = rag_commands.add_parser('build', help='reconstruye el catálogo RAG desde el corpus local')
+    rag_build.add_argument('--directory', default='corpus')
+    rag_build.add_argument('--source', choices=['bdns', 'sedia'])
+    rag_build.add_argument('--id', dest='identifiers', action='append')
+    rag_build.add_argument('--capture-id')
+    rag_status = rag_commands.add_parser('status', help='muestra el estado del catálogo RAG')
+    rag_status.add_argument('--directory', default='corpus')
     args = parser.parse_args(argv)
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
@@ -80,6 +90,14 @@ def main(argv=None):
         else:
             result = index.export(args.output, portable=args.portable)
         print(json.dumps(result, ensure_ascii=False, indent=2)); return 0
+    if args.command == 'rag':
+        if args.rag_command == 'build':
+            result = build_catalog(args.directory, source=args.source,
+                                   identifiers=args.identifiers, capture_id=args.capture_id)
+        else:
+            result = RAGIndex(args.directory).status()
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
     if args.command == 'acquire' and args.plan:
         if args.latest is not None or args.identifiers:
             parser.error('--plan no se puede combinar con --latest o --id')
