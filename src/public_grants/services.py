@@ -14,8 +14,13 @@ class AcquisitionService:
 
     def acquire_plan(self, plan, *, mode='refresh', download_zip=False, download_ficha_pdf=False):
         """Ejecuta un plan como actualización nueva o reanudación explícita."""
+        if plan.source == 'sedia':
+            if download_zip or download_ficha_pdf:
+                raise ValueError('Las opciones --zip y --ficha-pdf son exclusivas de BDNS')
+            from .sedia_acquisition import acquire_sedia_plan
+            return acquire_sedia_plan(self, plan, mode=mode)
         if plan.source != 'bdns':
-            raise NotImplementedError('Adquisición SEDIA pendiente de integración con el almacén común')
+            raise ValueError(f'Fuente no admitida: {plan.source}')
         if not plan.selected or any(not item.get('source_id') for item in plan.selected):
             raise ValueError('El plan debe contener convocatorias con identificador')
         if mode not in {'resume', 'refresh'}:

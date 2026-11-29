@@ -26,7 +26,7 @@ class DiscoveryPlan:
 
 
 class DiscoveryService:
-    """Coordina selección BDNS; no accede al almacén ni descarga archivos."""
+    """Coordina selección controlada; no accede al almacén ni descarga archivos."""
 
     def __init__(self, clients):
         self.clients = clients
@@ -36,8 +36,28 @@ class DiscoveryService:
             raise ValueError('Indica exactamente una modalidad: latest o identifiers')
         if type(max_calls) is not int or max_calls < 1:
             raise ValueError('max_calls debe ser positivo')
-        if source != 'bdns':
-            raise NotImplementedError('El descubrimiento temporal SEDIA aún no está habilitado: no se garantiza orden global estable')
+        if source not in {'bdns', 'sedia'}:
+            raise ValueError(f'Fuente no admitida: {source}')
+        if source == 'sedia':
+            if latest is not None:
+                raise ValueError('SEDIA solo admite selección explícita por --id; latest no está habilitado')
+            ids = list(dict.fromkeys(str(item) for item in identifiers))
+            if not ids or len(ids) > max_calls:
+                raise ValueError('La selección explícita debe contener entre 1 y max_calls identificadores')
+            selected = []
+            client = self.clients[source]
+            for order, identifier in enumerate(ids, start=1):
+                response = client.search_topic_by_identifier(identifier)
+                if not isinstance(response, dict) or not isinstance(response.get('results'), list):
+                    raise ValueError(f'Respuesta SEDIA sin results válidos para {identifier}')
+                selected.append({'source_id': identifier, 'identifier': identifier,
+                                 'selection_date': None, 'date_status': 'not_applicable',
+                                 'order': order, 'record': response})
+            return DiscoveryPlan(source, {'identifiers': ids, 'max_calls': max_calls}, selected,
+                                 datetime.now(timezone.utc).isoformat(), [
+                                     'SEDIA no ofrece aquí un endpoint de detalle separado; se conserva el sobre JSON íntegro de search_topic_by_identifier.',
+                                     'La búsqueda puede devolver varias variantes por identifier; se conservan todas sin elegir una arbitrariamente.',
+                                     'La selección latest y la búsqueda masiva SEDIA no están habilitadas.'], False)
         client = self.clients[source]
         params, records, limits = {}, [], []
         if latest is not None:

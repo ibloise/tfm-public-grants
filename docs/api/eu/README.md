@@ -123,6 +123,23 @@ fecha e idioma; un PDF de ec.europa.eu con **328901 bytes y CRC32 604832990**,
 verificados junto al MIME y firma PDF. No se conservaron binarios. No se afirma
 validación real exhaustiva de hosts, redirecciones ni todos los códigos.
 
+## Adquisición compartida del corpus
+
+`public-grants discover --source sedia --id IDENTIFIER` y
+`public-grants acquire --source sedia --plan PLAN` conectan esta búsqueda con
+el `ObjectStore` y `CorpusIndex` comunes. La adquisición conserva el sobre
+completo y todas sus variantes; no existe un endpoint de detalle topic
+independiente. `public-grants process --source sedia --id IDENTIFIER` normaliza
+la copia derivada del JSON y procesa documentos descargados con el servicio
+Docling existente. La conversión no forma parte de la adquisición.
+
+El auxiliar conserva el método histórico `download_pdfs()`; `download_documents()`
+acepta además DOCX con MIME/nombre/extensión declarados. SEDIA publica los bytes
+descargados mediante el mismo `ObjectStore` del corpus. Los enlaces fuera de la
+allow-list se registran como fallidos por política del cliente; HTML y otros
+formatos no admitidos quedan registrados como omitidos. No se hace crawling.
+Véase [el procedimiento del piloto](../../development/integracion-sedia-piloto.md).
+
 ## Fixture y reproducción
 
 No había `results.json` disponible dentro del repositorio. La única respuesta

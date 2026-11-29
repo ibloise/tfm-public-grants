@@ -3,6 +3,7 @@ import argparse
 import json
 
 from .bdns import BDNSClient
+from .eu import EUClient
 from .discovery import DiscoveryService
 from .services import AcquisitionService
 from .corpus import CorpusIndex
@@ -40,6 +41,10 @@ def main(argv=None):
     inspect = corpus.add_parser('inspect'); inspect.add_argument('identifier'); inspect.add_argument('--source', choices=['bdns','sedia'], default='bdns'); inspect.add_argument('--directory', default='corpus')
     exp = corpus.add_parser('export'); exp.add_argument('--directory', default='corpus'); exp.add_argument('--output', required=True); exp.add_argument('--portable', action='store_true', help='copia también los objetos verificados')
     args = parser.parse_args(argv)
+    source = getattr(args, 'source', 'bdns')
+    client_type = BDNSClient if source == 'bdns' else EUClient
+    if args.command == 'acquire' and args.source == 'sedia' and (args.zip or args.ficha_pdf):
+        parser.error('--zip y --ficha-pdf son opciones exclusivas de BDNS')
     if (args.command == 'acquire' and (args.zip or args.ficha_pdf) and not args.plan
             and (not isinstance(args.vpd, str) or not args.vpd.strip())):
         parser.error('--zip y --ficha-pdf requieren --vpd cuando no se usa un plan')
@@ -74,8 +79,8 @@ def main(argv=None):
             parser.error('--resume requiere un plan guardado con --plan; no repite el descubrimiento')
         if args.command == 'acquire' and not args.dry_run and not args.latest and not args.identifiers:
             parser.error('acquire requiere --plan, --latest o --id')
-        with BDNSClient() as client:
-            plan = DiscoveryService({'bdns': client}).discover(args.source, latest=args.latest,
+        with client_type() as client:
+            plan = DiscoveryService({args.source: client}).discover(args.source, latest=args.latest,
                     identifiers=args.identifiers, max_calls=args.max_calls, vpd=args.vpd)
     required_vpd = plan.parameters.get('vpd')
     if (args.command == 'acquire' and (args.zip or args.ficha_pdf)
@@ -85,8 +90,8 @@ def main(argv=None):
         plan.save(args.plan_out)
     print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
     if args.command == 'acquire' and not args.dry_run:
-        with BDNSClient() as client:
-            outcome = AcquisitionService({'bdns': client}, args.directory).acquire_plan(
+        with client_type() as client:
+            outcome = AcquisitionService({args.source: client}, args.directory).acquire_plan(
                 plan, mode='resume' if args.resume else 'refresh', download_zip=args.zip,
                 download_ficha_pdf=args.ficha_pdf)
         print(json.dumps({'run_id': outcome['run_id'], 'status': outcome['status'],

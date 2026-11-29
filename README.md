@@ -43,6 +43,27 @@ public-grants acquire --source bdns --plan bdns-pilot.json \
 y `vpd`. Ambos ficheros son recursos separados de los documentos individuales;
 ninguno resuelve por sí solo las referencias normativas externas.
 
+SEDIA admite selección por identificadores explícitos, sin `latest` ni búsqueda
+masiva en esta fase:
+
+```sh
+public-grants acquire --source sedia \
+  --id HORIZON-CL6-2027-02-FARM2FORK-03 \
+  --id HORIZON-CL6-2027-02-FARM2FORK-09 \
+  --id HORIZON-NATURE-2027-03-01 --directory corpus
+public-grants process --source sedia \
+  --id HORIZON-CL6-2027-02-FARM2FORK-03 \
+  --id HORIZON-CL6-2027-02-FARM2FORK-09 \
+  --id HORIZON-NATURE-2027-03-01 --directory corpus
+```
+
+La búsqueda SEDIA puede devolver varias variantes. Se conserva el sobre JSON
+completo y cada variante con `identifier`, `reference`, `callIdentifier` e
+idioma separados; las referencias mantienen URL, relación y ubicación JSON.
+Solo se descargan PDF/DOCX directos en los hosts permitidos por EUClient. Los
+demás enlaces quedan registrados sin crawling. Consulte
+[integración SEDIA para el piloto](docs/development/integracion-sedia-piloto.md).
+
 También se aceptan identificadores explícitos, sin búsqueda masiva:
 
 ```sh

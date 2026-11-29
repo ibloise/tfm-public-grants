@@ -355,11 +355,12 @@ class CorpusIndex:
             rows = db.execute('''SELECT o.id,o.status,o.sha256,o.size_bytes,d.source,d.reference
                 FROM document_observations o JOIN documents d ON d.id=o.document_id
                 JOIN relations r ON r.document_id=d.id AND r.capture_id=o.capture_id
-                WHERE o.capture_id=? AND r.relation IN
-                    ('convocatoria_documento','convocatoria_zip','convocatoria_ficha_pdf') ''',
+                WHERE o.capture_id=? AND (r.relation IN
+                    ('convocatoria_documento','convocatoria_zip','convocatoria_ficha_pdf')
+                    OR r.relation LIKE 'sedia_topic_document%') ''',
                 (capture_id,)).fetchall()
             for row in rows:
-                if row['status'] in {'not_requested', 'not_applicable', 'unavailable'}:
+                if row['status'] in {'not_requested', 'not_applicable', 'unavailable', 'skipped'}:
                     continue
                 object_valid = bool(row['sha256']) and store.verify(row['sha256'], row['size_bytes'])
                 if row['status'] not in {'downloaded', 'reused'} or not object_valid:
