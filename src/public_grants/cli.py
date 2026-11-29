@@ -8,6 +8,7 @@ from .discovery import DiscoveryService
 from .services import AcquisitionService
 from .corpus import CorpusIndex
 from .processing import DocumentProcessingService
+from .sedia_reconciliation import reconcile_sedia
 
 
 def main(argv=None):
@@ -40,6 +41,11 @@ def main(argv=None):
     status = corpus.add_parser('status'); status.add_argument('--directory', default='corpus'); status.add_argument('--pending', action='store_true')
     inspect = corpus.add_parser('inspect'); inspect.add_argument('identifier'); inspect.add_argument('--source', choices=['bdns','sedia'], default='bdns'); inspect.add_argument('--directory', default='corpus')
     exp = corpus.add_parser('export'); exp.add_argument('--directory', default='corpus'); exp.add_argument('--output', required=True); exp.add_argument('--portable', action='store_true', help='copia también los objetos verificados')
+    reconcile = corpus.add_parser('reconcile', help='reconstruye localmente procedencia y normalización SEDIA')
+    reconcile.add_argument('--source', choices=['sedia'], required=True)
+    reconcile.add_argument('--id', dest='identifiers', action='append')
+    reconcile.add_argument('--capture-id')
+    reconcile.add_argument('--directory', default='corpus')
     args = parser.parse_args(argv)
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
@@ -54,6 +60,17 @@ def main(argv=None):
         print(json.dumps(outcome, ensure_ascii=False, indent=2))
         return 0 if outcome['status'] == 'completed' else 1
     if args.command == 'corpus':
+        if args.corpus_command == 'reconcile':
+            captures = []
+            if args.identifiers:
+                for identifier in args.identifiers:
+                    captures.extend(reconcile_sedia(args.directory, source_id=identifier,
+                                                    capture_id=args.capture_id)['captures'])
+            else:
+                captures = reconcile_sedia(args.directory, capture_id=args.capture_id)['captures']
+            result = {'status': 'completed' if captures and all(item['status'] == 'complete' for item in captures) else 'partial',
+                      'captures': captures}
+            print(json.dumps(result, ensure_ascii=False, indent=2)); return 0 if result['status'] == 'completed' else 1
         index = CorpusIndex(args.directory)
         if args.corpus_command == 'status':
             result = {'counts': index.status(), 'states': index.status_summary(),

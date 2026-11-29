@@ -331,6 +331,24 @@ class DocumentProcessingService:
         manifest_path = folder / 'manifest.json'
         manifest['manifest_path'] = manifest_path.relative_to(self.directory).as_posix()
         _write_json(manifest_path, manifest)
+        if source == 'sedia':
+            # La consolidación es local y conserva las páginas API originales aparte.
+            from .sedia_reconciliation import reconcile_sedia
+            reconciled = reconcile_sedia(self.directory, source_id=source_id, capture_id=capture['id'])
+            capture_result = next((item for item in reconciled['captures']
+                                   if item['capture_id'] == capture['id']), None)
+            if capture_result and capture_result.get('path'):
+                normalized_entry = next(item for item in manifest['documents']
+                                        if item.get('document_id') is None)
+                normalized_entry['representations'] = [{
+                    'kind': 'normalized_sedia_consolidated_capture',
+                    'path': capture_result['path'], 'sha256': capture_result['sha256']}]
+                manifest['normalization'] = {
+                    'artifact_type': 'derived_sedia_consolidated_capture',
+                    **{key: capture_result.get(key) for key in (
+                        'status', 'total_results', 'received_results', 'unique_references',
+                        'repeated_references', 'pages_consulted', 'pages_available')}}
+                _write_json(manifest_path, manifest)
         return manifest
 
     def _process_document(self, row):

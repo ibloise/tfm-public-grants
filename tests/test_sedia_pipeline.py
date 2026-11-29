@@ -176,7 +176,7 @@ def test_process_sedia_normalizes_html_and_docling_cache_is_shared(tmp_path, mon
         original_capture = json.loads(original_path.read_text())
         assert original_capture == responses[manifest['source_id']]
         normalized = json.loads((tmp_path / manifest['manifest_path']).with_name('normalized.json').read_text())
-        description = normalized['results'][0]['metadata']['descriptionByte'][0]
+        description = normalized['variants'][0]['appearances'][0]['record']['metadata']['descriptionByte'][0]
         assert 'Regla' in description and '<p>' not in description
     assert any(doc.get('cache_hit') for doc in manifests[1]['documents'])
 

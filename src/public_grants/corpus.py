@@ -79,7 +79,7 @@ class ObjectStore:
 
 class CorpusIndex:
     """Índice SQLite con referencias, observaciones por captura y contenidos."""
-    SCHEMA_VERSION = 2
+    SCHEMA_VERSION = 3
 
     def __init__(self, root):
         self.root = Path(root)
@@ -92,6 +92,8 @@ class CorpusIndex:
             elif version == 0:
                 self._create_schema(db)
                 db.execute(f'PRAGMA user_version={self.SCHEMA_VERSION}')
+            elif version == 2:
+                self._migrate_v2(db)
             elif version != self.SCHEMA_VERSION:
                 raise RuntimeError(f'Versión SQLite no soportada: {version}')
             self._create_views(db)
@@ -123,10 +125,21 @@ class CorpusIndex:
             'CREATE TABLE IF NOT EXISTS contents(sha256 TEXT PRIMARY KEY, size_bytes INTEGER NOT NULL, path TEXT NOT NULL, verified INTEGER NOT NULL DEFAULT 1)',
             'CREATE TABLE IF NOT EXISTS document_observations(id INTEGER PRIMARY KEY, document_id INTEGER NOT NULL, capture_id TEXT NOT NULL, status TEXT NOT NULL, sha256 TEXT, observed_sha256 TEXT, size_bytes INTEGER, path TEXT, error TEXT, metadata_json TEXT NOT NULL, UNIQUE(document_id,capture_id), FOREIGN KEY(document_id) REFERENCES documents(id), FOREIGN KEY(capture_id) REFERENCES captures(id), FOREIGN KEY(sha256) REFERENCES contents(sha256))',
             'CREATE TABLE IF NOT EXISTS relations(id INTEGER PRIMARY KEY, source TEXT NOT NULL, source_id TEXT NOT NULL, document_id INTEGER NOT NULL, relation TEXT NOT NULL, capture_id TEXT NOT NULL, UNIQUE(source,source_id,document_id,relation,capture_id), FOREIGN KEY(source,source_id) REFERENCES calls(source,source_id), FOREIGN KEY(document_id) REFERENCES documents(id), FOREIGN KEY(capture_id) REFERENCES captures(id))',
+            '''CREATE TABLE IF NOT EXISTS document_occurrences(
+                occurrence_key TEXT PRIMARY KEY, source TEXT NOT NULL, source_id TEXT NOT NULL,
+                capture_id TEXT NOT NULL, page INTEGER, result_position INTEGER NOT NULL,
+                reference TEXT, identifier_json TEXT, call_identifier_json TEXT, language_json TEXT,
+                url TEXT NOT NULL, relation TEXT NOT NULL, source_path TEXT NOT NULL,
+                document_id INTEGER NOT NULL, metadata_json TEXT NOT NULL,
+                FOREIGN KEY(source,source_id) REFERENCES calls(source,source_id),
+                FOREIGN KEY(capture_id) REFERENCES captures(id),
+                FOREIGN KEY(document_id) REFERENCES documents(id))''',
             'CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, source TEXT NOT NULL, started_at TEXT NOT NULL, status TEXT NOT NULL, plan_json TEXT NOT NULL, plan_identity TEXT NOT NULL, mode TEXT NOT NULL)',
             'CREATE TABLE IF NOT EXISTS run_calls(run_id TEXT NOT NULL, source_id TEXT NOT NULL, status TEXT NOT NULL, capture_id TEXT, error TEXT, updated_at TEXT NOT NULL, PRIMARY KEY(run_id,source_id), FOREIGN KEY(run_id) REFERENCES runs(id), FOREIGN KEY(capture_id) REFERENCES captures(id))',
             'CREATE INDEX IF NOT EXISTS idx_observations_status ON document_observations(status)',
             'CREATE INDEX IF NOT EXISTS idx_relations_call ON relations(source,source_id)',
+            'CREATE INDEX IF NOT EXISTS idx_occurrences_capture ON document_occurrences(capture_id,page,result_position)',
+            'CREATE INDEX IF NOT EXISTS idx_occurrences_document ON document_occurrences(document_id,capture_id)',
             'CREATE INDEX IF NOT EXISTS idx_runs_identity ON runs(source,plan_identity,status)',
         ]
         for statement in statements:
@@ -135,7 +148,7 @@ class CorpusIndex:
     @staticmethod
     def _create_views(db):
         """Vistas de lectura para recorrer convocatorias, documentos y contenidos."""
-        for name in ('v_corpus_content_reuse', 'v_corpus_document_trace', 'v_corpus_call_summary'):
+        for name in ('v_corpus_document_occurrences', 'v_corpus_content_reuse', 'v_corpus_document_trace', 'v_corpus_call_summary'):
             db.execute(f'DROP VIEW IF EXISTS {name}')
         statements = [
             '''CREATE VIEW v_corpus_call_summary AS
@@ -186,9 +199,23 @@ class CorpusIndex:
             SELECT linked.*, reuse_counts.related_call_count,
                 reuse_counts.related_reference_count, reuse_counts.observation_capture_count
             FROM linked JOIN reuse_counts USING(content_sha256)''',
+            '''CREATE VIEW v_corpus_document_occurrences AS
+            SELECT x.occurrence_key,x.source,x.source_id,x.capture_id,x.page,x.result_position,
+                x.reference AS variant_reference,x.identifier_json,x.call_identifier_json,x.language_json,
+                x.url,x.relation,x.source_path,x.document_id,d.reference AS document_reference,
+                o.status AS document_status,o.sha256,content.path AS content_path,
+                x.metadata_json AS occurrence_metadata_json
+            FROM document_occurrences x JOIN documents d ON d.id=x.document_id
+            LEFT JOIN document_observations o ON o.document_id=x.document_id AND o.capture_id=x.capture_id
+            LEFT JOIN contents content ON content.sha256=o.sha256''',
         ]
         for statement in statements:
             db.execute(statement)
+
+    def _migrate_v2(self, db):
+        """Extiende el índice de forma aditiva; las relaciones existentes no cambian."""
+        self._create_schema(db)
+        db.execute(f'PRAGMA user_version={self.SCHEMA_VERSION}')
 
     def _migrate_v1(self, db):
         """Migra esquema inicial preservando sus tablas bajo nombres legacy."""
@@ -341,6 +368,38 @@ class CorpusIndex:
                        (source, str(source_id), document_id, relation, capture_id))
         return status
 
+    def record_document_occurrence(self, *, occurrence_key, source, source_id, capture_id,
+                                   page, result_position, variant_reference, identifier,
+                                   call_identifier, language, url, relation, source_path,
+                                   metadata):
+        """Registra una aparición exacta sin crear otro contenido ni sobrescribir observaciones."""
+        with self.connect() as db:
+            capture = db.execute('SELECT source,source_id FROM captures WHERE id=?',
+                                 (capture_id,)).fetchone()
+            if not capture or capture['source'] != source or capture['source_id'] != str(source_id):
+                raise ValueError('La captura no corresponde a la fuente y topic de la aparición')
+            db.execute('INSERT INTO calls(source,source_id) VALUES (?,?) ON CONFLICT(source,source_id) DO NOTHING',
+                       (source, str(source_id)))
+            document_metadata = json.dumps(metadata, ensure_ascii=False)
+            external = int(url.startswith(('http://', 'https://')))
+            db.execute('''INSERT INTO documents(source,reference,metadata_json,is_external)
+                VALUES (?,?,?,?) ON CONFLICT(source,reference) DO NOTHING''',
+                       (source, url, document_metadata, external))
+            document_id = db.execute('SELECT id FROM documents WHERE source=? AND reference=?',
+                                     (source, url)).fetchone()['id']
+            db.execute('''INSERT INTO relations(source,source_id,document_id,relation,capture_id)
+                VALUES (?,?,?,?,?) ON CONFLICT(source,source_id,document_id,relation,capture_id) DO NOTHING''',
+                       (source, str(source_id), document_id, relation, capture_id))
+            db.execute('''INSERT OR IGNORE INTO document_occurrences(
+                occurrence_key,source,source_id,capture_id,page,result_position,reference,
+                identifier_json,call_identifier_json,language_json,url,relation,source_path,
+                document_id,metadata_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                (occurrence_key, source, str(source_id), capture_id, page, result_position,
+                 variant_reference, json.dumps(identifier, ensure_ascii=False),
+                 json.dumps(call_identifier, ensure_ascii=False), json.dumps(language, ensure_ascii=False),
+                 url, relation, source_path, document_id, document_metadata))
+            return document_id
+
     def set_call_status(self, source, source_id, status):
         with self.connect() as db:
             db.execute('''INSERT INTO calls(source,source_id,acquisition_status) VALUES (?,?,?)
@@ -374,7 +433,7 @@ class CorpusIndex:
     def status(self):
         with self.connect() as db:
             return {table: db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
-                    for table in ('calls','captures','documents','contents','document_observations','relations','runs','run_calls')}
+                    for table in ('calls','captures','documents','contents','document_observations','relations','document_occurrences','runs','run_calls')}
 
     def status_summary(self):
         with self.connect() as db:
@@ -407,13 +466,14 @@ class CorpusIndex:
         target.parent.mkdir(parents=True, exist_ok=True)
         store = ObjectStore(self.root)
         with self.connect() as db:
-            tables = ('calls','captures','documents','contents','document_observations','relations','runs','run_calls')
+            tables = ('calls','captures','documents','contents','document_observations','relations','document_occurrences','runs','run_calls')
             order_by = {'calls': 'source,source_id', 'captures': 'captured_at,id',
                         'documents': 'source,reference', 'contents': 'sha256',
                         'document_observations': 'document_id,capture_id,id',
                         'relations': 'source,source_id,document_id,relation,capture_id',
+                        'document_occurrences': 'capture_id,page,result_position,occurrence_key',
                         'runs': 'started_at,id', 'run_calls': 'run_id,source_id'}
-            payload = {'version': 2, 'export_type': 'portable' if portable else 'metadata',
+            payload = {'version': 3, 'export_type': 'portable' if portable else 'metadata',
                        'database_schema_version': self.SCHEMA_VERSION,
                        'tables': {table: [dict(row) for row in db.execute(f'SELECT * FROM {table} ORDER BY {order_by[table]}')]
                                   for table in tables}}
