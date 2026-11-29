@@ -92,10 +92,13 @@ public-grants corpus export --directory corpus --output portable-manifest.json -
 ### Procesamiento documental explícito
 
 El procesamiento es posterior e independiente de la adquisición. No realiza
-peticiones HTTP ni cambia los estados de captura. Genera `derived/<fuente>/<id>/<captura>/`
-con una vista JSON que elimina etiquetas HTML de cadenas, un manifiesto de
-procedencia y, para PDF y DOCX descargados y verificados, JSON estructurado y
-Markdown de Docling. Instale el extra solo si va a convertir documentos:
+peticiones HTTP ni cambia los estados de captura. Genera
+`derived/calls/<fuente>/<id>/<captura>/` con una vista JSON que transforma
+HTML en Markdown compacto y un manifiesto que enumera todos los documentos y
+sus estados. Para PDF y DOCX descargados y verificados conserva JSON
+estructurado y Markdown de Docling bajo `derived/documents/<sha256>/<fingerprint>/`.
+La caché valida hashes de ambos artefactos; la conversión PDF tiene OCR
+desactivado explícitamente. Instale el extra solo si va a convertir documentos:
 
 ```sh
 python -m pip install -e '.[documents]'
