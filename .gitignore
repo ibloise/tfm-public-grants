@@ -1,4 +1,59 @@
+# Python: cachés, entornos y paquetes generados
+.Python
+.python-version.local
 .venv/
+venv/
+env/
+ENV/
 __pycache__/
+*.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
 *.egg-info/
+build/
+dist/
+htmlcov/
+.coverage
+.coverage.*
+
+# Entornos locales y credenciales (mantener plantillas versionables)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# SQLite: bases locales y archivos auxiliares de journal/WAL
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.sqlite-journal
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Datos y cachés locales de modelos/LLM; no ignora fixtures del repositorio
+.cache/huggingface/
+.cache/torch/
+.models/
+*.safetensors
+*.gguf
+*.ggml
+*.model
+
+# Notebooks, logs y archivos temporales del editor
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.swp
+.DS_Store
+.idea/
+.vscode/
