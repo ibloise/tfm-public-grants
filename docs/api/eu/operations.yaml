@@ -1,0 +1,74 @@
+{
+  "kind": "derived_catalog",
+  "scope": "Solo convocatorias; no organizaciones, proyectos ni FAQ.",
+  "operations": [
+    {
+      "name": "search_topics",
+      "method": "POST",
+      "endpoint": "https://api.tech.ec.europa.eu/search-api/prod/rest/search",
+      "operation_id": null,
+      "source": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis",
+      "source_section": "4",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "search_topics",
+      "verification": "controlled_live_and_unit",
+      "live_verified": true,
+      "limitations": [
+        "No se verificaron máximos de paginación ni estabilidad de orden.",
+        "query se combina con restricciones obligatorias de tipos y DATASOURCE=SEDIA."
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "search_topic_by_identifier",
+      "method": "POST",
+      "endpoint": "https://api.tech.ec.europa.eu/search-api/prod/rest/search",
+      "operation_id": null,
+      "source": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis",
+      "source_section": "5",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "get_topic",
+      "verification": "controlled_live_and_unit",
+      "live_verified": true,
+      "limitations": [
+        "Filtro term.identifier; no garantiza unicidad. get_topic es alias compatible de search_topic_by_identifier.",
+        "Sin endpoint independiente de detalle verificado."
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "get_unique_topic",
+      "method": "POST",
+      "endpoint": "https://api.tech.ec.europa.eu/search-api/prod/rest/search",
+      "operation_id": null,
+      "source": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis",
+      "source_section": "5",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "pending",
+      "client_method": null,
+      "verification": "pending",
+      "live_verified": false,
+      "limitations": [
+        "Sin contrato verificable de selección inequívoca; no se infiere endpoint adicional."
+      ],
+      "integration_report": "../INTEGRATION.md"
+    }
+  ],
+  "local_operations": [
+    "get_document_references: extracción sin red; errores explícitos de estructura.",
+    "download_document: GET a hosts documentales permitidos, streaming acotado y verificaciones opcionales."
+  ],
+  "current_evidence": [
+    "verification.json",
+    "client-verification.json",
+    "portal-evidence.json"
+  ]
+}

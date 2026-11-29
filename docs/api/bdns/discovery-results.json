@@ -1,0 +1,207 @@
+{
+  "checked_at": "2026-11-06T17:49:14.017832+00:00",
+  "requests": [
+    {
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias?numConv=406718",
+      "status": 200,
+      "keys": [
+        "id",
+        "organo",
+        "sedeElectronica",
+        "codigoBDNS",
+        "fechaRecepcion",
+        "instrumentos",
+        "tipoConvocatoria",
+        "presupuestoTotal",
+        "mrr",
+        "descripcion",
+        "descripcionLeng",
+        "tiposBeneficiarios",
+        "sectores",
+        "regiones",
+        "descripcionFinalidad",
+        "descripcionBasesReguladoras",
+        "urlBasesReguladoras",
+        "sePublicaDiarioOficial",
+        "abierto",
+        "fechaInicioSolicitud",
+        "fechaFinSolicitud",
+        "textInicio",
+        "textFin",
+        "ayudaEstado",
+        "urlAyudaEstado",
+        "fondos",
+        "reglamento",
+        "objetivos",
+        "sectoresProductos",
+        "documentos",
+        "anuncios",
+        "advertencia"
+      ],
+      "codigoBDNS": "406718",
+      "id": 608268
+    },
+    {
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/organos?idAdmon=C&vpd=GE",
+      "status": 200,
+      "response_type": "list",
+      "matches": [
+        {
+          "id": 1768,
+          "descripcion": "CENTRO PARA EL DESARROLLO TECNOLÓGICO Y LA INNOVACIÓN E.P.E"
+        }
+      ]
+    },
+    {
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=0&pageSize=1&tipoAdministracion=C&organos=1768&vpd=GE&order=numeroConvocatoria&direccion=asc",
+      "status": 200,
+      "keys": [
+        "content",
+        "pageable",
+        "last",
+        "totalElements",
+        "totalPages",
+        "first",
+        "sort",
+        "numberOfElements",
+        "size",
+        "number",
+        "empty",
+        "advertencia"
+      ],
+      "number": 0,
+      "last": false,
+      "totalElements": 138,
+      "content": [
+        {
+          "id": 502224,
+          "mrr": false,
+          "numeroConvocatoria": "300676",
+          "descripcion": "Resolución de 18 de enero de 2016, del Centro para el Desarrollo Tecnológico Industrial, de concesión directa de ayudas a los proyectos aprobados con participación española seleccionados en la cuarta y quinta convocatoria del Programa Eurostars-2",
+          "descripcionLeng": null,
+          "fechaRecepcion": "2016-01-19",
+          "nivel1": "ESTADO",
+          "nivel2": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES",
+          "nivel3": "CENTRO PARA EL DESARROLLO TECNOLÓGICO Y LA INNOVACIÓN E.P.E",
+          "codigoInvente": "INV00001172"
+        }
+      ]
+    },
+    {
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=1&pageSize=1&tipoAdministracion=C&organos=1768&vpd=GE&order=numeroConvocatoria&direccion=asc",
+      "status": 200,
+      "keys": [
+        "content",
+        "pageable",
+        "last",
+        "totalElements",
+        "totalPages",
+        "first",
+        "sort",
+        "numberOfElements",
+        "size",
+        "number",
+        "empty",
+        "advertencia"
+      ],
+      "number": 1,
+      "last": false,
+      "totalElements": 138,
+      "content": [
+        {
+          "id": 502914,
+          "mrr": false,
+          "numeroConvocatoria": "301366",
+          "descripcion": "Resolución de 1 de octubre de 2013, del CDTI, por la que se regula la concesión directa de ayudas a los proyectos con participación española seleccionados en la novena y décima convocatoria del Programa Eurostars (Interempresas Internacional)",
+          "descripcionLeng": null,
+          "fechaRecepcion": "2016-02-17",
+          "nivel1": "ESTADO",
+          "nivel2": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES",
+          "nivel3": "CENTRO PARA EL DESARROLLO TECNOLÓGICO Y LA INNOVACIÓN E.P.E",
+          "codigoInvente": "INV00001172"
+        }
+      ]
+    },
+    {
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/organos?idAdmon=A&vpd=GE",
+      "status": 200,
+      "response_type": "list",
+      "matches": [
+        {
+          "id": 6709,
+          "descripcion": "AGENCIA VASCA DE DESARROLLO EMPRESARIAL"
+        }
+      ]
+    },
+    {
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=0&pageSize=1&tipoAdministracion=A&organos=6709&vpd=GE&order=numeroConvocatoria&direccion=asc",
+      "status": 200,
+      "keys": [
+        "content",
+        "pageable",
+        "last",
+        "totalElements",
+        "totalPages",
+        "sort",
+        "first",
+        "numberOfElements",
+        "size",
+        "number",
+        "empty",
+        "advertencia"
+      ],
+      "number": 0,
+      "last": false,
+      "totalElements": 88,
+      "content": [
+        {
+          "id": 970536,
+          "mrr": false,
+          "numeroConvocatoria": "768976",
+          "descripcion": "Competencias Digitales Profesionales",
+          "descripcionLeng": "Konpetentzia digital profesionalak",
+          "fechaRecepcion": "2024-06-18",
+          "nivel1": "AUTONOMICA",
+          "nivel2": "PAÍS VASCO",
+          "nivel3": "AGENCIA VASCA DE DESARROLLO EMPRESARIAL",
+          "codigoInvente": "INV00005192"
+        }
+      ]
+    },
+    {
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=1&pageSize=1&tipoAdministracion=A&organos=6709&vpd=GE&order=numeroConvocatoria&direccion=asc",
+      "status": 200,
+      "keys": [
+        "content",
+        "pageable",
+        "last",
+        "totalElements",
+        "totalPages",
+        "first",
+        "sort",
+        "numberOfElements",
+        "size",
+        "number",
+        "empty",
+        "advertencia"
+      ],
+      "number": 1,
+      "last": false,
+      "totalElements": 88,
+      "content": [
+        {
+          "id": 970539,
+          "mrr": false,
+          "numeroConvocatoria": "768979",
+          "descripcion": "Lortu",
+          "descripcionLeng": "Lortu",
+          "fechaRecepcion": "2024-06-18",
+          "nivel1": "AUTONOMICA",
+          "nivel2": "PAÍS VASCO",
+          "nivel3": "AGENCIA VASCA DE DESARROLLO EMPRESARIAL",
+          "codigoInvente": "INV00005192"
+        }
+      ]
+    }
+  ]
+}

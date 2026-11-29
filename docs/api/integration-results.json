@@ -1,0 +1,249 @@
+{
+  "checked_at": "2026-11-06T17:40:48.738699+00:00",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=0&pageSize=1&numeroConvocatoria=406718",
+      "status": 200,
+      "content_type": "application/json",
+      "location": null,
+      "json_keys": [
+        "content",
+        "pageable",
+        "last",
+        "totalElements",
+        "totalPages",
+        "first",
+        "sort",
+        "numberOfElements",
+        "size",
+        "number",
+        "empty",
+        "advertencia"
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias?numConv=406718",
+      "status": 200,
+      "content_type": "application/json",
+      "location": null,
+      "json_keys": [
+        "id",
+        "organo",
+        "sedeElectronica",
+        "codigoBDNS",
+        "fechaRecepcion",
+        "instrumentos",
+        "tipoConvocatoria",
+        "presupuestoTotal",
+        "mrr",
+        "descripcion",
+        "descripcionLeng",
+        "tiposBeneficiarios",
+        "sectores",
+        "regiones",
+        "descripcionFinalidad",
+        "descripcionBasesReguladoras",
+        "urlBasesReguladoras",
+        "sePublicaDiarioOficial",
+        "abierto",
+        "fechaInicioSolicitud",
+        "fechaFinSolicitud",
+        "textInicio",
+        "textFin",
+        "ayudaEstado",
+        "urlAyudaEstado",
+        "fondos",
+        "reglamento",
+        "objetivos",
+        "sectoresProductos",
+        "documentos",
+        "anuncios",
+        "advertencia"
+      ],
+      "documents": [
+        {
+          "id": 741115,
+          "descripcion": "Resolución de 31 de mayo de 2022",
+          "nombreFic": "Resolución Anula Conv MANUNET 2018.pdf",
+          "long": 32376,
+          "datMod": "2022-06-01",
+          "datPublicacion": "2022-06-01"
+        },
+        {
+          "id": 206801,
+          "descripcion": "Texto en castellano de la convocatoria",
+          "nombreFic": "Convocatoria ICE 2018 Red MANUNET.pdf",
+          "long": 1305842,
+          "datMod": "2018-07-03",
+          "datPublicacion": "2018-07-06"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=741115",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "location": null,
+      "size": 32376,
+      "signature_hex": "255044462d312e370d0a25b5b5b5b50d",
+      "pdf_signature": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/zip?id=406718&vpd=GE",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "location": null,
+      "size": 1258644,
+      "signature_hex": "504b03041400080808001795665d0000",
+      "valid_zip": true,
+      "zip_entries": [
+        "Resolución Anula Conv MANUNET 2018.pdf",
+        "Convocatoria ICE 2018 Red MANUNET.pdf"
+      ],
+      "bad_crc_entry": null
+    },
+    {
+      "method": "POST",
+      "url": "https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=%22HORIZON-CL3-2022-BM-01-01%22&language=en",
+      "status": 200,
+      "content_type": "application/json",
+      "location": null,
+      "json_keys": [
+        "apiVersion",
+        "terms",
+        "responseTime",
+        "totalResults",
+        "pageNumber",
+        "pageSize",
+        "sort",
+        "groupByField",
+        "queryLanguage",
+        "spellingSuggestion",
+        "bestBets",
+        "results",
+        "warnings"
+      ],
+      "totalResults": 25,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "identities": [
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000es",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "es"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000fr",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "fr"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000it",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "it"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000pl",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "pl"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000lt",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "lt"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000el",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "el"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000lv",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "lv"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000sk",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "sk"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000de",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "de"
+          ]
+        },
+        {
+          "reference": "44115432HORIZONResearchandInnovationActions1656547200000sv",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+          "identifier": [
+            "HORIZON-CL3-2022-BM-01-01"
+          ],
+          "language": [
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json",
+      "status": 404,
+      "content_type": "text/html; charset=iso-8859-1",
+      "location": null
+    },
+    {
+      "operation": "eu",
+      "error": "HTTPError",
+      "detail": "HTTP 404: /info/funding-tenders/opportunities/data/topicDetails/HORIZON-CL3-2022-BM-01-01.json"
+    }
+  ]
+}

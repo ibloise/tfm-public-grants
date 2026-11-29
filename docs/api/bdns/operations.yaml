@@ -1,0 +1,297 @@
+{
+  "kind": "derived_catalog",
+  "format_note": "JSON es subconjunto de YAML 1.2; solo documentación, sin carga en runtime.",
+  "operations": [
+    {
+      "name": "search_calls",
+      "method": "GET",
+      "endpoint": "/convocatorias/busqueda",
+      "operation_id": "getConvocatoriaPortalBusqueda",
+      "source": "openapi.json#/paths/~1convocatorias~1busqueda/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "search_calls",
+      "verification": "unit_and_live_2026-11-06",
+      "live_verified": true,
+      "limitations": [],
+      "required_parameters": [],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "getConvocatoriaUltimasPortalBusqueda",
+      "method": "GET",
+      "endpoint": "/convocatorias/ultimas",
+      "operation_id": "getConvocatoriaUltimasPortalBusqueda",
+      "source": "openapi.json#/paths/~1convocatorias~1ultimas/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "search_latest_calls",
+      "verification": "specification_only",
+      "live_verified": false,
+      "limitations": [
+        "URL base ausente en OpenAPI; no verificado en servicio real."
+      ],
+      "required_parameters": [],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "get_call",
+      "method": "GET",
+      "endpoint": "/convocatorias",
+      "operation_id": "getConvocatoria",
+      "source": "openapi.json#/paths/~1convocatorias/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "get_call",
+      "verification": "unit_and_live_2026-11-06",
+      "live_verified": true,
+      "limitations": [],
+      "required_parameters": [
+        "numConv"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "download_document",
+      "method": "GET",
+      "endpoint": "/convocatorias/documentos",
+      "operation_id": "getDocumentoConvocatoria",
+      "source": "openapi.json#/paths/~1convocatorias~1documentos/get",
+      "response": [
+        "application/octet-stream"
+      ],
+      "implementation": "implemented",
+      "client_method": "download_document",
+      "verification": "unit_and_live_2026-11-06",
+      "live_verified": true,
+      "limitations": [],
+      "required_parameters": [
+        "idDocumento"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "download_documents",
+      "method": "GET",
+      "endpoint": "/convocatorias/zip",
+      "operation_id": "getZipDocumentosConvocatoria",
+      "source": "openapi.json#/paths/~1convocatorias~1zip/get",
+      "response": [
+        "application/octet-stream"
+      ],
+      "implementation": "implemented",
+      "client_method": "download_documents",
+      "verification": "unit_and_live_2026-11-06",
+      "live_verified": true,
+      "limitations": [],
+      "required_parameters": [
+        "id",
+        "vpd"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "exportarConvocatorias",
+      "method": "GET",
+      "endpoint": "/convocatorias/exportar",
+      "operation_id": "exportarConvocatorias",
+      "source": "openapi.json#/paths/~1convocatorias~1exportar/get",
+      "response": [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "text/csv"
+      ],
+      "implementation": "documented",
+      "client_method": null,
+      "verification": "specification_only",
+      "live_verified": false,
+      "limitations": [
+        "URL base ausente en OpenAPI; no verificado en servicio real."
+      ],
+      "required_parameters": [
+        "tipoDoc",
+        "vpd"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "exportarConvocatoriasUltimas",
+      "method": "GET",
+      "endpoint": "/convocatorias/ultimas/exportar",
+      "operation_id": "exportarConvocatoriasUltimas",
+      "source": "openapi.json#/paths/~1convocatorias~1ultimas~1exportar/get",
+      "response": [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "text/csv"
+      ],
+      "implementation": "documented",
+      "client_method": null,
+      "verification": "specification_only",
+      "live_verified": false,
+      "limitations": [
+        "URL base ausente en OpenAPI; no verificado en servicio real."
+      ],
+      "required_parameters": [
+        "tipoDoc",
+        "vpd"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "getPdfConvocatoria",
+      "method": "GET",
+      "endpoint": "/convocatorias/pdf",
+      "operation_id": "getPdfConvocatoria",
+      "source": "openapi.json#/paths/~1convocatorias~1pdf/get",
+      "response": [
+        "application/pdf"
+      ],
+      "implementation": "documented",
+      "client_method": null,
+      "verification": "specification_only",
+      "live_verified": false,
+      "limitations": [
+        "URL base ausente en OpenAPI; no verificado en servicio real."
+      ],
+      "required_parameters": [
+        "id",
+        "vpd"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "get_organs",
+      "method": "GET",
+      "endpoint": "/organos",
+      "operation_id": "getOrganosAdminVPD",
+      "source": "openapi.json#/paths/~1organos/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "get_organs",
+      "verification": "unit_and_live_2026-11-06",
+      "live_verified": true,
+      "limitations": [
+        "204 devuelve None; esquema y ejemplo difieren en object/list.",
+        "id verificado en filtro organos para CDTI y SPRI; sin equivalencia probada con codigo, codigoAdmin o agrupaciones."
+      ],
+      "required_parameters": [
+        "idAdmon"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "getOrganosAdminAgrupacionVPD",
+      "method": "GET",
+      "endpoint": "/organos/agrupacion",
+      "operation_id": "getOrganosAdminAgrupacionVPD",
+      "source": "openapi.json#/paths/~1organos~1agrupacion/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "documented",
+      "client_method": null,
+      "verification": "specification_only",
+      "live_verified": false,
+      "limitations": [
+        "URL base ausente en OpenAPI; no verificado en servicio real."
+      ],
+      "required_parameters": [
+        "idAdmon"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "getOrganosCodigo",
+      "method": "GET",
+      "endpoint": "/organos/codigo",
+      "operation_id": "getOrganosCodigo",
+      "source": "openapi.json#/paths/~1organos~1codigo/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "documented",
+      "client_method": null,
+      "verification": "specification_only",
+      "live_verified": false,
+      "limitations": [
+        "URL base ausente en OpenAPI; no verificado en servicio real."
+      ],
+      "required_parameters": [
+        "codigo"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "getOrganosCodigoAdmin",
+      "method": "GET",
+      "endpoint": "/organos/codigoAdmin",
+      "operation_id": "getOrganosCodigoAdmin",
+      "source": "openapi.json#/paths/~1organos~1codigoAdmin/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "documented",
+      "client_method": null,
+      "verification": "specification_only",
+      "live_verified": false,
+      "limitations": [
+        "URL base ausente en OpenAPI; no verificado en servicio real."
+      ],
+      "required_parameters": [
+        "codigoAdmin"
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "get_documents",
+      "method": "GET",
+      "endpoint": "/convocatorias",
+      "operation_id": "getConvocatoria",
+      "source": "openapi.json#/paths/~1convocatorias/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "get_documents",
+      "verification": "unit_and_live_2026-11-06",
+      "live_verified": true,
+      "required_parameters": [
+        "numConv"
+      ],
+      "limitations": [
+        "Operación derivada: devuelve solo documentos del detalle; no existe endpoint de listado independiente."
+      ],
+      "integration_report": "../INTEGRATION.md"
+    },
+    {
+      "name": "iter_calls",
+      "method": "GET",
+      "endpoint": "/convocatorias/busqueda",
+      "operation_id": "getConvocatoriaPortalBusqueda",
+      "source": "openapi.json#/paths/~1convocatorias~1busqueda/get",
+      "response": [
+        "application/json"
+      ],
+      "implementation": "implemented",
+      "client_method": "iter_calls",
+      "verification": "unit_and_live_2026-11-06",
+      "live_verified": true,
+      "limitations": [
+        "Operación derivada de search_calls. Deduplicación por numeroConvocatoria.",
+        "Límite inicial propio de 100 páginas; metadatos inconsistentes provocan ValueError.",
+        "Verificado con dos páginas de un registro para CDTI y SPRI; no garantiza snapshot remoto."
+      ],
+      "required_parameters": [],
+      "integration_report": "../INTEGRATION.md"
+    }
+  ]
+}

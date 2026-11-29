@@ -1,0 +1,77 @@
+"""Descubrimiento acotado y planes portables de selección."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from datetime import date, datetime, timezone
+import json
+from pathlib import Path
+
+
+@dataclass
+class DiscoveryPlan:
+    source: str
+    parameters: dict
+    selected: list[dict]
+    generated_at: str
+    limitations: list[str]
+    truncated: bool = False
+
+    def to_dict(self):
+        return asdict(self)
+
+    def save(self, path):
+        target = Path(path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(self.to_dict(), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+class DiscoveryService:
+    """Coordina selección BDNS; no accede al almacén ni descarga archivos."""
+
+    def __init__(self, clients):
+        self.clients = clients
+
+    def discover(self, source, *, latest=None, identifiers=None, max_calls=100, vpd=None):
+        if (latest is None) == (identifiers is None):
+            raise ValueError('Indica exactamente una modalidad: latest o identifiers')
+        if type(max_calls) is not int or max_calls < 1:
+            raise ValueError('max_calls debe ser positivo')
+        if source != 'bdns':
+            raise NotImplementedError('El descubrimiento temporal SEDIA aún no está habilitado: no se garantiza orden global estable')
+        client = self.clients[source]
+        params, records, limits = {}, [], []
+        if latest is not None:
+            if type(latest) is not int or latest < 1:
+                raise ValueError('latest debe ser positivo')
+            if latest > max_calls:
+                raise ValueError('latest supera max_calls')
+            records = list(client._iter_latest_calls(max_records=latest, max_pages=(latest + 49) // 50, vpd=vpd))
+            params = {'latest': latest, 'date_field': 'received', 'vpd': vpd,
+                      'max_calls': max_calls}
+            limits.append('BDNS ordena por fechaRecepcion; no equivale a publicación o apertura.')
+            limits.append('La API no ofrece una instantánea entre páginas; puede haber cambios durante el recorrido.')
+        else:
+            ids = list(dict.fromkeys(str(item) for item in identifiers))
+            if not ids or len(ids) > max_calls:
+                raise ValueError('La selección explícita debe contener entre 1 y max_calls identificadores')
+            records = [{'numeroConvocatoria': item} for item in ids]
+            params = {'identifiers': ids, 'max_calls': max_calls}
+        selected = []
+        for i, item in enumerate(records, start=1):
+            raw_date = item.get('fechaRecepcion')
+            try:
+                parsed = date.fromisoformat(raw_date[:10]).isoformat() if isinstance(raw_date, str) else None
+                date_status = 'resolved' if parsed else 'missing'
+            except ValueError:
+                parsed, date_status = None, 'invalid'
+            selected.append({'source_id': str(item['numeroConvocatoria']), 'selection_date': parsed,
+                             'date_status': date_status, 'order': i, 'record': item})
+        return DiscoveryPlan(source, params, selected, datetime.now(timezone.utc).isoformat(), limits,
+                             truncated=len(selected) < (latest or len(selected)))
+
+    @staticmethod
+    def load_plan(path):
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+        if data.get('source') not in {'bdns', 'sedia'} or not isinstance(data.get('selected'), list):
+            raise ValueError('Plan inválido')
+        return DiscoveryPlan(**data)

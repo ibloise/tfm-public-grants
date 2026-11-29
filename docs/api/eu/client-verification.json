@@ -1,0 +1,20 @@
+{
+  "search": {
+    "totalResults": 1,
+    "pageNumber": 1,
+    "pageSize": 2,
+    "warnings": [],
+    "identifiers": [
+      [
+        "ICT-26-2018-2020"
+      ]
+    ]
+  },
+  "download": {
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/cap/h2020/ict-26-2018-2020/1835104-20180723_h2020-ict-2018-2_flash-call-info_en.pdf",
+    "size": 328901,
+    "crc32": 604832990,
+    "pdf_signature": true,
+    "validated": true
+  }
+}

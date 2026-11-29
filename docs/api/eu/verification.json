@@ -1,0 +1,868 @@
+[
+  {
+    "case": "type",
+    "params": {
+      "pageSize": 2,
+      "pageNumber": 1
+    },
+    "parts": [],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 97,
+    "pageNumber": 1,
+    "pageSize": 2,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "8624",
+        "language": "en",
+        "identity": {
+          "identifier": null,
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": null
+        }
+      },
+      {
+        "apiKey": null,
+        "reference": "8627",
+        "language": "en",
+        "identity": {
+          "identifier": null,
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": null
+        }
+      }
+    ]
+  },
+  {
+    "case": "page2",
+    "params": {
+      "pageSize": 2,
+      "pageNumber": 2
+    },
+    "parts": [],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 97,
+    "pageNumber": 2,
+    "pageSize": 2,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "8622",
+        "language": "en",
+        "identity": {
+          "identifier": null,
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": null
+        }
+      },
+      {
+        "apiKey": null,
+        "reference": "8624fr",
+        "language": "fr",
+        "identity": {
+          "identifier": null,
+          "type": [
+            "1"
+          ],
+          "language": [
+            "fr"
+          ],
+          "callIdentifier": null
+        }
+      }
+    ]
+  },
+  {
+    "case": "languages",
+    "params": {
+      "pageSize": 2
+    },
+    "parts": [
+      "languages"
+    ],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 5,
+    "pageNumber": 1,
+    "pageSize": 2,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "8624",
+        "language": "en",
+        "identity": {
+          "identifier": null,
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": null
+        }
+      },
+      {
+        "apiKey": null,
+        "reference": "8627",
+        "language": "en",
+        "identity": {
+          "identifier": null,
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": null
+        }
+      }
+    ]
+  },
+  {
+    "case": "identifier",
+    "params": {
+      "pageSize": 2
+    },
+    "parts": [],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          },
+          {
+            "term": {
+              "identifier": "ICT-26-2018-2020"
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 25,
+    "pageNumber": 1,
+    "pageSize": 2,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000",
+        "language": "en",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": [
+            "H2020-ICT-2018-20"
+          ]
+        }
+      },
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000es",
+        "language": "es",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "type": [
+            "1"
+          ],
+          "language": [
+            "es"
+          ],
+          "callIdentifier": [
+            "H2020-ICT-2018-20"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "topics",
+    "params": {
+      "pageSize": 2,
+      "pageNumber": 1
+    },
+    "parts": [],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          },
+          {
+            "terms": {
+              "DATASOURCE": [
+                "SEDIA"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 24,
+    "pageNumber": 1,
+    "pageSize": 2,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000",
+        "language": "en",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "DATASOURCE": [
+            "SEDIA"
+          ],
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": [
+            "H2020-ICT-2018-20"
+          ],
+          "status": [
+            "31094503"
+          ],
+          "frameworkProgramme": [
+            "31045243"
+          ],
+          "startDate": [
+            "2017-10-31T00:00:00.000+0000"
+          ],
+          "deadlineDate": [
+            "2018-04-17T17:00:00.000+0000"
+          ]
+        },
+        "metadata_fields": [
+          "latestInfos",
+          "es_SortDate",
+          "keywords",
+          "workProgrammepart",
+          "language",
+          "type",
+          "focusArea",
+          "destinationDetails",
+          "typeOfMGAs",
+          "callIdentifier",
+          "callccm2Id",
+          "DATASOURCE",
+          "links",
+          "callTitle",
+          "frameworkProgramme",
+          "descriptionByte",
+          "identifier",
+          "additionalInfos",
+          "es_ContentType",
+          "programmePeriod",
+          "deadlineDate",
+          "es_Combine",
+          "esST_URL",
+          "tags",
+          "cenTagsA",
+          "esDA_QueueDate",
+          "cenTagsB",
+          "destinationDescription",
+          "actions",
+          "startDate",
+          "deadlineModel",
+          "status",
+          "supportInfo",
+          "missionDetails",
+          "sepTemplate",
+          "sortStatus",
+          "topicConditions",
+          "title",
+          "missionDescription",
+          "esST_checksum",
+          "cftId",
+          "infoPackDossiers",
+          "esST_FileName",
+          "ccm2Id",
+          "REFERENCE",
+          "programmeDivision",
+          "crossCuttingPriorities",
+          "esDA_IngestDate",
+          "typesOfAction",
+          "callUpdates",
+          "url",
+          "additionalDossiers",
+          "allowPartnerSearch",
+          "budgetOverview"
+        ]
+      },
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000es",
+        "language": "es",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "DATASOURCE": [
+            "SEDIA"
+          ],
+          "type": [
+            "1"
+          ],
+          "language": [
+            "es"
+          ],
+          "callIdentifier": [
+            "H2020-ICT-2018-20"
+          ],
+          "status": [
+            "31094503"
+          ],
+          "frameworkProgramme": [
+            "31045243"
+          ],
+          "startDate": [
+            "2017-10-31T00:00:00.000+0000"
+          ],
+          "deadlineDate": [
+            "2018-04-17T00:00:00.000+0000"
+          ]
+        },
+        "metadata_fields": [
+          "latestInfos",
+          "es_SortDate",
+          "keywords",
+          "workProgrammepart",
+          "language",
+          "type",
+          "focusArea",
+          "destinationDetails",
+          "typeOfMGAs",
+          "callIdentifier",
+          "callccm2Id",
+          "DATASOURCE",
+          "links",
+          "callTitle",
+          "frameworkProgramme",
+          "descriptionByte",
+          "identifier",
+          "additionalInfos",
+          "es_ContentType",
+          "programmePeriod",
+          "deadlineDate",
+          "es_Combine",
+          "esST_URL",
+          "tags",
+          "esDA_QueueDate",
+          "destinationDescription",
+          "actions",
+          "startDate",
+          "deadlineModel",
+          "status",
+          "supportInfo",
+          "missionDetails",
+          "sepTemplate",
+          "sortStatus",
+          "topicConditions",
+          "title",
+          "missionDescription",
+          "esST_checksum",
+          "infoPackDossiers",
+          "esST_FileName",
+          "ccm2Id",
+          "REFERENCE",
+          "programmeDivision",
+          "crossCuttingPriorities",
+          "esDA_IngestDate",
+          "typesOfAction",
+          "callUpdates",
+          "url",
+          "additionalDossiers",
+          "allowPartnerSearch",
+          "budgetOverview"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "page2_topics",
+    "params": {
+      "pageSize": 2,
+      "pageNumber": 2
+    },
+    "parts": [],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          },
+          {
+            "terms": {
+              "DATASOURCE": [
+                "SEDIA"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 24,
+    "pageNumber": 2,
+    "pageSize": 2,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000fr",
+        "language": "fr",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "DATASOURCE": [
+            "SEDIA"
+          ],
+          "type": [
+            "1"
+          ],
+          "language": [
+            "fr"
+          ],
+          "callIdentifier": [
+            "H2020-ICT-2018-20"
+          ],
+          "status": [
+            "31094503"
+          ],
+          "frameworkProgramme": [
+            "31045243"
+          ],
+          "startDate": [
+            "2017-10-31T00:00:00.000+0000"
+          ],
+          "deadlineDate": [
+            "2018-04-17T00:00:00.000+0000"
+          ]
+        },
+        "metadata_fields": [
+          "latestInfos",
+          "es_SortDate",
+          "keywords",
+          "workProgrammepart",
+          "language",
+          "type",
+          "focusArea",
+          "destinationDetails",
+          "typeOfMGAs",
+          "callIdentifier",
+          "callccm2Id",
+          "DATASOURCE",
+          "links",
+          "callTitle",
+          "frameworkProgramme",
+          "descriptionByte",
+          "identifier",
+          "additionalInfos",
+          "es_ContentType",
+          "programmePeriod",
+          "deadlineDate",
+          "es_Combine",
+          "esST_URL",
+          "tags",
+          "esDA_QueueDate",
+          "destinationDescription",
+          "actions",
+          "startDate",
+          "deadlineModel",
+          "status",
+          "supportInfo",
+          "missionDetails",
+          "sepTemplate",
+          "sortStatus",
+          "topicConditions",
+          "title",
+          "missionDescription",
+          "esST_checksum",
+          "infoPackDossiers",
+          "esST_FileName",
+          "ccm2Id",
+          "REFERENCE",
+          "programmeDivision",
+          "crossCuttingPriorities",
+          "esDA_IngestDate",
+          "typesOfAction",
+          "callUpdates",
+          "url",
+          "additionalDossiers",
+          "allowPartnerSearch",
+          "budgetOverview"
+        ]
+      },
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000el",
+        "language": "el",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "DATASOURCE": [
+            "SEDIA"
+          ],
+          "type": [
+            "1"
+          ],
+          "language": [
+            "el"
+          ],
+          "callIdentifier": [
+            "H2020-ICT-2018-20"
+          ],
+          "status": [
+            "31094503"
+          ],
+          "frameworkProgramme": [
+            "31045243"
+          ],
+          "startDate": [
+            "2017-10-31T00:00:00.000+0000"
+          ],
+          "deadlineDate": [
+            "2018-04-17T00:00:00.000+0000"
+          ]
+        },
+        "metadata_fields": [
+          "latestInfos",
+          "es_SortDate",
+          "keywords",
+          "workProgrammepart",
+          "language",
+          "type",
+          "focusArea",
+          "destinationDetails",
+          "typeOfMGAs",
+          "callIdentifier",
+          "callccm2Id",
+          "DATASOURCE",
+          "links",
+          "callTitle",
+          "frameworkProgramme",
+          "descriptionByte",
+          "identifier",
+          "additionalInfos",
+          "es_ContentType",
+          "programmePeriod",
+          "deadlineDate",
+          "es_Combine",
+          "esST_URL",
+          "tags",
+          "esDA_QueueDate",
+          "destinationDescription",
+          "actions",
+          "startDate",
+          "deadlineModel",
+          "status",
+          "supportInfo",
+          "missionDetails",
+          "sepTemplate",
+          "sortStatus",
+          "topicConditions",
+          "title",
+          "missionDescription",
+          "esST_checksum",
+          "infoPackDossiers",
+          "esST_FileName",
+          "ccm2Id",
+          "REFERENCE",
+          "programmeDivision",
+          "crossCuttingPriorities",
+          "esDA_IngestDate",
+          "typesOfAction",
+          "callUpdates",
+          "url",
+          "additionalDossiers",
+          "allowPartnerSearch",
+          "budgetOverview"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "topic_en",
+    "params": {
+      "pageSize": 2
+    },
+    "parts": [
+      "languages"
+    ],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          },
+          {
+            "terms": {
+              "DATASOURCE": [
+                "SEDIA"
+              ]
+            }
+          },
+          {
+            "term": {
+              "identifier": "ICT-26-2018-2020"
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 1,
+    "pageNumber": 1,
+    "pageSize": 2,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000",
+        "language": "en",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "DATASOURCE": [
+            "SEDIA"
+          ],
+          "type": [
+            "1"
+          ],
+          "language": [
+            "en"
+          ],
+          "callIdentifier": [
+            "H2020-ICT-2018-20"
+          ],
+          "status": [
+            "31094503"
+          ],
+          "frameworkProgramme": [
+            "31045243"
+          ],
+          "startDate": [
+            "2017-10-31T00:00:00.000+0000"
+          ],
+          "deadlineDate": [
+            "2018-04-17T17:00:00.000+0000"
+          ]
+        },
+        "metadata_fields": [
+          "latestInfos",
+          "es_SortDate",
+          "keywords",
+          "workProgrammepart",
+          "language",
+          "type",
+          "focusArea",
+          "destinationDetails",
+          "typeOfMGAs",
+          "callIdentifier",
+          "callccm2Id",
+          "DATASOURCE",
+          "links",
+          "callTitle",
+          "frameworkProgramme",
+          "descriptionByte",
+          "identifier",
+          "additionalInfos",
+          "es_ContentType",
+          "programmePeriod",
+          "deadlineDate",
+          "es_Combine",
+          "esST_URL",
+          "tags",
+          "cenTagsA",
+          "esDA_QueueDate",
+          "cenTagsB",
+          "destinationDescription",
+          "actions",
+          "startDate",
+          "deadlineModel",
+          "status",
+          "supportInfo",
+          "missionDetails",
+          "sepTemplate",
+          "sortStatus",
+          "topicConditions",
+          "title",
+          "missionDescription",
+          "esST_checksum",
+          "cftId",
+          "infoPackDossiers",
+          "esST_FileName",
+          "ccm2Id",
+          "REFERENCE",
+          "programmeDivision",
+          "crossCuttingPriorities",
+          "esDA_IngestDate",
+          "typesOfAction",
+          "callUpdates",
+          "url",
+          "additionalDossiers",
+          "allowPartnerSearch",
+          "budgetOverview"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "fields",
+    "params": {
+      "pageSize": 1
+    },
+    "parts": [
+      "displayFields"
+    ],
+    "query": {
+      "bool": {
+        "must": [
+          {
+            "terms": {
+              "type": [
+                "1"
+              ]
+            }
+          },
+          {
+            "terms": {
+              "DATASOURCE": [
+                "SEDIA"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "status": 200,
+    "totalResults": 24,
+    "pageNumber": 1,
+    "pageSize": 1,
+    "warnings": [],
+    "results": [
+      {
+        "apiKey": null,
+        "reference": "31088389ResearchandInnovationaction1509408000000",
+        "language": "en",
+        "identity": {
+          "identifier": [
+            "ICT-26-2018-2020"
+          ],
+          "DATASOURCE": [
+            "SEDIA"
+          ],
+          "type": null,
+          "language": [
+            "en"
+          ],
+          "callIdentifier": null,
+          "status": null,
+          "frameworkProgramme": null,
+          "startDate": null,
+          "deadlineDate": null
+        },
+        "metadata_fields": [
+          "identifier",
+          "es_ContentType",
+          "es_SortDate",
+          "DATASOURCE",
+          "REFERENCE",
+          "language",
+          "title",
+          "url",
+          "esST_URL"
+        ]
+      }
+    ]
+  }
+]

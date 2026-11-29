@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "public-grants"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["httpx>=0.28,<1"]
+
+[project.scripts]
+public-grants = "public_grants.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+markers = ["integration: consultas reales opcionales"]
