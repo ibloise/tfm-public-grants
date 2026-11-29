@@ -52,12 +52,23 @@ no es una operación HTTP independiente. Para la respuesta íntegra usar get_cal
 `download_documents`: id cadena (número de convocatoria según la descripción)
 y vpd obligatorios; devuelve bytes ZIP. No confundir con el id interno del detalle.
 
-## Operaciones documentadas sin implementar
+El campo `long` de cada documento se declara como entero, sin descripción de su
+semántica en el OpenAPI. La adquisición lo compara como comprobación prudencial;
+si el tamaño difiere, conserva el hash observado en el manifiesto, marca el
+resultado `inconsistent` y no publica esos bytes en el ObjectStore validado.
 
-Últimas convocatorias: JSON paginado con page/pageSize/order/direccion/vpd opcionales.
+## Otras operaciones documentadas
+
 PDF: id entero de convocatoria y vpd obligatorios; application/pdf.
 Exportaciones de búsqueda y últimas: tipoDoc (pdf/xlsx/csv) y vpd obligatorios.
 El catálogo enlaza parámetros y respuestas al OpenAPI sin reproducir esquemas.
+
+`search_latest_calls` implementa `/convocatorias/ultimas`; solicita orden
+`fechaRecepcion desc`. `_iter_latest_calls` valida fecha ISO, orden descendente,
+duplicados y metadatos de paginación, con límites explícitos. No se emite una
+selección si hay menos elementos que los solicitados o una respuesta incoherente.
+La API no promete snapshot entre páginas ni un desempate secundario. La operación
+está probada con transporte simulado, no verificada en vivo.
 
 La URL base predeterminada del cliente es una decisión de implementación:
 el original no incluye servers. Se puede configurar y se verificó en las consultas de integración.

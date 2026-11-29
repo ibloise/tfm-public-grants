@@ -18,41 +18,58 @@ def main(argv=None):
         cmd.add_argument('--id', dest='identifiers', action='append')
         cmd.add_argument('--max-calls', type=int, default=100)
         cmd.add_argument('--vpd')
-        cmd.add_argument('--plan')
         cmd.add_argument('--plan-out')
         cmd.add_argument('--directory', default='corpus')
         cmd.add_argument('--dry-run', action='store_true')
+        if name == 'acquire':
+            cmd.add_argument('--zip', action='store_true', help='solicita además el ZIP BDNS; requiere VPD')
+            cmd.add_argument('--plan', help='plan previamente guardado; obligatorio para --resume')
+            mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument('--resume', action='store_true', help='reanuda una ejecución incompleta del mismo plan')
+            mode.add_argument('--refresh', action='store_true', help='consulta de nuevo la fuente y crea otra captura')
     corpus = sub.add_parser('corpus').add_subparsers(dest='corpus_command', required=True)
     status = corpus.add_parser('status'); status.add_argument('--directory', default='corpus'); status.add_argument('--pending', action='store_true')
     inspect = corpus.add_parser('inspect'); inspect.add_argument('identifier'); inspect.add_argument('--source', choices=['bdns','sedia'], default='bdns'); inspect.add_argument('--directory', default='corpus')
-    exp = corpus.add_parser('export'); exp.add_argument('--directory', default='corpus'); exp.add_argument('--output', required=True)
+    exp = corpus.add_parser('export'); exp.add_argument('--directory', default='corpus'); exp.add_argument('--output', required=True); exp.add_argument('--portable', action='store_true', help='copia también los objetos verificados')
     args = parser.parse_args(argv)
     if args.command == 'corpus':
         index = CorpusIndex(args.directory)
         if args.corpus_command == 'status':
-            result = {'counts': index.status(), 'pending_documents': index.pending_documents() if args.pending else None}
+            result = {'counts': index.status(), 'states': index.status_summary(),
+                      'pending_documents': index.pending_documents() if args.pending else None}
         elif args.corpus_command == 'inspect':
             result = index.inspect(args.source, args.identifier)
         else:
-            result = index.export(args.output)
+            result = index.export(args.output, portable=args.portable)
         print(json.dumps(result, ensure_ascii=False, indent=2)); return 0
     if args.command == 'acquire' and args.plan:
+        if args.latest is not None or args.identifiers:
+            parser.error('--plan no se puede combinar con --latest o --id')
         plan = DiscoveryService.load_plan(args.plan)
         if plan.source != args.source:
             parser.error('--source no coincide con la fuente del plan')
+        planned_vpd = plan.parameters.get('vpd')
+        if args.vpd and args.vpd != planned_vpd:
+            parser.error('--vpd no coincide con el parámetro conservado en el plan')
     else:
+        if args.command == 'acquire' and args.resume:
+            parser.error('--resume requiere un plan guardado con --plan; no repite el descubrimiento')
         if args.command == 'acquire' and not args.dry_run and not args.latest and not args.identifiers:
             parser.error('acquire requiere --plan, --latest o --id')
         with BDNSClient() as client:
             plan = DiscoveryService({'bdns': client}).discover(args.source, latest=args.latest,
                     identifiers=args.identifiers, max_calls=args.max_calls, vpd=args.vpd)
-    if args.command == 'discover' and args.plan_out:
+    if args.command == 'acquire' and args.zip and not plan.parameters.get('vpd'):
+        parser.error('--zip requiere --vpd o un plan que conserve vpd')
+    if args.plan_out:
         plan.save(args.plan_out)
     print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
     if args.command == 'acquire' and not args.dry_run:
         with BDNSClient() as client:
-            outcome = AcquisitionService({'bdns': client}, args.directory).acquire_plan(plan)
-        print(json.dumps({'run_id': outcome['run_id'], 'status': outcome['status']}, ensure_ascii=False))
+            outcome = AcquisitionService({'bdns': client}, args.directory).acquire_plan(
+                plan, mode='resume' if args.resume else 'refresh', download_zip=args.zip)
+        print(json.dumps({'run_id': outcome['run_id'], 'status': outcome['status'],
+                          'mode': outcome['mode'], 'resumed': outcome['resumed']}, ensure_ascii=False))
     return 0
 
 

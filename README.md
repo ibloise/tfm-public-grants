@@ -16,17 +16,18 @@ python3.13 -m venv .venv
 ## Descubrimiento BDNS disponible
 
 El OpenAPI documenta `/convocatorias/ultimas` y el campo de orden `fechaRecepcion`.
-El comando pide el orden descendente explícitamente y genera un plan; recepción
-en BDNS no significa publicación, apertura ni actualización. La paginación no
-ofrece una instantánea: una modificación mientras se recorren páginas puede
-alterar resultados. Esta operación está documentada pero no verificada en vivo
-en esta migración.
+`latest N` solicita `fechaRecepcion desc`; esta fecha es la recepción del registro
+en BDNS, no publicación, apertura ni actualización. El cliente valida fechas,
+orden monotónico, duplicados y metadatos de paginación. Si recibe menos de N o
+una respuesta incoherente, no emite un plan. La API no documenta una instantánea
+entre páginas ni desempate secundario para fechas iguales; el orden en empates
+es el devuelto por el servicio. La operación sigue sin verificación en vivo.
 
 ```sh
 public-grants discover --source bdns --latest 30 --max-calls 30 \
   --plan-out planes/bdns-ultimas.json
 public-grants acquire --source bdns --plan planes/bdns-ultimas.json \
-  --directory corpus
+  --refresh --directory corpus
 ```
 
 También se aceptan identificadores explícitos, sin búsqueda masiva:
@@ -53,32 +54,46 @@ descubrimiento. Se migraron su cliente y descargador para conservar su uso Pytho
 
 ## Corpus local
 
-El detalle BDNS original se guarda como captura inmutable en `calls/<id>/`.
-Los binarios se guardan por SHA-256 bajo `objects/<prefijo>/<hash>` mediante el
-adquiridor heredado, con streaming, límite HTTP y verificación antes de
-reutilizar. Los manifiestos de captura conservan referencias, relaciones,
-estados y errores; `index.sqlite3` añade consultas normalizadas de convocatorias,
-capturas, documentos, relaciones y ejecuciones. Un mismo hash puede relacionarse
-con varias convocatorias. Las bases reguladoras y equivalencias de entradas ZIP
-se registran como referencias pendientes; no se recorren URLs externas
-arbitrarias.
+El detalle original se conserva en `calls/<id>/`; los objetos verificados se
+almacenan por SHA-256 en `objects/<prefijo>/<hash>`. SQLite separa la referencia
+documental, cada observación por captura y el contenido por hash. Varias
+referencias pueden compartir un objeto y una referencia puede tener distintas
+versiones de contenido. Las claves foráneas están activadas.
 
-Repetir `acquire` crea otra captura y reutiliza bytes previamente verificados.
-Esto permite detectar cambios; no sobrescribe capturas anteriores. Si se repite
-un plan idéntico cuya ejecución terminó parcialmente, el servicio reabre esa
-ejecución y vuelve a intentar sus recursos fallidos. Un plan diferente crea una
-nueva ejecución.
+Las ejecuciones usan estados técnicos `running`, `completed`, `partial` o
+`failed` (si todas las convocatorias fallan); cada convocatoria registra su
+progreso. `corpus status` muestra recuentos por estado. Las observaciones
+documentales usan `downloaded`, `reused`, `failed`, `inconsistent` o `pending`. `long` aparece como
+entero en el OpenAPI, pero sin descripción contractual: se usa solo como
+comprobación de consistencia. Si no coincide, los bytes observados no se
+publican como objeto válido.
+
+El estado técnico no mide cobertura jurídica. Anuncios y bases reguladoras
+externas quedan registrados como referencias pendientes/no verificadas y no se
+descargan automáticamente. Una adquisición técnica puede estar `completed`
+mientras la cobertura siga `unverified`.
+
+`--refresh` es el modo predeterminado: consulta de nuevo el detalle, crea una
+captura y vuelve a descargar los documentos para detectar cambios; el almacén
+deduplica los bytes iguales. `--resume` requiere `--plan` y reabre una ejecución
+incompleta con la misma identidad estable (fuente, parámetros, identificadores,
+orden y opciones documentales), ignorando `generated_at`. Omite convocatorias ya
+completadas y reintenta las fallidas; dentro de una convocatoria conserva la
+captura y no repite documentos ya verificados. `refresh` siempre crea otra
+ejecución y observación.
 
 ```sh
 public-grants corpus status --directory corpus --pending
 public-grants corpus inspect 406718 --source bdns --directory corpus
 public-grants corpus export --directory corpus --output corpus-manifest.json
+public-grants corpus export --directory corpus --output portable-manifest.json --portable
 ```
 
-La exportación JSON contiene capturas originales, documentos, relaciones,
-hashes, tamaños, estados y ejecuciones; los paths de objeto son relativos a la
-raíz del corpus. El manifiesto incluye las selecciones en `runs.plan_json` para
-que el índice sea reconstruible junto con los objetos y capturas preservados.
+La exportación predeterminada contiene metadatos, comprueba hashes y tamaños e
+incluye errores de integridad; sus paths son relativos a la raíz del corpus.
+`--portable` copia los objetos verificados a `<manifiesto>.objects/` y escribe
+rutas relativas al manifiesto. No se afirma todavía que el índice completo se
+pueda reconstruir desde la exportación.
 
 ## Clientes migrados
 
@@ -100,11 +115,13 @@ posible conservar commits anteriores.
 
 ## Estado de implementación
 
-BDNS soporta plan por identificadores y modalidad `latest` según el contrato
-OpenAPI citado. Adquisición e índice común funcionan para BDNS. La integración
-SEDIA en esos servicios, selección temporal inclusiva y reconstrucción completa
-del índice desde una exportación son tareas pendientes. Las fechas ausentes o inválidas del plan quedan con estado explícito;
-no se sustituyen silenciosamente por otra fecha.
+BDNS soporta planes por identificadores y modalidad `latest`. La base SQLite
+anterior se migra conservando las tablas históricas de capturas, documentos,
+relaciones y ejecuciones bajo nombres `legacy_*_v1` y
+marcando como inconsistentes los objetos ausentes o corruptos; no se borran
+datos silenciosamente. La integración SEDIA en estos servicios, selección
+temporal inclusiva y reconstrucción completa desde la exportación siguen
+pendientes. Fechas ausentes o inválidas impiden emitir un plan `latest`.
 
 Referencias oficiales y evidencia: [contrato BDNS](docs/api/bdns/README.md),
 [contrato SEDIA](docs/api/eu/README.md), [políticas HTTP](docs/api/CONSUMPTION.md).

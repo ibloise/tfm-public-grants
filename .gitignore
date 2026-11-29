@@ -40,6 +40,9 @@ htmlcov/
 *.sqlite3-wal
 *.sqlite3-shm
 
+# Corpus local generado por la CLI (SQLite, documentos y capturas)
+/corpus/
+
 # Datos y cachés locales de modelos/LLM; no ignora fixtures del repositorio
 .cache/huggingface/
 .cache/torch/

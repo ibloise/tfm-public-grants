@@ -17,8 +17,11 @@ Fuentes iniciales:
 - Reutilizar una capa HTTP común.
 - Mantener independientes los clientes específicos.
 - Conservar los datos originales de las APIs.
-- No introducir lógica de extracción semántica ni LLMs.
-- No desarrollar todavía base de datos, backend o crawler.
+- No introducir lógica de extracción semántica ni LLMs en esta fase.
+- SQLite local está permitido exclusivamente como índice del corpus documental.
+- No desarrollar todavía un backend de servidor ni crawler.
+- La prioridad es adquisición controlada, integridad documental y reproducibilidad.
+- La CLI delega en servicios reutilizables por una futura interfaz web mínima.
 - No introducir dependencias sin justificación.
 - Documenta en español
 ## Documentación de referencia
@@ -44,3 +47,4 @@ Documentar cualquier ambigüedad de las APIs.
 - Pruebas de integración separadas y opcionales.
 - No ejecutar consultas masivas.
 - No realizar cambios fuera del repositorio.
+- No ejecutar pruebas de integración reales sin encargo explícito.

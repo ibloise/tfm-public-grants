@@ -110,3 +110,55 @@ def test_http_error_propagates(client_factory):
         list(client.iter_calls(max_pages=2))
     with pytest.raises(HTTPError):
         client.get_organs('C')
+
+
+def latest_item(code, received):
+    return {'numeroConvocatoria': str(code), 'fechaRecepcion': received, 'other': code}
+
+
+def latest_page(page, items, *, total_pages=2, total_elements=4, last=None):
+    if last is None:
+        last = page == total_pages - 1
+    return {'content': items, 'number': page, 'pageable': {'pageNumber': page},
+            'pageSize': 2, 'numberOfElements': len(items), 'totalPages': total_pages,
+            'totalElements': total_elements, 'last': last}
+
+
+def test_latest_descending_and_duplicate_across_pages(client_factory):
+    one, two, three = latest_item('1', '2026-10-03'), latest_item('2', '2026-10-02'), latest_item('3', '2026-10-01')
+    pages = [latest_page(0, [one, two]), latest_page(1, [two, three])]
+    client, calls = paged_client(client_factory, pages)
+    assert list(client._iter_latest_calls(max_records=3, page_size=2, max_pages=2)) == [one, two, three]
+    assert [r.url.params['direccion'] for r in calls] == ['desc', 'desc']
+    assert [r.url.params['order'] for r in calls] == ['fechaRecepcion', 'fechaRecepcion']
+
+
+def test_latest_equal_dates_keep_api_order(client_factory):
+    first = latest_item('one', '2026-10-03')
+    second = latest_item('two', '2026-10-03')
+    client, _ = paged_client(client_factory, [latest_page(0, [first, second], total_pages=1, last=True)])
+    assert list(client._iter_latest_calls(max_records=2, page_size=2, max_pages=1)) == [first, second]
+
+
+@pytest.mark.parametrize('items,error', [
+    ([latest_item('1', '2026-10-01'), latest_item('2', '2026-10-02')], 'no monótono'),
+    ([latest_item('1', '2026-10-01'), {'numeroConvocatoria': '2'}], 'ausente'),
+    ([latest_item('1', '2026-10-01'), latest_item('2', 'not-a-date')], 'inválida'),
+])
+def test_latest_rejects_unorderable_records(client_factory, items, error):
+    page = latest_page(0, items, total_pages=1, last=True)
+    client, _ = paged_client(client_factory, [page])
+    with pytest.raises(ValueError, match=error):
+        list(client._iter_latest_calls(max_records=2, page_size=2, max_pages=1))
+
+
+def test_latest_rejects_early_end_and_inconsistent_page_metadata(client_factory):
+    short = latest_page(0, [latest_item('1', '2026-10-03')], total_pages=1, total_elements=1, last=True)
+    client, _ = paged_client(client_factory, [short])
+    with pytest.raises(ValueError, match='devolvió'):
+        list(client._iter_latest_calls(max_records=2, page_size=2, max_pages=1))
+    bad = latest_page(0, [latest_item('1', '2026-10-03'), latest_item('2', '2026-10-02')])
+    bad['numberOfElements'] = 1
+    client, _ = paged_client(client_factory, [bad])
+    with pytest.raises(ValueError, match='numberOfElements'):
+        list(client._iter_latest_calls(max_records=2, page_size=2, max_pages=1))

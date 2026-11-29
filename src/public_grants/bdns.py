@@ -1,5 +1,6 @@
 """Operaciones documentadas en docs/api/bdns/openapi.json."""
 from .http import HTTPClient, RateLimiter
+from datetime import date
 
 ADMINISTRATION_TYPES = frozenset({'C', 'A', 'L', 'O'})
 ORGANS_PATH = "organos"
@@ -69,12 +70,18 @@ class BDNSClient(HTTPClient):
 
     def _iter_latest_calls(self, *, max_records, page_size=DEFAULT_PAGE_SIZE,
                           max_pages=100, vpd=None):
-        """Recorre páginas explícitamente limitadas del endpoint de últimas."""
+        """Recorre páginas acotadas y valida fecha, orden y metadatos de página.
+
+        Exige `fechaRecepcion` ISO válida y orden descendente monotónico. La API
+        no documenta estabilidad entre páginas ni desempate secundario.
+        """
         if type(max_records) is not int or max_records < 0:
             raise ValueError('max_records debe ser entero >= 0')
         if type(max_pages) is not int or max_pages < 0:
             raise ValueError('max_pages debe ser entero >= 0')
-        seen, yielded = set(), 0
+        if type(page_size) is not int or page_size < 1:
+            raise ValueError('page_size debe ser positivo')
+        seen, yielded, previous_date = {}, 0, None
         for page in range(max_pages):
             if yielded >= max_records:
                 return
@@ -82,18 +89,76 @@ class BDNSClient(HTTPClient):
             content = result.get('content') if isinstance(result, dict) else None
             if not isinstance(content, list):
                 raise ValueError('Respuesta de últimas sin content válido')
+            number = result.get('number')
+            pageable = result.get('pageable')
+            if number is not None and (type(number) is not int or number != page):
+                raise ValueError('Número de página de últimas inconsistente')
+            if isinstance(pageable, dict):
+                returned_page = pageable.get('pageNumber', page)
+                if type(returned_page) is not int or returned_page != page:
+                    raise ValueError('pageable.pageNumber de últimas inconsistente')
+            total_pages, total_elements, last = result.get('totalPages'), result.get('totalElements'), result.get('last')
+            if total_pages is not None and (type(total_pages) is not int or total_pages < 0):
+                raise ValueError('totalPages de últimas inválido')
+            if total_elements is not None and (type(total_elements) is not int or total_elements < 0):
+                raise ValueError('totalElements de últimas inválido')
+            if last is not None and type(last) is not bool:
+                raise ValueError('last de últimas inválido')
+            if len(content) > page_size:
+                raise ValueError('Página de últimas mayor que el tamaño solicitado')
+            count = result.get('numberOfElements')
+            if count is not None and (type(count) is not int or count != len(content)):
+                raise ValueError('numberOfElements no coincide con content')
+            if total_pages is not None and last is not None and total_pages > 0 and last != (page >= total_pages - 1):
+                raise ValueError('last y totalPages de últimas se contradicen')
+            if content and total_pages == 0:
+                raise ValueError('Página con contenido y totalPages=0 en últimas')
+            if content and total_elements == 0:
+                raise ValueError('Página con contenido y totalElements=0 en últimas')
+            if total_elements is not None and total_elements < len(content):
+                raise ValueError('totalElements menor que el contenido de página latest')
+            if not content:
+                if last is False or (total_pages is not None and page < total_pages - 1):
+                    raise ValueError('Página vacía antes del final declarado por últimas')
+                raise ValueError(f'BDNS devolvió menos de {max_records} convocatorias latest')
+            page_records = []
             for item in content:
                 if not isinstance(item, dict) or not item.get('numeroConvocatoria'):
                     raise ValueError('Convocatoria sin numeroConvocatoria')
                 code = str(item['numeroConvocatoria'])
-                if code not in seen:
-                    seen.add(code)
-                    yield item
-                    yielded += 1
-                    if yielded >= max_records:
-                        return
-            if result.get('last') is True or not content:
+                raw_date = item.get('fechaRecepcion')
+                if not isinstance(raw_date, str):
+                    raise ValueError(f'fechaRecepcion ausente para {code}')
+                try:
+                    received = date.fromisoformat(raw_date)
+                except ValueError as exc:
+                    raise ValueError(f'fechaRecepcion inválida para {code}: {raw_date!r}') from exc
+                if previous_date is not None and received > previous_date:
+                    raise ValueError('Orden fechaRecepcion ascendente o no monótono en endpoint latest')
+                previous_date = received
+                if code in seen:
+                    if seen[code] != item:
+                        raise ValueError(f'Registro duplicado contradictorio para convocatoria {code}')
+                    continue
+                seen[code] = item
+                page_records.append(item)
+            for item in page_records:
+                if yielded >= max_records:
+                    break
+                yield item
+                yielded += 1
+            if yielded >= max_records:
                 return
+            if last is True or (total_pages is not None and page >= total_pages - 1):
+                raise ValueError(f'BDNS devolvió {yielded} convocatorias; se solicitaron {max_records}')
+            if len(content) < page_size and last is False:
+                raise ValueError('Página latest incompleta marcada como no final')
+            if len(content) < page_size and total_pages is not None and page < total_pages - 1:
+                raise ValueError('Página latest incompleta antes del final declarado')
+            if last is None and total_pages is None and len(content) < page_size:
+                raise ValueError('No hay metadatos para garantizar el final de paginación latest')
+        if yielded < max_records:
+            raise ValueError(f'Límite de páginas alcanzado: {yielded} de {max_records} convocatorias latest')
 
     def get_organs(self, administration, *, vpd=None):
         """Árbol oficial de órganos; devuelve None si el servicio responde 204."""

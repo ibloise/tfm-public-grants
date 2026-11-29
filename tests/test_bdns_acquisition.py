@@ -117,10 +117,13 @@ def test_document_errors_are_recorded_and_continue(setup_client, kind):
     acq.client._client._transport = httpx.MockTransport(handler)
     if kind == "too_large": acq.client.max_download_bytes = 5
     if kind == "wrong_size":
-        # Simulate a server whose body contradicts the reliable declared long.
+        # The undocumented `long` is treated as an advisory consistency check.
         pass
     result = acq.acquire("123")
-    assert result["documents"][0]["status"] == "failed"
+    assert result["documents"][0]["status"] == ("inconsistent" if kind == "wrong_size" else "failed")
+    if kind == "wrong_size":
+        assert result["documents"][0]["path"] is None
+        assert result["documents"][0]["observed_sha256"] == hashlib.sha256(PDF).hexdigest()
     assert result["documents"][1]["status"] == "downloaded"
     assert not list((acq.directory / "objects").glob(".partial-*"))
 
@@ -128,21 +131,74 @@ def test_document_errors_are_recorded_and_continue(setup_client, kind):
 def test_changed_content_creates_new_object_and_capture(setup_client):
     acq, _, detail = setup_client
     first = acq.acquire("123")
-    content = b"%PDF-1.7\nversion 2"
+    content = PDF.replace(b'original', b'modified')
     detail["documentos"] = [dict(detail["documentos"][0], long=len(content))]
     original = acq.client._client._transport
     def handler(request):
         if request.url.path.endswith("/convocatorias/documentos"): return httpx.Response(200, content=content)
         return original.handle_request(request)
     acq.client._client._transport = httpx.MockTransport(handler)
-    second = acq.acquire("123")
+    second = acq.acquire("123", refresh=True)
     assert first["documents"][0]["sha256"] != second["documents"][0]["sha256"]
     assert (acq.directory / first["documents"][0]["path"]).read_bytes() == PDF
+
+
+def test_resume_retries_only_failed_document_without_new_capture(setup_client):
+    acq, calls, _ = setup_client
+    original = acq.client._client._transport
+    failed_once = {'value': True}
+    def handler(request):
+        if request.url.path.endswith('/convocatorias/documentos') and request.url.params['idDocumento'] == '10' and failed_once['value']:
+            return httpx.Response(503)
+        return original.handle_request(request)
+    acq.client._client._transport = httpx.MockTransport(handler)
+    first = acq.acquire('123')
+    assert first['coverage']['technical_status'] == 'partial'
+    verified_path = acq.directory / first['documents'][1]['path']
+    verified_path.write_bytes(b'corrupt local cache')
+    before = len(calls)
+    failed_once['value'] = False
+    resumed = acq.resume_capture('123', first['capture_id'])
+    assert resumed['capture_id'] == first['capture_id']
+    assert resumed['coverage']['technical_status'] == 'completed'
+    assert len(list((acq.directory / 'calls' / '123').glob('*.detail.json'))) == 1
+    assert len(calls) == before + 1  # el reintento descarga el hash compartido y repara el objeto
+    assert verified_path.read_bytes() == PDF
+
+
+def test_resume_recovers_detail_left_before_capture_manifest(setup_client):
+    acq, calls, detail = setup_client
+    folder = acq.directory / 'calls' / '123'
+    folder.mkdir(parents=True)
+    capture_id = '20261129T120000000000+0000'
+    detail_path = folder / f'{capture_id}.detail.json'
+    detail_path.write_text(json.dumps(detail))
+    (folder / f'{capture_id}.state.json').write_text(json.dumps({
+        'version': 1, 'capture_id': capture_id, 'captured_at': '2026-11-29T12:00:00+00:00',
+        'parameters': {'vpd': None, 'download_zip': False}}))
+    before = len(calls)
+    manifest = acq.resume_orphan_detail('123', detail_path)
+    assert manifest['capture_id'] == capture_id
+    assert manifest['coverage']['technical_status'] == 'completed'
+    assert len(calls) == before + 2  # recupera los binarios sin volver a pedir el detalle
+    assert (folder / f'{capture_id}.json').exists()
+    assert not (folder / f'{capture_id}.state.json').exists()
+
+
+def test_size_mismatch_is_not_published_and_partial_file_is_removed(tmp_path):
+    from public_grants.corpus import ObjectSizeMismatch, ObjectStore
+    store = ObjectStore(tmp_path)
+    expected_hash = hashlib.sha256(b'wrong length').hexdigest()
+    with pytest.raises(ObjectSizeMismatch):
+        store.put([b'wrong ', b'length'], expected_size=1)
+    assert not store.path_for(expected_hash).exists()
+    assert not list((tmp_path / 'objects').glob('.partial-*'))
 
 
 def test_zip_is_validated_preserved_and_not_equated(setup_client):
     acq, _, _ = setup_client
     result = acq.acquire("123", vpd="GE", download_zip=True)
+    assert result['parameters'] == {'numConv': '123', 'vpd': 'GE', 'download_zip': True}
     assert result["zip"]["status"] == "downloaded"
     assert len(result["zip"]["entries"]) == 2
     assert result["coverage"]["zip_equivalence"] == "unresolved"

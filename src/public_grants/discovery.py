@@ -45,25 +45,33 @@ class DiscoveryService:
                 raise ValueError('latest debe ser positivo')
             if latest > max_calls:
                 raise ValueError('latest supera max_calls')
-            records = list(client._iter_latest_calls(max_records=latest, max_pages=(latest + 49) // 50, vpd=vpd))
+            records = list(client._iter_latest_calls(max_records=latest,
+                            max_pages=min(100, (latest + 49) // 50 + 1), vpd=vpd))
+            if len(records) != latest:
+                raise ValueError(f'BDNS no permitió seleccionar exactamente {latest} convocatorias')
             params = {'latest': latest, 'date_field': 'received', 'vpd': vpd,
                       'max_calls': max_calls}
             limits.append('BDNS ordena por fechaRecepcion; no equivale a publicación o apertura.')
             limits.append('La API no ofrece una instantánea entre páginas; puede haber cambios durante el recorrido.')
+            limits.append('Los empates conservan el orden de respuesta; el OpenAPI no declara un desempate secundario.')
         else:
             ids = list(dict.fromkeys(str(item) for item in identifiers))
             if not ids or len(ids) > max_calls:
                 raise ValueError('La selección explícita debe contener entre 1 y max_calls identificadores')
             records = [{'numeroConvocatoria': item} for item in ids]
-            params = {'identifiers': ids, 'max_calls': max_calls}
+            params = {'identifiers': ids, 'max_calls': max_calls, 'vpd': vpd}
         selected = []
         for i, item in enumerate(records, start=1):
             raw_date = item.get('fechaRecepcion')
             try:
-                parsed = date.fromisoformat(raw_date[:10]).isoformat() if isinstance(raw_date, str) else None
+                parsed = date.fromisoformat(raw_date).isoformat() if isinstance(raw_date, str) else None
                 date_status = 'resolved' if parsed else 'missing'
             except ValueError:
                 parsed, date_status = None, 'invalid'
+            if latest is not None and date_status != 'resolved':
+                raise ValueError(f'fechaRecepcion {date_status} en selección latest para {item.get("numeroConvocatoria")}')
+            if latest is not None and i > 1 and parsed > selected[-1]['selection_date']:
+                raise ValueError('Las fechas fechaRecepcion de latest no están en orden descendente')
             selected.append({'source_id': str(item['numeroConvocatoria']), 'selection_date': parsed,
                              'date_status': date_status, 'order': i, 'record': item})
         return DiscoveryPlan(source, params, selected, datetime.now(timezone.utc).isoformat(), limits,
@@ -72,6 +80,9 @@ class DiscoveryService:
     @staticmethod
     def load_plan(path):
         data = json.loads(Path(path).read_text(encoding='utf-8'))
-        if data.get('source') not in {'bdns', 'sedia'} or not isinstance(data.get('selected'), list):
+        selected = data.get('selected') if isinstance(data, dict) else None
+        if (not isinstance(data, dict) or data.get('source') not in {'bdns', 'sedia'} or not isinstance(selected, list)
+                or not selected or any(not isinstance(item, dict) or not item.get('source_id') for item in selected)
+                or len({str(item['source_id']) for item in selected}) != len(selected)):
             raise ValueError('Plan inválido')
         return DiscoveryPlan(**data)
