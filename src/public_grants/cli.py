@@ -9,7 +9,7 @@ from .services import AcquisitionService
 from .corpus import CorpusIndex
 from .processing import DocumentProcessingService
 from .sedia_reconciliation import reconcile_sedia
-from .rag import RAGIndex, build_catalog
+from .rag import ChunkingConfig, RAGChunkService, RAGIndex, build_catalog
 
 
 def main(argv=None):
@@ -58,6 +58,18 @@ def main(argv=None):
                            help='descarta los datos derivados del índice RAG y lo reconstruye')
     rag_status = rag_commands.add_parser('status', help='muestra el estado del catálogo RAG')
     rag_status.add_argument('--directory', default='corpus')
+    rag_chunk = rag_commands.add_parser('chunk', help='genera chunks estructurales de documentos catalogados')
+    rag_chunk.add_argument('--directory', default='corpus')
+    rag_chunk.add_argument('--source', choices=['bdns', 'sedia'])
+    rag_chunk.add_argument('--id', dest='identifiers', action='append')
+    rag_chunk.add_argument('--target-tokens', type=int, default=400)
+    rag_chunk.add_argument('--max-tokens', type=int, default=800)
+    rag_chunk.add_argument('--overlap-tokens', type=int, default=50)
+    rag_inspect = rag_commands.add_parser('inspect', help='muestra chunks y procedencia en JSON')
+    rag_inspect.add_argument('--directory', default='corpus')
+    rag_inspect.add_argument('--source', choices=['bdns', 'sedia'])
+    rag_inspect.add_argument('--id', dest='identifiers', action='append')
+    rag_inspect.add_argument('--limit', type=int, default=20)
     args = parser.parse_args(argv)
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
@@ -97,6 +109,20 @@ def main(argv=None):
             result = build_catalog(args.directory, source=args.source,
                                    identifiers=args.identifiers, capture_id=args.capture_id,
                                    rebuild=args.rebuild)
+        elif args.rag_command == 'chunk':
+            if args.target_tokens < 1 or args.max_tokens < args.target_tokens:
+                parser.error('se requiere 1 <= --target-tokens <= --max-tokens')
+            try:
+                config = ChunkingConfig(args.target_tokens, args.max_tokens, args.overlap_tokens)
+            except ValueError as exc:
+                parser.error(str(exc))
+            result = RAGChunkService(args.directory, config=config).build(
+                source=args.source, identifiers=args.identifiers)
+        elif args.rag_command == 'inspect':
+            if args.limit < 1:
+                parser.error('--limit debe ser mayor que cero')
+            result = RAGChunkService(args.directory).inspect(source=args.source,
+                identifiers=args.identifiers, limit=args.limit)
         else:
             result = RAGIndex(args.directory).status()
         print(json.dumps(result, ensure_ascii=False, indent=2))

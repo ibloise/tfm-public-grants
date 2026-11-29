@@ -53,6 +53,10 @@ class Chunk:
     page_start: int | None = None
     page_end: int | None = None
     chunking_version: str = ''
+    representation_type: str = ''
+    representation_sha256: str = ''
+    token_estimate: int = 0
+    context_text: str = ''
 
 
 @dataclass(frozen=True)
