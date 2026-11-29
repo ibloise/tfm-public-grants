@@ -51,6 +51,18 @@ no es una operación HTTP independiente. Para la respuesta íntegra usar get_cal
 `download_document`: idDocumento entero obligatorio; devuelve bytes.
 `download_documents`: id cadena (número de convocatoria según la descripción)
 y vpd obligatorios; devuelve bytes ZIP. No confundir con el id interno del detalle.
+`download_call_pdf`: `/convocatorias/pdf`, con id entero y vpd obligatorios;
+devuelve bytes `application/pdf`. El `id` es el identificador interno del
+detalle (`ConvocatoriaDetalle.id`), no `numeroConvocatoria` ni `idDocumento`.
+El OpenAPI lo especifica, pero no consta verificación real de ese endpoint.
+
+El ZIP y la ficha se solicitan explícitamente y se indexan como recursos
+distintos (`convocatoria_zip` y `convocatoria_ficha_pdf`). El ZIP conserva su
+objeto íntegro y registra hashes SHA-256 de sus entradas. Solo declara una
+coincidencia con un adjunto si el hash de bytes coincide exactamente; no usa
+nombres para inferirla. No se extraen sus miembros como documentos separados.
+La ficha PDF puede procesarse después con Docling; compartir su hash con otro
+PDF permite reutilizar la caché por contenido.
 
 El campo `long` de cada documento se declara como entero, sin descripción de su
 semántica en el OpenAPI. La adquisición lo compara como comprobación prudencial;

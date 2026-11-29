@@ -24,6 +24,8 @@ def main(argv=None):
         cmd.add_argument('--dry-run', action='store_true')
         if name == 'acquire':
             cmd.add_argument('--zip', action='store_true', help='solicita además el ZIP BDNS; requiere VPD')
+            cmd.add_argument('--ficha-pdf', action='store_true',
+                             help='solicita la ficha PDF BDNS; requiere VPD')
             cmd.add_argument('--plan', help='plan previamente guardado; obligatorio para --resume')
             mode = cmd.add_mutually_exclusive_group()
             mode.add_argument('--resume', action='store_true', help='reanuda una ejecución incompleta del mismo plan')
@@ -38,6 +40,9 @@ def main(argv=None):
     inspect = corpus.add_parser('inspect'); inspect.add_argument('identifier'); inspect.add_argument('--source', choices=['bdns','sedia'], default='bdns'); inspect.add_argument('--directory', default='corpus')
     exp = corpus.add_parser('export'); exp.add_argument('--directory', default='corpus'); exp.add_argument('--output', required=True); exp.add_argument('--portable', action='store_true', help='copia también los objetos verificados')
     args = parser.parse_args(argv)
+    if (args.command == 'acquire' and (args.zip or args.ficha_pdf) and not args.plan
+            and (not isinstance(args.vpd, str) or not args.vpd.strip())):
+        parser.error('--zip y --ficha-pdf requieren --vpd cuando no se usa un plan')
     if args.command == 'process':
         outcome = DocumentProcessingService(args.directory).process(
             args.source, args.identifiers, capture_id=args.capture_id)
@@ -60,8 +65,10 @@ def main(argv=None):
         if plan.source != args.source:
             parser.error('--source no coincide con la fuente del plan')
         planned_vpd = plan.parameters.get('vpd')
-        if args.vpd and args.vpd != planned_vpd:
+        if args.vpd and planned_vpd not in (None, '') and args.vpd != planned_vpd:
             parser.error('--vpd no coincide con el parámetro conservado en el plan')
+        if args.vpd and planned_vpd in (None, ''):
+            plan.parameters['vpd'] = args.vpd
     else:
         if args.command == 'acquire' and args.resume:
             parser.error('--resume requiere un plan guardado con --plan; no repite el descubrimiento')
@@ -70,15 +77,18 @@ def main(argv=None):
         with BDNSClient() as client:
             plan = DiscoveryService({'bdns': client}).discover(args.source, latest=args.latest,
                     identifiers=args.identifiers, max_calls=args.max_calls, vpd=args.vpd)
-    if args.command == 'acquire' and args.zip and not plan.parameters.get('vpd'):
-        parser.error('--zip requiere --vpd o un plan que conserve vpd')
+    required_vpd = plan.parameters.get('vpd')
+    if (args.command == 'acquire' and (args.zip or args.ficha_pdf)
+            and (not isinstance(required_vpd, str) or not required_vpd.strip())):
+        parser.error('--zip y --ficha-pdf requieren --vpd o un plan que conserve vpd')
     if args.plan_out:
         plan.save(args.plan_out)
     print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
     if args.command == 'acquire' and not args.dry_run:
         with BDNSClient() as client:
             outcome = AcquisitionService({'bdns': client}, args.directory).acquire_plan(
-                plan, mode='resume' if args.resume else 'refresh', download_zip=args.zip)
+                plan, mode='resume' if args.resume else 'refresh', download_zip=args.zip,
+                download_ficha_pdf=args.ficha_pdf)
         print(json.dumps({'run_id': outcome['run_id'], 'status': outcome['status'],
                           'mode': outcome['mode'], 'resumed': outcome['resumed']}, ensure_ascii=False))
     return 0

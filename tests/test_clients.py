@@ -8,7 +8,7 @@ def test_bdns():
     requests = []
     def handle(request):
         requests.append(request)
-        if request.url.path.endswith(('/zip', '/documentos')):
+        if request.url.path.endswith(('/zip', '/documentos', '/pdf')):
             return httpx.Response(200, content=b'original')
         return httpx.Response(200, json={'documentos': [{'id': 1}], 'extra': None})
     with BDNSClient(transport=httpx.MockTransport(handle)) as client:
@@ -19,6 +19,11 @@ def test_bdns():
         assert client.download_document(1) == b'original'
         assert client.download_documents('123', vpd='GE') == b'original'
         assert dict(requests[-1].url.params) == {'id': '123', 'vpd': 'GE'}
+        assert client.download_call_pdf(123, vpd='GE') == b'original'
+        assert requests[-1].url.path.endswith('/convocatorias/pdf')
+        assert dict(requests[-1].url.params) == {'id': '123', 'vpd': 'GE'}
+        with pytest.raises(ValueError):
+            client.download_call_pdf(123, vpd=None)
         with pytest.raises(ValueError):
             client.search_calls(inventado=True)
 

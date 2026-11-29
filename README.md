@@ -30,6 +30,19 @@ public-grants acquire --source bdns --plan planes/bdns-ultimas.json \
   --refresh --directory corpus
 ```
 
+Los recursos complementarios BDNS son explícitos y requieren que el plan
+conserve `vpd`:
+
+```sh
+public-grants acquire --source bdns --plan bdns-pilot.json \
+  --vpd GE --zip --ficha-pdf --directory corpus
+```
+
+`--zip` usa `/convocatorias/zip` con el código BDNS (`id`) y `vpd`.
+`--ficha-pdf` usa `/convocatorias/pdf` con el `id` numérico interno del detalle
+y `vpd`. Ambos ficheros son recursos separados de los documentos individuales;
+ninguno resuelve por sí solo las referencias normativas externas.
+
 También se aceptan identificadores explícitos, sin búsqueda masiva:
 
 ```sh
@@ -73,6 +86,31 @@ externas quedan registrados como referencias pendientes/no verificadas y no se
 descargan automáticamente. Una adquisición técnica puede estar `completed`
 mientras la cobertura siga `unverified`.
 
+### Vistas SQL de trazabilidad
+
+El índice crea vistas de solo lectura al inicializarse. `v_corpus_call_summary`
+resume capturas y observaciones por identificador de convocatoria;
+`v_corpus_document_trace` relaciona convocatoria, captura, referencia,
+documento y contenido; `v_corpus_content_reuse` permite encontrar hashes
+compartidos entre convocatorias.
+
+```sql
+SELECT source, source_id, latest_capture_id, document_count
+FROM v_corpus_call_summary;
+
+SELECT source_id, capture_id, document_id, reference, relation,
+       document_status, sha256, path
+FROM v_corpus_document_trace
+WHERE source = 'bdns' AND source_id = '945390';
+
+SELECT sha256, related_call_count, related_reference_count, path
+FROM v_corpus_content_reuse
+WHERE related_call_count > 1;
+```
+
+Las vistas se pueden consultar con cualquier cliente SQLite y no cambian las
+tablas ni los estados de adquisición.
+
 `--refresh` es el modo predeterminado: consulta de nuevo el detalle, crea una
 captura y vuelve a descargar los documentos para detectar cambios; el almacén
 deduplica los bytes iguales. `--resume` requiere `--plan` y reabre una ejecución
@@ -111,6 +149,11 @@ original. Las representaciones de API y del documento oficial se mantienen
 como procedencias distintas; no se resuelven contradicciones. La conversión
 puede requerir modelos locales y recursos de Docling según el formato y el
 entorno.
+
+La cobertura de recursos BDNS se registra separada de la cobertura normativa.
+Referencias de bases reguladoras y anuncios permanecen pendientes y sin
+resolución automática. Consulte los [TODOs de recuperación externa y cobertura
+normativa](docs/development/recuperacion-bdns-pendiente.md).
 
 La exportación predeterminada contiene metadatos, comprueba hashes y tamaños e
 incluye errores de integridad; sus paths son relativos a la raíz del corpus.

@@ -19,13 +19,15 @@ def setup_client(monkeypatch, tmp_path):
     from public_grants.http import RateLimiter
     monkeypatch.setattr(bdns, "_SHARED_LIMITER", RateLimiter(2, clock=lambda: 0, sleep=lambda _: None))
     calls = []
-    detail = {"codigoBDNS": "123", "documentos": [{"id": 10, "nombreFic": "misma.pdf", "descripcion": "uno", "long": len(PDF), "datMod": "x"}, {"id": 11, "nombreFic": "misma.pdf", "descripcion": "dos", "long": len(PDF), "datPublicacion": "y"}], "anuncios": [{"numAnuncio": 7, "url": "https://example.test/extracto"}], "descripcionBasesReguladoras": "Orden X", "urlBasesReguladoras": "https://example.test/bases"}
+    detail = {"id": 123, "codigoBDNS": "123", "documentos": [{"id": 10, "nombreFic": "misma.pdf", "descripcion": "uno", "long": len(PDF), "datMod": "x"}, {"id": 11, "nombreFic": "misma.pdf", "descripcion": "dos", "long": len(PDF), "datPublicacion": "y"}], "anuncios": [{"numAnuncio": 7, "url": "https://example.test/extracto"}], "descripcionBasesReguladoras": "Orden X", "urlBasesReguladoras": "https://example.test/bases"}
     def handle(request):
         calls.append(request)
         if request.url.path.endswith("/convocatorias"):
             return httpx.Response(200, json=detail)
         if request.url.path.endswith("/zip"):
             return httpx.Response(200, content=make_zip())
+        if request.url.path.endswith('/pdf'):
+            return httpx.Response(200, content=PDF, headers={'Content-Type': 'application/pdf'})
         if request.url.path.endswith("/documentos"):
             return httpx.Response(200, content=PDF)
         return httpx.Response(404)
@@ -36,7 +38,7 @@ def setup_client(monkeypatch, tmp_path):
 
 def make_zip(names=("uno.pdf", "dos.pdf")):
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as z:
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_STORED) as z:
         for name in names: z.writestr(name, PDF)
     return buf.getvalue()
 
@@ -195,14 +197,18 @@ def test_size_mismatch_is_not_published_and_partial_file_is_removed(tmp_path):
     assert not list((tmp_path / 'objects').glob('.partial-*'))
 
 
-def test_zip_is_validated_preserved_and_not_equated(setup_client):
+def test_zip_is_validated_preserved_and_compared_by_hash(setup_client):
     acq, _, _ = setup_client
     result = acq.acquire("123", vpd="GE", download_zip=True)
-    assert result['parameters'] == {'numConv': '123', 'vpd': 'GE', 'download_zip': True}
+    assert result['parameters'] == {'numConv': '123', 'vpd': 'GE', 'download_zip': True,
+                                   'download_ficha_pdf': False}
     assert result["zip"]["status"] == "downloaded"
     assert len(result["zip"]["entries"]) == 2
-    assert result["coverage"]["zip_equivalence"] == "unresolved"
-    assert result["zip"]["matching_declared_documents"] is None
+    assert all(item['equivalence']['status'] == 'exact_match' for item in result['zip']['entries'])
+    assert result["coverage"]["zip_equivalence"] == "checked_exact_hash"
+    assert result["zip"]["matching_declared_documents"]
+    zip_path = acq.directory / result['zip']['path']
+    assert hashlib.sha256(zip_path.read_bytes()).hexdigest() == result['zip']['sha256']
 
 
 def test_zip_rejects_traversal(setup_client):
@@ -213,6 +219,63 @@ def test_zip_rejects_traversal(setup_client):
     result = acq.acquire("123", vpd="GE", download_zip=True)
     assert result["zip"]["status"] == "failed"
     assert "sospechosa" in result["zip"]["error"]
+
+
+def test_zip_records_unmatched_hash_without_using_names(setup_client):
+    acq, _, _ = setup_client
+    new_bytes = b'%PDF-1.7\ncontenido distinto\n'
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_STORED) as archive:
+        archive.writestr('misma.pdf', new_bytes)
+    original = acq.client._client._transport
+    acq.client._client._transport = httpx.MockTransport(
+        lambda request: httpx.Response(200, content=buffer.getvalue())
+        if request.url.path.endswith('/zip') else original.handle_request(request))
+    result = acq.acquire('123', vpd='GE', download_zip=True)
+    entry = result['zip']['entries'][0]
+    assert entry['name'] == 'misma.pdf'
+    assert entry['equivalence']['status'] == 'no_exact_match_found'
+    assert result['zip']['equivalence']['unmatched_entry_count'] == 1
+
+
+def test_zip_reports_crc_failure_and_keeps_other_documents(setup_client):
+    acq, _, _ = setup_client
+    corrupted = bytearray(make_zip(('one.pdf',)))
+    offset = corrupted.find(PDF)
+    assert offset >= 0
+    corrupted[offset] ^= 1
+    original = acq.client._client._transport
+    acq.client._client._transport = httpx.MockTransport(
+        lambda request: httpx.Response(200, content=bytes(corrupted))
+        if request.url.path.endswith('/zip') else original.handle_request(request))
+    result = acq.acquire('123', vpd='GE', download_zip=True)
+    assert result['zip']['status'] == 'failed'
+    assert 'CRC ZIP incorrecto' in result['zip']['error']
+    assert result['zip']['entries'][0]['name'] == 'one.pdf'
+    assert result['zip']['entries'][0]['sha256'] is None
+    assert all(doc['status'] == 'downloaded' for doc in result['documents'])
+    assert result['zip']['sha256']
+
+
+def test_ficha_pdf_uses_internal_detail_id_and_is_stored(setup_client):
+    acq, calls, _ = setup_client
+    result = acq.acquire('123', vpd='GE', download_ficha_pdf=True)
+    assert result['ficha_pdf']['status'] == 'downloaded'
+    assert result['ficha_pdf']['resource_type'] == 'convocatoria_ficha_pdf'
+    assert result['ficha_pdf']['origin']['parameters'] == {'id': 123, 'vpd': 'GE'}
+    assert result['ficha_pdf']['sha256'] == hashlib.sha256(PDF).hexdigest()
+    assert (acq.directory / result['ficha_pdf']['path']).read_bytes() == PDF
+    request = next(call for call in calls if call.url.path.endswith('/pdf'))
+    assert dict(request.url.params) == {'id': '123', 'vpd': 'GE'}
+
+
+def test_missing_vpd_records_unavailable_without_calling_optional_endpoints(setup_client):
+    acq, calls, _ = setup_client
+    result = acq.acquire('123', download_zip=True, download_ficha_pdf=True)
+    assert result['zip']['status'] == 'unavailable'
+    assert result['ficha_pdf']['status'] == 'unavailable'
+    assert result['coverage']['technical_status'] == 'partial'
+    assert not any(call.url.path.endswith(('/zip', '/pdf')) for call in calls)
 
 
 def test_sha256_and_size_are_real(setup_client):

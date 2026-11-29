@@ -153,12 +153,13 @@
       "response": [
         "application/pdf"
       ],
-      "implementation": "documented",
-      "client_method": null,
-      "verification": "specification_only",
+      "implementation": "implemented",
+      "client_method": "download_call_pdf",
+      "verification": "unit",
       "live_verified": false,
       "limitations": [
-        "URL base ausente en OpenAPI; no verificado en servicio real."
+        "Endpoint documentado pero no verificado en servicio real.",
+        "id es el identificador interno numérico del detalle, no numeroConvocatoria."
       ],
       "required_parameters": [
         "id",

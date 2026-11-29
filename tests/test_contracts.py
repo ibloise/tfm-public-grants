@@ -54,6 +54,7 @@ BDNS_CALLS = {
     'get_documents': (('406718',), {}),
     'download_document': ((36605,), {}),
     'download_documents': (('406718',), {'vpd': 'GE'}),
+    'download_call_pdf': ((608268,), {'vpd': 'GE'}),
 }
 
 
@@ -62,6 +63,8 @@ def test_bdns_methods_send_documented_parameters(operation):
     requests = []
     def handle(request):
         requests.append(request)
+        if request.url.path.endswith('/pdf'):
+            return httpx.Response(200, content=b'%PDF-1.4 mock')
         return httpx.Response(200, json={'documentos': [], 'content': []})
     with BDNSClient(transport=httpx.MockTransport(handle)) as client:
         args, kwargs = BDNS_CALLS[operation['client_method']]

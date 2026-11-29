@@ -226,7 +226,8 @@ def test_same_partial_plan_resumes_execution_and_keeps_capture_history(tmp_path,
     assert first['run_id'] == second['run_id']
     assert service.index.status()['captures'] == 1
     assert Acquirer.calls == 1
-    assert Acquirer.options == [{'vpd': 'GE', 'download_zip': False, 'refresh': True}]
+    assert Acquirer.options == [{'vpd': 'GE', 'download_zip': False,
+                                 'download_ficha_pdf': False, 'refresh': True}]
 
 
 def test_refresh_creates_new_run_and_external_reference_does_not_make_technical_partial(tmp_path, monkeypatch):
@@ -265,3 +266,4 @@ def test_plan_identity_ignores_generated_at_but_includes_parameters_and_order():
     e = {**b, 'selected': [{'source_id': '1', 'order': 2}]}
     assert CorpusIndex.plan_identity(a) != CorpusIndex.plan_identity(e)
     assert CorpusIndex.plan_identity(a, acquisition={'download_zip': False}) != CorpusIndex.plan_identity(a, acquisition={'download_zip': True})
+    assert CorpusIndex.plan_identity(a, acquisition={'download_ficha_pdf': False}) != CorpusIndex.plan_identity(a, acquisition={'download_ficha_pdf': True})

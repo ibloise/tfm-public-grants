@@ -14,6 +14,7 @@ SEARCH_PATH = "convocatorias/busqueda"
 CALL_PATH = "convocatorias"
 DOCUMENT_PATH = "convocatorias/documentos"
 DOCUMENTS_ZIP_PATH = "convocatorias/zip"
+CALL_PDF_PATH = "convocatorias/pdf"
 LATEST_PATH = "convocatorias/ultimas"
 
 SEARCH_FILTERS = frozenset({
@@ -251,9 +252,21 @@ class BDNSClient(HTTPClient):
         return self.get_call(number, vpd=vpd)['documentos']
 
     def download_document(self, document_id):
+        if type(document_id) is not int:
+            raise ValueError('idDocumento debe ser entero según el OpenAPI')
         return self.get_bytes(DOCUMENT_PATH,
                               params={'idDocumento': document_id})
 
     def download_documents(self, number, *, vpd):
         """ZIP; id corresponde al número de convocatoria según OpenAPI."""
+        if not isinstance(vpd, str) or not vpd.strip():
+            raise ValueError('vpd es obligatorio para descargar el ZIP BDNS')
         return self.get_bytes(DOCUMENTS_ZIP_PATH, params={'id': str(number), 'vpd': vpd})
+
+    def download_call_pdf(self, call_id, *, vpd):
+        """Ficha PDF; ``id`` es el identificador numérico interno del detalle."""
+        if type(call_id) is not int:
+            raise ValueError('id de convocatoria debe ser entero según el OpenAPI')
+        if not isinstance(vpd, str) or not vpd.strip():
+            raise ValueError('vpd es obligatorio para descargar la ficha PDF BDNS')
+        return self.get_bytes(CALL_PDF_PATH, params={'id': call_id, 'vpd': vpd})

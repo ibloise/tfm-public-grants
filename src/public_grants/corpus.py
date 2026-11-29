@@ -94,6 +94,7 @@ class CorpusIndex:
                 db.execute(f'PRAGMA user_version={self.SCHEMA_VERSION}')
             elif version != self.SCHEMA_VERSION:
                 raise RuntimeError(f'Versión SQLite no soportada: {version}')
+            self._create_views(db)
 
     @staticmethod
     def _has_table(db, name):
@@ -127,6 +128,64 @@ class CorpusIndex:
             'CREATE INDEX IF NOT EXISTS idx_observations_status ON document_observations(status)',
             'CREATE INDEX IF NOT EXISTS idx_relations_call ON relations(source,source_id)',
             'CREATE INDEX IF NOT EXISTS idx_runs_identity ON runs(source,plan_identity,status)',
+        ]
+        for statement in statements:
+            db.execute(statement)
+
+    @staticmethod
+    def _create_views(db):
+        """Vistas de lectura para recorrer convocatorias, documentos y contenidos."""
+        for name in ('v_corpus_content_reuse', 'v_corpus_document_trace', 'v_corpus_call_summary'):
+            db.execute(f'DROP VIEW IF EXISTS {name}')
+        statements = [
+            '''CREATE VIEW v_corpus_call_summary AS
+            SELECT c.source, c.source_id, c.acquisition_status,
+                (SELECT cap.id FROM captures cap WHERE cap.source=c.source AND cap.source_id=c.source_id
+                 ORDER BY cap.captured_at DESC, cap.id DESC LIMIT 1) AS latest_capture_id,
+                (SELECT cap.captured_at FROM captures cap WHERE cap.source=c.source AND cap.source_id=c.source_id
+                 ORDER BY cap.captured_at DESC, cap.id DESC LIMIT 1) AS latest_captured_at,
+                COUNT(DISTINCT cap.id) AS capture_count,
+                COUNT(DISTINCT r.document_id) AS document_count,
+                COUNT(DISTINCT CASE WHEN o.status='downloaded' THEN o.id END) AS downloaded_observation_count,
+                COUNT(DISTINCT CASE WHEN o.status='reused' THEN o.id END) AS reused_observation_count,
+                COUNT(DISTINCT CASE WHEN o.status='pending' THEN o.id END) AS pending_observation_count,
+                COUNT(DISTINCT CASE WHEN o.status IN ('failed','inconsistent') THEN o.id END) AS failed_observation_count
+            FROM calls c
+            LEFT JOIN captures cap ON cap.source=c.source AND cap.source_id=c.source_id
+            LEFT JOIN relations r ON r.source=c.source AND r.source_id=c.source_id AND r.capture_id=cap.id
+            LEFT JOIN document_observations o ON o.document_id=r.document_id AND o.capture_id=cap.id
+            GROUP BY c.source,c.source_id,c.acquisition_status''',
+            '''CREATE VIEW v_corpus_document_trace AS
+            SELECT r.source, r.source_id, c.acquisition_status, r.capture_id, cap.captured_at,
+                cap.status AS capture_status, d.id AS document_id, d.reference, d.is_external,
+                r.relation, COALESCE(o.status,'unobserved') AS document_status,
+                o.sha256, o.observed_sha256, COALESCE(o.size_bytes, content.size_bytes) AS size_bytes,
+                COALESCE(o.path, content.path) AS path, content.verified AS content_verified,
+                o.error, d.metadata_json AS document_metadata_json,
+                o.metadata_json AS observation_metadata_json
+            FROM relations r
+            JOIN calls c ON c.source=r.source AND c.source_id=r.source_id
+            JOIN captures cap ON cap.id=r.capture_id
+            JOIN documents d ON d.id=r.document_id
+            LEFT JOIN document_observations o ON o.document_id=d.id AND o.capture_id=r.capture_id
+            LEFT JOIN contents content ON content.sha256=o.sha256''',
+            '''CREATE VIEW v_corpus_content_reuse AS
+            WITH linked AS (
+                SELECT t.*, content.sha256 AS content_sha256, content.size_bytes AS content_size_bytes,
+                    content.path AS content_path, content.verified AS content_verified
+                FROM v_corpus_document_trace t
+                JOIN contents content ON content.sha256=t.sha256
+                WHERE t.sha256 IS NOT NULL
+            ), reuse_counts AS (
+                SELECT content_sha256,
+                    COUNT(DISTINCT source || '|' || source_id) AS related_call_count,
+                    COUNT(DISTINCT source || '|' || reference) AS related_reference_count,
+                    COUNT(DISTINCT capture_id) AS observation_capture_count
+                FROM linked GROUP BY content_sha256
+            )
+            SELECT linked.*, reuse_counts.related_call_count,
+                reuse_counts.related_reference_count, reuse_counts.observation_capture_count
+            FROM linked JOIN reuse_counts USING(content_sha256)''',
         ]
         for statement in statements:
             db.execute(statement)
@@ -289,18 +348,23 @@ class CorpusIndex:
                        (source, str(source_id), status))
 
     def capture_resources_valid(self, capture_id):
-        """Comprueba documentos descargables de una captura y marca corrupción."""
+        """Comprueba recursos binarios solicitados sin alterar recursos omitidos."""
         store = ObjectStore(self.root)
         valid = True
         with self.connect() as db:
             rows = db.execute('''SELECT o.id,o.status,o.sha256,o.size_bytes,d.source,d.reference
                 FROM document_observations o JOIN documents d ON d.id=o.document_id
                 JOIN relations r ON r.document_id=d.id AND r.capture_id=o.capture_id
-                WHERE o.capture_id=? AND r.relation IN ('convocatoria_documento','convocatoria_zip') ''', (capture_id,)).fetchall()
+                WHERE o.capture_id=? AND r.relation IN
+                    ('convocatoria_documento','convocatoria_zip','convocatoria_ficha_pdf') ''',
+                (capture_id,)).fetchall()
             for row in rows:
-                if row['status'] not in {'downloaded', 'reused'} or not store.verify(row['sha256'], row['size_bytes']):
+                if row['status'] in {'not_requested', 'not_applicable', 'unavailable'}:
+                    continue
+                object_valid = bool(row['sha256']) and store.verify(row['sha256'], row['size_bytes'])
+                if row['status'] not in {'downloaded', 'reused'} or not object_valid:
                     valid = False
-                    if row['sha256']:
+                    if row['sha256'] and not object_valid:
                         db.execute('UPDATE contents SET verified=0 WHERE sha256=?', (row['sha256'],))
                         db.execute('UPDATE document_observations SET status=?,observed_sha256=?,sha256=NULL,error=? WHERE id=?',
                                    ('failed', row['sha256'], 'Objeto local ausente o corrupto; requiere reanudación.', row['id']))
