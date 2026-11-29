@@ -2,7 +2,7 @@
 
 Prototipo académico para descubrir convocatorias con selección explícita y
 construir corpus documentales locales reproducibles. El único paquete Python
-principal es `public_grants`. No incluye extracción de texto, LLM, agentes,
+principal es `public_grants`. No incluye extracción semántica, LLM, agentes,
 embeddings, backend ni interfaz gráfica.
 
 ## Instalación y pruebas
@@ -88,6 +88,26 @@ public-grants corpus inspect 406718 --source bdns --directory corpus
 public-grants corpus export --directory corpus --output corpus-manifest.json
 public-grants corpus export --directory corpus --output portable-manifest.json --portable
 ```
+
+### Procesamiento documental explícito
+
+El procesamiento es posterior e independiente de la adquisición. No realiza
+peticiones HTTP ni cambia los estados de captura. Genera `derived/<fuente>/<id>/<captura>/`
+con una vista JSON que elimina etiquetas HTML de cadenas, un manifiesto de
+procedencia y, para PDF y DOCX descargados y verificados, JSON estructurado y
+Markdown de Docling. Instale el extra solo si va a convertir documentos:
+
+```sh
+python -m pip install -e '.[documents]'
+public-grants process --source bdns --id 406718 --directory corpus
+```
+
+El JSON original de cada captura y los binarios se conservan sin cambios. El
+manifiesto vincula las salidas derivadas a la captura y al SHA-256 del objeto
+original. Las representaciones de API y del documento oficial se mantienen
+como procedencias distintas; no se resuelven contradicciones. La conversión
+puede requerir modelos locales y recursos de Docling según el formato y el
+entorno.
 
 La exportación predeterminada contiene metadatos, comprueba hashes y tamaños e
 incluye errores de integridad; sus paths son relativos a la raíz del corpus.

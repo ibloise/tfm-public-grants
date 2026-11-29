@@ -6,6 +6,7 @@ from .bdns import BDNSClient
 from .discovery import DiscoveryService
 from .services import AcquisitionService
 from .corpus import CorpusIndex
+from .processing import DocumentProcessingService
 
 
 def main(argv=None):
@@ -27,11 +28,21 @@ def main(argv=None):
             mode = cmd.add_mutually_exclusive_group()
             mode.add_argument('--resume', action='store_true', help='reanuda una ejecución incompleta del mismo plan')
             mode.add_argument('--refresh', action='store_true', help='consulta de nuevo la fuente y crea otra captura')
+    process = sub.add_parser('process', help='genera representaciones derivadas de capturas locales')
+    process.add_argument('--source', choices=['bdns', 'sedia'], required=True)
+    process.add_argument('--id', dest='identifiers', action='append', required=True)
+    process.add_argument('--capture-id', help='procesa una captura concreta; por defecto usa la más reciente')
+    process.add_argument('--directory', default='corpus')
     corpus = sub.add_parser('corpus').add_subparsers(dest='corpus_command', required=True)
     status = corpus.add_parser('status'); status.add_argument('--directory', default='corpus'); status.add_argument('--pending', action='store_true')
     inspect = corpus.add_parser('inspect'); inspect.add_argument('identifier'); inspect.add_argument('--source', choices=['bdns','sedia'], default='bdns'); inspect.add_argument('--directory', default='corpus')
     exp = corpus.add_parser('export'); exp.add_argument('--directory', default='corpus'); exp.add_argument('--output', required=True); exp.add_argument('--portable', action='store_true', help='copia también los objetos verificados')
     args = parser.parse_args(argv)
+    if args.command == 'process':
+        outcome = DocumentProcessingService(args.directory).process(
+            args.source, args.identifiers, capture_id=args.capture_id)
+        print(json.dumps(outcome, ensure_ascii=False, indent=2))
+        return 0 if outcome['status'] == 'completed' else 1
     if args.command == 'corpus':
         index = CorpusIndex(args.directory)
         if args.corpus_command == 'status':
