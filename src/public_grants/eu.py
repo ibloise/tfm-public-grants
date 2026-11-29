@@ -80,6 +80,48 @@ class EUClient(HTTPClient):
                                   query={'term': {'identifier': identifier}},
                                   language=language, **kwargs)
 
+    def search_topic_by_identifier_all_pages(self, identifier, *, page_size=10, max_pages=5):
+        """Recupera páginas acotadas; las capturas originales quedan separadas."""
+        _positive_integer(page_size, 'page_size')
+        _positive_integer(max_pages, 'max_pages')
+        if max_pages > 20:
+            raise ValueError('max_pages no puede superar 20')
+        pages, results, variant_pages, signatures, references = [], [], [], set(), set()
+        declared_total = None
+        complete, reason = False, None
+        for page in range(1, max_pages + 1):
+            raw = self.search_topic_by_identifier(identifier, page=page, page_size=page_size)
+            if not isinstance(raw, dict) or not isinstance(raw.get('results'), list):
+                reason = 'invalid_page_response'; break
+            pages.append({'page': page, 'page_size': page_size, 'response': raw})
+            signature = dumps(raw)
+            if signature in signatures:
+                reason = 'repeated_page'; break
+            signatures.add(signature)
+            if declared_total is None:
+                declared_total = raw.get('totalResults')
+            new_count = 0
+            for item in raw['results']:
+                ref = item.get('reference') if isinstance(item, dict) else None
+                if ref is not None and ref in references:
+                    reason = 'duplicate_reference'
+                    continue
+                if ref is not None: references.add(ref)
+                results.append(item); variant_pages.append(page); new_count += 1
+            if isinstance(declared_total, int) and len(results) >= declared_total:
+                complete = True; break
+            if not raw['results'] or new_count == 0:
+                reason = reason or 'no_progress'; break
+        if not complete and reason is None:
+            reason = 'page_limit'
+        if not pages:
+            raise ValueError(f'La primera página SEDIA no contiene una respuesta válida para {identifier}')
+        first = pages[0]['response']
+        return {**first, 'results': results, '_sedia_pagination': {
+            'pages': pages, 'declared_total': declared_total,
+            'recovered': len(results), 'complete': complete, 'incomplete_reason': reason,
+            'variant_pages': variant_pages}}
+
     def get_topic(self, identifier, *, language=None):
         """Alias compatible de search_topic_by_identifier; no garantiza unicidad."""
         return self.search_topic_by_identifier(identifier, language=language)

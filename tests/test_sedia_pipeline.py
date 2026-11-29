@@ -200,6 +200,87 @@ def test_docx_is_supported_and_stored_in_common_object_store(tmp_path):
     assert ObjectStore(tmp_path).verify(result.sha256, len(content))
 
 
+@pytest.mark.parametrize('absolute', [False, True])
+def test_sedia_download_registers_relative_object_path_for_relative_and_absolute_roots(tmp_path, monkeypatch, absolute):
+    identifier = TOPIC_IDS[0]
+    monkeypatch.chdir(tmp_path)
+    directory = tmp_path / 'corpus' if absolute else 'corpus'
+    client = FakeSEDIAClient({identifier: envelope(identifier, [variant(identifier, 'route-test')])})
+    plan = DiscoveryService({'sedia': client}).discover('sedia', identifiers=[identifier])
+    outcome = AcquisitionService({'sedia': client}, directory).acquire_plan(plan)
+    assert outcome['status'] == 'completed'
+    manifest = outcome['results'][0]
+    stored = manifest['documents'][0]['path']
+    assert stored.startswith('objects/')
+    assert not stored.startswith('/')
+    index = CorpusIndex(tmp_path / 'corpus')
+    record = index.inspect('sedia', identifier)['documents']
+    assert any(item['path'] == stored for item in record if item.get('path'))
+
+
+def test_sedia_paged_search_keeps_original_pages_and_variant_trace(tmp_path):
+    from public_grants.eu import EUClient
+    identifier = TOPIC_IDS[0]
+    pages = [envelope(identifier, [variant(identifier, f'ref-{n}') for n in range(i, i + 8)])
+             for i in (0, 8, 16)]
+    for raw in pages: raw['totalResults'] = 24
+    client = FakeSEDIAClient()
+    client.search_topic_by_identifier = lambda _id, **params: pages[params['page'] - 1]
+    client.search_topic_by_identifier_all_pages = lambda _id: EUClient.search_topic_by_identifier_all_pages(client, _id, page_size=8)
+    result = client.search_topic_by_identifier_all_pages(identifier)
+    assert len(result['results']) == 24
+    assert result['_sedia_pagination']['variant_pages'] == [1] * 8 + [2] * 8 + [3] * 8
+    acquired = __import__('public_grants.sedia_acquisition', fromlist=['SEDIAAcquirer']).SEDIAAcquirer(
+        client, directory=tmp_path).acquire(identifier, result)
+    assert acquired['pagination']['complete'] is True
+    assert [x['page'] for x in acquired['page_captures']] == [1, 2, 3]
+    assert [x['page'] for x in (v['documents'][0]['_origin'] for v in acquired['variants'])] == [1] * 8 + [2] * 8 + [3] * 8
+    assert [json.loads((tmp_path / x['path']).read_text()) for x in acquired['page_captures']] == pages
+
+
+def test_sedia_pagination_stops_on_repeated_page_and_marks_incomplete():
+    from public_grants.eu import EUClient
+    identifier = TOPIC_IDS[0]
+    raw = envelope(identifier, [variant(identifier, 'same')]); raw['totalResults'] = 24
+    client = FakeSEDIAClient()
+    client.search_topic_by_identifier = lambda _id, **params: raw
+    result = EUClient.search_topic_by_identifier_all_pages(client, identifier, page_size=10, max_pages=4)
+    assert len(result['_sedia_pagination']['pages']) == 2
+    assert result['_sedia_pagination']['complete'] is False
+    assert result['_sedia_pagination']['incomplete_reason'] == 'repeated_page'
+
+
+def test_downloader_reuse_exposes_root_relative_path(tmp_path):
+    from public_grants.eu_document_downloader import EUDocumentDownloader
+    from public_grants.corpus import ObjectStore
+    topic = {'metadata': {'additionalDossiers': json.dumps([
+        {'url': 'https://ec.europa.eu/reuse.pdf', 'mimeType': 'application/pdf'}])}}
+    client = FakeSEDIAClient()
+    store = ObjectStore(tmp_path)
+    first, = EUDocumentDownloader(client, directory=tmp_path, object_store=store).download_documents(topic)
+    second, = EUDocumentDownloader(client, directory=tmp_path, object_store=store).download_documents(topic)
+    assert first.status == 'downloaded' and second.status == 'reused'
+    assert first.corpus_path == second.corpus_path
+    assert first.corpus_path.startswith('objects/')
+
+
+def test_sedia_error_on_later_resource_keeps_earlier_document_indexed(tmp_path):
+    identifier = TOPIC_IDS[0]
+    topic = variant(identifier, 'partial-docs', url='https://ec.europa.eu/first.pdf')
+    topic['metadata']['additionalDossiers'] = json.dumps([
+        {'url': 'https://ec.europa.eu/first.pdf', 'mimeType': 'application/pdf'},
+        {'url': 'https://ec.europa.eu/second.pdf', 'mimeType': 'application/pdf'},
+    ])
+    client = FakeSEDIAClient(error_urls={'https://ec.europa.eu/second.pdf'})
+    from public_grants.sedia_acquisition import SEDIAAcquirer
+    manifest = SEDIAAcquirer(client, directory=tmp_path).acquire(identifier, envelope(identifier, [topic]))
+    assert manifest['status'] == 'partial'
+    docs = manifest['variants'][0]['documents']
+    assert [item['status'] for item in docs] == ['downloaded', 'failed', 'skipped']
+    indexed = CorpusIndex(tmp_path).inspect('sedia', identifier)['documents']
+    assert any(item.get('sha256') == hashlib.sha256(PDF).hexdigest() for item in indexed)
+
+
 def test_cli_acquire_and_process_accept_sedia(tmp_path, monkeypatch):
     identifier = TOPIC_IDS[0]
     client = FakeSEDIAClient({identifier: envelope(identifier, [variant(identifier, 'ref')])})

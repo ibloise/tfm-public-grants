@@ -47,7 +47,9 @@ class DiscoveryService:
             selected = []
             client = self.clients[source]
             for order, identifier in enumerate(ids, start=1):
-                response = client.search_topic_by_identifier(identifier)
+                paged = getattr(client, 'search_topic_by_identifier_all_pages', None)
+                response = (paged(identifier) if paged else
+                            client.search_topic_by_identifier(identifier))
                 if not isinstance(response, dict) or not isinstance(response.get('results'), list):
                     raise ValueError(f'Respuesta SEDIA sin results válidos para {identifier}')
                 selected.append({'source_id': identifier, 'identifier': identifier,

@@ -11,10 +11,10 @@ from .eu_document_downloader import EUDocumentDownloader
 
 class SEDIAAcquirer:
     def __init__(self, client, *, directory, index=None):
-        self.client, self.directory = client, Path(directory)
-        self.index = index or CorpusIndex(directory)
-        self.store = ObjectStore(directory, max_bytes=client.max_download_bytes)
-        self.downloader = EUDocumentDownloader(client, directory=directory,
+        self.client, self.directory = client, Path(directory).resolve()
+        self.index = index or CorpusIndex(self.directory)
+        self.store = ObjectStore(self.directory, max_bytes=client.max_download_bytes)
+        self.downloader = EUDocumentDownloader(client, directory=self.directory,
                                                 object_store=self.store)
 
     @staticmethod
@@ -33,13 +33,25 @@ class SEDIAAcquirer:
         """Registra íntegro el sobre search y procesa todas sus variantes."""
         if not isinstance(response, dict) or not isinstance(response.get('results'), list):
             raise ValueError('La respuesta SEDIA debe conservar una lista results')
+        pagination = response.get('_sedia_pagination')
         captured_at = datetime.now(timezone.utc).isoformat()
         capture_id = str(uuid.uuid4())
         folder = self.directory / 'calls' / 'sedia' / self._safe(identifier)
         raw_path = folder / f'{capture_id}.json'
-        self._write_json(raw_path, response)
+        if pagination and pagination.get('pages'):
+            page_captures = []
+            for page_data in pagination['pages']:
+                page_path = folder / f"{capture_id}.page-{page_data['page']}.json"
+                self._write_json(page_path, page_data['response'])
+                page_captures.append({'page': page_data['page'], 'page_size': page_data['page_size'],
+                                      'path': page_path.relative_to(self.directory).as_posix()})
+            first_response = pagination['pages'][0]['response']
+            self._write_json(raw_path, first_response)
+        else:
+            page_captures, first_response = [], response
+            self._write_json(raw_path, response)
         self.index.record_capture('sedia', str(identifier), capture_id, captured_at,
-                                  response, 'running')
+                                  first_response, 'running')
         variants, document_observations = [], []
         errors = []
         for ordinal, topic in enumerate(response['results'], start=1):
@@ -62,12 +74,15 @@ class SEDIAAcquirer:
                     metadata = {'url': result.url, 'references': result.references,
                                 'variant': identity, 'status': result.status,
                                 'sha256': result.sha256, 'size_bytes': result.size_bytes,
+                                'path': (result.corpus_path if result.status in {'downloaded', 'reused'} else None),
                                 'reason': result.reason, 'detail': result.detail,
                                 '_origin': {'operation': 'search_topic_by_identifier + get_document_references',
                                     'endpoint': 'POST /search', 'identifier': identity['identifier'],
                                     'reference': identity['reference'],
                                     'callIdentifier': identity['callIdentifier'],
-                                    'language': identity['language']}}
+                                    'language': identity['language'],
+                                    'page': (pagination['variant_pages'][ordinal - 1]
+                                             if pagination and 'variant_pages' in pagination else None)}}
                     formats = [ref.get('format') for ref in result.references if ref.get('format')]
                     names = [ref.get('name') for ref in result.references if ref.get('name')]
                     if formats:
@@ -76,12 +91,18 @@ class SEDIAAcquirer:
                         metadata['name'] = names[0]
                     for relation in dict.fromkeys(ref.get('relation', 'external') for ref in result.references):
                         stored = ({'sha256': result.sha256, 'size_bytes': result.size_bytes,
-                                   'path': str(result.path.relative_to(self.directory))}
+                                   'path': result.corpus_path or result.path.relative_to(self.directory).as_posix()}
                                   if result.status in {'downloaded', 'reused'} else None)
                         db_status = result.status
-                        self.index.record_document('sedia', str(identifier), capture_id,
-                            result.url, f'sedia_{relation}', metadata, stored, db_status,
-                            error=result.detail or result.reason)
+                        try:
+                            self.index.record_document('sedia', str(identifier), capture_id,
+                                result.url, f'sedia_{relation}', metadata, stored, db_status,
+                                error=result.detail or result.reason)
+                        except Exception as exc:
+                            message = f'{type(exc).__name__}: {exc}'
+                            errors.append(message)
+                            variant['status'] = 'partial'
+                            metadata.setdefault('index_errors', []).append(message)
                     variant['documents'].append(metadata)
                     document_observations.append(metadata)
                     if result.status == 'failed':
@@ -94,6 +115,8 @@ class SEDIAAcquirer:
                 errors.append(message)
             variants.append(variant)
 
+        if pagination and not pagination.get('complete', True):
+            errors.append(f"paginacion_incompleta:{pagination.get('incomplete_reason')}")
         status = 'unavailable' if not response['results'] else ('partial' if errors else 'completed')
         manifest = {
             'version': 1, 'source': 'sedia', 'identifier': str(identifier),
@@ -102,6 +125,9 @@ class SEDIAAcquirer:
                        'endpoint': 'POST /search', 'query_identifier': str(identifier)},
             'original': {'path': raw_path.relative_to(self.directory).as_posix(),
                          'format': 'application/json'},
+            'page_captures': page_captures,
+            'pagination': ({k: pagination.get(k) for k in ('declared_total', 'recovered', 'complete', 'incomplete_reason')}
+                           if pagination else None),
             'detail_path': raw_path.relative_to(self.directory).as_posix(),
             'variant_count': len(response['results']), 'variants': variants,
             'documents': document_observations, 'errors': errors,
@@ -114,7 +140,7 @@ class SEDIAAcquirer:
         self._write_json(manifest_path, manifest)
         manifest['manifest_path'] = manifest_path.relative_to(self.directory).as_posix()
         self.index.record_capture('sedia', str(identifier), capture_id, captured_at,
-                                  response, status, manifest=manifest)
+                                  first_response, status, manifest=manifest)
         return manifest
 
 
@@ -156,8 +182,11 @@ def acquire_sedia_plan(service, plan, *, mode='refresh'):
         service.index.set_call_status('sedia', identifier, 'running')
         service._progress(run_id, identifier, 'running', prior['capture_id'] if prior else None)
         try:
-            response = (service.clients['sedia'].search_topic_by_identifier(identifier)
-                        if mode == 'refresh' else selected.get('record'))
+            if mode == 'refresh':
+                paged = getattr(service.clients['sedia'], 'search_topic_by_identifier_all_pages', None)
+                response = paged(identifier) if paged else service.clients['sedia'].search_topic_by_identifier(identifier)
+            else:
+                response = selected.get('record')
             if not isinstance(response, dict):
                 response = service.clients['sedia'].search_topic_by_identifier(identifier)
             manifest = acquirer.acquire(identifier, response)

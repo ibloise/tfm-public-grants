@@ -31,6 +31,7 @@ class EUDocumentResult:
     size_bytes: int | None = None
     reason: str | None = None
     detail: str | None = None
+    corpus_path: str | None = None
 
 
 class EUDocumentDownloader:
@@ -89,7 +90,9 @@ class EUDocumentDownloader:
         except FileNotFoundError: return None
         signature_ok = prefix.startswith(b'%PDF-') if extension == '.pdf' else self._valid_docx(path)
         if total!=n or h.hexdigest()!=d or not signature_ok or (size is not None and total!=size) or (crc is not None and c!=crc): return None
-        return d,n,path.resolve()
+        relative = (self.object_store.path_for(d).relative_to(self.object_store.root).as_posix()
+                    if self.object_store else path.relative_to(self.directory).as_posix())
+        return d,n,path.resolve(),relative
 
     def download_pdfs(self, topic: dict) -> list[EUDocumentResult]:
         """Compatibilidad: descarga solo PDF de un registro ya seleccionado."""
@@ -139,7 +142,7 @@ class EUDocumentDownloader:
             key=hashlib.sha256(url.encode()).hexdigest(); idx=self.directory/'urls'/key[:2]/(key+'.json')
             cached=self._cache(idx,url,size,crc,limit,extension)
             if cached:
-                digest,n,path=cached; out.append(EUDocumentResult(url,rs,'reused',path,digest,n)); continue
+                digest,n,path,relative=cached; out.append(EUDocumentResult(url,rs,'reused',path,digest,n,corpus_path=relative)); continue
             try:
                 mime = next(k for k, v in FORMATS.items() if v[0] == extension)
                 data=self.client.download_document(url,expected_content_type=mime,expected_size=size,expected_crc32=crc)
@@ -147,19 +150,26 @@ class EUDocumentDownloader:
             except HTTPError as e: out.append(EUDocumentResult(url,rs,'failed',reason='http_error',detail=str(e))); continue
             except NetworkError as e: out.append(EUDocumentResult(url,rs,'failed',reason='network_error',detail=str(e))); continue
             except ValueError as e: out.append(EUDocumentResult(url,rs,'failed',reason='invalid_document',detail=str(e))); continue
+            except Exception as e:
+                out.append(EUDocumentResult(url,rs,'failed',reason='download_error',detail=f'{type(e).__name__}: {e}')); continue
             if ((extension == '.pdf' and not data.startswith(b'%PDF-')) or
                     (extension == '.docx' and not self._valid_docx_bytes(data))):
                 out.append(EUDocumentResult(url,rs,'failed',reason='invalid_pdf' if extension == '.pdf' else 'invalid_docx')); continue
             digest=hashlib.sha256(data).hexdigest()
-            if self.object_store:
-                stored = self.object_store.put([data])
-                path = self.directory / stored['path']
-            else:
-                path=self.directory/'objects'/digest[:2]/(digest+extension)
-                self._publish(path,data)
-            self._publish(idx,json.dumps({'version':2,'url':url,'sha256':digest,'size_bytes':len(data),
-                                          'extension':extension}).encode())
-            out.append(EUDocumentResult(url,rs,'downloaded',path.resolve(),digest,len(data)))
+            try:
+                if self.object_store:
+                    stored = self.object_store.put([data])
+                    relative = stored['path']
+                    path = self.object_store.root / relative
+                else:
+                    path=self.directory/'objects'/digest[:2]/(digest+extension)
+                    self._publish(path,data)
+                    relative = path.relative_to(self.directory).as_posix()
+                self._publish(idx,json.dumps({'version':2,'url':url,'sha256':digest,'size_bytes':len(data),
+                                              'extension':extension}).encode())
+            except Exception as e:
+                out.append(EUDocumentResult(url,rs,'failed',reason='storage_error',detail=f'{type(e).__name__}: {e}')); continue
+            out.append(EUDocumentResult(url,rs,'downloaded',path.resolve(),digest,len(data),corpus_path=relative))
         return out
 
     @staticmethod
