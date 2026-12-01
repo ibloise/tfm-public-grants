@@ -79,6 +79,102 @@ def test_bdns_reader_keeps_nested_key_value_and_skips_technical_metadata(tmp_pat
                for block in result.blocks)
 
 
+def test_bdns_ambiguous_business_keys_are_kept_but_known_technical_values_are_skipped(tmp_path):
+    value = {'reference': 'Orden de bases 4/2026', 'identifier': 'ID-AYUDA-17',
+             'language': 'es', 'original': 'Texto original de finalidad',
+             'flags': [True, False], 'importe': 1250.5,
+             'execution': {'run_id': 'run-secret'},
+             'documentos': [{'url': 'https://example.test/convocatoria.pdf'}]}
+    digest = _write(tmp_path, 'ambiguous.json', value)
+    result = StructuredDocumentReader(tmp_path).read({'representation_type':'normalized_json',
+        'path':'ambiguous.json','representation_sha256':digest})
+    joined = '\n'.join(block.text for block in result.blocks)
+    for expected in ('reference: Orden de bases 4/2026','identifier: ID-AYUDA-17',
+                     'language: es','original: Texto original de finalidad',
+                     'flags: true','flags: false','importe: 1250.5'):
+        assert expected in joined
+    assert 'run-secret' not in joined and 'example.test' not in joined
+
+
+def test_table_without_explicit_header_keeps_first_economic_row(tmp_path):
+    from types import SimpleNamespace
+    from public_grants.rag import DocumentBlock
+    from public_grants.rag.chunking import estimate_tokens
+    cells = [
+        SimpleNamespace(text='Importe máximo', column_header=False,
+            start_row_offset_idx=0,end_row_offset_idx=1,start_col_offset_idx=0,end_col_offset_idx=1),
+        SimpleNamespace(text='25.000 EUR', column_header=False,
+            start_row_offset_idx=0,end_row_offset_idx=1,start_col_offset_idx=1,end_col_offset_idx=2),
+        SimpleNamespace(text='Duración', column_header=False,
+            start_row_offset_idx=1,end_row_offset_idx=2,start_col_offset_idx=0,end_col_offset_idx=1),
+        SimpleNamespace(text='24 meses', column_header=False,
+            start_row_offset_idx=1,end_row_offset_idx=2,start_col_offset_idx=1,end_col_offset_idx=2),
+    ]
+    item = SimpleNamespace(data=SimpleNamespace(grid=[cells[:2],cells[2:]]), captions=[],
+        self_ref='#/tables/3', export_to_markdown=lambda doc: '| Importe máximo | 25.000 EUR |')
+    text, metadata = StructuredDocumentReader._table_text(item, None)
+    assert metadata['table_headers'] == []
+    assert metadata['table_rows'][0] == ['Importe máximo','25.000 EUR']
+    assert metadata['header_explicit'] is False
+    assert '25.000 EUR' in text and '---' not in text
+    block = DocumentBlock('table', text, 0, (), '#/tables/3', ('#/tables/3',),
+        group_key='table', metadata=metadata)
+    chunks, limitations = StructuralChunker(ChunkingConfig(2,3,0)).chunk(
+        'doc','docling_json','a'*64,[block])
+    assert any('Importe máximo' in chunk.text and '25.000 EUR' in chunk.text for chunk in chunks)
+    oversized = next((item for item in limitations if item['code']=='chunk_exceeds_max_tokens'),None)
+    assert oversized and chunks[0].chunk_id in oversized['detail']
+    assert str(estimate_tokens(chunks[0].text)) in oversized['detail']
+
+
+def test_bdns_ambiguous_business_keys_are_kept_but_known_technical_values_are_skipped(tmp_path):
+    value = {'reference': 'Orden de bases 4/2026', 'identifier': 'ID-AYUDA-17',
+             'language': 'es', 'original': 'Texto original de finalidad',
+             'flags': [True, False], 'importe': 1250.5,
+             'execution': {'run_id': 'run-secret'},
+             'documentos': [{'url': 'https://example.test/convocatoria.pdf'}]}
+    digest = _write(tmp_path, 'ambiguous.json', value)
+    result = StructuredDocumentReader(tmp_path).read({'representation_type':'normalized_json',
+        'path':'ambiguous.json','representation_sha256':digest})
+    joined = '\n'.join(block.text for block in result.blocks)
+    for expected in ('reference: Orden de bases 4/2026','identifier: ID-AYUDA-17',
+                     'language: es','original: Texto original de finalidad',
+                     'flags: true','flags: false','importe: 1250.5'):
+        assert expected in joined
+    assert 'run-secret' not in joined and 'example.test' not in joined
+
+
+def test_table_without_explicit_header_keeps_first_economic_row(tmp_path):
+    from types import SimpleNamespace
+    from public_grants.rag import DocumentBlock
+    from public_grants.rag.chunking import estimate_tokens
+    cells = [
+        SimpleNamespace(text='Importe máximo', column_header=False,
+            start_row_offset_idx=0,end_row_offset_idx=1,start_col_offset_idx=0,end_col_offset_idx=1),
+        SimpleNamespace(text='25.000 EUR', column_header=False,
+            start_row_offset_idx=0,end_row_offset_idx=1,start_col_offset_idx=1,end_col_offset_idx=2),
+        SimpleNamespace(text='Duración', column_header=False,
+            start_row_offset_idx=1,end_row_offset_idx=2,start_col_offset_idx=0,end_col_offset_idx=1),
+        SimpleNamespace(text='24 meses', column_header=False,
+            start_row_offset_idx=1,end_row_offset_idx=2,start_col_offset_idx=1,end_col_offset_idx=2),
+    ]
+    item = SimpleNamespace(data=SimpleNamespace(grid=[cells[:2],cells[2:]]), captions=[],
+        self_ref='#/tables/3', export_to_markdown=lambda doc: '| Importe máximo | 25.000 EUR |')
+    text, metadata = StructuredDocumentReader._table_text(item, None)
+    assert metadata['table_headers'] == []
+    assert metadata['table_rows'][0] == ['Importe máximo','25.000 EUR']
+    assert metadata['header_explicit'] is False
+    assert '25.000 EUR' in text and '---' not in text
+    block = DocumentBlock('table', text, 0, (), '#/tables/3', ('#/tables/3',),
+        group_key='table', metadata=metadata)
+    chunks, limitations = StructuralChunker(ChunkingConfig(2,3,0)).chunk(
+        'doc','docling_json','a'*64,[block])
+    assert any('Importe máximo' in chunk.text and '25.000 EUR' in chunk.text for chunk in chunks)
+    oversized = next((item for item in limitations if item['code']=='chunk_exceeds_max_tokens'),None)
+    assert oversized and chunks[0].chunk_id in oversized['detail']
+    assert str(estimate_tokens(chunks[0].text)) in oversized['detail']
+
+
 def _sedia_artifact(variants):
     return {'artifact_type': 'derived_sedia_consolidated_capture',
         'artifact_version': 1, 'source': 'sedia', 'source_id': 'TOPIC-X', 'capture_id': 'cap',
@@ -155,10 +251,11 @@ def test_sedia_variant_chunks_get_occurrences_for_only_their_appearances(tmp_pat
             JOIN chunks c USING(chunk_id) WHERE o.source='sedia' AND o.source_id='TOPIC-A'
             AND o.relation='sedia_variant_content' ORDER BY o.language,o.document_occurrence_key''')]
     assert len(rows) == 3
-    assert sum(row['language'] == 'en' for row in rows) == 2
-    assert sum(row['language'] == 'fr' for row in rows) == 1
+    assert all(row['language'] is None for row in rows)
+    assert sum(json.loads(row['provenance_json'])['variant_language'] == 'en' for row in rows) == 2
+    assert sum(json.loads(row['provenance_json'])['variant_language'] == 'fr' for row in rows) == 1
     assert {row['text'] for row in rows} == {'content: Specific English text', 'content: Texte français'}
-    assert all(json.loads(row['provenance_json'])['page'] in {1, 2} for row in rows)
+    assert all(json.loads(row['provenance_json'])['result_page'] in {1, 2} for row in rows)
 
 
 def test_docling_reader_uses_public_docling_core_model_and_page_provenance(tmp_path):
@@ -170,6 +267,10 @@ def test_docling_reader_uses_public_docling_core_model_and_page_provenance(tmp_p
     document.add_heading('Eligibility', level=1, prov=provenance)
     document.add_text(label=DocItemLabel.PARAGRAPH, text='Applicants must be eligible.',
                       orig='Applicants must be eligible.', prov=provenance)
+    document.add_text(label=DocItemLabel.FOOTNOTE, text='Except as provided in Article 4.',
+                      orig='Except as provided in Article 4.', prov=provenance)
+    document.add_text(label=DocItemLabel.FOOTNOTE, text='Except as provided in Article 4.',
+                      orig='Except as provided in Article 4.', prov=provenance)
     list_group = document.add_group(label=GroupLabel.LIST, name='requirements')
     document.add_text(label=DocItemLabel.LIST_ITEM, text='Submit a signed form.',
                       prov=provenance, parent=list_group)
@@ -195,6 +296,8 @@ def test_docling_reader_uses_public_docling_core_model_and_page_provenance(tmp_p
     assert (paragraph.page_start, paragraph.page_end) == (7, 7)
     assert paragraph.source_path.startswith('#/texts/')
     assert any(block.block_type == 'list' for block in result.blocks)
+    assert any(block.block_type == 'footnote' and 'Article 4' in block.text for block in result.blocks)
+    assert any(block.block_type == 'footnote' and 'Article 4' in block.text for block in result.blocks)
     table = next(block for block in result.blocks if block.block_type == 'table')
     assert table.metadata['table_headers'] == ['Requirement', 'Value']
     assert table.metadata['table_rows'] == [['Duration', '12 months']]
@@ -234,6 +337,44 @@ def test_malformed_docling_without_markdown_records_limitation(tmp_path):
                           (doc['document_id'],)).fetchone()[0] > 0
     assert any(item['code'] in {'docling_json_unusable', 'docling_json_empty'}
                for item in result['details'])
+
+
+def test_reused_chunks_preserve_existing_limitations(tmp_path):
+    _seed(tmp_path); build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    document = index.list_documents()[0]
+    limitation = {'limitation_id':'stable-limit','code':'table_header_structure_unknown',
+                  'path':'#/tables/0','detail':'No hay marca explícita de cabecera'}
+    index.sync_chunks([{'document_id':document['document_id'],'replace':True,'valid':False,
+        'representation_type':document['representation_type'],'representation_sha256':document['representation_sha256'],
+        'source_representation_type':document['representation_type'],
+        'source_representation_sha256':document['representation_sha256'],
+        'chunking_version':'test','chunks':[],'limitations':[limitation]}],{})
+    index.sync_chunks([{'document_id':document['document_id'],'replace':False,'valid':True,
+        'chunks':[],'limitations':[]}],{})
+    with index.connect() as db:
+        row=db.execute('SELECT code,detail FROM chunk_limitations WHERE limitation_id=?',
+                       ('stable-limit',)).fetchone()
+    assert tuple(row)==('table_header_structure_unknown','No hay marca explícita de cabecera')
+
+
+def test_reused_chunks_preserve_existing_limitations(tmp_path):
+    _seed(tmp_path); build_catalog(tmp_path)
+    index = RAGIndex(tmp_path)
+    document = index.list_documents()[0]
+    limitation = {'limitation_id':'stable-limit','code':'table_header_structure_unknown',
+                  'path':'#/tables/0','detail':'No hay marca explícita de cabecera'}
+    index.sync_chunks([{'document_id':document['document_id'],'replace':True,'valid':False,
+        'representation_type':document['representation_type'],'representation_sha256':document['representation_sha256'],
+        'source_representation_type':document['representation_type'],
+        'source_representation_sha256':document['representation_sha256'],
+        'chunking_version':'test','chunks':[],'limitations':[limitation]}],{})
+    index.sync_chunks([{'document_id':document['document_id'],'replace':False,'valid':True,
+        'chunks':[],'limitations':[]}],{})
+    with index.connect() as db:
+        row=db.execute('SELECT code,detail FROM chunk_limitations WHERE limitation_id=?',
+                       ('stable-limit',)).fetchone()
+    assert tuple(row)==('table_header_structure_unknown','No hay marca explícita de cabecera')
 
 
 def test_chunk_service_persists_shared_occurrences_idempotently_and_is_local(tmp_path, monkeypatch):

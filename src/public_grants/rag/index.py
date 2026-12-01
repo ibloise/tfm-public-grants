@@ -307,12 +307,13 @@ class RAGIndex:
         with self.connect() as db:
             for result in results:
                 document_id = result['document_id']
-                db.execute('DELETE FROM chunk_limitations WHERE indexed_document_id=?', (document_id,))
-                for limitation in result.get('limitations', []):
-                    db.execute('''INSERT OR REPLACE INTO chunk_limitations(
-                        limitation_id,indexed_document_id,code,path,detail) VALUES (?,?,?,?,?)''',
-                        (limitation['limitation_id'], document_id, limitation['code'],
-                         limitation.get('path'), limitation['detail']))
+                if result.get('replace'):
+                    db.execute('DELETE FROM chunk_limitations WHERE indexed_document_id=?', (document_id,))
+                    for limitation in result.get('limitations', []):
+                        db.execute('''INSERT OR REPLACE INTO chunk_limitations(
+                            limitation_id,indexed_document_id,code,path,detail) VALUES (?,?,?,?,?)''',
+                            (limitation['limitation_id'], document_id, limitation['code'],
+                             limitation.get('path'), limitation['detail']))
                 if result.get('replace'):
                     db.execute('''DELETE FROM chunk_occurrences WHERE chunk_id IN
                         (SELECT chunk_id FROM chunks WHERE indexed_document_id=?)''', (document_id,))
@@ -357,15 +358,19 @@ class RAGIndex:
                             (item.occurrence_id, item.chunk_id, item.source, item.source_id,
                              item.capture_id, item.corpus_document_id, item.document_occurrence_key,
                              item.relation, item.language,
-                             json.dumps(item.provenance, ensure_ascii=False, sort_keys=True)))
+                             json.dumps(item.provenance, ensure_ascii=False, sort_keys=True,
+                                        separators=(',', ':'))))
 
     def inspect_chunks(self, *, source=None, identifiers=None, limit=20):
         query = '''SELECT c.*,d.representation_type AS document_representation,
                 d.representation_sha256 AS document_representation_sha256,
                 o.occurrence_id,o.source,o.source_id,o.capture_id,o.corpus_document_id,
-                o.document_occurrence_key,o.relation,o.language,o.provenance_json
+                o.document_occurrence_key,o.relation,o.language,o.provenance_json,
+                r.provenance_json AS relation_provenance_json
             FROM chunks c JOIN indexed_documents d ON d.document_id=c.indexed_document_id
-            LEFT JOIN chunk_occurrences o ON o.chunk_id=c.chunk_id'''
+            LEFT JOIN chunk_occurrences o ON o.chunk_id=c.chunk_id
+            LEFT JOIN document_relations r
+              ON r.relation_id=json_extract(o.provenance_json,'$._relation_id')'''
         clauses, params = [], []
         if source:
             clauses.append('o.source=?'); params.append(source)
@@ -381,5 +386,8 @@ class RAGIndex:
         for row in rows:
             row['section_hierarchy'] = json.loads(row.pop('section_hierarchy_json'))
             row['locator'] = json.loads(row.pop('locator_json'))
-            row['provenance'] = json.loads(row.pop('provenance_json')) if row['occurrence_id'] else None
+            occurrence_provenance = json.loads(row.pop('provenance_json')) if row['occurrence_id'] else {}
+            relation_provenance = json.loads(row.pop('relation_provenance_json')) if row.get('relation_provenance_json') else {}
+            occurrence_provenance.pop('_relation_id', None)
+            row['provenance'] = {**relation_provenance, **occurrence_provenance} if row['occurrence_id'] else None
         return rows

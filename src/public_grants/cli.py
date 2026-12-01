@@ -9,7 +9,9 @@ from .services import AcquisitionService
 from .corpus import CorpusIndex
 from .processing import DocumentProcessingService
 from .sedia_reconciliation import reconcile_sedia
-from .rag import ChunkingConfig, RAGChunkService, RAGIndex, build_catalog
+from .rag import (ChunkingConfig, LexicalConfig, LexicalIndex, LexicalRetriever, RAGChunkService,
+                  RAGIndex, RetrievalQuery, RetrievalScope, build_catalog)
+from dataclasses import asdict
 
 
 def main(argv=None):
@@ -70,6 +72,29 @@ def main(argv=None):
     rag_inspect.add_argument('--source', choices=['bdns', 'sedia'])
     rag_inspect.add_argument('--id', dest='identifiers', action='append')
     rag_inspect.add_argument('--limit', type=int, default=20)
+    rag_lexical = rag_commands.add_parser('index-lexical', help='sincroniza el índice léxico SQLite FTS5')
+    rag_lexical.add_argument('--directory', default='corpus')
+    rag_lexical.add_argument('--rebuild', action='store_true', help='reconstruye solo FTS5 desde chunks vigentes')
+    rag_lexical.add_argument('--text-weight', type=float, default=1.0)
+    rag_lexical.add_argument('--context-weight', type=float, default=0.5)
+    rag_search = rag_commands.add_parser('search', help='recupera chunks mediante BM25 léxico')
+    rag_search.add_argument('--directory', default='corpus')
+    rag_search.add_argument('--query', required=True)
+    rag_search.add_argument('--source', choices=['bdns', 'sedia'])
+    rag_search.add_argument('--id', dest='identifiers', action='append')
+    rag_search.add_argument('--capture-id', dest='capture_ids', action='append')
+    rag_search.add_argument('--document-id', dest='document_ids', action='append')
+    rag_search.add_argument('--corpus-document-id', dest='corpus_document_ids', type=int, action='append')
+    rag_search.add_argument('--representation-type', dest='representation_types', action='append')
+    rag_search.add_argument('--block-type', dest='block_types', action='append')
+    rag_search.add_argument('--document-language', dest='document_languages', action='append')
+    rag_search.add_argument('--variant-language', dest='variant_languages', action='append')
+    rag_search.add_argument('--top-k', type=int, default=10)
+    rag_search.add_argument('--max-occurrences', type=int, default=10)
+    rag_search.add_argument('--all-provenance', action='store_true')
+    rag_search.add_argument('--raw-match', action='store_true', help='habilita explícitamente la sintaxis MATCH de FTS5')
+    rag_search.add_argument('--text-weight', type=float, default=1.0)
+    rag_search.add_argument('--context-weight', type=float, default=0.5)
     args = parser.parse_args(argv)
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
@@ -118,6 +143,29 @@ def main(argv=None):
                 parser.error(str(exc))
             result = RAGChunkService(args.directory, config=config).build(
                 source=args.source, identifiers=args.identifiers)
+        elif args.rag_command == 'index-lexical':
+            result = LexicalIndex(args.directory, config=LexicalConfig(
+                text_weight=args.text_weight, context_weight=args.context_weight)).sync(rebuild=args.rebuild)
+        elif args.rag_command == 'search':
+            if args.identifiers and not args.source:
+                parser.error('--id requiere --source para evitar colisiones entre fuentes')
+            try:
+                scope = RetrievalScope(
+                    sources=(args.source,) if args.source and not args.identifiers else (),
+                    calls=tuple((args.source, str(identifier)) for identifier in args.identifiers or []),
+                    capture_ids=tuple(args.capture_ids or ()),
+                    document_ids=tuple(args.document_ids or ()),
+                    corpus_document_ids=tuple(args.corpus_document_ids or ()),
+                    representation_types=tuple(args.representation_types or ()),
+                    block_types=tuple(args.block_types or ()),
+                    document_languages=tuple(args.document_languages or ()),
+                    variant_languages=tuple(args.variant_languages or ()))
+                query = RetrievalQuery(args.query, scope, args.top_k, args.raw_match,
+                    args.max_occurrences, False if not args.all_provenance else True)
+                result = asdict(LexicalRetriever(args.directory, config=LexicalConfig(
+                    text_weight=args.text_weight, context_weight=args.context_weight)).retrieve(query))
+            except (ValueError, RuntimeError) as exc:
+                parser.error(str(exc))
         elif args.rag_command == 'inspect':
             if args.limit < 1:
                 parser.error('--limit debe ser mayor que cero')
@@ -125,6 +173,10 @@ def main(argv=None):
                 identifiers=args.identifiers, limit=args.limit)
         else:
             result = RAGIndex(args.directory).status()
+            try:
+                result['lexical_index'] = LexicalIndex(args.directory, initialize=False).status()
+            except RuntimeError as exc:
+                result['lexical_index'] = {'fts5_available': False, 'error': str(exc)}
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     if args.command == 'acquire' and args.plan:

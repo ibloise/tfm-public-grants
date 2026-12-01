@@ -182,6 +182,32 @@ incluye errores de integridad; sus paths son relativos a la raíz del corpus.
 rutas relativas al manifiesto. No se afirma todavía que el índice completo se
 pueda reconstruir desde la exportación.
 
+### Catálogo RAG, fragmentación y búsqueda léxica
+
+El índice RAG es derivado del corpus y se guarda en `corpus/rag/rag.sqlite3`.
+`rag build` sincroniza el catálogo documental y `rag chunk` genera fragmentos
+estructurales trazables. La búsqueda léxica usa SQLite FTS5 y BM25; no requiere
+servicios externos ni modifica los originales. Tras cambiar documentos o
+chunks, sincronice el índice antes de buscar:
+
+```sh
+public-grants rag build --directory corpus
+public-grants rag chunk --directory corpus
+public-grants rag index-lexical --directory corpus
+public-grants rag search --directory corpus \
+  --source bdns --id 945390 \
+  --query "beneficiarios importe máximo subvención" --top-k 10
+public-grants rag status --directory corpus
+```
+
+Se puede reconstruir solo FTS5 con `rag index-lexical --rebuild`. Los filtros
+de ámbito se aplican antes del límite de resultados; un chunk compartido se
+clasifica una vez y las ocurrencias compatibles aportan la procedencia. La
+captura predeterminada es la materializada actualmente en el catálogo RAG; no
+se consulta implícitamente todo el historial. El contrato, la semántica BM25,
+las limitaciones y la reproducción se describen en
+[RAG-003](docs/development/rag-003.md).
+
 ## Clientes migrados
 
 ```python
@@ -209,6 +235,10 @@ marcando como inconsistentes los objetos ausentes o corruptos; no se borran
 datos silenciosamente. La integración SEDIA en estos servicios, selección
 temporal inclusiva y reconstrucción completa desde la exportación siguen
 pendientes. Fechas ausentes o inválidas impiden emitir un plan `latest`.
+
+RAG-001 y RAG-002 proporcionan catálogo y chunks estructurales; RAG-003 añade
+recuperación léxica FTS5/BM25. Embeddings, recuperación vectorial/híbrida,
+reranking y extracción semántica siguen fuera del alcance.
 
 Referencias oficiales y evidencia: [contrato BDNS](docs/api/bdns/README.md),
 [contrato SEDIA](docs/api/eu/README.md), [políticas HTTP](docs/api/CONSUMPTION.md).

@@ -1,0 +1,174 @@
+import json
+
+import pytest
+
+from public_grants.rag import (IndexedDocument, LexicalConfig, LexicalIndex,
+    LexicalRetriever, RAGIndex, RetrievalQuery, RetrievalScope, build_match_query)
+
+
+def _fixture_index(root, *, occurrences=1):
+    index = RAGIndex(root)
+    document = IndexedDocument('doc-a', 'sha256:source-a', 'a'*64, 'rep-a', 'b'*64,
+        'docling_json', 'derived/a.json', None, 'processing-v1')
+    relation = {
+        'relation_id':'rel-a','indexed_document_id':'doc-a','source':'sedia',
+        'source_id':'TOPIC-A','capture_id':'capture-a','corpus_document_id':7,
+        'document_occurrence_key':'occ-a','relation':'sedia_regulatory_or_complementary',
+        'language':None,'provenance':{'variant_language':'es','result_page':2,
+                                    'result_position':4,'url':'https://example.test/a.pdf'}
+    }
+    index.sync([document], [__import__('public_grants.rag.models', fromlist=['DocumentRelation']).DocumentRelation(**relation)],
+        [], config_version='rag-catalog-v2')
+    with index.connect() as db:
+        db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunker_code_version','structural-v2')")
+        db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunker_code_version','structural-v2')")
+        for chunk_id, text, context, position in [
+            ('chunk-a','eligible applicants receive funding 2.500 euros','Eligibility',0),
+            ('chunk-b','eligibility and applicant requirements','Scope',1),
+            ('chunk-c','Subvención máxima de 25.000 EUR para beneficiarios','Cuantías',2),
+        ]:
+            db.execute('''INSERT INTO chunks(chunk_id,indexed_document_id,text,position,block_type,
+                section_hierarchy_json,locator_json,page_start,page_end,chunking_version,
+                representation_type,representation_sha256,token_estimate,context_text)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                (chunk_id,'doc-a',text,position,'paragraph','[]',json.dumps({'source_refs':['#/texts/0']}),
+                 7,7,'config-v2','docling_json','b'*64,len(text.split()),context))
+        for i in range(occurrences):
+            source_id, capture_id = ('TOPIC-A','capture-a') if i == 0 else ('TOPIC-B','capture-b')
+            db.execute('''INSERT INTO chunk_occurrences(occurrence_id,chunk_id,source,source_id,capture_id,
+                corpus_document_id,document_occurrence_key,relation,language,provenance_json)
+                VALUES (?,?,?,?,?,?,?,?,?,?)''',
+                (f'occ-{i}','chunk-a','sedia',source_id,capture_id,7,f'key-{i}',
+                 'sedia_regulatory_or_complementary',None,
+                 json.dumps({'variant_language':'en' if i == 0 else 'fr','result_page':i+1,
+                             'result_position':i+1,'url':f'https://example.test/{i}.pdf'})))
+        db.execute('''INSERT INTO chunk_occurrences(occurrence_id,chunk_id,source,source_id,capture_id,
+            corpus_document_id,document_occurrence_key,relation,language,provenance_json)
+            VALUES (?,?,?,?,?,?,?,?,?,?)''',
+            ('occ-b','chunk-b','sedia','TOPIC-A','capture-a',7,'key-b',
+             'sedia_regulatory_or_complementary',None,json.dumps({'variant_language':'es'})))
+        db.execute('''INSERT INTO chunk_occurrences(occurrence_id,chunk_id,source,source_id,capture_id,
+            corpus_document_id,document_occurrence_key,relation,language,provenance_json)
+            VALUES (?,?,?,?,?,?,?,?,?,?)''',
+            ('occ-c','chunk-c','sedia','TOPIC-A','capture-a',7,'key-c',
+             'sedia_regulatory_or_complementary',None,json.dumps({'variant_language':'es'})))
+    return index
+
+
+def test_standard_match_quotes_terms_and_preserves_original_query():
+    assert build_match_query('eligible OR "applicant" (funding)-2027') == (
+        '"eligible" OR "OR" OR "applicant" OR "funding" OR "2027"')
+    with pytest.raises(ValueError):
+        build_match_query(' --- ')
+    assert build_match_query('NEAR(eligible applicant)', raw_match=True) == 'NEAR(eligible applicant)'
+
+
+def test_lexical_sync_bm25_scope_provenance_and_cardinality(tmp_path):
+    index = _fixture_index(tmp_path, occurrences=125)
+    lexical = LexicalIndex(tmp_path)
+    first = lexical.sync()
+    assert first['indexed_chunks'] == first['chunks'] == 3
+    assert first['fts_entries'] == 3
+    assert lexical.sync()['changed_entries'] == 0
+    before_occurrences = index.status()['chunk_occurrences']
+    rebuilt = lexical.sync(rebuild=True)
+    assert rebuilt['changed_entries'] == 3 and rebuilt['indexed_chunks'] == 3
+    assert index.status()['chunk_occurrences'] == before_occurrences
+    retriever = LexicalRetriever(tmp_path, config=LexicalConfig())
+    result = retriever.retrieve(RetrievalQuery('eligible applicant funding',
+        RetrievalScope(calls=(('sedia','TOPIC-A'),), capture_ids=('capture-a',),
+                       variant_languages=('en',)), top_k=10, max_occurrences_per_hit=3))
+    assert [hit.chunk_id for hit in result.hits] == ['chunk-a']
+    hit = result.hits[0]
+    assert hit.rank == 1 and hit.score_order == 'lower_is_better'
+    assert hit.occurrence_count == 1
+    assert len(hit.occurrences) == 1 and not hit.occurrences_truncated
+    assert hit.document_language is None
+    assert hit.occurrences[0]['variant_language'] == 'en'
+    accent = retriever.retrieve(RetrievalQuery('subvencion',
+        RetrievalScope(calls=(('sedia','TOPIC-A'),))))
+    assert [item.chunk_id for item in accent.hits] == ['chunk-c']
+    cardinality = retriever.retrieve(RetrievalQuery('eligible',
+        RetrievalScope(), max_occurrences_per_hit=3))
+    assert cardinality.hits[0].chunk_id == 'chunk-a'
+    assert cardinality.hits[0].occurrence_count == 125
+    assert len(cardinality.hits[0].occurrences) == 3
+    assert cardinality.hits[0].occurrences_truncated
+
+
+def test_relational_filters_must_match_same_occurrence_and_limit_after_scope(tmp_path):
+    _fixture_index(tmp_path, occurrences=3)
+    lexical = LexicalIndex(tmp_path); lexical.sync()
+    retriever = LexicalRetriever(tmp_path)
+    # TOPIC-B and capture-a occur on different rows; their conjunction matches none.
+    impossible = retriever.retrieve(RetrievalQuery('eligible',
+        RetrievalScope(calls=(('sedia','TOPIC-B'),), capture_ids=('capture-a',))))
+    assert impossible.hits == ()
+    # A globally matching chunk is eligible in the requested call and is not lost to a global top-k.
+    scoped = retriever.retrieve(RetrievalQuery('eligible applicant requirements',
+        RetrievalScope(calls=(('sedia','TOPIC-A'),)), top_k=1))
+    assert len(scoped.hits) == 1
+    assert scoped.hits[0].occurrences[0]['source_id'] == 'TOPIC-A'
+
+
+def test_obsolete_index_detected_and_rebuild_only_reindexes_chunks(tmp_path):
+    index = _fixture_index(tmp_path)
+    lexical = LexicalIndex(tmp_path); lexical.sync()
+    with index.connect() as db:
+        db.execute("UPDATE chunks SET text='changed content' WHERE chunk_id='chunk-a'")
+    with pytest.raises(RuntimeError, match='obsoleto'):
+        LexicalRetriever(tmp_path).retrieve(RetrievalQuery('changed'))
+    rebuilt = lexical.sync()
+    assert rebuilt['synchronized'] and rebuilt['changed_entries'] == 1
+    assert LexicalRetriever(tmp_path).retrieve(RetrievalQuery('changed')).hits
+    with index.connect() as db:
+        db.execute("DELETE FROM chunk_occurrences WHERE chunk_id='chunk-b'")
+        db.execute("DELETE FROM chunks WHERE chunk_id='chunk-b'")
+    assert not lexical.status()['synchronized']
+    assert lexical.sync()['indexed_chunks'] == 2
+
+
+def test_query_validation_capture_validation_and_raw_syntax_error(tmp_path):
+    _fixture_index(tmp_path)
+    LexicalIndex(tmp_path).sync()
+    retriever = LexicalRetriever(tmp_path)
+    with pytest.raises(ValueError, match='captura'):
+        retriever.retrieve(RetrievalQuery('eligible', RetrievalScope(capture_ids=('missing',))))
+    with pytest.raises(ValueError, match='Sintaxis FTS5'):
+        retriever.retrieve(RetrievalQuery('NEAR(', raw_match=True))
+    with pytest.raises(ValueError, match='top_k'):
+        RetrievalQuery('eligible', top_k=0)
+
+
+def test_cli_builds_and_searches_lexical_index_as_json(tmp_path, capsys):
+    from public_grants.cli import main
+    _fixture_index(tmp_path)
+    assert main(['rag','index-lexical','--directory',str(tmp_path)]) == 0
+    assert json.loads(capsys.readouterr().out)['synchronized']
+    assert main(['rag','search','--directory',str(tmp_path),'--source','sedia','--id','TOPIC-A',
+                 '--query','eligible applicants','--top-k','1']) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result['retriever'] == 'sqlite-fts5-bm25'
+    assert result['hits'][0]['occurrences'][0]['source_id'] == 'TOPIC-A'
+
+
+def test_existing_but_unmaterialized_acquisition_capture_is_not_a_valid_empty_search(tmp_path):
+    from public_grants.rag import RAGChunkService, build_catalog
+    from test_rag_catalog import _seed
+    _seed(tmp_path); build_catalog(tmp_path)
+    RAGChunkService(tmp_path).build()
+    LexicalIndex(tmp_path).sync()
+    with pytest.raises(ValueError, match='adquisición pero no en el catálogo'):
+        LexicalRetriever(tmp_path).retrieve(RetrievalQuery('funding',
+            RetrievalScope(capture_ids=('bdns-old',))))
+
+
+def test_existing_but_unmaterialized_acquisition_capture_is_not_a_valid_empty_search(tmp_path):
+    from public_grants.rag import RAGChunkService, build_catalog
+    from test_rag_catalog import _seed
+    _seed(tmp_path); build_catalog(tmp_path)
+    RAGChunkService(tmp_path).build()
+    LexicalIndex(tmp_path).sync()
+    with pytest.raises(ValueError, match='adquisición pero no en el catálogo'):
+        LexicalRetriever(tmp_path).retrieve(RetrievalQuery('funding',
+            RetrievalScope(capture_ids=('bdns-old',))))

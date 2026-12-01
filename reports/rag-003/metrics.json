@@ -1,0 +1,227 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.50.2",
+    "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "cpu_count": 8
+  },
+  "corpus": {
+    "calls": 6,
+    "captures": 12,
+    "documents": 40,
+    "contents": 30,
+    "document_occurrences": 3128,
+    "table_counts": {
+      "calls": 6,
+      "captures": 12,
+      "documents": 40,
+      "contents": 30,
+      "document_observations": 79,
+      "relations": 136,
+      "runs": 4,
+      "run_calls": 12,
+      "document_occurrences": 3128
+    }
+  },
+  "rag": {
+    "indexed_documents": 33,
+    "relations": 1790,
+    "chunks": 11107,
+    "chunk_occurrences": 500409,
+    "chunk_limitations": 582,
+    "limitations_by_code": {
+      "table_complex_structure": 250,
+      "table_header_structure_unknown": 332
+    },
+    "min_tokens": 1,
+    "max_tokens": 800,
+    "mean_tokens": 109.53200684253174,
+    "mean_characters": 547.5004051499054,
+    "chunks_over_800": 0,
+    "chunks_by_representation": {
+      "docling_json": 7040,
+      "normalized_json": 100,
+      "normalized_sedia_consolidated_capture": 3967
+    },
+    "chunks_by_type": {
+      "field": 4067,
+      "footnote": 301,
+      "list": 2012,
+      "paragraph": 4148,
+      "table": 577,
+      "unknown": 2
+    },
+    "relations_by_source": {
+      "bdns": 11,
+      "sedia": 1779
+    },
+    "occurrences_by_source": {
+      "bdns": 514,
+      "sedia": 499895
+    },
+    "foreign_key_violations": 0,
+    "integrity_check": "ok"
+  },
+  "lexical": {
+    "fts5_available": true,
+    "index_exists": true,
+    "chunks": 11107,
+    "indexed_chunks": 11107,
+    "fts_entries": 11107,
+    "pending_chunks": 0,
+    "stale_entries": 0,
+    "mismatched_entries": 0,
+    "source_generation": 0,
+    "indexed_generation": "0",
+    "configuration": {
+      "text_weight": 1.0,
+      "context_weight": 0.5,
+      "tokenizer": "unicode61 remove_diacritics 2",
+      "version": "fts5-unicode61-v1"
+    },
+    "configuration_fingerprint": "4185f898d1a3cb0acfd6946cdec5c13b298893a12bbb184827b245c367346b77",
+    "catalog_version": "rag-catalog-v2",
+    "catalog_current": true,
+    "chunker_code_version": "structural-v2",
+    "chunker_current": true,
+    "synchronized": true,
+    "empty_valid_index": false,
+    "unique_fts_entries_per_chunk": true,
+    "rebuild_ms": 489.71862000007604,
+    "rebuild_changed_entries": 11107,
+    "repeat_sync_ms": 88.78271799994764,
+    "repeat_sync_changed_entries": 0,
+    "rag_database_bytes": 409591808,
+    "rag_database_pages": 99998,
+    "rag_database_page_size": 4096
+  },
+  "performance": {
+    "method": "Una primera consulta y 7 repeticiones posteriores por caso; mediana y máximo como p95 empírico con n=7.",
+    "repeat_chunking_ms": 13716.252153999903,
+    "repeat_chunking_generated_documents": 0,
+    "repeat_chunking_reused_documents": 33,
+    "benchmarks": [
+      {
+        "name": "global",
+        "query": "funding eligibility amount",
+        "scope": {
+          "calls": []
+        },
+        "hits": 10,
+        "first_ms": 48.72030400019867,
+        "median_ms": 48.91437300011603,
+        "p95_ms": 50.43787100021291,
+        "min_ms": 48.330864000035945,
+        "repetitions_after_first": 7
+      },
+      {
+        "name": "bdns-call",
+        "query": "beneficiarios importe máximo subvención",
+        "scope": {
+          "calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ]
+        },
+        "hits": 10,
+        "first_ms": 37.2247279997282,
+        "median_ms": 36.40728800019133,
+        "p95_ms": 36.630520000016986,
+        "min_ms": 36.016061999816884,
+        "repetitions_after_first": 7
+      },
+      {
+        "name": "sedia-call",
+        "query": "eligible applicants funding conditions",
+        "scope": {
+          "calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ]
+        },
+        "hits": 10,
+        "first_ms": 51.49083000014798,
+        "median_ms": 51.62667700005841,
+        "p95_ms": 53.99006500010728,
+        "min_ms": 51.34003000011944,
+        "repetitions_after_first": 7
+      },
+      {
+        "name": "sedia-high-occurrence",
+        "query": "funding rate conditions",
+        "scope": {
+          "calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ]
+        },
+        "hits": 10,
+        "first_ms": 48.6884380002266,
+        "median_ms": 48.87726099968859,
+        "p95_ms": 50.4047989998071,
+        "min_ms": 48.22224899999128,
+        "repetitions_after_first": 7
+      }
+    ],
+    "occurrence_scope_plan": [
+      [
+        2,
+        0,
+        52,
+        "SEARCH o USING COVERING INDEX idx_chunk_occurrences_chunk_scope (chunk_id=? AND source=? AND source_id=? AND capture_id=?)"
+      ]
+    ],
+    "retrieval_plan": [
+      [
+        7,
+        0,
+        132,
+        "SCAN lexical_fts VIRTUAL TABLE INDEX 0:M3"
+      ],
+      [
+        12,
+        0,
+        46,
+        "SEARCH e USING INDEX sqlite_autoindex_lexical_entries_2 (fts_rowid=?)"
+      ],
+      [
+        17,
+        0,
+        44,
+        "SEARCH c USING COVERING INDEX sqlite_autoindex_chunks_1 (chunk_id=?)"
+      ],
+      [
+        23,
+        0,
+        0,
+        "CORRELATED SCALAR SUBQUERY 1"
+      ],
+      [
+        27,
+        23,
+        53,
+        "SEARCH o USING COVERING INDEX idx_chunk_occurrences_chunk_scope (chunk_id=? AND source=? AND source_id=?)"
+      ],
+      [
+        53,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ]
+  },
+  "audit_baseline": {
+    "commit": "4e432883d969e8cb13d3ccf6fc1ec0d06711d1d2",
+    "chunks": 10684,
+    "occurrences": 462128,
+    "chunk_limitations": 0,
+    "explanation": "RAG-003 conserva filas sin header y notas al pie, registra incertidumbre tabular y sobredimensionamiento; recuentos esperables distintos."
+  }
+}

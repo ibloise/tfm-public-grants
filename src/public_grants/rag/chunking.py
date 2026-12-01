@@ -12,15 +12,14 @@ from typing import Any
 from .index import RAGIndex
 from .models import Chunk, ChunkOccurrence
 
-CHUNKER_VERSION = 'structural-v1'
+CHUNKER_VERSION = 'structural-v2'
 TOKEN_ESTIMATOR = 'unicode-word-punctuation-v1'
 _TOKEN = re.compile(r"\w+|[^\w\s]", re.UNICODE)
 _SKIP_KEYS = {
     'artifacttype', 'artifactversion', 'captureid', 'capturedat', 'processedat',
     'manifestpath', 'processingstatus', 'sha256', 'checksum', 'documentoccurrences',
     'representations', 'conversion', 'cachehit', 'derivedfrom', 'previousmanifestassessment',
-    'weight', 'apiversion', 'highlightedfragments', 'original', 'reference',
-    'identifier', 'callidentifier', 'language', 'datasource',
+    'weight', 'apiversion', 'highlightedfragments', 'datasource',
     'executionid', 'runid', 'requestid', 'traceid', 'provenance',
 }
 
@@ -46,11 +45,22 @@ def _key_name(value):
     return re.sub(r'[^a-z0-9]', '', str(value).lower())
 
 
-def _skip_key(key):
+def _skip_key(key, *, source='bdns', path=''):
     normalized = _key_name(key)
-    return (normalized in _SKIP_KEYS or normalized.endswith(
-                ('sha256', 'checksum', 'filepath', 'filename', 'url', 'ingestdate', 'queuedate'))
-            or normalized in {'url', 'href', 'link', 'links', 'path', 'localpath', 'filename'})
+    if normalized in _SKIP_KEYS:
+        return True
+    # BDNS normalized JSON can use generic business keys. Exclude only fields
+    # whose technical meaning is established by their containing branch.
+    technical_suffixes = ('sha256', 'checksum', 'filepath', 'filename', 'ingestdate', 'queuedate')
+    if normalized.endswith(technical_suffixes):
+        return True
+    if source == 'sedia' and normalized in {'url', 'href', 'link', 'links', 'path', 'localpath',
+            'reference', 'identifier', 'callidentifier', 'language', 'original'}:
+        return True
+    if source == 'bdns' and (normalized in {'url', 'href', 'link', 'links', 'path', 'localpath'}
+            and re.search(r'(?:documentos|documentoccurrences|archivos|ficheros|referencias|anexos|documentacion)', path, re.I)):
+        return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -188,7 +198,7 @@ class StructuredDocumentReader:
         def visit(value, path, parent_label, section=()):
             if isinstance(value, dict):
                 for key, child in value.items():
-                    if _skip_key(key):
+                    if _skip_key(key, source='bdns', path=path):
                         continue
                     label = f'{parent_label}.{key}' if parent_label else str(key)
                     visit(child, f'{path}.{key}' if path else key, label, section)
@@ -266,7 +276,7 @@ class StructuredDocumentReader:
     def _walk_fields(self, value, path, label, blocks, *, group_prefix, context):
         if isinstance(value, dict):
             for key, child in value.items():
-                if (_skip_key(key) or key == 'children'
+                if (_skip_key(key, source='sedia', path=path) or key == 'children'
                         or key in {'metadata', 'enrichedMetadata'} and not isinstance(child, dict)):
                     continue
                 next_path = f'{path}.{key}'
@@ -303,7 +313,7 @@ class StructuredDocumentReader:
             label = getattr(item, 'label', None)
             label = getattr(label, 'value', label)
             label = str(label or 'unknown')
-            if label in {'page_header', 'page_footer', 'footnote'}:
+            if label in {'page_header', 'page_footer'}:
                 continue
             ref = getattr(item, 'self_ref', None) or f'order:{len(blocks)}'
             raw_text = getattr(item, 'text', None)
@@ -327,7 +337,8 @@ class StructuredDocumentReader:
                     page_start, page_end, group_key=f'table:{ref}', metadata=table_meta))
                 continue
             if isinstance(raw_text, str) and raw_text.strip():
-                block_type = 'list' if label == 'list_item' else 'paragraph'
+                block_type = ('list' if label == 'list_item' else
+                              'footnote' if label == 'footnote' else 'paragraph')
                 parent = getattr(item, 'parent', None)
                 parent_ref = getattr(parent, 'cref', None) or getattr(parent, 'ref', None)
                 blocks.append(DocumentBlock(block_type, raw_text.strip(), len(blocks), section,
@@ -350,14 +361,20 @@ class StructuredDocumentReader:
         rows = [[str(getattr(cell, 'text', '') or '').strip() for cell in row] for row in grid]
         if not rows:
             return '', {'table_rows': [], 'table_headers': [], 'table_ref': item.self_ref}
-        header_flags = [bool(getattr(cell, 'column_header', False)) for cell in grid[0]]
-        if any(header_flags):
-            headers = rows[0]
-            body = rows[1:]
+        header_rows = sorted({cell.start_row_offset_idx for row in grid for cell in row
+                              if bool(getattr(cell, 'column_header', False))})
+        explicit_header = bool(header_rows)
+        if explicit_header:
+            width = max((len(row) for row in rows), default=0)
+            headers = [' / '.join(value for row_index in header_rows
+                                  if row_index < len(rows) and len(rows[row_index]) > column
+                                  for value in [rows[row_index][column]] if value)
+                        for column in range(width)]
+            body = [row for idx, row in enumerate(rows) if idx not in header_rows]
             body_start = 1
         else:
-            headers = rows[0]
-            body = rows[1:]
+            headers = []
+            body = rows
             body_start = 1
         captions = []
         for caption in (getattr(item, 'captions', None) or []):
@@ -374,9 +391,15 @@ class StructuredDocumentReader:
             rendered = '\n'.join(' | '.join(row) for row in rows)
         if title:
             rendered = title + '\n\n' + rendered
+        if not explicit_header:
+            rendered = title + ('\n\n' if title else '') + '\n'.join(' | '.join(row) for row in rows)
+        merged_cells = sum(1 for row in grid for cell in row
+                           if getattr(cell, 'start_row_offset_idx', 0) + 1 < getattr(cell, 'end_row_offset_idx', 1)
+                           or getattr(cell, 'start_col_offset_idx', 0) + 1 < getattr(cell, 'end_col_offset_idx', 1))
         return rendered, {'table_headers': headers, 'table_rows': body,
                           'table_data_row_start': body_start, 'table_title': title,
-                          'table_ref': item.self_ref}
+                          'table_ref': item.self_ref, 'header_explicit': explicit_header,
+                          'header_row_indices': header_rows, 'merged_cell_count': merged_cells}
 
     def _markdown_fallback(self, document, limitations):
         try:
@@ -477,6 +500,13 @@ class StructuralChunker:
         for block in blocks:
             if block.block_type == 'table':
                 flush()
+                if not block.metadata.get('header_explicit', True):
+                    limitations.append({'code': 'table_header_structure_unknown',
+                        'path': block.source_path,
+                        'detail': 'Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.'})
+                if len(block.metadata.get('header_row_indices', [])) > 1 or block.metadata.get('merged_cell_count', 0):
+                    limitations.append({'code': 'table_complex_structure', 'path': block.source_path,
+                        'detail': 'La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.'})
                 chunks.extend(self._table_chunks(document_id, representation_type,
                     representation_sha256, len(chunks), block, limitations))
                 continue
@@ -497,7 +527,16 @@ class StructuralChunker:
                     flush()
                 current.append(piece)
         flush()
-        return self._deduplicate(chunks), limitations
+        chunks = self._deduplicate(chunks)
+        for item in chunks:
+            if item.token_estimate > self.config.max_tokens:
+                reason = ('table_rendering_or_indivisible_row' if item.block_type == 'table'
+                          else 'indivisible_or_unexpected_block')
+                limitations.append({'code': 'chunk_exceeds_max_tokens',
+                    'path': item.locator.get('source_refs', [None])[0],
+                    'chunk_id': item.chunk_id,
+                    'detail': f'Chunk {item.chunk_id} estima {item.token_estimate} tokens; máximo configurado {self.config.max_tokens}; motivo={reason}.'})
+        return chunks, limitations
 
     def _split_long_block(self, block):
         spans = _tokens(block.text)
@@ -689,6 +728,9 @@ class RAGChunkService:
             current_chunks = results[-1]['chunks']
             occurrences[document_id] = self._occurrences(current_chunks, by_document.get(document_id, []))
         self.index.sync_chunks(results, occurrences)
+        with self.index.connect() as db:
+            db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunker_code_version',?)",
+                       (CHUNKER_VERSION,))
         status = self.index.status()
         status.update({'status': 'completed', 'selected_documents': len(documents),
                        'generated_documents': sum(bool(item.get('generated') and item['valid']) for item in results),
@@ -707,19 +749,21 @@ class RAGChunkService:
                         continue
                     for context in variant_contexts:
                         occurrence_key = 'sedia:' + _digest(context)
-                        provenance = {'variant_reference': context.get('variant_reference'),
-                            'language': context.get('language'), 'page': context.get('page'),
+                        provenance = {'_relation_id': relation.get('relation_id'),
+                            'variant_reference': context.get('variant_reference'),
+                            'variant_language': context.get('language'),
+                            'result_page': context.get('page'),
                             'result_position': context.get('result_position'),
                             'original_page_path': context.get('original_page_path'),
                             'original_page_sha256': context.get('original_page_sha256'),
                             'source_path': context.get('appearance_path'),
                             'chunk_locator': chunk.locator.get('source_refs', [])}
                         output.append(RAGChunkService._occurrence(chunk, relation,
-                            occurrence_key, 'sedia_variant_content', context.get('language'), provenance))
+                            occurrence_key, 'sedia_variant_content', None, provenance))
             else:
                 for relation in relations:
-                    provenance = json.loads(relation['provenance_json'])
-                    provenance['chunk_locator'] = chunk.locator.get('source_refs', [])
+                    provenance = {'_relation_id': relation.get('relation_id'),
+                                  'chunk_locator': chunk.locator.get('source_refs', [])}
                     output.append(RAGChunkService._occurrence(chunk, relation,
                         relation['document_occurrence_key'] or relation['relation_id'],
                         relation['relation'], relation['language'], provenance))

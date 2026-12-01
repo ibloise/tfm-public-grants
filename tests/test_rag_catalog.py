@@ -195,8 +195,9 @@ def test_sedia_relations_preserve_occurrences_and_languages(tmp_path):
     assert len(rows) == 3
     assert [row['document_occurrence_key'] for row in rows] == [
         'sedia-a-occ-1', 'sedia-a-occ-2', 'sedia-b-occ-1']
-    assert {row['language'] for row in rows} == {'en', 'fr'}
-    assert json.loads(rows[1]['provenance_json'])['page'] == 2
+    assert {row['language'] for row in rows} == {None}
+    assert {json.loads(row['provenance_json'])['variant_language'] for row in rows} == {'en', 'fr'}
+    assert json.loads(rows[1]['provenance_json'])['result_page'] == 2
 
 
 def test_capture_selection_uses_latest_complete_or_explicit_capture(tmp_path):

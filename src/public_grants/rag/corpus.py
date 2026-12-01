@@ -13,7 +13,7 @@ from typing import Any
 from .index import RAGIndex
 from .models import DocumentRelation, IndexedDocument, RepresentationArtifact
 
-BUILD_CONFIG_VERSION = 'rag-catalog-v1'
+BUILD_CONFIG_VERSION = 'rag-catalog-v2'
 CATALOG_REPRESENTATION_VERSION = '1'
 
 
@@ -248,16 +248,17 @@ class CorpusCatalogBuilder:
                     self._limitation('document_representation_missing', capture,
                                      f'No existe representación procesada utilizable para document_id={row["document_id"]}.')
                     continue
-                language = _language(_json_value(row['language_json']))
+                variant_language = _language(_json_value(row['language_json']))
                 provenance = {
                     'url': row['url'], 'source_path': row['source_path'],
                     'variant_reference': row['reference'],
+                    'variant_language': variant_language,
                     'identifier': _json_value(row['identifier_json']),
                     'callIdentifier': _json_value(row['call_identifier_json']),
-                    'page': row['page'], 'result_position': row['result_position'],
+                    'result_page': row['page'], 'result_position': row['result_position'],
                 }
                 self._add_relation(rag_doc, capture, row['document_id'], row['occurrence_key'],
-                                   row['relation'], language, provenance)
+                                   row['relation'], None, provenance)
             fallback_rows = db.execute('''SELECT r.document_id,r.relation,d.reference,
                         o.status,o.metadata_json AS observation_metadata,d.metadata_json
                     FROM relations r JOIN documents d ON d.id=r.document_id
@@ -272,8 +273,10 @@ class CorpusCatalogBuilder:
                 rag_doc = corpus_documents[row['document_id']]
                 metadata = _json_value(row['metadata_json']) or {}
                 self._add_relation(rag_doc, capture, row['document_id'], None, row['relation'],
-                                   _language(metadata.get('language')),
+                                   None,
                                    {'corpus_reference': row['reference'],
+                                    'document_language': None,
+                                    'source_metadata_language_unverified': metadata.get('language'),
                                     'observation': _json_value(row['observation_metadata']) or {},
                                     'occurrence_provenance_missing': True})
                 missing_occurrence_count += 1
