@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from public_grants.rag import (IndexedDocument, LexicalConfig, LexicalIndex,
+from public_grants.rag import (ChunkingConfig, IndexedDocument, LexicalConfig, LexicalIndex,
     LexicalRetriever, RAGIndex, RetrievalQuery, RetrievalScope, build_match_query)
 
 
@@ -21,7 +21,8 @@ def _fixture_index(root, *, occurrences=1):
         [], config_version='rag-catalog-v2')
     with index.connect() as db:
         db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunker_code_version','structural-v2')")
-        db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunker_code_version','structural-v2')")
+        db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunking_configuration_fingerprint',?)",
+                   (ChunkingConfig().fingerprint,))
         for chunk_id, text, context, position in [
             ('chunk-a','eligible applicants receive funding 2.500 euros','Eligibility',0),
             ('chunk-b','eligibility and applicant requirements','Scope',1),
@@ -33,6 +34,12 @@ def _fixture_index(root, *, occurrences=1):
                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                 (chunk_id,'doc-a',text,position,'paragraph','[]',json.dumps({'source_refs':['#/texts/0']}),
                  7,7,'config-v2','docling_json','b'*64,len(text.split()),context))
+        relation_generation = db.execute('''SELECT generation FROM document_relation_state
+            WHERE indexed_document_id='doc-a' ''').fetchone()[0]
+        db.execute('''INSERT INTO chunk_builds(indexed_document_id,representation_type,representation_sha256,
+            chunking_version,source_representation_type,source_representation_sha256,relations_generation)
+            VALUES ('doc-a','docling_json',? ,?,'docling_json',?,?)''',
+            ('b'*64,ChunkingConfig().fingerprint,'b'*64,relation_generation))
         for i in range(occurrences):
             source_id, capture_id = ('TOPIC-A','capture-a') if i == 0 else ('TOPIC-B','capture-b')
             db.execute('''INSERT INTO chunk_occurrences(occurrence_id,chunk_id,source,source_id,capture_id,
@@ -52,6 +59,9 @@ def _fixture_index(root, *, occurrences=1):
             VALUES (?,?,?,?,?,?,?,?,?,?)''',
             ('occ-c','chunk-c','sedia','TOPIC-A','capture-a',7,'key-c',
              'sedia_regulatory_or_complementary',None,json.dumps({'variant_language':'es'})))
+        occurrence_generation=db.execute("SELECT generation FROM document_occurrence_state WHERE indexed_document_id='doc-a'").fetchone()[0]
+        db.execute("UPDATE chunk_builds SET occurrences_generation=? WHERE indexed_document_id='doc-a'",
+                   (occurrence_generation,))
     return index
 
 
@@ -124,6 +134,8 @@ def test_obsolete_index_detected_and_rebuild_only_reindexes_chunks(tmp_path):
     with index.connect() as db:
         db.execute("DELETE FROM chunk_occurrences WHERE chunk_id='chunk-b'")
         db.execute("DELETE FROM chunks WHERE chunk_id='chunk-b'")
+        generation=db.execute("SELECT generation FROM document_occurrence_state WHERE indexed_document_id='doc-a'").fetchone()[0]
+        db.execute("UPDATE chunk_builds SET occurrences_generation=? WHERE indexed_document_id='doc-a'",(generation,))
     assert not lexical.status()['synchronized']
     assert lexical.sync()['indexed_chunks'] == 2
 
@@ -152,15 +164,79 @@ def test_cli_builds_and_searches_lexical_index_as_json(tmp_path, capsys):
     assert result['hits'][0]['occurrences'][0]['source_id'] == 'TOPIC-A'
 
 
-def test_existing_but_unmaterialized_acquisition_capture_is_not_a_valid_empty_search(tmp_path):
-    from public_grants.rag import RAGChunkService, build_catalog
-    from test_rag_catalog import _seed
-    _seed(tmp_path); build_catalog(tmp_path)
-    RAGChunkService(tmp_path).build()
-    LexicalIndex(tmp_path).sync()
-    with pytest.raises(ValueError, match='adquisición pero no en el catálogo'):
-        LexicalRetriever(tmp_path).retrieve(RetrievalQuery('funding',
-            RetrievalScope(capture_ids=('bdns-old',))))
+def test_hit_and_representation_scope_use_effective_fallback_representation(tmp_path):
+    index=_fixture_index(tmp_path)
+    with index.connect() as db:
+        db.execute("UPDATE chunks SET representation_type='markdown',representation_sha256=? WHERE chunk_id='chunk-a'",('c'*64,))
+        db.execute("UPDATE chunk_builds SET representation_type='markdown',representation_sha256=? WHERE indexed_document_id='doc-a'",('c'*64,))
+    lexical=LexicalIndex(tmp_path); lexical.sync()
+    result=LexicalRetriever(tmp_path).retrieve(RetrievalQuery('eligible',
+        RetrievalScope(representation_types=('markdown',))))
+    assert result.hits and result.hits[0].chunk_id=='chunk-a'
+    assert result.hits[0].representation_type=='markdown'
+    assert result.hits[0].representation_sha256=='c'*64
+    assert not LexicalRetriever(tmp_path).retrieve(RetrievalQuery('eligible',
+        RetrievalScope(representation_types=('docling_json',)))).hits
+
+
+def test_search_uses_quick_freshness_check_not_exhaustive_diagnostic(tmp_path,monkeypatch):
+    _fixture_index(tmp_path); LexicalIndex(tmp_path).sync()
+    retriever=LexicalRetriever(tmp_path)
+    monkeypatch.setattr(retriever.lexical,'status',lambda: (_ for _ in ()).throw(AssertionError('full scan')))
+    assert retriever.retrieve(RetrievalQuery('eligible')).hits
+
+
+def test_catalogue_relation_addition_invalidates_retrievers_until_chunk_refresh(tmp_path):
+    index=_fixture_index(tmp_path); LexicalIndex(tmp_path).sync()
+    with index.connect() as db:
+        db.execute("INSERT INTO document_relations(relation_id,indexed_document_id,source,source_id,capture_id,corpus_document_id,document_occurrence_key,relation,language,provenance_json) VALUES ('rel-new','doc-a','sedia','TOPIC-C','capture-c',7,'key-c','relation',NULL,'{}')")
+    assert not LexicalIndex(tmp_path).quick_status()['synchronized']
+    with pytest.raises(RuntimeError,match='obsoletos'):
+        LexicalRetriever(tmp_path).retrieve(RetrievalQuery('eligible'))
+
+
+def test_no_accidentally_shadowed_test_functions():
+    import ast
+    from pathlib import Path
+    tree=ast.parse(Path(__file__).read_text(encoding='utf-8'))
+    names=[node.name for node in tree.body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))
+           and node.name.startswith('test_')]
+    assert len(names)==len(set(names))
+
+
+def _fallback_corpus(root):
+    import hashlib
+    from public_grants.rag import DocumentRelation, RepresentationArtifact, RAGChunkService
+    from public_grants.rag import IndexedDocument
+    markdown='# Eligibility\nApplicants must be established in an eligible region.'
+    (root/'derived').mkdir(parents=True,exist_ok=True)
+    (root/'derived/fallback.md').write_text(markdown,encoding='utf-8')
+    markdown_hash=hashlib.sha256(markdown.encode()).hexdigest()
+    document=IndexedDocument('fallback-doc','content','a'*64,'primary-rep','b'*64,
+        'docling_json','derived/missing.json',None,'processing',
+        alternate_representations=(RepresentationArtifact('markdown','derived/fallback.md',markdown_hash),))
+    relation=DocumentRelation('fallback-rel','fallback-doc','bdns','CALL-1','capture-1',1,
+        'occ-1','notice',None,{'reference':'bases'})
+    index=RAGIndex(root); index.sync([document],[relation],[],config_version='rag-catalog-v2')
+    built=RAGChunkService(root).build()
+    assert built['pipeline']['occurrences_current']
+    return index
+
+
+def test_real_markdown_fallback_representation_is_the_lexical_evidence(tmp_path):
+    index=_fallback_corpus(tmp_path)
+    lexical=LexicalIndex(tmp_path); lexical.sync()
+    result=LexicalRetriever(tmp_path).retrieve(RetrievalQuery('eligible region',
+        RetrievalScope(representation_types=('markdown',))))
+    assert len(result.hits)==1
+    hit=result.hits[0]
+    assert hit.representation_type=='markdown'
+    assert hit.representation_sha256==__import__('hashlib').sha256(
+        (tmp_path/'derived/fallback.md').read_bytes()).hexdigest()
+    assert hit.locator['source_refs'][0].startswith('markdown:line:')
+    assert hit.occurrences[0]['source_id']=='CALL-1'
+
+
 
 
 def test_existing_but_unmaterialized_acquisition_capture_is_not_a_valid_empty_search(tmp_path):

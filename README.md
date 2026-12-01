@@ -208,6 +208,28 @@ se consulta implícitamente todo el historial. El contrato, la semántica BM25,
 las limitaciones y la reproducción se describen en
 [RAG-003](docs/development/rag-003.md).
 
+La recuperación vectorial usa un perfil local explícito y Sentence Transformers
+como extra opcional (`pip install -e '.[embeddings]'`). Requiere preparar los
+embeddings antes de buscar; la consulta nunca los genera implícitamente. El
+modelo y revisión deben seleccionarse explícitamente y la descarga solo se
+permite con `--allow-download`:
+
+```sh
+public-grants rag embed --directory corpus \
+  --model intfloat/multilingual-e5-small --revision d2648e2 \
+  --device cpu --batch-size 32 --allow-download
+public-grants rag profiles --directory corpus
+public-grants rag search --directory corpus --retriever vector \
+  --profile emb-<sha256-completo> --source bdns --id 945390 \
+  --query 'quién puede solicitar esta ayuda' --top-k 10
+public-grants rag embedding-status --directory corpus \
+  --profile emb-<sha256-completo>
+```
+
+El almacén `corpus/rag/embeddings.sqlite3` es independiente del índice RAG y
+puede conservar múltiples perfiles. La documentación está en
+[RAG-004](docs/development/rag-004.md).
+
 ## Clientes migrados
 
 ```python
@@ -237,8 +259,9 @@ temporal inclusiva y reconstrucción completa desde la exportación siguen
 pendientes. Fechas ausentes o inválidas impiden emitir un plan `latest`.
 
 RAG-001 y RAG-002 proporcionan catálogo y chunks estructurales; RAG-003 añade
-recuperación léxica FTS5/BM25. Embeddings, recuperación vectorial/híbrida,
-reranking y extracción semántica siguen fuera del alcance.
+recuperación léxica FTS5/BM25; RAG-004 añade embeddings locales y recuperación
+vectorial exacta. La recuperación híbrida, reranking y extracción semántica
+siguen fuera del alcance.
 
 Referencias oficiales y evidencia: [contrato BDNS](docs/api/bdns/README.md),
 [contrato SEDIA](docs/api/eu/README.md), [políticas HTTP](docs/api/CONSUMPTION.md).

@@ -1,6 +1,7 @@
 """Interfaz de línea de comandos para descubrimiento y corpus."""
 import argparse
 import json
+import time
 
 from .bdns import BDNSClient
 from .eu import EUClient
@@ -10,7 +11,9 @@ from .corpus import CorpusIndex
 from .processing import DocumentProcessingService
 from .sedia_reconciliation import reconcile_sedia
 from .rag import (ChunkingConfig, LexicalConfig, LexicalIndex, LexicalRetriever, RAGChunkService,
-                  RAGIndex, RetrievalQuery, RetrievalScope, build_catalog)
+                  RAGIndex, RetrievalQuery, RetrievalScope, build_catalog,
+                  EmbeddingBuildService, EmbeddingStore, SentenceTransformerProvider,
+                  VectorRetriever)
 from dataclasses import asdict
 
 
@@ -95,6 +98,30 @@ def main(argv=None):
     rag_search.add_argument('--raw-match', action='store_true', help='habilita explícitamente la sintaxis MATCH de FTS5')
     rag_search.add_argument('--text-weight', type=float, default=1.0)
     rag_search.add_argument('--context-weight', type=float, default=0.5)
+    rag_search.add_argument('--retriever', choices=['lexical','vector'], default='lexical')
+    rag_search.add_argument('--profile')
+    rag_search.add_argument('--device', default='cpu')
+    rag_search.add_argument('--batch-size', type=int, default=32)
+    rag_search.add_argument('--allow-download', action='store_true')
+    rag_embed = rag_commands.add_parser('embed', help='genera o reanuda embeddings documentales de un perfil')
+    rag_embed.add_argument('--directory', default='corpus')
+    rag_embed.add_argument('--model', default='intfloat/multilingual-e5-small')
+    rag_embed.add_argument('--revision')
+    rag_embed.add_argument('--profile', help='verifica el ID de perfil resultante')
+    rag_embed.add_argument('--device', default='cpu')
+    rag_embed.add_argument('--batch-size', type=int, default=32)
+    rag_embed.add_argument('--allow-download', action='store_true',
+                           help='permite carga/descarga explícita desde Hugging Face')
+    rag_embed.add_argument('--max-sequence-length', type=int)
+    rag_embed.add_argument('--length-policy', choices=['window_mean','reject','truncate'], default='window_mean')
+    rag_embed.add_argument('--limit', type=int, help='límite diagnóstico; deja el perfil parcial')
+    rag_embed.add_argument('--rebuild', action='store_true', help='regenera solo este perfil')
+    rag_embed.add_argument('--manifest-out')
+    rag_profiles = rag_commands.add_parser('profiles', help='enumera perfiles de embeddings')
+    rag_profiles.add_argument('--directory', default='corpus')
+    rag_embedding_status = rag_commands.add_parser('embedding-status', help='diagnostica un perfil vectorial')
+    rag_embedding_status.add_argument('--directory', default='corpus')
+    rag_embedding_status.add_argument('--profile', required=True)
     args = parser.parse_args(argv)
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
@@ -162,10 +189,52 @@ def main(argv=None):
                     variant_languages=tuple(args.variant_languages or ()))
                 query = RetrievalQuery(args.query, scope, args.top_k, args.raw_match,
                     args.max_occurrences, False if not args.all_provenance else True)
-                result = asdict(LexicalRetriever(args.directory, config=LexicalConfig(
-                    text_weight=args.text_weight, context_weight=args.context_weight)).retrieve(query))
+                if args.retriever == 'vector':
+                    if not args.profile:
+                        parser.error('--retriever vector requiere --profile')
+                    store=EmbeddingStore(args.directory)
+                    profile=store.profile(args.profile)
+                    if not profile:
+                        parser.error(f'No existe el perfil de embeddings {args.profile}')
+                    semantic=json.loads(profile['semantic_config_json'])
+                    provider=SentenceTransformerProvider(profile['model'],
+                        revision=profile['effective_revision'], device=args.device,
+                        batch_size=args.batch_size, allow_download=args.allow_download,
+                        max_sequence_length=semantic.get('max_sequence_length'),
+                        length_policy=semantic.get('length_policy','window_mean'),
+                        document_prefix=semantic.get('document_prefix',''),
+                        query_prefix=semantic.get('query_prefix',''),
+                        input_policy=semantic.get('input_policy','chunk-context-v1'))
+                    if provider.describe().profile_id != args.profile:
+                        parser.error('El modelo/dependencias locales no coinciden con la identidad del perfil')
+                    result=asdict(VectorRetriever(args.directory,args.profile,provider).retrieve(query))
+                else:
+                    result = asdict(LexicalRetriever(args.directory, config=LexicalConfig(
+                        text_weight=args.text_weight, context_weight=args.context_weight)).retrieve(query))
             except (ValueError, RuntimeError) as exc:
                 parser.error(str(exc))
+        elif args.rag_command == 'embed':
+            try:
+                model_load_start=time.perf_counter()
+                provider=SentenceTransformerProvider(args.model,revision=args.revision,device=args.device,
+                    batch_size=args.batch_size,allow_download=args.allow_download,
+                    max_sequence_length=args.max_sequence_length,length_policy=args.length_policy)
+                model_load_ms=(time.perf_counter()-model_load_start)*1000
+                service=EmbeddingBuildService(args.directory,provider)
+                if args.profile and args.profile!=service.profile_id:
+                    parser.error(f"El perfil calculado es {service.profile_id}, no {args.profile}")
+                result=service.build(rebuild=args.rebuild,batch_size=args.batch_size,limit=args.limit,
+                                     manifest_path=args.manifest_out,model_load_ms=model_load_ms)
+            except (ValueError, RuntimeError) as exc:
+                parser.error(str(exc))
+        elif args.rag_command == 'profiles':
+            store=EmbeddingStore(args.directory)
+            result=[{**profile,'semantic_config_json':json.loads(profile['semantic_config_json']),
+                     'operational_config_json':json.loads(profile['operational_config_json'])}
+                    for profile in store.profiles()]
+        elif args.rag_command == 'embedding-status':
+            store=EmbeddingStore(args.directory)
+            result=store.status(args.profile,RAGIndex(args.directory))
         elif args.rag_command == 'inspect':
             if args.limit < 1:
                 parser.error('--limit debe ser mayor que cero')
@@ -177,6 +246,8 @@ def main(argv=None):
                 result['lexical_index'] = LexicalIndex(args.directory, initialize=False).status()
             except RuntimeError as exc:
                 result['lexical_index'] = {'fts5_available': False, 'error': str(exc)}
+            embedding_path=__import__('pathlib').Path(args.directory)/'rag'/'embeddings.sqlite3'
+            result['embedding_store_exists']=embedding_path.exists()
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     if args.command == 'acquire' and args.plan:

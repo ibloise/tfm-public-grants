@@ -1,0 +1,814 @@
+{
+  "profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+  "queries": [
+    {
+      "name": "bdns-beneficiarios",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+        "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "a539b63ff5efafb4046b7bd0dd062200dc0b34e4888e44b85da4da329d8c4d24",
+        "5cc4d8ebbbe13e3005a91ea95c7b8e23aad091f55f70e33f8a1fe75adb074fcf"
+      ],
+      "vector_top5": [
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+        "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+        "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689",
+        "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+      ],
+      "intersection": [
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "bdns-plazo",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+        "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+        "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+        "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402"
+      ],
+      "vector_top5": [
+        "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+        "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+        "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+        "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+        "7e50e6dcead91517a72dfee5a92f8f8702f47a1d4b7b7f3fbfcbfda4428fa6ff"
+      ],
+      "intersection": [
+        "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+        "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+        "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7"
+      ],
+      "jaccard": 0.42857142857142855,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "bdns-costes",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+        "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+        "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+        "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+        "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609"
+      ],
+      "vector_top5": [
+        "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+        "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+        "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+        "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102"
+      ],
+      "intersection": [
+        "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+        "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+        "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102"
+      ],
+      "jaccard": 0.6666666666666666,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "bdns-justificacion",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "0ac6aed39178c4add984e11497a6e378fa73928a8b9711774d3b5e749bc90677",
+        "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972",
+        "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+        "f56c8b2bb8f63470b39ba09c60d241c564b9bb8d0499a059d3700be7bed3341e"
+      ],
+      "vector_top5": [
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "90b21f3ab0d10b1805b787f6ad1d1f609676e9b25db64d57739dd777f9f316ae",
+        "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af",
+        "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+        "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972"
+      ],
+      "intersection": [
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "bdns-entidades",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+        "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+        "c3562710ab77587297266d132762988aed4a418a6479d70eaa56221508736da3",
+        "9c72a5ff57cf71ba4c1df4516d4704af7cddae84fae662d091ec6a05c071314e",
+        "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8"
+      ],
+      "vector_top5": [
+        "c3562710ab77587297266d132762988aed4a418a6479d70eaa56221508736da3",
+        "adfe7a61cda1bc64798d32fcdd2ce2f07687b84bc1752d6c4e88361c412ae45f",
+        "3573635047925cd85c3ac5bcb30c237714c8456d4899ad46af781be4c413c6ed",
+        "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805",
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258"
+      ],
+      "intersection": [
+        "c3562710ab77587297266d132762988aed4a418a6479d70eaa56221508736da3",
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-eligibility",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "962a22ea04be5f1df4e6a8963e776326fcba228c0eca3a54431dc5ed692cdd86",
+        "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+        "b5df53813297af8dd65d0b77248d1909741c18b1c57aff2315ca5e5ca863d686",
+        "a6e8a0e885176d995afd309e3e5331041823ba14e535e3f6eba17df0d864dac7",
+        "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a"
+      ],
+      "vector_top5": [
+        "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+        "6f5d14429e361a8c0a958e0a53a1f81e8073dc6bcb8d347a7aad5df9ab073f61",
+        "1f277ad3d320c3931ab71474156b193fb9732fc0f3f9a47199c544ef8007232a",
+        "dd480f2106556a468b128d0d426e396c6e27768608cc174c338b713079eafd6f",
+        "28a6cabdb3af02c4890df767425b0a9d75594335eaa3f04a200185d170306071"
+      ],
+      "intersection": [
+        "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6"
+      ],
+      "jaccard": 0.1111111111111111,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-rate",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "cad962ef5aa8df03c1663d885eef9a615fa0febaa9b7023dd409f07a414c2b55",
+        "dabbb49224962819e9d51d353bece479858d5a22528be61d4b22643546e99187",
+        "6ec698df1db9932d4fce582a13da4cad526c32dc358474308a2893102a6f8041",
+        "314180c23662cc087edd2ee96860ae32c6084883797e5bbd84b83da546434f1c",
+        "ae6fa788ac8db90fca0a56a7e1673e8f9d01279109dfc45eebe20251e2a8ea58"
+      ],
+      "vector_top5": [
+        "dabbb49224962819e9d51d353bece479858d5a22528be61d4b22643546e99187",
+        "314180c23662cc087edd2ee96860ae32c6084883797e5bbd84b83da546434f1c",
+        "1a67810705afd8b232e4d5214e932f282e86fa5409afeabf48f0e6892e9c1373",
+        "33e30ecda730b6689df617fe35cefed032794b3b116e0c4d40b9e28e1dd6539f",
+        "29cc1cb800e8fdf7b6dd283bb02fe96a6e811dafc3170a4234ff7fbb911d7172"
+      ],
+      "intersection": [
+        "dabbb49224962819e9d51d353bece479858d5a22528be61d4b22643546e99187",
+        "314180c23662cc087edd2ee96860ae32c6084883797e5bbd84b83da546434f1c"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-consortium",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+        "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737",
+        "f06c88e376bb22aa1d6ee5cf140c2efdb99372e0edd7e503b704dc0c1cac7dcf",
+        "a61e7ddc6a78ca769f605481ae9bc9a41816132b8a870e5920592420138be84c",
+        "a913ac11767dd019ef223c1e982792d806453bf1bec7b84ee95240db7665b622"
+      ],
+      "vector_top5": [
+        "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+        "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737",
+        "620e37d66c2e40afd3ca7494a1e78ed8df56d77e2639b1de30ebb455121e20ff",
+        "afcf0d60eac9f8f239afeff6611f4328ce59d382dac49730024373dc0b2a2628",
+        "4cd60cb7094ffc5d35f25fcc9deb2edbb1999e49068478d2865730ba5a6130a2"
+      ],
+      "intersection": [
+        "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+        "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-duration",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "f6d7ffa8f29fac213986a57a48671647e5bfa320c818e61a75b9f6181cda9228",
+        "3a2856a8d31116869784564bd267f8c519bf0b5da727d6f8121fed0c6af7f5dc",
+        "668ff0334f12596829ad3c62b63bdbb2bfa9504429b885b8a7ea976254677310",
+        "6d98388423d0891c28c19ccb4bd3c5b39f515e8fe47adf634df691e6c4b6cff3",
+        "d28bbdecd7634d613f582e09ff22322320f48365bbcd3a517cb7b6968b2c04d8"
+      ],
+      "vector_top5": [
+        "af20ce16f27eebe6a8bd48bb627d9738ca227c128b13891b3f8a398555339e98",
+        "51a8476655377bfb103aa15253224606715327870b3a1028625aa5c871c38866",
+        "75d19bdd26746c144add0c695ce12a7fbd9448d73bbcae0c8ab595566dcdd0b1",
+        "3a2856a8d31116869784564bd267f8c519bf0b5da727d6f8121fed0c6af7f5dc",
+        "668ff0334f12596829ad3c62b63bdbb2bfa9504429b885b8a7ea976254677310"
+      ],
+      "intersection": [
+        "3a2856a8d31116869784564bd267f8c519bf0b5da727d6f8121fed0c6af7f5dc",
+        "668ff0334f12596829ad3c62b63bdbb2bfa9504429b885b8a7ea976254677310"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-deadline",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+        "861ba03fc27cd270c94777f1b98b68a563d275d5c98fdccd345dfd75734d103d",
+        "07a069da1e53277a38ff647e502bc5c27bab12f62eb273f9cb6f95e503b492f2",
+        "76cb631eacad762703e8fba52a35bcb5d717166bd91db940605e7d0a1dac3e00",
+        "362378c5559a4e600fa920c3fb7bd4ee1fca172b27591e27536fad5b341cbde3"
+      ],
+      "vector_top5": [
+        "a3b9c471938047dcf47b2ff6dc70b9acc5ad280451a02189c8a17ddd238c9a22",
+        "5209f869052a6e67b04ab28f8caf62832a8b36fc7db26694c75ffe03f7f84f2c",
+        "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+        "468c6b3591e688cc91a8ae54971a059f75340955d31ec4ce8f5406774288bfba",
+        "9b79adecebbfdddf8d8d00760e291a5b4165e645ae769982654f53379d72a653"
+      ],
+      "intersection": [
+        "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7"
+      ],
+      "jaccard": 0.1111111111111111,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-exceptions",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "effe4fa21f1266d3b882880e129d2f2b0d487e62a3490d47ce70cd7e848cf562",
+        "8530894f1fe69514d9fbc9905d3f26ecf0ef6cf1d364f01925cbb59379d60d07",
+        "3b4f63bc5d9290c5c84fc01dd98c023a325a0aac63874287855b578e0c884a73",
+        "349e6326aa7e6ea71ecc615a5811dbc72ec92e6f59d70e7953d2bc1d433c4d46",
+        "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e"
+      ],
+      "vector_top5": [
+        "102f9a0a8c53b0b6cf471e3f23d12a8a9281dc3446af4f9030d8e8811400d3c4",
+        "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+        "1f277ad3d320c3931ab71474156b193fb9732fc0f3f9a47199c544ef8007232a",
+        "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+        "ffd570b07da877d54161ba66f86144c84deb88bb208e0be851cbbba8555bb463"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-budget",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "480e91e958342ca4491641ea6d71da8514dc5d8babf78987d5fb1fa7c23f58a5",
+        "46a1920c613336727faf2051fd4d5504e8679253068675e6a26de78258c675c0",
+        "19996fa982b3769274d979e1970796cc051f9080d670ad5a000bf37ba3fa2a2e",
+        "89c7d8abd2d96565c4fbedb7aca7ff85f5f016e5434f511741572a911178fd8d",
+        "d5c9e8dbe9fd34a344b2a216ad8774de5cc98b5ec6088f95d438902ff7f9fdff"
+      ],
+      "vector_top5": [
+        "1c7613f2c4390c1c8a3798ebe434be6a2bc58bd3e940fc07e0af680f394f3b0f",
+        "d5c9e8dbe9fd34a344b2a216ad8774de5cc98b5ec6088f95d438902ff7f9fdff",
+        "dd2a67bd3dfc10ca82d0505fe3f0b08c07b95823949d53c097258db9822411cf",
+        "bf684c362a7a94e7358a1e870fa04e48a398d9a2021f2f95b4657a078d6ff31c",
+        "e958689bb616aff76bce1d2ea17dd022da8a6ece3c1ca9a908350a4a25639d9b"
+      ],
+      "intersection": [
+        "d5c9e8dbe9fd34a344b2a216ad8774de5cc98b5ec6088f95d438902ff7f9fdff"
+      ],
+      "jaccard": 0.1111111111111111,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-reporting",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "3cf6af8bc351f5515577485ba951ac2308c6e2942ab00a391d84ca8c6de089b0",
+        "c327fa0ec750ab70b98cef35a9ea640bcfa79945e26a585423a7eacc44027c9e",
+        "b30cddfb206c96bb45d1d213de9bbaed9be70e42dd7184af49363670f72dd60a",
+        "76ea156ba1d3d6b57713679cb74ec71c051744ab2ee189febd6d251660809af3",
+        "7e7f0bd26ff68d182bb43c28a3f047f5c106fae15a0338c24d145bd440ce8e32"
+      ],
+      "vector_top5": [
+        "f6c457adaac58d0836745ba9a44e0b27d7580e76b158aa82676740638adafde5",
+        "90e3c530a3dfc4d25593bbcd5ed22ea70dd44de5406339412a0ad2efef796d7d",
+        "542e2d2ff4b7cd78ce5944ba1113f029bba42ccaf6658146b5bbbdb22a3d6de1",
+        "c327fa0ec750ab70b98cef35a9ea640bcfa79945e26a585423a7eacc44027c9e",
+        "3cf6af8bc351f5515577485ba951ac2308c6e2942ab00a391d84ca8c6de089b0"
+      ],
+      "intersection": [
+        "c327fa0ec750ab70b98cef35a9ea640bcfa79945e26a585423a7eacc44027c9e",
+        "3cf6af8bc351f5515577485ba951ac2308c6e2942ab00a391d84ca8c6de089b0"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "sedia-variant-en",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "857af8f642c58dfc9e60de018e80105a07c289fcf9f4737ed0a723bb8717e06b"
+      ],
+      "vector_top5": [
+        "1ce2728cfb4037c456ecdf1c39b5297e2825ec634a7fcb0e55e95575f50ff4c2",
+        "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+        "857af8f642c58dfc9e60de018e80105a07c289fcf9f4737ed0a723bb8717e06b",
+        "abeb0975ab6252a139ae8580cd1017df267d24a42a6364ae2aa1c0fdbb2b4bcb",
+        "fbd9701d5e92fdcc53639ffe3f879a79046b85a758fc2eccbd2a50cb176fad64"
+      ],
+      "intersection": [
+        "857af8f642c58dfc9e60de018e80105a07c289fcf9f4737ed0a723bb8717e06b"
+      ],
+      "jaccard": 0.2,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "global-ai",
+      "scope": {
+        "calls": [],
+        "sources": []
+      },
+      "lexical_top5": [
+        "e9c26d42c64275324bd538a027422d2e88ff5c0a4c2a2763e1bc319fbef36c8d",
+        "6236a7ee4cda89f419f5d31a6399eb430799ead7f62da116cf9f877006a6bc62",
+        "584c655a61faae26bfea796ac8e2953d64f06af2f83b3f7cae859cd879fd9039",
+        "604859b519381a4bf3f525039158684909d18d85784d71b778b73d2999ac8d7e",
+        "f85b5bbe9a91415e943b7658e99314a4d88dea3b94bcfb6fb7d744e1e9d0a293"
+      ],
+      "vector_top5": [
+        "00107f0048437c11d2d898f4b9db41e698cc47c07b9a1d21ec9bc6e41a5bc349",
+        "459fc38fe8394258ffd03014f31ffe42f63d55c30df80f13c53b019b2d1a7c31",
+        "45de4e3ed95f2cbc3aa72ec247d11fc91ae551d2bc1f60b745cadf376d785088",
+        "353a15bcfc681a414a21a8f66de788ebbe2f81ea2b203a2db6a50e570b0497f9",
+        "f47bc9874349c2e1407707a1824c069da838cf34fff3c32a2ed93056ccb23efb"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "paraphrase-bdns-es",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "f56c8b2bb8f63470b39ba09c60d241c564b9bb8d0499a059d3700be7bed3341e",
+        "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+        "a539b63ff5efafb4046b7bd0dd062200dc0b34e4888e44b85da4da329d8c4d24",
+        "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689"
+      ],
+      "vector_top5": [
+        "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+        "ab98c9ca8b90aa2f3a7cb05a952395159aab86a541288901cfc12bd297c7b672",
+        "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+        "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+        "2f52782d0f20dba87693fb67b51602275c4fd07909f3fb44ff1efe9dc3bedefe"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "paraphrase-bdns-en",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [],
+      "vector_top5": [
+        "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+        "4a147109d9c23172ca3f9de9b94b059278c8378529d7108b2c55b8b4d403c2cf",
+        "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+        "1f0e0e83ed6e5820bdc25d292fb1987e938195d7763d4033a9c0be4bb3a4ab5a",
+        "7d110ccabf5ff50041272accf250a28579452f5c11aadc6359e3e5f360b0c400"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "beneficiary-cross-en",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945403"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [],
+      "vector_top5": [
+        "e59d6fc46cc5389d81cb6df12d8dd62166572a35ba9fc6afc5ab2ee05fb35551",
+        "03fda3817e9c15fb8f384736ce9c9de3e1316dbb3c4bbc4ff03700ebabd33cf2",
+        "6e2c67cfd668eba9c907e99d7a3334605f7ff59ad4e07dcf7f924a3dfab8f9eb",
+        "2b93f58019554731631ecf95ece6d623c0e2fee42a44a2d9057a252d2354f04b",
+        "33e440c3cd465ec3de86730ab4b35b2d253647ee2b50ae4adccddd17ea037886"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "amount-cross-es",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+        "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+        "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+        "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+        "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af"
+      ],
+      "vector_top5": [
+        "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+        "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+        "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+        "7788b767be7a102dfa02bd90d6733b8e2a691a6c3298afefa9882ddeec4b80e2",
+        "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+      ],
+      "intersection": [
+        "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+        "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90"
+      ],
+      "jaccard": 0.25,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-eligibility",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "5ebc94632f4dab023603a0da80a320ca6a9256dde18c79c63384e609d9d8d9d8",
+        "b6af43c30df50a1f79e519002cfc7a861a664d79cec44def46770f21eb9a80b8",
+        "1dddbe2ece6ce8b9a5e2861d480e357ab6cb9acdb478aa8762d77fc16c74141c",
+        "feb34900689633ea705a47fc233d41d8e65aaddedc55eacc64a694ee388069ab",
+        "589e12b9cfd1650a7a3c73a2fb85e71f16679b92055bfcf0cdc14465aa0f0244"
+      ],
+      "vector_top5": [
+        "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+        "8530894f1fe69514d9fbc9905d3f26ecf0ef6cf1d364f01925cbb59379d60d07",
+        "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a",
+        "9f89574fa1f998f81ac21b281ab329625524900d2432c7d5c64620b7da44ed4c",
+        "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-amount",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "5b89fff3f234801d187232efb65bb9a9f6fcbaebf03ac669702a8d7ee993fff1",
+        "994db5a3b7d963541073c018de5abbf9674b6af135e2d90ec03982d1fc856f59",
+        "9a039b9813085a72af58cd7deee973ae6fc479d248553f89576df1da136a29c4",
+        "f88f48016d77aaeb801211b00cef0f6e3a3f809d90c1d15b252b39ec7b335f77",
+        "94f0fe4582540061045a11aea6573c317696bce08ff201af7c2a8e8ca4efa388"
+      ],
+      "vector_top5": [
+        "d2b77f1ddc55b36b5a308dff8de09a920aea454ec61f910842527bf019698171",
+        "2d9b3152f197524f5c1379b8ad4ffdffe5da12ffbd920aee54b7b318934d0bd9",
+        "8aafd144de5c636a1d251780697488821c92176ef94983642e0ebff48ff1db06",
+        "a8d5e4cb783865e854ca7f80f6f53204fc366ea4e344a439ca634898a795edfc",
+        "be3cc48a2c759f4a9a0aae36df8355c2b83e2fd3448a8e21ed89871250b6fc48"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-country",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "fcbf58b9a0db37ef8da42683da156a02bdc17a33a09b9a20ce8f40ced4b07c10",
+        "8665e421b1f588fe930d8a90c9308dfec68df7cea687500c6912dc24c38cad89",
+        "62979c444efb9413fb0019df91b02261f8864d7a2aaf0886e4e5f5b09a283586",
+        "c1577e195aea1b8bdf7839a084198c981f22693f550a98cf7867afb884ef0db1",
+        "eb2f4e5e817eac9a2a730cd18aa31278482f477e80828651c06b265ce76183e2"
+      ],
+      "vector_top5": [
+        "35af7503e11b9dda651ebb9ee922820c90f2536c02936ee543182670c43d7346",
+        "620e37d66c2e40afd3ca7494a1e78ed8df56d77e2639b1de30ebb455121e20ff",
+        "099cdab311639448d05f660e0aad5548f6c0fa62e4fb12c6c08299affcb425ae",
+        "067570e9bd41390245767714133645a29c66c4dba71fea8f527c58a4bfe1e099",
+        "b29c84293215f6d6e297ee7b299813074b0b873aed4afe19c8fe494c8b2276e9"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-duration",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "81cccfa2df62889c1f54b1d5bf4bd36839dde45aca038823db525e7da8539632",
+        "f79d485741f3c4d59626e9363a21e337a77a97117f5aff5c1cc3cd10af1db20d",
+        "345d2cf6dc021ebd747ee254d2a39dc94924a42e2e352a8c0d90ae0c7b4e99a7",
+        "3a0b7ea48fbec57574a47348e215d136c6ea721a1847ca5a1d88bc6cadc604c1",
+        "7582b89b89c1652267f713e626075a6f85a2b67373bc8d6b72039b25c60630df"
+      ],
+      "vector_top5": [
+        "75d19bdd26746c144add0c695ce12a7fbd9448d73bbcae0c8ab595566dcdd0b1",
+        "f5f612babd3d2ff67c59dc52262e7c0556723b46407c4f82ffabf10cb8a43960",
+        "7597cdee52d57e8fe2db84df62d9d30de8559a1cce2125d11a941ea46dac80ac",
+        "fb5d2d14e4710d133bc762523bbbea2d70c5213950d96b7cf857695b5e6689ec",
+        "8fb338ed8fa002be7ad9094631d9c575a63491c9b21eef8560b22f32aaf783c9"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-consortium",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "9e2da03d0b978af552ccbe0e299b07683daca6f72c798854454b591c0f459318",
+        "8cd8cd1ce4f77ff5a6e227627c3f4eea2d96272563bfc287f341537a77a8cb75",
+        "c9cca69dad44c57abfea2b4aac301e51c3ca90c511905d0633ab9268fd85283d",
+        "4da3c367127830f0b660bc71bc6ba44a970206f53f1bd625fd673fd5315241c1",
+        "3f6dd11d23fe5adc559edd5bf5c8f516eefae3c235e85fa54d46d268e0440bf8"
+      ],
+      "vector_top5": [
+        "c762706d6ac9e0e34d3958b060d0d5fd16f9c29471ef4390b0279f27136fa564",
+        "d2a94b63b7da89ebc3c45157fdb616a74057f27c7b7658dff1156c3cc81b5cd7",
+        "cf922f30a520757da5a7774431ee5c8f74b2663dcc48b481801a3c246407a344",
+        "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+        "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-conditions",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "420483e70a7e47f5f81b66edbd5b5b04f0c3fa16c473573cb2553b19a9e4c908",
+        "b44f18c4ece48d0d416df07787fcb6ae6cf0c6398aa26aeae7f661e9a7c34219",
+        "296b93186a0a58d531fa3e4cb020863c35ffab467b69d9d29d7ef8c9b771f7b7",
+        "9a5db73d7498472975f9c58f7a8847808cff4f9c0f789b1877cb3d0111257d78",
+        "c1a41e3f067edb3331cf91901fd4aaf3612fcb21fe5c7d64ecf4ebf31a9b2a16"
+      ],
+      "vector_top5": [
+        "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+        "b44f18c4ece48d0d416df07787fcb6ae6cf0c6398aa26aeae7f661e9a7c34219",
+        "d2b77f1ddc55b36b5a308dff8de09a920aea454ec61f910842527bf019698171",
+        "102f9a0a8c53b0b6cf471e3f23d12a8a9281dc3446af4f9030d8e8811400d3c4",
+        "902484dbbdbd0a747e89b21d621e550a9ef0d84946527bbc1f2f11e8689a61ad"
+      ],
+      "intersection": [
+        "b44f18c4ece48d0d416df07787fcb6ae6cf0c6398aa26aeae7f661e9a7c34219"
+      ],
+      "jaccard": 0.1111111111111111,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-legal",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "247358a024609fb0cc39b4f0f956d1af8772ff3dae4c3de8e2d152e08476b1f0",
+        "8502e050325d63cd3a708b03571e2c38160cc6e5ea1e0d81779ce7a5a8fa4c97",
+        "c024ed51bc083103f9e1cfeb660fdc77aea8bb2f527b7d07f88dd4154305ec8a",
+        "a1127858aec22341af51c851223f2fbd0f168c5c85fd58d67dabbc4ce6c50d17",
+        "3945f7b4bae5474ca651ab130e7c26ee49bb1c22b9df6d5c4ecc8be47abe3678"
+      ],
+      "vector_top5": [
+        "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+        "e88e9270d4b5c9a15f240c18274acec67fdca1de447fd5076723428f42ababf0",
+        "0938649ad27195cac1d487e936d73bf30bc6686b364854e63266fae1a804bd22",
+        "7063d1e3840670fa492a1e677c7c5cb8b3cae2cc49b5ee3f5f9f06faa1220503",
+        "5413bda1ff186c30714edb72e027ea6cd680540c4fc045cff6f40145911d8a3e"
+      ],
+      "intersection": [],
+      "jaccard": 0.0,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    },
+    {
+      "name": "e5-timing",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "lexical_top5": [
+        "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+        "9dc083b0ba56a1de4f0604ea9b2e00c96864ba9b486526c7ecbf761f7ef7e7e1",
+        "db0057a2810bc263c71176c410883aebf5155db4c309d54e01e617157d048ae7",
+        "07a069da1e53277a38ff647e502bc5c27bab12f62eb273f9cb6f95e503b492f2",
+        "76cb631eacad762703e8fba52a35bcb5d717166bd91db940605e7d0a1dac3e00"
+      ],
+      "vector_top5": [
+        "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+        "9dc083b0ba56a1de4f0604ea9b2e00c96864ba9b486526c7ecbf761f7ef7e7e1",
+        "db0057a2810bc263c71176c410883aebf5155db4c309d54e01e617157d048ae7",
+        "f196008d587620ae433f0e73f00f9b7a45c8308bce72981fd9e7f565640645e5",
+        "5209f869052a6e67b04ab28f8caf62832a8b36fc7db26694c75ffe03f7f84f2c"
+      ],
+      "intersection": [
+        "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+        "9dc083b0ba56a1de4f0604ea9b2e00c96864ba9b486526c7ecbf761f7ef7e7e1",
+        "db0057a2810bc263c71176c410883aebf5155db4c309d54e01e617157d048ae7"
+      ],
+      "jaccard": 0.42857142857142855,
+      "interpretation": "solapamiento descriptivo; no mide relevancia"
+    }
+  ]
+}

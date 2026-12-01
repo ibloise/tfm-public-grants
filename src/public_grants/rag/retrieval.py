@@ -167,6 +167,7 @@ class LexicalIndex:
 
     def status(self):
         with self.index.connect() as db:
+            pipeline = self.index.pipeline_status(db=db)
             exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lexical_fts'").fetchone()
             if not exists:
                 chunks = db.execute('SELECT COUNT(*) FROM chunks').fetchone()[0]
@@ -182,7 +183,7 @@ class LexicalIndex:
                     'catalog_current': bool(catalog and catalog['value'] == 'rag-catalog-v2'),
                     'chunker_code_version': chunker['value'] if chunker else None,
                     'chunker_current': bool(chunker and chunker['value'] == CHUNKER_VERSION),
-                    'synchronized': False, 'empty_valid_index': False}
+                    'pipeline': pipeline, 'synchronized': False, 'empty_valid_index': False}
             chunks = db.execute('SELECT COUNT(*) FROM chunks').fetchone()[0]
             entries = db.execute('SELECT COUNT(*) FROM lexical_entries').fetchone()[0]
             fts = db.execute('SELECT COUNT(*) FROM lexical_fts').fetchone()[0]
@@ -203,7 +204,8 @@ class LexicalIndex:
             synchronized = (meta.get('config_fingerprint') == self.config.index_fingerprint
                             and meta.get('source_generation') == str(generation)
                             and chunks == entries == fts and not pending and not stale
-                            and not mismatched and catalog_current and chunker_current)
+                            and not mismatched and catalog_current and chunker_current
+                            and pipeline['occurrences_current'])
             return {'fts5_available': True, 'index_exists': True,
                     'chunks': chunks, 'indexed_chunks': entries,
                     'fts_entries': fts, 'pending_chunks': pending,
@@ -216,8 +218,32 @@ class LexicalIndex:
                     'catalog_current': catalog_current,
                     'chunker_code_version': chunker['value'] if chunker else None,
                     'chunker_current': chunker_current,
+                    'pipeline': pipeline,
                     'synchronized': synchronized,
                     'empty_valid_index': synchronized and chunks == 0}
+
+    def quick_status(self):
+        """Comprueba generaciones y prerequisitos sin contar ni comparar todos los vectores/entradas."""
+        with self.index.connect() as db:
+            tables = {r['name'] for r in db.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('lexical_fts','lexical_meta')")}
+            if len(tables) != 2:
+                return {'synchronized': False, 'index_exists': False, 'reason': 'index_missing'}
+            meta = {r['key']: r['value'] for r in db.execute('SELECT key,value FROM lexical_meta')}
+            generation = self._generation(db)
+            pipeline = self.index.pipeline_status(db=db)
+            catalog = db.execute("SELECT value FROM rag_meta WHERE key='build_config_version'").fetchone()
+            chunker = db.execute("SELECT value FROM rag_meta WHERE key='chunker_code_version'").fetchone()
+            current = (meta.get('config_fingerprint') == self.config.index_fingerprint
+                       and meta.get('source_generation') == str(generation)
+                       and catalog is not None and catalog['value'] == 'rag-catalog-v2'
+                       and chunker is not None and chunker['value'] == CHUNKER_VERSION
+                       and pipeline['occurrences_current'])
+            return {'synchronized': current, 'index_exists': True,
+                    'source_generation': generation,
+                    'indexed_generation': meta.get('source_generation'),
+                    'pipeline': pipeline,
+                    'configuration_fingerprint': meta.get('config_fingerprint')}
 
     def sync(self, *, rebuild=False):
         with self.index.connect() as db:
@@ -229,6 +255,9 @@ class LexicalIndex:
             chunker = db.execute("SELECT value FROM rag_meta WHERE key='chunker_code_version'").fetchone()
             if not chunker or chunker['value'] != CHUNKER_VERSION:
                 raise RuntimeError('Chunks obsoletos para la versión actual; ejecute `public-grants rag chunk`')
+            pipeline = self.index.pipeline_status(db=db)
+            if not pipeline['occurrences_current']:
+                raise RuntimeError('Catálogo o relaciones sin materializar en chunks; ejecute `public-grants rag chunk`')
             source = {r['chunk_id']: (r['text'], r['context_text'])
                       for r in db.execute('SELECT chunk_id,text,context_text FROM chunks')}
             existing = {r['chunk_id']: (r['fts_rowid'], r['content_fingerprint'])
@@ -284,6 +313,80 @@ def build_match_query(text: str, *, raw_match=False) -> str:
     return ' OR '.join('"' + term.replace('"', '""') + '"' for term in dict.fromkeys(terms))
 
 
+class RetrievalServices:
+    """Semántica de ámbito/procedencia compartida por los recuperadores."""
+
+    @staticmethod
+    def filter_sql(scope, alias='o', doc_alias='d', chunk_alias='c'):
+        clauses, params = [], []
+        def in_filter(column, values):
+            if values:
+                clauses.append(f"{column} IN ({','.join('?' for _ in values)})")
+                params.extend(values)
+        in_filter(f'{alias}.source', scope.sources)
+        if scope.calls:
+            clauses.append('(' + ' OR '.join(f'({alias}.source=? AND {alias}.source_id=?)'
+                                              for _ in scope.calls) + ')')
+            for call in scope.calls:
+                params.extend(call)
+        in_filter(f'{alias}.capture_id', scope.capture_ids)
+        in_filter(f'{alias}.corpus_document_id', scope.corpus_document_ids)
+        if scope.variant_languages:
+            clauses.append(f"json_extract({alias}.provenance_json,'$.variant_language') IN (" +
+                           ','.join('?' for _ in scope.variant_languages) + ')')
+            params.extend(scope.variant_languages)
+        in_filter(f'{doc_alias}.language', scope.document_languages)
+        in_filter(f'{doc_alias}.document_id', scope.document_ids)
+        in_filter(f'{chunk_alias}.representation_type', scope.representation_types)
+        in_filter(f'{chunk_alias}.block_type', scope.block_types)
+        return clauses, params
+
+    @staticmethod
+    def validate_capture_scope(index, root, scope):
+        if not scope.capture_ids:
+            return
+        with index.connect() as db:
+            marks = ','.join('?' for _ in scope.capture_ids)
+            materialized = {r['capture_id'] for r in db.execute(
+                f'SELECT DISTINCT capture_id FROM document_relations WHERE capture_id IN ({marks})',
+                scope.capture_ids)}
+        missing = set(scope.capture_ids) - materialized
+        if not missing:
+            return
+        corpus_path = Path(root) / 'index.sqlite3'
+        known = set()
+        if corpus_path.exists():
+            corpus = sqlite3.connect(f'{corpus_path.as_uri()}?mode=ro', uri=True)
+            try:
+                if corpus.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='captures'").fetchone():
+                    marks = ','.join('?' for _ in missing)
+                    known = {r[0] for r in corpus.execute(
+                        f'SELECT id FROM captures WHERE id IN ({marks})', tuple(sorted(missing)))}
+            finally:
+                corpus.close()
+        if known:
+            raise ValueError('La captura existe en el índice de adquisición pero no en el catálogo RAG; ejecute rag build con esa captura explícita')
+        raise ValueError('La captura solicitada no está materializada en el catálogo RAG')
+
+    @staticmethod
+    def occurrences(db, rows, scope, query):
+        return LexicalRetriever._occurrences(None, db, rows, scope, query)
+
+    @staticmethod
+    def build_hits(rows, occurrence_map, *, score_order, retriever, score_key='score'):
+        hits = []
+        for rank, row in enumerate(rows, 1):
+            count, items = occurrence_map.get(row['chunk_id'], (0, []))
+            hits.append(RetrievalHit(
+                row['chunk_id'], row['indexed_document_id'], row['text'], row['context_text'],
+                row['block_type'], rank, float(row[score_key]), score_order, retriever,
+                json.loads(row['locator_json']) if isinstance(row['locator_json'], str) else row['locator_json'],
+                row['page_start'], row['page_end'], row['representation_type'],
+                row['representation_sha256'], row.get('document_language'), count,
+                count > len(items), tuple(items)))
+        return tuple(hits)
+
+
 class LexicalRetriever:
     def __init__(self, directory, *, index_path=None, config=None):
         self.root = Path(directory).resolve()
@@ -291,66 +394,20 @@ class LexicalRetriever:
         self.index = self.lexical.index
 
     @staticmethod
-    def _filter_sql(scope, alias='o', doc_alias='d'):
-        clauses, params = [], []
-        def in_filter(column, values):
-            if values:
-                marks = ','.join('?' for _ in values)
-                clauses.append(f'{column} IN ({marks})')
-                params.extend(values)
-        in_filter(f'{alias}.source', scope.sources)
-        if scope.calls:
-            clauses.append('(' + ' OR '.join(f'({alias}.source=? AND {alias}.source_id=?)'
-                                            for _ in scope.calls) + ')')
-            for call in scope.calls:
-                params.extend(call)
-        in_filter(f'{alias}.capture_id', scope.capture_ids)
-        in_filter(f'{alias}.corpus_document_id', scope.corpus_document_ids)
-        if scope.variant_languages:
-            clauses.append("json_extract(" + alias + ".provenance_json,'$.variant_language') IN (" +
-                           ','.join('?' for _ in scope.variant_languages) + ')')
-            params.extend(scope.variant_languages)
-        # Document language is a document property and can be null/unknown.
-        in_filter(f'{doc_alias}.language', scope.document_languages)
-        in_filter(f'{doc_alias}.document_id', scope.document_ids)
-        in_filter(f'{doc_alias}.representation_type', scope.representation_types)
-        return clauses, params
+    def _filter_sql(scope, alias='o', doc_alias='d', chunk_alias='c'):
+        return RetrievalServices.filter_sql(scope, alias, doc_alias, chunk_alias)
 
     def retrieve(self, query: RetrievalQuery) -> RetrievalResult:
         start = time.perf_counter()
-        status = self.lexical.status()
+        status = self.lexical.quick_status()
         if not status['synchronized']:
-            raise RuntimeError('Índice léxico obsoleto o incompleto; ejecute `public-grants rag index-lexical`')
+            raise RuntimeError('Índice o etapas RAG obsoletos/incompletos; ejecute `public-grants rag build`, `public-grants rag chunk` y `public-grants rag index-lexical` según el diagnóstico `rag status`')
         match = build_match_query(query.text, raw_match=query.raw_match)
         scope = query.scope
-        if scope.capture_ids:
-            with self.index.connect() as db:
-                marks = ','.join('?' for _ in scope.capture_ids)
-                materialized = {r['capture_id'] for r in db.execute(
-                    f'SELECT DISTINCT capture_id FROM document_relations WHERE capture_id IN ({marks})',
-                    scope.capture_ids)}
-            missing = set(scope.capture_ids) - materialized
-            if missing:
-                corpus_path = self.root / 'index.sqlite3'
-                known = set()
-                if corpus_path.exists():
-                    corpus = sqlite3.connect(f'{corpus_path.as_uri()}?mode=ro', uri=True)
-                    try:
-                        if corpus.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='captures'").fetchone():
-                            marks = ','.join('?' for _ in missing)
-                            known = {r[0] for r in corpus.execute(
-                                f'SELECT id FROM captures WHERE id IN ({marks})', tuple(sorted(missing)))}
-                    finally:
-                        corpus.close()
-                if known:
-                    raise ValueError('La captura existe en el índice de adquisición pero no en el catálogo RAG; ejecute rag build con esa captura explícita')
-                raise ValueError('La captura solicitada no está materializada en el catálogo RAG')
-        clauses, params = self._filter_sql(scope)
-        if scope.block_types:
-            clauses.append(f"c.block_type IN ({','.join('?' for _ in scope.block_types)})")
-            params.extend(scope.block_types)
-        sql = f'''SELECT c.*,d.representation_type AS document_representation,
-                  d.representation_sha256 AS document_representation_sha256,
+        RetrievalServices.validate_capture_scope(self.index, self.root, scope)
+        clauses, params = RetrievalServices.filter_sql(scope)
+        sql = f'''SELECT c.*,d.representation_type AS catalog_representation_type,
+                  d.representation_sha256 AS catalog_representation_sha256,
                   d.language AS document_language,
                   bm25(lexical_fts,?,?) AS score
             FROM lexical_fts JOIN lexical_entries e ON e.fts_rowid=lexical_fts.rowid
@@ -366,34 +423,27 @@ class LexicalRetriever:
         try:
             with self.index.connect() as db:
                 rows = [dict(row) for row in db.execute(sql, bind)]
-                occurrences = self._occurrences(db, rows, scope, query)
+                occurrences = RetrievalServices.occurrences(db, rows, scope, query)
         except sqlite3.OperationalError as exc:
             if query.raw_match:
                 raise ValueError(f'Sintaxis FTS5 no válida: {exc}') from exc
             raise
-        hits = []
-        for rank, row in enumerate(rows, 1):
-            count, items = occurrences.get(row['chunk_id'], (0, []))
-            hits.append(RetrievalHit(row['chunk_id'], row['indexed_document_id'], row['text'],
-                row['context_text'], row['block_type'], rank, float(row['score']),
-                'lower_is_better', 'sqlite-fts5-bm25', json.loads(row['locator_json']),
-                row['page_start'], row['page_end'], row['document_representation'],
-                row['document_representation_sha256'], row['document_language'], count,
-                count > len(items), tuple(items)))
+        hits = RetrievalServices.build_hits(rows, occurrences, score_order='lower_is_better',
+                                            retriever='sqlite-fts5-bm25')
         return RetrievalResult(query.text, match, scope, 'sqlite-fts5-bm25',
             {'version': self.lexical.config.version, 'fingerprint': self.lexical.config.fingerprint,
              'tokenizer': self.lexical.config.tokenizer,
              'bm25_weights': {'text': self.lexical.config.text_weight,
                               'context': self.lexical.config.context_weight},
              'statistics_scope': 'índice FTS completo; los filtros limitan candidatos, no estadísticas BM25'},
-            tuple(hits), (time.perf_counter()-start)*1000)
+            hits, (time.perf_counter()-start)*1000)
 
     def _occurrences(self, db, rows, scope, query):
         if not rows:
             return {}
         ids = [row['chunk_id'] for row in rows]
         in_chunks = ','.join('?' for _ in ids)
-        clauses, params = self._filter_sql(scope)
+        clauses, params = RetrievalServices.filter_sql(scope)
         where = (' AND ' + ' AND '.join(clauses)) if clauses else ''
         limit_per_hit = 10**9 if query.include_all_provenance else query.max_occurrences_per_hit
         sql = f'''WITH eligible AS (

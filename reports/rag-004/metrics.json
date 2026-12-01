@@ -1,0 +1,258 @@
+{
+  "profile_exists": true,
+  "status": "complete",
+  "synchronized": true,
+  "chunk_generation": 11107,
+  "indexed_generation": 11107,
+  "target_chunks": 11107,
+  "embedded_chunks": 11107,
+  "pending_chunks": 0,
+  "error_count": 0,
+  "pipeline": {
+    "catalog_built": true,
+    "catalog_version": "rag-catalog-v2",
+    "document_count": 33,
+    "relation_count": 1790,
+    "chunked_documents": 33,
+    "pending_documents": 0,
+    "failed_documents": 0,
+    "not_processable_documents": 0,
+    "chunking_configuration_fingerprint": "8f77f4e7c5c595e5d359c43f8a1d77a1f7343232d695e0d4d93dd81c53ae5f6d",
+    "chunker_code_version": "structural-v2",
+    "occurrences_current": true
+  },
+  "profile": {
+    "profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+    "provider": "sentence-transformers",
+    "model": "intfloat/multilingual-e5-small",
+    "requested_revision": "d2648e2",
+    "effective_revision": "d2648e288f5fe1641aeab663a7fa6d1f0d1daff2",
+    "dimensions": 384,
+    "dtype": "float32",
+    "normalization": "l2-float32",
+    "semantic_config_json": "{\"adapter_version\":\"sentence-transformers-adapter-v1\",\"dependency_versions\":{\"huggingface-hub\":\"2.5.0\",\"numpy\":\"2.5.5\",\"sentence-transformers\":\"5.7.0\",\"torch\":\"2.15.0\",\"transformers\":\"5.24.1\"},\"document_prefix\":\"passage: \",\"dtype\":\"float32\",\"input_policy\":\"chunk-context-v1\",\"length_policy\":\"window_mean\",\"max_sequence_length\":512,\"normalization\":\"l2-float32\",\"query_prefix\":\"query: \",\"special_tokens\":true,\"window_aggregation\":\"mean-then-l2\"}",
+    "operational_config_json": "{\"allow_download\":false,\"batch_size\":128,\"device\":\"cpu\"}",
+    "profile_fingerprint": "85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+    "created_at": "2026-12-01T18:35:42.969288+00:00"
+  },
+  "stored_rows": 11107,
+  "target_current_chunks": 11107,
+  "orphan_embeddings": 0,
+  "error_rows": 0,
+  "dimensions": 384,
+  "vector_bytes": 17060352,
+  "database_bytes": 25604096,
+  "invalid_vectors": 0,
+  "stale_input_fingerprints": 0,
+  "pending_current_chunks": 0,
+  "vector_validation": {
+    "invalid_rows": 0,
+    "norm_count": 11107,
+    "norm_min": 0.9999998807907104,
+    "norm_median": 1.0,
+    "norm_max": 1.0000001192092896
+  },
+  "runs": [
+    {
+      "run_id": "52be4ec3e412405a9b74c915482188bc",
+      "profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+      "status": "interrupted",
+      "started_at": "2026-12-01T18:35:42.969065+00:00",
+      "finished_at": "2026-12-01T18:39:19.357172+00:00",
+      "manifest_path": "/tmp/tfm-rag004-corpus/rag/embedding-manifests/rag-004-evaluation.json",
+      "details_json": {
+        "reason": "una ejecución posterior reanudó el perfil"
+      }
+    },
+    {
+      "run_id": "1069621f30474999a55539e96e50ae6e",
+      "profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+      "status": "complete",
+      "started_at": "2026-12-01T18:39:19.356821+00:00",
+      "finished_at": "2026-12-01T18:52:45.716298+00:00",
+      "manifest_path": "/tmp/tfm-rag004-corpus/rag/embedding-manifests/rag-004-evaluation.json",
+      "details_json": {
+        "errors": 0,
+        "generated": 9603,
+        "generation_after": 11107,
+        "generation_before": 11107,
+        "input_policy": "chunk-context-v1",
+        "manifest_path": "/tmp/tfm-rag004-corpus/rag/embedding-manifests/rag-004-evaluation.json",
+        "model_info": {
+          "dimensions": 384,
+          "effective_revision": "d2648e288f5fe1641aeab663a7fa6d1f0d1daff2",
+          "max_sequence_length": 512,
+          "model": "intfloat/multilingual-e5-small",
+          "operational_configuration": {
+            "allow_download": false,
+            "batch_size": 128,
+            "device": "cpu"
+          },
+          "provider": "sentence-transformers",
+          "requested_revision": "d2648e288f5fe1641aeab663a7fa6d1f0d1daff2",
+          "semantic_configuration": {
+            "adapter_version": "sentence-transformers-adapter-v1",
+            "dependency_versions": {
+              "huggingface-hub": "2.5.0",
+              "numpy": "2.5.5",
+              "sentence-transformers": "5.7.0",
+              "torch": "2.15.0",
+              "transformers": "5.24.1"
+            },
+            "document_prefix": "passage: ",
+            "dtype": "float32",
+            "input_policy": "chunk-context-v1",
+            "length_policy": "window_mean",
+            "max_sequence_length": 512,
+            "normalization": "l2-float32",
+            "query_prefix": "query: ",
+            "special_tokens": true,
+            "window_aggregation": "mean-then-l2"
+          }
+        },
+        "reused": 1504,
+        "timing_ms": {
+          "generation_total_ms": 806359.471594,
+          "input_preparation_ms": 3343.931656999871,
+          "model_load_ms": 5072.723980999967,
+          "persistence_ms": 123.10444799925335,
+          "provider_inference_ms": 802492.6194219996
+        }
+      }
+    }
+  ],
+  "query_benchmarks": [
+    {
+      "name": "global",
+      "scope_calls": [],
+      "repetitions_after_warmup": 7,
+      "lexical": {
+        "warmup_ms": 14.881481999964308,
+        "median_ms": 15.06508100010251,
+        "p95_empirical_ms": 18.285044999856837
+      },
+      "vector": {
+        "warmup_ms": 272.67852699992545,
+        "median_ms": 267.3546720000104,
+        "p95_empirical_ms": 386.65470899991305,
+        "last_stage_timings_ms": {
+          "total": 272.67852699992545,
+          "query_embedding": 81.04372499997226,
+          "vector_load_and_validate": 169.5361160000175,
+          "similarity_and_rank": 15.218812000057369
+        }
+      }
+    },
+    {
+      "name": "bdns-call",
+      "scope_calls": [
+        [
+          "bdns",
+          "945390"
+        ]
+      ],
+      "repetitions_after_warmup": 7,
+      "lexical": {
+        "warmup_ms": 2.4536649998481153,
+        "median_ms": 2.590940999880331,
+        "p95_empirical_ms": 2.779470000177753
+      },
+      "vector": {
+        "warmup_ms": 56.27599000013106,
+        "median_ms": 81.09215700005734,
+        "p95_empirical_ms": 112.49677299997529,
+        "last_stage_timings_ms": {
+          "total": 56.27599000013106,
+          "query_embedding": 17.12181699986104,
+          "vector_load_and_validate": 36.89497299978939,
+          "similarity_and_rank": 0.23460600004909793
+        }
+      }
+    },
+    {
+      "name": "sedia-call",
+      "scope_calls": [
+        [
+          "sedia",
+          "HORIZON-CL6-2027-02-FARM2FORK-03"
+        ]
+      ],
+      "repetitions_after_warmup": 7,
+      "lexical": {
+        "warmup_ms": 18.47396099992693,
+        "median_ms": 19.86929500003498,
+        "p95_empirical_ms": 20.400033999976586
+      },
+      "vector": {
+        "warmup_ms": 181.9284680000237,
+        "median_ms": 542.6603899998099,
+        "p95_empirical_ms": 941.6158770000038,
+        "last_stage_timings_ms": {
+          "total": 181.9284680000237,
+          "query_embedding": 39.181586000040625,
+          "vector_load_and_validate": 122.46283600006791,
+          "similarity_and_rank": 12.009310999928857
+        }
+      }
+    },
+    {
+      "name": "sedia-many-relations",
+      "scope_calls": [
+        [
+          "sedia",
+          "HORIZON-CL6-2027-02-FARM2FORK-03"
+        ]
+      ],
+      "repetitions_after_warmup": 7,
+      "lexical": {
+        "warmup_ms": 48.064156999998886,
+        "median_ms": 14.267232000065633,
+        "p95_empirical_ms": 14.69841300013286
+      },
+      "vector": {
+        "warmup_ms": 923.9363039998807,
+        "median_ms": 215.55354400015858,
+        "p95_empirical_ms": 463.5472219999883,
+        "last_stage_timings_ms": {
+          "total": 923.9363039998807,
+          "query_embedding": 738.8553610001054,
+          "vector_load_and_validate": 143.57902699998704,
+          "similarity_and_rank": 27.649273000179164
+        }
+      }
+    }
+  ],
+  "evaluation_method": {
+    "queries": 27,
+    "semantic_gold_standard": false,
+    "reported_metrics": "ranking overlap/Jaccard is descriptive only; no precision/recall/MRR/nDCG claims",
+    "device": "cpu",
+    "top_k": 5,
+    "occurrence_cap": 2
+  },
+  "integrity_checks": {
+    "rag_sqlite": "ok",
+    "rag_foreign_key_violations": 0,
+    "fts5_integrity": "ok",
+    "fts_entries": 11107,
+    "chunks": 11107,
+    "embeddings_sqlite": "ok",
+    "embedding_rows": 11107,
+    "invalid_vector_rows": 0
+  },
+  "repeat_sync": {
+    "status": "complete",
+    "target_chunks": 11107,
+    "generated_embeddings": 0,
+    "reused_embeddings": 11107,
+    "errors": 0,
+    "generation_total_ms": 3483.7460039998405,
+    "model_load_ms": 5504.399322999916
+  },
+  "environment": {
+    "hardware": {
+      "cpu_model": "Intel(R) Core(TM) i7-9700F CPU @ 3.00GHz",
+      "host_memory_total": "15 GiB"
+    }
+  }
+}

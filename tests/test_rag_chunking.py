@@ -544,7 +544,7 @@ def test_schema_v1_migration_keeps_existing_documents_and_chunks(tmp_path):
     with index.connect() as db:
         row = db.execute("SELECT text,representation_type,representation_sha256 FROM chunks WHERE chunk_id='c1'").fetchone()
         assert tuple(row) == ('text', '', '')
-        assert db.execute('PRAGMA user_version').fetchone()[0] == 3
+        assert db.execute('PRAGMA user_version').fetchone()[0] == 4
         assert db.execute('PRAGMA foreign_key_check').fetchall() == []
 
 

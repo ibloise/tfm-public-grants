@@ -138,8 +138,14 @@ def test_rag_index_creates_schema_and_typed_chunk_contracts(tmp_path):
     assert index.path == tmp_path / 'rag' / 'rag.sqlite3'
     assert index.status() == {'indexed_documents': 0, 'document_relations': 0, 'chunks': 0,
                               'chunk_occurrences': 0, 'catalog_limitations': 0,
-                              'build_config_version': None, 'schema_version': 3,
-                              'documents_chunked': 0, 'chunking_limitations': 0}
+                              'build_config_version': None, 'schema_version': 4,
+                              'documents_chunked': 0, 'chunking_limitations': 0,
+                              'pipeline': {'catalog_built': False, 'catalog_version': None,
+                                  'document_count': 0, 'relation_count': 0, 'chunked_documents': 0,
+                                  'pending_documents': 0, 'failed_documents': 0,
+                                  'not_processable_documents': 0,
+                                  'chunking_configuration_fingerprint': None,
+                                  'chunker_code_version': None, 'occurrences_current': False}}
     assert Chunk('c', 'd', 'text', 0, 'paragraph').position == 0
     assert ChunkOccurrence('o', 'c', 'bdns', '1', 'cap', 1, None, 'notice', 'es').capture_id == 'cap'
 

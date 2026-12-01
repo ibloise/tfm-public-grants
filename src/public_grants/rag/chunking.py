@@ -679,6 +679,9 @@ class RAGChunkService:
         self.chunker = StructuralChunker(self.config)
 
     def build(self, *, source=None, identifiers=None):
+        with self.index.connect() as db:
+            db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunking_configuration_fingerprint',?)",
+                       (self.config.fingerprint,))
         identifiers = [str(value) for value in identifiers or []]
         documents = self.index.documents_for_scope(source=source, identifiers=identifiers)
         selected_ids = [item['document_id'] for item in documents]
@@ -697,6 +700,7 @@ class RAGChunkService:
                 or (state['representation_type'] == 'markdown'
                     and self.reader._markdown_hash_matches(document, state['representation_sha256']))))
             if (state and primary_valid
+                    and state.get('build_status', 'completed') == 'completed'
                     and state['source_representation_type'] == document['representation_type']
                     and state['source_representation_sha256'] == document['representation_sha256']
                     and used_representation_valid
@@ -708,23 +712,37 @@ class RAGChunkService:
                     'representation_sha256': state['representation_sha256'],
                     'chunking_version': state['chunking_version'], 'limitations': []})
             else:
-                read = self.reader.read(document)
-                chunks, chunk_limits = self.chunker.chunk(document_id, read.representation_type,
-                    read.representation_sha256, read.blocks) if read.valid else ([], [])
-                limitations = read.limitations + [self.reader._limitation(
-                    item['code'], item.get('path', document['path']), item['detail'])
-                    for item in chunk_limits]
-                limitations = [{**item, 'limitation_id': _digest([
-                    document_id, item['code'], item.get('path'), item['detail']])}
-                    for item in limitations]
-                results.append({'document_id': document_id, 'replace': True, 'valid': read.valid,
-                    'generated': True,
-                    'chunks': chunks, 'representation_type': read.representation_type,
-                    'representation_sha256': read.representation_sha256,
-                    'chunking_version': self.config.fingerprint,
-                    'source_representation_type': document['representation_type'],
-                    'source_representation_sha256': document['representation_sha256'],
-                    'limitations': limitations})
+                try:
+                    read = self.reader.read(document)
+                    chunks, chunk_limits = self.chunker.chunk(document_id, read.representation_type,
+                        read.representation_sha256, read.blocks) if read.valid else ([], [])
+                    limitations = read.limitations + [self.reader._limitation(
+                        item['code'], item.get('path', document['path']), item['detail'])
+                        for item in chunk_limits]
+                    limitations = [{**item, 'limitation_id': _digest([
+                        document_id, item['code'], item.get('path'), item['detail']])}
+                        for item in limitations]
+                    results.append({'document_id': document_id, 'replace': True, 'valid': read.valid,
+                        'build_status': 'completed' if read.valid else 'not_processable',
+                        'generated': True, 'chunks': chunks,
+                        'representation_type': read.representation_type,
+                        'representation_sha256': read.representation_sha256,
+                        'chunking_version': self.config.fingerprint,
+                        'source_representation_type': document['representation_type'],
+                        'source_representation_sha256': document['representation_sha256'],
+                        'limitations': limitations})
+                except Exception as exc:
+                    item = self.reader._limitation('chunking_failed', document['path'],
+                        f'{type(exc).__name__}: {exc}')
+                    item['limitation_id'] = _digest([document_id,item['code'],item['path'],item['detail']])
+                    results.append({'document_id':document_id,'replace':True,'valid':False,
+                        'build_status':'failed','generated':True,'chunks':[],
+                        'representation_type':document['representation_type'],
+                        'representation_sha256':document['representation_sha256'],
+                        'chunking_version':self.config.fingerprint,
+                        'source_representation_type':document['representation_type'],
+                        'source_representation_sha256':document['representation_sha256'],
+                        'limitations':[item], 'error':f'{type(exc).__name__}: {exc}'})
             current_chunks = results[-1]['chunks']
             occurrences[document_id] = self._occurrences(current_chunks, by_document.get(document_id, []))
         self.index.sync_chunks(results, occurrences)
@@ -732,9 +750,11 @@ class RAGChunkService:
             db.execute("INSERT OR REPLACE INTO rag_meta(key,value) VALUES ('chunker_code_version',?)",
                        (CHUNKER_VERSION,))
         status = self.index.status()
-        status.update({'status': 'completed', 'selected_documents': len(documents),
+        failures = sum(item.get('build_status') == 'failed' for item in results)
+        status.update({'status': 'partial' if failures else 'completed', 'selected_documents': len(documents),
                        'generated_documents': sum(bool(item.get('generated') and item['valid']) for item in results),
                        'reused_documents': sum(bool(not item['replace']) for item in results),
+                       'failed_documents': failures,
                        'details': [limitation for result in results for limitation in result['limitations']]})
         return status
 

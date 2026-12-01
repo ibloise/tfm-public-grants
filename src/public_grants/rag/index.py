@@ -10,7 +10,7 @@ from .models import Chunk, ChunkOccurrence, DocumentRelation, IndexedDocument
 
 
 class RAGIndex:
-    SCHEMA_VERSION = 3
+    SCHEMA_VERSION = 4
 
     def __init__(self, directory, *, path=None):
         directory = Path(directory)
@@ -18,7 +18,7 @@ class RAGIndex:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             version = db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0, 1, 2, self.SCHEMA_VERSION):
+            if version not in (0, 1, 2, 3, self.SCHEMA_VERSION):
                 raise RuntimeError(f'Versión de RAGIndex no soportada: {version}')
             self._create_schema(db)
             self._migrate_chunk_schema(db)
@@ -84,7 +84,13 @@ class RAGIndex:
                 representation_sha256 TEXT NOT NULL, chunking_version TEXT NOT NULL,
                 source_representation_type TEXT NOT NULL DEFAULT '',
                 source_representation_sha256 TEXT NOT NULL DEFAULT '',
+                relations_generation INTEGER NOT NULL DEFAULT 0,
+                build_status TEXT NOT NULL DEFAULT 'completed', error TEXT,
                 FOREIGN KEY(indexed_document_id) REFERENCES indexed_documents(document_id))''',
+            '''CREATE TABLE IF NOT EXISTS document_relation_state(
+                indexed_document_id TEXT PRIMARY KEY, generation INTEGER NOT NULL DEFAULT 0)''',
+            '''CREATE TABLE IF NOT EXISTS document_occurrence_state(
+                indexed_document_id TEXT PRIMARY KEY, generation INTEGER NOT NULL DEFAULT 0)''',
             '''CREATE TABLE IF NOT EXISTS chunk_limitations(
                 limitation_id TEXT PRIMARY KEY, indexed_document_id TEXT NOT NULL,
                 code TEXT NOT NULL, path TEXT, detail TEXT NOT NULL,
@@ -92,6 +98,12 @@ class RAGIndex:
         ]
         for statement in statements:
             db.execute(statement)
+        db.execute("INSERT OR IGNORE INTO rag_meta(key,value) VALUES ('chunk_generation','0')")
+        for operation in ('INSERT', 'UPDATE', 'DELETE'):
+            db.execute(f'''CREATE TRIGGER IF NOT EXISTS rag_chunks_{operation.lower()}_generation
+                AFTER {operation} ON chunks BEGIN
+                UPDATE rag_meta SET value=CAST(value AS INTEGER)+1 WHERE key='chunk_generation';
+            END''')
         db.execute('CREATE INDEX IF NOT EXISTS idx_rag_relations_call '
                    'ON document_relations(source,source_id,capture_id)')
         db.execute('CREATE INDEX IF NOT EXISTS idx_rag_relations_corpus_document '
@@ -113,6 +125,43 @@ class RAGIndex:
         for name in ('source_representation_type', 'source_representation_sha256'):
             if name not in build_columns:
                 db.execute(f"ALTER TABLE chunk_builds ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
+        build_additions = {
+            'relations_generation': 'INTEGER NOT NULL DEFAULT 0',
+            'occurrences_generation': 'INTEGER NOT NULL DEFAULT 0',
+            'build_status': "TEXT NOT NULL DEFAULT 'completed'",
+            'error': 'TEXT',
+        }
+        for name, declaration in build_additions.items():
+            if name not in build_columns:
+                db.execute(f'ALTER TABLE chunk_builds ADD COLUMN {name} {declaration}')
+        for event, operation in [('insert', 'NEW'), ('update', 'NEW'), ('delete', 'OLD')]:
+            db.execute(f'''CREATE TRIGGER IF NOT EXISTS rag_relation_{event}_generation
+                AFTER {event.upper()} ON document_relations BEGIN
+                INSERT INTO document_relation_state(indexed_document_id,generation)
+                    VALUES ({operation}.indexed_document_id,1)
+                ON CONFLICT(indexed_document_id) DO UPDATE SET generation=generation+1;
+            END''')
+        db.execute('''INSERT OR IGNORE INTO document_relation_state(indexed_document_id,generation)
+            SELECT DISTINCT indexed_document_id,1 FROM document_relations''')
+        db.execute('''INSERT OR IGNORE INTO document_occurrence_state(indexed_document_id,generation)
+            SELECT DISTINCT c.indexed_document_id,1 FROM chunks c JOIN chunk_occurrences o USING(chunk_id)''')
+        for event, operation in [('insert','NEW'),('delete','OLD')]:
+            db.execute(f'''CREATE TRIGGER IF NOT EXISTS rag_occurrences_{event}_generation
+                AFTER {event.upper()} ON chunk_occurrences BEGIN
+                INSERT INTO document_occurrence_state(indexed_document_id,generation)
+                    SELECT c.indexed_document_id,1 FROM chunks c
+                    WHERE c.chunk_id={operation}.chunk_id AND 1=1
+                ON CONFLICT(indexed_document_id) DO UPDATE SET generation=generation+1;
+            END''')
+        db.execute('''CREATE TRIGGER IF NOT EXISTS rag_occurrences_update_generation
+            AFTER UPDATE ON chunk_occurrences BEGIN
+            INSERT INTO document_occurrence_state(indexed_document_id,generation)
+                SELECT c.indexed_document_id,1 FROM chunks c WHERE c.chunk_id=OLD.chunk_id AND 1=1
+            ON CONFLICT(indexed_document_id) DO UPDATE SET generation=generation+1;
+            INSERT INTO document_occurrence_state(indexed_document_id,generation)
+                SELECT c.indexed_document_id,1 FROM chunks c WHERE c.chunk_id=NEW.chunk_id AND 1=1
+            ON CONFLICT(indexed_document_id) DO UPDATE SET generation=generation+1;
+        END''')
 
     @staticmethod
     def _insert_documents(db, documents, config_version):
@@ -245,7 +294,51 @@ class RAGIndex:
             row = db.execute("SELECT value FROM rag_meta WHERE key='build_config_version'").fetchone()
             counts['build_config_version'] = row['value'] if row else None
             counts['schema_version'] = self.SCHEMA_VERSION
+            counts['pipeline'] = self.pipeline_status(db=db)
             return counts
+
+    def pipeline_status(self, *, db=None, exhaustive=False):
+        """Estado de catálogo/chunking/ocurrencias; quick mode evita validación por contenido."""
+        if db is None:
+            with self.connect() as connection:
+                return self.pipeline_status(db=connection, exhaustive=exhaustive)
+        catalog = db.execute("SELECT value FROM rag_meta WHERE key='build_config_version'").fetchone()
+        config = db.execute("SELECT value FROM rag_meta WHERE key='chunking_configuration_fingerprint'").fetchone()
+        code = db.execute("SELECT value FROM rag_meta WHERE key='chunker_code_version'").fetchone()
+        docs = db.execute('SELECT COUNT(*) FROM indexed_documents').fetchone()[0]
+        relations = db.execute('SELECT COUNT(*) FROM document_relations').fetchone()[0]
+        built = db.execute("SELECT COUNT(*) FROM chunk_builds WHERE build_status IN ('completed','not_processable')").fetchone()[0]
+        pending = db.execute('''SELECT COUNT(*) FROM indexed_documents d
+            LEFT JOIN chunk_builds b ON b.indexed_document_id=d.document_id
+            LEFT JOIN document_relation_state s ON s.indexed_document_id=d.document_id
+            LEFT JOIN document_occurrence_state os ON os.indexed_document_id=d.document_id
+            WHERE b.indexed_document_id IS NULL OR b.build_status='failed'
+               OR b.source_representation_type<>d.representation_type
+               OR b.source_representation_sha256<>d.representation_sha256
+               OR b.chunking_version<>COALESCE(?, '')
+               OR b.relations_generation<>COALESCE(s.generation,0)
+               OR b.occurrences_generation<>COALESCE(os.generation,0)''',
+            (config['value'] if config else '',)).fetchone()[0]
+        failed = db.execute("SELECT COUNT(*) FROM chunk_builds WHERE build_status='failed'").fetchone()[0]
+        not_processable = db.execute("SELECT COUNT(*) FROM chunk_builds WHERE build_status='not_processable'").fetchone()[0]
+        result = {
+            'catalog_built': bool(catalog), 'catalog_version': catalog['value'] if catalog else None,
+            'document_count': docs, 'relation_count': relations,
+            'chunked_documents': built, 'pending_documents': pending,
+            'failed_documents': failed, 'not_processable_documents': not_processable,
+            'chunking_configuration_fingerprint': config['value'] if config else None,
+            'chunker_code_version': code['value'] if code else None,
+            'occurrences_current': bool(catalog) and pending == 0 and docs == built,
+        }
+        if exhaustive:
+            result.update({
+                'chunks_without_occurrences': db.execute('''SELECT COUNT(*) FROM chunks c WHERE NOT EXISTS
+                    (SELECT 1 FROM chunk_occurrences o WHERE o.chunk_id=c.chunk_id)''').fetchone()[0],
+                'orphan_chunk_builds': db.execute('''SELECT COUNT(*) FROM chunk_builds b WHERE NOT EXISTS
+                    (SELECT 1 FROM indexed_documents d WHERE d.document_id=b.indexed_document_id)''').fetchone()[0],
+                'foreign_key_violations': len(list(db.execute('PRAGMA foreign_key_check'))),
+            })
+        return result
 
     def list_documents(self):
         with self.connect() as db:
@@ -331,20 +424,23 @@ class RAGIndex:
                                  item.page_start, item.page_end, item.chunking_version,
                                  item.representation_type, item.representation_sha256,
                                  item.token_estimate, item.context_text))
-                        db.execute('''INSERT INTO chunk_builds(indexed_document_id,representation_type,
-                            representation_sha256,chunking_version,source_representation_type,
-                            source_representation_sha256) VALUES (?,?,?,?,?,?)
+                    db.execute('''INSERT INTO chunk_builds(indexed_document_id,representation_type,
+                        representation_sha256,chunking_version,source_representation_type,
+                        source_representation_sha256,relations_generation,build_status,error)
+                        VALUES (?,?,?,?,?,?,?,?,?)
                             ON CONFLICT(indexed_document_id) DO UPDATE SET
                             representation_type=excluded.representation_type,
                             representation_sha256=excluded.representation_sha256,
                             chunking_version=excluded.chunking_version,
                             source_representation_type=excluded.source_representation_type,
-                            source_representation_sha256=excluded.source_representation_sha256''',
-                            (document_id, result['representation_type'], result['representation_sha256'],
-                             result['chunking_version'], result['source_representation_type'],
-                             result['source_representation_sha256']))
-                    else:
-                        db.execute('DELETE FROM chunk_builds WHERE indexed_document_id=?', (document_id,))
+                            source_representation_sha256=excluded.source_representation_sha256,
+                            relations_generation=excluded.relations_generation,
+                            build_status=excluded.build_status,error=excluded.error''',
+                        (document_id, result['representation_type'], result['representation_sha256'],
+                         result['chunking_version'], result['source_representation_type'],
+                         result['source_representation_sha256'], 0,
+                         'completed' if result.get('valid') else result.get('build_status','not_processable'),
+                         result.get('error')))
                 chunk_ids = [row['chunk_id'] for row in db.execute(
                     'SELECT chunk_id FROM chunks WHERE indexed_document_id=?', (document_id,))]
                 if chunk_ids:
@@ -360,6 +456,13 @@ class RAGIndex:
                              item.relation, item.language,
                              json.dumps(item.provenance, ensure_ascii=False, sort_keys=True,
                                         separators=(',', ':'))))
+                generation = db.execute('''SELECT generation FROM document_relation_state
+                    WHERE indexed_document_id=?''', (document_id,)).fetchone()
+                occurrences_generation = db.execute('''SELECT generation FROM document_occurrence_state
+                    WHERE indexed_document_id=?''', (document_id,)).fetchone()
+                db.execute('''UPDATE chunk_builds SET relations_generation=?,occurrences_generation=?
+                    WHERE indexed_document_id=?''', (generation['generation'] if generation else 0,
+                        occurrences_generation['generation'] if occurrences_generation else 0,document_id))
 
     def inspect_chunks(self, *, source=None, identifiers=None, limit=20):
         query = '''SELECT c.*,d.representation_type AS document_representation,
