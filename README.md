@@ -2,8 +2,9 @@
 
 Prototipo académico para descubrir convocatorias con selección explícita y
 construir corpus documentales locales reproducibles. El único paquete Python
-principal es `public_grants`. No incluye extracción semántica, LLM, agentes,
-embeddings, backend ni interfaz gráfica.
+principal es `public_grants`. No incluye todavía extracción mediante LLM,
+agentes, backend ni interfaz gráfica. RAG ofrece búsqueda léxica, vectorial e
+híbrida y construcción local de bundles de evidencias.
 
 ## Instalación y pruebas
 
@@ -230,6 +231,30 @@ El almacén `corpus/rag/embeddings.sqlite3` es independiente del índice RAG y
 puede conservar múltiples perfiles. La documentación está en
 [RAG-004](docs/development/rag-004.md).
 
+La búsqueda híbrida experimental fusiona BM25 y coseno mediante RRF, con
+profundidades de candidatos configurables. El comando `rag evidence` aplica un
+selector determinista y puede guardar un `EvidenceBundle` JSON sin invocar un
+LLM. Las puntuaciones BM25, coseno y RRF conservan escalas y procedencias
+separadas. La selección usa un estimador orientativo de tokens UTF-8 y no
+garantiza el límite de un tokenizer generativo concreto:
+
+```sh
+public-grants rag search --directory corpus --retriever hybrid \
+  --profile emb-<sha256-completo> --source bdns --id 945390 \
+  --query 'beneficiarios e importe máximo' --lexical-top-k 30 \
+  --vector-top-k 30 --rrf-k 60 --top-k 10
+public-grants rag evidence --directory corpus --retriever hybrid \
+  --profile emb-<sha256-completo> --source bdns --id 945390 \
+  --query 'beneficiarios e importe máximo' --candidate-top-k 30 \
+  --max-evidence 12 --token-budget 4000 --output evidence.json
+public-grants rag evidence-render --input evidence.json
+```
+
+Las decisiones, exclusiones, citas resolubles y limitaciones quedan en el
+bundle. La descripción de alcance y el estado de validación experimental se
+documentan en [RAG-005](docs/development/rag-005.md) y
+[`reports/rag-005/`](reports/rag-005/REPORT.md).
+
 ## Clientes migrados
 
 ```python
@@ -260,8 +285,9 @@ pendientes. Fechas ausentes o inválidas impiden emitir un plan `latest`.
 
 RAG-001 y RAG-002 proporcionan catálogo y chunks estructurales; RAG-003 añade
 recuperación léxica FTS5/BM25; RAG-004 añade embeddings locales y recuperación
-vectorial exacta. La recuperación híbrida, reranking y extracción semántica
-siguen fuera del alcance.
+vectorial exacta. RAG-005 incorpora un primer prototipo de fusión RRF y
+EvidenceBundle; todavía no está cerrado ni habilita extracción con LLM. El
+reranking neuronal y la extracción semántica siguen fuera del alcance.
 
 Referencias oficiales y evidencia: [contrato BDNS](docs/api/bdns/README.md),
 [contrato SEDIA](docs/api/eu/README.md), [políticas HTTP](docs/api/CONSUMPTION.md).

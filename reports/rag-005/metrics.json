@@ -1,0 +1,110 @@
+{
+  "checkpoint_status": "partial",
+  "primary_run": "runs/cpu-baseline",
+  "retrieval_latency": {
+    "lexical": {
+      "queries": 40,
+      "median_query_ms": 32.29434149989174,
+      "p95_query_ms": 54.74925600083225,
+      "median_candidates": 50.0
+    },
+    "vector": {
+      "queries": 40,
+      "median_query_ms": 216.52883500019016,
+      "p95_query_ms": 803.7313149998226,
+      "median_candidates": 50.0
+    },
+    "hybrid": {
+      "queries": 40,
+      "median_query_ms": 220.32861699972273,
+      "p95_query_ms": 923.0930120002085,
+      "median_candidates": 50.0
+    }
+  },
+  "ranking_overlap_mean_jaccard": {
+    "5": {
+      "lexical_vs_vector": 0.14087301587301587,
+      "lexical_vs_hybrid": 0.3462301587301587,
+      "vector_vs_hybrid": 0.35753968253968255
+    },
+    "10": {
+      "lexical_vs_vector": 0.17604630448670697,
+      "lexical_vs_hybrid": 0.40808577860048445,
+      "vector_vs_hybrid": 0.3856753025096678
+    },
+    "20": {
+      "lexical_vs_vector": 0.17870463391734437,
+      "lexical_vs_hybrid": 0.4284598726948923,
+      "vector_vs_hybrid": 0.4801417234305937
+    }
+  },
+  "evidence_selection_descriptive": {
+    "lexical:2000": {
+      "mean_selected": 9.5,
+      "mean_estimated_tokens": 1816.55,
+      "mean_documents": 3.325,
+      "budget_exclusions": 942,
+      "text_deduplications": 22
+    },
+    "lexical:4000": {
+      "mean_selected": 11.15,
+      "mean_estimated_tokens": 2489.25,
+      "mean_documents": 3.575,
+      "budget_exclusions": 76,
+      "text_deduplications": 12
+    },
+    "lexical:8000": {
+      "mean_selected": 11.225,
+      "mean_estimated_tokens": 2701.05,
+      "mean_documents": 3.575,
+      "budget_exclusions": 0,
+      "text_deduplications": 13
+    },
+    "vector:2000": {
+      "mean_selected": 9.05,
+      "mean_estimated_tokens": 1872.75,
+      "mean_documents": 3.575,
+      "budget_exclusions": 1132,
+      "text_deduplications": 42
+    },
+    "vector:4000": {
+      "mean_selected": 11.525,
+      "mean_estimated_tokens": 2953.1,
+      "mean_documents": 4.1,
+      "budget_exclusions": 307,
+      "text_deduplications": 66
+    },
+    "vector:8000": {
+      "mean_selected": 11.975,
+      "mean_estimated_tokens": 3527.725,
+      "mean_documents": 4.05,
+      "budget_exclusions": 17,
+      "text_deduplications": 66
+    },
+    "hybrid:2000": {
+      "mean_selected": 9.5,
+      "mean_estimated_tokens": 1933.75,
+      "mean_documents": 3.525,
+      "budget_exclusions": 1060,
+      "text_deduplications": 18
+    },
+    "hybrid:4000": {
+      "mean_selected": 11.675,
+      "mean_estimated_tokens": 2857.7,
+      "mean_documents": 3.875,
+      "budget_exclusions": 224,
+      "text_deduplications": 25
+    },
+    "hybrid:8000": {
+      "mean_selected": 12,
+      "mean_estimated_tokens": 3225.975,
+      "mean_documents": 3.95,
+      "budget_exclusions": 11,
+      "text_deduplications": 18
+    }
+  },
+  "gold_standard_validated": false,
+  "formal_quality_metrics": null,
+  "cuda_sandbox_benchmark": "cancelled by user; not run",
+  "full_per_query_metrics": "runs/cpu-baseline/metrics.json"
+}

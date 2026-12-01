@@ -1,0 +1,2870 @@
+{
+  "run_id": "df7628ccb0b341758420a801c557f80e",
+  "retrieval_latency": {
+    "lexical": {
+      "queries": 40,
+      "median_query_ms": 32.29434149989174,
+      "p95_query_ms": 54.74925600083225,
+      "median_candidates": 50.0
+    },
+    "vector": {
+      "queries": 40,
+      "median_query_ms": 216.52883500019016,
+      "p95_query_ms": 803.7313149998226,
+      "median_candidates": 50.0
+    },
+    "hybrid": {
+      "queries": 40,
+      "median_query_ms": 220.32861699972273,
+      "p95_query_ms": 923.0930120002085,
+      "median_candidates": 50.0
+    }
+  },
+  "ranking_overlap_mean_jaccard": {
+    "5": {
+      "lexical_vs_vector": 0.14087301587301587,
+      "lexical_vs_hybrid": 0.3462301587301587,
+      "vector_vs_hybrid": 0.35753968253968255
+    },
+    "10": {
+      "lexical_vs_vector": 0.17604630448670697,
+      "lexical_vs_hybrid": 0.40808577860048445,
+      "vector_vs_hybrid": 0.3856753025096678
+    },
+    "20": {
+      "lexical_vs_vector": 0.17870463391734437,
+      "lexical_vs_hybrid": 0.4284598726948923,
+      "vector_vs_hybrid": 0.4801417234305937
+    }
+  },
+  "evidence_selection_descriptive": {
+    "lexical:2000": {
+      "mean_selected": 9.5,
+      "mean_estimated_tokens": 1816.55,
+      "mean_documents": 3.325,
+      "budget_exclusions": 942,
+      "text_deduplications": 22
+    },
+    "lexical:4000": {
+      "mean_selected": 11.15,
+      "mean_estimated_tokens": 2489.25,
+      "mean_documents": 3.575,
+      "budget_exclusions": 76,
+      "text_deduplications": 12
+    },
+    "lexical:8000": {
+      "mean_selected": 11.225,
+      "mean_estimated_tokens": 2701.05,
+      "mean_documents": 3.575,
+      "budget_exclusions": 0,
+      "text_deduplications": 13
+    },
+    "vector:2000": {
+      "mean_selected": 9.05,
+      "mean_estimated_tokens": 1872.75,
+      "mean_documents": 3.575,
+      "budget_exclusions": 1132,
+      "text_deduplications": 42
+    },
+    "vector:4000": {
+      "mean_selected": 11.525,
+      "mean_estimated_tokens": 2953.1,
+      "mean_documents": 4.1,
+      "budget_exclusions": 307,
+      "text_deduplications": 66
+    },
+    "vector:8000": {
+      "mean_selected": 11.975,
+      "mean_estimated_tokens": 3527.725,
+      "mean_documents": 4.05,
+      "budget_exclusions": 17,
+      "text_deduplications": 66
+    },
+    "hybrid:2000": {
+      "mean_selected": 9.5,
+      "mean_estimated_tokens": 1933.75,
+      "mean_documents": 3.525,
+      "budget_exclusions": 1060,
+      "text_deduplications": 18
+    },
+    "hybrid:4000": {
+      "mean_selected": 11.675,
+      "mean_estimated_tokens": 2857.7,
+      "mean_documents": 3.875,
+      "budget_exclusions": 224,
+      "text_deduplications": 25
+    },
+    "hybrid:8000": {
+      "mean_selected": 12,
+      "mean_estimated_tokens": 3225.975,
+      "mean_documents": 3.95,
+      "budget_exclusions": 11,
+      "text_deduplications": 18
+    }
+  },
+  "selection_per_query_method_budget": {
+    "bdns-beneficiarios:lexical": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1981,
+        "budget_exclusions": 11,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2083,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2083,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-beneficiarios:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1804,
+        "budget_exclusions": 2,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2022,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2022,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-beneficiarios:hybrid": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1979,
+        "budget_exclusions": 40,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2568,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2568,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-plazo:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1993,
+        "budget_exclusions": 3,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2001,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2001,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-plazo:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1993,
+        "budget_exclusions": 2,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2051,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2051,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-plazo:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1921,
+        "budget_exclusions": 2,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2090,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2090,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-costes:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1402,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1402,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1402,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-costes:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1438,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1438,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1438,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 1
+      }
+    },
+    "bdns-costes:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1958,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1958,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1958,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-justificacion:lexical": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1848,
+        "budget_exclusions": 1,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 9,
+        "estimated_tokens": 2201,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 9,
+        "estimated_tokens": 2201,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-justificacion:vector": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1987,
+        "budget_exclusions": 41,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2763,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2763,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-justificacion:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1990,
+        "budget_exclusions": 7,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3054,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3054,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-entidades:lexical": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1677,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 8,
+        "estimated_tokens": 1677,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 8,
+        "estimated_tokens": 1677,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-entidades:vector": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1988,
+        "budget_exclusions": 39,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2531,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2531,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-entidades:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1971,
+        "budget_exclusions": 6,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2617,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2617,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-eligibility:lexical": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1974,
+        "budget_exclusions": 41,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2714,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2714,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-eligibility:vector": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1992,
+        "budget_exclusions": 35,
+        "documents": 5,
+        "text_deduplications": 5
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2587,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 5
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2587,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 5
+      }
+    },
+    "sedia-eligibility:hybrid": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1999,
+        "budget_exclusions": 42,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2824,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2824,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-rate:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1763,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1763,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1763,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-rate:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1315,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1315,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1315,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-rate:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1651,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1651,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1651,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-consortium:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1951,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1951,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1951,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-consortium:vector": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1987,
+        "budget_exclusions": 41,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3397,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3397,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-consortium:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1962,
+        "budget_exclusions": 2,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2673,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2673,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-duration:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1996,
+        "budget_exclusions": 7,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2095,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2095,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-duration:vector": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1981,
+        "budget_exclusions": 38,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3180,
+        "budget_exclusions": 0,
+        "documents": 8,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3180,
+        "budget_exclusions": 0,
+        "documents": 8,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-duration:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1979,
+        "budget_exclusions": 7,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2593,
+        "budget_exclusions": 0,
+        "documents": 7,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2593,
+        "budget_exclusions": 0,
+        "documents": 7,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-deadline:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1804,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1804,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1804,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      }
+    },
+    "sedia-deadline:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1988,
+        "budget_exclusions": 23,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2110,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2110,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-deadline:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1879,
+        "budget_exclusions": 1,
+        "documents": 3,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2164,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2164,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-exceptions:lexical": {
+      "2000": {
+        "selected": 7,
+        "estimated_tokens": 1828,
+        "budget_exclusions": 43,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3991,
+        "budget_exclusions": 5,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4255,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-exceptions:vector": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1980,
+        "budget_exclusions": 40,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3884,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3884,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-exceptions:hybrid": {
+      "2000": {
+        "selected": 7,
+        "estimated_tokens": 1971,
+        "budget_exclusions": 43,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 11,
+        "estimated_tokens": 4000,
+        "budget_exclusions": 39,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4356,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-budget:lexical": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1993,
+        "budget_exclusions": 41,
+        "documents": 2,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2911,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2911,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-budget:vector": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1989,
+        "budget_exclusions": 42,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3992,
+        "budget_exclusions": 12,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4561,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-budget:hybrid": {
+      "2000": {
+        "selected": 6,
+        "estimated_tokens": 1990,
+        "budget_exclusions": 44,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3601,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3601,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-reporting:lexical": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1995,
+        "budget_exclusions": 38,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2122,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2122,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-reporting:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1933,
+        "budget_exclusions": 5,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2737,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2737,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-reporting:hybrid": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1976,
+        "budget_exclusions": 38,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2322,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2322,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-variant-en:lexical": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1970,
+        "budget_exclusions": 39,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2346,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2346,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-variant-en:vector": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1990,
+        "budget_exclusions": 41,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3478,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3478,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-variant-en:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1995,
+        "budget_exclusions": 2,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2484,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2484,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "global-ai:lexical": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1989,
+        "budget_exclusions": 44,
+        "documents": 3,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3999,
+        "budget_exclusions": 23,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4561,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "global-ai:vector": {
+      "2000": {
+        "selected": 4,
+        "estimated_tokens": 1997,
+        "budget_exclusions": 46,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 7,
+        "estimated_tokens": 3994,
+        "budget_exclusions": 43,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 7264,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "global-ai:hybrid": {
+      "2000": {
+        "selected": 4,
+        "estimated_tokens": 1919,
+        "budget_exclusions": 46,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 8,
+        "estimated_tokens": 3992,
+        "budget_exclusions": 42,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 6313,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "paraphrase-bdns-es:lexical": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1976,
+        "budget_exclusions": 21,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2422,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2422,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "paraphrase-bdns-es:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1831,
+        "budget_exclusions": 1,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2009,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2009,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "paraphrase-bdns-es:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 2000,
+        "budget_exclusions": 16,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2697,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2697,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "paraphrase-bdns-en:lexical": {
+      "2000": {
+        "selected": 0,
+        "estimated_tokens": 0,
+        "budget_exclusions": 0,
+        "documents": 0,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 0,
+        "estimated_tokens": 0,
+        "budget_exclusions": 0,
+        "documents": 0,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 0,
+        "estimated_tokens": 0,
+        "budget_exclusions": 0,
+        "documents": 0,
+        "text_deduplications": 0
+      }
+    },
+    "paraphrase-bdns-en:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1805,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1805,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1805,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      }
+    },
+    "paraphrase-bdns-en:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1805,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1805,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1805,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 2
+      }
+    },
+    "beneficiary-cross-en:lexical": {
+      "2000": {
+        "selected": 0,
+        "estimated_tokens": 0,
+        "budget_exclusions": 0,
+        "documents": 0,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 0,
+        "estimated_tokens": 0,
+        "budget_exclusions": 0,
+        "documents": 0,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 0,
+        "estimated_tokens": 0,
+        "budget_exclusions": 0,
+        "documents": 0,
+        "text_deduplications": 0
+      }
+    },
+    "beneficiary-cross-en:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1369,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 7
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1369,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 7
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1369,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 7
+      }
+    },
+    "beneficiary-cross-en:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1369,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 7
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1369,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 7
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1369,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 7
+      }
+    },
+    "amount-cross-es:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1936,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1936,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1936,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "amount-cross-es:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1490,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1490,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1490,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "amount-cross-es:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1775,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1775,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1775,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "e5-eligibility:lexical": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1939,
+        "budget_exclusions": 42,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3525,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3525,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "e5-eligibility:vector": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1995,
+        "budget_exclusions": 42,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3731,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3731,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "e5-eligibility:hybrid": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1994,
+        "budget_exclusions": 42,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3685,
+        "budget_exclusions": 1,
+        "documents": 7,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4161,
+        "budget_exclusions": 0,
+        "documents": 7,
+        "text_deduplications": 0
+      }
+    },
+    "e5-amount:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1859,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1859,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1859,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "e5-amount:vector": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1999,
+        "budget_exclusions": 41,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2677,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2677,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "e5-amount:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1622,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1622,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1622,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "e5-country:lexical": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1951,
+        "budget_exclusions": 42,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3674,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3674,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "e5-country:vector": {
+      "2000": {
+        "selected": 4,
+        "estimated_tokens": 1999,
+        "budget_exclusions": 46,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3894,
+        "budget_exclusions": 4,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4502,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "e5-country:hybrid": {
+      "2000": {
+        "selected": 6,
+        "estimated_tokens": 1972,
+        "budget_exclusions": 44,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3976,
+        "budget_exclusions": 1,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4312,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "e5-duration:lexical": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1950,
+        "budget_exclusions": 41,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2944,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2944,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 1
+      }
+    },
+    "e5-duration:vector": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1999,
+        "budget_exclusions": 42,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3852,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3852,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "e5-duration:hybrid": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1997,
+        "budget_exclusions": 45,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 4000,
+        "budget_exclusions": 17,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4254,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "e5-consortium:lexical": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1977,
+        "budget_exclusions": 42,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3380,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3380,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "e5-consortium:vector": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1961,
+        "budget_exclusions": 41,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 11,
+        "estimated_tokens": 3995,
+        "budget_exclusions": 38,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4265,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "e5-consortium:hybrid": {
+      "2000": {
+        "selected": 6,
+        "estimated_tokens": 1987,
+        "budget_exclusions": 44,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3956,
+        "budget_exclusions": 2,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4048,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "e5-conditions:lexical": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1978,
+        "budget_exclusions": 39,
+        "documents": 3,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2856,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2856,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "e5-conditions:vector": {
+      "2000": {
+        "selected": 6,
+        "estimated_tokens": 1965,
+        "budget_exclusions": 43,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3931,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3931,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      }
+    },
+    "e5-conditions:hybrid": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1981,
+        "budget_exclusions": 41,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3331,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3331,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "e5-legal:lexical": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1997,
+        "budget_exclusions": 41,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3194,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3194,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "e5-legal:vector": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1981,
+        "budget_exclusions": 40,
+        "documents": 3,
+        "text_deduplications": 5
+      },
+      "4000": {
+        "selected": 10,
+        "estimated_tokens": 3996,
+        "budget_exclusions": 35,
+        "documents": 5,
+        "text_deduplications": 5
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 6327,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 5
+      }
+    },
+    "e5-legal:hybrid": {
+      "2000": {
+        "selected": 7,
+        "estimated_tokens": 1967,
+        "budget_exclusions": 43,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3778,
+        "budget_exclusions": 1,
+        "documents": 4,
+        "text_deduplications": 5
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4238,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "e5-timing:lexical": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1957,
+        "budget_exclusions": 39,
+        "documents": 4,
+        "text_deduplications": 2
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2875,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 2
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2875,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 2
+      }
+    },
+    "e5-timing:vector": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1977,
+        "budget_exclusions": 42,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3507,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3507,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "e5-timing:hybrid": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1991,
+        "budget_exclusions": 39,
+        "documents": 5,
+        "text_deduplications": 2
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3117,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 2
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3117,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 2
+      }
+    },
+    "bdns-min-grant-es:lexical": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1980,
+        "budget_exclusions": 17,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2702,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2702,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-min-grant-es:vector": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1982,
+        "budget_exclusions": 39,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2474,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2474,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-min-grant-es:hybrid": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 2000,
+        "budget_exclusions": 39,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2677,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2677,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-enterprise-size-es:lexical": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1998,
+        "budget_exclusions": 39,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2847,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2847,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-enterprise-size-es:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1985,
+        "budget_exclusions": 4,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2300,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2300,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-enterprise-size-es:hybrid": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1993,
+        "budget_exclusions": 39,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2676,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2676,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-deadline-code:lexical": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1953,
+        "budget_exclusions": 40,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2121,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2121,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-deadline-code:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 668,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 9
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 668,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 9
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 668,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 9
+      }
+    },
+    "bdns-deadline-code:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1934,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1934,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1934,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 1
+      }
+    },
+    "bdns-budget-field:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1487,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1487,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1487,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-budget-field:vector": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1992,
+        "budget_exclusions": 40,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3781,
+        "budget_exclusions": 5,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4621,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "bdns-budget-field:hybrid": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1984,
+        "budget_exclusions": 10,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2900,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2900,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-min-max-en:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1988,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1988,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1988,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-min-max-en:vector": {
+      "2000": {
+        "selected": 7,
+        "estimated_tokens": 2000,
+        "budget_exclusions": 43,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3552,
+        "budget_exclusions": 2,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 4157,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-min-max-en:hybrid": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1987,
+        "budget_exclusions": 39,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2256,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2256,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-nationality-es:lexical": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1975,
+        "budget_exclusions": 45,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3965,
+        "budget_exclusions": 6,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 6585,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-nationality-es:vector": {
+      "2000": {
+        "selected": 4,
+        "estimated_tokens": 1984,
+        "budget_exclusions": 46,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 11,
+        "estimated_tokens": 3973,
+        "budget_exclusions": 38,
+        "documents": 6,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 6581,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      }
+    },
+    "sedia-nationality-es:hybrid": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1964,
+        "budget_exclusions": 45,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 7,
+        "estimated_tokens": 3985,
+        "budget_exclusions": 42,
+        "documents": 2,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 7832,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-deadline-natural:lexical": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1984,
+        "budget_exclusions": 39,
+        "documents": 7,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3122,
+        "budget_exclusions": 0,
+        "documents": 8,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3122,
+        "budget_exclusions": 0,
+        "documents": 8,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-deadline-natural:vector": {
+      "2000": {
+        "selected": 7,
+        "estimated_tokens": 1986,
+        "budget_exclusions": 43,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3765,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3765,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-deadline-natural:hybrid": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1978,
+        "budget_exclusions": 41,
+        "documents": 7,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3075,
+        "budget_exclusions": 0,
+        "documents": 7,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3075,
+        "budget_exclusions": 0,
+        "documents": 7,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-duration-es:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1988,
+        "budget_exclusions": 29,
+        "documents": 1,
+        "text_deduplications": 9
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3903,
+        "budget_exclusions": 1,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 5003,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-duration-es:vector": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1983,
+        "budget_exclusions": 45,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 9,
+        "estimated_tokens": 3954,
+        "budget_exclusions": 19,
+        "documents": 3,
+        "text_deduplications": 22
+      },
+      "8000": {
+        "selected": 11,
+        "estimated_tokens": 7972,
+        "budget_exclusions": 17,
+        "documents": 2,
+        "text_deduplications": 22
+      }
+    },
+    "sedia-duration-es:hybrid": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1984,
+        "budget_exclusions": 45,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 11,
+        "estimated_tokens": 3984,
+        "budget_exclusions": 39,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 6657,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-regulation:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1645,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1645,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1645,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-regulation:vector": {
+      "2000": {
+        "selected": 7,
+        "estimated_tokens": 1976,
+        "budget_exclusions": 43,
+        "documents": 7,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 11,
+        "estimated_tokens": 3987,
+        "budget_exclusions": 39,
+        "documents": 8,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 5398,
+        "budget_exclusions": 0,
+        "documents": 8,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-regulation:hybrid": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1980,
+        "budget_exclusions": 40,
+        "documents": 8,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2092,
+        "budget_exclusions": 0,
+        "documents": 8,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2092,
+        "budget_exclusions": 0,
+        "documents": 8,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-beneficiary-condition:lexical": {
+      "2000": {
+        "selected": 8,
+        "estimated_tokens": 1996,
+        "budget_exclusions": 42,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 9,
+        "estimated_tokens": 3959,
+        "budget_exclusions": 41,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 7885,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-beneficiary-condition:vector": {
+      "2000": {
+        "selected": 3,
+        "estimated_tokens": 1977,
+        "budget_exclusions": 47,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 6,
+        "estimated_tokens": 3911,
+        "budget_exclusions": 44,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 7913,
+        "budget_exclusions": 0,
+        "documents": 3,
+        "text_deduplications": 0
+      }
+    },
+    "sedia-beneficiary-condition:hybrid": {
+      "2000": {
+        "selected": 4,
+        "estimated_tokens": 1985,
+        "budget_exclusions": 46,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 10,
+        "estimated_tokens": 3986,
+        "budget_exclusions": 40,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 7902,
+        "budget_exclusions": 11,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "not-in-corpus:lexical": {
+      "2000": {
+        "selected": 9,
+        "estimated_tokens": 1999,
+        "budget_exclusions": 40,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3206,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3206,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 0
+      }
+    },
+    "not-in-corpus:vector": {
+      "2000": {
+        "selected": 5,
+        "estimated_tokens": 1990,
+        "budget_exclusions": 45,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3972,
+        "budget_exclusions": 28,
+        "documents": 6,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 6425,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "not-in-corpus:hybrid": {
+      "2000": {
+        "selected": 6,
+        "estimated_tokens": 1974,
+        "budget_exclusions": 44,
+        "documents": 3,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 3878,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 3878,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 0
+      }
+    },
+    "cross-document-bdns:lexical": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1990,
+        "budget_exclusions": 39,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2301,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2301,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "cross-document-bdns:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1715,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 1715,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 1715,
+        "budget_exclusions": 0,
+        "documents": 1,
+        "text_deduplications": 0
+      }
+    },
+    "cross-document-bdns:hybrid": {
+      "2000": {
+        "selected": 10,
+        "estimated_tokens": 1996,
+        "budget_exclusions": 40,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2589,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2589,
+        "budget_exclusions": 0,
+        "documents": 2,
+        "text_deduplications": 0
+      }
+    },
+    "multi-evidence-sedia:lexical": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1995,
+        "budget_exclusions": 37,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2599,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2599,
+        "budget_exclusions": 0,
+        "documents": 4,
+        "text_deduplications": 0
+      }
+    },
+    "multi-evidence-sedia:vector": {
+      "2000": {
+        "selected": 12,
+        "estimated_tokens": 1939,
+        "budget_exclusions": 4,
+        "documents": 6,
+        "text_deduplications": 6
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2337,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 6
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2337,
+        "budget_exclusions": 0,
+        "documents": 6,
+        "text_deduplications": 6
+      }
+    },
+    "multi-evidence-sedia:hybrid": {
+      "2000": {
+        "selected": 11,
+        "estimated_tokens": 1991,
+        "budget_exclusions": 38,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "4000": {
+        "selected": 12,
+        "estimated_tokens": 2574,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      },
+      "8000": {
+        "selected": 12,
+        "estimated_tokens": 2574,
+        "budget_exclusions": 0,
+        "documents": 5,
+        "text_deduplications": 1
+      }
+    }
+  },
+  "gold_standard_validated": false,
+  "formal_quality_metrics": null,
+  "note": "No hay gold humano validado; no se atribuye calidad."
+}

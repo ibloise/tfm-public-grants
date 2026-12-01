@@ -1,0 +1,167 @@
+[E001]
+Documento: 50146584TOPICShr
+Localizador: página 11
+Tipo: paragraph
+Contexto:
+Specific cases:
+Evidencia:
+Affiliated entities - Affiliated entities are eligible for funding if they are established in one of the countries listed above, or in a country identified in the specific call/topic conditions. Associated partners - Entities not eligible for funding (and therefore not able to participate as beneficiaries) may participate as associated partners, unless specified otherwise in the specific call/topic conditions. Coordination and Support Actions - To be eligible to participate as beneficiaries (or affiliated entities) in 'Coordination and support' actions, legal entities must be established in a Member State or Associated Country, unless the specific call/topic conditions provide otherwise (in which case the general rules for eligibility for funding apply). Legal entities established in a non-associated third country may, however, participate in 'Coordination and support' actions as associated partners, unless this is explicitly excluded by the specific call/topic conditions. EU bodies - Legal entities created under EU law may also be eligible to receive funding, unless their basic act states otherwise. International organisations - International European research organisations are eligible to receive funding. International organisations with headquarters in a Member State or Associated Country are eligible to receive funding for 'Training and mobility' actions or when provided for in the specific call/topic conditions. Other international organisations are not eligible to receive funding, unless provided for in the specific call/topic conditions, or if their participation is considered essential for implementing the action by the granting authority.
+
+[E002]
+Documento: 50146584TOPICSsk
+Localizador: página 12
+Tipo: list
+Contexto:
+Cost eligibility options: [n/a]
+Evidencia:
+[Additional eligibility conditions]
+
+[[OPTION if selected for the grant: Double funding for Synergy actions]]
+
+[[OPTION if selected for the call: Country restrictions for eligible costs]]
+
+[E003]
+Documento: 50146584TOPICSga
+Localizador: página 11
+Tipo: paragraph
+Contexto:
+Entities eligible for funding
+Evidencia:
+To become a beneficiary, legal entities must be eligible for funding.
+
+To be eligible for funding, applicants must be established in one of the following countries:
+
+[E004]
+Documento: 50146584TOPICSlt
+Localizador: página 123
+Tipo: list
+Contexto:
+2. ERC additional funding (subcontracting, FSTP and internally invoiced goods and services) (D.8): Types of costs - Form - Eligibility conditions - Calculation
+Evidencia:
+fulfil the general conditions for costs to be eligible (i.e. incurred/units used during the action duration, necessary for the action, identifiable and verifiable, etc; see Article 6.1(a) and (b))
+
+fulfil the eligibility conditions for the underlying types of costs in question (i.e. subcontracting, financial support to third parties (FSTP) and internally invoiced goods and services)
+
+be incurred for activities eligible for additional funding and for the objectives for which it was awarded.
+
+[E005]
+Documento: 50146584TOPICSsl
+Localizador: página 12
+Tipo: paragraph
+Contexto:
+Horizon Europe - Work programme 2026-2027 General Annexes
+Evidencia:
+Affiliated entities - Affiliated entities are eligible for funding if they are established in one of the countries listed above, or in a country identified in the specific call/topic conditions.
+
+Associated partners - Entities not eligible for funding (and therefore not able to participate as beneficiaries) may participate as associated partners, unless specified otherwise in the specific call/topic conditions.
+
+Coordination and Support Actions - To be eligible to participate as beneficiaries (or affiliated entities) in 'Coordination and support' actions, legal entities must be established in a Member State or Associated Country, unless the specific call/topic conditions provide otherwise (in which case the general rules for eligibility for funding apply). Legal entities established in a non-associated third country may, however, participate in 'Coordination and support' actions as associated partners, unless this is explicitly excluded by the specific call/topic conditions.
+
+EU bodies - Legal entities created under EU law may also be eligible to receive funding, unless
+
+[E006]
+Documento: 50146584TOPICSsk
+Localizador: página 9
+Tipo: paragraph
+Contexto:
+Entities eligible for funding
+Evidencia:
+To become a beneficiary, legal entities must be eligible for funding.
+
+To be eligible for funding, applicants must be established in one of the following countries: - the Member States of the European Union, including their outermost regions: Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania,
+
+22 Commission guidelines No 2013/C 205/05 on the eligibility of Israeli entities and their activities in the territories
+
+occupied by Israel since June 1967 for grants, prizes and financial instruments funded by the EU from 2014
+
+onwards (OJEU C 205 of 19.07.2013, pp. 9-11).
+
+23 (OJ L 229, 31.7.2014, p. 1-11).
+
+[E007]
+Documento: 50146584TOPICSbg
+Localizador: página 122
+Tipo: paragraph
+Contexto:
+[OPTION for HE ERC Grants: D.7 ERC additional funding
+Evidencia:
+Costs for ERC additional funding (e.g. start-up costs, major equipment, access to large facilities, major experimental and field work costs) are eligible, if and as declared eligible in the call conditions, if they fulfil the general eligibility conditions, are calculated on the basis of the costs actually incurred, comply with the conditions set out in Points A and C for the underlying types of costs (personnel and purchases) and are incurred for activities eligible for such additional funding.
+
+Changes to this cost category require either an amendment or, exceptionally, simplified approval (ex post in the periodic report). These changes may only be accepted provided that the objectives for which the additional funding was awarded remain the same.]
+
+[OPTION for HE ERC Grants: D.8 ERC additional funding (subcontracting, FSTP and internally invoiced goods and services)
+
+Costs for ERC additional funding (subcontracting, financial support to third parties (FSTP) and internally invoiced goods and services) are eligible, if and as declared eligible in the call conditions, if they fulfil the general eligibility conditions, are calculated on the basis of the costs actually incurred, comply with the conditions set out in Points B, D.1 and D.2 for the underlying types of costs (subcontracting, financial support to third parties and internally invoiced goods and services) and are incurred for activities eligible for such additional funding.
+
+Changes to this cost category require either an amendment or, exceptionally, simplified approval (ex post in the periodic report). These changes may only be accepted provided that the objectives for which the additional funding was awarded remain the same.
+
+This cost will not be taken into account for the indirect cost flat-rate.]
+
+[E008]
+Documento: 50146584TOPICSmt
+Localizador: página 122
+Tipo: list
+Contexto:
+1. HE ERC additional funding (D.7): Types of costs - Form - Eligibility conditions - Calculation
+Evidencia:
+They must be declared as actual costs.
+
+The costs must comply with the eligibility conditions set out in Article 6.2.D.7, in particular:
+
+fulfil the general conditions for costs to be eligible (i.e. incurred during the action duration, necessary for the action, identifiable and verifiable, etc; see Article 6.1(a))
+
+fulfil the eligibility conditions for the underlying types of costs in question (e.g. costs related to a purchase of major equipment must also fulfil the specific eligibility conditions for the cost category C.2 Equipment) and
+
+be incurred for activities eligible for additional funding and for objectives for which it was awarded.
+
+[E009]
+Documento: 50146584TOPICSsk
+Localizador: página 41
+Tipo: paragraph
+Contexto:
+6.1 General eligibility conditions
+Evidencia:
+In addition, for direct cost categories (e.g. personnel, travel & subsistence, subcontracting and other direct costs) only costs that are directly linked to the action implementation and can therefore be attributed to it directly are eligible. They must not include any indirect costs (i.e. costs that are only indirectly linked to the action, e.g. via cost drivers).
+
+[OPTION for programmes with in-kind contributions eligible: In-kind contributions provided by third parties free-of charge may be declared as eligible direct costs by the beneficiaries which use them (under the same conditions as if they were their own, provided that they concern only direct costs and that the third parties and their in-kind contributions are set out in Annex 1 (or approved ex post in the periodic report, if their use does not entail changes to the Agreement which would call into question the decision awarding the grant or breach the principle of equal treatment of applicants; 'simplified approval procedure').]
+
+[E010]
+Documento: 50146584TOPICSfi
+Localizador: página 45
+Tipo: paragraph
+Contexto:
+4. General eligibility conditions for flat-rate costs
+Evidencia:
+Eligible direct costs: (40 x 240 = 9 600) + 1 400 + 1 500 = 12 500
+
+Eligible indirect cost: 7 % flat-rate of 12 500= EUR 875
+
+Total eligible costs: 12 500 + 875 = EUR 13 375.
+
+Funding rate of 70 % = EUR 9 362,50.
+
+[E011]
+Documento: 50146584TOPICScs
+Localizador: página 13
+Tipo: paragraph
+Contexto:
+Eligible activities
+Evidencia:
+Eligible activities are the ones described in the call conditions. Applications will only be considered eligible if their content corresponds, wholly or in part, to the topic description for which it is submitted.
+
+[E012]
+Documento: 50146584TOPICSlt
+Localizador: página 41
+Tipo: paragraph
+Contexto:
+1. Eligible costs
+Evidencia:
+The grant can only reimburse eligible costs (and, where applicable, contributions; see Article 6.2.F), i.e. costs that comply with the general and specific conditions set out in this Article.
+
+Therefore, beneficiaries/affiliated entities must enter ONLY eligible costs into the estimated budget (see Article 5.4), and later on into the financial statements (see Article 21). If ineligible costs are declared, they will be rejected (see Article 27).
+
+Article 6.1 lists the general eligibility conditions for each form of funding (actual costs, unit, flat-rate, lump sum, costs according to usual cost accounting practices, financing not linked to costs); Article 6.2 refers to the specific eligibility conditions for each budget category.
+
+Cost eligibility is NOT the same as beneficiary/action eligibility. The latter are normally checked upstream (before grant signature/amendment), in order to make sure that only eligible beneficiaries/actions are selected for a grant. Loss of beneficiary/action eligibility during an ongoing grant normally leads to termination or change of status (see Articles 32 and 39); costs become automatically ineligible as from the date of loss of eligibility.
+
+For a consolidated list of eligibility issues relating to specific situations/legal framework in individual countries, see AGA - List of country-specific issues.

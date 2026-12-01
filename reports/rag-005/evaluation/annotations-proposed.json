@@ -1,0 +1,252 @@
+{
+  "schema_version": "rag-evidence-annotations-v1",
+  "status_vocabulary": [
+    "pending",
+    "proposed",
+    "human_validated",
+    "rejected"
+  ],
+  "annotation_policy": "Codex outputs are candidate proposals only; no human judgments are implied.",
+  "annotations": [
+    {
+      "query_id": "bdns-beneficiarios",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-plazo",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-costes",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-justificacion",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-entidades",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-rate",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-consortium",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-duration",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-deadline",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-exceptions",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-budget",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-reporting",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-variant-en",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "global-ai",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "paraphrase-bdns-es",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "paraphrase-bdns-en",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "beneficiary-cross-en",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "amount-cross-es",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-amount",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-country",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-duration",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-consortium",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-conditions",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-legal",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "e5-timing",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-min-grant-es",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-enterprise-size-es",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-deadline-code",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "bdns-budget-field",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-min-max-en",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-nationality-es",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-deadline-natural",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-duration-es",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-regulation",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "sedia-beneficiary-condition",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "not-in-corpus",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "cross-document-bdns",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    },
+    {
+      "query_id": "multi-evidence-sedia",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending"
+    }
+  ]
+}

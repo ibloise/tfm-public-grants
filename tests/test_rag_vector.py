@@ -105,6 +105,7 @@ def test_invalid_vectors_are_rejected_and_dimension_profiles_are_isolated(tmp_pa
         VectorRetriever(tmp_path,service.profile_id,provider).retrieve(RetrievalQuery('find Spanish grant amount'))
     diagnostic=store.status(service.profile_id,service.rag)
     assert diagnostic['invalid_vectors']==1
+    assert not diagnostic['synchronized'] and diagnostic['diagnostic_inconsistency']
 
 
 @pytest.mark.parametrize('bad_vector',[[0,0,0],[float('nan'),0,1]])

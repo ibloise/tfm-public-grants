@@ -59,11 +59,20 @@ def compose_document_input(text: str, context_text: str = '') -> str:
 
 def prepare_document_input(text: str, context_text: str, provider: EmbeddingProvider,
                            *, input_policy='chunk-context-v1') -> PreparedEmbeddingInput:
+    if input_policy != 'chunk-context-v1':
+        raise ValueError(f'Política de preparación documental no soportada: {input_policy}')
     composed = compose_document_input(text, context_text)
-    semantic = provider.describe().semantic_fingerprint
-    fingerprint = hashlib.sha256((input_policy + '\0' + semantic + '\0' + composed).encode()).hexdigest()
+    fingerprint = document_input_fingerprint(provider.describe().profile_id, input_policy, composed)
     count = provider.token_count(composed, task='document')
     return PreparedEmbeddingInput(composed, fingerprint, count)
+
+
+def document_input_fingerprint(profile_id: str, input_policy: str, text: str,
+                               context_text: str = '') -> str:
+    if input_policy != 'chunk-context-v1':
+        raise ValueError(f'Política de preparación documental no soportada: {input_policy}')
+    composed = compose_document_input(text, context_text)
+    return hashlib.sha256((profile_id + '\0' + input_policy + '\0' + composed).encode()).hexdigest()
 
 
 class SentenceTransformerProvider:
@@ -113,10 +122,17 @@ class SentenceTransformerProvider:
                     if snapshot.parent.name=='snapshots': effective_revision=snapshot.name
             except (ImportError, OSError, ValueError):
                 pass
-        if effective_revision is None and Path(model).is_dir():
-            effective_revision = 'local:' + self._local_config_hash(Path(model))
+        local_path = Path(model)
+        if local_path.is_dir():
+            local_identity = 'local:' + self._local_config_hash(local_path)
+            if effective_revision is not None and not str(effective_revision).startswith('local:'):
+                raise RuntimeError('El modelo fue resuelto como snapshot remoto, pero se solicitó una ruta local')
+            effective_revision = local_identity
         if effective_revision is None:
             raise RuntimeError('No se pudo resolver una revisión inmutable del modelo; fije --revision a un commit o use un snapshot local')
+        if revision and not local_path.is_dir() and len(str(revision)) >= 12:
+            if not str(effective_revision).startswith(str(revision)) and not str(revision).startswith(str(effective_revision)):
+                raise RuntimeError(f'La revisión cargada ({effective_revision}) no coincide con la solicitada ({revision})')
         self.effective_revision = effective_revision
         dimension_getter=(getattr(self.model,'get_embedding_dimension',None)
                           or self.model.get_sentence_embedding_dimension)
@@ -138,9 +154,30 @@ class SentenceTransformerProvider:
 
     @staticmethod
     def _local_config_hash(path: Path) -> str:
-        config = path / 'config.json'
-        data = config.read_bytes() if config.exists() else str(path.resolve()).encode()
-        return hashlib.sha256(data).hexdigest()
+        """Identifica el contenido local relevante, no la ruta ni solo config.json."""
+        relevant_suffixes = {'.safetensors', '.bin', '.pt', '.pth', '.json', '.txt',
+                             '.model', '.vocab', '.merges', '.tiktoken'}
+        relevant_names = {'config.json', 'modules.json', 'sentence_bert_config.json',
+                          'model.safetensors.index.json', 'pytorch_model.bin.index.json',
+                          'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json',
+                          'added_tokens.json', 'vocab.txt', 'vocab.json', 'merges.txt',
+                          'spiece.model', 'sentencepiece.bpe.model', '1_Pooling/config.json'}
+        entries = []
+        for item in sorted(path.rglob('*')):
+            if not item.is_file() or '.git' in item.parts or '__pycache__' in item.parts:
+                continue
+            relative = item.relative_to(path).as_posix()
+            if item.name not in relevant_names and item.suffix.lower() not in relevant_suffixes:
+                continue
+            digest = hashlib.sha256()
+            with item.open('rb') as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b''):
+                    digest.update(block)
+            entries.append((relative, item.stat().st_size, digest.hexdigest()))
+        if not entries:
+            raise RuntimeError(f'No hay artefactos de modelo verificables en {path}')
+        manifest = json.dumps(entries, ensure_ascii=False, separators=(',', ':')).encode()
+        return hashlib.sha256(manifest).hexdigest()
 
     def describe(self) -> EmbeddingModelInfo:
         return EmbeddingModelInfo('sentence-transformers', self.model_name,
@@ -204,7 +241,10 @@ class SentenceTransformerProvider:
             windows, token_count, truncated = self._windows(str(text), task)
             start = len(flat); flat.extend(windows)
             windows_by_item.append((start, len(flat)))
+            effective_tokens = sum(len(self.tokenizer.encode(window, add_special_tokens=True))
+                                  for window in windows)
             stats.append({'token_count': token_count, 'window_count': len(windows),
+                          'effective_token_count': effective_tokens,
                           'truncated': truncated})
         values = self.model.encode(flat, batch_size=self.batch_size, convert_to_numpy=True,
                                    normalize_embeddings=False, show_progress_bar=False)
@@ -269,7 +309,8 @@ class DeterministicEmbeddingProvider:
                     row[index] += 1 if digest[4] % 2 else -1
             rows.append(row)
         result = np.asarray(rows, dtype=np.float32)
-        stats = [{'token_count':self.token_count(text,task=task),'window_count':1,'truncated':0}
+        stats = [{'token_count':self.token_count(text,task=task),'window_count':1,
+                  'effective_token_count':self.token_count(text,task=task),'truncated':0}
                  for text in texts]
         if task == 'document': self.last_document_stats = stats
         else: self.last_query_stats = stats

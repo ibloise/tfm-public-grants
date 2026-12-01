@@ -1,0 +1,140 @@
+[E001]
+Documento: 50146584TOPICSen
+Localizador: página 107
+Tipo: paragraph
+Contexto:
+Examples:
+Evidencia:
+Systematic exceptions are foreseen for specific types of funding, such as humanitarian aid, emergency support operations, civil protection operations, or crisis management aid (see Article 207 FR 2024/2509).
+
+[E002]
+Documento: 50146584TOPICSsl
+Localizador: página 264
+Tipo: table
+Contexto:
+HORIZON-CL6-2027-02-CLIMATE-01-two-stage: Open topic: Innovative solutions for the European Water Resilience Strategy
+Evidencia:
+| Call: Call 02 - two-stage (2027) / Specific conditions | Call: Call 02 - two-stage (2027) / Specific conditions |
+| --- | --- |
+| Expected EU contribution per project | The Commission estimates that an EU contribution of around EUR 5.50 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts. |
+| Indicative budget | The total indicative budget for the topic is EUR 11.00 million. |
+| Type of Action | Innovation Actions |
+| Admissibility conditions | The conditions are described in General Annex A. The following exceptions apply: Applicants submitting a proposal for a blind evaluation (see General Annex F) must not disclose their organisation names, acronyms, logos nor names of personnel in the proposal abstract and Part B of their first- stage application (see General Annex E). |
+| Eligibility conditions | The conditions are described in General Annex B. The following exceptions apply: In line with the "restriction on control in innovation actions in critical technology areas" delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action. If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B. The following additional eligibility criteria apply: the proposals must apply the multi-actor approach. See definition of the multi-actor approach in this work programme part. |
+| Procedure | The procedure is described in General Annex F. The following exceptions apply: |
+
+[E003]
+Documento: 50146584TOPICSmt
+Localizador: página 253
+Tipo: table
+Contexto:
+2027 international politics of a future ice-free Arctic
+Evidencia:
+Eligibility conditions | The conditions are described in General Annex B. The following exceptions apply: All international organisations are exceptionally eligible for funding. The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B. If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).
+
+[E004]
+Documento: 50146584TOPICSnl
+Localizador: página 315
+Tipo: table
+Contexto:
+HORIZON-CL6-2027-03-GOVERNANCE-03: International dimension of the circular bio-based economy: seeking win-win opportunities
+Evidencia:
+Call: Call 03 - single stage (2027) | Call: Call 03 - single stage (2027)
+Specific conditions | Specific conditions
+Expected EU contribution per project | The Commission estimates that an EU contribution of around EUR 3.00 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts.
+Indicative budget | The total indicative budget for the topic is EUR 3.00 million.
+Type of Action | Coordination and Support Actions
+Eligibility conditions | The conditions are described in General Annex B. The following exceptions apply: If eligible for funding, legal entities established in non-associated third countries may exceptionally participate in this Coordination and support action as a beneficiary or affiliated entity.
+Legal and financial set-up of the Grant Agreements | The rules are described in General Annex G. The following exceptions apply: Eligible costs will take the form of a lump sum as defined in the Decision of 7 July 2021 authorising the use of lump sum contributions under the Horizon Europe Programme - the Framework Programme for Research and Innovation (2021-2027) - and in actions under the Research and Training Programme of the European Atomic Energy Community (2021-2025) 357 .
+
+[E005]
+Documento: 50146584TOPICShr
+Localizador: página 284
+Tipo: table
+Contexto:
+HORIZON-CL6-2026-03-GOVERNANCE-03: Empowering the UN Decade of Ocean Science for Sustainable Development
+Evidencia:
+Call: Call 03 - single stage (2026) | Call: Call 03 - single stage (2026)
+Specific conditions | Specific conditions
+Expected EU contribution per project | The Commission estimates that an EU contribution of around EUR 3.00 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts.
+Indicative budget | The total indicative budget for the topic is EUR 9.00 million.
+Type of Action | Coordination and Support Actions
+Eligibility conditions | The conditions are described in General Annex B. The following exceptions apply: All international organisations are exceptionally eligible for funding.
+Legal and financial set-up of the Grant Agreements | The rules are described in General Annex G. The following exceptions apply: Eligible costs will take the form of a lump sum as defined in the Decision of 7 July 2021 authorising the use of lump sum contributions under the Horizon Europe Programme - the Framework Programme for Research and Innovation (2021-2027) - and in actions under the Research and Training Programme of the European Atomic Energy Community (2021-2025) 327 .
+
+[E006]
+Documento: 50146584TOPICShr
+Localizador: página 11
+Tipo: paragraph
+Contexto:
+Specific cases:
+Evidencia:
+Affiliated entities - Affiliated entities are eligible for funding if they are established in one of the countries listed above, or in a country identified in the specific call/topic conditions. Associated partners - Entities not eligible for funding (and therefore not able to participate as beneficiaries) may participate as associated partners, unless specified otherwise in the specific call/topic conditions. Coordination and Support Actions - To be eligible to participate as beneficiaries (or affiliated entities) in 'Coordination and support' actions, legal entities must be established in a Member State or Associated Country, unless the specific call/topic conditions provide otherwise (in which case the general rules for eligibility for funding apply). Legal entities established in a non-associated third country may, however, participate in 'Coordination and support' actions as associated partners, unless this is explicitly excluded by the specific call/topic conditions. EU bodies - Legal entities created under EU law may also be eligible to receive funding, unless their basic act states otherwise. International organisations - International European research organisations are eligible to receive funding. International organisations with headquarters in a Member State or Associated Country are eligible to receive funding for 'Training and mobility' actions or when provided for in the specific call/topic conditions. Other international organisations are not eligible to receive funding, unless provided for in the specific call/topic conditions, or if their participation is considered essential for implementing the action by the granting authority.
+
+[E007]
+Documento: 50146584TOPICSde
+Localizador: página 162
+Tipo: table
+Contexto:
+HORIZON-CL6-2027-02-FARM2FORK-02-two-stage: Optimising the water-nutrientenergy nexus for sustainable and climate smart agriculture in Africa (FNSSA)
+Evidencia:
+Admissibility conditions | The conditions are described in General Annex A. The following exceptions apply: Applicants submitting a proposal for a blind evaluation (see General Annex F) must not disclose their organisation names, acronyms, logos nor names of personnel in the proposal abstract and Part B of their first-stage application (see General Annex E).
+Eligibility conditions | The conditions are described in General Annex B. The following exceptions apply: The following additional eligibility criteria apply: the proposals must apply the multi-actor approach. See definition of the multi-actor approach in this work programme part. The following additional eligibility criteria apply: due to the specific challenge of this topic, in addition to the minimum number of participants set out in the General Annexes, consortia must include at least three independent legal entities established in an African Union member state*. International organisations with headquarters in a Member State or Associated Country are exceptionally eligible for funding. The following additional eligibility criteria apply: Due to the scope of this topic, legal entities established in all African Union member states* are exceptionally eligible for Union funding. * "African Union member states" includes countries whose membership has been temporarily suspended.
+Procedure | The procedure is described in General Annex F. The following exceptions apply: The first-stage proposals of this topic will be evaluated blindly.
+Legal and financial set-up of the Grant Agreements | The rules are described in General Annex G. The following exceptions apply: Beneficiaries may provide financial support to third parties. The support to third parties can only be provided in the form of grants. The maximum amount to be granted to each third party is EUR 60 000. Eligible costs will take the form of a lump sum as defined in the Decision of 7 July 2021 authorising the use of lump sum contributions under the Horizon Europe Programme - the Framework Programme for Research and Innovation (2021-2027) - and in actions under the Research and Training Programme of the European Atomic Energy Community (2021-2025) 215 .
+
+[E008]
+Documento: 50146584TOPICShu
+Localizador: página 298
+Tipo: table
+Contexto:
+HORIZON-CL6-2026-03-GOVERNANCE-09: Increasing knowledge flows to practice within AKIS via EU thematic knowledge hubs
+Evidencia:
+Call: Call 03 - single stage (2026) | Call: Call 03 - single stage (2026)
+Specific conditions | Specific conditions
+Expected EU contribution per project | The Commission estimates that an EU contribution of around EUR 3.50 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts.
+Indicative budget | The total indicative budget for the topic is EUR 7.00 million.
+Type of Action | Coordination and Support Actions
+Eligibility conditions | The conditions are described in General Annex B. The following exceptions apply: The following additional eligibility criteria apply: The proposals must apply the multi-actor approach. See definition of the multi-actor approach in this work programme part.
+Procedure | The procedure is described in General Annex F. The following exceptions apply: To ensure a balanced portfolio, grants will be awarded to applications not only in order of ranking but at least to one application highest
+
+[E009]
+Documento: 50146584TOPICSen
+Localizador: página 66
+Tipo: table
+Contexto:
+HORIZON-CL6-2026-01-BIODIV-02-two-stage: Open topic: Uncovering the causes of specific species' rapid decline and exploring actionable solutions
+Evidencia:
+Call: Call 01 - two stage (2026) | Call: Call 01 - two stage (2026)
+Specific conditions Expected EU contribution per project | The Commission estimates that an EU contribution of around EUR 3.00 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts.
+Indicative budget | The total indicative budget for the topic is EUR 12.00 million.
+Type of Action | Research and Innovation Actions
+Admissibility conditions | The conditions are described in General Annex A. The following exceptions apply: Applicants submitting a proposal for a blind evaluation (see General Annex F) must not disclose their organisation names, acronyms, logos nor names of personnel in the proposal abstract and Part B of their first-stage application (see General Annex E).
+Procedure | The procedure is described in General Annex F. The following exceptions apply: The first-stage proposals of this topic will be evaluated blindly.
+Legal and financial set-up of the Grant Agreements | The rules are described in General Annex G. The following exceptions apply: Eligible costs will take the form of a lump sum as defined in the Decision of 7 July 2021 authorising the use of lump sum contributions under the Horizon Europe Programme - the Framework Programme for Research and Innovation (2021-2027) - and in actions under the Research and Training Programme of the European Atomic Energy Community (2021-2025) 105 .
+
+[E010]
+Documento: 50146584TOPICShr
+Localizador: página 68
+Tipo: table
+Contexto:
+HORIZON-CL6-2026-01-BIODIV-03-two-stage: Unlocking the potential of citizen action for nature protection and restoration
+Evidencia:
+Call: Call 01 - two stage (2026) | Call: Call 01 - two stage (2026)
+Specific conditions Expected EU contribution per project | The Commission estimates that an EU contribution of around EUR 5.00 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts.
+Indicative budget | The total indicative budget for the topic is EUR 10.00 million.
+Type of Action | Innovation Actions
+Admissibility conditions | The conditions are described in General Annex A. The following exceptions apply: Applicants submitting a proposal for a blind evaluation (see General Annex F) must not disclose their organisation names, acronyms, logos nor names of personnel in the proposal abstract and Part B of their first-stage application (see General Annex E).
+Procedure | The procedure is described in General Annex F. The following exceptions apply: The first-stage proposals of this topic will be evaluated blindly.
+Legal and financial set-up of the Grant Agreements | The rules are described in General Annex G. The following exceptions apply: Eligible costs will take the form of a lump sum as defined in the Decision of 7 July 2021 authorising the use of lump sum contributions under the Horizon Europe Programme - the Framework Programme for Research and Innovation (2021-2027) - and in actions under the Research and Training Programme of the European Atomic Energy Community (2021-2025) 108 .
+
+[E011]
+Documento: 50146584TOPICSpl
+Localizador: página 418–419
+Tipo: paragraph
+Contexto:
+Specific cases (co-funded partnerships):
+Evidencia:
+FSTP between beneficiaries - Beneficiaries to the EU grant can in principle NOT also be final recipient (since that is not the purpose of a cascading grant).
+
+However, if explicitly permitted by the call conditions/Grant Agreement and included and justified in the DoA Annex 1, there are cases where exceptions are permitted (i.e. where the co-funded call can be opened also for entities that are also beneficiaries of the EU grant or other departments of the beneficiary). In this case, the consortium will be asked during grant preparation to:

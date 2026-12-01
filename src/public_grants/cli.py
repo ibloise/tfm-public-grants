@@ -14,6 +14,8 @@ from .rag import (ChunkingConfig, LexicalConfig, LexicalIndex, LexicalRetriever,
                   RAGIndex, RetrievalQuery, RetrievalScope, build_catalog,
                   EmbeddingBuildService, EmbeddingStore, SentenceTransformerProvider,
                   VectorRetriever)
+from .rag.hybrid import HybridConfig, HybridRetriever
+from .rag.evidence import EvidenceBundle, EvidenceRenderer, EvidenceSelectionConfig, EvidenceSelector
 from dataclasses import asdict
 
 
@@ -98,11 +100,53 @@ def main(argv=None):
     rag_search.add_argument('--raw-match', action='store_true', help='habilita explícitamente la sintaxis MATCH de FTS5')
     rag_search.add_argument('--text-weight', type=float, default=1.0)
     rag_search.add_argument('--context-weight', type=float, default=0.5)
-    rag_search.add_argument('--retriever', choices=['lexical','vector'], default='lexical')
+    rag_search.add_argument('--retriever', choices=['lexical','vector','hybrid'], default='lexical')
     rag_search.add_argument('--profile')
     rag_search.add_argument('--device', default='cpu')
     rag_search.add_argument('--batch-size', type=int, default=32)
     rag_search.add_argument('--allow-download', action='store_true')
+    rag_search.add_argument('--lexical-top-k', type=int, default=30)
+    rag_search.add_argument('--vector-top-k', type=int, default=30)
+    rag_search.add_argument('--rrf-k', type=int, default=60)
+    rag_search.add_argument('--lexical-weight', type=float, default=1.0)
+    rag_search.add_argument('--vector-weight', type=float, default=1.0)
+
+    def add_evidence_scope_options(command):
+        command.add_argument('--directory', default='corpus')
+        command.add_argument('--query', required=True)
+        command.add_argument('--source', choices=['bdns', 'sedia'])
+        command.add_argument('--id', dest='identifiers', action='append')
+        command.add_argument('--capture-id', dest='capture_ids', action='append')
+        command.add_argument('--document-id', dest='document_ids', action='append')
+        command.add_argument('--corpus-document-id', dest='corpus_document_ids', type=int, action='append')
+        command.add_argument('--representation-type', dest='representation_types', action='append')
+        command.add_argument('--block-type', dest='block_types', action='append')
+        command.add_argument('--document-language', dest='document_languages', action='append')
+        command.add_argument('--variant-language', dest='variant_languages', action='append')
+        command.add_argument('--retriever', choices=['lexical','vector','hybrid'], default='hybrid')
+        command.add_argument('--profile')
+        command.add_argument('--device', default='cpu')
+        command.add_argument('--batch-size', type=int, default=32)
+        command.add_argument('--allow-download', action='store_true')
+        command.add_argument('--candidate-top-k', type=int, default=30)
+        command.add_argument('--lexical-top-k', type=int, default=30)
+        command.add_argument('--vector-top-k', type=int, default=30)
+        command.add_argument('--rrf-k', type=int, default=60)
+        command.add_argument('--lexical-weight', type=float, default=1.0)
+        command.add_argument('--vector-weight', type=float, default=1.0)
+        command.add_argument('--text-weight', type=float, default=1.0)
+        command.add_argument('--context-weight', type=float, default=0.5)
+        command.add_argument('--max-evidence', type=int, default=12)
+        command.add_argument('--token-budget', type=int, default=4000)
+        command.add_argument('--output')
+        command.add_argument('--render', action='store_true')
+
+    rag_evidence = rag_commands.add_parser('evidence', help='recupera y selecciona evidencias sin invocar un LLM')
+    add_evidence_scope_options(rag_evidence)
+    rag_evidence_inspect = rag_commands.add_parser('evidence-inspect', help='inspecciona un EvidenceBundle JSON')
+    rag_evidence_inspect.add_argument('--input', required=True)
+    rag_evidence_render = rag_commands.add_parser('evidence-render', help='renderiza un EvidenceBundle JSON')
+    rag_evidence_render.add_argument('--input', required=True)
     rag_embed = rag_commands.add_parser('embed', help='genera o reanuda embeddings documentales de un perfil')
     rag_embed.add_argument('--directory', default='corpus')
     rag_embed.add_argument('--model', default='intfloat/multilingual-e5-small')
@@ -189,7 +233,7 @@ def main(argv=None):
                     variant_languages=tuple(args.variant_languages or ()))
                 query = RetrievalQuery(args.query, scope, args.top_k, args.raw_match,
                     args.max_occurrences, False if not args.all_provenance else True)
-                if args.retriever == 'vector':
+                if args.retriever in {'vector', 'hybrid'}:
                     if not args.profile:
                         parser.error('--retriever vector requiere --profile')
                     store=EmbeddingStore(args.directory)
@@ -207,11 +251,92 @@ def main(argv=None):
                         input_policy=semantic.get('input_policy','chunk-context-v1'))
                     if provider.describe().profile_id != args.profile:
                         parser.error('El modelo/dependencias locales no coinciden con la identidad del perfil')
-                    result=asdict(VectorRetriever(args.directory,args.profile,provider).retrieve(query))
+                    vector_retriever = VectorRetriever(args.directory,args.profile,provider)
+                    if args.retriever == 'hybrid':
+                        lexical_retriever = LexicalRetriever(args.directory, config=LexicalConfig(
+                            text_weight=args.text_weight, context_weight=args.context_weight))
+                        hybrid = HybridRetriever(lexical_retriever, vector_retriever, config=HybridConfig(
+                            lexical_top_k=args.lexical_top_k, vector_top_k=args.vector_top_k,
+                            rrf_k=args.rrf_k, lexical_weight=args.lexical_weight,
+                            vector_weight=args.vector_weight, top_k=args.top_k))
+                        result=asdict(hybrid.retrieve(query))
+                    else:
+                        result=asdict(vector_retriever.retrieve(query))
                 else:
                     result = asdict(LexicalRetriever(args.directory, config=LexicalConfig(
                         text_weight=args.text_weight, context_weight=args.context_weight)).retrieve(query))
             except (ValueError, RuntimeError) as exc:
+                parser.error(str(exc))
+        elif args.rag_command == 'evidence':
+            try:
+                if args.identifiers and not args.source:
+                    parser.error('--id requiere --source para evitar colisiones entre fuentes')
+                scope = RetrievalScope(
+                    sources=(args.source,) if args.source and not args.identifiers else (),
+                    calls=tuple((args.source, str(identifier)) for identifier in args.identifiers or []),
+                    capture_ids=tuple(args.capture_ids or ()), document_ids=tuple(args.document_ids or ()),
+                    corpus_document_ids=tuple(args.corpus_document_ids or ()),
+                    representation_types=tuple(args.representation_types or ()),
+                    block_types=tuple(args.block_types or ()),
+                    document_languages=tuple(args.document_languages or ()),
+                    variant_languages=tuple(args.variant_languages or ()))
+                store=EmbeddingStore(args.directory)
+                if args.retriever == 'lexical':
+                    retriever=LexicalRetriever(args.directory, config=LexicalConfig(
+                        text_weight=args.text_weight, context_weight=args.context_weight))
+                    query=RetrievalQuery(args.query,scope,args.candidate_top_k,
+                                         max_occurrences_per_hit=10)
+                else:
+                    if not args.profile:
+                        parser.error(f'--retriever {args.retriever} requiere --profile')
+                    profile=store.profile(args.profile)
+                    if not profile:
+                        parser.error(f'No existe el perfil de embeddings {args.profile}')
+                    semantic=json.loads(profile['semantic_config_json'])
+                    provider=SentenceTransformerProvider(profile['model'],revision=profile['effective_revision'],
+                        device=args.device,batch_size=args.batch_size,allow_download=args.allow_download,
+                        max_sequence_length=semantic.get('max_sequence_length'),
+                        length_policy=semantic.get('length_policy','window_mean'),
+                        document_prefix=semantic.get('document_prefix',''),query_prefix=semantic.get('query_prefix',''),
+                        input_policy=semantic.get('input_policy','chunk-context-v1'))
+                    if provider.describe().profile_id != args.profile:
+                        parser.error('El modelo/dependencias locales no coinciden con la identidad del perfil')
+                    vector=VectorRetriever(args.directory,args.profile,provider)
+                    query=RetrievalQuery(args.query,scope,args.candidate_top_k,
+                                         max_occurrences_per_hit=100)
+                    if args.retriever == 'hybrid':
+                        lexical=LexicalRetriever(args.directory,config=LexicalConfig(
+                            text_weight=args.text_weight,context_weight=args.context_weight))
+                        retriever=HybridRetriever(lexical,vector,config=HybridConfig(
+                            lexical_top_k=args.lexical_top_k,vector_top_k=args.vector_top_k,
+                            rrf_k=args.rrf_k,lexical_weight=args.lexical_weight,
+                            vector_weight=args.vector_weight,top_k=args.candidate_top_k))
+                    else:
+                        retriever=vector
+                retrieved=retriever.retrieve(query)
+                selection=EvidenceSelectionConfig(max_evidence=args.max_evidence,
+                                                   token_budget=args.token_budget)
+                bundle=EvidenceSelector(config=selection).select(retrieved,
+                    corpus_generation=retrieved.configuration.get('chunk_generation'),
+                    snapshots=args.capture_ids or ())
+                if args.output:
+                    bundle.save(args.output)
+                if args.render:
+                    print(EvidenceRenderer().render(bundle))
+                else:
+                    print(json.dumps(bundle.to_dict(),ensure_ascii=False,indent=2))
+                return 0
+            except (ValueError, RuntimeError, OSError) as exc:
+                parser.error(str(exc))
+        elif args.rag_command in {'evidence-inspect','evidence-render'}:
+            try:
+                bundle=EvidenceBundle.load(args.input)
+                if args.rag_command == 'evidence-render':
+                    print(EvidenceRenderer().render(bundle))
+                else:
+                    print(json.dumps(bundle.to_dict(),ensure_ascii=False,indent=2))
+                return 0
+            except (ValueError, OSError, KeyError) as exc:
                 parser.error(str(exc))
         elif args.rag_command == 'embed':
             try:

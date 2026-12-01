@@ -1,0 +1,117 @@
+"""Fusión reproducible de rankings léxico y vectorial mediante RRF."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, replace
+import time
+
+from .retrieval import (LexicalConfig, LexicalRetriever, RetrievalQuery,
+                        RetrievalResult, RetrievalScope)
+from .vector import VectorRetriever
+
+
+@dataclass(frozen=True)
+class HybridConfig:
+    lexical_top_k: int = 30
+    vector_top_k: int = 30
+    rrf_k: int = 60
+    lexical_weight: float = 1.0
+    vector_weight: float = 1.0
+    top_k: int = 10
+    version: str = 'weighted-rrf-v1'
+    error_policy: str = 'fail'
+
+    def __post_init__(self):
+        if min(self.lexical_top_k, self.vector_top_k, self.rrf_k, self.top_k) < 1:
+            raise ValueError('Profundidades y rrf_k deben ser mayores que cero')
+        if self.lexical_weight <= 0 or self.vector_weight <= 0:
+            raise ValueError('Los pesos RRF deben ser positivos')
+        if self.version != 'weighted-rrf-v1' or self.error_policy != 'fail':
+            raise ValueError('Estrategia o política de error no soportada')
+
+
+def reciprocal_rank_fusion(lexical, vector, *, rrf_k=60,
+                           lexical_weight=1.0, vector_weight=1.0):
+    """Devuelve un mapa por chunk_id con puntuación y contribuciones explicables."""
+    if rrf_k < 1 or lexical_weight <= 0 or vector_weight <= 0:
+        raise ValueError('rrf_k y pesos deben ser positivos')
+    fused = {}
+    for source, hits, weight in (('lexical', lexical, lexical_weight),
+                                 ('vector', vector, vector_weight)):
+        seen = set()
+        for rank, hit in enumerate(hits, 1):
+            chunk_id = hit.chunk_id
+            if chunk_id in seen:
+                continue
+            seen.add(chunk_id)
+            row = fused.setdefault(chunk_id, {'score': 0.0, 'contributions': {}})
+            contribution = weight / (rrf_k + rank)
+            row['score'] += contribution
+            row['contributions'][source] = {
+                'rank': rank, 'source_score': hit.score,
+                'score_order': hit.score_order, 'weight': weight,
+                'rrf_contribution': contribution,
+            }
+    return fused
+
+
+class HybridRetriever:
+    """Compone recuperadores existentes; ambos reciben literalmente el mismo ámbito."""
+    def __init__(self, lexical: LexicalRetriever, vector: VectorRetriever, *, config=None):
+        self.lexical = lexical
+        self.vector = vector
+        self.config = config or HybridConfig()
+        self.rag = lexical.index
+        if lexical.root != vector.root:
+            raise ValueError('Los recuperadores deben apuntar al mismo directorio de catálogo')
+
+    def retrieve(self, query: RetrievalQuery) -> RetrievalResult:
+        if query.raw_match:
+            raise ValueError('raw_match es exclusivo del recuperador léxico; no se acepta en híbrido')
+        started = time.perf_counter()
+        before = self._generation()
+        lexical_query = replace(query, top_k=self.config.lexical_top_k, raw_match=False)
+        vector_query = replace(query, top_k=self.config.vector_top_k, raw_match=False)
+        lexical_result = self.lexical.retrieve(lexical_query)
+        vector_result = self.vector.retrieve(vector_query)
+        after = self._generation()
+        if before != after:
+            raise RuntimeError('El catálogo o los chunks cambiaron durante la recuperación híbrida')
+        if lexical_result.scope != vector_result.scope or lexical_result.scope != query.scope:
+            raise RuntimeError('Los recuperadores aplicaron ámbitos documentales diferentes')
+        fused = reciprocal_rank_fusion(lexical_result.hits, vector_result.hits,
+            rrf_k=self.config.rrf_k, lexical_weight=self.config.lexical_weight,
+            vector_weight=self.config.vector_weight)
+        hits_by_id = {hit.chunk_id: hit for hit in vector_result.hits}
+        hits_by_id.update({hit.chunk_id: hit for hit in lexical_result.hits})
+        ordered = sorted(fused, key=lambda key: (-fused[key]['score'], key))[:query.top_k]
+        output = []
+        for rank, chunk_id in enumerate(ordered, 1):
+            hit = hits_by_id[chunk_id]
+            output.append(replace(hit, rank=rank, score=fused[chunk_id]['score'],
+                score_order='higher_is_better', retriever='weighted-rrf-v1',
+                retrieval_details={
+                    'lexical_rank': fused[chunk_id]['contributions'].get('lexical', {}).get('rank'),
+                    'bm25_score': fused[chunk_id]['contributions'].get('lexical', {}).get('source_score'),
+                    'vector_rank': fused[chunk_id]['contributions'].get('vector', {}).get('rank'),
+                    'cosine_similarity': fused[chunk_id]['contributions'].get('vector', {}).get('source_score'),
+                    'rrf_contributions': fused[chunk_id]['contributions'],
+                    'rrf_score': fused[chunk_id]['score'],
+                }))
+        return RetrievalResult(query.text, query.text, query.scope, 'weighted-rrf-v1',
+            {'version': self.config.version, **asdict(self.config),
+             'profile_id': self.vector.profile_id,
+             'lexical': lexical_result.configuration,
+             'vector': vector_result.configuration,
+             'candidate_counts': {'lexical': len(lexical_result.hits), 'vector': len(vector_result.hits)},
+             'chunk_generation': before,
+             'timings_ms': {'lexical': lexical_result.elapsed_ms,
+                            'vector': vector_result.elapsed_ms,
+                            'fusion_and_hydration': max(0.0, (time.perf_counter()-started)*1000
+                                - lexical_result.elapsed_ms - vector_result.elapsed_ms)}},
+            tuple(output), (time.perf_counter()-started)*1000,
+            tuple(lexical_result.warnings + vector_result.warnings))
+
+    def _generation(self):
+        with self.rag.connect() as db:
+            row = db.execute("SELECT value FROM rag_meta WHERE key='chunk_generation'").fetchone()
+            return int(row['value']) if row else 0

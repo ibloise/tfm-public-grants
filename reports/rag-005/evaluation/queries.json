@@ -1,0 +1,734 @@
+{
+  "schema_version": "rag-evaluation-queries-v1",
+  "semantic_gold_standard": false,
+  "queries": [
+    {
+      "query_id": "bdns-beneficiarios",
+      "query": "beneficiarios subvención importe máximo",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "beneficiaries",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "bdns-plazo",
+      "query": "plazo de solicitud convocatoria",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "deadline",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "bdns-costes",
+      "query": "50% financiación coste proyecto",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "budget_total",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "bdns-justificacion",
+      "query": "justificación tres meses desviación presupuestaria",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "obligations",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "bdns-entidades",
+      "query": "organizaciones beneficiarias sindicales empresariales",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "beneficiaries",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-eligibility",
+      "query": "eligible applicants funding conditions",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-rate",
+      "query": "maximum funding rate",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "funding_rate",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-consortium",
+      "query": "consortium member countries",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "consortium",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-duration",
+      "query": "duration of project in months",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "duration",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-deadline",
+      "query": "call deadline submission",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "deadline",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-exceptions",
+      "query": "funding conditions exceptions",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "exceptions",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-budget",
+      "query": "budget financial support",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "budget_total",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-reporting",
+      "query": "reporting obligations payment",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "obligations",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "sedia-variant-en",
+      "query": "eligible applicants",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "global-ai",
+      "query": "AI eligibility deadline",
+      "scope": {
+        "calls": [],
+        "sources": []
+      },
+      "target_field": "eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "paraphrase-bdns-es",
+      "query": "quién puede pedir esta subvención",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "paraphrase-bdns-en",
+      "query": "who is allowed to apply for the grant",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "beneficiary-cross-en",
+      "query": "which organizations are eligible beneficiaries",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945403"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "amount-cross-es",
+      "query": "cuál es la cuantía máxima que puede concederse",
+      "scope": {
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "max_grant",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-eligibility",
+      "query": "who can participate in this funding opportunity",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "eligibility",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-amount",
+      "query": "what is the maximum EU contribution per project",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "max_grant",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-country",
+      "query": "which countries and regions are eligible for participation",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "eligible_countries",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-duration",
+      "query": "how long may a project run and when must it finish",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "duration",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-consortium",
+      "query": "does the proposal require a consortium from multiple countries",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "consortium",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-conditions",
+      "query": "exceptions and conditions on the funding rate",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "funding_rate",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-legal",
+      "query": "regulation article and legal basis for this call",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "legal_basis",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "e5-timing",
+      "query": "submission deadline and time limit for applications",
+      "scope": {
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "sources": []
+      },
+      "target_field": "deadline",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "origin": "existing_rag004_query_pool"
+    },
+    {
+      "query_id": "bdns-min-grant-es",
+      "query": "¿Existe un importe mínimo por proyecto?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ]
+      },
+      "target_field": "min_grant",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "bdns-enterprise-size-es",
+      "query": "¿Qué tamaño de empresa puede ser beneficiario?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ]
+      },
+      "target_field": "enterprise_size",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "bdns-deadline-code",
+      "query": "Plazo de presentación para BDNS 945390",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ]
+      },
+      "target_field": "deadline",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "bdns-budget-field",
+      "query": "importe total convocatoria 945403",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "bdns",
+            "945403"
+          ]
+        ]
+      },
+      "target_field": "budget_total",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "sedia-min-max-en",
+      "query": "What is the minimum and maximum funding per project?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "grant_range",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "en",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "sedia-nationality-es",
+      "query": "¿Qué países pueden participar en el consorcio?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "eligible_countries",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "sedia-deadline-natural",
+      "query": "When does the application close?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "deadline",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "en",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "sedia-duration-es",
+      "query": "¿Cuál es la duración prevista del proyecto?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "duration",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "sedia-regulation",
+      "query": "Article 22 of Regulation (EU) 2021/695",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "legal_basis",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "en",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "sedia-beneficiary-condition",
+      "query": "¿Qué entidades pueden solicitar la ayuda y con qué excepciones?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "beneficiaries",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "not-in-corpus",
+      "query": "What is the maximum grant for a project on quantum sensors?",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "max_grant",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "en",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "cross-document-bdns",
+      "query": "importe máximo y requisitos de justificación",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ]
+      },
+      "target_field": "max_grant",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "es",
+      "origin": "proposed_rag005_query"
+    },
+    {
+      "query_id": "multi-evidence-sedia",
+      "query": "Eligible applicants and maximum funding conditions",
+      "scope": {
+        "sources": [],
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ]
+      },
+      "target_field": "eligibility_and_rate",
+      "answerability": "unknown",
+      "evidence_annotations": [],
+      "annotation_status": "pending",
+      "language": "en",
+      "origin": "proposed_rag005_query"
+    }
+  ]
+}

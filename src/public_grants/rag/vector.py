@@ -18,8 +18,9 @@ from typing import Any
 
 import numpy as np
 
-from .embeddings import (EmbeddingModelInfo, EmbeddingProvider, compose_document_input,
-                         dependency_versions)
+from .embeddings import (EmbeddingModelInfo, EmbeddingProvider,
+                         dependency_versions, document_input_fingerprint,
+                         prepare_document_input)
 from .index import RAGIndex
 from .retrieval import (RetrievalQuery, RetrievalResult, RetrievalServices,
                         build_match_query)
@@ -29,10 +30,6 @@ def _now(): return datetime.now(timezone.utc).isoformat()
 
 
 def _json(value): return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
-
-
-def _input_fingerprint(profile_id, policy, text):
-    return hashlib.sha256((profile_id + '\0' + policy + '\0' + text).encode()).hexdigest()
 
 
 class EmbeddingStore:
@@ -124,9 +121,27 @@ class EmbeddingStore:
         with self.connect() as db:
             profile = db.execute('SELECT * FROM embedding_profiles WHERE profile_id=?', (profile_id,)).fetchone()
             build = db.execute('SELECT * FROM embedding_builds WHERE profile_id=?', (profile_id,)).fetchone()
+            valid_rows = 0
+            orphan_rows = 0
+            if profile:
+                db.execute('ATTACH DATABASE ? AS ragcheck', (str(rag_index.path),))
+                dimensions = int(profile['dimensions'])
+                valid_rows = db.execute('''SELECT COUNT(*) FROM chunk_embeddings e
+                    JOIN ragcheck.chunks c ON c.chunk_id=e.chunk_id
+                    WHERE e.profile_id=? AND e.dimensions=? AND e.dtype='float32'
+                      AND e.normalized=1 AND length(e.vector_blob)=?''',
+                    (profile_id, dimensions, dimensions * 4)).fetchone()[0]
+                orphan_rows = db.execute('''SELECT COUNT(*) FROM chunk_embeddings e
+                    WHERE e.profile_id=? AND NOT EXISTS
+                      (SELECT 1 FROM ragcheck.chunks c WHERE c.chunk_id=e.chunk_id)''',
+                    (profile_id,)).fetchone()[0]
+                eligible = db.execute('''SELECT COUNT(*) FROM ragcheck.chunks''').fetchone()[0]
+            else:
+                eligible = 0
         synchronized = bool(profile and build and build['status']=='complete'
             and build['chunk_generation']==generation and build['target_chunks']==build['embedded_chunks']
-            and build['error_count']==0 and pipeline['occurrences_current'])
+            and build['error_count']==0 and pipeline['occurrences_current']
+            and valid_rows == eligible and orphan_rows == 0)
         return {'profile_exists':bool(profile),'status':build['status'] if build else 'not_built',
             'synchronized':synchronized,'chunk_generation':generation,
             'indexed_generation':build['chunk_generation'] if build else None,
@@ -134,7 +149,10 @@ class EmbeddingStore:
             'embedded_chunks':build['embedded_chunks'] if build else 0,
             'pending_chunks':build['pending_chunks'] if build else 0,
             'error_count':build['error_count'] if build else 0,
-            'pipeline':pipeline,'profile':dict(profile) if profile else None}
+            'pipeline':pipeline,'profile':dict(profile) if profile else None,
+            'valid_embedding_rows':valid_rows,'eligible_chunks':eligible,
+            'orphan_embeddings':orphan_rows,
+            'coverage_complete':bool(profile and valid_rows == eligible and orphan_rows == 0)}
 
     def status(self, profile_id, rag_index: RAGIndex):
         result = self.quick_status(profile_id, rag_index)
@@ -166,8 +184,8 @@ class EmbeddingStore:
                     if not row['normalized'] or abs(float(np.linalg.norm(vector))-1)>1e-4:
                         invalid+=1
                 except ValueError: invalid+=1
-                if row['text'] is not None and row['input_fingerprint']!=_input_fingerprint(
-                        profile_id,policy,compose_document_input(row['text'],row['context_text'])):
+                if row['text'] is not None and row['input_fingerprint']!=document_input_fingerprint(
+                        profile_id,policy,row['text'],row['context_text']):
                     stale_inputs+=1
         result.update({'stored_rows':count,'target_current_chunks':target,
                        'orphan_embeddings':orphan,'error_rows':errors,
@@ -175,6 +193,11 @@ class EmbeddingStore:
                        'database_bytes':self.path.stat().st_size,
                        'invalid_vectors':invalid,'stale_input_fingerprints':stale_inputs,
                        'pending_current_chunks':max(0,target-count+orphan+stale_inputs+invalid)})
+        if invalid or stale_inputs or orphan or count - orphan != target:
+            result['synchronized'] = False
+            result['diagnostic_inconsistency'] = True
+        else:
+            result['diagnostic_inconsistency'] = False
         return result
 
 
@@ -187,8 +210,6 @@ def db_count_orphans(store, profile_id, rag_path):
 
 
 class EmbeddingBuildService:
-    INPUT_POLICY = 'chunk-context-v1'
-
     def __init__(self, directory, provider: EmbeddingProvider, *, rag_index=None, store=None):
         self.root = Path(directory).resolve()
         self.rag = rag_index or RAGIndex(directory)
@@ -196,6 +217,9 @@ class EmbeddingBuildService:
         self.provider = provider
         self.info = provider.describe()
         self.profile_id = self.info.profile_id
+        self.input_policy = self.info.semantic_configuration.get('input_policy', 'chunk-context-v1')
+        if self.input_policy != 'chunk-context-v1':
+            raise ValueError(f'El proveedor declara una política de input no soportada: {self.input_policy}')
 
     def build(self, *, rebuild=False, batch_size=32, limit=None, manifest_path=None,
               model_load_ms=None):
@@ -214,6 +238,8 @@ class EmbeddingBuildService:
         if manifest_path is None:
             manifest_path = self.root / 'rag' / 'embedding-manifests' / f'{run_id}.json'
         manifest_path = Path(manifest_path)
+        if manifest_path.exists():
+            raise FileExistsError(f'El manifiesto ya existe y es inmutable: {manifest_path}')
         with self.store.connect() as db:
             EmbeddingStore.ensure_profile(db, self.info)
             interrupted=db.execute("SELECT run_id,manifest_path FROM embedding_runs WHERE profile_id=? AND status='running'",
@@ -246,6 +272,8 @@ class EmbeddingBuildService:
             before_generation,before_generation,[],[],0,batch_size,limit,empty_timing)
         self._write_manifest(manifest_path,initial_manifest)
         embedded = errors = reused = generated = 0
+        generated_input_tokens = reused_input_tokens = effective_model_tokens = 0
+        generated_windows = 0
         length_tokens=[]; window_counts=[]; truncated_inputs=0
         last_id = ''
         remaining_limit = limit
@@ -260,9 +288,9 @@ class EmbeddingBuildService:
             inputs = []
             prep_start=time.perf_counter()
             for row in batch:
-                text = compose_document_input(row['text'],row['context_text'])
-                fp = _input_fingerprint(self.profile_id,self.INPUT_POLICY,text)
-                tokens = self.provider.token_count(text,task='document')
+                prepared = prepare_document_input(
+                    row['text'], row['context_text'], self.provider, input_policy=self.input_policy)
+                text, fp, tokens = prepared.text, prepared.input_fingerprint, prepared.token_count
                 inputs.append((row,text,fp,tokens))
             input_prep_ms+=(time.perf_counter()-prep_start)*1000
             todo=[]
@@ -282,6 +310,7 @@ class EmbeddingBuildService:
                         reused+=1; embedded+=1
                         length_tokens.append(int(stored['token_count']))
                         window_counts.append(int(stored['window_count']))
+                        reused_input_tokens += int(stored['token_count'])
                         truncated_inputs+=int(stored['truncated'])
                     else: todo.append((row,text,fp,tokens))
             if todo:
@@ -308,6 +337,9 @@ class EmbeddingBuildService:
                                  int(stat.get('truncated',0)),_now()))
                             length_tokens.append(int(stat.get('token_count',tokens)))
                             window_counts.append(int(stat.get('window_count',1)))
+                            generated_input_tokens += int(stat.get('token_count',tokens))
+                            effective_model_tokens += int(stat.get('effective_token_count', stat.get('token_count',tokens)))
+                            generated_windows += int(stat.get('window_count',1))
                             truncated_inputs+=int(stat.get('truncated',0))
                             db.execute('DELETE FROM embedding_errors WHERE profile_id=? AND chunk_id=?',
                                        (self.profile_id,row['chunk_id']))
@@ -338,10 +370,18 @@ class EmbeddingBuildService:
                 'generation_total_ms':total_generation_ms}
         details={'generated':generated,'reused':reused,'errors':errors,
                  'generation_before':before_generation,'generation_after':after_generation,
-                 'input_policy':self.INPUT_POLICY,'model_info':asdict(self.info),'timing_ms':timing}
+                 'input_policy':self.input_policy,'model_info':asdict(self.info),'timing_ms':timing,
+                 'generated_input_tokens':generated_input_tokens,
+                 'reused_input_tokens':reused_input_tokens,
+                 'effective_tokens_sent_to_model':effective_model_tokens,
+                 'windows_processed':generated_windows}
         manifest=self._manifest(run_id,started,finished,status,target,embedded,generated,reused,errors,
                                 before_generation,after_generation,length_tokens,window_counts,
-                                truncated_inputs,batch_size,limit,timing)
+                                truncated_inputs,batch_size,limit,timing,
+                                generated_input_tokens=generated_input_tokens,
+                                reused_input_tokens=reused_input_tokens,
+                                effective_model_tokens=effective_model_tokens,
+                                generated_windows=generated_windows)
         manifest['manifest_path']=str(manifest_path)
         self._write_manifest(manifest_path,manifest)
         details['manifest_path']=str(manifest_path)
@@ -366,7 +406,9 @@ class EmbeddingBuildService:
         os.replace(temporary,path)
 
     def _manifest(self,run_id,started,finished,status,target,embedded,generated,reused,errors,
-                  generation_before,generation_after,length_tokens,window_counts,truncated,batch_size,limit,timing):
+                  generation_before,generation_after,length_tokens,window_counts,truncated,batch_size,limit,timing,
+                  *, generated_input_tokens=0, reused_input_tokens=0,
+                  effective_model_tokens=0, generated_windows=0):
         with self.rag.connect() as db:
             documents=[dict(r) for r in db.execute('''SELECT document_id,representation_type,
                 representation_sha256,processing_fingerprint FROM indexed_documents ORDER BY document_id''')]
@@ -385,6 +427,21 @@ class EmbeddingBuildService:
                 check=True,capture_output=True,text=True).stdout.splitlines()
             dirty=bool(changed_files)
         except (OSError,subprocess.CalledProcessError): pass
+        relevant = []
+        for base in (project_root / 'src' / 'public_grants' / 'rag',
+                     project_root / 'tests'):
+            if not base.exists():
+                continue
+            for path in sorted(base.rglob('*.py')):
+                if '__pycache__' in path.parts or (base.name == 'tests' and not path.name.startswith('test_rag')):
+                    continue
+                relative = path.relative_to(project_root).as_posix()
+                relevant.append((relative, hashlib.sha256(path.read_bytes()).hexdigest()))
+        cli_path = project_root / 'src' / 'public_grants' / 'cli.py'
+        if cli_path.exists():
+            relevant.append(('src/public_grants/cli.py', hashlib.sha256(cli_path.read_bytes()).hexdigest()))
+        relevant.sort()
+        code_fingerprint = hashlib.sha256(_json(relevant).encode()).hexdigest()
         hardware={'platform':sys.platform,'machine':os.uname().machine if hasattr(os,'uname') else None,
                   'cpu_count':os.cpu_count(),'max_rss':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                   'max_rss_unit':'KiB on Linux','cuda_available':False,'gpu_name':None,
@@ -401,20 +458,28 @@ class EmbeddingBuildService:
                 'mean':float(array.mean()),'p95':float(np.percentile(array,95)),'max':float(array.max())}
         return {'manifest_version':'rag-embedding-manifest-v1','run_id':run_id,
             'created_at':started,'finished_at':finished,'status':status,
-            'git':{'commit':commit,'working_tree_dirty':dirty,'changed_tracked_files':changed_files},
+            'git':{'commit':commit,'working_tree_dirty':dirty,'changed_tracked_files':changed_files,
+                   'relevant_content_fingerprint':code_fingerprint,
+                   'relevant_files': [item[0] for item in relevant]},
             'corpus':{'catalog_version':'rag-catalog-v2','chunker_code_version':'structural-v2',
                 'chunk_count':chunk_count,'target_chunks':target,'chunk_generation_before':generation_before,
                 'chunk_generation_after':generation_after,'chunk_set_fingerprint':digest.hexdigest(),
                 'selected_captures':captures,'representations':documents},
             'embedding':{'profile_id':self.profile_id,'profile_fingerprint':self.info.semantic_fingerprint,
-                'model_info':asdict(self.info),'input_policy':self.INPUT_POLICY,'batch_size':batch_size,
+                'model_info':asdict(self.info),'input_policy':self.input_policy,'batch_size':batch_size,
                 'limit':limit,'generated':generated,'reused':reused,'embedded':embedded,'errors':errors,
+                'generated_input_tokens':generated_input_tokens,
+                'reused_input_tokens':reused_input_tokens,
+                'effective_tokens_sent_to_model':effective_model_tokens,
+                'windows_processed':generated_windows,
                 'input_token_distribution':distribution(length_tokens),
                 'window_count_distribution':distribution(window_counts),'truncated_inputs':truncated},
-            'performance':{**timing,'generated_chunks_per_second':(generated/(timing['generation_total_ms']/1000)
+            'performance':{**timing,'generated_chunks_per_second_total_time':(generated/(timing['generation_total_ms']/1000)
                          if timing['generation_total_ms'] else None),
-                         'tokens_per_second':(sum(length_tokens)/(timing['generation_total_ms']/1000)
-                         if timing['generation_total_ms'] else None)},
+                         'generated_chunks_per_second_inference':(generated/(timing['provider_inference_ms']/1000)
+                         if timing['provider_inference_ms'] else None),
+                         'effective_model_tokens_per_second':(effective_model_tokens/(timing['provider_inference_ms']/1000)
+                         if timing['provider_inference_ms'] else None)},
             'environment':{'python':sys.version,'sqlite':sqlite3.sqlite_version,
                 'dependencies':dependency_versions(),'hardware':hardware}}
 
@@ -446,6 +511,13 @@ class VectorRetriever:
         started=time.perf_counter()
         status=self.store.quick_status(self.profile_id,self.rag)
         if not status['synchronized'] and not (self.allow_partial and status['status'] in {'partial','failed'}):
+            if status.get('profile_exists') and not status.get('coverage_complete', False):
+                raise RuntimeError(
+                    'Perfil incompleto o Vector inválido; Cobertura vectorial inconsistente: '
+                    f"{status.get('valid_embedding_rows', 0)}/{status.get('eligible_chunks', 0)} "
+                    f"embeddings válidos y {status.get('orphan_embeddings', 0)} huérfanos "
+                    f"para perfil {self.profile_id}; ejecute `public-grants rag embedding-status "
+                    f"--profile {self.profile_id}` y sincronice con `public-grants rag embed --profile {self.profile_id}`")
             raise RuntimeError('Perfil vectorial incompleto u obsoleto; ejecute `public-grants rag embed --profile ...`')
         RetrievalServices.validate_capture_scope(self.rag,self.root,query.scope)
         info=self.provider.describe()
@@ -481,8 +553,8 @@ class VectorRetriever:
                 vectors=[]
                 valid_candidates=[]
                 for row in candidates:
-                    expected=_input_fingerprint(self.profile_id,input_policy,
-                        compose_document_input(row['text'],row['context_text']))
+                    expected=document_input_fingerprint(self.profile_id,input_policy,
+                        row['text'],row['context_text'])
                     if row['input_fingerprint']!=expected:
                         if status['synchronized']:
                             raise RuntimeError(f"Fingerprint de input obsoleto para chunk {row['chunk_id']}")

@@ -1,0 +1,19 @@
+{
+  "primary_run": "runs/cpu-baseline/experiment-manifest.json",
+  "run_id": "df7628ccb0b341758420a801c557f80e",
+  "status": "complete",
+  "device": "cpu",
+  "input_profile": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+  "input_hashes": {
+    "directory": "/tmp/tfm-rag005-corpus",
+    "rag_sqlite_sha256": "5a412408416206af4a9659016bd8fc37148fed28c6cc80cfbe8405d757364c17",
+    "embeddings_sqlite_sha256": "06f95d669448b15b2b1fac62c54e2afb9e8000da4223699fc805a8b9b9f1216d",
+    "query_file_sha256": "2fa496bef0462e0c0a2d4ae7d5e92019831c36531ac8489ad8de3610f68b8270",
+    "query_count": 40,
+    "profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+    "profile_complete": true
+  },
+  "script_sha256": "fb13c497984115bc607fee976e7aa1edac95d050caf9ceb0f7413a4002d96dd9",
+  "cuda_run": null,
+  "note": "No se ejecutó CUDA desde sandbox por cancelación de la autorización."
+}

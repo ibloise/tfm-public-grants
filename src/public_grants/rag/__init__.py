@@ -12,6 +12,10 @@ from .embeddings import (DeterministicEmbeddingProvider, EmbeddingModelInfo,
                          SentenceTransformerProvider, compose_document_input,
                          prepare_document_input)
 from .vector import EmbeddingBuildService, EmbeddingStore, VectorRetriever
+from .hybrid import HybridConfig, HybridRetriever, reciprocal_rank_fusion
+from .evidence import (EvidenceBundle, EvidenceRenderer, EvidenceSelectionConfig,
+                       EvidenceSelector, TokenEstimator)
+from .evaluation import annotation_covers_hit, evaluate_retrieval
 
 __all__ = [
     'Chunk', 'ChunkOccurrence', 'ChunkingConfig', 'CorpusCatalogBuilder', 'DocumentBlock', 'DocumentRelation',
@@ -23,5 +27,7 @@ __all__ = [
     'PreparedEmbeddingInput', 'SentenceTransformerProvider',
     'DeterministicEmbeddingProvider', 'EmbeddingBuildService', 'EmbeddingStore',
     'VectorRetriever', 'compose_document_input', 'prepare_document_input',
-    'build_match_query',
+    'build_match_query', 'HybridConfig', 'HybridRetriever', 'reciprocal_rank_fusion',
+    'EvidenceBundle', 'EvidenceRenderer', 'EvidenceSelectionConfig', 'EvidenceSelector',
+    'TokenEstimator', 'annotation_covers_hit', 'evaluate_retrieval',
 ]

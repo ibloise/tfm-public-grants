@@ -1,0 +1,12 @@
+{
+  "status": "proposed",
+  "annotation_status": "pending",
+  "candidate_pool": "runs/cpu-baseline/candidate-review.json",
+  "query_count": 40,
+  "methods": [
+    "lexical",
+    "vector",
+    "hybrid"
+  ],
+  "review_instructions": "No marcar como juzgado; validar contra documentos fuente y cambiar el estado manualmente."
+}

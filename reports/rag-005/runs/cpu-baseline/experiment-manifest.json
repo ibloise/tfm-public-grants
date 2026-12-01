@@ -1,0 +1,77 @@
+{
+  "manifest_version": "rag005-experiment-v1",
+  "run_id": "df7628ccb0b341758420a801c557f80e",
+  "status": "complete",
+  "created_at": "2026-12-01T20:32:34Z",
+  "git": {
+    "commit": "86348621291705ceaab53889f75072438ebdb211",
+    "working_tree_dirty": true,
+    "status_lines": [
+      " M src/public_grants/cli.py",
+      " M src/public_grants/rag/__init__.py",
+      " M src/public_grants/rag/embeddings.py",
+      " M src/public_grants/rag/retrieval.py",
+      " M src/public_grants/rag/vector.py",
+      " M tests/test_rag_vector.py",
+      "?? .zip",
+      "?? bdns-pilot.json",
+      "?? corpus.zip",
+      "?? reports/rag-005/",
+      "?? sedia-pilot.json",
+      "?? src/public_grants/rag/evaluation.py",
+      "?? src/public_grants/rag/evidence.py",
+      "?? src/public_grants/rag/hybrid.py",
+      "?? tests/test_rag_hybrid_evidence.py"
+    ],
+    "script_sha256": "fb13c497984115bc607fee976e7aa1edac95d050caf9ceb0f7413a4002d96dd9"
+  },
+  "inputs": {
+    "directory": "/tmp/tfm-rag005-corpus",
+    "rag_sqlite_sha256": "5a412408416206af4a9659016bd8fc37148fed28c6cc80cfbe8405d757364c17",
+    "embeddings_sqlite_sha256": "06f95d669448b15b2b1fac62c54e2afb9e8000da4223699fc805a8b9b9f1216d",
+    "query_file_sha256": "2fa496bef0462e0c0a2d4ae7d5e92019831c36531ac8489ad8de3610f68b8270",
+    "query_count": 40,
+    "profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+    "profile_complete": true
+  },
+  "environment": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+    "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "device": "cpu",
+    "dependencies": {
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.24.1",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "huggingface-hub": "2.5.0"
+    },
+    "cuda_available": false,
+    "gpu_name": null,
+    "vram_free_start_bytes": null,
+    "vram_peak_allocated_bytes": null
+  },
+  "configuration": {
+    "k": [
+      5,
+      10,
+      20
+    ],
+    "candidate_depth": 50,
+    "rrf_k": 60,
+    "weights": [
+      1.0,
+      1.0
+    ],
+    "repetitions": 3,
+    "selection_budgets": [
+      2000,
+      4000,
+      8000
+    ]
+  },
+  "performance": {
+    "model_load_ms": 4899.458398000206,
+    "hot_query_timings": true,
+    "model_load_in_query_latency": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "primary_run": "runs/cpu-baseline/retrieval-comparison.json",
+  "query_count": 40,
+  "mean_jaccard": {
+    "5": {
+      "lexical_vs_vector": 0.14087301587301587,
+      "lexical_vs_hybrid": 0.3462301587301587,
+      "vector_vs_hybrid": 0.35753968253968255
+    },
+    "10": {
+      "lexical_vs_vector": 0.17604630448670697,
+      "lexical_vs_hybrid": 0.40808577860048445,
+      "vector_vs_hybrid": 0.3856753025096678
+    },
+    "20": {
+      "lexical_vs_vector": 0.17870463391734437,
+      "lexical_vs_hybrid": 0.4284598726948923,
+      "vector_vs_hybrid": 0.4801417234305937
+    }
+  },
+  "interpretation": "Solapamiento descriptivo, no calidad de recuperación."
+}

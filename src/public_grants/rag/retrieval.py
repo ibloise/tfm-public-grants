@@ -80,6 +80,7 @@ class RetrievalHit:
     occurrence_count: int
     occurrences_truncated: bool
     occurrences: tuple[dict[str, Any], ...] = ()
+    retrieval_details: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
