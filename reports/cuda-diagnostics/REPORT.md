@@ -136,4 +136,8 @@ Después de eso se podrá ejecutar el benchmark y las inferencias RAG-004 con re
 
 ## Recomendación final
 
-CUDA **está disponible** en `.venv`. PyTorch reconoce una RTX 3060 y 11,64 GiB. La instalación ya incluye runtime compatible, por lo que no se requiere CUDA Toolkit a nivel de sistema ni cambios de dependencias. La operación matricial y generación de embeddings CPU/GPU validaron correctamente, y el benchmark pequeño favorece GPU. Se recomienda lote 64 como punto de partida conservador, manteniendo pendiente validar rendimiento en una muestra representativa antes de regenerar corpus completo.
+CUDA **está disponible** en `.venv`. PyTorch reconoce una RTX 3060 y 11,64 GiB. La instalación ya incluye runtime compatible, por lo que no se requiere CUDA Toolkit a nivel de sistema ni cambios de dependencias. La operación matricial y generación de embeddings CPU/GPU validaron correctamente, y el benchmark pequeño favorece GPU.
+
+## Validación posterior en chunks reales
+
+La validación Pre-RAG-005 confirmó CUDA también en un proceso autorizado fuera del sandbox. El sandbox ordinario no expone `/dev/nvidia*`; por eso el primer intento dentro de Codex informó CUDA no disponible. El benchmark real de muestra, memoria, equivalencia CPU/GPU, consultas y rankings está documentado en [reports/cuda-validation/REPORT.md](../cuda-validation/REPORT.md). La medición sobre chunks reales recomienda GPU lote 128 y conserva 64 como alternativa con menor memoria. Así se reemplaza la recomendación provisional de lote 64 basada únicamente en textos sintéticos cortos.

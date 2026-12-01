@@ -1,0 +1,4268 @@
+{
+  "environment": {
+    "python": "/home/ibloise/Programming/TFM/tfm-public-grants/.venv/bin/python",
+    "torch": "2.15.0+cu132",
+    "torch_distribution": "pip wheel metadata; +cu132 build",
+    "torch_cuda_runtime": "13.2",
+    "cuda_available": true,
+    "device_count": 1,
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_total_gib": 11.64459228515625,
+    "driver_nvidia_smi_initial": "NVIDIA GeForce RTX 3060, 620.73.04, 12288, 2013, 9912, 16",
+    "torch_mem_get_info_initial_free_bytes": 10280501248,
+    "torch_mem_get_info_initial_total_bytes": 12503285760,
+    "runtime_loaded_model_cpu_seconds": 10.94931471000018,
+    "runtime_loaded_model_gpu_seconds": 3.871758521000629,
+    "semantic_profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+    "semantic_configuration": {
+      "adapter_version": "sentence-transformers-adapter-v1",
+      "input_policy": "chunk-context-v1",
+      "document_prefix": "passage: ",
+      "query_prefix": "query: ",
+      "length_policy": "window_mean",
+      "max_sequence_length": 512,
+      "special_tokens": true,
+      "normalization": "l2-float32",
+      "dtype": "float32",
+      "window_aggregation": "mean-then-l2",
+      "dependency_versions": {
+        "sentence-transformers": "5.7.0",
+        "transformers": "5.24.1",
+        "torch": "2.15.0",
+        "numpy": "2.5.5",
+        "huggingface-hub": "2.5.0"
+      }
+    },
+    "effective_revision": "d2648e288f5fe1641aeab663a7fa6d1f0d1daff2",
+    "precision": {
+      "model_parameter_dtypes": [
+        "torch.float32"
+      ],
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true,
+      "autocast_enabled_during_benchmark": false,
+      "provider_encode_precision": "SentenceTransformer default; no precision argument/override",
+      "model_training_before_first_encode": true,
+      "model_eval_active_during_encode": true,
+      "cpu_model_eval_active_during_encode": true
+    },
+    "nvidia_devices_visible_to_process": [
+      "/dev/nvidia-caps",
+      "/dev/nvidia-modeset",
+      "/dev/nvidia-uvm",
+      "/dev/nvidia-uvm-tools",
+      "/dev/nvidia0",
+      "/dev/nvidiactl"
+    ],
+    "execution_context": "proceso Python lanzado con autorización fuera del sandbox; el sandbox ordinario no expone /dev/nvidia*",
+    "host_os": "Fedora release 45 (Forty Five)",
+    "kernel_release": "7.3.6-300.fc45.x86_64",
+    "secure_boot": "disabled (system diagnostic supplied by user)",
+    "nvidia_smi_cuda_umd": "13.5 (reported by nvidia-smi header)",
+    "torch_installer": "pip",
+    "torch_direct_url_metadata": null,
+    "cuda_related_environment": {}
+  },
+  "corpus": {
+    "catalog_chunks": 11107,
+    "stored_cpu_embedding_profile": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+    "stored_cpu_embedding_status": "complete",
+    "stored_cpu_embeddings": 11107,
+    "sample_size": 513,
+    "cpu_comparison_sample_size": 96,
+    "tokenizer": "E5 tokenizer through SentenceTransformerProvider",
+    "seed": 20261201
+  },
+  "document_benchmarks": [
+    {
+      "device": "cpu",
+      "dataset": "cpu_subset",
+      "batch_size": 16,
+      "chunks": 96,
+      "windows": 144,
+      "original_text_tokens": 39501,
+      "prepared_input_tokens_including_context_prefix_special": 40746,
+      "effective_window_tokens_including_prefix_special_per_window": 40947,
+      "preparation_and_aggregation_seconds_median": 0.4653695294996396,
+      "inference_seconds_median": 52.80044052450012,
+      "total_seconds_median": 53.26581005399976,
+      "total_seconds_repetitions": [
+        55.10068888800015,
+        51.430931219999366
+      ],
+      "inference_seconds_repetitions": [
+        54.56148297399977,
+        51.03939807500046
+      ],
+      "chunks_per_second": 1.8022817995760736,
+      "windows_per_second": 2.7034226993641104,
+      "effective_tokens_per_second": 768.7295088254322,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": []
+    },
+    {
+      "device": "cpu",
+      "dataset": "cpu_subset",
+      "batch_size": 32,
+      "chunks": 96,
+      "windows": 144,
+      "original_text_tokens": 39501,
+      "prepared_input_tokens_including_context_prefix_special": 40746,
+      "effective_window_tokens_including_prefix_special_per_window": 40947,
+      "preparation_and_aggregation_seconds_median": 0.6124831645001905,
+      "inference_seconds_median": 36.33234409650004,
+      "total_seconds_median": 36.94482726100023,
+      "total_seconds_repetitions": [
+        39.972948409999844,
+        33.91670611200061
+      ],
+      "inference_seconds_repetitions": [
+        39.586215516000266,
+        33.07847267699981
+      ],
+      "chunks_per_second": 2.5984693153874807,
+      "windows_per_second": 3.8977039730812213,
+      "effective_tokens_per_second": 1108.3283651788665,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": []
+    },
+    {
+      "device": "cpu",
+      "dataset": "cpu_subset",
+      "batch_size": 64,
+      "chunks": 96,
+      "windows": 144,
+      "original_text_tokens": 39501,
+      "prepared_input_tokens_including_context_prefix_special": 40746,
+      "effective_window_tokens_including_prefix_special_per_window": 40947,
+      "preparation_and_aggregation_seconds_median": 0.21460083199963265,
+      "inference_seconds_median": 25.553790089500126,
+      "total_seconds_median": 25.76839092149976,
+      "total_seconds_repetitions": [
+        26.824339052999676,
+        24.71244278999984
+      ],
+      "inference_seconds_repetitions": [
+        26.574172671999804,
+        24.533407507000447
+      ],
+      "chunks_per_second": 3.725494552316139,
+      "windows_per_second": 5.588241828474208,
+      "effective_tokens_per_second": 1589.039848267593,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": []
+    },
+    {
+      "device": "cuda",
+      "dataset": "full_stratified_sample",
+      "batch_size": 32,
+      "chunks": 513,
+      "windows": 652,
+      "original_text_tokens": 138400,
+      "prepared_input_tokens_including_context_prefix_special": 144854,
+      "effective_window_tokens_including_prefix_special_per_window": 145419,
+      "preparation_and_aggregation_seconds_median": 0.5479804149999836,
+      "inference_seconds_median": 4.4572136519991545,
+      "total_seconds_median": 5.082004371000039,
+      "total_seconds_repetitions": [
+        5.1215185179999025,
+        5.082004371000039,
+        5.001815222000005
+      ],
+      "inference_seconds_repetitions": [
+        4.449152737999611,
+        4.5340239560000555,
+        4.4572136519991545
+      ],
+      "chunks_per_second": 100.94442321368008,
+      "windows_per_second": 128.29583613122693,
+      "effective_tokens_per_second": 28614.497230624063,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": [],
+      "vram_peak_allocated_gib": 0.7278985977172852,
+      "vram_peak_reserved_gib": 0.91015625,
+      "vram_after_free_gib": 7.680419921875,
+      "vram_total_gib": 11.64459228515625
+    },
+    {
+      "device": "cuda",
+      "dataset": "full_stratified_sample",
+      "batch_size": 64,
+      "chunks": 513,
+      "windows": 652,
+      "original_text_tokens": 138400,
+      "prepared_input_tokens_including_context_prefix_special": 144854,
+      "effective_window_tokens_including_prefix_special_per_window": 145419,
+      "preparation_and_aggregation_seconds_median": 0.5526843610005017,
+      "inference_seconds_median": 4.435421744999985,
+      "total_seconds_median": 5.215780458000154,
+      "total_seconds_repetitions": [
+        5.224405318000208,
+        5.215780458000154,
+        4.7037770540000565
+      ],
+      "inference_seconds_repetitions": [
+        4.671720956999707,
+        4.435421744999985,
+        4.168805833000079
+      ],
+      "chunks_per_second": 98.35536678180961,
+      "windows_per_second": 125.00526148487302,
+      "effective_tokens_per_second": 27880.583005933666,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": [],
+      "vram_peak_allocated_gib": 1.0174951553344727,
+      "vram_peak_reserved_gib": 1.33203125,
+      "vram_after_free_gib": 5.5770263671875,
+      "vram_total_gib": 11.64459228515625
+    },
+    {
+      "device": "cuda",
+      "dataset": "full_stratified_sample",
+      "batch_size": 128,
+      "chunks": 513,
+      "windows": 652,
+      "original_text_tokens": 138400,
+      "prepared_input_tokens_including_context_prefix_special": 144854,
+      "effective_window_tokens_including_prefix_special_per_window": 145419,
+      "preparation_and_aggregation_seconds_median": 1.0470335230002092,
+      "inference_seconds_median": 2.6384277830002247,
+      "total_seconds_median": 3.6659060189995216,
+      "total_seconds_repetitions": [
+        3.1887267799993424,
+        3.9588982250006666,
+        3.6659060189995216
+      ],
+      "inference_seconds_repetitions": [
+        2.641164229000424,
+        2.6384277830002247,
+        2.6188724959993124
+      ],
+      "chunks_per_second": 139.9381209832556,
+      "windows_per_second": 177.85507774090186,
+      "effective_tokens_per_second": 39667.95636503713,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": [],
+      "vram_peak_allocated_gib": 1.5966882705688477,
+      "vram_peak_reserved_gib": 2.08203125,
+      "vram_after_free_gib": 4.8270263671875,
+      "vram_total_gib": 11.64459228515625
+    },
+    {
+      "device": "cuda",
+      "dataset": "full_stratified_sample",
+      "batch_size": 256,
+      "chunks": 513,
+      "status": "skipped_memory_guard",
+      "reason": "La predicción conservadora a partir del pico medido en batch 128 no preserva 3 GiB libres.",
+      "free_before_bytes": 5182980096,
+      "predicted_growth_bytes": 2487615488,
+      "predicted_free_after_bytes": 2695364608,
+      "reserve_bytes": 3221225472,
+      "errors": []
+    },
+    {
+      "device": "cuda",
+      "dataset": "same_cpu_subset",
+      "batch_size": 32,
+      "chunks": 96,
+      "windows": 144,
+      "original_text_tokens": 39501,
+      "prepared_input_tokens_including_context_prefix_special": 40746,
+      "effective_window_tokens_including_prefix_special_per_window": 40947,
+      "preparation_and_aggregation_seconds_median": 0.2842546060010136,
+      "inference_seconds_median": 0.7789866089997304,
+      "total_seconds_median": 1.0795399839998936,
+      "total_seconds_repetitions": [
+        1.0795399839998936,
+        1.09149693100062,
+        0.9311462829991797
+      ],
+      "inference_seconds_repetitions": [
+        0.7789866089997304,
+        0.8072423249996064,
+        0.7578376900000876
+      ],
+      "chunks_per_second": 88.92676642165897,
+      "windows_per_second": 133.39014963248846,
+      "effective_tokens_per_second": 37930.044840288225,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": [],
+      "vram_peak_allocated_gib": 0.7278985977172852,
+      "vram_peak_reserved_gib": 2.08203125,
+      "vram_after_free_gib": 4.8270263671875,
+      "vram_total_gib": 11.64459228515625
+    },
+    {
+      "device": "cuda",
+      "dataset": "same_cpu_subset",
+      "batch_size": 64,
+      "chunks": 96,
+      "windows": 144,
+      "original_text_tokens": 39501,
+      "prepared_input_tokens_including_context_prefix_special": 40746,
+      "effective_window_tokens_including_prefix_special_per_window": 40947,
+      "preparation_and_aggregation_seconds_median": 0.17983224100044026,
+      "inference_seconds_median": 0.8218990289997237,
+      "total_seconds_median": 1.001731270000164,
+      "total_seconds_repetitions": [
+        1.0217704550004783,
+        1.001731270000164,
+        0.9904978089998622
+      ],
+      "inference_seconds_repetitions": [
+        0.841494134999266,
+        0.8218990289997237,
+        0.8194778580000275
+      ],
+      "chunks_per_second": 95.834085323087,
+      "windows_per_second": 143.75112798463047,
+      "effective_tokens_per_second": 40876.23220546295,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": [],
+      "vram_peak_allocated_gib": 1.0174951553344727,
+      "vram_peak_reserved_gib": 2.08203125,
+      "vram_after_free_gib": 8.728515625,
+      "vram_total_gib": 11.64459228515625
+    },
+    {
+      "device": "cuda",
+      "dataset": "same_cpu_subset",
+      "batch_size": 128,
+      "chunks": 96,
+      "windows": 144,
+      "original_text_tokens": 39501,
+      "prepared_input_tokens_including_context_prefix_special": 40746,
+      "effective_window_tokens_including_prefix_special_per_window": 40947,
+      "preparation_and_aggregation_seconds_median": 0.16768663699895114,
+      "inference_seconds_median": 0.8324407549998796,
+      "total_seconds_median": 1.0184931219991995,
+      "total_seconds_repetitions": [
+        0.997444417999759,
+        1.0257847309994759,
+        1.0184931219991995
+      ],
+      "inference_seconds_repetitions": [
+        0.8297577810008079,
+        0.8324407549998796,
+        0.855535253999733
+      ],
+      "chunks_per_second": 94.25689572803562,
+      "windows_per_second": 141.3853435920534,
+      "effective_tokens_per_second": 40203.51155599869,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": [],
+      "vram_peak_allocated_gib": 1.5017786026000977,
+      "vram_peak_reserved_gib": 2.08203125,
+      "vram_after_free_gib": 8.728515625,
+      "vram_total_gib": 11.64459228515625
+    },
+    {
+      "device": "cuda",
+      "dataset": "same_cpu_subset",
+      "batch_size": 256,
+      "chunks": 96,
+      "windows": 144,
+      "original_text_tokens": 39501,
+      "prepared_input_tokens_including_context_prefix_special": 40746,
+      "effective_window_tokens_including_prefix_special_per_window": 40947,
+      "preparation_and_aggregation_seconds_median": 0.1645944359997884,
+      "inference_seconds_median": 0.919233066999368,
+      "total_seconds_median": 1.0822568390003653,
+      "total_seconds_repetitions": [
+        1.1112612850001824,
+        1.0822568390003653,
+        1.0808569000000716
+      ],
+      "inference_seconds_repetitions": [
+        0.9375435619995187,
+        0.9176624030005769,
+        0.919233066999368
+      ],
+      "chunks_per_second": 88.70352816496971,
+      "windows_per_second": 133.0552922474546,
+      "effective_tokens_per_second": 37834.82674761474,
+      "truncated_inputs": 0,
+      "vector_quality": {
+        "dtype": "float32",
+        "dimensions": 384,
+        "invalid_vectors": 0,
+        "nan_or_inf_values": 0,
+        "norm_min": 0.9999998807907104,
+        "norm_median": 1.0,
+        "norm_max": 1.0000001192092896,
+        "non_unit_vectors_tolerance_1e-4": 0
+      },
+      "errors": [],
+      "vram_peak_allocated_gib": 1.6347131729125977,
+      "vram_peak_reserved_gib": 2.92578125,
+      "vram_after_free_gib": 7.884765625,
+      "vram_total_gib": 11.64459228515625
+    }
+  ],
+  "gpu_performance_by_length_stratum": {
+    "device": "cuda",
+    "batch_size": 64,
+    "repeats": 3,
+    "rows": [
+      {
+        "stratum": "1-32",
+        "sample_chunks": 130,
+        "corpus_chunks": 3963,
+        "windows": 130,
+        "effective_window_tokens": 1970,
+        "total_seconds_median": 0.0454311499997857,
+        "chunks_per_second": 2861.4728000636833,
+        "windows_per_second": 2861.4728000636833,
+        "effective_tokens_per_second": 43362.31858558043,
+        "weighted_corpus_estimate_seconds_token_ratio": 1.4424044202470034,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 1.3849511342242364,
+        "repetitions": [
+          0.04540155499944376,
+          0.0454311499997857,
+          0.045649323999896296
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.47062015533447266,
+        "vram_peak_reserved_gib": 2.92578125
+      },
+      {
+        "stratum": "33-128",
+        "sample_chunks": 125,
+        "corpus_chunks": 3654,
+        "windows": 125,
+        "effective_window_tokens": 9301,
+        "total_seconds_median": 0.15086953900026856,
+        "chunks_per_second": 828.5304033425693,
+        "windows_per_second": 828.5304033425693,
+        "effective_tokens_per_second": 61649.290251913895,
+        "weighted_corpus_estimate_seconds_token_ratio": 4.19978882063386,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 4.410218364055851,
+        "repetitions": [
+          0.15086953900026856,
+          0.15166577699983463,
+          0.15085539199935738
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.5683069229125977,
+        "vram_peak_reserved_gib": 2.92578125
+      },
+      {
+        "stratum": "129-256",
+        "sample_chunks": 90,
+        "corpus_chunks": 1770,
+        "windows": 90,
+        "effective_window_tokens": 16667,
+        "total_seconds_median": 0.2515755780004838,
+        "chunks_per_second": 357.74537701679026,
+        "windows_per_second": 357.74537701679026,
+        "effective_tokens_per_second": 66250.46887487604,
+        "weighted_corpus_estimate_seconds_token_ratio": 4.881716393748393,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 4.947653034009515,
+        "repetitions": [
+          0.25048772300033306,
+          0.2515755780004838,
+          0.2516466050001327
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.7002339363098145,
+        "vram_peak_reserved_gib": 2.92578125
+      },
+      {
+        "stratum": "257-512",
+        "sample_chunks": 75,
+        "corpus_chunks": 1100,
+        "windows": 75,
+        "effective_window_tokens": 25733,
+        "total_seconds_median": 0.5064207250006802,
+        "chunks_per_second": 148.09820431401036,
+        "windows_per_second": 148.09820431401036,
+        "effective_tokens_per_second": 50813.48122149905,
+        "weighted_corpus_estimate_seconds_token_ratio": 7.7806713985327765,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 7.427503966676643,
+        "repetitions": [
+          0.4960209559994837,
+          0.5064207250006802,
+          0.5075392119997559
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.9682073593139648,
+        "vram_peak_reserved_gib": 2.92578125
+      },
+      {
+        "stratum": "513-1024",
+        "sample_chunks": 47,
+        "corpus_chunks": 321,
+        "windows": 94,
+        "effective_window_tokens": 38757,
+        "total_seconds_median": 0.7634075280002435,
+        "chunks_per_second": 61.566068287428536,
+        "windows_per_second": 123.13213657485707,
+        "effective_tokens_per_second": 50768.4278428908,
+        "weighted_corpus_estimate_seconds_token_ratio": 5.0867834788814115,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 5.2139109891080455,
+        "repetitions": [
+          0.767703767999592,
+          0.7522176089996719,
+          0.7634075280002435
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.9700403213500977,
+        "vram_peak_reserved_gib": 2.92578125
+      },
+      {
+        "stratum": ">1024",
+        "sample_chunks": 46,
+        "corpus_chunks": 299,
+        "windows": 138,
+        "effective_window_tokens": 52991,
+        "total_seconds_median": 1.2612578669995855,
+        "chunks_per_second": 36.47152672231072,
+        "windows_per_second": 109.41458016693215,
+        "effective_tokens_per_second": 42014.405924825376,
+        "weighted_corpus_estimate_seconds_token_ratio": 8.162747811158665,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 8.198176135497306,
+        "repetitions": [
+          1.2612578669995855,
+          1.2421190519999072,
+          1.2819411820000823
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 1.0174951553344727,
+        "vram_peak_reserved_gib": 2.92578125
+      }
+    ],
+    "estimated_corpus_seconds_by_effective_token_ratio": 31.55411232320211,
+    "estimated_corpus_seconds_by_chunk_ratio": 31.582413623571597,
+    "warning": "Estimaciones orientativas: suman cocientes estratificados de una muestra sobrerrepresentada; reflejan el coste por token o chunk de cada grupo y no reproducen padding/batching global de una corrida completa."
+  },
+  "equivalence": {
+    "documents": {
+      "document_reference_cpu_batch32_vs_gpu_batch64": {
+        "rows": 96,
+        "dimensions": 384,
+        "max_abs_difference": 1.4156103134155273e-07,
+        "mean_abs_difference": 2.346299132760521e-08,
+        "rmse": 2.9775830393658655e-08,
+        "cosine_similarity_min": 0.9999999999996758,
+        "cosine_similarity_median": 0.9999999999998345,
+        "cosine_similarity_max": 0.9999999999999052,
+        "cosine_similarity_p01": 0.9999999999997075,
+        "invalid_cpu": 0,
+        "invalid_gpu": 0
+      },
+      "document_all_batch_pairs": {
+        "cpu16_gpu32": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.2761009857738855e-08,
+          "rmse": 2.886328445322855e-08,
+          "cosine_similarity_min": 0.999999999999714,
+          "cosine_similarity_median": 0.999999999999846,
+          "cosine_similarity_max": 0.9999999999999136,
+          "cosine_similarity_p01": 0.9999999999997254,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu16_gpu64": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.3514815674887913e-08,
+          "rmse": 2.984433043781501e-08,
+          "cosine_similarity_min": 0.9999999999996598,
+          "cosine_similarity_median": 0.9999999999998345,
+          "cosine_similarity_max": 0.9999999999999081,
+          "cosine_similarity_p01": 0.9999999999996798,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu16_gpu128": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.3514815674887913e-08,
+          "rmse": 2.984433043781501e-08,
+          "cosine_similarity_min": 0.9999999999996598,
+          "cosine_similarity_median": 0.9999999999998345,
+          "cosine_similarity_max": 0.9999999999999081,
+          "cosine_similarity_p01": 0.9999999999996798,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu16_gpu256": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.341104507446289e-07,
+          "mean_abs_difference": 2.3412337451449932e-08,
+          "rmse": 2.9722198576034834e-08,
+          "cosine_similarity_min": 0.999999999999698,
+          "cosine_similarity_median": 0.9999999999998396,
+          "cosine_similarity_max": 0.9999999999999063,
+          "cosine_similarity_p01": 0.9999999999997219,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu32_gpu32": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.2659025634203584e-08,
+          "rmse": 2.8769438411639965e-08,
+          "cosine_similarity_min": 0.999999999999714,
+          "cosine_similarity_median": 0.9999999999998459,
+          "cosine_similarity_max": 0.9999999999999112,
+          "cosine_similarity_p01": 0.9999999999997334,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu32_gpu64": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.346299132760521e-08,
+          "rmse": 2.9775830393658655e-08,
+          "cosine_similarity_min": 0.9999999999996758,
+          "cosine_similarity_median": 0.9999999999998345,
+          "cosine_similarity_max": 0.9999999999999052,
+          "cosine_similarity_p01": 0.9999999999997075,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu32_gpu128": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.346299132760521e-08,
+          "rmse": 2.9775830393658655e-08,
+          "cosine_similarity_min": 0.9999999999996758,
+          "cosine_similarity_median": 0.9999999999998345,
+          "cosine_similarity_max": 0.9999999999999052,
+          "cosine_similarity_p01": 0.9999999999997075,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu32_gpu256": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.341104507446289e-07,
+          "mean_abs_difference": 2.3332166495156532e-08,
+          "rmse": 2.964806985844917e-08,
+          "cosine_similarity_min": 0.999999999999698,
+          "cosine_similarity_median": 0.9999999999998403,
+          "cosine_similarity_max": 0.9999999999999041,
+          "cosine_similarity_p01": 0.9999999999997224,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu64_gpu32": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.2659025634203584e-08,
+          "rmse": 2.8769438411639965e-08,
+          "cosine_similarity_min": 0.999999999999714,
+          "cosine_similarity_median": 0.9999999999998459,
+          "cosine_similarity_max": 0.9999999999999112,
+          "cosine_similarity_p01": 0.9999999999997334,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu64_gpu64": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.346299132760521e-08,
+          "rmse": 2.9775830393658655e-08,
+          "cosine_similarity_min": 0.9999999999996758,
+          "cosine_similarity_median": 0.9999999999998345,
+          "cosine_similarity_max": 0.9999999999999052,
+          "cosine_similarity_p01": 0.9999999999997075,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu64_gpu128": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.4156103134155273e-07,
+          "mean_abs_difference": 2.346299132760521e-08,
+          "rmse": 2.9775830393658655e-08,
+          "cosine_similarity_min": 0.9999999999996758,
+          "cosine_similarity_median": 0.9999999999998345,
+          "cosine_similarity_max": 0.9999999999999052,
+          "cosine_similarity_p01": 0.9999999999997075,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        },
+        "cpu64_gpu256": {
+          "rows": 96,
+          "dimensions": 384,
+          "max_abs_difference": 1.341104507446289e-07,
+          "mean_abs_difference": 2.3332166495156532e-08,
+          "rmse": 2.964806985844917e-08,
+          "cosine_similarity_min": 0.999999999999698,
+          "cosine_similarity_median": 0.9999999999998403,
+          "cosine_similarity_max": 0.9999999999999041,
+          "cosine_similarity_p01": 0.9999999999997224,
+          "invalid_cpu": 0,
+          "invalid_gpu": 0
+        }
+      }
+    },
+    "queries": {
+      "rows": 15,
+      "dimensions": 384,
+      "max_abs_difference": 1.4156103134155273e-07,
+      "mean_abs_difference": 2.0900262932678337e-08,
+      "rmse": 2.663904074771631e-08,
+      "cosine_similarity_min": 0.9999999999997853,
+      "cosine_similarity_median": 0.9999999999998592,
+      "cosine_similarity_max": 0.9999999999999386,
+      "cosine_similarity_p01": 0.9999999999997922,
+      "invalid_cpu": 0,
+      "invalid_gpu": 0
+    }
+  },
+  "query_benchmarks": {
+    "repeats_per_query": 7,
+    "rows": [
+      {
+        "device": "cpu",
+        "id": "bdns-beneficiarios",
+        "query": "beneficiarios subvención importe máximo",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "corta",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 11,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.016821043999698304,
+          0.0171796570002698,
+          0.013637998000376683,
+          0.013650589000462787,
+          0.01547342999947432,
+          0.015197058999547153,
+          0.017716506000397203
+        ],
+        "latency_seconds_median": 0.01547342999947432,
+        "latency_seconds_max": 0.017716506000397203,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "bdns-plazo",
+        "query": "plazo de solicitud convocatoria",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "corta",
+          "plazo"
+        ],
+        "token_count_with_query_prefix_special": 9,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.015128449999792792,
+          0.016923711999879743,
+          0.01309539500016399,
+          0.010159203000512207,
+          0.011199904999557475,
+          0.011388282000552863,
+          0.009801866999623599
+        ],
+        "latency_seconds_median": 0.011388282000552863,
+        "latency_seconds_max": 0.016923711999879743,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "bdns-costes",
+        "query": "50% financiación coste proyecto",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 10,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.011574095000469242,
+          0.009552997999890067,
+          0.009260951999749523,
+          0.009260388999791758,
+          0.00944487500055402,
+          0.012659527999858255,
+          0.009371017999910691
+        ],
+        "latency_seconds_median": 0.00944487500055402,
+        "latency_seconds_max": 0.012659527999858255,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "bdns-justificacion",
+        "query": "justificación tres meses desviación presupuestaria",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "natural",
+          "normativa",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 15,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.00984123800026282,
+          0.009176420000585495,
+          0.009911749999446329,
+          0.009736586000144598,
+          0.01064843599942833,
+          0.010006289000557445,
+          0.00934663099997124
+        ],
+        "latency_seconds_median": 0.00984123800026282,
+        "latency_seconds_max": 0.01064843599942833,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "bdns-paraphrase-es",
+        "query": "quién puede pedir esta subvención",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "natural"
+        ],
+        "token_count_with_query_prefix_special": 11,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.010257728999931714,
+          0.009359071000289987,
+          0.009405669999978272,
+          0.011852620000354364,
+          0.00928099300017493,
+          0.009059408000211988,
+          0.008898375999706332
+        ],
+        "latency_seconds_median": 0.009359071000289987,
+        "latency_seconds_max": 0.011852620000354364,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "bdns-amount-es",
+        "query": "cuál es la cuantía máxima que puede concederse",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "natural",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 17,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.009192869999424147,
+          0.009239842000170029,
+          0.009191392000502674,
+          0.011646511999970244,
+          0.010506233000342036,
+          0.010063068999443203,
+          0.009619006999855628
+        ],
+        "latency_seconds_median": 0.009619006999855628,
+        "latency_seconds_max": 0.011646511999970244,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "bdns-id",
+        "query": "945390 requisitos para solicitar la subvención",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "identificador"
+        ],
+        "token_count_with_query_prefix_special": 14,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.009210798999447434,
+          0.009326801000497653,
+          0.01031194100050925,
+          0.009171618999971543,
+          0.011426189000303566,
+          0.009448611000152596,
+          0.009127430000262393
+        ],
+        "latency_seconds_median": 0.009326801000497653,
+        "latency_seconds_max": 0.011426189000303566,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-eligibility",
+        "query": "eligible applicants funding conditions",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "corta"
+        ],
+        "token_count_with_query_prefix_special": 10,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.008753408000302443,
+          0.010565542000222194,
+          0.009254042000065965,
+          0.008778071000051568,
+          0.009363879999909841,
+          0.012744849000227987,
+          0.011314737000247987
+        ],
+        "latency_seconds_median": 0.009363879999909841,
+        "latency_seconds_max": 0.012744849000227987,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-rate",
+        "query": "maximum funding rate",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "corta",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 8,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.010433755000121891,
+          0.012091863999557972,
+          0.010060694999992847,
+          0.009013758000037342,
+          0.013014742999985174,
+          0.011500903000523977,
+          0.009389996999743744
+        ],
+        "latency_seconds_median": 0.010433755000121891,
+        "latency_seconds_max": 0.013014742999985174,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-consortium",
+        "query": "consortium member countries",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "corta"
+        ],
+        "token_count_with_query_prefix_special": 10,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.008936538999478216,
+          0.008918900000026042,
+          0.012061215999892738,
+          0.009550191999551316,
+          0.008966348999820184,
+          0.00879578500007483,
+          0.008803525000075751
+        ],
+        "latency_seconds_median": 0.008936538999478216,
+        "latency_seconds_max": 0.012061215999892738,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 0.9999998807907104,
+          "norm_max": 0.9999998807907104,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-legal",
+        "query": "regulation article and legal basis for this call",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "normativa"
+        ],
+        "token_count_with_query_prefix_special": 14,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.00907868000012968,
+          0.00909227100055432,
+          0.00900590400033252,
+          0.011500550999699044,
+          0.010440404999826569,
+          0.009070766999684565,
+          0.009059116000571521
+        ],
+        "latency_seconds_median": 0.00907868000012968,
+        "latency_seconds_max": 0.011500550999699044,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-natural",
+        "query": "who can participate in this funding opportunity",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "natural"
+        ],
+        "token_count_with_query_prefix_special": 13,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.00916728799984412,
+          0.009006962000057683,
+          0.009614472000066598,
+          0.01032340599977033,
+          0.01032441299958009,
+          0.00946250700053497,
+          0.009004833999824768
+        ],
+        "latency_seconds_median": 0.00946250700053497,
+        "latency_seconds_max": 0.01032441299958009,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-id",
+        "query": "HORIZON-CL6-2027-02-FARM2FORK-03 eligible costs and contribution",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "identificador",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 24,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.00936552799976198,
+          0.01202253599967662,
+          0.009687696000582946,
+          0.00937685499957297,
+          0.009594193999873823,
+          0.009456785999645945,
+          0.012497808000262012
+        ],
+        "latency_seconds_median": 0.009594193999873823,
+        "latency_seconds_max": 0.012497808000262012,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-deadline",
+        "query": "submission deadline and time limit for applications",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "natural",
+          "plazo"
+        ],
+        "token_count_with_query_prefix_special": 13,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.009049471999787784,
+          0.008946289000050456,
+          0.010277155000039784,
+          0.009677691000433697,
+          0.009306494000156817,
+          0.008985536000182037,
+          0.009567556999172666
+        ],
+        "latency_seconds_median": 0.009306494000156817,
+        "latency_seconds_max": 0.010277155000039784,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cpu",
+        "id": "sedia-exceptions",
+        "query": "exceptions and conditions on the funding rate",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "normativa",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 13,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.011889055000210647,
+          0.011004883000168775,
+          0.010227700000541518,
+          0.011559745000340627,
+          0.01070676299968909,
+          0.009182252000755398,
+          0.00902160600071511
+        ],
+        "latency_seconds_median": 0.01070676299968909,
+        "latency_seconds_max": 0.011889055000210647,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "bdns-beneficiarios",
+        "query": "beneficiarios subvención importe máximo",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "corta",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 11,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007656714000404463,
+          0.007060090999402746,
+          0.006885044999762613,
+          0.006828225999925053,
+          0.007109199999831617,
+          0.007433568000124069,
+          0.0070306400002664304
+        ],
+        "latency_seconds_median": 0.007060090999402746,
+        "latency_seconds_max": 0.007656714000404463,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "bdns-plazo",
+        "query": "plazo de solicitud convocatoria",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "corta",
+          "plazo"
+        ],
+        "token_count_with_query_prefix_special": 9,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.006740616000570299,
+          0.007649821999621054,
+          0.007303629000489309,
+          0.006977820999964024,
+          0.006767333000425424,
+          0.006872668000141857,
+          0.0072007179996944615
+        ],
+        "latency_seconds_median": 0.006977820999964024,
+        "latency_seconds_max": 0.007649821999621054,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "bdns-costes",
+        "query": "50% financiación coste proyecto",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 10,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.006858781000119052,
+          0.0068291210000097635,
+          0.006811082999774953,
+          0.007036603999949875,
+          0.0069775470001332,
+          0.00683320600001025,
+          0.0067820129997926415
+        ],
+        "latency_seconds_median": 0.00683320600001025,
+        "latency_seconds_max": 0.007036603999949875,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "bdns-justificacion",
+        "query": "justificación tres meses desviación presupuestaria",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "natural",
+          "normativa",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 15,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007220179999421816,
+          0.007202721999419737,
+          0.0070544959999097046,
+          0.007032425000033982,
+          0.0070543630008614855,
+          0.007729887000095914,
+          0.007176027000241447
+        ],
+        "latency_seconds_median": 0.007176027000241447,
+        "latency_seconds_max": 0.007729887000095914,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "bdns-paraphrase-es",
+        "query": "quién puede pedir esta subvención",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "natural"
+        ],
+        "token_count_with_query_prefix_special": 11,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007138662000215845,
+          0.006959603999348474,
+          0.0074439390000407,
+          0.0069091469995328225,
+          0.0068147869997119415,
+          0.006794285999603744,
+          0.0072401600000375765
+        ],
+        "latency_seconds_median": 0.006959603999348474,
+        "latency_seconds_max": 0.0074439390000407,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "bdns-amount-es",
+        "query": "cuál es la cuantía máxima que puede concederse",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "natural",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 17,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007078605999595311,
+          0.007011449999481556,
+          0.007024647999969602,
+          0.0075097199996889685,
+          0.007365388999460265,
+          0.007166499000049953,
+          0.0071800969999458175
+        ],
+        "latency_seconds_median": 0.007166499000049953,
+        "latency_seconds_max": 0.0075097199996889685,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "bdns-id",
+        "query": "945390 requisitos para solicitar la subvención",
+        "calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "tags": [
+          "es",
+          "identificador"
+        ],
+        "token_count_with_query_prefix_special": 14,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.0071429409999836935,
+          0.006915267999829666,
+          0.006828958999903989,
+          0.006844518999969296,
+          0.007025394999800483,
+          0.007196506000582303,
+          0.006864494999717863
+        ],
+        "latency_seconds_median": 0.006915267999829666,
+        "latency_seconds_max": 0.007196506000582303,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-eligibility",
+        "query": "eligible applicants funding conditions",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "corta"
+        ],
+        "token_count_with_query_prefix_special": 10,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007277642000190099,
+          0.008350228999915998,
+          0.007741847000033886,
+          0.0075251369999023154,
+          0.0072556610002720845,
+          0.007036582000182534,
+          0.007134555999982695
+        ],
+        "latency_seconds_median": 0.007277642000190099,
+        "latency_seconds_max": 0.008350228999915998,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-rate",
+        "query": "maximum funding rate",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "corta",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 8,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007102100999873073,
+          0.0069509459999608225,
+          0.006987407999986317,
+          0.007208400999843434,
+          0.006994067000050563,
+          0.0070227099995463504,
+          0.00693603699983214
+        ],
+        "latency_seconds_median": 0.006994067000050563,
+        "latency_seconds_max": 0.007208400999843434,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-consortium",
+        "query": "consortium member countries",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "corta"
+        ],
+        "token_count_with_query_prefix_special": 10,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007162166999478359,
+          0.007092406999618106,
+          0.007193100999757007,
+          0.006980976000704686,
+          0.007021698000244214,
+          0.007428929000525386,
+          0.007083841000167013
+        ],
+        "latency_seconds_median": 0.007092406999618106,
+        "latency_seconds_max": 0.007428929000525386,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-legal",
+        "query": "regulation article and legal basis for this call",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "normativa"
+        ],
+        "token_count_with_query_prefix_special": 14,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007038257999738562,
+          0.007107704999725684,
+          0.007035911999992095,
+          0.006939113000044017,
+          0.006860874999802036,
+          0.006833148999248806,
+          0.007187946000158263
+        ],
+        "latency_seconds_median": 0.007035911999992095,
+        "latency_seconds_max": 0.007187946000158263,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 0.9999999403953552,
+          "norm_max": 0.9999999403953552,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-natural",
+        "query": "who can participate in this funding opportunity",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "natural"
+        ],
+        "token_count_with_query_prefix_special": 13,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007088731999829179,
+          0.006854856999780168,
+          0.006921600999703514,
+          0.006997578000664362,
+          0.0071810979998190305,
+          0.0068704620007338235,
+          0.006830532000094536
+        ],
+        "latency_seconds_median": 0.006921600999703514,
+        "latency_seconds_max": 0.0071810979998190305,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-id",
+        "query": "HORIZON-CL6-2027-02-FARM2FORK-03 eligible costs and contribution",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "identificador",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 24,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.007423706000736274,
+          0.007194370000433992,
+          0.007154016000640695,
+          0.006987742000092112,
+          0.007234237999909965,
+          0.007303804000002856,
+          0.0072684070000832435
+        ],
+        "latency_seconds_median": 0.007234237999909965,
+        "latency_seconds_max": 0.007423706000736274,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-deadline",
+        "query": "submission deadline and time limit for applications",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "natural",
+          "plazo"
+        ],
+        "token_count_with_query_prefix_special": 13,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.006809167000028538,
+          0.006952735999220749,
+          0.007098510000105307,
+          0.006856256999526522,
+          0.006826984999861452,
+          0.006793656000809278,
+          0.007216997999421437
+        ],
+        "latency_seconds_median": 0.006856256999526522,
+        "latency_seconds_max": 0.007216997999421437,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      },
+      {
+        "device": "cuda",
+        "id": "sedia-exceptions",
+        "query": "exceptions and conditions on the funding rate",
+        "calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "tags": [
+          "en",
+          "normativa",
+          "económica"
+        ],
+        "token_count_with_query_prefix_special": 13,
+        "window_count": 1,
+        "latency_seconds_repetitions": [
+          0.006875057000797824,
+          0.006816889000219817,
+          0.006806763999520626,
+          0.0073710429996936,
+          0.007212380000055418,
+          0.006950288999178156,
+          0.006969662999836146
+        ],
+        "latency_seconds_median": 0.006950288999178156,
+        "latency_seconds_max": 0.0073710429996936,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 1.0,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        }
+      }
+    ]
+  },
+  "ranking_stability": {
+    "method": "Exact cosine top-k; full-corpus document vectors are existing CPU profile vectors read-only. Query is alternately CPU/GPU and scope candidate IDs are identical for the pair. Stable tie break: chunk_id ascending.",
+    "full_corpus_existing_cpu_documents": [
+      {
+        "query_id": "bdns-beneficiarios",
+        "scope_calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "candidate_count": 148,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+              "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+            ],
+            "gpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+              "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0007787942886352539,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0007787942886352539,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+              "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "9c72a5ff57cf71ba4c1df4516d4704af7cddae84fae662d091ec6a05c071314e",
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "bdf12f027a36953f22c35544e8ba82aa43fbc189784092aad0a823a070b608de"
+            ],
+            "gpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+              "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "9c72a5ff57cf71ba4c1df4516d4704af7cddae84fae662d091ec6a05c071314e",
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "bdf12f027a36953f22c35544e8ba82aa43fbc189784092aad0a823a070b608de"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0001800060272216797,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0001799464225769043,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "bdns-plazo",
+        "scope_calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "candidate_count": 148,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "7e50e6dcead91517a72dfee5a92f8f8702f47a1d4b7b7f3fbfcbfda4428fa6ff"
+            ],
+            "gpu_ids": [
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "7e50e6dcead91517a72dfee5a92f8f8702f47a1d4b7b7f3fbfcbfda4428fa6ff"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.001014113426208496,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0010141730308532715,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "7e50e6dcead91517a72dfee5a92f8f8702f47a1d4b7b7f3fbfcbfda4428fa6ff",
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "c8d82fa5f0f1eec504eefb50125516ff6e87cfe4b875cb61b42b469336708d64",
+              "7ceac99b2fd22eb49ddd6bf5320efce80b3534c59bcb0ab226932ba7ff46ae49",
+              "e422c214406660e90dc31cd8990084e86f5fa63b70e5ee9299287e3f1b2cdb80",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+            ],
+            "gpu_ids": [
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "7e50e6dcead91517a72dfee5a92f8f8702f47a1d4b7b7f3fbfcbfda4428fa6ff",
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "c8d82fa5f0f1eec504eefb50125516ff6e87cfe4b875cb61b42b469336708d64",
+              "7ceac99b2fd22eb49ddd6bf5320efce80b3534c59bcb0ab226932ba7ff46ae49",
+              "e422c214406660e90dc31cd8990084e86f5fa63b70e5ee9299287e3f1b2cdb80",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0007364153861999512,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0007364153861999512,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "bdns-costes",
+        "scope_calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "candidate_count": 148,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+              "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+              "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102"
+            ],
+            "gpu_ids": [
+              "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+              "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+              "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 1.4066696166992188e-05,
+            "gpu_cutoff_margin_k_vs_kplus1": 1.4126300811767578e-05,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+              "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+              "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+              "e422c214406660e90dc31cd8990084e86f5fa63b70e5ee9299287e3f1b2cdb80",
+              "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+              "f56c0ddfc6c42de03725c24dd17e0abcffe294b1755a9ce33295b9a60b3f3943",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "bdf12f027a36953f22c35544e8ba82aa43fbc189784092aad0a823a070b608de"
+            ],
+            "gpu_ids": [
+              "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+              "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+              "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+              "e422c214406660e90dc31cd8990084e86f5fa63b70e5ee9299287e3f1b2cdb80",
+              "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+              "f56c0ddfc6c42de03725c24dd17e0abcffe294b1755a9ce33295b9a60b3f3943",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "bdf12f027a36953f22c35544e8ba82aa43fbc189784092aad0a823a070b608de"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0018984079360961914,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0018982887268066406,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "bdns-justificacion",
+        "scope_calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "candidate_count": 148,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "90b21f3ab0d10b1805b787f6ad1d1f609676e9b25db64d57739dd777f9f316ae",
+              "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af",
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972"
+            ],
+            "gpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "90b21f3ab0d10b1805b787f6ad1d1f609676e9b25db64d57739dd777f9f316ae",
+              "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af",
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0008780360221862793,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0008779764175415039,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "90b21f3ab0d10b1805b787f6ad1d1f609676e9b25db64d57739dd777f9f316ae",
+              "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af",
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972",
+              "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+              "72c7cd1ac87c9e162876c33d0de217630a3ae2d2d4e2c4c07c17b9591a6eb6b0",
+              "1e775f28f28e6446b4b1e879497e8e4a486665e77c854c0d5c15452c19a17fe4",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "18000c9e002a96ba26a972c48cde6ea3fba0f5672602a5a251222bade9fd9e1c"
+            ],
+            "gpu_ids": [
+              "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+              "90b21f3ab0d10b1805b787f6ad1d1f609676e9b25db64d57739dd777f9f316ae",
+              "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af",
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972",
+              "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+              "72c7cd1ac87c9e162876c33d0de217630a3ae2d2d4e2c4c07c17b9591a6eb6b0",
+              "1e775f28f28e6446b4b1e879497e8e4a486665e77c854c0d5c15452c19a17fe4",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "18000c9e002a96ba26a972c48cde6ea3fba0f5672602a5a251222bade9fd9e1c"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0009744167327880859,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0009742975234985352,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "bdns-paraphrase-es",
+        "scope_calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "candidate_count": 148,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ab98c9ca8b90aa2f3a7cb05a952395159aab86a541288901cfc12bd297c7b672",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "2f52782d0f20dba87693fb67b51602275c4fd07909f3fb44ff1efe9dc3bedefe"
+            ],
+            "gpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ab98c9ca8b90aa2f3a7cb05a952395159aab86a541288901cfc12bd297c7b672",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "2f52782d0f20dba87693fb67b51602275c4fd07909f3fb44ff1efe9dc3bedefe"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0014032721519470215,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0014033317565917969,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ab98c9ca8b90aa2f3a7cb05a952395159aab86a541288901cfc12bd297c7b672",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "2f52782d0f20dba87693fb67b51602275c4fd07909f3fb44ff1efe9dc3bedefe",
+              "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805"
+            ],
+            "gpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ab98c9ca8b90aa2f3a7cb05a952395159aab86a541288901cfc12bd297c7b672",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "2f52782d0f20dba87693fb67b51602275c4fd07909f3fb44ff1efe9dc3bedefe",
+              "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.003220498561859131,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0032204389572143555,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "bdns-amount-es",
+        "scope_calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "candidate_count": 148,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+              "7788b767be7a102dfa02bd90d6733b8e2a691a6c3298afefa9882ddeec4b80e2",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+            ],
+            "gpu_ids": [
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+              "7788b767be7a102dfa02bd90d6733b8e2a691a6c3298afefa9882ddeec4b80e2",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0034581422805786133,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0034581422805786133,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+              "7788b767be7a102dfa02bd90d6733b8e2a691a6c3298afefa9882ddeec4b80e2",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+              "5cc4d8ebbbe13e3005a91ea95c7b8e23aad091f55f70e33f8a1fe75adb074fcf",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+              "9c72a5ff57cf71ba4c1df4516d4704af7cddae84fae662d091ec6a05c071314e"
+            ],
+            "gpu_ids": [
+              "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+              "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+              "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+              "7788b767be7a102dfa02bd90d6733b8e2a691a6c3298afefa9882ddeec4b80e2",
+              "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+              "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+              "5cc4d8ebbbe13e3005a91ea95c7b8e23aad091f55f70e33f8a1fe75adb074fcf",
+              "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+              "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+              "9c72a5ff57cf71ba4c1df4516d4704af7cddae84fae662d091ec6a05c071314e"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.00011074542999267578,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.00011086463928222656,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "bdns-id",
+        "scope_calls": [
+          [
+            "bdns",
+            "945390"
+          ]
+        ],
+        "candidate_count": 148,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805",
+              "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "38f9035b6c8233e831990d134896384a1021811197352e73551d4b5857f43644"
+            ],
+            "gpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805",
+              "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "38f9035b6c8233e831990d134896384a1021811197352e73551d4b5857f43644"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0005984902381896973,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.000598609447479248,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805",
+              "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "38f9035b6c8233e831990d134896384a1021811197352e73551d4b5857f43644",
+              "1d96097d2b05179030015570ee255a640c715d73e7d331a177c309572044e925",
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "12c13a6eef8003fd1fa1bcaa49a389dc4df13c7d3f705c8225f670d9aed6de82"
+            ],
+            "gpu_ids": [
+              "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+              "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805",
+              "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+              "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+              "38f9035b6c8233e831990d134896384a1021811197352e73551d4b5857f43644",
+              "1d96097d2b05179030015570ee255a640c715d73e7d331a177c309572044e925",
+              "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+              "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+              "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+              "12c13a6eef8003fd1fa1bcaa49a389dc4df13c7d3f705c8225f670d9aed6de82"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0007625222206115723,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0007624030113220215,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-eligibility",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+              "6f5d14429e361a8c0a958e0a53a1f81e8073dc6bcb8d347a7aad5df9ab073f61",
+              "1f277ad3d320c3931ab71474156b193fb9732fc0f3f9a47199c544ef8007232a",
+              "dd480f2106556a468b128d0d426e396c6e27768608cc174c338b713079eafd6f",
+              "28a6cabdb3af02c4890df767425b0a9d75594335eaa3f04a200185d170306071"
+            ],
+            "gpu_ids": [
+              "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+              "6f5d14429e361a8c0a958e0a53a1f81e8073dc6bcb8d347a7aad5df9ab073f61",
+              "1f277ad3d320c3931ab71474156b193fb9732fc0f3f9a47199c544ef8007232a",
+              "dd480f2106556a468b128d0d426e396c6e27768608cc174c338b713079eafd6f",
+              "28a6cabdb3af02c4890df767425b0a9d75594335eaa3f04a200185d170306071"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0021656155586242676,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0021656155586242676,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+              "6f5d14429e361a8c0a958e0a53a1f81e8073dc6bcb8d347a7aad5df9ab073f61",
+              "1f277ad3d320c3931ab71474156b193fb9732fc0f3f9a47199c544ef8007232a",
+              "dd480f2106556a468b128d0d426e396c6e27768608cc174c338b713079eafd6f",
+              "28a6cabdb3af02c4890df767425b0a9d75594335eaa3f04a200185d170306071",
+              "1c37f1a59172c37b4005e02fa4fd10dd765c899d44747803ccf78c0c56b51ad7",
+              "480e91e958342ca4491641ea6d71da8514dc5d8babf78987d5fb1fa7c23f58a5",
+              "0938649ad27195cac1d487e936d73bf30bc6686b364854e63266fae1a804bd22",
+              "7063d1e3840670fa492a1e677c7c5cb8b3cae2cc49b5ee3f5f9f06faa1220503",
+              "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a"
+            ],
+            "gpu_ids": [
+              "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+              "6f5d14429e361a8c0a958e0a53a1f81e8073dc6bcb8d347a7aad5df9ab073f61",
+              "1f277ad3d320c3931ab71474156b193fb9732fc0f3f9a47199c544ef8007232a",
+              "dd480f2106556a468b128d0d426e396c6e27768608cc174c338b713079eafd6f",
+              "28a6cabdb3af02c4890df767425b0a9d75594335eaa3f04a200185d170306071",
+              "1c37f1a59172c37b4005e02fa4fd10dd765c899d44747803ccf78c0c56b51ad7",
+              "480e91e958342ca4491641ea6d71da8514dc5d8babf78987d5fb1fa7c23f58a5",
+              "0938649ad27195cac1d487e936d73bf30bc6686b364854e63266fae1a804bd22",
+              "7063d1e3840670fa492a1e677c7c5cb8b3cae2cc49b5ee3f5f9f06faa1220503",
+              "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.00015687942504882812,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.00015681982040405273,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-rate",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "dabbb49224962819e9d51d353bece479858d5a22528be61d4b22643546e99187",
+              "314180c23662cc087edd2ee96860ae32c6084883797e5bbd84b83da546434f1c",
+              "1a67810705afd8b232e4d5214e932f282e86fa5409afeabf48f0e6892e9c1373",
+              "33e30ecda730b6689df617fe35cefed032794b3b116e0c4d40b9e28e1dd6539f",
+              "29cc1cb800e8fdf7b6dd283bb02fe96a6e811dafc3170a4234ff7fbb911d7172"
+            ],
+            "gpu_ids": [
+              "dabbb49224962819e9d51d353bece479858d5a22528be61d4b22643546e99187",
+              "314180c23662cc087edd2ee96860ae32c6084883797e5bbd84b83da546434f1c",
+              "1a67810705afd8b232e4d5214e932f282e86fa5409afeabf48f0e6892e9c1373",
+              "33e30ecda730b6689df617fe35cefed032794b3b116e0c4d40b9e28e1dd6539f",
+              "29cc1cb800e8fdf7b6dd283bb02fe96a6e811dafc3170a4234ff7fbb911d7172"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.004741251468658447,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.004741311073303223,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "dabbb49224962819e9d51d353bece479858d5a22528be61d4b22643546e99187",
+              "314180c23662cc087edd2ee96860ae32c6084883797e5bbd84b83da546434f1c",
+              "1a67810705afd8b232e4d5214e932f282e86fa5409afeabf48f0e6892e9c1373",
+              "33e30ecda730b6689df617fe35cefed032794b3b116e0c4d40b9e28e1dd6539f",
+              "29cc1cb800e8fdf7b6dd283bb02fe96a6e811dafc3170a4234ff7fbb911d7172",
+              "53ec395893bebdcb4f03dbad686761969b4d49c1797245b2457b99740318bde2",
+              "cad962ef5aa8df03c1663d885eef9a615fa0febaa9b7023dd409f07a414c2b55",
+              "36c3b22d8dc87d72b4b1e98810e458d2c767685e23e82423530ca0cdedb8f4cf",
+              "9c8ef41afc14a6861f9c658d9252db808a426bb0cf165d0e14ac126605b80902",
+              "8928f07d93a21a29ea4c0d8302d9b7eb2328bd2802e6687a2500dcac9a04fa54"
+            ],
+            "gpu_ids": [
+              "dabbb49224962819e9d51d353bece479858d5a22528be61d4b22643546e99187",
+              "314180c23662cc087edd2ee96860ae32c6084883797e5bbd84b83da546434f1c",
+              "1a67810705afd8b232e4d5214e932f282e86fa5409afeabf48f0e6892e9c1373",
+              "33e30ecda730b6689df617fe35cefed032794b3b116e0c4d40b9e28e1dd6539f",
+              "29cc1cb800e8fdf7b6dd283bb02fe96a6e811dafc3170a4234ff7fbb911d7172",
+              "53ec395893bebdcb4f03dbad686761969b4d49c1797245b2457b99740318bde2",
+              "cad962ef5aa8df03c1663d885eef9a615fa0febaa9b7023dd409f07a414c2b55",
+              "36c3b22d8dc87d72b4b1e98810e458d2c767685e23e82423530ca0cdedb8f4cf",
+              "9c8ef41afc14a6861f9c658d9252db808a426bb0cf165d0e14ac126605b80902",
+              "8928f07d93a21a29ea4c0d8302d9b7eb2328bd2802e6687a2500dcac9a04fa54"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0002503395080566406,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.00025027990341186523,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-consortium",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+              "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737",
+              "620e37d66c2e40afd3ca7494a1e78ed8df56d77e2639b1de30ebb455121e20ff",
+              "afcf0d60eac9f8f239afeff6611f4328ce59d382dac49730024373dc0b2a2628",
+              "4cd60cb7094ffc5d35f25fcc9deb2edbb1999e49068478d2865730ba5a6130a2"
+            ],
+            "gpu_ids": [
+              "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+              "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737",
+              "620e37d66c2e40afd3ca7494a1e78ed8df56d77e2639b1de30ebb455121e20ff",
+              "afcf0d60eac9f8f239afeff6611f4328ce59d382dac49730024373dc0b2a2628",
+              "4cd60cb7094ffc5d35f25fcc9deb2edbb1999e49068478d2865730ba5a6130a2"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0032330751419067383,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0032331347465515137,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+              "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737",
+              "620e37d66c2e40afd3ca7494a1e78ed8df56d77e2639b1de30ebb455121e20ff",
+              "afcf0d60eac9f8f239afeff6611f4328ce59d382dac49730024373dc0b2a2628",
+              "4cd60cb7094ffc5d35f25fcc9deb2edbb1999e49068478d2865730ba5a6130a2",
+              "c762706d6ac9e0e34d3958b060d0d5fd16f9c29471ef4390b0279f27136fa564",
+              "d2a94b63b7da89ebc3c45157fdb616a74057f27c7b7658dff1156c3cc81b5cd7",
+              "099cdab311639448d05f660e0aad5548f6c0fa62e4fb12c6c08299affcb425ae",
+              "cf922f30a520757da5a7774431ee5c8f74b2663dcc48b481801a3c246407a344",
+              "61223be02e890f79a361e35125e409f904c4d0a7e18a800cf93584d219c7cd99"
+            ],
+            "gpu_ids": [
+              "0d6d6704097eb94843182edf115746ce6f5ee2981e5efab15a4b19fe431912d9",
+              "843d98be40289a25e133a894100477ab426ef83e7df8de578f7f39a9c8fe9737",
+              "620e37d66c2e40afd3ca7494a1e78ed8df56d77e2639b1de30ebb455121e20ff",
+              "afcf0d60eac9f8f239afeff6611f4328ce59d382dac49730024373dc0b2a2628",
+              "4cd60cb7094ffc5d35f25fcc9deb2edbb1999e49068478d2865730ba5a6130a2",
+              "c762706d6ac9e0e34d3958b060d0d5fd16f9c29471ef4390b0279f27136fa564",
+              "d2a94b63b7da89ebc3c45157fdb616a74057f27c7b7658dff1156c3cc81b5cd7",
+              "099cdab311639448d05f660e0aad5548f6c0fa62e4fb12c6c08299affcb425ae",
+              "cf922f30a520757da5a7774431ee5c8f74b2663dcc48b481801a3c246407a344",
+              "61223be02e890f79a361e35125e409f904c4d0a7e18a800cf93584d219c7cd99"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0035959482192993164,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.003596007823944092,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-legal",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+              "e88e9270d4b5c9a15f240c18274acec67fdca1de447fd5076723428f42ababf0",
+              "0938649ad27195cac1d487e936d73bf30bc6686b364854e63266fae1a804bd22",
+              "7063d1e3840670fa492a1e677c7c5cb8b3cae2cc49b5ee3f5f9f06faa1220503",
+              "5413bda1ff186c30714edb72e027ea6cd680540c4fc045cff6f40145911d8a3e"
+            ],
+            "gpu_ids": [
+              "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+              "e88e9270d4b5c9a15f240c18274acec67fdca1de447fd5076723428f42ababf0",
+              "0938649ad27195cac1d487e936d73bf30bc6686b364854e63266fae1a804bd22",
+              "7063d1e3840670fa492a1e677c7c5cb8b3cae2cc49b5ee3f5f9f06faa1220503",
+              "5413bda1ff186c30714edb72e027ea6cd680540c4fc045cff6f40145911d8a3e"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0008618831634521484,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0008617639541625977,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+              "e88e9270d4b5c9a15f240c18274acec67fdca1de447fd5076723428f42ababf0",
+              "0938649ad27195cac1d487e936d73bf30bc6686b364854e63266fae1a804bd22",
+              "7063d1e3840670fa492a1e677c7c5cb8b3cae2cc49b5ee3f5f9f06faa1220503",
+              "5413bda1ff186c30714edb72e027ea6cd680540c4fc045cff6f40145911d8a3e",
+              "685e5ad55502531af0490763659d7d8b86e5cfddc36f0fc269f56779e77a3b39",
+              "a8d5e4cb783865e854ca7f80f6f53204fc366ea4e344a439ca634898a795edfc",
+              "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "6f1c13597fc723312325dd19c575f68577e9a825e11108258f7666d6cab4c40b"
+            ],
+            "gpu_ids": [
+              "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+              "e88e9270d4b5c9a15f240c18274acec67fdca1de447fd5076723428f42ababf0",
+              "0938649ad27195cac1d487e936d73bf30bc6686b364854e63266fae1a804bd22",
+              "7063d1e3840670fa492a1e677c7c5cb8b3cae2cc49b5ee3f5f9f06faa1220503",
+              "5413bda1ff186c30714edb72e027ea6cd680540c4fc045cff6f40145911d8a3e",
+              "685e5ad55502531af0490763659d7d8b86e5cfddc36f0fc269f56779e77a3b39",
+              "a8d5e4cb783865e854ca7f80f6f53204fc366ea4e344a439ca634898a795edfc",
+              "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "6f1c13597fc723312325dd19c575f68577e9a825e11108258f7666d6cab4c40b"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0009725093841552734,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0009725093841552734,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-natural",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "8530894f1fe69514d9fbc9905d3f26ecf0ef6cf1d364f01925cbb59379d60d07",
+              "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a",
+              "9f89574fa1f998f81ac21b281ab329625524900d2432c7d5c64620b7da44ed4c",
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e"
+            ],
+            "gpu_ids": [
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "8530894f1fe69514d9fbc9905d3f26ecf0ef6cf1d364f01925cbb59379d60d07",
+              "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a",
+              "9f89574fa1f998f81ac21b281ab329625524900d2432c7d5c64620b7da44ed4c",
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 4.887580871582031e-06,
+            "gpu_cutoff_margin_k_vs_kplus1": 4.887580871582031e-06,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "8530894f1fe69514d9fbc9905d3f26ecf0ef6cf1d364f01925cbb59379d60d07",
+              "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a",
+              "9f89574fa1f998f81ac21b281ab329625524900d2432c7d5c64620b7da44ed4c",
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e",
+              "eef4c927d74a6c6f6ccb7f5ee5b118a69df9d861c385225fb8c6446a6d63fefa",
+              "9f2da5d53a4a8660ad1264b2e7e5daf0bb19fc3101a503adb6a1edd36f2ad3bc",
+              "028cc1268f23e4073066eb4190c0691d81ac9d0908da0da16e0cee488457a83f",
+              "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+              "61fc0b7907c1d50728ec973428d85c9ea9fb9f5cc8f42a469a8931c1e86ebb8e"
+            ],
+            "gpu_ids": [
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "8530894f1fe69514d9fbc9905d3f26ecf0ef6cf1d364f01925cbb59379d60d07",
+              "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a",
+              "9f89574fa1f998f81ac21b281ab329625524900d2432c7d5c64620b7da44ed4c",
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e",
+              "eef4c927d74a6c6f6ccb7f5ee5b118a69df9d861c385225fb8c6446a6d63fefa",
+              "9f2da5d53a4a8660ad1264b2e7e5daf0bb19fc3101a503adb6a1edd36f2ad3bc",
+              "028cc1268f23e4073066eb4190c0691d81ac9d0908da0da16e0cee488457a83f",
+              "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+              "61fc0b7907c1d50728ec973428d85c9ea9fb9f5cc8f42a469a8931c1e86ebb8e"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 3.421306610107422e-05,
+            "gpu_cutoff_margin_k_vs_kplus1": 3.415346145629883e-05,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-id",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e",
+              "bf29418900d4c8db04d11b6ad02a7e2fd27a41cfeb7e004fd6878473b2830e6b",
+              "fcaa70a5d3ad4f130fa7b03edca97285dcb1966cbab96295616b2d39edfcf605",
+              "ab6e9f41b07cfd112177867721e9963e7dfce053bc4f7d8811cd8ac8ab869f84",
+              "9eb2d81819c26bd336382d49055113d00e034b611b247ebbf51a414e21243d2c"
+            ],
+            "gpu_ids": [
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e",
+              "bf29418900d4c8db04d11b6ad02a7e2fd27a41cfeb7e004fd6878473b2830e6b",
+              "fcaa70a5d3ad4f130fa7b03edca97285dcb1966cbab96295616b2d39edfcf605",
+              "ab6e9f41b07cfd112177867721e9963e7dfce053bc4f7d8811cd8ac8ab869f84",
+              "9eb2d81819c26bd336382d49055113d00e034b611b247ebbf51a414e21243d2c"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.00045180320739746094,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.00045180320739746094,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e",
+              "bf29418900d4c8db04d11b6ad02a7e2fd27a41cfeb7e004fd6878473b2830e6b",
+              "fcaa70a5d3ad4f130fa7b03edca97285dcb1966cbab96295616b2d39edfcf605",
+              "ab6e9f41b07cfd112177867721e9963e7dfce053bc4f7d8811cd8ac8ab869f84",
+              "9eb2d81819c26bd336382d49055113d00e034b611b247ebbf51a414e21243d2c",
+              "25ca9ac5bfd7de969f1607271f3ce292715f202a575eff8e05572c9b7a7d305c",
+              "3af32d609450aeba195d4744b7fcd0dd42a3f9d405e30d779551a45772f3c857",
+              "510f778d66621798449b676e70fddc7e0c70b5e2f34d9c502100645b3581b3d0",
+              "fc54fe985741cde2ae6571473357b01bae4a9799e95fba124046e5a09867ea03",
+              "fb91b2e96ba8b316409fb0658547941e15740b615202eea3158712146117f84b"
+            ],
+            "gpu_ids": [
+              "fc38fa4b6b908cb687c40774fe2192f85e976a627bda562eac055f380c978c0e",
+              "bf29418900d4c8db04d11b6ad02a7e2fd27a41cfeb7e004fd6878473b2830e6b",
+              "fcaa70a5d3ad4f130fa7b03edca97285dcb1966cbab96295616b2d39edfcf605",
+              "ab6e9f41b07cfd112177867721e9963e7dfce053bc4f7d8811cd8ac8ab869f84",
+              "9eb2d81819c26bd336382d49055113d00e034b611b247ebbf51a414e21243d2c",
+              "25ca9ac5bfd7de969f1607271f3ce292715f202a575eff8e05572c9b7a7d305c",
+              "3af32d609450aeba195d4744b7fcd0dd42a3f9d405e30d779551a45772f3c857",
+              "510f778d66621798449b676e70fddc7e0c70b5e2f34d9c502100645b3581b3d0",
+              "fc54fe985741cde2ae6571473357b01bae4a9799e95fba124046e5a09867ea03",
+              "fb91b2e96ba8b316409fb0658547941e15740b615202eea3158712146117f84b"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0007243752479553223,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0007243752479553223,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-deadline",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+              "9dc083b0ba56a1de4f0604ea9b2e00c96864ba9b486526c7ecbf761f7ef7e7e1",
+              "db0057a2810bc263c71176c410883aebf5155db4c309d54e01e617157d048ae7",
+              "f196008d587620ae433f0e73f00f9b7a45c8308bce72981fd9e7f565640645e5",
+              "5209f869052a6e67b04ab28f8caf62832a8b36fc7db26694c75ffe03f7f84f2c"
+            ],
+            "gpu_ids": [
+              "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+              "9dc083b0ba56a1de4f0604ea9b2e00c96864ba9b486526c7ecbf761f7ef7e7e1",
+              "db0057a2810bc263c71176c410883aebf5155db4c309d54e01e617157d048ae7",
+              "f196008d587620ae433f0e73f00f9b7a45c8308bce72981fd9e7f565640645e5",
+              "5209f869052a6e67b04ab28f8caf62832a8b36fc7db26694c75ffe03f7f84f2c"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0018246769905090332,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0018246173858642578,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+              "9dc083b0ba56a1de4f0604ea9b2e00c96864ba9b486526c7ecbf761f7ef7e7e1",
+              "db0057a2810bc263c71176c410883aebf5155db4c309d54e01e617157d048ae7",
+              "f196008d587620ae433f0e73f00f9b7a45c8308bce72981fd9e7f565640645e5",
+              "5209f869052a6e67b04ab28f8caf62832a8b36fc7db26694c75ffe03f7f84f2c",
+              "a3b9c471938047dcf47b2ff6dc70b9acc5ad280451a02189c8a17ddd238c9a22",
+              "4b718a393a3060db98a16c9f6927e69aa47f67735d83e2f9d67611ff1629156e",
+              "861ba03fc27cd270c94777f1b98b68a563d275d5c98fdccd345dfd75734d103d",
+              "57d4ab000c43f97acf5758689dafae478de2670a0cd4d0c26b8e31ebec37b872",
+              "faf71562e3dc29601bedd35a22b55cbe7dbca8d5394fa13ddd97e2834b078b86"
+            ],
+            "gpu_ids": [
+              "b7fdfb48935d43d60ab3a1866574dc40ed8b94605136a8103a3fda6eda145cb7",
+              "9dc083b0ba56a1de4f0604ea9b2e00c96864ba9b486526c7ecbf761f7ef7e7e1",
+              "db0057a2810bc263c71176c410883aebf5155db4c309d54e01e617157d048ae7",
+              "f196008d587620ae433f0e73f00f9b7a45c8308bce72981fd9e7f565640645e5",
+              "5209f869052a6e67b04ab28f8caf62832a8b36fc7db26694c75ffe03f7f84f2c",
+              "a3b9c471938047dcf47b2ff6dc70b9acc5ad280451a02189c8a17ddd238c9a22",
+              "4b718a393a3060db98a16c9f6927e69aa47f67735d83e2f9d67611ff1629156e",
+              "861ba03fc27cd270c94777f1b98b68a563d275d5c98fdccd345dfd75734d103d",
+              "57d4ab000c43f97acf5758689dafae478de2670a0cd4d0c26b8e31ebec37b872",
+              "faf71562e3dc29601bedd35a22b55cbe7dbca8d5394fa13ddd97e2834b078b86"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0004801154136657715,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0004799962043762207,
+            "near_boundary": false
+          }
+        }
+      },
+      {
+        "query_id": "sedia-exceptions",
+        "scope_calls": [
+          [
+            "sedia",
+            "HORIZON-CL6-2027-02-FARM2FORK-03"
+          ]
+        ],
+        "candidate_count": 6652,
+        "top_k": {
+          "5": {
+            "cpu_ids": [
+              "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+              "b44f18c4ece48d0d416df07787fcb6ae6cf0c6398aa26aeae7f661e9a7c34219",
+              "d2b77f1ddc55b36b5a308dff8de09a920aea454ec61f910842527bf019698171",
+              "102f9a0a8c53b0b6cf471e3f23d12a8a9281dc3446af4f9030d8e8811400d3c4",
+              "902484dbbdbd0a747e89b21d621e550a9ef0d84946527bbc1f2f11e8689a61ad"
+            ],
+            "gpu_ids": [
+              "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+              "b44f18c4ece48d0d416df07787fcb6ae6cf0c6398aa26aeae7f661e9a7c34219",
+              "d2b77f1ddc55b36b5a308dff8de09a920aea454ec61f910842527bf019698171",
+              "102f9a0a8c53b0b6cf471e3f23d12a8a9281dc3446af4f9030d8e8811400d3c4",
+              "902484dbbdbd0a747e89b21d621e550a9ef0d84946527bbc1f2f11e8689a61ad"
+            ],
+            "exact_match": true,
+            "set_match_count": 5,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0008080601692199707,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0008080601692199707,
+            "near_boundary": false
+          },
+          "10": {
+            "cpu_ids": [
+              "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+              "b44f18c4ece48d0d416df07787fcb6ae6cf0c6398aa26aeae7f661e9a7c34219",
+              "d2b77f1ddc55b36b5a308dff8de09a920aea454ec61f910842527bf019698171",
+              "102f9a0a8c53b0b6cf471e3f23d12a8a9281dc3446af4f9030d8e8811400d3c4",
+              "902484dbbdbd0a747e89b21d621e550a9ef0d84946527bbc1f2f11e8689a61ad",
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "ffd570b07da877d54161ba66f86144c84deb88bb208e0be851cbbba8555bb463",
+              "d4ee0389efa916c597210a264dc4329008e297103cc9d6d106b367cdc3b7a835",
+              "9a5db73d7498472975f9c58f7a8847808cff4f9c0f789b1877cb3d0111257d78",
+              "c1a41e3f067edb3331cf91901fd4aaf3612fcb21fe5c7d64ecf4ebf31a9b2a16"
+            ],
+            "gpu_ids": [
+              "d5a15b8f5f533978883e20f01ddda820880c4838fa1a30665cb79fb2c7cbe666",
+              "b44f18c4ece48d0d416df07787fcb6ae6cf0c6398aa26aeae7f661e9a7c34219",
+              "d2b77f1ddc55b36b5a308dff8de09a920aea454ec61f910842527bf019698171",
+              "102f9a0a8c53b0b6cf471e3f23d12a8a9281dc3446af4f9030d8e8811400d3c4",
+              "902484dbbdbd0a747e89b21d621e550a9ef0d84946527bbc1f2f11e8689a61ad",
+              "642f88afaf6e8d211e990d488e57b4c9e9fb5156b871d290de82ddeedef62f5f",
+              "ffd570b07da877d54161ba66f86144c84deb88bb208e0be851cbbba8555bb463",
+              "d4ee0389efa916c597210a264dc4329008e297103cc9d6d106b367cdc3b7a835",
+              "9a5db73d7498472975f9c58f7a8847808cff4f9c0f789b1877cb3d0111257d78",
+              "c1a41e3f067edb3331cf91901fd4aaf3612fcb21fe5c7d64ecf4ebf31a9b2a16"
+            ],
+            "exact_match": true,
+            "set_match_count": 10,
+            "jaccard": 1.0,
+            "common_result_position_changes": 0,
+            "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+            "cpu_cutoff_margin_k_vs_kplus1": 0.0017334222793579102,
+            "gpu_cutoff_margin_k_vs_kplus1": 0.0017334222793579102,
+            "near_boundary": false
+          }
+        }
+      }
+    ],
+    "sample_regenerated_documents_cpu_vs_gpu_same_subset": {
+      "cpu_subset_ids": [
+        "03dde0e8920466fd555936750a53b799b4856c928c154158cde9bf6d6056e579",
+        "06d17ae7e5a44511e9b0c526eb6521692674421a592918f6cfdd093cecb307bf",
+        "1e63552387cf441e5b568040f796d1aa4b633391667bb0ee78867992e71369f4",
+        "3713505314f383b47f7c4ddfedeb4fc9d74025686ea62ee8707e0fe59b1d1fdc",
+        "509acdb141a3cc2ef7b5d104f4512259f25aa34a45a7a936cbf7a5a923c203f1",
+        "5e4a7dde854ab086d9c3de01c68fe38eea2c62fea2d9d5390108357fbbad03cb",
+        "60600f4352650ec45adaad28288dbe4ceaa8d043982ca51e345d94ea52e98e41",
+        "7efbf09c65ff4907e6578c0cf494eaf3a0c8a89dd891d86694327a9d9c799d84",
+        "89942f0f9c22ae6c67170df028b079e151ca0f35b4eb3bfc08f0db5e107da8a2",
+        "a7adea06ed519bec6ba2b9bf79ae06fbde30e118e126d9752085e8494914c56f",
+        "b698c4b568d2ee175d620eb3a1112d5ec39c67acac63805bb6b2a4b9104cd871",
+        "de69896e03ff6c930f583bd022af6c2063c48386335c0606dae6a94765b76b89",
+        "e051c6feaf70fb9dbd49ca803b6b82ab234ebd433f23b9ba20d903798aa69bb9",
+        "e8ff0035f4929e1c0b436718a660265489ac64526026eeb81b668fa4e4f3bafc",
+        "ff292e2ae59aa746a934a20694435a24add533f2390274f66cff2bbec4a40bd2",
+        "ff6d5970bfb047cbc8fe17ac39753c8e8743fb4bfe497af359453ce649934f8b",
+        "10d5de455a249ee994f1d01375557e3878be84fb9b7e802833dae80b4a3152ad",
+        "1e50543953d437e0823b8d7c0ab0a37a8ef8dc42a8250453912eefd9ffdabeb1",
+        "1f23df6a09952db1d8af89bee70a63eaaf84e0b9bef22df115d35476251586a8",
+        "2df3e8cc44befb2f38dd6f0f9b3034156ef0920965f982120676a3130a80e731",
+        "3c313072a920ae298e44f80160bdeba88e24d9863cc49fc3d2c964cdc6a73a29",
+        "6d10c1789742f39b1477ed2fb0887112ad6eb8f0241aec278dc8831859171a42",
+        "6f4495c1b351d956bee771df90cc8954a38b26f3b023dd9f7ea375233bb0457b",
+        "8aeea4f9225e355a61112c4c8d90d7d12bb35347e3c31e8cd06d2871b92c119e",
+        "9b10e54435bcfe4f3dabc918f27e224ec9705920d7821e6352f76280379e78c7",
+        "9d570421fbc82c46127ecca889b677a1d9e1cc8131db7aceb39130f653d0b12c",
+        "a43663eb627173603c9cebf1ac5e4a6711fdf68edb09e5b250db09f37f7e8070",
+        "ad7823865281a88421bb5993b286318a7944c26994093ce69b7fd53a5cec4638",
+        "c4c1596ed70e532a60e574f357b79714652d11bb58188bbd9c6a2b7184ec1cba",
+        "cda0ef44d5e40001c4aa6d054711e3bc9c8995dff4762c8019f06bf934bce702",
+        "e2b524714330c3fa9c91964e84717fb36dfcd30e08c639e8da5de48759c0703a",
+        "e679410df35bd7ff14d23d02bdea968311c5b448f8122f928fb56d91b4a9101f",
+        "07934f3f4f2c18f64c429fbde342bbd344cd7e4c2dd94a49ca6505d2d7ac077b",
+        "0be0699f26f00d95de5ae586fdb1248543b4713d82d75defef459ca05eece92c",
+        "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+        "50011ef1d43c3bd2fa3391ca999858c9a8b7faf5983fc50cb3b45b1c90fbe89a",
+        "62af841d05962692149e05b004f3f77412110335c5b34398e9bf55c58bf8cd5f",
+        "66f45e03518c4e21ae654c41e9fd9f93c79a5108b3057e0f8656116afd9c289c",
+        "6ab172152a8601b0739f660a5d7d0506a60e7f99c8afc7ae8b3bf8a79d9635b2",
+        "6c8e2f8d0aaf067c9fea58948f11931d3067ccce891ad408921af3e1067e9a3d",
+        "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808",
+        "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+        "7daf08b7f7967a57e4c7bf9b43017f0f25fbe58129bcb1e67338c909158ce614",
+        "af8dd7908649ac67df925e9161355004f70e014328354b7c8998f1061c30931a",
+        "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+        "cb0f78b2403d0b357788bf201139989afabbc3b54daf7420c1449373859e799a",
+        "f023bc4bf77e5433d7b3e3f5a181863f62a0a8b673938c1fa4502e1e751245fb",
+        "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+        "0712f34dc8681951b4e3daeb9db49624ed041c45aa08b377d6438684b4ab201a",
+        "0d0434c128989d18e91278b51b5292a3e702ed8168f898072558f56b47977e3d",
+        "2351144fd01636b9671895cdd1aae16c47461d2a4102f346b346c88f167dd127",
+        "4fafebfbdc1773794aa607da87bda1679f17958d6eb1da0b86853b0450233b2e",
+        "518a3ec104b2c98b560699a3dbf58c5957e6142bb7d058438d8df2f7947e06c9",
+        "5be399f1f393f131f7dcd4cdf347752eadf638e0efe26d09076ee20fdeeb63b5",
+        "6e1a5f005a24b25535a10cf8ae3a2c3049bb0dd0a5c4fcd608acd0d4b53b590e",
+        "6f4935f7650e9023453e754cbe80095c031e25cb3cfa5973fd0952cdaae87cc7",
+        "774481eabc5f81c990fbf0f95bfcd11c316e290aebd52b60434a5a4549a48ad5",
+        "7bd14bacb5e2a298d7daec6c5bd806b273395f6ac13d427b6e4be5d2d4f325fc",
+        "7e822ade0eb50bc9cc041768fbdeacb28a61365a69937e92aecd68f8414b1ce6",
+        "9445ce36c1f394c5947c13892fc32f39e99aa6d7c172631089d96bf9430a1da0",
+        "a9bd7fc9df21a2e1f66964106790210e91fc200d03c89d10d533dacce8d9859a",
+        "b512f421a04a2531cabaee5a5f79dd2230dcc955db6e8c6615b4e999bd15b437",
+        "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+        "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+        "0811be03f03ba1a7f92c9d3a5f32f024dbd91e456dcc1851caa2200ed8eee8c9",
+        "086d1006e8f08ae8c66111ebb09e694f04142a1d63ab924205f2a3ae230ce77a",
+        "17f314ab3ad8e4bad00bf762aa02fdea4da6e59c1bc7a7603df4c2441a42b5ee",
+        "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+        "5d0e82863103fc666a0c5a0f11d1f086d44440a7e6a235e646dedfb9c55770e5",
+        "6513e8f39da9030e4da5c7b5ca67c216555daeaa24c29dcdf5a2feb4129618b2",
+        "7b80df923f42b56dda63e6431f17756b6db3ac4f69278b69d66f4016656610de",
+        "8743e9c461f459d45b271e5c41e2d2e951ac84d6907716aa0988a408fca7c45c",
+        "87c95ddc20fe92ddbb839a07f0873b6b96ef94a31f8cde3ac8a2a36b40ed3a04",
+        "88727bfbd5efc8201f48eaac05060fdb9dee80b0250a13a70c942f685ff37d15",
+        "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+        "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+        "a11b0c6522995adb4d42dbcb6f66917ab04f1255794d55f62a376d6a4d01bdb4",
+        "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+        "b257399bc47dd0246a4fb48486db9f2a23a63436be1684c45e49d8f5d6f0b6d0",
+        "eb963f8336068f6e1548b864f7cb5bfebbf60f37303ab438c8b36ca50a87ec5c",
+        "013ea9e7c183952e2993fb539cf3b7faa626e92dd6baf59b2339c882a74b4dca",
+        "08d7192d6fd67a1beb7b7a385887315a4a7ebf7cd1ea536bdc58e33435c71023",
+        "0e3310ab5ee7cfce6673f49fa2eaaa91451cac345fefc6af3f5031f12e63c90c",
+        "14dccba0878a667e80a65a7aeafc173d4ba6dd67a3d3da8d1581fb3d8366cd52",
+        "52101c4a543d02cbf3e0931ec051f78bd8f8b1d1e16ee598c18f065fd732bed3",
+        "6ab62782152875592419e9a073e4022f93a7a99b48609c646292bc05d5ff5d43",
+        "7812be5e995bad1bf67db688553c3c53d4ba502b0f4d81a77739d3b40f762fc2",
+        "7a450d260dd8b92176b11b2d6083a9d47a93b98195132b4591adbc5b1bca292e",
+        "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+        "885b3e9c74933c13ffb475838082fb50c499595417d26ccc75b3a3fa4f792697",
+        "89f31b29df2099503da88cfbd0de26dd4e3110166a6e5f7de2f4425651a6b737",
+        "975911579794b98ac7e931676b8139c69b7980daa693634f8f9adba42980d39c",
+        "a197f49cab5a1aaea367c8f6dd26d793cb5a25adedfca6d6f552bf77ef83ec9c",
+        "df0fcf5a52535af70016d22d815e21caa5d8bb6145a58569740dc8738686b9d5",
+        "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+        "f6e4797c70893d72677dde728bc59532c8037e7be0cea3f35eb5cb208d139afc"
+      ],
+      "end_to_end_cpu_vs_gpu_documents_and_queries": [
+        {
+          "query_id": "bdns-beneficiarios",
+          "scope_calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ],
+          "candidate_count": 1,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "bdns-plazo",
+          "scope_calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ],
+          "candidate_count": 1,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "bdns-costes",
+          "scope_calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ],
+          "candidate_count": 1,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "bdns-justificacion",
+          "scope_calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ],
+          "candidate_count": 1,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "bdns-paraphrase-es",
+          "scope_calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ],
+          "candidate_count": 1,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 0.0,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 0.0,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "bdns-amount-es",
+          "scope_calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ],
+          "candidate_count": 1,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 0.0,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 0.0,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "bdns-id",
+          "scope_calls": [
+            [
+              "bdns",
+              "945390"
+            ]
+          ],
+          "candidate_count": 1,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 0.0,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "gpu_ids": [
+                "77c227ff556b4f039af5695009623eb09abe117c90ff8b41e54862e634ccf808"
+              ],
+              "exact_match": true,
+              "set_match_count": 1,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 0.0,
+              "cpu_cutoff_margin_k_vs_kplus1": null,
+              "gpu_cutoff_margin_k_vs_kplus1": null,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-eligibility",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b"
+              ],
+              "gpu_ids": [
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0015926361083984375,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.001592874526977539,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "6f4935f7650e9023453e754cbe80095c031e25cb3cfa5973fd0952cdaae87cc7"
+              ],
+              "gpu_ids": [
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "6f4935f7650e9023453e754cbe80095c031e25cb3cfa5973fd0952cdaae87cc7"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0007255077362060547,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0007253885269165039,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-rate",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "7e822ade0eb50bc9cc041768fbdeacb28a61365a69937e92aecd68f8414b1ce6",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5"
+              ],
+              "gpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "7e822ade0eb50bc9cc041768fbdeacb28a61365a69937e92aecd68f8414b1ce6",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0016472339630126953,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0016472339630126953,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "7e822ade0eb50bc9cc041768fbdeacb28a61365a69937e92aecd68f8414b1ce6",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "b257399bc47dd0246a4fb48486db9f2a23a63436be1684c45e49d8f5d6f0b6d0",
+                "1e50543953d437e0823b8d7c0ab0a37a8ef8dc42a8250453912eefd9ffdabeb1"
+              ],
+              "gpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "7e822ade0eb50bc9cc041768fbdeacb28a61365a69937e92aecd68f8414b1ce6",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "b257399bc47dd0246a4fb48486db9f2a23a63436be1684c45e49d8f5d6f0b6d0",
+                "1e50543953d437e0823b8d7c0ab0a37a8ef8dc42a8250453912eefd9ffdabeb1"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.002167642116546631,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.002167642116546631,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-consortium",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7daf08b7f7967a57e4c7bf9b43017f0f25fbe58129bcb1e67338c909158ce614",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "5d0e82863103fc666a0c5a0f11d1f086d44440a7e6a235e646dedfb9c55770e5"
+              ],
+              "gpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7daf08b7f7967a57e4c7bf9b43017f0f25fbe58129bcb1e67338c909158ce614",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "5d0e82863103fc666a0c5a0f11d1f086d44440a7e6a235e646dedfb9c55770e5"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0009056329727172852,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0009055137634277344,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7daf08b7f7967a57e4c7bf9b43017f0f25fbe58129bcb1e67338c909158ce614",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "5d0e82863103fc666a0c5a0f11d1f086d44440a7e6a235e646dedfb9c55770e5",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "7bd14bacb5e2a298d7daec6c5bd806b273395f6ac13d427b6e4be5d2d4f325fc",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "6f4935f7650e9023453e754cbe80095c031e25cb3cfa5973fd0952cdaae87cc7"
+              ],
+              "gpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7daf08b7f7967a57e4c7bf9b43017f0f25fbe58129bcb1e67338c909158ce614",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "5d0e82863103fc666a0c5a0f11d1f086d44440a7e6a235e646dedfb9c55770e5",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "7bd14bacb5e2a298d7daec6c5bd806b273395f6ac13d427b6e4be5d2d4f325fc",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "6f4935f7650e9023453e754cbe80095c031e25cb3cfa5973fd0952cdaae87cc7"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0010671615600585938,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0010671019554138184,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-legal",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e"
+              ],
+              "gpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0006735920906066895,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0006735920906066895,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "5be399f1f393f131f7dcd4cdf347752eadf638e0efe26d09076ee20fdeeb63b5",
+                "ff6d5970bfb047cbc8fe17ac39753c8e8743fb4bfe497af359453ce649934f8b",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "086d1006e8f08ae8c66111ebb09e694f04142a1d63ab924205f2a3ae230ce77a"
+              ],
+              "gpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "5be399f1f393f131f7dcd4cdf347752eadf638e0efe26d09076ee20fdeeb63b5",
+                "ff6d5970bfb047cbc8fe17ac39753c8e8743fb4bfe497af359453ce649934f8b",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "086d1006e8f08ae8c66111ebb09e694f04142a1d63ab924205f2a3ae230ce77a"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.7881393432617188e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0014166831970214844,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0014167428016662598,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-natural",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c"
+              ],
+              "gpu_ids": [
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0019257068634033203,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0019257068634033203,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "5d0e82863103fc666a0c5a0f11d1f086d44440a7e6a235e646dedfb9c55770e5",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "66f45e03518c4e21ae654c41e9fd9f93c79a5108b3057e0f8656116afd9c289c",
+                "b257399bc47dd0246a4fb48486db9f2a23a63436be1684c45e49d8f5d6f0b6d0"
+              ],
+              "gpu_ids": [
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "5d0e82863103fc666a0c5a0f11d1f086d44440a7e6a235e646dedfb9c55770e5",
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "66f45e03518c4e21ae654c41e9fd9f93c79a5108b3057e0f8656116afd9c289c",
+                "b257399bc47dd0246a4fb48486db9f2a23a63436be1684c45e49d8f5d6f0b6d0"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.00011181831359863281,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.00011181831359863281,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-id",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "87c95ddc20fe92ddbb839a07f0873b6b96ef94a31f8cde3ac8a2a36b40ed3a04",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5"
+              ],
+              "gpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "87c95ddc20fe92ddbb839a07f0873b6b96ef94a31f8cde3ac8a2a36b40ed3a04",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0027237534523010254,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0027238130569458008,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "87c95ddc20fe92ddbb839a07f0873b6b96ef94a31f8cde3ac8a2a36b40ed3a04",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "774481eabc5f81c990fbf0f95bfcd11c316e290aebd52b60434a5a4549a48ad5",
+                "0d0434c128989d18e91278b51b5292a3e702ed8168f898072558f56b47977e3d",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "1e50543953d437e0823b8d7c0ab0a37a8ef8dc42a8250453912eefd9ffdabeb1"
+              ],
+              "gpu_ids": [
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "87c95ddc20fe92ddbb839a07f0873b6b96ef94a31f8cde3ac8a2a36b40ed3a04",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "774481eabc5f81c990fbf0f95bfcd11c316e290aebd52b60434a5a4549a48ad5",
+                "0d0434c128989d18e91278b51b5292a3e702ed8168f898072558f56b47977e3d",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "1e50543953d437e0823b8d7c0ab0a37a8ef8dc42a8250453912eefd9ffdabeb1"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.7881393432617188e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0038457512855529785,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.003845691680908203,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-deadline",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4"
+              ],
+              "gpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 5.960464477539063e-08,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.00633317232131958,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.006333351135253906,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "6d10c1789742f39b1477ed2fb0887112ad6eb8f0241aec278dc8831859171a42",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "086d1006e8f08ae8c66111ebb09e694f04142a1d63ab924205f2a3ae230ce77a",
+                "eb963f8336068f6e1548b864f7cb5bfebbf60f37303ab438c8b36ca50a87ec5c"
+              ],
+              "gpu_ids": [
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "e981e8d862662f340e74cb5bda285451229aea4fc5dd946d49815617c1f52f84",
+                "58fad5d732c9cd92bbde14a89e3ff94f64cff4d71bf5fdae8ee99f2d4a613b4e",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "6d10c1789742f39b1477ed2fb0887112ad6eb8f0241aec278dc8831859171a42",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "7c8c92c4f1aca53c2366e9cfe85f8996096f10be352fe940d12cb3b607718ca5",
+                "086d1006e8f08ae8c66111ebb09e694f04142a1d63ab924205f2a3ae230ce77a",
+                "eb963f8336068f6e1548b864f7cb5bfebbf60f37303ab438c8b36ca50a87ec5c"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 1.1920928955078125e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0023627281188964844,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0023627281188964844,
+              "near_boundary": false
+            }
+          }
+        },
+        {
+          "query_id": "sedia-exceptions",
+          "scope_calls": [
+            [
+              "sedia",
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ]
+          ],
+          "candidate_count": 58,
+          "top_k": {
+            "5": {
+              "cpu_ids": [
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e"
+              ],
+              "gpu_ids": [
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e"
+              ],
+              "exact_match": true,
+              "set_match_count": 5,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 2.384185791015625e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.0024818778038024902,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.0024818778038024902,
+              "near_boundary": false
+            },
+            "10": {
+              "cpu_ids": [
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "eb963f8336068f6e1548b864f7cb5bfebbf60f37303ab438c8b36ca50a87ec5c"
+              ],
+              "gpu_ids": [
+                "21eebaebf2b33335813368a0bb282a0cc891270c8dcff5c2a3bf05061fcf3b78",
+                "f1b761169e20d7b1c07325fca44c18bb194c1737b56139fd804bb85224e11ee0",
+                "78d83f84ad392584dfecd4839f72c44de6fa6ee16f2752849cc8f8fe27ccc6d9",
+                "f16c91ddac5b7affe8fd13448f734b24c25b5d5ef2e5867b413813fcbee1ad8c",
+                "a4bc4f835365948f20c361ded3421941a900b0a7b44a1aa70380d53f6d88ba5e",
+                "c8072bb943c4b12e3b1904ce80844dcb82564199ead4fdc9e9d922b06315752b",
+                "8d74c6a127fc2d96253ba632d9af096681755fd91c6d72f247862af37d541223",
+                "d440b1d007c0d5d0f92ed8233ecbaed5f5be1869091906774b063f0dc5b7dcc4",
+                "9be9e44051077c3e49ead352cd88d42f8ebaf08a4d314f9dc73568d60f06e754",
+                "eb963f8336068f6e1548b864f7cb5bfebbf60f37303ab438c8b36ca50a87ec5c"
+              ],
+              "exact_match": true,
+              "set_match_count": 10,
+              "jaccard": 1.0,
+              "common_result_position_changes": 0,
+              "cpu_gpu_common_score_max_abs_delta": 2.384185791015625e-07,
+              "cpu_cutoff_margin_k_vs_kplus1": 0.00012618303298950195,
+              "gpu_cutoff_margin_k_vs_kplus1": 0.00012624263763427734,
+              "near_boundary": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "La muestra es estratificada y deliberadamente sobrerrepresenta estratos raros; no extrapolar throughput crudo sin ponderar por la distribución completa.",
+    "La base original del checkout no contiene chunks; se leyó una copia aislada RAG-004 con 11.107 chunks y 11.107 embeddings CPU completos.",
+    "Los rankings miden estabilidad frente a variaciones numéricas, no relevancia/precisión/recall."
+  ],
+  "gpu_performance_by_length_stratum_batch128": {
+    "device": "cuda",
+    "batch_size": 128,
+    "repeats": 3,
+    "rows": [
+      {
+        "stratum": "1-32",
+        "sample_chunks": 130,
+        "corpus_chunks": 3963,
+        "windows": 130,
+        "effective_window_tokens": 1970,
+        "total_seconds_median": 0.05479549200026668,
+        "chunks_per_second": 2372.4579386816586,
+        "windows_per_second": 2372.4579386816586,
+        "effective_tokens_per_second": 35951.86260925283,
+        "weighted_corpus_estimate_seconds_token_ratio": 1.7397151485526292,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 1.6704194984388987,
+        "repetitions": [
+          0.09893248099979246,
+          0.05479549200026668,
+          0.0539967879994947
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.5029382705688477,
+        "vram_peak_reserved_gib": 0.5390625
+      },
+      {
+        "stratum": "33-128",
+        "sample_chunks": 125,
+        "corpus_chunks": 3654,
+        "windows": 125,
+        "effective_window_tokens": 9301,
+        "total_seconds_median": 0.16323925600045186,
+        "chunks_per_second": 765.7471803207311,
+        "windows_per_second": 765.7471803207311,
+        "effective_tokens_per_second": 56977.716193304965,
+        "weighted_corpus_estimate_seconds_token_ratio": 4.544127376421996,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 4.771809931405209,
+        "repetitions": [
+          0.17193070699977397,
+          0.16165913499935414,
+          0.16323925600045186
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.6943998336791992,
+        "vram_peak_reserved_gib": 0.888671875
+      },
+      {
+        "stratum": "129-256",
+        "sample_chunks": 90,
+        "corpus_chunks": 1770,
+        "windows": 90,
+        "effective_window_tokens": 16667,
+        "total_seconds_median": 0.26140525699975115,
+        "chunks_per_second": 344.2929994330056,
+        "windows_per_second": 344.2929994330056,
+        "effective_tokens_per_second": 63759.238017221156,
+        "weighted_corpus_estimate_seconds_token_ratio": 5.072457106727757,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 5.140970054328439,
+        "repetitions": [
+          0.27063049000025785,
+          0.26140525699975115,
+          0.2599989420004931
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 0.8052277565002441,
+        "vram_peak_reserved_gib": 1.154296875
+      },
+      {
+        "stratum": "257-512",
+        "sample_chunks": 75,
+        "corpus_chunks": 1100,
+        "windows": 75,
+        "effective_window_tokens": 25733,
+        "total_seconds_median": 0.539326672000243,
+        "chunks_per_second": 139.06228616849532,
+        "windows_per_second": 139.06228616849532,
+        "effective_tokens_per_second": 47713.19746631853,
+        "weighted_corpus_estimate_seconds_token_ratio": 8.286239887383207,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 7.91012452267023,
+        "repetitions": [
+          0.5480975460004629,
+          0.539326672000243,
+          0.5367376490003153
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999999403953552,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 1.0582976341247559,
+        "vram_peak_reserved_gib": 1.591796875
+      },
+      {
+        "stratum": "513-1024",
+        "sample_chunks": 47,
+        "corpus_chunks": 321,
+        "windows": 94,
+        "effective_window_tokens": 38757,
+        "total_seconds_median": 0.759915013999489,
+        "chunks_per_second": 61.84902144864268,
+        "windows_per_second": 123.69804289728536,
+        "effective_tokens_per_second": 51001.75583585201,
+        "weighted_corpus_estimate_seconds_token_ratio": 5.063511947140905,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 5.1900578615709785,
+        "repetitions": [
+          0.7636075339996751,
+          0.759915013999489,
+          0.7582138620000478
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 1.2192926406860352,
+        "vram_peak_reserved_gib": 2.142578125
+      },
+      {
+        "stratum": ">1024",
+        "sample_chunks": 46,
+        "corpus_chunks": 299,
+        "windows": 138,
+        "effective_window_tokens": 52991,
+        "total_seconds_median": 1.136820166999314,
+        "chunks_per_second": 40.463743813956945,
+        "windows_per_second": 121.39123144187084,
+        "effective_tokens_per_second": 46613.353227073756,
+        "weighted_corpus_estimate_seconds_token_ratio": 7.357398175782977,
+        "weighted_corpus_estimate_seconds_chunk_ratio": 7.389331085495542,
+        "repetitions": [
+          1.1279723220004598,
+          1.136820166999314,
+          1.1709345879999091
+        ],
+        "truncated_inputs": 0,
+        "vector_quality": {
+          "dtype": "float32",
+          "dimensions": 384,
+          "invalid_vectors": 0,
+          "nan_or_inf_values": 0,
+          "norm_min": 0.9999998807907104,
+          "norm_median": 1.0,
+          "norm_max": 1.0000001192092896,
+          "non_unit_vectors_tolerance_1e-4": 0
+        },
+        "vram_peak_allocated_gib": 1.5017786026000977,
+        "vram_peak_reserved_gib": 2.892578125
+      }
+    ],
+    "estimated_corpus_seconds_by_effective_token_ratio": 32.06344964200947,
+    "estimated_corpus_seconds_by_chunk_ratio": 32.072712953909296,
+    "warning": "Estimaciones orientativas: suman cocientes estratificados de una muestra sobrerrepresentada; reflejan el coste por token o chunk de cada grupo y no reproducen padding/batching global de una corrida completa.",
+    "model_load_seconds_for_supplemental_process": 4.828208063999227,
+    "nvidia_smi_before_model_load": "NVIDIA GeForce RTX 3060, 620.73.04, 12288, 682, 11243, 4"
+  }
+}
