@@ -1,0 +1,269 @@
+{
+  "execution": {
+    "corpus_copy": "/tmp/tfm-rag-audit-corpus",
+    "sqlite_version": "3.50.2",
+    "default_chunk_config": {
+      "target_tokens": 400,
+      "max_tokens": 800,
+      "overlap_tokens": 50,
+      "estimator": "unicode-word-punctuation-v1"
+    },
+    "note": "El catálogo y chunks fueron generados en copia temporal."
+  },
+  "original_corpus_table_counts": {
+    "calls": 6,
+    "captures": 12,
+    "documents": 40,
+    "contents": 30,
+    "document_observations": 79,
+    "relations": 136,
+    "runs": 4,
+    "run_calls": 12,
+    "document_occurrences": 3128
+  },
+  "rag": {
+    "indexed_documents": 33,
+    "relations": 1790,
+    "chunks": 10684,
+    "occurrences": 462128,
+    "catalog_limitations": 27,
+    "chunk_limitations": 0,
+    "foreign_key_violations": 0,
+    "integrity_check": "ok"
+  },
+  "calls_by_source": {
+    "bdns": 3,
+    "sedia": 3
+  },
+  "captures": 12,
+  "representations_by_type": {
+    "docling_json": 27,
+    "normalized_json": 3,
+    "normalized_sedia_consolidated_capture": 3
+  },
+  "chunks_by_representation": {
+    "docling_json": {
+      "n": 6685,
+      "characters": {
+        "min": 1,
+        "max": 5889,
+        "mean": 620.5480927449514,
+        "stdev": 658.9249095822229,
+        "p5": 33.0,
+        "p25": 146.0,
+        "median": 382,
+        "p75": 871.0,
+        "p90": 1570.0,
+        "p95": 1952.7999999999993,
+        "p99": 2921.0
+      },
+      "estimated_tokens": {
+        "min": 1,
+        "max": 1754,
+        "mean": 121.71084517576664,
+        "stdev": 135.04998274897093,
+        "p5": 7.0,
+        "p25": 29.0,
+        "median": 72,
+        "p75": 169.0,
+        "p90": 308.0,
+        "p95": 385.0,
+        "p99": 658.4799999999996
+      },
+      "token_buckets": {
+        "1-25": 1516,
+        "51-100": 1351,
+        "26-50": 1137,
+        "101-200": 1318,
+        "401-800": 227,
+        "201-400": 1130,
+        ">800": 6
+      }
+    },
+    "normalized_json": {
+      "n": 100,
+      "characters": {
+        "min": 10,
+        "max": 1124,
+        "mean": 82.04,
+        "stdev": 189.43552570729705,
+        "p5": 11.0,
+        "p25": 23.0,
+        "median": 36.5,
+        "p75": 62.0,
+        "p90": 99.70000000000023,
+        "p95": 216.1,
+        "p99": 1124.0
+      },
+      "estimated_tokens": {
+        "min": 3,
+        "max": 206,
+        "mean": 15.2,
+        "stdev": 34.85885827160723,
+        "p5": 3.0,
+        "p25": 5.0,
+        "median": 7.0,
+        "p75": 10.0,
+        "p90": 21.300000000000026,
+        "p95": 35.69999999999996,
+        "p99": 206.0
+      },
+      "token_buckets": {
+        "1-25": 91,
+        "201-400": 3,
+        "26-50": 5,
+        "51-100": 1
+      }
+    },
+    "normalized_sedia_consolidated_capture": {
+      "n": 3899,
+      "characters": {
+        "min": 7,
+        "max": 6508,
+        "mean": 522.1254167735317,
+        "stdev": 1197.21697454655,
+        "p5": 13.0,
+        "p25": 24.0,
+        "median": 28,
+        "p75": 124.0,
+        "p90": 2605.8000000000025,
+        "p95": 3291.2,
+        "p99": 5209.1
+      },
+      "estimated_tokens": {
+        "min": 3,
+        "max": 800,
+        "mean": 115.66093870223135,
+        "stdev": 254.99227078237,
+        "p5": 3.0,
+        "p25": 3.0,
+        "median": 5,
+        "p75": 20.0,
+        "p90": 712.2000000000003,
+        "p95": 800.0,
+        "p99": 800.0
+      },
+      "token_buckets": {
+        "51-100": 122,
+        "1-25": 3074,
+        "101-200": 127,
+        "401-800": 532,
+        "26-50": 12,
+        "201-400": 32
+      }
+    }
+  },
+  "chunks_by_structural_type": {
+    "field": 3999,
+    "list": 2012,
+    "paragraph": 4071,
+    "table": 600,
+    "unknown": 2
+  },
+  "chunk_size_all": {
+    "characters": {
+      "min": 1,
+      "max": 6508,
+      "mean": 579.5895731935605,
+      "stdev": 894.2329776071864,
+      "p5": 16.0,
+      "p25": 37.0,
+      "median": 195.0,
+      "p75": 711.0,
+      "p90": 1697.0,
+      "p95": 2460.0,
+      "p99": 4600.5700000000015
+    },
+    "estimated_tokens": {
+      "min": 1,
+      "max": 1754,
+      "mean": 118.50608386372146,
+      "stdev": 187.77959625429526,
+      "p5": 3.0,
+      "p25": 7.0,
+      "median": 39.0,
+      "p75": 139.0,
+      "p90": 343.0,
+      "p95": 628.7000000000007,
+      "p99": 800.0
+    },
+    "token_buckets": {
+      "1-25": 4681,
+      "51-100": 1474,
+      "26-50": 1154,
+      "101-200": 1445,
+      "401-800": 759,
+      "201-400": 1165,
+      ">800": 6
+    },
+    "above_max": 6,
+    "per_document": {
+      "min": 3,
+      "max": 2019,
+      "mean": 323.75757575757575,
+      "stdev": 493.88012472068874,
+      "p5": 5.2,
+      "p25": 35.0,
+      "median": 75,
+      "p75": 284.0,
+      "p90": 1216.2,
+      "p95": 1330.6,
+      "p99": 1806.1999999999998
+    }
+  },
+  "occurrences_per_chunk": {
+    "min": 1,
+    "max": 552,
+    "mean": 43.254211905653314,
+    "stdev": 72.8366784387426,
+    "p5": 1.0,
+    "p25": 1.0,
+    "median": 24.0,
+    "p75": 72.0,
+    "p90": 72.0,
+    "p95": 168.0,
+    "p99": 552.0
+  },
+  "chunks_per_source": {
+    "bdns": 513,
+    "sedia": 10171
+  },
+  "occurrences_per_source": {
+    "bdns": 513,
+    "sedia": 461615
+  },
+  "relation_types": {
+    "bdns:api_json_original": 3,
+    "bdns:convocatoria_documento": 5,
+    "bdns:convocatoria_ficha_pdf": 3,
+    "sedia:api_json_original": 3,
+    "sedia:sedia_regulatory_or_complementary": 1776
+  },
+  "language_occurrences": {
+    "(null)": 513,
+    "bg": 25972,
+    "cs": 19232,
+    "da": 19233,
+    "de": 24958,
+    "el": 19234,
+    "en": 19257,
+    "es": 19234,
+    "et": 19229,
+    "fi": 19229,
+    "fr": 20278,
+    "ga": 19234,
+    "hr": 19233,
+    "hu": 19232,
+    "it": 19234,
+    "lt": 12463,
+    "lv": 12495,
+    "mt": 12466,
+    "nl": 19234,
+    "pl": 19233,
+    "pt": 19234,
+    "ro": 26004,
+    "sk": 19232,
+    "sl": 19233,
+    "sv": 19232
+  }
+}
