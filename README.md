@@ -231,12 +231,15 @@ El almacén `corpus/rag/embeddings.sqlite3` es independiente del índice RAG y
 puede conservar múltiples perfiles. La documentación está en
 [RAG-004](docs/development/rag-004.md).
 
-La búsqueda híbrida experimental fusiona BM25 y coseno mediante RRF, con
-profundidades de candidatos configurables. El comando `rag evidence` aplica un
-selector determinista y puede guardar un `EvidenceBundle` JSON sin invocar un
-LLM. Las puntuaciones BM25, coseno y RRF conservan escalas y procedencias
-separadas. La selección usa un estimador orientativo de tokens UTF-8 y no
-garantiza el límite de un tokenizer generativo concreto:
+La búsqueda híbrida fusiona BM25 y coseno mediante RRF (`k=60`, pesos `1/1`);
+ambos rankings deben corresponder al mismo estado del catálogo, relaciones,
+chunks, FTS y perfil vectorial. `rag evidence` puede guardar un
+`EvidenceBundle` JSON sin invocar un LLM. Cada cita local `E001` conserva chunk,
+documento, representación efectiva y hash, texto y contexto, localizador,
+página si existe, procedencias (también si están truncadas), recuperación y
+decisión de selección. El renderer contabiliza sus etiquetas y separadores con
+el estimador aproximado `utf8-bytes-div-4-v1`; RAG-006 debe verificar el
+tokenizer real del modelo generativo.
 
 ```sh
 public-grants rag search --directory corpus --retriever hybrid \
@@ -254,6 +257,31 @@ Las decisiones, exclusiones, citas resolubles y limitaciones quedan en el
 bundle. La descripción de alcance y el estado de validación experimental se
 documentan en [RAG-005](docs/development/rag-005.md) y
 [`reports/rag-005/`](reports/rag-005/REPORT.md).
+
+Ejemplo mínimo para una futura interfaz Python; el extractor recibe el bundle
+y el texto renderizado, sin acceso a SQLite ni a los recuperadores:
+
+```python
+from public_grants.rag import (
+    EvidenceRenderer, EvidenceSelectionConfig, EvidenceSelector,
+    HybridRetriever, RetrievalQuery, RetrievalScope, RAGIndex,
+)
+
+scope = RetrievalScope(calls=(('bdns', '945390'),))
+result = HybridRetriever(lexical, vector).retrieve(
+    RetrievalQuery('beneficiarios e importe máximo', scope, top_k=30)
+)
+bundle = EvidenceSelector(config=EvidenceSelectionConfig(
+    max_evidence=12, token_budget=4000
+)).select(result, limitations=RAGIndex(directory).limitations_for_scope(scope))
+context = EvidenceRenderer().render(bundle)
+evidence_for_e001 = bundle.resolve_citation('E001')
+```
+
+El texto no es garantía de literalidad del PDF. El bundle es una instantánea
+histórica y cargarlo no lo valida contra el catálogo actual. El estado del
+hito, el comando de construcción y los pendientes experimentales están en la
+documentación [RAG-005](docs/development/rag-005.md).
 
 ## Clientes migrados
 
@@ -285,9 +313,9 @@ pendientes. Fechas ausentes o inválidas impiden emitir un plan `latest`.
 
 RAG-001 y RAG-002 proporcionan catálogo y chunks estructurales; RAG-003 añade
 recuperación léxica FTS5/BM25; RAG-004 añade embeddings locales y recuperación
-vectorial exacta. RAG-005 incorpora un primer prototipo de fusión RRF y
-EvidenceBundle; todavía no está cerrado ni habilita extracción con LLM. El
-reranking neuronal y la extracción semántica siguen fuera del alcance.
+vectorial exacta. RAG-005 cierra la infraestructura de recuperación y
+EvidenceBundle como entrada trazable para comenzar RAG-006. No ejecuta
+extracción LLM ni reranking neuronal.
 
 Referencias oficiales y evidencia: [contrato BDNS](docs/api/bdns/README.md),
 [contrato SEDIA](docs/api/eu/README.md), [políticas HTTP](docs/api/CONSUMPTION.md).

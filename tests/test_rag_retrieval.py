@@ -167,6 +167,8 @@ def test_cli_builds_and_searches_lexical_index_as_json(tmp_path, capsys):
 def test_hit_and_representation_scope_use_effective_fallback_representation(tmp_path):
     index=_fixture_index(tmp_path)
     with index.connect() as db:
+        db.execute("UPDATE indexed_documents SET alternate_representations_json=? WHERE document_id='doc-a'",
+                   (json.dumps([{'kind':'markdown','path':'fallback.md','sha256':'c'*64}]),))
         db.execute("UPDATE chunks SET representation_type='markdown',representation_sha256=? WHERE chunk_id='chunk-a'",('c'*64,))
         db.execute("UPDATE chunk_builds SET representation_type='markdown',representation_sha256=? WHERE indexed_document_id='doc-a'",('c'*64,))
     lexical=LexicalIndex(tmp_path); lexical.sync()
@@ -202,6 +204,88 @@ def test_no_accidentally_shadowed_test_functions():
     names=[node.name for node in tree.body if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))
            and node.name.startswith('test_')]
     assert len(names)==len(set(names))
+
+
+def test_catalog_sync_invalidates_changed_or_missing_used_markdown_fallback(tmp_path):
+    import hashlib
+    from public_grants.rag import DocumentRelation, IndexedDocument, RepresentationArtifact
+    index = _fallback_corpus(tmp_path)
+    LexicalIndex(tmp_path).sync()
+    before = index.chunks_for_documents(['fallback-doc'])['fallback-doc']
+    old = index.list_documents()[0]
+    changed = '# Eligibility\nApplicants must be registered in a region.'
+    new_hash = hashlib.sha256(changed.encode()).hexdigest()
+    document = IndexedDocument(old['document_id'], old['source_content_id'],
+        old['source_content_sha256'], old['representation_id'], old['representation_sha256'],
+        old['representation_type'], old['path'], old['language'], old['processing_fingerprint'],
+        json.loads(old['metadata_json']), (RepresentationArtifact('markdown','derived/fallback.md',new_hash),))
+    raw_relation = index.relations_for_documents(['fallback-doc'])[0]
+    relation = DocumentRelation(raw_relation['relation_id'], raw_relation['indexed_document_id'],
+        raw_relation['source'], raw_relation['source_id'], raw_relation['capture_id'],
+        raw_relation['corpus_document_id'], raw_relation['document_occurrence_key'],
+        raw_relation['relation'], raw_relation['language'], json.loads(raw_relation['provenance_json']))
+    index.sync([document], [relation], [], config_version='rag-catalog-v2')
+    status = index.pipeline_status()
+    assert not status['occurrences_current'] and status['stale_alternative_documents'] == 1
+    with pytest.raises(RuntimeError, match='obsoletos'):
+        LexicalRetriever(tmp_path).retrieve(RetrievalQuery('registered'))
+    assert index.chunks_for_documents(['fallback-doc'])['fallback-doc'] == before
+    document_without_fallback = IndexedDocument(old['document_id'], old['source_content_id'],
+        old['source_content_sha256'], old['representation_id'], old['representation_sha256'],
+        old['representation_type'], old['path'], old['language'], old['processing_fingerprint'],
+        json.loads(old['metadata_json']), ())
+    index.sync([document_without_fallback], [relation], [], config_version='rag-catalog-v2')
+    assert index.pipeline_status()['stale_alternative_documents'] == 1
+
+
+def test_unused_markdown_alternative_change_does_not_invalidate_primary(tmp_path):
+    import hashlib
+    from public_grants.rag import (DocumentRelation, IndexedDocument,
+        RepresentationArtifact, RAGChunkService, RAGIndex)
+    primary = tmp_path/'primary.json'
+    primary.write_text('{"title":"eligible applicants"}', encoding='utf-8')
+    markdown = tmp_path/'alternate.md'; markdown.write_text('# Old', encoding='utf-8')
+    alt_hash = hashlib.sha256(markdown.read_bytes()).hexdigest()
+    doc = IndexedDocument('doc-primary','content','a'*64,'rep','b'*64,'normalized_json',
+        'primary.json',None,'processing',{},(RepresentationArtifact('markdown','alternate.md',alt_hash),))
+    rel = DocumentRelation('rel','doc-primary','bdns','CALL','capture',1,'occ','notice',None,{})
+    index=RAGIndex(tmp_path); index.sync([doc],[rel],[],config_version='rag-catalog-v2')
+    RAGChunkService(tmp_path).build()
+    markdown.write_text('# Changed but unused',encoding='utf-8')
+    doc2=IndexedDocument('doc-primary','content','a'*64,'rep','b'*64,'normalized_json',
+        'primary.json',None,'processing',{},(RepresentationArtifact('markdown','alternate.md',
+        hashlib.sha256(markdown.read_bytes()).hexdigest()),))
+    index.sync([doc2],[rel],[],config_version='rag-catalog-v2')
+    assert index.pipeline_status()['stale_alternative_documents'] == 0
+
+
+def test_recovered_primary_representation_replaces_previously_used_markdown(tmp_path):
+    import hashlib
+    docling_core = pytest.importorskip('docling_core')
+    from docling_core.types.doc import DoclingDocument, DocItemLabel
+    from public_grants.rag import (DocumentRelation, IndexedDocument,
+        RepresentationArtifact, RAGChunkService, RAGIndex)
+    model = DoclingDocument(name='primary-recovered')
+    model.add_text(label=DocItemLabel.PARAGRAPH, text='Texto principal recuperado.')
+    planned_primary = json.dumps(model.export_to_dict(),ensure_ascii=False)
+    primary_hash = hashlib.sha256(planned_primary.encode()).hexdigest()
+    markdown_text = '# Fallback\nTexto alternativo previo.'
+    (tmp_path/'fallback.md').write_text(markdown_text,encoding='utf-8')
+    doc = IndexedDocument('doc-recovery','content','a'*64,'rep',primary_hash,
+        'docling_json','primary.json',None,'processing',{},
+        (RepresentationArtifact('markdown','fallback.md',hashlib.sha256(markdown_text.encode()).hexdigest()),))
+    rel = DocumentRelation('rel','doc-recovery','bdns','CALL','capture',1,'occ','notice',None,{})
+    index = RAGIndex(tmp_path); index.sync([doc],[rel],[],config_version='rag-catalog-v2')
+    chunker = RAGChunkService(tmp_path)
+    initial = chunker.build()
+    assert initial['generated_documents'] == 1
+    assert index.chunks_for_documents(['doc-recovery'])['doc-recovery'][0].representation_type == 'markdown'
+    (tmp_path/'primary.json').write_text(planned_primary,encoding='utf-8')
+    refreshed = chunker.build()
+    assert refreshed['generated_documents'] == 1
+    chunks = index.chunks_for_documents(['doc-recovery'])['doc-recovery']
+    assert chunks[0].representation_type == 'docling_json'
+    assert chunks[0].representation_sha256 == primary_hash
 
 
 def _fallback_corpus(root):

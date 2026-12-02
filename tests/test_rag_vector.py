@@ -68,6 +68,9 @@ def test_profile_incremental_rebuild_and_other_profile_retention(tmp_path):
     service,provider,first=_build(tmp_path)
     second=service.build(batch_size=2)
     assert second['generated_embeddings']==0 and second['reused_embeddings']==3
+    second_manifest=json.loads(open(second['manifest_path'],encoding='utf-8').read())
+    assert second_manifest['embedding']['effective_tokens_sent_to_model'] == 0
+    assert second_manifest['embedding']['generated_input_tokens'] == 0
     assert provider.document_calls==2  # two batches in first run only
     other=DeterministicEmbeddingProvider(dimensions=4,model='fixture-other')
     other_service=EmbeddingBuildService(tmp_path,other)
@@ -106,6 +109,36 @@ def test_invalid_vectors_are_rejected_and_dimension_profiles_are_isolated(tmp_pa
     diagnostic=store.status(service.profile_id,service.rag)
     assert diagnostic['invalid_vectors']==1
     assert not diagnostic['synchronized'] and diagnostic['diagnostic_inconsistency']
+
+
+@pytest.mark.parametrize('defect', ['dimension','nonfinite','fingerprint','counters'])
+def test_exhaustive_embedding_diagnostics_cover_persisted_integrity_defects(tmp_path, defect):
+    service, _, _ = _build(tmp_path)
+    store = EmbeddingStore(tmp_path)
+    with store.connect() as db:
+        if defect == 'dimension':
+            db.execute("UPDATE chunk_embeddings SET dimensions=2 WHERE profile_id=? AND chunk_id='chunk-a'",
+                       (service.profile_id,))
+        elif defect == 'nonfinite':
+            blob = np.asarray([float('nan'),0,1],dtype='<f4').tobytes()
+            db.execute("UPDATE chunk_embeddings SET vector_blob=?,normalized=1 WHERE profile_id=? AND chunk_id='chunk-a'",
+                       (blob,service.profile_id))
+        elif defect == 'fingerprint':
+            db.execute("UPDATE chunk_embeddings SET input_fingerprint='stale' WHERE profile_id=? AND chunk_id='chunk-a'",
+                       (service.profile_id,))
+        else:
+            db.execute("UPDATE embedding_builds SET target_chunks=target_chunks+1 WHERE profile_id=?",
+                       (service.profile_id,))
+    status = store.status(service.profile_id, service.rag)
+    assert status['diagnostic_inconsistency'] and not status['synchronized']
+    if defect == 'fingerprint':
+        assert status['stale_input_fingerprints'] == 1
+    elif defect == 'nonfinite':
+        assert status['invalid_vectors'] == 1
+    elif defect == 'dimension':
+        assert status['valid_embedding_rows'] == 2
+    else:
+        assert status['counter_inconsistency']
 
 
 @pytest.mark.parametrize('bad_vector',[[0,0,0],[float('nan'),0,1]])
@@ -151,6 +184,18 @@ def test_embedding_input_and_manifest_are_stable_and_relation_changes_do_not_reg
     assert manifest['corpus']['chunk_set_fingerprint']
 
 
+def test_document_input_preparation_has_one_validated_policy():
+    from public_grants.rag import prepare_document_input
+    from public_grants.rag.embeddings import document_input_fingerprint
+    provider=DeterministicEmbeddingProvider(dimensions=3)
+    prepared=prepare_document_input('  texto   canónico ', ' contexto  estructural ', provider)
+    assert prepared.text == 'contexto estructural\n  texto   canónico '
+    assert prepared.input_fingerprint == document_input_fingerprint(
+        provider.describe().profile_id,'chunk-context-v1',prepared.text)
+    with pytest.raises(ValueError,match='Política'):
+        prepare_document_input('texto','',provider,input_policy='unknown')
+
+
 def test_sentence_transformer_adapter_windows_and_prefixes_without_real_model(monkeypatch):
     class Tokenizer:
         def encode(self,text,add_special_tokens=True):
@@ -176,6 +221,21 @@ def test_sentence_transformer_adapter_windows_and_prefixes_without_real_model(mo
     assert provider.token_count('one two',task='query')!=provider.token_count('one two',task='document')
 
 
+def test_sentence_transformer_rejects_mismatched_effective_hub_revision(monkeypatch):
+    class Tokenizer:
+        def encode(self,text,add_special_tokens=True): return [1,2]
+    class Model:
+        tokenizer=Tokenizer(); max_seq_length=16
+        def _first_module(self):
+            return types.SimpleNamespace(auto_model=types.SimpleNamespace(
+                config=types.SimpleNamespace(_commit_hash='a'*40)))
+        def get_sentence_embedding_dimension(self): return 3
+    monkeypatch.setitem(sys.modules,'sentence_transformers',
+        types.SimpleNamespace(SentenceTransformer=lambda *a,**k:Model()))
+    with pytest.raises(RuntimeError,match='no coincide'):
+        SentenceTransformerProvider('fake/model',revision='b'*40)
+
+
 def test_raw_match_rejected_and_partial_profile_needs_explicit_option(tmp_path):
     service,provider,_=_build(tmp_path,limit=1)
     assert service.profile_id
@@ -184,3 +244,18 @@ def test_raw_match_rejected_and_partial_profile_needs_explicit_option(tmp_path):
     with pytest.raises(ValueError,match='raw_match'):
         VectorRetriever(tmp_path,service.profile_id,provider,allow_partial=True).retrieve(
             RetrievalQuery('query',raw_match=True))
+    partial = VectorRetriever(tmp_path,service.profile_id,provider,allow_partial=True).retrieve(
+        RetrievalQuery('query'))
+    assert partial.warnings and partial.configuration['partial_allowed']
+
+
+def test_partial_vector_profile_is_rejected_when_catalog_occurrences_are_stale(tmp_path):
+    service, provider, _ = _build(tmp_path, limit=1)
+    index = service.rag
+    with index.connect() as db:
+        db.execute("INSERT INTO document_relations(relation_id,indexed_document_id,source,source_id,capture_id,corpus_document_id,document_occurrence_key,relation,language,provenance_json) VALUES ('late','doc-a','sedia','TOPIC-LATE','capture-late',9,'late','notice',NULL,'{}')")
+    status = EmbeddingStore(tmp_path).quick_status(service.profile_id, index)
+    assert not status['pipeline']['occurrences_current']
+    with pytest.raises(RuntimeError, match='Perfil incompleto'):
+        VectorRetriever(tmp_path, service.profile_id, provider, allow_partial=True).retrieve(
+            RetrievalQuery('query'))

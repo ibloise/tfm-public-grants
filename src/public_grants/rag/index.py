@@ -84,6 +84,7 @@ class RAGIndex:
                 representation_sha256 TEXT NOT NULL, chunking_version TEXT NOT NULL,
                 source_representation_type TEXT NOT NULL DEFAULT '',
                 source_representation_sha256 TEXT NOT NULL DEFAULT '',
+                primary_representation_available INTEGER NOT NULL DEFAULT 0,
                 relations_generation INTEGER NOT NULL DEFAULT 0,
                 build_status TEXT NOT NULL DEFAULT 'completed', error TEXT,
                 FOREIGN KEY(indexed_document_id) REFERENCES indexed_documents(document_id))''',
@@ -99,6 +100,15 @@ class RAGIndex:
         for statement in statements:
             db.execute(statement)
         db.execute("INSERT OR IGNORE INTO rag_meta(key,value) VALUES ('chunk_generation','0')")
+        db.execute("INSERT OR IGNORE INTO rag_meta(key,value) VALUES ('catalog_generation','0')")
+        for table, label in (('indexed_documents', 'documents'),
+                             ('catalog_limitations', 'limitations')):
+            for operation in ('INSERT', 'UPDATE', 'DELETE'):
+                db.execute(f'''CREATE TRIGGER IF NOT EXISTS rag_{label}_{operation.lower()}_generation
+                    AFTER {operation} ON {table} BEGIN
+                    UPDATE rag_meta SET value=CAST(value AS INTEGER)+1
+                    WHERE key='catalog_generation';
+                END''')
         for operation in ('INSERT', 'UPDATE', 'DELETE'):
             db.execute(f'''CREATE TRIGGER IF NOT EXISTS rag_chunks_{operation.lower()}_generation
                 AFTER {operation} ON chunks BEGIN
@@ -126,6 +136,7 @@ class RAGIndex:
             if name not in build_columns:
                 db.execute(f"ALTER TABLE chunk_builds ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
         build_additions = {
+            'primary_representation_available': 'INTEGER NOT NULL DEFAULT 0',
             'relations_generation': 'INTEGER NOT NULL DEFAULT 0',
             'occurrences_generation': 'INTEGER NOT NULL DEFAULT 0',
             'build_status': "TEXT NOT NULL DEFAULT 'completed'",
@@ -303,6 +314,8 @@ class RAGIndex:
             with self.connect() as connection:
                 return self.pipeline_status(db=connection, exhaustive=exhaustive)
         catalog = db.execute("SELECT value FROM rag_meta WHERE key='build_config_version'").fetchone()
+        catalog_generation = db.execute("SELECT value FROM rag_meta WHERE key='catalog_generation'").fetchone()
+        chunk_generation = db.execute("SELECT value FROM rag_meta WHERE key='chunk_generation'").fetchone()
         config = db.execute("SELECT value FROM rag_meta WHERE key='chunking_configuration_fingerprint'").fetchone()
         code = db.execute("SELECT value FROM rag_meta WHERE key='chunker_code_version'").fetchone()
         docs = db.execute('SELECT COUNT(*) FROM indexed_documents').fetchone()[0]
@@ -319,13 +332,35 @@ class RAGIndex:
                OR b.relations_generation<>COALESCE(s.generation,0)
                OR b.occurrences_generation<>COALESCE(os.generation,0)''',
             (config['value'] if config else '',)).fetchone()[0]
+        # Si se usó Markdown como fallback, vigilar su metadato catalogado. El
+        # catálogo verifica el hash al sincronizar; aquí no se rehace el hash
+        # de todos los archivos durante cada búsqueda.
+        stale_alternatives = 0
+        for row in db.execute('''SELECT d.representation_type AS catalog_type,
+                d.alternate_representations_json,b.representation_type AS used_type,
+                b.representation_sha256 AS used_sha
+            FROM indexed_documents d JOIN chunk_builds b
+              ON b.indexed_document_id=d.document_id
+            WHERE b.representation_type='markdown' AND d.representation_type<>'markdown' '''):
+            try:
+                alternatives = json.loads(row['alternate_representations_json'])
+            except (TypeError, ValueError):
+                alternatives = []
+            current = next((item for item in alternatives if isinstance(item, dict)
+                            and item.get('kind') == 'markdown'), None)
+            if not current or current.get('sha256') != row['used_sha']:
+                stale_alternatives += 1
+        pending += stale_alternatives
         failed = db.execute("SELECT COUNT(*) FROM chunk_builds WHERE build_status='failed'").fetchone()[0]
         not_processable = db.execute("SELECT COUNT(*) FROM chunk_builds WHERE build_status='not_processable'").fetchone()[0]
         result = {
             'catalog_built': bool(catalog), 'catalog_version': catalog['value'] if catalog else None,
+            'catalog_generation': int(catalog_generation['value']) if catalog_generation else 0,
+            'chunk_generation': int(chunk_generation['value']) if chunk_generation else 0,
             'document_count': docs, 'relation_count': relations,
             'chunked_documents': built, 'pending_documents': pending,
             'failed_documents': failed, 'not_processable_documents': not_processable,
+            'stale_alternative_documents': stale_alternatives,
             'chunking_configuration_fingerprint': config['value'] if config else None,
             'chunker_code_version': code['value'] if code else None,
             'occurrences_current': bool(catalog) and pending == 0 and docs == built,
@@ -426,19 +461,22 @@ class RAGIndex:
                                  item.token_estimate, item.context_text))
                     db.execute('''INSERT INTO chunk_builds(indexed_document_id,representation_type,
                         representation_sha256,chunking_version,source_representation_type,
-                        source_representation_sha256,relations_generation,build_status,error)
-                        VALUES (?,?,?,?,?,?,?,?,?)
+                        source_representation_sha256,primary_representation_available,
+                        relations_generation,build_status,error)
+                        VALUES (?,?,?,?,?,?,?,?,?,?)
                             ON CONFLICT(indexed_document_id) DO UPDATE SET
                             representation_type=excluded.representation_type,
                             representation_sha256=excluded.representation_sha256,
                             chunking_version=excluded.chunking_version,
                             source_representation_type=excluded.source_representation_type,
                             source_representation_sha256=excluded.source_representation_sha256,
+                            primary_representation_available=excluded.primary_representation_available,
                             relations_generation=excluded.relations_generation,
                             build_status=excluded.build_status,error=excluded.error''',
                         (document_id, result['representation_type'], result['representation_sha256'],
                          result['chunking_version'], result['source_representation_type'],
-                         result['source_representation_sha256'], 0,
+                         result['source_representation_sha256'],
+                         int(bool(result.get('source_primary_available', False))), 0,
                          'completed' if result.get('valid') else result.get('build_status','not_processable'),
                          result.get('error')))
                 chunk_ids = [row['chunk_id'] for row in db.execute(
@@ -494,3 +532,54 @@ class RAGIndex:
             occurrence_provenance.pop('_relation_id', None)
             row['provenance'] = {**relation_provenance, **occurrence_provenance} if row['occurrence_id'] else None
         return rows
+
+    def limitations_for_scope(self, scope, *, document_ids=None):
+        """Devuelve limitaciones de catálogo y chunking ligadas al ámbito."""
+        def predicates(alias, *, catalog=False):
+            clauses, params = [], []
+            if scope.sources:
+                clauses.append(f"{alias}.source IN ({','.join('?' for _ in scope.sources)})")
+                params.extend(scope.sources)
+            if scope.calls:
+                clauses.append('(' + ' OR '.join(f'({alias}.source=? AND {alias}.source_id=?)'
+                    for _ in scope.calls) + ')')
+                for source, source_id in scope.calls:
+                    params.extend((source, source_id))
+            if scope.capture_ids:
+                clauses.append(f"{alias}.capture_id IN ({','.join('?' for _ in scope.capture_ids)})")
+                params.extend(scope.capture_ids)
+            if not catalog and scope.document_ids:
+                clauses.append(f"{alias}.indexed_document_id IN ({','.join('?' for _ in scope.document_ids)})")
+                params.extend(scope.document_ids)
+            if not catalog and scope.corpus_document_ids:
+                clauses.append(f"{alias}.corpus_document_id IN ({','.join('?' for _ in scope.corpus_document_ids)})")
+                params.extend(scope.corpus_document_ids)
+            return clauses, params
+
+        output = []
+        with self.connect() as db:
+            clauses, params = predicates('catalog_limitations', catalog=True)
+            where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
+            for row in db.execute('SELECT code,source,source_id,capture_id,path,detail FROM catalog_limitations'
+                                  + where + ' ORDER BY limitation_id', params):
+                output.append({'stage': 'catalog', **dict(row)})
+            if document_ids is not None:
+                ids = tuple(dict.fromkeys(document_ids))
+                if not ids:
+                    return output
+                condition = f"d.document_id IN ({','.join('?' for _ in ids)})"
+                params = list(ids)
+            else:
+                clauses, params = predicates('r')
+                rel_where = (' AND ' + ' AND '.join(clauses)) if clauses else ''
+                if clauses:
+                    condition = f'''EXISTS (SELECT 1 FROM document_relations r
+                        WHERE r.indexed_document_id=d.document_id{rel_where})'''
+                else:
+                    condition = '1'
+            for row in db.execute(f'''SELECT DISTINCT l.code,l.path,l.detail,d.document_id
+                FROM chunk_limitations l JOIN indexed_documents d
+                  ON d.document_id=l.indexed_document_id
+                WHERE {condition} ORDER BY d.document_id,l.code,l.path''', params):
+                output.append({'stage': 'chunking', **dict(row)})
+        return output

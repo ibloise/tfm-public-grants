@@ -59,8 +59,24 @@ class EvidenceBundle:
         ids = [item.get('evidence_id') for item in evidence]
         if len(ids) != len(set(ids)) or any(not item for item in ids):
             raise ValueError('Identificadores de evidencia inválidos o duplicados')
-        if any(not item.get('chunk_ids') or not item.get('text') for item in evidence):
-            raise ValueError('Cada evidencia debe incluir chunks y texto')
+        required = {'evidence_id', 'chunk_ids', 'document_id', 'text', 'context_text',
+                    'representation_type', 'representation_sha256', 'text_origin',
+                    'locator', 'retrieval', 'selection_reason', 'occurrences',
+                    'document_references', 'occurrence_count', 'occurrences_truncated'}
+        for item in evidence:
+            if not required <= item.keys() or not item.get('chunk_ids') or not item.get('text'):
+                raise ValueError('Cada evidencia debe conservar identidad, texto, representación y selección')
+            if not item.get('document_id') or not item.get('representation_sha256'):
+                raise ValueError('Identidad documental o hash de representación ausente')
+            if item['occurrence_count'] < len(item['occurrences']):
+                raise ValueError('El contador de procedencias es menor que las conservadas')
+        identity = self.data.get('identity') or {}
+        if not identity.get('content_fingerprint'):
+            raise ValueError('Fingerprint de contenido ausente')
+        stable = {key: value for key, value in self.data.items() if key != 'identity'}
+        expected = _sha(_canonical(_without_runtime_fields(stable)))
+        if identity['content_fingerprint'] != expected:
+            raise ValueError('Fingerprint de contenido EvidenceBundle inválido')
         return self
 
     def to_dict(self):
@@ -129,7 +145,7 @@ class EvidenceSelector:
         self.renderer = EvidenceRenderer(self.estimator)
 
     def select(self, retrieval_result, *, purpose=None, limitations=(), corpus_generation=None,
-               catalog_generation='rag-catalog-v2', chunk_generation=None,
+               catalog_generation=None, chunk_generation=None,
                chunk_fingerprint=None, snapshots=()):
         selected = []
         decisions = []
@@ -158,7 +174,8 @@ class EvidenceSelector:
                 item['source_hits'].append(self._hit_summary(hit))
                 item['occurrences'] = self._merge_occurrences(item['occurrences'], hit.occurrences)
                 item['document_references'] = self._references(item['occurrences'])
-                item['occurrence_count'] = max(item['occurrence_count'], hit.occurrence_count)
+                item['occurrence_count'] = max(item['occurrence_count'], hit.occurrence_count,
+                                               len(item['occurrences']))
                 decisions.append({'chunk_id': hit.chunk_id, 'decision': 'duplicate_text',
                                   'consolidated_into': item['evidence_id'],
                                   'reason': 'Texto normalizado idéntico; procedencias conservadas'})
@@ -171,7 +188,7 @@ class EvidenceSelector:
                 decisions.append({'chunk_id': hit.chunk_id, 'decision': 'document_limit_reached',
                                   'reason': f"Se alcanzó el límite por documento {hit.document_id}"})
                 continue
-            if not hit.document_id or (hit.occurrence_count and not hit.occurrences):
+            if not hit.document_id or not hit.occurrences:
                 decisions.append({'chunk_id': hit.chunk_id, 'decision': 'invalid_provenance',
                                   'reason': 'No se pudo conservar una procedencia resoluble'})
                 continue
@@ -209,8 +226,11 @@ class EvidenceSelector:
             'schema_version': EvidenceBundle.SCHEMA_VERSION,
             'query': {'text': retrieval_result.original_query, 'scope': asdict(retrieval_result.scope),
                       'purpose': purpose},
-            'origin': {'catalog_generation': catalog_generation,
-                       'chunk_generation': chunk_generation if chunk_generation is not None else corpus_generation,
+            'origin': {'catalog_generation': (catalog_generation if catalog_generation is not None
+                           else retrieval_result.configuration.get('catalog_generation', 'unknown')),
+                       'chunk_generation': (chunk_generation if chunk_generation is not None else
+                           corpus_generation if corpus_generation is not None else
+                           retrieval_result.configuration.get('chunk_generation')),
                        'selected_snapshots': list(snapshots),
                        'chunk_fingerprint': chunk_fingerprint or _sha(_canonical([
                            (item['chunk_ids'], item['representation_sha256'], item['text_fingerprint'])
@@ -225,7 +245,8 @@ class EvidenceSelector:
                           'decisions': decisions},
             'evidence': selected,
             'limitations': list(limitations),
-            'empty_reason': self._empty_reason(candidates, decisions),
+            'empty_reason': self._empty_reason(candidates, decisions,
+                                               retrieval_result.configuration),
         }
         content = json.loads(_canonical(content))
         fingerprint = _sha(_canonical(_without_runtime_fields(content)))
@@ -250,7 +271,8 @@ class EvidenceSelector:
             'locator': hit.locator, 'page_start': hit.document_page_start,
             'page_end': hit.document_page_end,
             'document_references': self._references(occurrences),
-            'occurrences': occurrences, 'occurrence_count': hit.occurrence_count,
+            'occurrences': occurrences,
+            'occurrence_count': max(hit.occurrence_count, len(occurrences)),
             'occurrences_truncated': hit.occurrences_truncated,
             'retrieval': self._hit_summary(hit), 'source_hits': [self._hit_summary(hit)],
             'selection_reason': None, 'estimated_context_tokens': 0}
@@ -292,12 +314,19 @@ class EvidenceSelector:
                 'retrieval_details': hit.retrieval_details}
 
     @staticmethod
-    def _empty_reason(candidates, decisions):
+    def _empty_reason(candidates, decisions, configuration=None):
         if candidates:
-            if decisions and all(row['decision'] in {'budget_exceeded', 'invalid_provenance'} for row in decisions):
-                return 'candidates_excluded'
+            if decisions and all(row['decision'] == 'budget_exceeded' for row in decisions):
+                return 'budget_excluded'
+            if decisions and all(row['decision'] in {'budget_exceeded', 'invalid_provenance',
+                    'evidence_limit_reached', 'document_limit_reached'} for row in decisions):
+                return 'selection_excluded'
             return None
-        return 'no_candidates'
+        configuration = configuration or {}
+        eligible = configuration.get('eligible_candidates')
+        if eligible is None:
+            eligible = (configuration.get('vector') or {}).get('eligible_candidates')
+        return 'no_indexable_documents' if eligible == 0 else 'no_candidates'
 
 
 def _without_runtime_fields(value):

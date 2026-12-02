@@ -241,7 +241,8 @@ def main(argv=None):
                     if not profile:
                         parser.error(f'No existe el perfil de embeddings {args.profile}')
                     semantic=json.loads(profile['semantic_config_json'])
-                    provider=SentenceTransformerProvider(profile['model'],
+                    operational=json.loads(profile['operational_config_json'])
+                    provider=SentenceTransformerProvider(operational.get('model_location') or profile['model'],
                         revision=profile['effective_revision'], device=args.device,
                         batch_size=args.batch_size, allow_download=args.allow_download,
                         max_sequence_length=semantic.get('max_sequence_length'),
@@ -293,7 +294,8 @@ def main(argv=None):
                     if not profile:
                         parser.error(f'No existe el perfil de embeddings {args.profile}')
                     semantic=json.loads(profile['semantic_config_json'])
-                    provider=SentenceTransformerProvider(profile['model'],revision=profile['effective_revision'],
+                    operational=json.loads(profile['operational_config_json'])
+                    provider=SentenceTransformerProvider(operational.get('model_location') or profile['model'],revision=profile['effective_revision'],
                         device=args.device,batch_size=args.batch_size,allow_download=args.allow_download,
                         max_sequence_length=semantic.get('max_sequence_length'),
                         length_policy=semantic.get('length_policy','window_mean'),
@@ -314,11 +316,18 @@ def main(argv=None):
                     else:
                         retriever=vector
                 retrieved=retriever.retrieve(query)
+                rag_index=RAGIndex(args.directory)
+                limitations=rag_index.limitations_for_scope(
+                    scope, document_ids={hit.document_id for hit in retrieved.hits})
+                with rag_index.connect() as db:
+                    catalog_row=db.execute("SELECT value FROM rag_meta WHERE key='catalog_generation'").fetchone()
+                    chunk_row=db.execute("SELECT value FROM rag_meta WHERE key='chunk_generation'").fetchone()
                 selection=EvidenceSelectionConfig(max_evidence=args.max_evidence,
                                                    token_budget=args.token_budget)
                 bundle=EvidenceSelector(config=selection).select(retrieved,
-                    corpus_generation=retrieved.configuration.get('chunk_generation'),
-                    snapshots=args.capture_ids or ())
+                    catalog_generation=int(catalog_row['value']) if catalog_row else 0,
+                    chunk_generation=int(chunk_row['value']) if chunk_row else 0,
+                    snapshots=args.capture_ids or (), limitations=limitations)
                 if args.output:
                     bundle.save(args.output)
                 if args.render:

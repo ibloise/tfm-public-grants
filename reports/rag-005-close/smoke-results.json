@@ -1,0 +1,143 @@
+{
+  "status": "completed",
+  "copy": "/tmp/tfm-rag005-close-smoke-final4/corpus",
+  "counts": {
+    "indexed_documents": 33,
+    "document_relations": 1790,
+    "chunks": 11107,
+    "chunk_occurrences": 500409,
+    "catalog_limitations": 27,
+    "chunk_limitations": 582
+  },
+  "chunking": {
+    "selected_documents": 33,
+    "generated_documents": 33
+  },
+  "lexical_index_synchronized": true,
+  "embedding_profile": "emb-7aff0fa9db89929246d7704eff7672e88a8b2ffb9a355729b6b6e590bdcb1e11",
+  "stored_vectors": 11107,
+  "embedding_provider": "DeterministicEmbeddingProvider (plumbing smoke only)",
+  "queries": [
+    {
+      "id": "bdns-economic",
+      "source": "bdns",
+      "identifier": "945390",
+      "candidates": {
+        "bm25": 12,
+        "vector": 12,
+        "hybrid": 12
+      },
+      "selected_evidence": 8,
+      "estimated_tokens": 1073,
+      "token_budget": 1800,
+      "limitations": 4,
+      "citations_resolved": 8,
+      "representations": [
+        "docling_json",
+        "normalized_json"
+      ],
+      "roundtrip_validated": true
+    },
+    {
+      "id": "bdns-beneficiaries",
+      "source": "bdns",
+      "identifier": "945390",
+      "candidates": {
+        "bm25": 12,
+        "vector": 12,
+        "hybrid": 12
+      },
+      "selected_evidence": 8,
+      "estimated_tokens": 1104,
+      "token_budget": 1800,
+      "limitations": 6,
+      "citations_resolved": 8,
+      "representations": [
+        "docling_json",
+        "normalized_json"
+      ],
+      "roundtrip_validated": true
+    },
+    {
+      "id": "sedia-economic",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "candidates": {
+        "bm25": 12,
+        "vector": 12,
+        "hybrid": 12
+      },
+      "selected_evidence": 8,
+      "estimated_tokens": 1270,
+      "token_budget": 1800,
+      "limitations": 32,
+      "citations_resolved": 8,
+      "representations": [
+        "docling_json"
+      ],
+      "roundtrip_validated": true
+    },
+    {
+      "id": "sedia-eligibility",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "candidates": {
+        "bm25": 12,
+        "vector": 12,
+        "hybrid": 12
+      },
+      "selected_evidence": 8,
+      "estimated_tokens": 936,
+      "token_budget": 1800,
+      "limitations": 48,
+      "citations_resolved": 8,
+      "representations": [
+        "docling_json"
+      ],
+      "roundtrip_validated": true
+    },
+    {
+      "id": "sedia-exceptions",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "candidates": {
+        "bm25": 12,
+        "vector": 12,
+        "hybrid": 12
+      },
+      "selected_evidence": 8,
+      "estimated_tokens": 1435,
+      "token_budget": 1800,
+      "limitations": 51,
+      "citations_resolved": 8,
+      "representations": [
+        "docling_json"
+      ],
+      "roundtrip_validated": true
+    },
+    {
+      "id": "sedia-multiple",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "candidates": {
+        "bm25": 12,
+        "vector": 12,
+        "hybrid": 12
+      },
+      "selected_evidence": 8,
+      "estimated_tokens": 1140,
+      "token_budget": 1800,
+      "limitations": 39,
+      "citations_resolved": 8,
+      "representations": [
+        "docling_json"
+      ],
+      "roundtrip_validated": true
+    }
+  ],
+  "elapsed_seconds": 46.37,
+  "limitations": [
+    "No había una base de embeddings previa para reutilizar.",
+    "No se usó Sentence Transformers; los vectores deterministas no miden calidad semántica."
+  ]
+}

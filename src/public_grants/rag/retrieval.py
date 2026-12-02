@@ -153,6 +153,12 @@ class LexicalIndex:
                 content_fingerprint TEXT NOT NULL)''')
             db.execute('''CREATE TABLE IF NOT EXISTS lexical_meta(
                 key TEXT PRIMARY KEY, value TEXT NOT NULL)''')
+            db.execute("INSERT OR IGNORE INTO lexical_meta(key,value) VALUES ('index_generation','0')")
+            for operation in ('INSERT', 'UPDATE', 'DELETE'):
+                db.execute(f'''CREATE TRIGGER IF NOT EXISTS lexical_entries_{operation.lower()}_generation
+                    AFTER {operation} ON lexical_entries BEGIN
+                    UPDATE lexical_meta SET value=CAST(value AS INTEGER)+1
+                    WHERE key='index_generation'; END''')
             db.execute('''CREATE INDEX IF NOT EXISTS idx_chunk_occurrences_chunk_scope
                 ON chunk_occurrences(chunk_id,source,source_id,capture_id)''')
             db.execute("INSERT OR IGNORE INTO rag_meta(key,value) VALUES ('lexical_source_generation','0')")
@@ -423,6 +429,10 @@ class LexicalRetriever:
         bind.append(query.top_k)
         try:
             with self.index.connect() as db:
+                eligible_count = db.execute(f'''SELECT COUNT(DISTINCT c.chunk_id)
+                    FROM chunks c JOIN indexed_documents d ON d.document_id=c.indexed_document_id
+                    WHERE EXISTS (SELECT 1 FROM chunk_occurrences o WHERE o.chunk_id=c.chunk_id
+                    {(' AND ' + ' AND '.join(clauses)) if clauses else ''})''', params).fetchone()[0]
                 rows = [dict(row) for row in db.execute(sql, bind)]
                 occurrences = RetrievalServices.occurrences(db, rows, scope, query)
         except sqlite3.OperationalError as exc:
@@ -434,8 +444,11 @@ class LexicalRetriever:
         return RetrievalResult(query.text, match, scope, 'sqlite-fts5-bm25',
             {'version': self.lexical.config.version, 'fingerprint': self.lexical.config.fingerprint,
              'tokenizer': self.lexical.config.tokenizer,
+             'catalog_generation': status['pipeline']['catalog_generation'],
+             'chunk_generation': status['pipeline']['chunk_generation'],
              'bm25_weights': {'text': self.lexical.config.text_weight,
                               'context': self.lexical.config.context_weight},
+             'eligible_candidates': eligible_count,
              'statistics_scope': 'índice FTS completo; los filtros limitan candidatos, no estadísticas BM25'},
             hits, (time.perf_counter()-start)*1000)
 

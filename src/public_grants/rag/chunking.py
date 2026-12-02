@@ -703,6 +703,9 @@ class RAGChunkService:
                     and state.get('build_status', 'completed') == 'completed'
                     and state['source_representation_type'] == document['representation_type']
                     and state['source_representation_sha256'] == document['representation_sha256']
+                    and (state['representation_type'] == document['representation_type']
+                         or not primary_valid
+                         or state.get('primary_representation_available', False))
                     and used_representation_valid
                     and state['chunking_version'] == self.config.fingerprint):
                 chunks = self.index.chunks_for_documents([document_id]).get(document_id, [])
@@ -730,6 +733,7 @@ class RAGChunkService:
                         'chunking_version': self.config.fingerprint,
                         'source_representation_type': document['representation_type'],
                         'source_representation_sha256': document['representation_sha256'],
+                        'source_primary_available': primary_valid,
                         'limitations': limitations})
                 except Exception as exc:
                     item = self.reader._limitation('chunking_failed', document['path'],
@@ -742,6 +746,7 @@ class RAGChunkService:
                         'chunking_version':self.config.fingerprint,
                         'source_representation_type':document['representation_type'],
                         'source_representation_sha256':document['representation_sha256'],
+                        'source_primary_available':primary_valid,
                         'limitations':[item], 'error':f'{type(exc).__name__}: {exc}'})
             current_chunks = results[-1]['chunks']
             occurrences[document_id] = self._occurrences(current_chunks, by_document.get(document_id, []))

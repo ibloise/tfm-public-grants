@@ -1,0 +1,1343 @@
+{
+  "empty_reason": null,
+  "evidence": [
+    {
+      "block_type": "list",
+      "chunk_ids": [
+        "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84"
+      ],
+      "context_text": "-5 Cuantía total máxima de la convocatoria",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "corpus_reference": "1564955",
+          "file_name": "res_conv_fpao_v5_2026_encargo_cast_1.pdf",
+          "reference": null,
+          "relation": "convocatoria_documento",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 104,
+      "evidence_id": "E001",
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/5",
+        "source_refs": [
+          "#/texts/40"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "occurrence_id": "cd404a5729bde757622f75606eb372ca2f43c199954bc3001345f991a460c2ce",
+          "provenance": {
+            "chunk_locator": [
+              "#/texts/40"
+            ],
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            }
+          },
+          "relation": "convocatoria_documento",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": 3,
+      "page_start": 3,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 1,
+        "retrieval_details": {
+          "bm25_score": -15.842831634729531,
+          "cosine_similarity": 0.15922348201274872,
+          "lexical_rank": 4,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 4,
+              "rrf_contribution": 0.015625,
+              "score_order": "lower_is_better",
+              "source_score": -15.842831634729531,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 3,
+              "rrf_contribution": 0.015873015873015872,
+              "score_order": "higher_is_better",
+              "source_score": 0.15922348201274872,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.03149801587301587,
+          "vector_rank": 3
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.03149801587301587,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 1,
+          "retrieval_details": {
+            "bm25_score": -15.842831634729531,
+            "cosine_similarity": 0.15922348201274872,
+            "lexical_rank": 4,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 4,
+                "rrf_contribution": 0.015625,
+                "score_order": "lower_is_better",
+                "source_score": -15.842831634729531,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 3,
+                "rrf_contribution": 0.015873015873015872,
+                "score_order": "higher_is_better",
+                "source_score": 0.15922348201274872,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.03149801587301587,
+            "vector_rank": 3
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.03149801587301587,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros y está consignada en la aplicación presupuestaria IU1704 D/482002000/3330/0000 FPAO del presupuesto de la Dirección General del Diálogo Social vigente para el año 2026.",
+      "text_fingerprint": "490d251568722557cb53cf68ca7d83816fde294def24ec4988a45076c551fdf6",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "list",
+      "chunk_ids": [
+        "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da"
+      ],
+      "context_text": "-5 Cuantía total máxima de la convocatoria",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "corpus_reference": "1564955",
+          "file_name": "res_conv_fpao_v5_2026_encargo_cast_1.pdf",
+          "reference": null,
+          "relation": "convocatoria_documento",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 302,
+      "evidence_id": "E002",
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/7",
+        "source_refs": [
+          "#/texts/44",
+          "#/texts/45",
+          "#/texts/46",
+          "#/texts/47",
+          "#/texts/48",
+          "#/texts/49"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "occurrence_id": "6f0e18690611eb216c57460f37f768a2dc076ec7c25bb27b2eccbcdb45065f38",
+          "provenance": {
+            "chunk_locator": [
+              "#/texts/44",
+              "#/texts/45",
+              "#/texts/46",
+              "#/texts/47",
+              "#/texts/48",
+              "#/texts/49"
+            ],
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            }
+          },
+          "relation": "convocatoria_documento",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": 4,
+      "page_start": 4,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 2,
+        "retrieval_details": {
+          "bm25_score": -25.483800119916815,
+          "cosine_similarity": 0.11446104198694229,
+          "lexical_rank": 1,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 1,
+              "rrf_contribution": 0.01639344262295082,
+              "score_order": "lower_is_better",
+              "source_score": -25.483800119916815,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 10,
+              "rrf_contribution": 0.014285714285714285,
+              "score_order": "higher_is_better",
+              "source_score": 0.11446104198694229,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.030679156908665108,
+          "vector_rank": 10
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.030679156908665108,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 2,
+          "retrieval_details": {
+            "bm25_score": -25.483800119916815,
+            "cosine_similarity": 0.11446104198694229,
+            "lexical_rank": 1,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 1,
+                "rrf_contribution": 0.01639344262295082,
+                "score_order": "lower_is_better",
+                "source_score": -25.483800119916815,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 10,
+                "rrf_contribution": 0.014285714285714285,
+                "score_order": "higher_is_better",
+                "source_score": 0.11446104198694229,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.030679156908665108,
+            "vector_rank": 10
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.030679156908665108,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "estabilidad presupuestaria y sostenibilidad financiera.\n\n-6 El importe de la subvención\n\nEl importe de la subvención podrá ser de hasta un 100% del presupuesto de la actividad subvencionada.\n\nEn ningún caso el importe de la subvención podrá ser de tal cuantía que, aisladamente o en concurrencia con otras subvenciones, ayudas, ingresos o recursos, supere el coste de la actividad subvencionada.\n\nSe establecen los módulos económicos máximos en función de la actividad que deba desarrollarse, determinados por el anexo III de la Resolución de 20 de abril de 2026, de la Dirección General del Servicio Público de Empleo Estatal, por la que se aprueba la convocatoria para la concesión de subvenciones destinadas a la financiación de planes de formación de ámbito estatal, dirigidos a la capacitación para el desarrollo de las funciones relacionadas con el diálogo social y la negociación colectiva del Servicio Público de Empleo Estatal, y que se indican a continuación:\n\n-7 Documentación que debe adjuntarse a la solicitud",
+      "text_fingerprint": "9285289e71c6a691d1716a793a309d9b0f0fc6bd32f9bafc1f60bc715c349671",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "list",
+      "chunk_ids": [
+        "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258"
+      ],
+      "context_text": "-5 Cuantía total máxima de la convocatoria",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "corpus_reference": "1564955",
+          "file_name": "res_conv_fpao_v5_2026_encargo_cast_1.pdf",
+          "reference": null,
+          "relation": "convocatoria_documento",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 130,
+      "evidence_id": "E003",
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/6",
+        "source_refs": [
+          "#/texts/42"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "occurrence_id": "b7cba827c49bfc4e5a303a1fb3f60ae4a9ac872653b428f4dfddc86a953b1e0e",
+          "provenance": {
+            "chunk_locator": [
+              "#/texts/42"
+            ],
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            }
+          },
+          "relation": "convocatoria_documento",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": 4,
+      "page_start": 4,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 3,
+        "retrieval_details": {
+          "bm25_score": -24.45379519682041,
+          "cosine_similarity": 0.11103498190641403,
+          "lexical_rank": 2,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 2,
+              "rrf_contribution": 0.016129032258064516,
+              "score_order": "lower_is_better",
+              "source_score": -24.45379519682041,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 12,
+              "rrf_contribution": 0.013888888888888888,
+              "score_order": "higher_is_better",
+              "source_score": 0.11103498190641403,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.030017921146953404,
+          "vector_rank": 12
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.030017921146953404,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 3,
+          "retrieval_details": {
+            "bm25_score": -24.45379519682041,
+            "cosine_similarity": 0.11103498190641403,
+            "lexical_rank": 2,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 2,
+                "rrf_contribution": 0.016129032258064516,
+                "score_order": "lower_is_better",
+                "source_score": -24.45379519682041,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 12,
+                "rrf_contribution": 0.013888888888888888,
+                "score_order": "higher_is_better",
+                "source_score": 0.11103498190641403,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.030017921146953404,
+            "vector_rank": 12
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.030017921146953404,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "Se destina el 50% de los fondos disponibles a la financiación de los planes de formación presentados por las organizaciones empresariales y el 50% restante a las organizaciones sindicales. No se subvencionará por encima del coste del proyecto presentado y, como máximo, el importe de la subvención será el solicitado; en caso de que una de las partes no",
+      "text_fingerprint": "2a147aaeb7b2e7031d575ff9ec82a040d3faa968e0e7c65fb232762c87c9a01e",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "field",
+      "chunk_ids": [
+        "8de7e04c143f54bb7643b04e6142ea8acf58fe936020cba8edd07b84a011f795"
+      ],
+      "context_text": "",
+      "document_id": "bd21070a15948856d85fead0ea56a57d050164080b4517b20eb6fc0507a0b3e1",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": null,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": null,
+          "relation": "api_json_original",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 32,
+      "evidence_id": "E004",
+      "locator": {
+        "group_key": "instrumentos[0].descripcion",
+        "source_refs": [
+          "instrumentos[0].descripcion"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "8de7e04c143f54bb7643b04e6142ea8acf58fe936020cba8edd07b84a011f795",
+          "corpus_document_id": null,
+          "document_occurrence_key": "47653e19f50b9af30e0ae051d9998fe1db6e7448fcf547a28c70a16f23aba291",
+          "occurrence_id": "b74caac02f4da1c725ffc25c0ae5d8cc4ba500870e307c8c5281dabdd1e786d9",
+          "provenance": {
+            "chunk_locator": [
+              "instrumentos[0].descripcion"
+            ],
+            "processing_manifest": "derived/calls/bdns/945390/20261129T142156042109+0000/manifest.json",
+            "representation_path": "derived/calls/bdns/945390/20261129T142156042109+0000/normalized.json"
+          },
+          "relation": "api_json_original",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": null,
+      "page_start": null,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "94a44ae9a2b4203f3dc91d28536811486568dc84403f3b02073b915bc56fdda0",
+      "representation_type": "normalized_json",
+      "retrieval": {
+        "rank": 4,
+        "retrieval_details": {
+          "bm25_score": -8.235570546879565,
+          "cosine_similarity": 0.16903086006641388,
+          "lexical_rank": 15,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 15,
+              "rrf_contribution": 0.013333333333333334,
+              "score_order": "lower_is_better",
+              "source_score": -8.235570546879565,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 1,
+              "rrf_contribution": 0.01639344262295082,
+              "score_order": "higher_is_better",
+              "source_score": 0.16903086006641388,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.029726775956284153,
+          "vector_rank": 1
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.029726775956284153,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 4,
+          "retrieval_details": {
+            "bm25_score": -8.235570546879565,
+            "cosine_similarity": 0.16903086006641388,
+            "lexical_rank": 15,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 15,
+                "rrf_contribution": 0.013333333333333334,
+                "score_order": "lower_is_better",
+                "source_score": -8.235570546879565,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 1,
+                "rrf_contribution": 0.01639344262295082,
+                "score_order": "higher_is_better",
+                "source_score": 0.16903086006641388,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.029726775956284153,
+            "vector_rank": 1
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.029726775956284153,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "instrumentos.descripcion: SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+      "text_fingerprint": "54fd0f8862d9ee963c45aecb830eaa0122d121ff1a3f3b1057f627496d3de1d5",
+      "text_origin": "normalized_api_text"
+    },
+    {
+      "block_type": "list",
+      "chunk_ids": [
+        "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102"
+      ],
+      "context_text": "-5 Cuantía total máxima de la convocatoria",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "corpus_reference": "1564955",
+          "file_name": "res_conv_fpao_v5_2026_encargo_cast_1.pdf",
+          "reference": null,
+          "relation": "convocatoria_documento",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 165,
+      "evidence_id": "E005",
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/8",
+        "source_refs": [
+          "#/texts/51",
+          "#/texts/52",
+          "#/texts/53"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "occurrence_id": "0be112c107d479db9433ce1d8313f7eface9c6e9f3e607a5e25f9b424586ba66",
+          "provenance": {
+            "chunk_locator": [
+              "#/texts/51",
+              "#/texts/52",
+              "#/texts/53"
+            ],
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            }
+          },
+          "relation": "convocatoria_documento",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": 4,
+      "page_start": 4,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 5,
+        "retrieval_details": {
+          "bm25_score": -15.67174602952651,
+          "cosine_similarity": 0.11158566921949387,
+          "lexical_rank": 5,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 5,
+              "rrf_contribution": 0.015384615384615385,
+              "score_order": "lower_is_better",
+              "source_score": -15.67174602952651,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 11,
+              "rrf_contribution": 0.014084507042253521,
+              "score_order": "higher_is_better",
+              "source_score": 0.11158566921949387,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.02946912242686891,
+          "vector_rank": 11
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.02946912242686891,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 5,
+          "retrieval_details": {
+            "bm25_score": -15.67174602952651,
+            "cosine_similarity": 0.11158566921949387,
+            "lexical_rank": 5,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 5,
+                "rrf_contribution": 0.015384615384615385,
+                "score_order": "lower_is_better",
+                "source_score": -15.67174602952651,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 11,
+                "rrf_contribution": 0.014084507042253521,
+                "score_order": "higher_is_better",
+                "source_score": 0.11158566921949387,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.02946912242686891,
+            "vector_rank": 11
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.02946912242686891,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "Proyecto del plan de formación, en el que se detallen todas las acciones que se deben desarrollar.\n\nPresupuesto completo y detallado del proyecto presentado en el que figuren todos los gastos y los ingresos previstos, la cuantía de la ayuda que se solicita y el detalle de las fuentes de financiación. En el supuesto de que la actividad subvencionada consista en diversas actuaciones, el presupuesto se debe desglosar por actuaciones y por conceptos de gasto.\n\n-8 Reformulación de la solicitud",
+      "text_fingerprint": "6e3d9b00d5e11de69147c1f988076cf7c144f4d6c1fbacc752802ac88e4b60c5",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "paragraph",
+      "chunk_ids": [
+        "a539b63ff5efafb4046b7bd0dd062200dc0b34e4888e44b85da4da329d8c4d24"
+      ],
+      "context_text": "-2 Procedimiento de concesión de la subvención",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "corpus_reference": "1564955",
+          "file_name": "res_conv_fpao_v5_2026_encargo_cast_1.pdf",
+          "reference": null,
+          "relation": "convocatoria_documento",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 63,
+      "evidence_id": "E006",
+      "locator": {
+        "group_key": "('-2 Procedimiento de concesión de la subvención',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/32"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "a539b63ff5efafb4046b7bd0dd062200dc0b34e4888e44b85da4da329d8c4d24",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "occurrence_id": "1928cc4c3760c9ea8cf879589a8c691d19c055739b81f0905bfb265fe73cbfe3",
+          "provenance": {
+            "chunk_locator": [
+              "#/texts/32"
+            ],
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            }
+          },
+          "relation": "convocatoria_documento",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": 3,
+      "page_start": 3,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 6,
+        "retrieval_details": {
+          "bm25_score": -8.540162229960183,
+          "cosine_similarity": 0.13968606293201447,
+          "lexical_rank": 13,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 13,
+              "rrf_contribution": 0.0136986301369863,
+              "score_order": "lower_is_better",
+              "source_score": -8.540162229960183,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 6,
+              "rrf_contribution": 0.015151515151515152,
+              "score_order": "higher_is_better",
+              "source_score": 0.13968606293201447,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.028850145288501453,
+          "vector_rank": 6
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.028850145288501453,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 6,
+          "retrieval_details": {
+            "bm25_score": -8.540162229960183,
+            "cosine_similarity": 0.13968606293201447,
+            "lexical_rank": 13,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 13,
+                "rrf_contribution": 0.0136986301369863,
+                "score_order": "lower_is_better",
+                "source_score": -8.540162229960183,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 6,
+                "rrf_contribution": 0.015151515151515152,
+                "score_order": "higher_is_better",
+                "source_score": 0.13968606293201447,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.028850145288501453,
+            "vector_rank": 6
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.028850145288501453,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "La concesión de la subvención se efectúa en régimen de concurrencia competitiva.",
+      "text_fingerprint": "bc74e731824ed82c3fb00d28d8506485f1a0face325938958e1b8ffd3e9e986f",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "paragraph",
+      "chunk_ids": [
+        "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04"
+      ],
+      "context_text": "-5 Cuantía total máxima de la convocatoria",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "corpus_reference": "1564955",
+          "file_name": "res_conv_fpao_v5_2026_encargo_cast_1.pdf",
+          "reference": null,
+          "relation": "convocatoria_documento",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 156,
+      "evidence_id": "E007",
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/102"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "occurrence_id": "db193577d27eda7561deaa1cfcf87aeed61008318f0b867246f41b1b58053da0",
+          "provenance": {
+            "chunk_locator": [
+              "#/texts/102"
+            ],
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            }
+          },
+          "relation": "convocatoria_documento",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": 8,
+      "page_start": 8,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 7,
+        "retrieval_details": {
+          "bm25_score": -8.777330787075385,
+          "cosine_similarity": 0.13522467017173767,
+          "lexical_rank": 12,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 12,
+              "rrf_contribution": 0.013888888888888888,
+              "score_order": "lower_is_better",
+              "source_score": -8.777330787075385,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 7,
+              "rrf_contribution": 0.014925373134328358,
+              "score_order": "higher_is_better",
+              "source_score": 0.13522467017173767,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.028814262023217248,
+          "vector_rank": 7
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.028814262023217248,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 7,
+          "retrieval_details": {
+            "bm25_score": -8.777330787075385,
+            "cosine_similarity": 0.13522467017173767,
+            "lexical_rank": 12,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 12,
+                "rrf_contribution": 0.013888888888888888,
+                "score_order": "lower_is_better",
+                "source_score": -8.777330787075385,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 7,
+                "rrf_contribution": 0.014925373134328358,
+                "score_order": "higher_is_better",
+                "source_score": 0.13522467017173767,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.028814262023217248,
+            "vector_rank": 7
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.028814262023217248,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "otorgada, para el que no se exigen garantías, conforme al artículo 42.1 del Real decreto 887/2006, y para el que se requiere la programación de actividades y su inicio. 16.4 La tramitación del documento de obligación del 40% restante se iniciará en cuanto esté justificada correctamente la subvención y cuando se haya cumplido su finalidad a juicio del órgano gestor, y también conforme a lo establecido en las bases y en la normativa aplicables.",
+      "text_fingerprint": "1eec4ff5f61f709a619e9af4b0ab5d8079f4d30c69ab8476db83c2394373e6df",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "paragraph",
+      "chunk_ids": [
+        "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7"
+      ],
+      "context_text": "-5 Cuantía total máxima de la convocatoria",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "document_references": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "corpus_reference": "1564955",
+          "file_name": "res_conv_fpao_v5_2026_encargo_cast_1.pdf",
+          "reference": null,
+          "relation": "convocatoria_documento",
+          "source": "bdns",
+          "source_id": "945390",
+          "url": null
+        }
+      ],
+      "estimated_context_tokens": 121,
+      "evidence_id": "E008",
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/54"
+        ]
+      },
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "capture_id": "20261129T142156042109+0000",
+          "chunk_id": "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "occurrence_id": "e074ef38ad9947cba366fd70f2d67e5ec3ffe43c3601aff852cc80f9eada82e1",
+          "provenance": {
+            "chunk_locator": [
+              "#/texts/54"
+            ],
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            }
+          },
+          "relation": "convocatoria_documento",
+          "result_page": null,
+          "result_position": null,
+          "source": "bdns",
+          "source_id": "945390",
+          "source_path": null,
+          "url": null,
+          "variant_language": null,
+          "variant_reference": null
+        }
+      ],
+      "occurrences_truncated": false,
+      "page_end": 4,
+      "page_start": 4,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 8,
+        "retrieval_details": {
+          "bm25_score": -11.939402947801993,
+          "cosine_similarity": 0.10320314764976501,
+          "lexical_rank": 7,
+          "rrf_contributions": {
+            "lexical": {
+              "rank": 7,
+              "rrf_contribution": 0.014925373134328358,
+              "score_order": "lower_is_better",
+              "source_score": -11.939402947801993,
+              "weight": 1.0
+            },
+            "vector": {
+              "rank": 13,
+              "rrf_contribution": 0.0136986301369863,
+              "score_order": "higher_is_better",
+              "source_score": 0.10320314764976501,
+              "weight": 1.0
+            }
+          },
+          "rrf_score": 0.02862400327131466,
+          "vector_rank": 13
+        },
+        "retriever": "weighted-rrf-v1",
+        "score": 0.02862400327131466,
+        "score_order": "higher_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 8,
+          "retrieval_details": {
+            "bm25_score": -11.939402947801993,
+            "cosine_similarity": 0.10320314764976501,
+            "lexical_rank": 7,
+            "rrf_contributions": {
+              "lexical": {
+                "rank": 7,
+                "rrf_contribution": 0.014925373134328358,
+                "score_order": "lower_is_better",
+                "source_score": -11.939402947801993,
+                "weight": 1.0
+              },
+              "vector": {
+                "rank": 13,
+                "rrf_contribution": 0.0136986301369863,
+                "score_order": "higher_is_better",
+                "source_score": 0.10320314764976501,
+                "weight": 1.0
+              }
+            },
+            "rrf_score": 0.02862400327131466,
+            "vector_rank": 13
+          },
+          "retriever": "weighted-rrf-v1",
+          "score": 0.02862400327131466,
+          "score_order": "higher_is_better"
+        }
+      ],
+      "text": "Dado que el objeto de la subvención consiste en la financiación de actividades que debe ejercer la persona solicitante, se podrá reformular la solicitud para ajustar los compromisos y las condiciones a la subvención otorgable, de acuerdo con lo establecido en la base 19 de la Orden EMT/221/2026, de 8 de noviembre.",
+      "text_fingerprint": "f1bf9161ec8f2fa640dc331c67f72d901dca276243bab926ab1eff5b557ce2bb",
+      "text_origin": "docling_processed_text"
+    }
+  ],
+  "limitations": [
+    {
+      "capture_id": "20261129T142156042109+0000",
+      "code": "document_representation_missing",
+      "detail": "No existe Docling utilizable para document_id=13.",
+      "path": null,
+      "source": "bdns",
+      "source_id": "945390",
+      "stage": "catalog"
+    },
+    {
+      "capture_id": "20261129T142156042109+0000",
+      "code": "representation_missing",
+      "detail": "Falta la representación primaria docling_json.",
+      "path": null,
+      "source": "bdns",
+      "source_id": "945390",
+      "stage": "catalog"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "path": "#/tables/0",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "path": "#/tables/0",
+      "stage": "chunking"
+    }
+  ],
+  "origin": {
+    "catalog_generation": 60,
+    "chunk_fingerprint": "45ffbfced56cfcc349820fd96944d80a14497b28d9939cddc57c43f92acb204a",
+    "chunk_generation": 11107,
+    "selected_snapshots": [
+      "20261129T142156042109+0000"
+    ]
+  },
+  "query": {
+    "purpose": null,
+    "scope": {
+      "block_types": [],
+      "calls": [
+        [
+          "bdns",
+          "945390"
+        ]
+      ],
+      "capture_ids": [],
+      "corpus_document_ids": [],
+      "document_ids": [],
+      "document_languages": [],
+      "representation_types": [],
+      "sources": [],
+      "variant_languages": []
+    },
+    "text": "importe máximo cuantía subvención presupuesto"
+  },
+  "retrieval": {
+    "candidate_count": 12,
+    "configuration": {
+      "candidate_counts": {
+        "lexical": 30,
+        "vector": 30
+      },
+      "catalog_generation": 60,
+      "chunk_generation": 11107,
+      "error_policy": "fail",
+      "lexical": {
+        "bm25_weights": {
+          "context": 0.5,
+          "text": 1.0
+        },
+        "catalog_generation": 60,
+        "chunk_generation": 11107,
+        "eligible_candidates": 148,
+        "fingerprint": "4185f898d1a3cb0acfd6946cdec5c13b298893a12bbb184827b245c367346b77",
+        "statistics_scope": "índice FTS completo; los filtros limitan candidatos, no estadísticas BM25",
+        "tokenizer": "unicode61 remove_diacritics 2",
+        "version": "fts5-unicode61-v1"
+      },
+      "lexical_top_k": 30,
+      "lexical_weight": 1.0,
+      "profile_id": "emb-7aff0fa9db89929246d7704eff7672e88a8b2ffb9a355729b6b6e590bdcb1e11",
+      "rrf_k": 60,
+      "state_fingerprint": "b6a2b069748a7a6d7f4aee8b3c6421132ecb85cc361c9061ad275de338d06302",
+      "timings_ms": {
+        "fusion_and_hydration": 1.8025090002993238,
+        "lexical": 13.23812700002236,
+        "vector": 49.519255999712186
+      },
+      "top_k": 10,
+      "vector": {
+        "catalog_generation": 60,
+        "chunk_generation": 11107,
+        "dimensions": 384,
+        "effective_revision": "fixture-v1",
+        "eligible_candidates": 148,
+        "model": "rag005-close-smoke-v1",
+        "normalization": "cosine; persisted float32 L2-normalized",
+        "partial_allowed": false,
+        "profile_coverage": 11107,
+        "profile_fingerprint": "7aff0fa9db89929246d7704eff7672e88a8b2ffb9a355729b6b6e590bdcb1e11",
+        "profile_id": "emb-7aff0fa9db89929246d7704eff7672e88a8b2ffb9a355729b6b6e590bdcb1e11",
+        "profile_target": 11107,
+        "provider": "deterministic-test",
+        "requested_revision": "fixture-v1",
+        "score_order": "higher_is_better",
+        "similarity": "cosine",
+        "timings_ms": {
+          "query_embedding": 0.03858099989884067,
+          "similarity_and_rank": 0.18036900019069435,
+          "total": 49.519255999712186,
+          "vector_load_and_validate": 34.67461599984745
+        },
+        "vectors_considered": 148
+      },
+      "vector_top_k": 30,
+      "vector_weight": 1.0,
+      "version": "weighted-rrf-v1"
+    },
+    "retriever": "weighted-rrf-v1",
+    "warnings": []
+  },
+  "schema_version": "evidence-bundle-v1",
+  "selection": {
+    "configuration": {
+      "document_limit": null,
+      "duplicate_policy": "normalized-text-v1",
+      "max_evidence": 8,
+      "strategy": "ranked-budget-v1",
+      "token_budget": 1800,
+      "version": "evidence-selection-v1"
+    },
+    "decisions": [
+      {
+        "chunk_id": "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+        "decision": "selected",
+        "estimated_tokens": 104,
+        "evidence_id": "E001"
+      },
+      {
+        "chunk_id": "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+        "decision": "selected",
+        "estimated_tokens": 406,
+        "evidence_id": "E002"
+      },
+      {
+        "chunk_id": "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+        "decision": "selected",
+        "estimated_tokens": 536,
+        "evidence_id": "E003"
+      },
+      {
+        "chunk_id": "8de7e04c143f54bb7643b04e6142ea8acf58fe936020cba8edd07b84a011f795",
+        "decision": "selected",
+        "estimated_tokens": 568,
+        "evidence_id": "E004"
+      },
+      {
+        "chunk_id": "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+        "decision": "selected",
+        "estimated_tokens": 733,
+        "evidence_id": "E005"
+      },
+      {
+        "chunk_id": "a539b63ff5efafb4046b7bd0dd062200dc0b34e4888e44b85da4da329d8c4d24",
+        "decision": "selected",
+        "estimated_tokens": 796,
+        "evidence_id": "E006"
+      },
+      {
+        "chunk_id": "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+        "decision": "selected",
+        "estimated_tokens": 952,
+        "evidence_id": "E007"
+      },
+      {
+        "chunk_id": "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+        "decision": "selected",
+        "estimated_tokens": 1073,
+        "evidence_id": "E008"
+      },
+      {
+        "chunk_id": "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "0ac6aed39178c4add984e11497a6e378fa73928a8b9711774d3b5e749bc90677",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "5cc4d8ebbbe13e3005a91ea95c7b8e23aad091f55f70e33f8a1fe75adb074fcf",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "02cd6da9487554dcfab165289ddf1bdf779d1d3bf49725e7285e110e0f1e261a",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      }
+    ],
+    "estimated_tokens": 1073,
+    "selected_count": 8,
+    "strategy": "ranked-budget-v1",
+    "token_budget": 1800,
+    "token_estimator": "utf8-bytes-div-4-v1"
+  },
+  "identity": {
+    "bundle_id": "eb-5407d62725f44f7faa681092852a913e",
+    "content_fingerprint": "4c2252c5d28d1ed532af8e8155935e31ca95ce2505bfb78e2f263f085075e1f0",
+    "built_at": "2026-12-02T19:34:27.934039+00:00"
+  }
+}

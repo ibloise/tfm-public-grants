@@ -27,6 +27,8 @@ class EmbeddingModelInfo:
         value = asdict(self)
         value.pop('operational_configuration', None)
         value.pop('requested_revision', None)
+        if str(value.get('effective_revision') or '').startswith('local:'):
+            value['model'] = 'local-model-content'
         return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
                                          separators=(',', ':')).encode()).hexdigest()
 
@@ -150,7 +152,8 @@ class SentenceTransformerProvider:
             'dependency_versions': dependency_versions(),
         }
         self._operational_config = {'device': device, 'batch_size': batch_size,
-                                    'allow_download': allow_download}
+                                    'allow_download': allow_download,
+                                    'model_location': model}
 
     @staticmethod
     def _local_config_hash(path: Path) -> str:

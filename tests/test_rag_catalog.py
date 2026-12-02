@@ -141,9 +141,11 @@ def test_rag_index_creates_schema_and_typed_chunk_contracts(tmp_path):
                               'build_config_version': None, 'schema_version': 4,
                               'documents_chunked': 0, 'chunking_limitations': 0,
                               'pipeline': {'catalog_built': False, 'catalog_version': None,
+                                  'catalog_generation': 0, 'chunk_generation': 0,
                                   'document_count': 0, 'relation_count': 0, 'chunked_documents': 0,
                                   'pending_documents': 0, 'failed_documents': 0,
                                   'not_processable_documents': 0,
+                                  'stale_alternative_documents': 0,
                                   'chunking_configuration_fingerprint': None,
                                   'chunker_code_version': None, 'occurrences_current': False}}
     assert Chunk('c', 'd', 'text', 0, 'paragraph').position == 0

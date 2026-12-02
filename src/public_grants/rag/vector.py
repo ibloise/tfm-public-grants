@@ -66,6 +66,12 @@ class EmbeddingStore:
                 error TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(profile_id,chunk_id))''')
             db.execute('''CREATE TABLE IF NOT EXISTS embedding_meta(
                 key TEXT PRIMARY KEY,value TEXT NOT NULL)''')
+            db.execute("INSERT OR IGNORE INTO embedding_meta(key,value) VALUES ('embedding_generation','0')")
+            for operation in ('INSERT', 'UPDATE', 'DELETE'):
+                db.execute(f'''CREATE TRIGGER IF NOT EXISTS chunk_embeddings_{operation.lower()}_generation
+                    AFTER {operation} ON chunk_embeddings BEGIN
+                    UPDATE embedding_meta SET value=CAST(value AS INTEGER)+1
+                    WHERE key='embedding_generation'; END''')
             columns={r['name'] for r in db.execute('PRAGMA table_info(chunk_embeddings)')}
             if 'truncated' not in columns:
                 db.execute('ALTER TABLE chunk_embeddings ADD COLUMN truncated INTEGER NOT NULL DEFAULT 0')
@@ -123,6 +129,7 @@ class EmbeddingStore:
             build = db.execute('SELECT * FROM embedding_builds WHERE profile_id=?', (profile_id,)).fetchone()
             valid_rows = 0
             orphan_rows = 0
+            stored_rows = 0
             if profile:
                 db.execute('ATTACH DATABASE ? AS ragcheck', (str(rag_index.path),))
                 dimensions = int(profile['dimensions'])
@@ -135,6 +142,8 @@ class EmbeddingStore:
                     WHERE e.profile_id=? AND NOT EXISTS
                       (SELECT 1 FROM ragcheck.chunks c WHERE c.chunk_id=e.chunk_id)''',
                     (profile_id,)).fetchone()[0]
+                stored_rows = db.execute('SELECT COUNT(*) FROM chunk_embeddings WHERE profile_id=?',
+                                         (profile_id,)).fetchone()[0]
                 eligible = db.execute('''SELECT COUNT(*) FROM ragcheck.chunks''').fetchone()[0]
             else:
                 eligible = 0
@@ -142,6 +151,9 @@ class EmbeddingStore:
             and build['chunk_generation']==generation and build['target_chunks']==build['embedded_chunks']
             and build['error_count']==0 and pipeline['occurrences_current']
             and valid_rows == eligible and orphan_rows == 0)
+        counters_consistent = bool(build and build['target_chunks'] == eligible
+            and build['embedded_chunks'] == stored_rows - orphan_rows
+            and build['pending_chunks'] == max(0, build['target_chunks'] - build['embedded_chunks']))
         return {'profile_exists':bool(profile),'status':build['status'] if build else 'not_built',
             'synchronized':synchronized,'chunk_generation':generation,
             'indexed_generation':build['chunk_generation'] if build else None,
@@ -152,6 +164,8 @@ class EmbeddingStore:
             'pipeline':pipeline,'profile':dict(profile) if profile else None,
             'valid_embedding_rows':valid_rows,'eligible_chunks':eligible,
             'orphan_embeddings':orphan_rows,
+            'stored_embedding_rows':stored_rows,
+            'persisted_counters_consistent':counters_consistent,
             'coverage_complete':bool(profile and valid_rows == eligible and orphan_rows == 0)}
 
     def status(self, profile_id, rag_index: RAGIndex):
@@ -193,11 +207,14 @@ class EmbeddingStore:
                        'database_bytes':self.path.stat().st_size,
                        'invalid_vectors':invalid,'stale_input_fingerprints':stale_inputs,
                        'pending_current_chunks':max(0,target-count+orphan+stale_inputs+invalid)})
-        if invalid or stale_inputs or orphan or count - orphan != target:
+        if (invalid or stale_inputs or orphan or count - orphan != target
+                or not result.get('persisted_counters_consistent', False)):
             result['synchronized'] = False
             result['diagnostic_inconsistency'] = True
+            result['counter_inconsistency'] = not result.get('persisted_counters_consistent', False)
         else:
             result['diagnostic_inconsistency'] = False
+            result['counter_inconsistency'] = False
         return result
 
 
@@ -510,7 +527,10 @@ class VectorRetriever:
         if query.top_k<1: raise ValueError('top_k debe ser mayor que cero')
         started=time.perf_counter()
         status=self.store.quick_status(self.profile_id,self.rag)
-        if not status['synchronized'] and not (self.allow_partial and status['status'] in {'partial','failed'}):
+        partial_usable = (self.allow_partial and status['status'] in {'partial','failed'}
+                          and status.get('persisted_counters_consistent', False)
+                          and status.get('pipeline', {}).get('occurrences_current', False))
+        if not status['synchronized'] and not partial_usable:
             if status.get('profile_exists') and not status.get('coverage_complete', False):
                 raise RuntimeError(
                     'Perfil incompleto o Vector inválido; Cobertura vectorial inconsistente: '
@@ -600,6 +620,8 @@ class VectorRetriever:
             'score_order':'higher_is_better','eligible_candidates':eligible_count,
             'vectors_considered':len(candidates),'profile_coverage':status.get('embedded_chunks',0),
             'profile_target':status.get('target_chunks',0),'partial_allowed':self.allow_partial,
+            'catalog_generation':status.get('pipeline',{}).get('catalog_generation',0),
+            'chunk_generation':status.get('chunk_generation',0),
             'timings_ms':{'total':total,'query_embedding':query_ms,
                 'vector_load_and_validate':load_ms,'similarity_and_rank':score_ms}}
         warnings=() if status['synchronized'] else ('Perfil parcial; los candidatos ausentes no pudieron recuperarse.',)

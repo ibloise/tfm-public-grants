@@ -1,0 +1,82 @@
+[E001]
+Documento: res_conv_fpao_v5_2026_encargo_cast_1.pdf
+Localizador: página 3
+Tipo: list
+Contexto:
+-5 Cuantía total máxima de la convocatoria
+Evidencia:
+La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros y está consignada en la aplicación presupuestaria IU1704 D/482002000/3330/0000 FPAO del presupuesto de la Dirección General del Diálogo Social vigente para el año 2026.
+
+[E002]
+Documento: res_conv_fpao_v5_2026_encargo_cast_1.pdf
+Localizador: página 4
+Tipo: list
+Contexto:
+-5 Cuantía total máxima de la convocatoria
+Evidencia:
+estabilidad presupuestaria y sostenibilidad financiera.
+
+-6 El importe de la subvención
+
+El importe de la subvención podrá ser de hasta un 100% del presupuesto de la actividad subvencionada.
+
+En ningún caso el importe de la subvención podrá ser de tal cuantía que, aisladamente o en concurrencia con otras subvenciones, ayudas, ingresos o recursos, supere el coste de la actividad subvencionada.
+
+Se establecen los módulos económicos máximos en función de la actividad que deba desarrollarse, determinados por el anexo III de la Resolución de 20 de abril de 2026, de la Dirección General del Servicio Público de Empleo Estatal, por la que se aprueba la convocatoria para la concesión de subvenciones destinadas a la financiación de planes de formación de ámbito estatal, dirigidos a la capacitación para el desarrollo de las funciones relacionadas con el diálogo social y la negociación colectiva del Servicio Público de Empleo Estatal, y que se indican a continuación:
+
+-7 Documentación que debe adjuntarse a la solicitud
+
+[E003]
+Documento: res_conv_fpao_v5_2026_encargo_cast_1.pdf
+Localizador: página 4
+Tipo: list
+Contexto:
+-5 Cuantía total máxima de la convocatoria
+Evidencia:
+Se destina el 50% de los fondos disponibles a la financiación de los planes de formación presentados por las organizaciones empresariales y el 50% restante a las organizaciones sindicales. No se subvencionará por encima del coste del proyecto presentado y, como máximo, el importe de la subvención será el solicitado; en caso de que una de las partes no
+
+[E004]
+Documento: 945390
+Tipo: field
+Evidencia:
+instrumentos.descripcion: SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN
+
+[E005]
+Documento: res_conv_fpao_v5_2026_encargo_cast_1.pdf
+Localizador: página 4
+Tipo: list
+Contexto:
+-5 Cuantía total máxima de la convocatoria
+Evidencia:
+Proyecto del plan de formación, en el que se detallen todas las acciones que se deben desarrollar.
+
+Presupuesto completo y detallado del proyecto presentado en el que figuren todos los gastos y los ingresos previstos, la cuantía de la ayuda que se solicita y el detalle de las fuentes de financiación. En el supuesto de que la actividad subvencionada consista en diversas actuaciones, el presupuesto se debe desglosar por actuaciones y por conceptos de gasto.
+
+-8 Reformulación de la solicitud
+
+[E006]
+Documento: res_conv_fpao_v5_2026_encargo_cast_1.pdf
+Localizador: página 3
+Tipo: paragraph
+Contexto:
+-2 Procedimiento de concesión de la subvención
+Evidencia:
+La concesión de la subvención se efectúa en régimen de concurrencia competitiva.
+
+[E007]
+Documento: res_conv_fpao_v5_2026_encargo_cast_1.pdf
+Localizador: página 8
+Tipo: paragraph
+Contexto:
+-5 Cuantía total máxima de la convocatoria
+Evidencia:
+otorgada, para el que no se exigen garantías, conforme al artículo 42.1 del Real decreto 887/2006, y para el que se requiere la programación de actividades y su inicio. 16.4 La tramitación del documento de obligación del 40% restante se iniciará en cuanto esté justificada correctamente la subvención y cuando se haya cumplido su finalidad a juicio del órgano gestor, y también conforme a lo establecido en las bases y en la normativa aplicables.
+
+[E008]
+Documento: res_conv_fpao_v5_2026_encargo_cast_1.pdf
+Localizador: página 4
+Tipo: paragraph
+Contexto:
+-5 Cuantía total máxima de la convocatoria
+Evidencia:
+Dado que el objeto de la subvención consiste en la financiación de actividades que debe ejercer la persona solicitante, se podrá reformular la solicitud para ajustar los compromisos y las condiciones a la subvención otorgable, de acuerdo con lo establecido en la base 19 de la Orden EMT/221/2026, de 8 de noviembre.

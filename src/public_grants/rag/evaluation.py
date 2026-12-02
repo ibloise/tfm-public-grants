@@ -76,7 +76,8 @@ def evaluate_retrieval(rankings, annotations, *, ks=(5, 10, 20)):
             judged = [i for i, hit in enumerate(hits[:k]) if hit.chunk_id in judged_ids]
             relevant_judged = sum(matched_relevance[i] > 0 for i in judged)
             precision = relevant_judged / len(judged) if judged else None
-            coverage = len(judged) / k
+            returned = min(k, len(hits))
+            coverage = len(judged) / returned if returned else 0.0
             first = next((i + 1 for i, value in enumerate(matched_relevance[:k]) if value > 0), None)
             mrr = 1 / first if first else 0.0
             dcg = sum((2 ** value - 1) / math.log2(i + 2)
@@ -92,7 +93,7 @@ def evaluate_retrieval(rankings, annotations, *, ks=(5, 10, 20)):
                 'hit_rate': float(bool(found)), 'mrr': mrr, 'ndcg': ndcg,
                 'all_required_evidence_recovered': multi,
                 'known_evidence_units': len(units), 'judged_candidates': len(judged),
-                'returned_candidates': min(k, len(hits))}
+                'returned_candidates': returned}
             slot = aggregate[k]
             slot['queries'] += 1
             slot['recall_values'].append(recall); slot['hit_values'].append(float(bool(found)))

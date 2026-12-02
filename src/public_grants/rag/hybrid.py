@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
+import hashlib
+import json
 import time
 
 from .retrieval import (LexicalConfig, LexicalRetriever, RetrievalQuery,
@@ -103,7 +105,10 @@ class HybridRetriever:
              'lexical': lexical_result.configuration,
              'vector': vector_result.configuration,
              'candidate_counts': {'lexical': len(lexical_result.hits), 'vector': len(vector_result.hits)},
-             'chunk_generation': before,
+             'chunk_generation': before[0],
+             'catalog_generation': before[1],
+             'state_fingerprint': hashlib.sha256(json.dumps(before, sort_keys=True,
+                 default=str).encode()).hexdigest(),
              'timings_ms': {'lexical': lexical_result.elapsed_ms,
                             'vector': vector_result.elapsed_ms,
                             'fusion_and_hydration': max(0.0, (time.perf_counter()-started)*1000
@@ -113,5 +118,28 @@ class HybridRetriever:
 
     def _generation(self):
         with self.rag.connect() as db:
-            row = db.execute("SELECT value FROM rag_meta WHERE key='chunk_generation'").fetchone()
-            return int(row['value']) if row else 0
+            meta = {row['key']: row['value'] for row in db.execute(
+                "SELECT key,value FROM rag_meta WHERE key IN ('chunk_generation',"
+                "'catalog_generation','build_config_version','chunking_configuration_fingerprint','chunker_code_version')")}
+            relations = db.execute('SELECT COALESCE(SUM(generation),0) FROM document_relation_state').fetchone()[0]
+            occurrences = db.execute('SELECT COALESCE(SUM(generation),0) FROM document_occurrence_state').fetchone()[0]
+            relation_count = db.execute('SELECT COUNT(*) FROM document_relations').fetchone()[0]
+            lexical = {row['key']: row['value'] for row in db.execute(
+                "SELECT key,value FROM lexical_meta ORDER BY key")} if db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='lexical_meta'").fetchone() else {}
+            lexical_source = db.execute("SELECT value FROM rag_meta WHERE key='lexical_source_generation'").fetchone()
+        profile = self.vector.store.profile(self.vector.profile_id)
+        with self.vector.store.connect() as db:
+            build = db.execute('SELECT status,chunk_generation,target_chunks,embedded_chunks,pending_chunks,error_count '
+                               'FROM embedding_builds WHERE profile_id=?', (self.vector.profile_id,)).fetchone()
+            embedding_generation = db.execute(
+                "SELECT value FROM embedding_meta WHERE key='embedding_generation'").fetchone()
+        return (int(meta.get('chunk_generation', 0)), int(meta.get('catalog_generation', 0)),
+                meta.get('build_config_version'),
+                meta.get('chunking_configuration_fingerprint'), meta.get('chunker_code_version'),
+                relations, occurrences, relation_count,
+                lexical_source['value'] if lexical_source else None,
+                tuple(sorted(lexical.items())),
+                profile.get('profile_fingerprint') if profile else None,
+                tuple(build) if build else None,
+                int(embedding_generation['value']) if embedding_generation else 0)
