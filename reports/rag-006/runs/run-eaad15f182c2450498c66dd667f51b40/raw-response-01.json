@@ -1,0 +1,33 @@
+{
+  "response": "{\n  \"fields\": [\n    {\n      \"field\": \"max_grant\",\n      \"status\": \"extracted\",\n      \"value\": \"EUR 1 000 000\",\n      \"evidence_ids\": [\"E004\"],\n      \"error\": null\n    }\n  ]\n}",
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17"
+  },
+  "effective_parameters": {
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "seed": 42,
+    "num_predict": 512,
+    "num_ctx": 8192
+  },
+  "finish_reason": "stop",
+  "input_tokens": 3948,
+  "output_tokens": 77,
+  "load_ms": 11464.335309,
+  "prompt_eval_ms": 95236.412,
+  "generation_ms": 23448.525,
+  "total_ms": 130353.63252000025,
+  "warnings": [],
+  "error": null
+}

@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "invalid_monetary_value",
+      "field": "total_budget",
+      "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='EUR 1.817.944,00', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+    }
+  ],
+  "parsed": {
+    "fields": [
+      {
+        "field": "total_budget",
+        "status": "extracted",
+        "value": {
+          "amount": "EUR 1.817.944,00",
+          "currency": "EUR",
+          "unit": "euros",
+          "operator": null,
+          "scope": "convocatoria completa",
+          "approximate": false
+        },
+        "original_value": null,
+        "evidence_ids": [
+          "E003"
+        ],
+        "justification": "",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      },
+      {
+        "field": "max_grant",
+        "status": "not_found",
+        "value": null,
+        "original_value": null,
+        "evidence_ids": [],
+        "justification": "",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      }
+    ]
+  }
+}

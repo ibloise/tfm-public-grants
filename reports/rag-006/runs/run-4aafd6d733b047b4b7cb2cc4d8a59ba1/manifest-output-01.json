@@ -1,0 +1,8 @@
+{
+  "fields": [
+    "max_grant"
+  ],
+  "bundle_fingerprint": "a68eceef250d0dd0161c2d7b059aeabfb1da26af59aafde63fa03417553d4218",
+  "bundle_file": "evidence-bundle-01.json",
+  "prompt_sha256": "dca2c1a3bea826a1a300c397263c0ef4cd6b37ed2e3e1c0927a71818ebc52d6c"
+}

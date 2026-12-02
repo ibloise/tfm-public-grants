@@ -1,0 +1,34 @@
+{
+  "response": "{\n  \"fields\": [\n    {\n      \"field\": \"total_budget\",\n      \"status\": \"extracted\",\n      \"value\": {\"amount\": \"1817944.00\", \"currency\": \"EUR\", \"unit\": \"euros\", \"operator\": \"eq\", \"scope\": \"convocatoria_completa\", \"approximate\": false},\n      \"original_value\": \"La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros\",\n      \"evidence_ids\": [\"E003\"],\n      \"justification\": \"El documento E003 establece explícitamente la cuantía máxima total de la convocatoria en 1.817.944,00 euros.\",\n      \"warnings\": [],\n      \"alternatives\": [],\n      \"error\": null\n    }\n  ]\n}",
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17"
+  },
+  "effective_parameters": {
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "seed": 42,
+    "num_predict": 512,
+    "num_ctx": 8192,
+    "think": false
+  },
+  "finish_reason": "stop",
+  "input_tokens": 1352,
+  "output_tokens": 208,
+  "load_ms": 6346.038819,
+  "prompt_eval_ms": 31119.137,
+  "generation_ms": 83530.589,
+  "total_ms": 121161.23879100087,
+  "warnings": [],
+  "error": null
+}

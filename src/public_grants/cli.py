@@ -166,6 +166,41 @@ def main(argv=None):
     rag_embedding_status = rag_commands.add_parser('embedding-status', help='diagnostica un perfil vectorial')
     rag_embedding_status.add_argument('--directory', default='corpus')
     rag_embedding_status.add_argument('--profile', required=True)
+    extract = sub.add_parser('extract', help='extrae información estructurada desde evidencias RAG')
+    extract_commands = extract.add_subparsers(dest='extract_command', required=True)
+    fields_cmd = extract_commands.add_parser('fields', help='enumera los campos del catálogo')
+    fields_cmd.add_argument('--field')
+    inspect_run = extract_commands.add_parser('inspect', help='inspecciona una ejecución persistida')
+    inspect_run.add_argument('--run', required=True)
+    inspect_run.add_argument('--directory', default='corpus/rag/extraction-runs')
+    for command_name in ('run', 'from-evidence'):
+        run_cmd = extract_commands.add_parser(command_name, help='prepara o ejecuta una extracción')
+        if command_name == 'run':
+            run_cmd.add_argument('--directory', default='corpus')
+            run_cmd.add_argument('--source', choices=['bdns', 'sedia'], required=True)
+            run_cmd.add_argument('--id', required=True)
+            run_cmd.add_argument('--capture-id')
+            run_cmd.add_argument('--retriever', choices=['lexical', 'vector', 'hybrid'], default='hybrid')
+            run_cmd.add_argument('--profile')
+            run_cmd.add_argument('--device', default='cpu')
+        else:
+            run_cmd.add_argument('--input', required=True)
+        run_cmd.add_argument('--field', action='append')
+        run_cmd.add_argument('--group', choices=['financial', 'temporal', 'eligibility'])
+        run_cmd.add_argument('--strategy', choices=['fieldwise', 'grouped'], default='fieldwise')
+        run_cmd.add_argument('--provider', choices=['ollama', 'synthetic'], default='ollama')
+        run_cmd.add_argument('--model', default='qwen3.5:9b')
+        run_cmd.add_argument('--base-url', default='http://127.0.0.1:11434')
+        run_cmd.add_argument('--output-directory', default='corpus/rag/extraction-runs')
+        run_cmd.add_argument('--dry-run', action='store_true')
+        run_cmd.add_argument('--max-tokens', type=int, default=2048)
+        run_cmd.add_argument('--context-window', type=int, default=8192)
+        run_cmd.add_argument('--temperature', type=float, default=0.0)
+        run_cmd.add_argument('--seed', type=int, default=42)
+        run_cmd.add_argument('--num-gpu', type=int,
+                             help='opción Ollama: capas a GPU; por defecto Ollama decide, 0 fuerza CPU')
+        run_cmd.add_argument('--max-evidence', type=int, default=12)
+        run_cmd.add_argument('--evidence-token-budget', type=int, default=4000)
     args = parser.parse_args(argv)
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
@@ -179,6 +214,117 @@ def main(argv=None):
             args.source, args.identifiers, capture_id=args.capture_id)
         print(json.dumps(outcome, ensure_ascii=False, indent=2))
         return 0 if outcome['status'] == 'completed' else 1
+    if args.command == 'extract':
+        from .extraction import (ExtractionTask, build_prompt, group_fields, load_field_catalog,
+                                 run_from_evidence)
+        from .llm import OllamaProvider, SyntheticProvider
+        catalog = load_field_catalog()
+        if args.extract_command == 'fields':
+            selected = [catalog[args.field]] if args.field else catalog.values()
+            print(json.dumps({'schema_version': 'grant-field-catalog-v1',
+                              'fields': [item.model_dump() for item in selected]}, ensure_ascii=False, indent=2))
+            return 0
+        if args.extract_command == 'inspect':
+            try:
+                run_path = __import__('pathlib').Path(args.directory) / args.run
+                manifest = json.loads((run_path / 'manifest.json').read_text(encoding='utf-8'))
+                task = json.loads((run_path / 'task.json').read_text(encoding='utf-8'))
+                outputs = []
+                for path in sorted(run_path.glob('manifest-output-*.json')):
+                    item = json.loads(path.read_text(encoding='utf-8'))
+                    prefix = path.stem.rsplit('-', 1)[-1]
+                    item['validation'] = json.loads((run_path / f'validation-{prefix}.json').read_text(encoding='utf-8'))
+                    item['result'] = json.loads((run_path / f'result-{prefix}.json').read_text(encoding='utf-8'))
+                    outputs.append(item)
+                print(json.dumps({'manifest': manifest, 'task': task, 'outputs': outputs},
+                                 ensure_ascii=False, indent=2))
+                return 0
+            except (OSError, ValueError) as exc:
+                parser.error(f'No se puede inspeccionar la ejecución: {exc}')
+        try:
+            requested = list(args.field or [])
+            groups = {'financial': ['total_budget', 'topic_budget', 'min_grant', 'max_grant', 'expected_grants', 'funding_model'],
+                      'temporal': ['project_duration'],
+                      'eligibility': ['eligible_countries', 'eligible_entity_types', 'entity_size_requirements']}
+            if args.group:
+                requested.extend(item for item in groups[args.group] if item not in requested)
+            if not requested:
+                parser.error('indica --field o --group')
+            unknown = set(requested) - set(catalog)
+            if unknown:
+                parser.error(f'Campos desconocidos: {sorted(unknown)}')
+            if args.extract_command == 'from-evidence':
+                bundles = [EvidenceBundle.load(args.input)]
+                scope = bundles[0].data.get('query', {}).get('scope', {})
+                call = (scope.get('calls') or [[None, None]])[0]
+                source, call_id = call[0], call[1]
+                capture_id = (scope.get('capture_ids') or [None])[0]
+            else:
+                source, call_id, capture_id = args.source, args.id, args.capture_id
+                query_map = {name: catalog[name].queries for name in requested}
+                bundles = []
+                if args.retriever != 'lexical' and not args.profile:
+                    parser.error(f'--retriever {args.retriever} requiere --profile vigente')
+                scope = RetrievalScope(calls=((source, call_id),), capture_ids=(capture_id,) if capture_id else ())
+                # Cada unidad fieldwise recupera con su consulta propia; agrupado usa una consulta explícita
+                # de unión fijada por el catálogo, sin planificación generativa.
+                retrieval_groups = group_fields(requested) if args.strategy == 'grouped' else [[name] for name in requested]
+                for names in retrieval_groups:
+                    query_text = ' '.join(dict.fromkeys(q for name in names for q in catalog[name].queries))
+                    query = RetrievalQuery(query_text, scope, top_k=30)
+                    if args.retriever == 'lexical':
+                        retriever = LexicalRetriever(args.directory)
+                    else:
+                        store = EmbeddingStore(args.directory); profile = store.profile(args.profile)
+                        if not profile:
+                            parser.error(f'No existe el perfil {args.profile}')
+                        semantic = json.loads(profile['semantic_config_json']); operational = json.loads(profile['operational_config_json'])
+                        provider = SentenceTransformerProvider(operational.get('model_location') or profile['model'],
+                            revision=profile['effective_revision'], device=args.device, allow_download=False,
+                            max_sequence_length=semantic.get('max_sequence_length'),
+                            length_policy=semantic.get('length_policy', 'window_mean'),
+                            document_prefix=semantic.get('document_prefix', ''), query_prefix=semantic.get('query_prefix', ''),
+                            input_policy=semantic.get('input_policy', 'chunk-context-v1'))
+                        vector = VectorRetriever(args.directory, args.profile, provider)
+                        if args.retriever == 'vector':
+                            retriever = vector
+                        else:
+                            retriever = HybridRetriever(LexicalRetriever(args.directory), vector,
+                                config=HybridConfig(top_k=30, lexical_top_k=30, vector_top_k=30))
+                    retrieved = retriever.retrieve(query)
+                    rag_index = RAGIndex(args.directory)
+                    with rag_index.connect() as db:
+                        cat = db.execute("SELECT value FROM rag_meta WHERE key='catalog_generation'").fetchone()
+                        chunks = db.execute("SELECT value FROM rag_meta WHERE key='chunk_generation'").fetchone()
+                    limitations = rag_index.limitations_for_scope(scope,
+                        document_ids={hit.document_id for hit in retrieved.hits})
+                    bundles.append(EvidenceSelector(config=EvidenceSelectionConfig(max_evidence=args.max_evidence,
+                        token_budget=args.evidence_token_budget)).select(
+                        retrieved, catalog_generation=int(cat['value']) if cat else 0,
+                        chunk_generation=int(chunks['value']) if chunks else 0,
+                        snapshots=(capture_id,) if capture_id else (), limitations=limitations))
+            task = ExtractionTask(source=source, call_id=call_id, capture_id=capture_id, fields=requested,
+                strategy=args.strategy, retriever='prebuilt' if args.extract_command == 'from-evidence' else args.retriever,
+                queries=query_map if args.extract_command == 'run' else {}, model=args.model,
+                temperature=args.temperature, seed=args.seed, max_tokens=args.max_tokens,
+                context_window=args.context_window,
+                provider_options={**({'num_gpu': args.num_gpu} if args.num_gpu is not None else {}),
+                                  'think': False},
+                evidence_mode='prebuilt_snapshot' if args.extract_command == 'from-evidence' else 'retrieved',
+                bundle_fingerprints=[b.data['identity']['content_fingerprint'] for b in bundles])
+            if args.dry_run:
+                output = {'task': task.model_dump(mode='json'), 'bundles': [b.to_dict() for b in bundles],
+                          'prompts': [build_prompt([catalog[field_name] for field_name in group],
+                            bundles[min(i, len(bundles)-1)], strategy=args.strategy)
+                            for i, group in enumerate(group_fields(requested) if args.strategy == 'grouped' else [[name] for name in requested])],
+                          'model_requested': args.model, 'inference': 'not_executed'}
+                print(json.dumps(output, ensure_ascii=False, indent=2)); return 0
+            provider = OllamaProvider(args.base_url) if args.provider == 'ollama' else SyntheticProvider('{}')
+            result = run_from_evidence(task, bundles, provider,
+                persist_dir=args.output_directory)
+            print(json.dumps(result, ensure_ascii=False, indent=2)); return 0 if result['status'] == 'completed' else 1
+        except (ValueError, RuntimeError, OSError, KeyError) as exc:
+            parser.error(str(exc))
     if args.command == 'corpus':
         if args.corpus_command == 'reconcile':
             captures = []

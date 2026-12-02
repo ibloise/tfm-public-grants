@@ -1,0 +1,11 @@
+{
+  "fields": [
+    "total_budget",
+    "topic_budget",
+    "max_grant",
+    "expected_grants"
+  ],
+  "bundle_fingerprint": "a68eceef250d0dd0161c2d7b059aeabfb1da26af59aafde63fa03417553d4218",
+  "bundle_file": "evidence-bundle-01.json",
+  "prompt_sha256": "db1ec360f2f6a82d641e9e13d9febf50be0eedfadedbb618c18351ada0bcafa2"
+}

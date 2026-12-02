@@ -1,0 +1,19 @@
+{
+  "valid": true,
+  "errors": [],
+  "parsed": {
+    "fields": [
+      {
+        "field": "max_grant",
+        "status": "not_found",
+        "value": null,
+        "original_value": null,
+        "evidence_ids": [],
+        "justification": "Los documentos proporcionados (E001-E006) contienen tablas con 'Expected EU contribution per project' y textos sobre parámetros de subvención, pero no especifican un valor único explícito para el 'Límite de ayuda por proyecto o beneficiario' (max_grant) que cumpla con la semántica de campo requerida. Los valores en las tablas son contribuciones esperadas indicativas ('Around 5.50', '6.00') y no límites máximos definidos como tal para el campo solicitado.",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      }
+    ]
+  }
+}

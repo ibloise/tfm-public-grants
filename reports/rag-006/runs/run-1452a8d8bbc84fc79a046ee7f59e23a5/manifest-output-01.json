@@ -1,0 +1,8 @@
+{
+  "fields": [
+    "total_budget"
+  ],
+  "bundle_fingerprint": "a68eceef250d0dd0161c2d7b059aeabfb1da26af59aafde63fa03417553d4218",
+  "bundle_file": "evidence-bundle-01.json",
+  "prompt_sha256": "ff8182a505aea97b2c426acbd836a4c7fd4af3f81caa1396123041e93fb84677"
+}

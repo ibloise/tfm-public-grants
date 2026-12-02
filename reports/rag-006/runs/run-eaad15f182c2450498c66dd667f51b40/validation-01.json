@@ -1,0 +1,27 @@
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "invalid_monetary_value",
+      "field": "max_grant",
+      "message": "1 validation error for MonetaryAmount\n  Input should be a valid dictionary or instance of MonetaryAmount [type=model_type, input_value='EUR 1 000 000', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type"
+    }
+  ],
+  "parsed": {
+    "fields": [
+      {
+        "field": "max_grant",
+        "status": "extracted",
+        "value": "EUR 1 000 000",
+        "original_value": null,
+        "evidence_ids": [
+          "E004"
+        ],
+        "justification": "",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      }
+    ]
+  }
+}

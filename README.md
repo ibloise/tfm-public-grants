@@ -283,6 +283,35 @@ histórica y cargarlo no lo valida contra el catálogo actual. El estado del
 hito, el comando de construcción y los pendientes experimentales están en la
 documentación [RAG-005](docs/development/rag-005.md).
 
+### Extracción estructurada (RAG-006)
+
+`extract` consume `EvidenceBundle` y separa proveedor, prompt, validación y
+persistencia. El catálogo inicial versionado contiene campos económicos,
+duración y elegibilidad. Los valores conservan forma original, estructura,
+estado, citas e incidencias; la validación de una cita confirma que existe en
+el bundle, no que semánticamente respalde la afirmación.
+
+```sh
+public-grants extract fields
+public-grants extract run --directory corpus --source sedia \
+  --id HORIZON-CL6-2027-02-FARM2FORK-03 --field max_grant \
+  --retriever hybrid --profile emb-<sha256-completo> --model qwen3.5:9b \
+  --evidence-token-budget 4000 --context-window 8192
+public-grants extract from-evidence --input evidence.json \
+  --field project_duration --model qwen3.5:9b --dry-run
+public-grants extract inspect --run <run_id>
+```
+
+Las ejecuciones escriben artefactos JSON bajo
+`corpus/rag/extraction-runs/<run_id>/`. `from-evidence` reutiliza exactamente
+el bundle suministrado. Ollama usa su API HTTP local y no descarga modelos;
+selecciona el dispositivo por defecto y `--num-gpu 0` fuerza CPU. La generación
+se limita por defecto a 8.192 tokens de contexto y 2.048 de salida. El tamaño
+estimado usa el estimador UTF-8 de EvidenceBundle y no sustituye al tokenizer
+real. Compruebe `ollama ps` para confirmar el uso efectivo de GPU. Consulte
+[RAG-006](docs/development/rag-006.md) para estados, contratos, preparación y
+límites.
+
 ## Clientes migrados
 
 ```python

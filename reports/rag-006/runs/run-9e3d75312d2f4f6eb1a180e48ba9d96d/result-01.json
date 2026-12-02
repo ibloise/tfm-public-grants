@@ -1,0 +1,26 @@
+{
+  "fields": [
+    {
+      "field": "total_budget",
+      "status": "not_found",
+      "value": null,
+      "original_value": null,
+      "evidence_ids": [],
+      "justification": "No se encuentra una dotación total explícita para la convocatoria completa en los documentos proporcionados. Los fragmentos muestran presupuestos por tema (E003, E005) y condiciones generales (E004, E006), pero no un valor único de 'total call budget' o 'overall budget' para toda la convocatoria.",
+      "warnings": [],
+      "alternatives": [],
+      "error": null
+    },
+    {
+      "field": "max_grant",
+      "status": "not_found",
+      "value": null,
+      "original_value": null,
+      "evidence_ids": [],
+      "justification": "No se encuentra un límite explícito de ayuda por proyecto o beneficiario (max_grant) en los documentos. Los fragmentos E003 y E005 muestran 'Expected EU contribution per project' (aproximadamente 6.00 y 5.50 millones), pero no un valor máximo fijo ('maximum grant amount') ni se especifica si estos valores son límites o contribuciones esperadas.",
+      "warnings": [],
+      "alternatives": [],
+      "error": null
+    }
+  ]
+}

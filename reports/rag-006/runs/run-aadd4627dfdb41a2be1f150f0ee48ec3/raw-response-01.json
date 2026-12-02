@@ -1,0 +1,34 @@
+{
+  "response": "{\n  \"fields\": [\n    {\n      \"field\": \"topic_budget\",\n      \"status\": \"extracted\",\n      \"value\": {\n        \"amount\": \"\",\n        \"currency\": \"EUR\",\n        \"unit\": \"million\",\n        \"operator\": null,\n        \"scope\": \"2027\",\n        \"approximate\": false\n      },\n      \"evidence_ids\": [\"E003\", \"E005\"],\n      \"warnings\": [\n        \"El documento E003 muestra un presupuesto de 12.00 millones para el topic HORIZON-CL6-2027-02-FARM2FORK-05.\",\n        \"El documento E005 muestra un presupuesto de 11.00 millones para el topic HORIZON-CL6-2027-02-CLIMATE-01 y un 'Overall indicative budget' de 35.00 millones, pero no se especifica si este último es la dotación total de toda la convocatoria o solo del subconjunto mostrado en la tabla.\",\n        \"No existe evidencia explícita que defina el 'total_budget' (dotación global de la convocatoria completa) distinto a la suma de los topics listados o al 'Overall indicative budget'. Se extrae como topic_budget con su ámbito específico.\"\n      ]\n    },\n    {\n      \"field\": \"topic_budget\",\n      \"status\": \"extracted\",\n      \"value\": {\n        \"amount\": \"\",\n        \"currency\": \"EUR\",\n        \"unit\": \"million\",\n        \"operator\": null,\n        \"scope\": \"2027\",\n        \"approximate\": false\n      },\n      \"evidence_ids\": [\"E003\"],\n      \"warnings\": [\n        \"El documento E003 indica un presupuesto de 12.00 millones para el topic HORIZON-CL6-2027-02-FARM2FORK-05.\"\n      ]\n    },\n    {\n      \"field\": \"topic_budget\",\n      \"status\": \"extracted\",\n      \"value\": {\n        \"amount\": \"\",\n        \"currency\": \"EUR\",\n        \"unit\": \"million\",\n        \"operator\": null,\n        \"scope",
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17"
+  },
+  "effective_parameters": {
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "seed": 42,
+    "num_predict": 512,
+    "num_ctx": 8192,
+    "think": false
+  },
+  "finish_reason": "length",
+  "input_tokens": 2064,
+  "output_tokens": 512,
+  "load_ms": 0.913003,
+  "prompt_eval_ms": 48855.54,
+  "generation_ms": 167502.992,
+  "total_ms": 216596.94131700054,
+  "warnings": [],
+  "error": null
+}

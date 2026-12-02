@@ -1,0 +1,46 @@
+{
+  "status": "partial_execution_stopped",
+  "model": {
+    "requested": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "provider": "Ollama 0.40.17",
+    "architecture": "qwen35",
+    "parameters": "9.0B",
+    "quantization": "Q4_K_M",
+    "configured_context": 8192,
+    "observed_processor": "100% CPU",
+    "observed_model_size_gb": 6.5,
+    "note": "GPU is required for the next evaluation run; no GPU inference was performed."
+  },
+  "corpus_smoke": {
+    "directory": "/tmp/rag006-corpus",
+    "isolated_copy": true,
+    "documents": 33,
+    "relations": 1790,
+    "chunks": 11107,
+    "occurrences": 500409,
+    "fts_entries": 11107,
+    "lexical_index_current": true,
+    "embedding_profile_available": false,
+    "original_corpus_modified": false
+  },
+  "complete_calls": 9,
+  "completed_runs": 5,
+  "completed_with_issues_runs": 4,
+  "interrupted_calls": 1,
+  "runs": [
+    {"run_id":"run-eaad15f182c2450498c66dd667f51b40","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"fieldwise","prompt":"v1","fields":["max_grant"],"status":"completed_with_issues","input_tokens":3948,"output_tokens":77,"latency_ms":130354,"finish_reason":"stop","issue":"Monetary amount returned as free text; domain validation rejected it."},
+    {"run_id":"run-aadd4627dfdb41a2be1f150f0ee48ec3","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"grouped","prompt":"v1","fields":["total_budget","topic_budget","max_grant","expected_grants"],"status":"completed_with_issues","input_tokens":2064,"output_tokens":512,"latency_ms":216597,"finish_reason":"length","issue":"Response truncated; invalid JSON retained."},
+    {"run_id":"run-9e3d75312d2f4f6eb1a180e48ba9d96d","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"grouped","prompt":"v1","fields":["total_budget","max_grant"],"status":"completed","input_tokens":1745,"output_tokens":254,"latency_ms":107689,"finish_reason":"stop","issue":null},
+    {"run_id":"run-4aafd6d733b047b4b7cb2cc4d8a59ba1","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"fieldwise","prompt":"v1","fields":["max_grant"],"status":"completed","input_tokens":1569,"output_tokens":173,"latency_ms":76360,"finish_reason":"stop","issue":null},
+    {"run_id":"run-1452a8d8bbc84fc79a046ee7f59e23a5","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"fieldwise","prompt":"v2","fields":["total_budget"],"status":"completed","input_tokens":1649,"output_tokens":471,"latency_ms":196859,"finish_reason":"stop","issue":"not_found plus uncertain alternatives; semantic coherence needs manual review."},
+    {"run_id":"run-3c7e92513df5490a80023b5b39b0c514","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"fieldwise","prompt":"v1","fields":["project_duration"],"status":"completed","input_tokens":1440,"output_tokens":144,"latency_ms":82157,"finish_reason":"stop","issue":null},
+    {"run_id":"run-4ada33d2249248f98cba6872bb503361","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"grouped","prompt":"v1","fields":["eligible_countries","eligible_entity_types","entity_size_requirements"],"status":"completed_with_issues","input_tokens":1360,"output_tokens":725,"latency_ms":297989,"finish_reason":"stop","issue":"Missing citations on extracted fields; empty list supplied with not_found."},
+    {"run_id":"run-298f2a1734d04ec6b84276a640501d15","source":"bdns","call":"945390","strategy":"grouped","prompt":"v1","fields":["total_budget","max_grant"],"status":"completed_with_issues","input_tokens":1448,"output_tokens":148,"latency_ms":91239,"finish_reason":"stop","issue":"Localized thousands/decimal separators made amount fail Decimal validation."},
+    {"run_id":"run-969e7e27b523440fb22fb53385ec6f80","source":"bdns","call":"945390","strategy":"fieldwise","prompt":"v2","fields":["total_budget"],"status":"completed","input_tokens":1352,"output_tokens":208,"latency_ms":121161,"finish_reason":"stop","issue":null,"extracted_value":{"amount":"1817944.00","currency":"EUR","scope":"convocatoria_completa"},"evidence_ids":["E003"]}
+  ],
+  "targeted_tests": {"command":".venv/bin/python -m pytest -q tests/test_extraction.py -rs","passed":11,"failed":0},
+  "full_suite": {"status":"pending"},
+  "interrupted_run": {"fields":["eligible_entity_types","entity_size_requirements"],"strategy":"grouped","reason":"User requested stop; Ctrl-C sent before provider returned; no run artifact persisted."},
+  "evaluation_warning": "These few responses are functional observations, not a relevance or accuracy benchmark."
+}

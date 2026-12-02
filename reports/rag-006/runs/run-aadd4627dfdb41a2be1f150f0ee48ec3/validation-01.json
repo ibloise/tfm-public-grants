@@ -1,0 +1,10 @@
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "invalid_json",
+      "message": "Unterminated string starting at: line 45 column 9 (char 1620)"
+    }
+  ],
+  "parsed": null
+}

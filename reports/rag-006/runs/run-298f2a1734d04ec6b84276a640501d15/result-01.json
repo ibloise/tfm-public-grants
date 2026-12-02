@@ -1,0 +1,35 @@
+{
+  "fields": [
+    {
+      "field": "total_budget",
+      "status": "extracted",
+      "value": {
+        "amount": "EUR 1.817.944,00",
+        "currency": "EUR",
+        "unit": "euros",
+        "operator": null,
+        "scope": "convocatoria completa",
+        "approximate": false
+      },
+      "original_value": null,
+      "evidence_ids": [
+        "E003"
+      ],
+      "justification": "",
+      "warnings": [],
+      "alternatives": [],
+      "error": null
+    },
+    {
+      "field": "max_grant",
+      "status": "not_found",
+      "value": null,
+      "original_value": null,
+      "evidence_ids": [],
+      "justification": "",
+      "warnings": [],
+      "alternatives": [],
+      "error": null
+    }
+  ]
+}

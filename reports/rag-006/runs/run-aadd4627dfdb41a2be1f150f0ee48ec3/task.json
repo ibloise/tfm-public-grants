@@ -1,0 +1,58 @@
+{
+  "task_id": "task-8594bc3bab574500b036b521c9527b4e",
+  "source": "sedia",
+  "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+  "capture_id": null,
+  "fields": [
+    "total_budget",
+    "topic_budget",
+    "max_grant",
+    "expected_grants"
+  ],
+  "strategy": "grouped",
+  "retriever": "lexical",
+  "queries": {
+    "total_budget": [
+      "total call budget",
+      "overall budget",
+      "presupuesto total de la convocatoria",
+      "dotación total"
+    ],
+    "topic_budget": [
+      "topic budget",
+      "budget per topic",
+      "presupuesto del topic",
+      "dotación por prioridad"
+    ],
+    "max_grant": [
+      "maximum grant amount",
+      "maximum funding per project",
+      "EU contribution per project",
+      "maximum grant per beneficiary",
+      "importe máximo de la ayuda",
+      "cuantía máxima por proyecto",
+      "importe máximo por beneficiario"
+    ],
+    "expected_grants": [
+      "expected number of grants",
+      "projects expected to be funded",
+      "número esperado de proyectos",
+      "se prevé financiar"
+    ]
+  },
+  "schema_version": "grant-extraction-v1",
+  "prompt_version": "grant-field-extraction-v1",
+  "model": "qwen3.5:9b",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 512,
+  "context_window": 8192,
+  "provider_options": {
+    "num_gpu": 0,
+    "think": false
+  },
+  "evidence_mode": "retrieved",
+  "bundle_fingerprints": [
+    "a68eceef250d0dd0161c2d7b059aeabfb1da26af59aafde63fa03417553d4218"
+  ]
+}
