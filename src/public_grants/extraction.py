@@ -17,6 +17,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
 
 from .rag.evidence import EvidenceBundle, EvidenceRenderer, TokenEstimator
+from .llm import GenerationRequest, generation_preflight
 
 
 class ExtractionStatus(StrEnum):
@@ -717,6 +718,8 @@ def run_from_evidence(task: ExtractionTask, bundles: list[EvidenceBundle], provi
                        'parameters': {'temperature': task.temperature, **task.provider_options},
                        'prompt_id': prompt['sha256'], 'seed': task.seed, 'max_tokens': task.max_tokens,
                        'context_window': task.context_window, 'timeout_seconds': 300.0}
+            shared_preflight = generation_preflight(GenerationRequest(**request),
+                safety_margin=task.context_safety_margin)
             estimator = TokenEstimator()
             system_estimate = estimator.count(request['messages'][0]['content'])
             task_estimate = estimator.count(request['messages'][1]['content'])
@@ -732,8 +735,8 @@ def run_from_evidence(task: ExtractionTask, bundles: list[EvidenceBundle], provi
                       'safety_margin_tokens': safety_margin,
                       'generation_reserved_tokens': task.max_tokens,
                       'context_requested': task.context_window,
-                      'estimator': estimator.version}
-            if task.context_window and prompt_estimate + safety_margin + task.max_tokens > task.context_window:
+                      'estimator': estimator.version, 'shared_preflight': shared_preflight}
+            if not shared_preflight['fits']:
                 provider_result = {'response': '', 'provider': 'not_called', 'requested_model': task.model,
                     'error': {'type': 'context_overflow_estimate',
                         'message': (f"Estimación conservadora excede contexto: {prompt_estimate}+"

@@ -1,0 +1,27 @@
+{
+  "schema_version": "exp-000-recommendation-v1",
+  "status": "provisional_for_exp001",
+  "recommended_reference": {
+    "context_window": 8192,
+    "context_rationale": "Probado viable en RTX 3060 con Qwen digest fijado, descarga íntegra comunicada por Ollama y VRAM externa observada alrededor de 7,2 GiB.",
+    "max_tokens_fieldwise": 1024,
+    "max_tokens_grouped": 2048,
+    "max_tokens_verification": 384,
+    "generation_rationale": "512 truncó max_grant; 1024 permitió stop en el caso, aunque no validó semántica/tipos. 2048 no aumentó salida de max_grant cuando el modelo ya terminó en stop. No se ha medido suficiente grouped para fijar su límite; 2048 conserva el actual como provisional, no óptimo.",
+    "preflight_margin": "max(512, ceil(message_estimate/5))",
+    "evidence_budget": 2400,
+    "prompt": "grant-field-extraction-v3 actual, fingerprint por llamada; no compactarlo sin experimento adicional.",
+    "schema": "grant-extraction-v2 / extracción con esquema estructurado actual.",
+    "strategy": "fieldwise como referencia para aislar campos; grouped permanece como factor experimental, no ganador demostrado.",
+    "gpu_policy": "Exigir confirmación Ollama de size_vram=size, digest esperado y contexto efectivo antes/después; sin CPU ni GPU parcial.",
+    "truncation_policy": "Cualquier finish_reason length/max_tokens produce incidencia operativa y excluye el candidato de promoción, aunque el JSON parsee.",
+    "bundle_policy": "Fijar y versionar EvidenceBundle entre configuraciones comparables; inspeccionar rank/corte de selección."
+  },
+  "limitations": [
+    "Recomendaciones basadas en cuatro casos principales y pocas llamadas; no son óptimos generales.",
+    "La salida puede terminar formalmente y aun así violar tipos o semántica.",
+    "La consulta BDNS del bundle actual dejó el chunk presupuestario en rank 10 híbrido, fuera del límite de 8 evidencias.",
+    "El margen preflight es una estimación UTF-8/4, no tokenizer Qwen/Ollama exacto."
+  ],
+  "freeze_decision": "Congelar código correctivo, catálogo v2, chunker structural-v2, FTS5 vigente, perfil E5-small actual, bundles por fingerprint, prompts/esquemas versionados, Qwen3.5:9b Q4_K_M digest esperado, parámetros, política GPU y política conservadora de consolidación. Conservar evidencia de errores y no optimizar con el conjunto de prueba de EXP-001."
+}

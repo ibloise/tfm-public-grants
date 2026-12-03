@@ -1,0 +1,90 @@
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "invalid_alternative_value",
+      "field": "max_grant",
+      "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='EUR 6.00 million', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+    },
+    {
+      "code": "invalid_alternative_value",
+      "field": "max_grant",
+      "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='not_found', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+    }
+  ],
+  "warnings": [],
+  "checks": [
+    {
+      "field": "max_grant",
+      "literal_status": "normalized_match",
+      "valid_citations": [
+        "E008"
+      ],
+      "field_valid": false
+    }
+  ],
+  "parsed": {
+    "fields": [
+      {
+        "field": "max_grant",
+        "status": "ambiguous",
+        "value": null,
+        "original_value": "The Commission estimates that an EU contribution of around EUR 6.00 million would allow these outcomes to be addressed appropriately.",
+        "evidence_ids": [
+          "E008"
+        ],
+        "justification": "Ambigüedad entre un importe estimado de contribución UE por proyecto (EUR 6.00 million) y el límite máximo real definido en la convocatoria. El texto indica que esto no excluye solicitar otros montos, por lo que no es un límite estricto.",
+        "warnings": [
+          "El valor EUR 6.00 million es una estimación ('around'), no un límite contractual.",
+          "No se ha encontrado un valor explícito para 'maximum grant amount' en los documentos E001-E007 que establezca un techo numérico fijo para este tema específico, solo reglas generales y ejemplos de reducción."
+        ],
+        "alternatives": [
+          {
+            "value": [
+              {
+                "amount": "EUR 6.00 million",
+                "currency": "EUR",
+                "unit": "monetary_amount",
+                "operator": "approx",
+                "scope": "project",
+                "approximate": true
+              }
+            ],
+            "original_value": "The Commission estimates that an EU contribution of around EUR 6.00 million would allow these outcomes to be addressed appropriately.",
+            "evidence_ids": [
+              "E008"
+            ],
+            "explanation": "Estimación de contribución UE por proyecto mencionada en el contexto del presupuesto indicativo.",
+            "scope": "project",
+            "conditions": [
+              "Es una estimación ('around'), no un límite obligatorio.",
+              "No precluye solicitudes de otros montos."
+            ]
+          },
+          {
+            "value": [
+              {
+                "amount": "not_found",
+                "currency": null,
+                "unit": null,
+                "operator": null,
+                "scope": null,
+                "approximate": false
+              }
+            ],
+            "original_value": "The grant parameters (maximum grant amount, funding rate, total eligible costs, etc.) will be fixed in the grant agreement (Data Sheet, point 3 and Article 5).",
+            "evidence_ids": [
+              "E001"
+            ],
+            "explanation": "Los parámetros del máximo de la ayuda se fijan en el acuerdo de subvención y hoja de datos específica, no explícitamente en este documento general.",
+            "scope": "project",
+            "conditions": [
+              "El valor exacto depende del acuerdo de subvención final."
+            ]
+          }
+        ],
+        "error": null
+      }
+    ]
+  }
+}

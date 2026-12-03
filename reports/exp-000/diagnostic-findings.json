@@ -1,0 +1,47 @@
+{
+  "schema_version": "exp-000-findings-v1",
+  "findings": [
+    {
+      "id": "truncation-512",
+      "classification": "resuelto operativamente para el caso observado; limitación de baseline",
+      "evidence": "SEDIA max_grant a context=4096 y num_predict=512 terminó length con 512 tokens y JSON sin cerrar. A 1024 terminó stop tras 774 tokens.",
+      "interpretation": "El límite de salida causa truncamiento en este caso concreto. 1024 evitó ese truncamiento, pero produjo alternativas con importes mal tipados; no solucionó la extracción."
+    },
+    {
+      "id": "context-8192",
+      "classification": "resuelto operativamente",
+      "evidence": "Qwen digest esperado cargó con context_length 4096 y 8192; Ollama informó size_vram=size en ambas pruebas. VRAM externa observada en sondeos: aproximadamente 6,9 y 7,2 GiB.",
+      "interpretation": "8192 es viable en RTX 3060 en la configuración sondeada. No mejoró la validez de max_grant: respuestas completas siguieron violando el tipo Decimal."
+    },
+    {
+      "id": "preflight-duration-1024",
+      "classification": "limitación del baseline",
+      "evidence": "El preflight rechazó duration a 4096 y 1024: 2790 + 558 + 1024 > 4096. Con 512, Ollama reportó 3039 tokens de entrada reales y respondió de forma válida con insufficient_evidence.",
+      "interpretation": "El margen aproximado es conservador y puede rechazar peticiones que posiblemente cabrían; no es una tokenización exacta. La entrada real deja poco margen, así que no debe relajarse por este solo caso."
+    },
+    {
+      "id": "bdns-budget-selection",
+      "classification": "causa demostrada: selección de evidencias",
+      "evidence": "El chunk original de la misma captura/documento existe y dice: La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros. Con la consulta del bundle actual aparece en rank 13 BM25, 14 vectorial y 10 híbrido. La configuración documentada usa candidate-top-k=30, max-evidence=8 y presupuesto 2400; el bundle actual contiene ocho evidencias y no incluye ese chunk.",
+      "interpretation": "La evidencia entra en candidatos pero queda fuera del corte de selección de ocho elementos; no se perdió en corpus ni en Docling y nunca llegó al prompt actual. No se cambiaron defaults por este único caso."
+    },
+    {
+      "id": "prompt-schema-cross",
+      "classification": "resultado controlado combinado",
+      "evidence": "Mismo bundle BDNS, modelo/digest, context=8192, límite=1024, temperatura 0, semilla 42 y think=false. Template/esquema RAG-006: input 1352, output 207, válido. Template/esquema actual: input 1402, output 197, válido.",
+      "interpretation": "Ambos contratos funcionaron en este caso. El prompt actual aumenta el esquema JSON de 2741 a 4704 bytes y propiedades de 25 a 43, pero el prompt_eval_count solo aumenta 50 tokens; el JSON Schema se envía por separado y su tamaño en bytes no equivale a tokens de contexto."
+    },
+    {
+      "id": "verifier-diagnostics",
+      "classification": "limitación del baseline; diagnóstico exploratorio",
+      "evidence": "Juicio real: BDNS histórico supported; cifra contrafactual incorrecta indeterminate aunque la explicación detecta la diferencia; max_grant SEDIA contrafactual unsupported; estado project_duration insufficient_evidence supported como estado.",
+      "interpretation": "El verificador detecta algunos problemas y trata incertidumbre, pero puede ser inconsistente entre etiqueta y explicación. No se usa como gold standard ni garantía de corrección."
+    },
+    {
+      "id": "verification-run-metadata",
+      "classification": "corregido en código; artefactos conservados con overlay de trazabilidad",
+      "evidence": "Las cuatro llamadas diagnósticas iniciales registraron el run de experimento en source_run_id y no incluyeron candidate_snapshot. El prompt y candidate_fingerprint quedaron archivados.",
+      "interpretation": "Se corrigió el servicio para guardar source_run_id del candidato, snapshot y fingerprint verificable. Los cuatro outputs originales no se sobrescribieron; verification-linkage-audit.json ofrece la asociación auditable, y esos resultados no se usaron para consolidar."
+    }
+  ]
+}

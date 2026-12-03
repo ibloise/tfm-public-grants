@@ -1,0 +1,59 @@
+{
+  "run_id": "verify-cef770c268774380be9e58d2e5e75ca5",
+  "schema_version": "semantic-verification-run-v1",
+  "status": "completed",
+  "source_run_id": "EXP-000-E",
+  "extraction_fingerprint": "counterfactual-diagnostic-v1",
+  "bundle_fingerprints": [
+    "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+    "6b41c24891f80e74673efd05ca82c9bb81e1b5dc6f00db13c0cb205d31b1283b",
+    "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3"
+  ],
+  "created_at": "2026-12-03T19:29:21.412991+00:00",
+  "calls": [
+    {
+      "index": 1,
+      "field": "total_budget",
+      "candidate_fingerprint": "acbc2d74407832992bf1d46c7ee53a9323e1e7dccbfd7d733d04a6400e0e7d30",
+      "bundle_fingerprint": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+      "status": "supported",
+      "provider_call": true
+    },
+    {
+      "index": 2,
+      "field": "total_budget",
+      "candidate_fingerprint": "f3510b16804183802771472b771bf745aec934655c522977cbeea1d2a97899f4",
+      "bundle_fingerprint": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+      "status": "indeterminate",
+      "provider_call": true
+    },
+    {
+      "index": 3,
+      "field": "max_grant",
+      "candidate_fingerprint": "9d615e9449436d4d7a0b737117c253d861722fc1954121122306fb93676a901b",
+      "bundle_fingerprint": "6b41c24891f80e74673efd05ca82c9bb81e1b5dc6f00db13c0cb205d31b1283b",
+      "status": "unsupported",
+      "provider_call": true
+    },
+    {
+      "index": 4,
+      "field": "project_duration",
+      "candidate_fingerprint": "8fd85315c879deb1c0632db25d7c96b10c79998b14a4d9cf72d79604aa9f39bf",
+      "bundle_fingerprint": "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3",
+      "status": "supported",
+      "provider_call": true
+    }
+  ],
+  "bundle_files": {
+    "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa": "evidence-bundle-01.json",
+    "6b41c24891f80e74673efd05ca82c9bb81e1b5dc6f00db13c0cb205d31b1283b": "evidence-bundle-02.json",
+    "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3": "evidence-bundle-03.json"
+  },
+  "finished_at": "2026-12-03T19:29:52.363242+00:00",
+  "metrics": {
+    "provider_calls": 4,
+    "input_tokens": 2823,
+    "output_tokens": 1271,
+    "total_ms": 30933.52314800177
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "exp-000-manifest-v1",
+  "experiment_id": "EXP-000",
+  "created_at": "2026-12-03",
+  "repository": {
+    "base_commit": "a9398ee3564bbd604250cd0f7bd877995cb11905",
+    "working_tree_at_close": "dirty; no commit/push realizado",
+    "source_fingerprints_at_close": {
+      "src/public_grants/extraction.py": "18d03e5f98796460373025caec6c02716b4a9efc06cbd282e527186a805ac6eb",
+      "src/public_grants/llm.py": "80234f7e71315c023fdfe79a03cc3e543e006a8bca558393ac6a5fea2bf746da",
+      "src/public_grants/verification.py": "019afd9963d7b5f10628a481990a56e9bc4adcc504be8ff462420e3b718d5012",
+      "src/public_grants/consolidation.py": "f5a4f30ebc6f1831eb9077e5b9c35746bbbc3e1329ec39d571ae5093f3921a17",
+      "src/public_grants/data/extraction-fields-v2.json": "524a3c9c4fbb1826798581e0e0a11310362d3d9534a476e4facef687f9a96fb7"
+    },
+    "post_inference_changes": "Tras las llamadas se completó el archivado de snapshots/source_run_id y la escritura incremental de subllamadas, la comparabilidad/promoción conservadora y etiquetas de versión de resultados locales. Estos cambios no modifican el prompt efectivo ni el adaptador/parámetros enviados; los prompts y cuerpos originales están archivados por llamada."
+  },
+  "corpus": {
+    "directory": "corpus",
+    "catalog_version": "rag-catalog-v2",
+    "chunker": "structural-v2",
+    "documents": 33,
+    "chunks": 11107,
+    "occurrences": 500409,
+    "fts5_synchronized": true,
+    "capture_ids": {
+      "bdns:945390": "20261129T142156042109+0000",
+      "sedia:HORIZON-CL6-2027-02-FARM2FORK-03": "5c910bfe-1749-432f-8326-4dea314930a2"
+    },
+    "embedding_profile": {
+      "profile_id": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "d2648e288f5fe1641aeab663a7fa6d1f0d1daff2",
+      "dimensions": 384,
+      "rows": 11107,
+      "device": "cuda",
+      "batch_size": 128
+    }
+  },
+  "bundles": {
+    "bdns_financial_current": "2c7eb0a691c7ac36c2126181ce3e16c6aa7adff95f9d56257743494335b2e798",
+    "bdns_total_budget_historical": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+    "sedia_financial": "6b41c24891f80e74673efd05ca82c9bb81e1b5dc0f00db13c0cb205d31b1283b",
+    "sedia_duration": "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3"
+  },
+  "generation": {
+    "provider": "Ollama API HTTP",
+    "provider_version": "0.40.17",
+    "requested_model": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M",
+    "temperature": 0,
+    "seed": 42,
+    "think": false,
+    "contexts_tested": [4096, 8192],
+    "gpu": "NVIDIA GeForce RTX 3060 12 GB",
+    "gpu_acceptance": "api/ps size_vram == size; no CPU/partial GPU"
+  },
+  "prompts": {
+    "rag006_template_sha256": "067f0fa2ef0b29fcef0e798457194f63471ef6f97a662c4e37af08551083b2d0",
+    "current_bdns_template_sha256": "7e67e3f418145b0177b1356ea6b7f8bd4191171501524fed372ea9eb510f4856",
+    "field_extraction_prompt_version": "grant-field-extraction-v3",
+    "verification_prompt_version": "grant-semantic-verification-v2",
+    "schema_version": "grant-extraction-v2"
+  },
+  "executions": {
+    "total_generation_requests_including_probes": 16,
+    "extraction_run_ids": [
+      "run-caac5a38cc3844249897af6da42b8d28",
+      "run-a1ae9f974c4449a98785f5be39be89cb",
+      "run-5c01b41556a84874951a2ade0cf5c61a",
+      "run-975f733f4ac341609a68db43cf8e6438",
+      "run-f5bc6648915f4c48b7794fb2f547cf78",
+      "run-b434aefd9c2343d1813482868b340ce6 (preflight-only; no provider call)",
+      "run-46f1b10e3eea443992793d4693c89b32"
+    ],
+    "verification_run_id": "verify-cef770c268774380be9e58d2e5e75ca5",
+    "retrieval_runs": "runs/bdns-budget-retrieval/{lexical,vector,hybrid}.json",
+    "linkage_overlay": "runs/verification-linkage-audit.json",
+    "suite": {"command": ".venv/bin/python -m pytest -q -rs", "passed": 351,
+      "skipped": 7, "failed": 0}
+  }
+}

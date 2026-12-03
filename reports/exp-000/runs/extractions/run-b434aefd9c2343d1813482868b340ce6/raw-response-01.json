@@ -1,0 +1,9 @@
+{
+  "response": "",
+  "provider": "not_called",
+  "requested_model": "qwen3.5:9b",
+  "error": {
+    "type": "context_overflow_estimate",
+    "message": "Estimación conservadora excede contexto: 2790+558+1024>4096"
+  }
+}

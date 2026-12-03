@@ -1,0 +1,66 @@
+{
+  "fields": [
+    {
+      "field": "max_grant",
+      "status": "ambiguous",
+      "value": null,
+      "original_value": "The Commission estimates that an EU contribution of around EUR 6.00 million would allow these outcomes to be addressed appropriately.",
+      "evidence_ids": [
+        "E008"
+      ],
+      "justification": "Ambigüedad entre un importe estimado de contribución UE por proyecto (EUR 6.00 million) y el límite máximo real definido en la convocatoria. El texto indica que esto no excluye solicitar otros montos, por lo que no es un límite vinculante explícito para todos los casos, sino una estimación.",
+      "warnings": [
+        "El valor EUR 6.00 million es descrito como 'around' (alrededor) y no como un límite máximo estricto ('maximum grant amount').",
+        "No se encuentra evidencia de un valor numérico explícito para el 'maximum grant amount' en los documentos proporcionados, solo estimaciones o rangos genéricos."
+      ],
+      "alternatives": [
+        {
+          "value": [
+            {
+              "amount": "EUR 6000000.00",
+              "currency": "EUR",
+              "unit": "project",
+              "operator": "approx",
+              "scope": "estimated_contribution",
+              "approximate": true
+            }
+          ],
+          "original_value": "The Commission estimates that an EU contribution of around EUR 6.00 million would allow these outcomes to be addressed appropriately.",
+          "evidence_ids": [
+            "E008"
+          ],
+          "explanation": "Estimación de contribución UE por proyecto mencionada en el contexto del presupuesto indicativo.",
+          "scope": "estimated_contribution",
+          "conditions": [
+            "El texto especifica que esto no precluye la presentación de propuestas solicitando diferentes cantidades.",
+            "No se define como un límite máximo estricto ('maximum grant amount') en el sentido regulatorio, sino como una estimación para abordar adecuadamente los resultados."
+          ]
+        },
+        {
+          "value": [
+            {
+              "amount": "not_found",
+              "currency": null,
+              "unit": null,
+              "operator": null,
+              "scope": null,
+              "approximate": false
+            }
+          ],
+          "original_value": "The grant parameters (maximum grant amount, funding rate, total eligible costs, etc.) will be fixed in the grant agreement (Data Sheet, point 3 and Article 5).",
+          "evidence_ids": [
+            "E001",
+            "E003"
+          ],
+          "explanation": "Los parámetros del proyecto, incluido el importe máximo de la ayuda, se fijarán en el acuerdo de subvención y no se especifican explícitamente en los documentos proporcionados como un valor numérico único.",
+          "scope": "undefined_in_document",
+          "conditions": [
+            "El documento indica que el importe máximo se fija en el acuerdo de subvención (Data Sheet, point 3 and Article 5).",
+            "No hay evidencia de un valor numérico explícito para el 'maximum grant amount' en los fragmentos proporcionados."
+          ]
+        }
+      ],
+      "error": null
+    }
+  ]
+}

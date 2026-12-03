@@ -1,0 +1,39 @@
+{
+  "schema_version": "exp-000-cases-v1",
+  "cases": [
+    {
+      "case_id": "A",
+      "call": {"source": "bdns", "call_id": "945390", "capture_id": "20261129T142156042109+0000"},
+      "field": "total_budget",
+      "historical_bundle": "../rag-006/runs/run-969e7e27b523440fb22fb53385ec6f80/evidence-bundle-01.json",
+      "historical_candidate": "1817944.00 EUR; E003",
+      "candidate_status": "referencia candidata; no gold standard",
+      "current_bundle": "../rag-007/evidence-runs/bdns-financial.json",
+      "current_fingerprint": "2c7eb0a691c7ac36c2126181ce3e16c6aa7adff95f9d56257743494335b2e798"
+    },
+    {
+      "case_id": "B",
+      "call": {"source": "bdns", "call_id": "945390", "capture_id": "20261129T142156042109+0000"},
+      "field": "max_grant",
+      "historical_symptoms": ["ambiguous", "insufficient_evidence", "porcentaje frente a importe"]
+    },
+    {
+      "case_id": "C",
+      "call": {"source": "sedia", "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03", "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2"},
+      "field": "max_grant",
+      "bundle": "../rag-007/evidence-runs/sedia-financial.json",
+      "fingerprint": "6b41c24891f80e74673efd05ca82c9bb81e1b5dc0f00db13c0cb205d31b1283b"
+    },
+    {
+      "case_id": "D",
+      "call": {"source": "sedia", "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03", "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2"},
+      "field": "project_duration",
+      "bundle": "../rag-007/evidence-runs/sedia-duration.json",
+      "fingerprint": "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3"
+    }
+  ],
+  "notes": [
+    "Los fingerprints BDNS y SEDIA se conservan también en los manifiestos de ejecución.",
+    "Los candidatos contrafactuales de verificación están identificados en el script verifier_diagnostic.py y en los artefactos de llamada."
+  ]
+}

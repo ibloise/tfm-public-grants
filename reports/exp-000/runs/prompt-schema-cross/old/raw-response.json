@@ -1,0 +1,43 @@
+{
+  "response": "{\n  \"fields\": [\n    {\n      \"field\": \"total_budget\",\n      \"status\": \"extracted\",\n      \"value\": {\"amount\": \"1817944.00\", \"currency\": \"EUR\", \"unit\": \"currency\", \"operator\": \"eq\", \"scope\": \"convocatoria_completa\", \"approximate\": false},\n      \"original_value\": \"La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros\",\n      \"evidence_ids\": [\"E003\"],\n      \"justification\": \"El documento E003 establece explícitamente la cuantía máxima total de la convocatoria en 1.817.944,00 euros.\",\n      \"warnings\": [],\n      \"alternatives\": [],\n      \"error\": null\n    }\n  ]\n}",
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1024,
+    "num_ctx": 8192,
+    "think": false
+  },
+  "finish_reason": "stop",
+  "input_tokens": 1352,
+  "output_tokens": 207,
+  "load_ms": 0.860559,
+  "prompt_eval_ms": 745.168,
+  "generation_ms": 5408.972,
+  "total_ms": 6382.4735960006365,
+  "warnings": [],
+  "error": null
+}

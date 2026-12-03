@@ -1,0 +1,118 @@
+{
+  "schema_version": "exp-000-verification-linkage-audit-v1",
+  "note": "Overlay de trazabilidad. Los field-*.json originales se conservan intactos.",
+  "records": [
+    {
+      "artifact": "reports/exp-000/runs/verifications/verify-cef770c268774380be9e58d2e5e75ca5/field-001.json",
+      "diagnostic_case": "bdns_supported_historical",
+      "stored_run_id": "EXP-000-E",
+      "correct_candidate_source_run_id": "run-969e7e27b523440fb22fb53385ec6f80",
+      "source_output_index": 1,
+      "schema_version": "grant-extraction-v1",
+      "bundle_fingerprint": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+      "stored_candidate_fingerprint": "acbc2d74407832992bf1d46c7ee53a9323e1e7dccbfd7d733d04a6400e0e7d30",
+      "recomputed_from_archived_prompt_candidate": "acbc2d74407832992bf1d46c7ee53a9323e1e7dccbfd7d733d04a6400e0e7d30",
+      "fingerprint_matches": true,
+      "candidate_snapshot_recovered_from_effective_prompt": {
+        "field": "total_budget",
+        "status": "extracted",
+        "value": {
+          "amount": "1817944.00",
+          "currency": "EUR",
+          "unit": "euros",
+          "operator": "eq",
+          "scope": "convocatoria_completa",
+          "approximate": false
+        },
+        "original_value": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros",
+        "evidence_ids": [
+          "E003"
+        ],
+        "warnings": [],
+        "alternatives": [],
+        "error": null,
+        "candidate_fingerprint": "acbc2d74407832992bf1d46c7ee53a9323e1e7dccbfd7d733d04a6400e0e7d30"
+      }
+    },
+    {
+      "artifact": "reports/exp-000/runs/verifications/verify-cef770c268774380be9e58d2e5e75ca5/field-002.json",
+      "diagnostic_case": "bdns_wrong_amount_counterfactual",
+      "stored_run_id": "EXP-000-E",
+      "correct_candidate_source_run_id": "synthetic-counterfactual-bdns",
+      "source_output_index": 1,
+      "schema_version": "grant-extraction-v1",
+      "bundle_fingerprint": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+      "stored_candidate_fingerprint": "f3510b16804183802771472b771bf745aec934655c522977cbeea1d2a97899f4",
+      "recomputed_from_archived_prompt_candidate": "f3510b16804183802771472b771bf745aec934655c522977cbeea1d2a97899f4",
+      "fingerprint_matches": true,
+      "candidate_snapshot_recovered_from_effective_prompt": {
+        "field": "total_budget",
+        "status": "extracted",
+        "value": {
+          "amount": "1817000.00",
+          "currency": "EUR",
+          "unit": "euros",
+          "operator": "eq",
+          "scope": "convocatoria_completa",
+          "approximate": false
+        },
+        "original_value": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros",
+        "evidence_ids": [
+          "E003"
+        ],
+        "warnings": [],
+        "alternatives": [],
+        "error": null,
+        "candidate_fingerprint": "f3510b16804183802771472b771bf745aec934655c522977cbeea1d2a97899f4"
+      }
+    },
+    {
+      "artifact": "reports/exp-000/runs/verifications/verify-cef770c268774380be9e58d2e5e75ca5/field-003.json",
+      "diagnostic_case": "sedia_wrong_max_grant_counterfactual",
+      "stored_run_id": "EXP-000-E",
+      "correct_candidate_source_run_id": "synthetic-counterfactual-sedia",
+      "source_output_index": 1,
+      "schema_version": "grant-extraction-v2",
+      "bundle_fingerprint": "6b41c24891f80e74673efd05ca82c9bb81e1b5dc6f00db13c0cb205d31b1283b",
+      "stored_candidate_fingerprint": "9d615e9449436d4d7a0b737117c253d861722fc1954121122306fb93676a901b",
+      "recomputed_from_archived_prompt_candidate": "9d615e9449436d4d7a0b737117c253d861722fc1954121122306fb93676a901b",
+      "fingerprint_matches": true,
+      "candidate_snapshot_recovered_from_effective_prompt": {
+        "field": "max_grant",
+        "status": "extracted",
+        "value": {
+          "amount": "6000000",
+          "currency": "EUR",
+          "operator": "lte",
+          "scope": "project"
+        },
+        "original_value": "up to EUR 6 million per project",
+        "evidence_ids": [
+          "E001"
+        ],
+        "candidate_fingerprint": "9d615e9449436d4d7a0b737117c253d861722fc1954121122306fb93676a901b"
+      }
+    },
+    {
+      "artifact": "reports/exp-000/runs/verifications/verify-cef770c268774380be9e58d2e5e75ca5/field-004.json",
+      "diagnostic_case": "sedia_uncertainty_state",
+      "stored_run_id": "EXP-000-E",
+      "correct_candidate_source_run_id": "synthetic-state-check",
+      "source_output_index": 1,
+      "schema_version": "grant-extraction-v2",
+      "bundle_fingerprint": "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3",
+      "stored_candidate_fingerprint": "8fd85315c879deb1c0632db25d7c96b10c79998b14a4d9cf72d79604aa9f39bf",
+      "recomputed_from_archived_prompt_candidate": "8fd85315c879deb1c0632db25d7c96b10c79998b14a4d9cf72d79604aa9f39bf",
+      "fingerprint_matches": true,
+      "candidate_snapshot_recovered_from_effective_prompt": {
+        "field": "project_duration",
+        "status": "insufficient_evidence",
+        "value": null,
+        "evidence_ids": [
+          "E001"
+        ],
+        "candidate_fingerprint": "8fd85315c879deb1c0632db25d7c96b10c79998b14a4d9cf72d79604aa9f39bf"
+      }
+    }
+  ]
+}

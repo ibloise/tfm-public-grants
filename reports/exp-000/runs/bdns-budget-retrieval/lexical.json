@@ -1,0 +1,2926 @@
+{
+  "query": "presupuesto importe total subvención importe máximo ayuda por proyecto maximum grant amount total budget",
+  "scope": {
+    "sources": [],
+    "calls": [
+      [
+        "bdns",
+        "945390"
+      ]
+    ],
+    "capture_ids": [
+      "20261129T142156042109+0000"
+    ],
+    "document_ids": [],
+    "corpus_document_ids": [],
+    "representation_types": [],
+    "block_types": [],
+    "document_languages": [],
+    "variant_languages": []
+  },
+  "retriever": "sqlite-fts5-bm25",
+  "configuration": {
+    "version": "fts5-unicode61-v1",
+    "fingerprint": "4185f898d1a3cb0acfd6946cdec5c13b298893a12bbb184827b245c367346b77",
+    "tokenizer": "unicode61 remove_diacritics 2",
+    "catalog_generation": 37,
+    "chunk_generation": 11107,
+    "bm25_weights": {
+      "text": 1.0,
+      "context": 0.5
+    },
+    "eligible_candidates": 148,
+    "statistics_scope": "índice FTS completo; los filtros limitan candidatos, no estadísticas BM25"
+  },
+  "elapsed_ms": 27.04388300116989,
+  "target_ranks": [
+    13
+  ],
+  "hits": [
+    {
+      "rank": 1,
+      "chunk_id": "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Se destina el 50% de los fondos disponibles a la financiación de los planes de formación presentados por las organizaciones empresariales y el 50% restante a las organizaciones sindicales. No se subvencionará por encima del coste del proyecto presentado y, como máximo, el importe de la subvención será el solicitado; en caso de que una de las partes no",
+      "target_match": false,
+      "score": -36.752964056123155,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/6",
+        "source_refs": [
+          "#/texts/42"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "9ae7a6650ac4013c7058d438c2940fd2faa9e9255e59cb1f72c4a03514861258",
+          "occurrence_id": "b7cba827c49bfc4e5a303a1fb3f60ae4a9ac872653b428f4dfddc86a953b1e0e",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/42"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "chunk_id": "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Proyecto del plan de formación, en el que se detallen todas las acciones que se deben desarrollar.\n\nPresupuesto completo y detallado del proyecto presentado en el que figuren todos los gastos y los ingresos previstos, la cuantía de la ayuda que se solicita y el detalle de las fuentes de financiación. En el supuesto de que la actividad subvencionada consista en diversas actuaciones, el presupuesto se debe desglosar por actuaciones y por conceptos de gasto.\n\n-8 Reformulación de la solicitud",
+      "target_match": false,
+      "score": -31.681389564797584,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/8",
+        "source_refs": [
+          "#/texts/51",
+          "#/texts/52",
+          "#/texts/53"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "8e5570e71ec6560b44286863ad33bccca303e89a62abf66be792dbc173a2c102",
+          "occurrence_id": "0be112c107d479db9433ce1d8313f7eface9c6e9f3e607a5e25f9b424586ba66",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/51",
+              "#/texts/52",
+              "#/texts/53"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "chunk_id": "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "estabilidad presupuestaria y sostenibilidad financiera.\n\n-6 El importe de la subvención\n\nEl importe de la subvención podrá ser de hasta un 100% del presupuesto de la actividad subvencionada.\n\nEn ningún caso el importe de la subvención podrá ser de tal cuantía que, aisladamente o en concurrencia con otras subvenciones, ayudas, ingresos o recursos, supere el coste de la actividad subvencionada.\n\nSe establecen los módulos económicos máximos en función de la actividad que deba desarrollarse, determinados por el anexo III de la Resolución de 20 de abril de 2026, de la Dirección General del Servicio Público de Empleo Estatal, por la que se aprueba la convocatoria para la concesión de subvenciones destinadas a la financiación de planes de formación de ámbito estatal, dirigidos a la capacitación para el desarrollo de las funciones relacionadas con el diálogo social y la negociación colectiva del Servicio Público de Empleo Estatal, y que se indican a continuación:\n\n-7 Documentación que debe adjuntarse a la solicitud",
+      "target_match": false,
+      "score": -26.68073802428907,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/7",
+        "source_refs": [
+          "#/texts/44",
+          "#/texts/45",
+          "#/texts/46",
+          "#/texts/47",
+          "#/texts/48",
+          "#/texts/49"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "be790398041ded7b0f623a4bda3c2491fef858b3676bd47aa5a44e8e8bfb53da",
+          "occurrence_id": "6f0e18690611eb216c57460f37f768a2dc076ec7c25bb27b2eccbcdb45065f38",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/44",
+              "#/texts/45",
+              "#/texts/46",
+              "#/texts/47",
+              "#/texts/48",
+              "#/texts/49"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "chunk_id": "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-16 Pago\n\nEl pago de la subvención se efectuará con la comprobación del cumplimiento de los previa por parte de la organización beneficiaria de la realización de la actividad, el proyecto, el objetivo o la adopción del comportamiento para el que se concedió en los términos",
+      "target_match": false,
+      "score": -21.94103066789516,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/19",
+        "source_refs": [
+          "#/texts/97",
+          "#/texts/98"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "01e241b526b217cb56d60459c9a862030c84ce5816b364112312f2869ac45581",
+          "occurrence_id": "889fdba2ec70b50fb6e4ac4e85ee31271c3841e5a6175dd7d1aa8173bdaec700",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/97",
+              "#/texts/98"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "chunk_id": "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "La justificación de las subvenciones otorgadas está regulada en la base 25 de la Orden EMT/221/2026, de 8 de noviembre. 15.1 La organización beneficiaria debe presentar la justificación de la subvención en el plazo de tres meses a contar desde la finalización del periodo de ejecución de las actividades formativas objeto de la subvención. La justificación de la subvención debe llevarse a cabo mediante una cuenta justificativa sin aportación de justificantes de gasto con la aportación de un informe de auditor conforme al artículo 6 de la Orden ECO/172/2015, de 3 de junio, sobre las formas de justificación de subvenciones. 15.2 El plazo de justificación es de tres meses a contar desde la finalización del periodo de ejecución de las actividades formativas objeto de la subvención, es decir, finaliza el 21 de marzo de 2028. 15.3 Sin embargo, este plazo de justificación podrá ser ampliado a petición de la organización beneficiaria antes del plazo fijado para presentar la justificación, por razones debidamente motivadas, mediante el trámite electrónico habilitado por el órgano instructor. Este nuevo plazo no podrá superar la mitad del plazo inicialmente establecido. 15.4 La actividad subvencionada se podrá justificar con una desviación presupuestaria no superior al 10% entre el coste inicialmente presupuestado y el coste final justificado. Esta desviación no conllevará la reducción de la cuantía de la subvención otorgada, siempre que el importe correctamente justificado sea superior al importe de la subvención otorgada.",
+      "target_match": false,
+      "score": -18.775245196662567,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/96"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "740fd87d97a0baea62a170ac561c407427754f8cef706fd9ee1f9c6d217b7402",
+          "occurrence_id": "60cc90337ec569943e7ff8a68bdfc6d5739c68d2265c8f2b21171f3da20a3f05",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/96"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "chunk_id": "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805",
+      "document_id": "1893732ed27c87d348b36b0bcb6ccdb68300c5aba286ba12255fae0e5f65c5db",
+      "text": "Órgano convocante\n\nAUTONOMICA\n\nCATALUÑA\n\nDEPARTAMENT D'EMPRESA I TREBALL\n\nCódigo BDNS\n\n945390\n\nInstrumento de ayuda\n\nSUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+      "target_match": false,
+      "score": -14.995713296930031,
+      "locator": {
+        "group_key": "('Detalle de la convocatoria',)|paragraph|#/groups/0",
+        "source_refs": [
+          "#/texts/2",
+          "#/texts/3",
+          "#/texts/4",
+          "#/texts/5",
+          "#/texts/6",
+          "#/texts/7",
+          "#/texts/8",
+          "#/texts/9"
+        ]
+      },
+      "representation_sha256": "6671be542e6bee7de5eec6a947330defc7c2a6f9ccf354190636f77faee4b5bd",
+      "occurrences": [
+        {
+          "chunk_id": "ec613a17b74bd97545e29a82b0f3eec57a2d2f24823c3191d2278abad226a805",
+          "occurrence_id": "67f74856fc973b0c91167c37379841f47dec9e12761c98ec6518fcb048f5582b",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 14,
+          "document_occurrence_key": "7ac76441831334012ba7f09bffdb671e38b7b97fff5558619e11d4e376d4cc3e",
+          "relation": "convocatoria_ficha_pdf",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "ficha-pdf:945390",
+            "observation": {
+              "call_identifier": "945390",
+              "call_internal_identifier": 1146951,
+              "filename": "ficha-945390.pdf",
+              "media_type": "application/pdf",
+              "nombreFic": "ficha-945390.pdf",
+              "origin": {
+                "endpoint": "/convocatorias/pdf",
+                "operation": "GET /convocatorias/pdf",
+                "parameters": {
+                  "id": 1146951,
+                  "vpd": "GE"
+                }
+              },
+              "path": "objects/12/12463888c72bfbb696a451d8d9545f66e08b5cff7bb583fe1346faead58f6274",
+              "pdf_signature_valid": true,
+              "resource_type": "convocatoria_ficha_pdf",
+              "sha256": "12463888c72bfbb696a451d8d9545f66e08b5cff7bb583fe1346faead58f6274",
+              "size_bytes": 195687,
+              "status": "downloaded"
+            },
+            "chunk_locator": [
+              "#/texts/2",
+              "#/texts/3",
+              "#/texts/4",
+              "#/texts/5",
+              "#/texts/6",
+              "#/texts/7",
+              "#/texts/8",
+              "#/texts/9"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "chunk_id": "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "No se financiarán planos de formación que obtengan menos de 35 puntos en la valoración del proyecto.",
+      "target_match": false,
+      "score": -12.78810411852614,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/89"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "c3ae15f1f0ad286bd31c8c7348d07fb4b90c0dbed5e5e59a6d58a5130fd70323",
+          "occurrence_id": "94f8e5c413334bc3d7200827c45a1cdcab6d61f3e103cadca4bb12a18a7a248d",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/89"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "chunk_id": "3573635047925cd85c3ac5bcb30c237714c8456d4899ad46af781be4c413c6ed",
+      "document_id": "1893732ed27c87d348b36b0bcb6ccdb68300c5aba286ba12255fae0e5f65c5db",
+      "text": "ORDEN EMT/221/2026, de 8 de novembre, por la que se aprueban las BBRR de subvenciones para la financiación de planes de formación destinados a la formación para el desarrollo de funciones relacionadas con el diálogo social y la negociación colectiva.\n\nSector económico del beneficiario Región de impacto\n\nActividades relacionadas con el empleo ES51 - CATALUÑA\n\nFinalidad (política de gasto)\n\nFomento del Empleo\n\nDirección electrónica de las bases reguladoras\n\nhttps://dogc.gencat.cat/es/document-del-dogc/?documentId=1058946\n\nMecanismo de Recuperación y Resiliencia\n\nNO\n\nTipo de convocatoria\n\nConcurrencia competitiva - canónica Sede electrónica para la presentación de solicitudes\n\nFecha de registro\n\n27/11/2026\n\nPresupuesto total de la convocatoria\n\n1.817.944,00 €",
+      "target_match": false,
+      "score": -12.358180427617363,
+      "locator": {
+        "group_key": "('Título de las bases reguladoras',)|paragraph|#/groups/0",
+        "source_refs": [
+          "#/texts/17",
+          "#/texts/18",
+          "#/texts/19",
+          "#/texts/20",
+          "#/texts/21",
+          "#/texts/22",
+          "#/texts/23",
+          "#/texts/24",
+          "#/texts/25",
+          "#/texts/26",
+          "#/texts/27",
+          "#/texts/28",
+          "#/texts/29",
+          "#/texts/30",
+          "#/texts/31"
+        ]
+      },
+      "representation_sha256": "6671be542e6bee7de5eec6a947330defc7c2a6f9ccf354190636f77faee4b5bd",
+      "occurrences": [
+        {
+          "chunk_id": "3573635047925cd85c3ac5bcb30c237714c8456d4899ad46af781be4c413c6ed",
+          "occurrence_id": "cf6ff79e98f96b89f31e6c36841cffe351d40e8e36f2d97aa6de4477e0918948",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 14,
+          "document_occurrence_key": "7ac76441831334012ba7f09bffdb671e38b7b97fff5558619e11d4e376d4cc3e",
+          "relation": "convocatoria_ficha_pdf",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "ficha-pdf:945390",
+            "observation": {
+              "call_identifier": "945390",
+              "call_internal_identifier": 1146951,
+              "filename": "ficha-945390.pdf",
+              "media_type": "application/pdf",
+              "nombreFic": "ficha-945390.pdf",
+              "origin": {
+                "endpoint": "/convocatorias/pdf",
+                "operation": "GET /convocatorias/pdf",
+                "parameters": {
+                  "id": 1146951,
+                  "vpd": "GE"
+                }
+              },
+              "path": "objects/12/12463888c72bfbb696a451d8d9545f66e08b5cff7bb583fe1346faead58f6274",
+              "pdf_signature_valid": true,
+              "resource_type": "convocatoria_ficha_pdf",
+              "sha256": "12463888c72bfbb696a451d8d9545f66e08b5cff7bb583fe1346faead58f6274",
+              "size_bytes": 195687,
+              "status": "downloaded"
+            },
+            "chunk_locator": [
+              "#/texts/17",
+              "#/texts/18",
+              "#/texts/19",
+              "#/texts/20",
+              "#/texts/21",
+              "#/texts/22",
+              "#/texts/23",
+              "#/texts/24",
+              "#/texts/25",
+              "#/texts/26",
+              "#/texts/27",
+              "#/texts/28",
+              "#/texts/29",
+              "#/texts/30",
+              "#/texts/31"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "chunk_id": "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "requisitos para la obtención de la condición de organización beneficiaria o con la justificación establecidos en la base 26 de la Orden EMT/221/2026, de 8 de noviembre. 16.2 Se produce la pérdida del derecho al cobro total o parcial de la subvención en caso de falta de justificación o de concurrencia de alguna de las causas previstas en el artículo 37 de la Ley 38/2003, de 17 de noviembre, general de subvenciones, y en el artículo 98 del Decreto legislativo 3/2002, de 24 de diciembre, por el que se aprueba el texto refundido de la Ley de finanzas públicas de Cataluña.",
+      "target_match": false,
+      "score": -12.142983958641857,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/99"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "0e54cde42f4af2fce70138ba0a0cbc97ec354df6e90c3bfd8109eb3dd5b72972",
+          "occurrence_id": "cb57726c9795de623fbb8f088a8ac1d608c6500b1a20e6c25910980dc0c2e911",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/99"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "chunk_id": "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-El control de participación y la asistencia de las personas participantes.\n\n-El control de ejecución de acuerdo con el proyecto presentado.\n\n-Una participación mínima del 80% de personas inscritas.",
+      "target_match": false,
+      "score": -11.693929888666688,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/10",
+        "source_refs": [
+          "#/texts/61",
+          "#/texts/62",
+          "#/texts/63"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "c86b4254e8c7fb85450e57142d1ed3ce95b74ff8fe692f25db59db4d2a25a609",
+          "occurrence_id": "0ed3f09b1128e62aeb8fca08346a32c36741a4e28c3cde700b510aeaf6357464",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/61",
+              "#/texts/62",
+              "#/texts/63"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "chunk_id": "02cd6da9487554dcfab165289ddf1bdf779d1d3bf49725e7285e110e0f1e261a",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-Los certificados de asistencia debidamente firmados por las personas participantes y por la entidad.\n\n-El programa de los cursos realizados.",
+      "target_match": false,
+      "score": -11.145475550875705,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/11",
+        "source_refs": [
+          "#/texts/65",
+          "#/texts/66"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "02cd6da9487554dcfab165289ddf1bdf779d1d3bf49725e7285e110e0f1e261a",
+          "occurrence_id": "cf617d4cbc6bf0f2baa47fbce90993b5847703b50184233754d6fbcfd559c851",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/65",
+              "#/texts/66"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "chunk_id": "c3562710ab77587297266d132762988aed4a418a6479d70eaa56221508736da3",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "El objeto de la subvención son las acciones destinadas a la financiación de planes de formación en el ámbito de Cataluña, dirigidos a la capacitación de personas que, por razón de su actividad, estén relacionadas con los procesos de negociación colectiva o diálogo social, ya sea mediante su participación directa, o mediante la dirección, el apoyo o la asistencia técnica sindical o empresarial. No pueden ir a cargo de estas subvenciones los gastos relacionados con la participación institucional de las entidades beneficiarias.\n\nLas actividades objeto de esta subvención deberán integrar la perspectiva de género interseccional en todas las áreas y los niveles de intervención de su ámbito funcional, con el fin de aportar elementos de análisis sobre las causas de la discriminación de género, herramientas para erradicarlas, propuestas sindicales para alcanzar una igualdad real y efectiva, buenas prácticas y reflexiones desde una perspectiva sindical feminista para un cambio de modelo económico más justo, equitativo, solidario y sostenible.\n\nLa finalidad de la subvención es fomentar las políticas en el ámbito del diálogo social y la negociación colectiva, dotando a los agentes sociales de los recursos necesarios para que promuevan y gestionen las acciones formativas dirigidas a la capacitación de las funciones relacionadas con estos dos objetivos.\n\nDe acuerdo con el artículo 8 de la Ley 38/2003, de 17 de noviembre, general de subvenciones, y con referencia al Plan estratégico de subvenciones del Departamento de Empresa y Trabajo de la Generalitat de Catalunya para el periodo 2025-2028 (código PES25-28_EMT0100), este proyecto contribuye a alcanzar el objetivo departamental de generar puestos de trabajo de calidad y de modernizar y dinamizar el tejido productivo fortaleciendo el diálogo social y la negociación colectiva.",
+      "target_match": false,
+      "score": -11.052058794962537,
+      "locator": {
+        "group_key": "('Anexo',)|list|#/groups/2",
+        "source_refs": [
+          "#/texts/27",
+          "#/texts/28",
+          "#/texts/29",
+          "#/texts/30"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "c3562710ab77587297266d132762988aed4a418a6479d70eaa56221508736da3",
+          "occurrence_id": "c3b46a7eaf2e00bdf89a13f9e3e8d022e0e1e426b8fb08374c1e80fa2909ea15",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/27",
+              "#/texts/28",
+              "#/texts/29",
+              "#/texts/30"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "chunk_id": "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros y está consignada en la aplicación presupuestaria IU1704 D/482002000/3330/0000 FPAO del presupuesto de la Dirección General del Diálogo Social vigente para el año 2026.",
+      "target_match": true,
+      "score": -10.626156467407744,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/5",
+        "source_refs": [
+          "#/texts/40"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "c26f6fce54f6012e6362ae3535f9155eafec58c8d33c084bd503860e81abdd84",
+          "occurrence_id": "cd404a5729bde757622f75606eb372ca2f43c199954bc3001345f991a460c2ce",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/40"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "chunk_id": "5cc4d8ebbbe13e3005a91ea95c7b8e23aad091f55f70e33f8a1fe75adb074fcf",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Representatividad de las organizaciones solicitantes en el ámbito correspondiente: máximo 70 puntos, en función de la mayor representatividad.\n\nPlanteamiento general, diseño y contenido de la actuación formativa, incluida la coherencia con los objetivos y los resultados esperados y la metodología de desarrollo: máximo 30 puntos, que deben distribuirse del modo siguiente:\n\nb.1 Coherencia formativa, con una puntuación máxima de 15 puntos, de acuerdo con los parámetros siguientes:\n\n-Diseño del plan de formación, con una puntuación máxima de 10 puntos.\n\n-Capacidad técnica de la entidad solicitante, con una puntuación máxima de 5 puntos.",
+      "target_match": false,
+      "score": -10.394675482399443,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/15",
+        "source_refs": [
+          "#/texts/78",
+          "#/texts/79",
+          "#/texts/80",
+          "#/texts/81",
+          "#/texts/82"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "5cc4d8ebbbe13e3005a91ea95c7b8e23aad091f55f70e33f8a1fe75adb074fcf",
+          "occurrence_id": "6f2ed306816625c2c798721f2c02f3ac0e346cda2dd815aca68a7c5b19cd370f",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "chunk_id": "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Contra la resolución de concesión y de denegación de las subvenciones, que no agota la vía administrativa, se puede presentar recurso de alzada ante la persona titular del Departamento de Empresa y Trabajo en el plazo de un mes, a contar desde el día siguiente al de la notificación de la resolución, según lo establecido en los artículos 121 y 122 de la Ley 39/2015, de 1 de octubre, del procedimiento administrativo común de las administraciones públicas, y en el artículo 76 de la Ley 26/2010, de 3 de agosto, de régimen jurídico y de procedimiento de las administraciones públicas de Cataluña. 13.3 El plazo máximo para emitir y notificar la resolución es de un mes, contado desde la fecha de finalización del plazo de presentación de solicitudes. 13.4 Transcurrido este plazo, si no se ha dictado y notificado una resolución expresa, la solicitud se entiende desestimada por silencio administrativo, conforme a lo establecido en el artículo 55.1.a) de la Ley 26/2010, de 3 de agosto, de régimen jurídico y de procedimiento de las administraciones públicas de Cataluña.\n\n-14 Plazo de ejecución de la actividad\n\nLas actividades que se deban llevar a cabo para el cumplimiento del objeto de la subvención se deben ejecutar en el periodo siguiente: -Fecha de inicio: 22 de diciembre de 2026. -Fecha final: 21 de diciembre de 2027.",
+      "target_match": false,
+      "score": -10.35760196264111,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/91",
+          "#/texts/93",
+          "#/texts/94"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "47d0f2ab368b045beb7f1587ee0efae4f94d94d2a60a9c0e5a5dc14832fe20a7",
+          "occurrence_id": "8da70096655f9ce1890fd8c645a8d7ea112d2f3400ef3a3cf21b38cf474265cf",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/91",
+              "#/texts/93",
+              "#/texts/94"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "chunk_id": "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Dado que el objeto de la subvención consiste en la financiación de actividades que debe ejercer la persona solicitante, se podrá reformular la solicitud para ajustar los compromisos y las condiciones a la subvención otorgable, de acuerdo con lo establecido en la base 19 de la Orden EMT/221/2026, de 8 de noviembre.",
+      "target_match": false,
+      "score": -10.19871466763581,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/54"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "232f8bbf3e06080420a6140bf5e8d3e465ca76a41369fa9a23080a46978dfef7",
+          "occurrence_id": "e074ef38ad9947cba366fd70f2d67e5ec3ffe43c3601aff852cc80f9eada82e1",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/54"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "chunk_id": "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Los gastos subvencionables de la presente subvención, de acuerdo con el artículo 31 de la Ley 38/2003, general de subvenciones, son los indicados en la base 11 de la Orden\n\nEMT/221/2026, de 8 de noviembre. Además, en virtud de lo previsto en la base 11.3 de dicha Orden, las entidades beneficiarias también pueden destinar una parte de la subvención a compensar los gastos derivados del informe auditor, de acuerdo con los límites siguientes: -Subvenciones iguales o inferiores a 50.000 euros: 5% de la subvención obtenida y con el límite de 2.250 euros. -Subvenciones de 50.001 a 250.000 euros: 4,5% de la subvención obtenida y con el límite de 6.000 euros. -Subvenciones de 250.001 a 500.000 euros: 3,5% de la subvención obtenida y con el límite de 15.000 euros. -Subvenciones de 500.001 a 1.750.000 euros: 3% de la subvención obtenida y con el límite",
+      "target_match": false,
+      "score": -9.841048932098284,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/69",
+          "#/texts/70"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "fc1b7fdab63f4a33cda2e6f5f35a257056ce1e0caa5ee3ea8fa67c9675f8d689",
+          "occurrence_id": "813fda543c3e1179678c522870d7e94f6b3916eb0d3ef7da530d6a3c4086f43f",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/69",
+              "#/texts/70"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "chunk_id": "c8a47e6a3224249df80e6c795e2b42174dc49d1b25361486a9bad171d229c84d",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "De acuerdo con la base 16.2 de la Orden EMT/221/2026, de 8 de noviembre, la Comisión Técnica de Valoración está compuesta por la persona titular de la Dirección General del Diálogo Social, que ejerce las funciones de presidente o presidenta; por la persona encargada de la coordinación de las subvenciones y la gestión jurídica de la Dirección General, que ejerce las funciones de secretario o secretaria; y por una persona técnica de la gestión de las subvenciones, que actuará como vocal.\n\nEl presidente o la presidenta también podrá designar a las personas suplentes, que sustituirán a las personas titulares en los casos de ausencia, de vacante, de enfermedad o por cualquier otra causa justificada. Las personas se pueden designar por un tiempo indefinido o para una sesión determinada.",
+      "target_match": false,
+      "score": -9.044007578029468,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/73",
+          "#/texts/75"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "c8a47e6a3224249df80e6c795e2b42174dc49d1b25361486a9bad171d229c84d",
+          "occurrence_id": "974186d9cc152ab840c6e2aeebf0635ace443dd6b71883be9eb960a0172dbb95",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/73",
+              "#/texts/75"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "chunk_id": "a539b63ff5efafb4046b7bd0dd062200dc0b34e4888e44b85da4da329d8c4d24",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "La concesión de la subvención se efectúa en régimen de concurrencia competitiva.",
+      "target_match": false,
+      "score": -8.540162229960183,
+      "locator": {
+        "group_key": "('-2 Procedimiento de concesión de la subvención',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/32"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "a539b63ff5efafb4046b7bd0dd062200dc0b34e4888e44b85da4da329d8c4d24",
+          "occurrence_id": "1928cc4c3760c9ea8cf879589a8c691d19c055739b81f0905bfb265fe73cbfe3",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/32"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "chunk_id": "8de7e04c143f54bb7643b04e6142ea8acf58fe936020cba8edd07b84a011f795",
+      "document_id": "bd21070a15948856d85fead0ea56a57d050164080b4517b20eb6fc0507a0b3e1",
+      "text": "instrumentos.descripcion: SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+      "target_match": false,
+      "score": -8.235570546879565,
+      "locator": {
+        "group_key": "instrumentos[0].descripcion",
+        "source_refs": [
+          "instrumentos[0].descripcion"
+        ]
+      },
+      "representation_sha256": "94a44ae9a2b4203f3dc91d28536811486568dc84403f3b02073b915bc56fdda0",
+      "occurrences": [
+        {
+          "chunk_id": "8de7e04c143f54bb7643b04e6142ea8acf58fe936020cba8edd07b84a011f795",
+          "occurrence_id": "b74caac02f4da1c725ffc25c0ae5d8cc4ba500870e307c8c5281dabdd1e786d9",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": null,
+          "document_occurrence_key": "47653e19f50b9af30e0ae051d9998fe1db6e7448fcf547a28c70a16f23aba291",
+          "relation": "api_json_original",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "processing_manifest": "derived/calls/bdns/945390/20261129T142156042109+0000/manifest.json",
+            "representation_path": "derived/calls/bdns/945390/20261129T142156042109+0000/normalized.json",
+            "chunk_locator": [
+              "instrumentos[0].descripcion"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "chunk_id": "f56c8b2bb8f63470b39ba09c60d241c564b9bb8d0499a059d3700be7bed3341e",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "agote los fondos disponibles, el remanente se podrá aplicar a la otra parte. 5.3 El otorgamiento de las subvenciones está condicionado a la existencia de disponibilidad presupuestaria para esta finalidad y supeditado a la posibilidad de reducir parcial o totalmente la subvención, antes de que se dicte la resolución de otorgamiento, a consecuencia de las restricciones que pudieran derivar del cumplimiento de los objetivos de",
+      "target_match": false,
+      "score": -7.743721374026531,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/43"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "f56c8b2bb8f63470b39ba09c60d241c564b9bb8d0499a059d3700be7bed3341e",
+          "occurrence_id": "3eaa3a22892fd4b2073cb2cccfda1ff6445bc9cc1999bba240fb8c53ac852353",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/43"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "chunk_id": "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "La organización solicitante debe cumplir los requisitos para obtener la condición de organización beneficiaria de acuerdo con lo establecido en las bases 5 y 6 de la Orden EMT/221/2026, de 8 de noviembre.\n\nAsimismo, de acuerdo con el artículo 92.5 del Decreto legislativo 3/2002, de 24 de diciembre, del texto refundido de la Ley de finanzas públicas de Cataluña, las organizaciones solicitantes deben cumplir con la cuota de reserva para la integración social de las personas con discapacidad establecida por la legislación vigente.",
+      "target_match": false,
+      "score": -7.515328463947108,
+      "locator": {
+        "group_key": "('-2 Procedimiento de concesión de la subvención',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/37",
+          "#/texts/38"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "e31d7cacd09a80dbe8193706ef5be593b1c1382ea3270d7150f3794a23790ec8",
+          "occurrence_id": "f2fce11166eca4c5b272bc325b3ea851761a2de57813a361adf230f1e06aff5b",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/37",
+              "#/texts/38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "chunk_id": "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "otorgada, para el que no se exigen garantías, conforme al artículo 42.1 del Real decreto 887/2006, y para el que se requiere la programación de actividades y su inicio. 16.4 La tramitación del documento de obligación del 40% restante se iniciará en cuanto esté justificada correctamente la subvención y cuando se haya cumplido su finalidad a juicio del órgano gestor, y también conforme a lo establecido en las bases y en la normativa aplicables.",
+      "target_match": false,
+      "score": -7.290253984422497,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/102"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "eb007fc8cf9f2a9cd53c1a2be25833802a3176dd4e74905cf1acb58afec0ba04",
+          "occurrence_id": "db193577d27eda7561deaa1cfcf87aeed61008318f0b867246f41b1b58053da0",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/102"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "chunk_id": "12c13a6eef8003fd1fa1bcaa49a389dc4df13c7d3f705c8225f670d9aed6de82",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Resolución EMT/…/...., de [dd] de [mes], por la que se aprueba la convocatoria para el año 2026 para la concesión de subvenciones para la financiación de planes de formación del ámbito de Cataluña, dirigidos a la capacitación para el desarrollo de las funciones relacionadas con el diálogo social y la negociación colectiva\n\nDada la Orden EMT/221/2026, de 8 de noviembre, por la que se aprueban las bases reguladoras que deben regir la convocatoria para la concesión de subvenciones para la financiación de planes de formación del ámbito de Cataluña, dirigidos a la capacitación para el desarrollo de las funciones relacionadas con el diálogo social y la negociación colectiva;\n\nDado el Decreto legislativo 3/2002, de 24 de diciembre, por el que se aprueba el texto refundido de la Ley de finanzas públicas de Cataluña y, en lo que tenga la consideración de normativa básica, la Ley 38/2003, de 17 de noviembre, general de subvenciones, y el Reglamento que la desarrolla, aprobado por el Real decreto 887/2006, de 21 de julio;\n\nPor todo ello,\n\nResuelvo:\n\nAprobar y publicar la convocatoria de subvenciones que consta en el anexo de la presente Resolución.",
+      "target_match": false,
+      "score": -6.8509894781732905,
+      "locator": {
+        "group_key": "()|paragraph|#/body",
+        "source_refs": [
+          "#/texts/0",
+          "#/texts/1",
+          "#/texts/2",
+          "#/texts/3",
+          "#/texts/4",
+          "#/texts/5"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "12c13a6eef8003fd1fa1bcaa49a389dc4df13c7d3f705c8225f670d9aed6de82",
+          "occurrence_id": "f9a56146798d1a3a475f0f784fac83b9fcef461e8419cd7cf6227720ea365dd2",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/0",
+              "#/texts/1",
+              "#/texts/2",
+              "#/texts/3",
+              "#/texts/4",
+              "#/texts/5"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "chunk_id": "fc66e865b8e60467b9235148a22a678924f62143f59d26820bd8f0d854ecf275",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Tal como se establece en las bases reguladoras, y de conformidad con la normativa vigente en materia de protección de datos, la Administración de la Generalitat tratará los datos de carácter personal incluidos en las solicitudes y la documentación aportada por cada persona\n\nsolicitante con la finalidad de tramitar y realizar el seguimiento de esta convocatoria de subvenciones, de acuerdo con los principios de licitud, lealtad, transparencia, seguridad y confidencialidad establecidos por la normativa sobre protección de datos.",
+      "target_match": false,
+      "score": -6.361778912517929,
+      "locator": {
+        "group_key": "('-3 Tratamiento de datos',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/14",
+          "#/texts/15"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "fc66e865b8e60467b9235148a22a678924f62143f59d26820bd8f0d854ecf275",
+          "occurrence_id": "0db81381a09ef44c940a3276434dde8271b3ea63301a9c694f5dd645e815f44b",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/14",
+              "#/texts/15"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "chunk_id": "38f9035b6c8233e831990d134896384a1021811197352e73551d4b5857f43644",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-4 Requisitos para obtener la condición de persona beneficiaria",
+      "target_match": false,
+      "score": -5.86658708294769,
+      "locator": {
+        "group_key": "('-2 Procedimiento de concesión de la subvención',)|list|#/groups/4",
+        "source_refs": [
+          "#/texts/36"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "38f9035b6c8233e831990d134896384a1021811197352e73551d4b5857f43644",
+          "occurrence_id": "ae8daaf4a11eaea6d12ed89471e316d273de12c9973e6519764b0d522e3080c0",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/36"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "chunk_id": "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "En el supuesto de que la persona beneficiaria de la subvención quiera hacer la devolución voluntaria de las cantidades percibidas sin requerimiento previo de la Administración, debe comunicar la renuncia de la subvención al órgano competente, que debe dictar y notificar la resolución de aceptación, conforme a lo establecido en el artículo 94 de la Ley 39/2015, de 1 de octubre, del procedimiento administrativo común de las administraciones públicas, así como la carta de pago con la cuantía que se debe reintegrar.\n\nLos intereses de demora se calcularán desde la fecha en la que se efectuó el pago hasta la fecha en la que se acuerde la procedencia del reintegro o la fecha de la devolución efectiva si es anterior.\n\nEn los casos que el reintegro se efectúe a instancia del órgano competente, debe notificarse la cuantía a reintegrar en la carta de pago correspondiente.",
+      "target_match": false,
+      "score": -5.851865176013591,
+      "locator": {
+        "group_key": "('-2 Reintegro',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/10",
+          "#/texts/11",
+          "#/texts/12"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "793837e737286fd8e112db2496be2a523847f5f8861af2419fdcd5fe68d155af",
+          "occurrence_id": "7e8b8efe53b36eac14c580cc5721e7be332cd8732dfea36612381218c463c52e",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/10",
+              "#/texts/11",
+              "#/texts/12"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "chunk_id": "67197e0b3864e791d6f6c4b794a69b00159c223256831d7d8eadf843ca3330c3",
+      "document_id": "bd21070a15948856d85fead0ea56a57d050164080b4517b20eb6fc0507a0b3e1",
+      "text": "descripcionBasesReguladoras: ORDEN EMT/221/2026, de 8 de novembre, por la que se aprueban las BBRR de subvenciones para la financiación de planes de formación destinados a la formación para el desarrollo de funciones relacionadas con el diálogo social y la negociación colectiva.",
+      "target_match": false,
+      "score": -5.743295092050651,
+      "locator": {
+        "group_key": "descripcionBasesReguladoras",
+        "source_refs": [
+          "descripcionBasesReguladoras"
+        ]
+      },
+      "representation_sha256": "94a44ae9a2b4203f3dc91d28536811486568dc84403f3b02073b915bc56fdda0",
+      "occurrences": [
+        {
+          "chunk_id": "67197e0b3864e791d6f6c4b794a69b00159c223256831d7d8eadf843ca3330c3",
+          "occurrence_id": "8cb791ada3f9e90d1f53ddd2ab59d80981fbee9e1d457011439e07928c06a463",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": null,
+          "document_occurrence_key": "47653e19f50b9af30e0ae051d9998fe1db6e7448fcf547a28c70a16f23aba291",
+          "relation": "api_json_original",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "processing_manifest": "derived/calls/bdns/945390/20261129T142156042109+0000/manifest.json",
+            "representation_path": "derived/calls/bdns/945390/20261129T142156042109+0000/normalized.json",
+            "chunk_locator": [
+              "descripcionBasesReguladoras"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "chunk_id": "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-13 Resolución del procedimiento y notificación a la persona interesada 13.1 Las propuestas provisionales de concesión, las resoluciones y los acuerdos resolutorios de subvenciones se publican en el tablón electrónico de la Administración de la Generalitat de Catalunya (https://tauler.seu.cat/inici.do?idens=1), sin perjuicio de que se puedan utilizar adicionalmente otros medios electrónicos. Esta publicación sustituye la notificación individual y tiene los mismos efectos. La publicación en el tablón electrónico de la Administración de la Generalitat de Catalunya debe identificar las organizaciones solicitantes y omitir los datos personales de las personas representantes y participantes. 13.2 Corresponde a la persona titular del órgano instructor resolver sobre la inadmisión y el desistimiento de la subvención. Corresponde a la persona titular del órgano concedente resolver sobre la concesión y la denegación.",
+      "target_match": false,
+      "score": -5.5987161672148,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/17",
+        "source_refs": [
+          "#/texts/90"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "e70dcaf605c65ca2f717ae0e6f7e770b93704c2e6c40512f8a8271b60c8419ea",
+          "occurrence_id": "e7917b7bab36115b9a3938e22896dbf4f9c6f2e4f09af60534b50989321db994",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/90"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "chunk_id": "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+      "document_id": "1893732ed27c87d348b36b0bcb6ccdb68300c5aba286ba12255fae0e5f65c5db",
+      "text": "Sí\n\nFecha de inicio del periodo de solicitud\n\nDes de l'endemà de la publicació en el diari oficial de la convocatòria inicial\n\nInformación específica sobre Ayudas de Estado y de minimis\n\nSA Number (Referencia de Ayuda de Estado)\n\nSA Number (Enlace UE)\n\nReglamento (UE)\n\nObjetivos\n\n¿Se puede solicitar indefinidamente?\n\nNo\n\nFecha de finalización del periodo de solicitud\n\n05 Dies Hàbils\n\n¿Cofinanciado con fondos UE?\n\nNo\n\nSector de productos\n\n¿El extracto de la convocatoria se publica en diario oficial?",
+      "target_match": false,
+      "score": -5.518517652169946,
+      "locator": {
+        "group_key": "('Información sobre la solicitud',)|paragraph|#/groups/1",
+        "source_refs": [
+          "#/texts/35",
+          "#/texts/36",
+          "#/texts/37",
+          "#/texts/38",
+          "#/texts/39",
+          "#/texts/40",
+          "#/texts/41",
+          "#/texts/42",
+          "#/texts/43",
+          "#/texts/44",
+          "#/texts/45",
+          "#/texts/46",
+          "#/texts/47",
+          "#/texts/48",
+          "#/texts/49",
+          "#/texts/50"
+        ]
+      },
+      "representation_sha256": "6671be542e6bee7de5eec6a947330defc7c2a6f9ccf354190636f77faee4b5bd",
+      "occurrences": [
+        {
+          "chunk_id": "4cac4bc23203f7dcc033216d315efe70ef9f231c266041e7943f6d864a14ae87",
+          "occurrence_id": "39bd1184b9a71393ee83eb8c7f898e72a3f67b47beee83037f407eec70516e37",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 14,
+          "document_occurrence_key": "7ac76441831334012ba7f09bffdb671e38b7b97fff5558619e11d4e376d4cc3e",
+          "relation": "convocatoria_ficha_pdf",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "ficha-pdf:945390",
+            "observation": {
+              "call_identifier": "945390",
+              "call_internal_identifier": 1146951,
+              "filename": "ficha-945390.pdf",
+              "media_type": "application/pdf",
+              "nombreFic": "ficha-945390.pdf",
+              "origin": {
+                "endpoint": "/convocatorias/pdf",
+                "operation": "GET /convocatorias/pdf",
+                "parameters": {
+                  "id": 1146951,
+                  "vpd": "GE"
+                }
+              },
+              "path": "objects/12/12463888c72bfbb696a451d8d9545f66e08b5cff7bb583fe1346faead58f6274",
+              "pdf_signature_valid": true,
+              "resource_type": "convocatoria_ficha_pdf",
+              "sha256": "12463888c72bfbb696a451d8d9545f66e08b5cff7bb583fe1346faead58f6274",
+              "size_bytes": 195687,
+              "status": "downloaded"
+            },
+            "chunk_locator": [
+              "#/texts/35",
+              "#/texts/36",
+              "#/texts/37",
+              "#/texts/38",
+              "#/texts/39",
+              "#/texts/40",
+              "#/texts/41",
+              "#/texts/42",
+              "#/texts/43",
+              "#/texts/44",
+              "#/texts/45",
+              "#/texts/46",
+              "#/texts/47",
+              "#/texts/48",
+              "#/texts/49",
+              "#/texts/50"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "chunk_id": "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "El plazo para presentar el formulario de solicitud con la documentación anexa incluida empieza a las 9 h del primer día hábil siguiente al de la publicación de esta Resolución en el Diari Oficial de la Generalitat de Catalunya y termina a las 14 h del quinto día hábil a contar desde el inicio del plazo.\n\nLas solicitudes de subvención deben presentarse digitalmente y se formalizarán según los modelos que constan en la Sede electrónica.",
+      "target_match": false,
+      "score": -5.1932786576132735,
+      "locator": {
+        "group_key": "('-1 Plazo y forma de presentación de solicitudes',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/7",
+          "#/texts/8"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "e01c523b8e86a660cb2d95d123427d4f8d26b6f30b85863b51d4ee4f3c4787fc",
+          "occurrence_id": "d6379ff2ab9124eb208c44e2a8dfa6fcd0d688f950d26d51c79e1036eeee6b69",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/7",
+              "#/texts/8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "chunk_id": "ab98c9ca8b90aa2f3a7cb05a952395159aab86a541288901cfc12bd297c7b672",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "3.2 El órgano competente para dictar la resolución de concesión es la persona titular de la Secretaría de Trabajo, de acuerdo con la base 2 de la Orden EMT/221/2026, de 8 de noviembre.",
+      "target_match": false,
+      "score": -4.511170436422085,
+      "locator": {
+        "group_key": "('-2 Procedimiento de concesión de la subvención',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/35"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "ab98c9ca8b90aa2f3a7cb05a952395159aab86a541288901cfc12bd297c7b672",
+          "occurrence_id": "f4bc3a4e3ec53aa6ff05d79fd00af6333041e76f6781a0337c7a4977bd7a9165",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/35"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "chunk_id": "2f52782d0f20dba87693fb67b51602275c4fd07909f3fb44ff1efe9dc3bedefe",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-3 Órganos competentes para la instrucción y resolución del procedimiento\n\nEl órgano competente para la instrucción del procedimiento es la persona titular de la Dirección General del Diálogo Social, de acuerdo con la base 2 de la Orden EMT/221/2026, de 8 de noviembre.",
+      "target_match": false,
+      "score": -4.18859285162745,
+      "locator": {
+        "group_key": "('-2 Procedimiento de concesión de la subvención',)|list|#/groups/3",
+        "source_refs": [
+          "#/texts/33",
+          "#/texts/34"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "2f52782d0f20dba87693fb67b51602275c4fd07909f3fb44ff1efe9dc3bedefe",
+          "occurrence_id": "67272e458005d99e831d899a75750fd9121b0d4da304303dfca55d38a6cf6f9f",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/33",
+              "#/texts/34"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "chunk_id": "0ac6aed39178c4add984e11497a6e378fa73928a8b9711774d3b5e749bc90677",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-15 Justificación",
+      "target_match": false,
+      "score": -4.043461240967707,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/18",
+        "source_refs": [
+          "#/texts/95"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "0ac6aed39178c4add984e11497a6e378fa73928a8b9711774d3b5e749bc90677",
+          "occurrence_id": "75aa85713f1d8d4188457ddde017f2475a5ab8d572bd7d71e280cf167f4207bc",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/95"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 35,
+      "chunk_id": "08ba5e5679719e87c061bbc25ef0a8950d04c6d10f0ce4d76b05e9e497164a6c",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Convocatoria para el año 2026 para la concesión de subvenciones para la financiación de planes de formación del ámbito de Cataluña, dirigidos a la capacitación para el desarrollo de las funciones relacionadas con el diálogo social y la negociación colectiva (ref. BDNS XXXX)\n\nLa presente convocatoria no requiere notificación o comunicación a la Comisión Europea, dado que no es aplicable el artículo 107.1 del Tratado de funcionamiento de la Unión Europea por no poseer todos los requisitos contenidos en este, ya que las subvenciones previstas en la presente convocatoria no suponen una ventaja económica, y no falsean ni pueden falsear la competencia, ni los intercambios comerciales entre los estados miembros.",
+      "target_match": false,
+      "score": -4.035359639474919,
+      "locator": {
+        "group_key": "('Anexo',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/22",
+          "#/texts/23"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "08ba5e5679719e87c061bbc25ef0a8950d04c6d10f0ce4d76b05e9e497164a6c",
+          "occurrence_id": "47e7e8c9073e3d5be60ae2914c1e775106dbce5983eac19d216cb0bfdb78901c",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/22",
+              "#/texts/23"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "chunk_id": "bdf12f027a36953f22c35544e8ba82aa43fbc189784092aad0a823a070b608de",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-10 Gastos subvencionables",
+      "target_match": false,
+      "score": -3.995246074455652,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/12",
+        "source_refs": [
+          "#/texts/68"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "bdf12f027a36953f22c35544e8ba82aa43fbc189784092aad0a823a070b608de",
+          "occurrence_id": "6c95509a978d1143ac53713046c63f2a255d905f0c91ca64f9d11170901f3ce5",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/68"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 37,
+      "chunk_id": "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Las entidades beneficiarias deben acreditar:",
+      "target_match": false,
+      "score": -3.902184963412704,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/60"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "df6aac270e629721784683a86ef4e8faf2a43f3a96bede439ae556ad1d994412",
+          "occurrence_id": "1db68280275cd1b564c1d4d10618885448baa27fec43939f32c0ff5087c0fdb8",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/60"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "chunk_id": "2ad015de9fe01e5609ce5cb4f899bc45555c3e39d3a41690c7d275888950137a",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Y los elementos acreditativos mínimos necesarios serán:",
+      "target_match": false,
+      "score": -3.813360505828314,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/64"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "2ad015de9fe01e5609ce5cb4f899bc45555c3e39d3a41690c7d275888950137a",
+          "occurrence_id": "a677fe3d53a4f3669132649003b2fc4a9747213d5225d8b923f601aaab4a1f4f",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "chunk_id": "a0e00d762dc5eadda2c2a441d728ec960eb016846bbd86507e97aceb58def4c8",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-12 Criterios de valoración de las solicitudes",
+      "target_match": false,
+      "score": -3.813360505828314,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/14",
+        "source_refs": [
+          "#/texts/76"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "a0e00d762dc5eadda2c2a441d728ec960eb016846bbd86507e97aceb58def4c8",
+          "occurrence_id": "6881b9e34f9facdfeee8c01d99aa0671bb1932e050fab21bce589c50bb9e4c9d",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/76"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "chunk_id": "f56c0ddfc6c42de03725c24dd17e0abcffe294b1755a9ce33295b9a60b3f3943",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "de 25.000 euros.\n\n-11 Comisión Técnica de Valoración",
+      "target_match": false,
+      "score": -3.7284898270667224,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/13",
+        "source_refs": [
+          "#/texts/71",
+          "#/texts/72"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "f56c0ddfc6c42de03725c24dd17e0abcffe294b1755a9ce33295b9a60b3f3943",
+          "occurrence_id": "a456b4d223051a80c7d0d4a37a2abf0ae2c630e03cf371b49bc8a78d798ecfba",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/71",
+              "#/texts/72"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "chunk_id": "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "La documentación que debe adjuntarse a la solicitud es la siguiente:",
+      "target_match": false,
+      "score": -3.647314687010956,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/50"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "74f5efd2ee2aa579e3f006c470f999f439aa3b6440bc3350136a143a9b7c7e90",
+          "occurrence_id": "5acd2daf5aeb5a88106021a07f8259811daa6f2e012dd8eace423ee7d558344b",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/50"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "chunk_id": "c1bdfff55a9a6a4b6041bde0c34a831df16d99a6e123fc476201146c1902d2f6",
+      "document_id": "7fb9369581fc577d39435d3a80e5cf6fc1ccf2e9c455f24eda85b913337c714b",
+      "text": "-5 Quantia total màxima de la convocatòria\n\nLa quantia màxima prevista per a aquesta convocatòria és de 1.817.944,00 euros i està consignada a l'aplicació pressupostària IU1704 D/482002000/3330/0000 FPAO del pressupost de la Direcció General del Diàleg Social vigent per a l'any 2026.\n\nEs destina el 50% dels fons disponibles al finançament dels plans de formació presentats per les organitzacions empresarials i el 50% restant a les organitzacions",
+      "target_match": false,
+      "score": -3.418432124272386,
+      "locator": {
+        "group_key": "('Annex',)|list|#/groups/4",
+        "source_refs": [
+          "#/texts/59",
+          "#/texts/60",
+          "#/texts/61"
+        ]
+      },
+      "representation_sha256": "475f36a61bc701406ff0787841e211cf8610af9f26a1f9d64ddd42f0510e6461",
+      "occurrences": [
+        {
+          "chunk_id": "c1bdfff55a9a6a4b6041bde0c34a831df16d99a6e123fc476201146c1902d2f6",
+          "occurrence_id": "ec0c9ca4120516335695ea183fb97a440982cb49a513ee26e349ac72c778c6d2",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 6,
+          "document_occurrence_key": "b4daf6fbb2e080d081cc343f6adb738f8eddd293a3d3cafbcfd184866a53797a",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564956",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564956,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564956
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en otra lengua de la convocatoria",
+              "id": 1564956,
+              "long": 543057,
+              "nombreFic": "20261127_res_conv_fpao_v5_2026_cat_signed_CA.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/59",
+              "#/texts/60",
+              "#/texts/61"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "chunk_id": "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+      "document_id": "bd21070a15948856d85fead0ea56a57d050164080b4517b20eb6fc0507a0b3e1",
+      "text": "advertencia: La reutilización de los datos del Sistema Nacional de Publicidad de Subvenciones y Ayudas Públicas está sujeta a una serie de restricciones y consideraciones legales. Consulte el aviso legal en https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal.Además, el usuario debe ser consciente que la información presentada es de naturaleza dinámica, y que los datos pueden ser sometidos a correcciones, inserciones, modificaciones y eliminaciones en momentos posteriores a su extracción. Accesos al API del sistema Nacional de Publicidad de Subvenciones y Ayudas Públicas. La Administración Presupuestaria, para salvaguardar la protección del acceso libre e irrestricto de los ciudadanos a este Portal y a su información podrá adoptar medidas restrictivas de acceso al API ante situaciones de manifiesto abuso del servicio, riesgos de seguridad, o uso fraudulento de la información descargada, de acuerdo con las buenas prácticas de gestión de datos abiertos (https://datos.gob.es/es/blog/limitaciones-la-consulta-de-una-api) establecidas por el Ministerio para la Transformación Digital y de la Función Pública.",
+      "target_match": false,
+      "score": -3.2507802848124183,
+      "locator": {
+        "group_key": "advertencia",
+        "source_refs": [
+          "advertencia"
+        ]
+      },
+      "representation_sha256": "94a44ae9a2b4203f3dc91d28536811486568dc84403f3b02073b915bc56fdda0",
+      "occurrences": [
+        {
+          "chunk_id": "85a9e2fc682c5404a9876c62f094cf253d6a4e9702e3df113eea7fe19db00997",
+          "occurrence_id": "a16dba535852d30521ff1bf56fdbe86ba067ebcbf82206a2ddd56019a50bc6a2",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": null,
+          "document_occurrence_key": "47653e19f50b9af30e0ae051d9998fe1db6e7448fcf547a28c70a16f23aba291",
+          "relation": "api_json_original",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "processing_manifest": "derived/calls/bdns/945390/20261129T142156042109+0000/manifest.json",
+            "representation_path": "derived/calls/bdns/945390/20261129T142156042109+0000/normalized.json",
+            "chunk_locator": [
+              "advertencia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "chunk_id": "112fa32c90dd8794c8097ffe135d7266a3fa4f90630e14f719b5f31484fa1c80",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "b.2 Adecuación de los criterios para determinar la actividad formativa y los instrumentos de\n\nevaluación del plan de formación, con una puntuación máxima de 10 puntos. Se valorarán:",
+      "target_match": false,
+      "score": -3.049736298940222,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/83",
+          "#/texts/84"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "112fa32c90dd8794c8097ffe135d7266a3fa4f90630e14f719b5f31484fa1c80",
+          "occurrence_id": "01168b5c2b7209f043964357ba2e56d15e4a862b5227934b8797151ba1f9db7e",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/83",
+              "#/texts/84"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 45,
+      "chunk_id": "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "En cuanto se publique la resolución definitiva de la concesión de subvenciones, se debe tramitar el documento de obligación del anticipo, que debe ser del 60% de la cantidad",
+      "target_match": false,
+      "score": -3.049736298940222,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/20",
+        "source_refs": [
+          "#/texts/100"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "9555812bd987db5f1c60ce2416bc83f44fa788f482dae512b819db14ac5f534c",
+          "occurrence_id": "6fa7b3f1815c97675aaf4635c5e0d62bc285a788d8ca578943ced39a39a73ea0",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/100"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "chunk_id": "498ccb0a85b4f528e856721cb6bd1eed6b81f251ea75132c01d09ff5d1a9c984",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "La presente Resolución producirá efectos al día siguiente al de la publicación en el Diari Oficial de la Generalitat de Catalunya.\n\nContra la presente Resolución, que agota la vía administrativa, puede interponerse un recurso potestativo de reposición ante el consejero de Empresa y Trabajo, en el plazo de un mes a partir de su publicación en el Diari Oficial de la Generalitat de Catalunya, de acuerdo con lo dispuesto en los artículos 123 y 124 de la Ley 39/2015, de 1 de octubre, del procedimiento administrativo común de las administraciones públicas (BOE núm. 236, de 2.10.2015), y en el artículo 77 de la Ley 26/2010, de 3 de agosto, de régimen jurídico y de procedimiento de las administraciones públicas de Cataluña (DOGC núm. 5686, de 5.8.2010), o bien se puede interponer directamente un recurso contencioso-administrativo ante el Tribunal Superior de Justicia de Cataluña, en el plazo de dos meses a contar desde el día siguiente al de su publicación, de conformidad con los artículos 10, 14 y 46 de la Ley 29/1998, de 13 de julio, reguladora de la jurisdicción contencioso-administrativa.\n\nBarcelona, 27 de noviembre de 2026\n\nPor encargo del despacho (Decreto 218/2026, de 17 de novembre, DOGC Núm. 9801 - 24.11.2026 Alícia Romero Llano Consejera de Economia y Finanzas",
+      "target_match": false,
+      "score": -2.7137370783438755,
+      "locator": {
+        "group_key": "('-4 Entrada en vigor',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/17",
+          "#/texts/18",
+          "#/texts/19",
+          "#/texts/20"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "498ccb0a85b4f528e856721cb6bd1eed6b81f251ea75132c01d09ff5d1a9c984",
+          "occurrence_id": "257943834fdb8f828598c9c6c9d8815eff310a727116160662aa006000e98cb7",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/17",
+              "#/texts/18",
+              "#/texts/19",
+              "#/texts/20"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "chunk_id": "7788b767be7a102dfa02bd90d6733b8e2a691a6c3298afefa9882ddeec4b80e2",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Los criterios de valoración, así como las ponderaciones correspondientes, están recogidos en la base 17 de la Orden EMT/221/2026, de 8 de noviembre, y se detallan a continuación. Las solicitudes que cumplan los requisitos de admisibilidad las debe valorar el órgano instructor de acuerdo con los criterios siguientes:",
+      "target_match": false,
+      "score": -2.5603348940133963,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/77"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "7788b767be7a102dfa02bd90d6733b8e2a691a6c3298afefa9882ddeec4b80e2",
+          "occurrence_id": "1a707579ce52d36bd6f1b87891e21082125807b5a4144209d324f1cd4a7e7050",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/77"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 48,
+      "chunk_id": "e422c214406660e90dc31cd8990084e86f5fa63b70e5ee9299287e3f1b2cdb80",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Actividades | Modalidad | Coste del módulo\nAcciones formativas | Presencial | 15,60 €/participante/hora\nAcciones formativas | Formación en línea | 9,00 €/participante/hora\nJornadas, seminarios, encuentros y ciclos de conferencias | Jornadas, seminarios, encuentros y ciclos de conferencias | 28,00 €/participante/hora\nForos, talleres y paneles | Foros, talleres y paneles | 20,00 €/participante/hora",
+      "target_match": false,
+      "score": -2.540918243239552,
+      "locator": {
+        "group_key": "table:#/tables/0",
+        "row_range": [
+          1,
+          5
+        ],
+        "source_refs": [
+          "#/tables/0"
+        ],
+        "table_ref": "#/tables/0"
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "e422c214406660e90dc31cd8990084e86f5fa63b70e5ee9299287e3f1b2cdb80",
+          "occurrence_id": "bf6b2dec801da2289a3bc9a1c2d90a4699ba97cdfe2b2a08649cb84e8ab27708",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/tables/0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "chunk_id": "9c72a5ff57cf71ba4c1df4516d4704af7cddae84fae662d091ec6a05c071314e",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "Las entidades beneficiarias deben conservar los certificados de asistencia y demás documentación justificativa correspondiente a los efectos de comprobación, verificación y control. En estas actuaciones se deben utilizar datos agregados cuando sean suficientes para acreditar el cumplimiento de los requisitos exigidos y debe limitarse el acceso del Departamento a los datos identificativos estrictamente necesarios.",
+      "target_match": false,
+      "score": -2.484395970635409,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/67"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "9c72a5ff57cf71ba4c1df4516d4704af7cddae84fae662d091ec6a05c071314e",
+          "occurrence_id": "2db1b7e0a041d876fa1715192fd56e7ee1dd415efabe9ee5d8ee57f6f4ef4707",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/67"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 50,
+      "chunk_id": "b34e86f1e537e9c422bdd3a819a47c8aa0c6b299d9d421cf45eba9689a6fe641",
+      "document_id": "b3a4707a4f94dfe3052ccceeebce4a2f559bc705f8b0aabc51178334c0f63560",
+      "text": "-Mecanismos de seguimiento del cumplimiento de objetivos y aplicación de medidas correctoras: 5 puntos.\n\n-Mecanismos para medir el grado de satisfacción de los alumnos: 3 puntos.\n\n-Metodología de evaluación de impacto: 2 puntos.\n\nb.3 Adecuación de los mecanismos de seguimiento y difusión del plan de formación, con una puntuación máxima de 5 puntos.",
+      "target_match": false,
+      "score": -2.484395970635409,
+      "locator": {
+        "group_key": "('-5 Cuantía total máxima de la convocatoria',)|list|#/groups/16",
+        "source_refs": [
+          "#/texts/85",
+          "#/texts/86",
+          "#/texts/87",
+          "#/texts/88"
+        ]
+      },
+      "representation_sha256": "10fd5523218ac4e47be95078b7756e0f4adce9089a08a2ad29ca438de90244ed",
+      "occurrences": [
+        {
+          "chunk_id": "b34e86f1e537e9c422bdd3a819a47c8aa0c6b299d9d421cf45eba9689a6fe641",
+          "occurrence_id": "5c1f45e79d8bfe368aac5ddd51cf1612ba394e5b878e460cddea127505a6e3e5",
+          "source": "bdns",
+          "source_id": "945390",
+          "capture_id": "20261129T142156042109+0000",
+          "corpus_document_id": 7,
+          "document_occurrence_key": "8bf69fc60b1addf06d1b4bb712410c5e92d493ec4f3fa2ebd8f7ef767eef4236",
+          "relation": "convocatoria_documento",
+          "variant_reference": null,
+          "variant_language": null,
+          "result_page": null,
+          "result_position": null,
+          "url": null,
+          "source_path": null,
+          "provenance": {
+            "corpus_reference": "1564955",
+            "observation": {
+              "_origin": {
+                "document_identifier": 1564955,
+                "endpoint": "/convocatorias/documentos",
+                "operation": "GET /convocatorias/documentos",
+                "parameters": {
+                  "idDocumento": 1564955
+                }
+              },
+              "datMod": "2026-11-27",
+              "datPublicacion": "2026-11-27",
+              "descripcion": "Texto en castellano de la convocatoria",
+              "id": 1564955,
+              "long": 199419,
+              "nombreFic": "res_conv_fpao_v5_2026_encargo_cast_1.pdf"
+            },
+            "chunk_locator": [
+              "#/texts/85",
+              "#/texts/86",
+              "#/texts/87",
+              "#/texts/88"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

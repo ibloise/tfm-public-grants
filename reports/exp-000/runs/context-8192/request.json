@@ -1,0 +1,29 @@
+{
+  "model": "qwen3.5:9b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Devuelve únicamente el JSON {\"ready\":true}."
+    }
+  ],
+  "format": {
+    "type": "object",
+    "properties": {
+      "ready": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "ready"
+    ],
+    "additionalProperties": false
+  },
+  "stream": false,
+  "think": false,
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 64,
+    "temperature": 0,
+    "seed": 42
+  }
+}

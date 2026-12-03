@@ -1,0 +1,194 @@
+[
+  {
+    "case": "SEDIA:max_grant",
+    "context": 4096,
+    "max_tokens": 512,
+    "run_id": "run-caac5a38cc3844249897af6da42b8d28",
+    "finish_reason": "length",
+    "input_tokens": 2253,
+    "output_tokens": 512,
+    "visible_characters": 2070,
+    "valid": false,
+    "errors": [
+      {
+        "code": "invalid_json",
+        "message": "Expecting property name enclosed in double quotes: line 38 column 37 (char 2070)"
+      },
+      {
+        "code": "response_truncated",
+        "finish_reason": "length",
+        "detail": "El proveedor alcanzó el límite de generación; no se promociona aunque el JSON parsee."
+      }
+    ],
+    "field_statuses": [],
+    "total_ms": 13179.006568001569,
+    "gpu": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5606337412,
+      "size_vram": 5606337412,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  {
+    "case": "SEDIA:max_grant",
+    "context": 4096,
+    "max_tokens": 1024,
+    "run_id": "run-a1ae9f974c4449a98785f5be39be89cb",
+    "finish_reason": "stop",
+    "input_tokens": 2253,
+    "output_tokens": 774,
+    "visible_characters": 3112,
+    "valid": false,
+    "errors": [
+      {
+        "code": "invalid_alternative_value",
+        "field": "max_grant",
+        "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='EUR 6000000.00', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+      },
+      {
+        "code": "invalid_alternative_value",
+        "field": "max_grant",
+        "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='not_found', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+      }
+    ],
+    "field_statuses": [
+      "ambiguous"
+    ],
+    "total_ms": 17407.000952998715,
+    "gpu": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5606337412,
+      "size_vram": 5606337412,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  {
+    "case": "SEDIA:max_grant",
+    "context": 8192,
+    "max_tokens": 1024,
+    "run_id": "run-5c01b41556a84874951a2ade0cf5c61a",
+    "finish_reason": "stop",
+    "input_tokens": 2253,
+    "output_tokens": 658,
+    "visible_characters": 2602,
+    "valid": false,
+    "errors": [
+      {
+        "code": "invalid_alternative_value",
+        "field": "max_grant",
+        "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='EUR 6.00 million', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+      },
+      {
+        "code": "invalid_alternative_value",
+        "field": "max_grant",
+        "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='not_found', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+      }
+    ],
+    "field_statuses": [
+      "ambiguous"
+    ],
+    "total_ms": 16245.365736998792,
+    "gpu": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  {
+    "case": "SEDIA:max_grant",
+    "context": 8192,
+    "max_tokens": 2048,
+    "run_id": "run-975f733f4ac341609a68db43cf8e6438",
+    "finish_reason": "stop",
+    "input_tokens": 2253,
+    "output_tokens": 658,
+    "visible_characters": 2602,
+    "valid": false,
+    "errors": [
+      {
+        "code": "invalid_alternative_value",
+        "field": "max_grant",
+        "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='EUR 6.00 million', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+      },
+      {
+        "code": "invalid_alternative_value",
+        "field": "max_grant",
+        "message": "1 validation error for MonetaryAmount\namount\n  Input should be a valid decimal [type=decimal_parsing, input_value='not_found', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+      }
+    ],
+    "field_statuses": [
+      "ambiguous"
+    ],
+    "total_ms": 15312.341785000172,
+    "gpu": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  {
+    "case": "SEDIA:project_duration",
+    "context": 4096,
+    "max_tokens": 512,
+    "run_id": "run-f5bc6648915f4c48b7794fb2f547cf78",
+    "finish_reason": "stop",
+    "input_tokens": 3039,
+    "output_tokens": 345,
+    "visible_characters": 1368,
+    "valid": true,
+    "errors": [],
+    "field_statuses": [
+      "insufficient_evidence"
+    ],
+    "total_ms": 9981.589962000726,
+    "gpu": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5606337412,
+      "size_vram": 5606337412,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  {
+    "case": "SEDIA:project_duration",
+    "context": 4096,
+    "max_tokens": 1024,
+    "run_id": "run-b434aefd9c2343d1813482868b340ce6",
+    "finish_reason": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "visible_characters": 0,
+    "valid": false,
+    "errors": [
+      {
+        "code": "context_insufficient",
+        "type": "context_overflow_estimate",
+        "message": "Estimación conservadora excede contexto: 2790+558+1024>4096"
+      }
+    ],
+    "field_statuses": [],
+    "total_ms": null,
+    "gpu": null
+  }
+]
