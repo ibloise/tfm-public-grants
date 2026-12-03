@@ -1,0 +1,33 @@
+{
+  "response": "{\n  \"fields\": [\n    {\n      \"field\": \"total_budget\",\n      \"status\": \"extracted\",\n      \"value\": {\"amount\": \"1817944.00\", \"currency\": \"EUR\", \"unit\": \"currency\", \"operator\": null, \"scope\": null, \"approximate\": false},\n      \"original_value\": \"La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros\",\n      \"evidence_ids\": [\"E003\"],\n      \"justification\": \"El documento E003 establece explícitamente el límite presupuestario global de la convocatoria.\",\n      \"warnings\": [],\n      \"alternatives\": [],\n      \"error\": null\n    },\n    {\n      \"field\": \"max_grant\",\n      \"status\": \"ambiguous\",\n      \"value\": null,\n      \"original_value\": \"El importe de la subvención podrá ser de hasta un 100% del presupuesto de la actividad subvencionada. Se establecen los módulos económicos máximos en función de la actividad que deba desarrollarse, determinados por el anexo III...\",\n      \"evidence_ids\": [\"E004\"],\n      \"justification\": \"El documento E004 indica un límite del 100% del coste pero remite a un 'anexo III' para los módulos económicos máximos específicos. No se proporciona el valor numérico de dichos módulos en el texto extraído, por lo que no es posible determinar un importe fijo único.\",\n      \"warnings\": [\"El valor exacto depende de un documento externo (anexo III) no incluido en las evidencias proporcionadas.\"],\n      \"alternatives\": [\n        {\n          \"value\": null,\n          \"reasoning\": \"No hay evidencia numérica directa del módulo máximo por actividad en el texto actual.\",\n          \"evidence_ids\": [\"E004\"]\n        }\n      ],\n      \"error\": null\n    }\n  ]\n}",
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17"
+  },
+  "effective_parameters": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_predict": 768,
+    "num_ctx": 4096,
+    "think": false
+  },
+  "finish_reason": "stop",
+  "input_tokens": 1555,
+  "output_tokens": 457,
+  "load_ms": 0.701782,
+  "prompt_eval_ms": 869.004,
+  "generation_ms": 10382.144,
+  "total_ms": 11502.208948000089,
+  "warnings": [],
+  "error": null
+}

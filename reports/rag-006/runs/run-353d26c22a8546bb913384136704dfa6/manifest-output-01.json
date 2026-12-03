@@ -1,0 +1,8 @@
+{
+  "fields": [
+    "project_duration"
+  ],
+  "bundle_fingerprint": "45c336239736796d4e695c079d1f00855533fa7042ed7cca30db98fdebe432ff",
+  "bundle_file": "evidence-bundle-01.json",
+  "prompt_sha256": "b0b8158c384937ee4bc8dff6103a0f5908daa1130ef86cd8a1d2471a9f01124e"
+}

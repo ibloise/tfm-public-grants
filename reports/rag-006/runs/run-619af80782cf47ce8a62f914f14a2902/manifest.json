@@ -1,0 +1,36 @@
+{
+  "run_id": "run-619af80782cf47ce8a62f914f14a2902",
+  "status": "completed",
+  "task": {
+    "task_id": "task-7a8b630c2bba425091ad86be693775af",
+    "source": "sedia",
+    "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "capture_id": null,
+    "fields": [
+      "eligible_countries",
+      "eligible_entity_types"
+    ],
+    "strategy": "grouped",
+    "retriever": "prebuilt",
+    "queries": {},
+    "schema_version": "grant-extraction-v1",
+    "prompt_version": "grant-field-extraction-v2",
+    "model": "qwen3.5:9b",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 768,
+    "context_window": 4096,
+    "provider_options": {
+      "think": false
+    },
+    "evidence_mode": "prebuilt_snapshot",
+    "bundle_fingerprints": [
+      "c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21"
+    ]
+  },
+  "bundle_fingerprints": [
+    "c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21"
+  ],
+  "created_at": "2026-12-03T17:12:00.852057+00:00",
+  "note": "La reproducibilidad de configuración no garantiza salida determinista del LLM."
+}

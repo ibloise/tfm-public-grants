@@ -1,0 +1,33 @@
+{
+  "valid": true,
+  "errors": [],
+  "parsed": {
+    "fields": [
+      {
+        "field": "max_grant",
+        "status": "not_found",
+        "value": null,
+        "original_value": "No se subvencionará por encima del coste del proyecto presentado y, como máximo, el importe de la subvención será el solicitado.",
+        "evidence_ids": [
+          "E002"
+        ],
+        "justification": "El documento establece un límite basado en el coste del proyecto y la solicitud (máximo 100% del presupuesto), pero no define un valor monetario fijo ni un techo específico por proyecto o beneficiario distinto de 'coste del proyecto'. La instrucción prohíbe convertir el techo de coste total elegible en importe de ayuda, por lo que al no existir una cifra fija explícita para este campo, se marca como no encontrado.",
+        "warnings": [
+          "El documento menciona módulos económicos máximos (E004) pero los remite a un anexo externo (anexo III), por lo que el valor numérico no está presente en las evidencias proporcionadas.",
+          "La cuantía total máxima de la convocatoria (1.817.944,00 euros en E003) es un límite global, no un límite por proyecto o beneficiario."
+        ],
+        "alternatives": [
+          {
+            "value": null,
+            "reasoning": "El texto indica que la ayuda será 'como máximo el importe solicitado' y 'no por encima del coste', sin fijar una cantidad numérica específica para este campo.",
+            "evidence_ids": [
+              "E002",
+              "E004"
+            ]
+          }
+        ],
+        "error": null
+      }
+    ]
+  }
+}

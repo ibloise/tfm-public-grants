@@ -1,0 +1,3943 @@
+{
+  "empty_reason": null,
+  "evidence": [
+    {
+      "block_type": "paragraph",
+      "chunk_ids": [
+        "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743"
+      ],
+      "context_text": "Small or medium sized enterprise (SME)",
+      "document_id": "a3bd3f2821ccd64c085aa66e82b28f36ba40ec3db38a0d520aa87a2c37329965",
+      "document_references": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSpl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSsl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICShu",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSet",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSfr",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSnl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSsk",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSbg",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSda",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSro",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        }
+      ],
+      "estimated_context_tokens": 70,
+      "evidence_id": "E001",
+      "locator": {
+        "group_key": "('Small or medium sized enterprise (SME)',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/130"
+        ]
+      },
+      "occurrence_count": 24,
+      "occurrences": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "2d1a06847cbda9f32826adb0bb94e7312759f1a821f104353e0dcd7372d8592a",
+          "occurrence_id": "0baeec17afdc2efb931320de21470d3ddd6300f775bbf474b832b374a69c3057",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 6,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "pl",
+            "variant_reference": "50146584TOPICSpl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 6,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "pl",
+          "variant_reference": "50146584TOPICSpl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "0de27675cc58ef27c82050587262fc37c24b2a2f8819b241ebfee85e86fa9ad0",
+          "occurrence_id": "266063250746398724671826ebd8da29fe274b0faa1f0278280a2db5e903dba4",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "sl",
+            "variant_reference": "50146584TOPICSsl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "sl",
+          "variant_reference": "50146584TOPICSsl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "bd35ffc89e08c41649a7499504fa462712ecbc834f1bb58633687e69bf46b37c",
+          "occurrence_id": "39551c321c522839e80e7b3c8235b6cb8f412ee263c1d4e7e5b398e421e369c8",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "hu",
+            "variant_reference": "50146584TOPICShu"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "hu",
+          "variant_reference": "50146584TOPICShu"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "45c328dba9edb598221278feb4b34270c43feb5a8246f1b082ce3cfca6308282",
+          "occurrence_id": "3ef7a96a274fc1f0cec8795c76a019c639945833c8b33e1f70e245d936146694",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 3,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "et",
+            "variant_reference": "50146584TOPICSet"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 3,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "et",
+          "variant_reference": "50146584TOPICSet"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "6559151e9b25050a9559eab3d8c13125a17b65fd1c9bd0850ade5470691cc329",
+          "occurrence_id": "57a8744d2d29a43913ee4a53b7650d5297ce4bd98bc109e7543d98faced8b7cb",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 2,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "fr",
+            "variant_reference": "50146584TOPICSfr"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 2,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "fr",
+          "variant_reference": "50146584TOPICSfr"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "eb46a5302f96f7a1f5a6cdabec9748c7c68dc84d8d240f817ca52fa7126c3944",
+          "occurrence_id": "5b8ae77cbfe1a52edba47a34ec989702ef45a98da97d5e4e3c46b52d236235c8",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "nl",
+            "variant_reference": "50146584TOPICSnl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "nl",
+          "variant_reference": "50146584TOPICSnl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "71cc3ae3170f6e96ed86dbd0c2883041658e779fb280056543bb3e6849ff75f8",
+          "occurrence_id": "6c30c80695834d993592eedb947d646aa7f6f61b2dc73df29b79c42022db3eda",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 3,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "sk",
+            "variant_reference": "50146584TOPICSsk"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 3,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "sk",
+          "variant_reference": "50146584TOPICSsk"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "f3a7c8e15cf29783b418aa6b550ab9e6873ea66c748f24abeb8164f184cacab8",
+          "occurrence_id": "6dc2572ec31b58e6f79039a5337e7ae4d34283330239689d106861e68a369504",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "bg",
+            "variant_reference": "50146584TOPICSbg"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "bg",
+          "variant_reference": "50146584TOPICSbg"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "c337cb50ef22ea42dbf93e042cc50aedb19f1f53819540f9f7b9ab6b4173b5ad",
+          "occurrence_id": "727bb96ccaf5ec43ff77bd70acc8205e722cd49e68845c966fd0b17b27585881",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "da",
+            "variant_reference": "50146584TOPICSda"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "da",
+          "variant_reference": "50146584TOPICSda"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "3e5a1fd96ef024c130229b3155c3b944dd9a4317e3df51e9da1d4e05438a3f55",
+          "occurrence_id": "72f5fb386dcc929ade2b22a0581d0d64f6853ceb4962373f95664b45de915603",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/130"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 8,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "ro",
+            "variant_reference": "50146584TOPICSro"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 8,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "ro",
+          "variant_reference": "50146584TOPICSro"
+        }
+      ],
+      "occurrences_truncated": true,
+      "page_end": 11,
+      "page_start": 11,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "d77e99d7fdbd4b05e44759b12a13a48c128d0e44ab30c3858a265cf903bab719",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 1,
+        "retrieval_details": {},
+        "retriever": "sqlite-fts5-bm25",
+        "score": -56.079843577688415,
+        "score_order": "lower_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 1,
+          "retrieval_details": {},
+          "retriever": "sqlite-fts5-bm25",
+          "score": -56.079843577688415,
+          "score_order": "lower_is_better"
+        }
+      ],
+      "text": "'Small or medium sized enterprise (SME)' means a micro, small or medium-sized enterprise as defined in the EU SME Recommendation 2003/361, i.e.:",
+      "text_fingerprint": "97d91b83b3c1b504a8dff2d64408c0feb6bed0eff1e8c32c8732f1d905c78d61",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "list",
+      "chunk_ids": [
+        "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d"
+      ],
+      "context_text": "Middle-capitalisation enterprise (Mid-cap)",
+      "document_id": "a3bd3f2821ccd64c085aa66e82b28f36ba40ec3db38a0d520aa87a2c37329965",
+      "document_references": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSfr",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSes",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSlt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSbg",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSmt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSet",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSnl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSda",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICShr",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSel",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        }
+      ],
+      "estimated_context_tokens": 58,
+      "evidence_id": "E002",
+      "locator": {
+        "group_key": "('Middle-capitalisation enterprise (Mid-cap)',)|list|#/groups/15",
+        "source_refs": [
+          "#/texts/152"
+        ]
+      },
+      "occurrence_count": 24,
+      "occurrences": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "6559151e9b25050a9559eab3d8c13125a17b65fd1c9bd0850ade5470691cc329",
+          "occurrence_id": "0111c6785fc2e95108b3fea76af9f2d1dc353125a680d0ad94b3244a903e2f84",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 2,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "fr",
+            "variant_reference": "50146584TOPICSfr"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 2,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "fr",
+          "variant_reference": "50146584TOPICSfr"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "d39dae05f9c4c6d3c0ddcc44ae95f11a314339bd282a28ae7b37f18142ba26cf",
+          "occurrence_id": "09ff2febd12258277a5ed0adf8a0d5f3b9104fd1608dcf68ea602314e17eab7d",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 10,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "es",
+            "variant_reference": "50146584TOPICSes"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 10,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "es",
+          "variant_reference": "50146584TOPICSes"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "657e384226c2afdbaf7346ce3e31ef885603d6bf73e0f2bff2551169b4b1d5cb",
+          "occurrence_id": "113075e8dc094f7697345b4e738773362baa223cb24702cefd9fd21c1baf4391",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 10,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "lt",
+            "variant_reference": "50146584TOPICSlt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 10,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "lt",
+          "variant_reference": "50146584TOPICSlt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "f3a7c8e15cf29783b418aa6b550ab9e6873ea66c748f24abeb8164f184cacab8",
+          "occurrence_id": "1aa463f434b906991eb08ff5473c91418fb8ba6bbf3c13251474013e77d6baeb",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "bg",
+            "variant_reference": "50146584TOPICSbg"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "bg",
+          "variant_reference": "50146584TOPICSbg"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "57f12b329dd6d4bed9c0ed117936b18896054cb3bfdd4ce8dec632ff82abc251",
+          "occurrence_id": "2d92b4864dd0962023c924700d1773b83f74cfde5237a48e6f78601ecffbc899",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 6,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "mt",
+            "variant_reference": "50146584TOPICSmt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 6,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "mt",
+          "variant_reference": "50146584TOPICSmt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "45c328dba9edb598221278feb4b34270c43feb5a8246f1b082ce3cfca6308282",
+          "occurrence_id": "2e20ceee1363539c342b4f1d368eb9703194c9c7ea17a40156f8295dfc22fef5",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 3,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "et",
+            "variant_reference": "50146584TOPICSet"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 3,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "et",
+          "variant_reference": "50146584TOPICSet"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "eb46a5302f96f7a1f5a6cdabec9748c7c68dc84d8d240f817ca52fa7126c3944",
+          "occurrence_id": "3971ff6a22c5f73356e3ad6f0ae2ff17458c985c6f539bb9010db43d434555ae",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "nl",
+            "variant_reference": "50146584TOPICSnl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "nl",
+          "variant_reference": "50146584TOPICSnl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "c337cb50ef22ea42dbf93e042cc50aedb19f1f53819540f9f7b9ab6b4173b5ad",
+          "occurrence_id": "3aa58b13a53e3284bdf3baf45753ea8689b4222036f3951be59779f8deb42d5d",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "da",
+            "variant_reference": "50146584TOPICSda"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "da",
+          "variant_reference": "50146584TOPICSda"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "a6d60a7a3fdbb7bf97ec9649bf17fa2bf6a0acae154701434f0ebc74288c4a3e",
+          "occurrence_id": "4c1ba61366de21fbb8489932f5e06ec4307a3d63c4bc9d641fe0719ae35efc93",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 5,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "hr",
+            "variant_reference": "50146584TOPICShr"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 5,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "hr",
+          "variant_reference": "50146584TOPICShr"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "1cbde6fd5335ff0265b38e93022edf37301bb00c1827eedab59fb4b5f7494164",
+          "occurrence_id": "5717b2bfc498c90ffef08608cfc3e97d932a17b96ccf0f44c5f7af70df39ab9b",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/152"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 9,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "el",
+            "variant_reference": "50146584TOPICSel"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 9,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "el",
+          "variant_reference": "50146584TOPICSel"
+        }
+      ],
+      "occurrences_truncated": true,
+      "page_end": 12,
+      "page_start": 12,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "d77e99d7fdbd4b05e44759b12a13a48c128d0e44ab30c3858a265cf903bab719",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 2,
+        "retrieval_details": {},
+        "retriever": "sqlite-fts5-bm25",
+        "score": -50.85378880808764,
+        "score_order": "lower_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 2,
+          "retrieval_details": {},
+          "retriever": "sqlite-fts5-bm25",
+          "score": -50.85378880808764,
+          "score_order": "lower_is_better"
+        }
+      ],
+      "text": "not a micro-, small- or medium-sized enterprise (SME) under the EU SME Recommendation 2003/361",
+      "text_fingerprint": "e24ca01c8b7e6b10b3d614a113e9854adc12f1509a73eb24010ff50e4d50b2f2",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "list",
+      "chunk_ids": [
+        "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc"
+      ],
+      "context_text": "A.4 SME owners and natural person beneficiaries (all programmes except SMP ESS, EUAF, CUST/FISC, CCEI, PERI)",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "document_references": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSes",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSet",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSfr",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSmt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSde",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSnl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSpl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSpt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSen",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSda",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        }
+      ],
+      "estimated_context_tokens": 208,
+      "evidence_id": "E003",
+      "locator": {
+        "group_key": "('A.4 SME owners and natural person beneficiaries (all programmes except SMP ESS, EUAF, CUST/FISC, CCEI, PERI)',)|list|#/groups/96",
+        "source_refs": [
+          "#/texts/1075",
+          "#/texts/1076",
+          "#/texts/1077"
+        ]
+      },
+      "occurrence_count": 24,
+      "occurrences": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "0d4500074f26d05db8e7eb76abef2136c08bbf2e88ae2db336c52c5d851d29d2",
+          "occurrence_id": "2264200b7fecb5d0cd10d619fc21a7078398b65a6c471f226157a56d914c7be8",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 10,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "es",
+            "variant_reference": "50146584TOPICSes"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 10,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "es",
+          "variant_reference": "50146584TOPICSes"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "0d514f9d3c1db218c720b4d9bcdd454f1e716f8b84c7ed09323436e2557ce7b8",
+          "occurrence_id": "23eb85d5f822c368e6882e9221b5c863444de845a417a249ed6b72643778a53f",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 3,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "et",
+            "variant_reference": "50146584TOPICSet"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 3,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "et",
+          "variant_reference": "50146584TOPICSet"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "328e8dabc78262238cb43accfdfeccbb66d63ea3257f7c3aeb1cc713e6ca158a",
+          "occurrence_id": "309aca05a0d49bb2a1312652ddb5e2870d46f64e8f71ef087af39d6868ec0b08",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 2,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "fr",
+            "variant_reference": "50146584TOPICSfr"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 2,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "fr",
+          "variant_reference": "50146584TOPICSfr"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "a55b123a8a8e26ab83243524edf4867cef70cdf0b2b0c44efd0e9b1001e08ee1",
+          "occurrence_id": "3137544965ee9f0f0343a36c2aabf180cc5ba2a183b311c00428632c36581262",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 6,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "mt",
+            "variant_reference": "50146584TOPICSmt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 6,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "mt",
+          "variant_reference": "50146584TOPICSmt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "a50d6dc5dd19b9073fc077b9d8302d7edfd6987749aaddd6f7498bbb31d6616c",
+          "occurrence_id": "36cbb441c630142d027f65b896a190cf1928f8734dc5211656ea003747924a90",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 8,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "de",
+            "variant_reference": "50146584TOPICSde"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 8,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "de",
+          "variant_reference": "50146584TOPICSde"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "877d2bf1817b7d0d5a1e9d2d436f5a0a8d79b2ef6835f2153b41b741ad7b5785",
+          "occurrence_id": "3a171869f8d7cdb09a85ac62b66c51aec08f575dbbf49b3acc6fa9d86d35ee38",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "nl",
+            "variant_reference": "50146584TOPICSnl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "nl",
+          "variant_reference": "50146584TOPICSnl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "f75e79391050a1bc3f867e26d8046f07c2bdb016645687e0e6331c1574adfff7",
+          "occurrence_id": "5543f2b5bf9876b9a86e9f0f3e3b6ea82d4c8b6617a3d3278525cde92247ab58",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 6,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "pl",
+            "variant_reference": "50146584TOPICSpl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 6,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "pl",
+          "variant_reference": "50146584TOPICSpl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "656db4ecac1eba96382de700f236b00e6046a0edd5186c6157c9c1dd0cadd822",
+          "occurrence_id": "68ac6dac7bbfa16a45b26ce1a3ff580dacdd72f0c3b60f3b29477405fb79955c",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "pt",
+            "variant_reference": "50146584TOPICSpt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "pt",
+          "variant_reference": "50146584TOPICSpt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "9fd4adcb3175968be0d47890e579b5b1ac37626790e732df5160db8f451a3062",
+          "occurrence_id": "691f2627f9a9c5b51de47fdf3c1733bb989e89c593123a36c120ddd7f4ace483",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "en",
+            "variant_reference": "50146584TOPICSen"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "en",
+          "variant_reference": "50146584TOPICSen"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "37c483acc5ec6574320bd4f7e2df809bc7ac12af24015c16e8ce3669fb7e0768",
+          "occurrence_id": "6bfecb14c3083f449371f45ff166b398e069a25ba9cede52a01d018c92b9b295",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1075",
+              "#/texts/1076",
+              "#/texts/1077"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "da",
+            "variant_reference": "50146584TOPICSda"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "da",
+          "variant_reference": "50146584TOPICSda"
+        }
+      ],
+      "occurrences_truncated": true,
+      "page_end": 65,
+      "page_start": 65,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "024329d28a9d7d8259c11991d489d5c7b11d38f0b0f754a5e3931f0e9e5e7073",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 3,
+        "retrieval_details": {},
+        "retriever": "sqlite-fts5-bm25",
+        "score": -36.765887636441875,
+        "score_order": "lower_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 3,
+          "retrieval_details": {},
+          "retriever": "sqlite-fts5-bm25",
+          "score": -36.765887636441875,
+          "score_order": "lower_is_better"
+        }
+      ],
+      "text": "20 For the definition, see Commission Recommendation 2003/361/EC: micro, small or medium-sized enterprise (SME) are enterprises\n\nengaged in an economic activity, irrespective of their legal form (including, in particular, self- employed persons and family businesses engaged in craft or other activities, and partnerships or associations regularly engaged in an economic activity) and\n\nemploying fewer than 250 persons (expressed in 'annual working units' as defined in Article 5 of the Recommendation) and which have an annual turnover not exceeding EUR 50 million, and/or an annual balance sheet total not exceeding EUR 43 million.",
+      "text_fingerprint": "6f00e180f678ad949c1de3799d7b236db8942050429acd1f481b26766f88be36",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "list",
+      "chunk_ids": [
+        "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b"
+      ],
+      "context_text": "2.1.4 Specific legal statuses",
+      "document_id": "a3bd3f2821ccd64c085aa66e82b28f36ba40ec3db38a0d520aa87a2c37329965",
+      "document_references": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICShu",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSfi",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSpt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSnl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSel",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSet",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSbg",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSro",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSmt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSda",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        }
+      ],
+      "estimated_context_tokens": 112,
+      "evidence_id": "E004",
+      "locator": {
+        "group_key": "('2.1.4 Specific legal statuses',)|list|#/groups/7",
+        "source_refs": [
+          "#/texts/78",
+          "#/texts/79",
+          "#/texts/80",
+          "#/texts/81",
+          "#/texts/82",
+          "#/texts/83",
+          "#/texts/84",
+          "#/texts/85",
+          "#/texts/86"
+        ]
+      },
+      "occurrence_count": 24,
+      "occurrences": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "bd35ffc89e08c41649a7499504fa462712ecbc834f1bb58633687e69bf46b37c",
+          "occurrence_id": "0a2cd144ebfc37815f334b0348a70074ff2d3a0752db96f9658a823de0cfa138",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "hu",
+            "variant_reference": "50146584TOPICShu"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "hu",
+          "variant_reference": "50146584TOPICShu"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "f938431b31e1a118602d67e0322f38800974b1d74425343953cf1b1e9bafce78",
+          "occurrence_id": "1897558b78d54ea408be2d97931cfc64002d21da355dfd214a43a4bf08cd3591",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 9,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "fi",
+            "variant_reference": "50146584TOPICSfi"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 9,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "fi",
+          "variant_reference": "50146584TOPICSfi"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "a5e4b537da805dc04e5b9b12f4a09e27ded296d302e0a896b351a2a411e4939d",
+          "occurrence_id": "1906f1de51cfe8f6be78a59a533de5275daed43c0208f1ffd4a76d06db7bab41",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "pt",
+            "variant_reference": "50146584TOPICSpt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "pt",
+          "variant_reference": "50146584TOPICSpt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "eb46a5302f96f7a1f5a6cdabec9748c7c68dc84d8d240f817ca52fa7126c3944",
+          "occurrence_id": "1bfe80e80eb66a532753b3ac73c3610b5dba74433d2687948a6951def219174d",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "nl",
+            "variant_reference": "50146584TOPICSnl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "nl",
+          "variant_reference": "50146584TOPICSnl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "1cbde6fd5335ff0265b38e93022edf37301bb00c1827eedab59fb4b5f7494164",
+          "occurrence_id": "1fda658936b97b78b08566a8f346007b276b59e5a7998b4d51dc1bdf1287db53",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 9,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "el",
+            "variant_reference": "50146584TOPICSel"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 9,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "el",
+          "variant_reference": "50146584TOPICSel"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "45c328dba9edb598221278feb4b34270c43feb5a8246f1b082ce3cfca6308282",
+          "occurrence_id": "2123b92778723aeddb1b1848bae57949f1945be6036b7ce20b8915bdc881b885",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 3,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "et",
+            "variant_reference": "50146584TOPICSet"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 3,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "et",
+          "variant_reference": "50146584TOPICSet"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "f3a7c8e15cf29783b418aa6b550ab9e6873ea66c748f24abeb8164f184cacab8",
+          "occurrence_id": "2d87b500e946d461da444b91090dbafaff69b1af705b944436beca79a98e6628",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "bg",
+            "variant_reference": "50146584TOPICSbg"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "bg",
+          "variant_reference": "50146584TOPICSbg"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "3e5a1fd96ef024c130229b3155c3b944dd9a4317e3df51e9da1d4e05438a3f55",
+          "occurrence_id": "3832f3047eb63aa67d356c3f340afb02d1758914a6d31d0196e3400caa6bc4bc",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 8,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "ro",
+            "variant_reference": "50146584TOPICSro"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 8,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "ro",
+          "variant_reference": "50146584TOPICSro"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "57f12b329dd6d4bed9c0ed117936b18896054cb3bfdd4ce8dec632ff82abc251",
+          "occurrence_id": "3f4ff15f4bbb13773777c395f7d3066de2efbc22b497feb955599aabc57cd342",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 6,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "mt",
+            "variant_reference": "50146584TOPICSmt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 6,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "mt",
+          "variant_reference": "50146584TOPICSmt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "c337cb50ef22ea42dbf93e042cc50aedb19f1f53819540f9f7b9ab6b4173b5ad",
+          "occurrence_id": "7eadfac300f9263a116b4add977f9b35e3e51af4626be0783c48c6f9b6232b5d",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/78",
+              "#/texts/79",
+              "#/texts/80",
+              "#/texts/81",
+              "#/texts/82",
+              "#/texts/83",
+              "#/texts/84",
+              "#/texts/85",
+              "#/texts/86"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "da",
+            "variant_reference": "50146584TOPICSda"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "da",
+          "variant_reference": "50146584TOPICSda"
+        }
+      ],
+      "occurrences_truncated": true,
+      "page_end": 9,
+      "page_start": 9,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "d77e99d7fdbd4b05e44759b12a13a48c128d0e44ab30c3858a265cf903bab719",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 4,
+        "retrieval_details": {},
+        "retriever": "sqlite-fts5-bm25",
+        "score": -34.29671210356849,
+        "score_order": "lower_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 4,
+          "retrieval_details": {},
+          "retriever": "sqlite-fts5-bm25",
+          "score": -34.29671210356849,
+          "score_order": "lower_is_better"
+        }
+      ],
+      "text": "private entity or public body\n\nnon-profit or for profit organisation\n\nsmall or medium sized enterprise (SME)\n\nmiddle-capitalisation enterprise (mid-cap)\n\nnon-governmental organisation (NGO)\n\ncivil society organisation (CSO)\n\ninternational organisation (IO)\n\nresearch organisation\n\nsecondary or higher education establishment.",
+      "text_fingerprint": "70722dc4cf7a7e918d94d7748a50ce708c3c236da6092b796ed2ce50b37ae268",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "paragraph",
+      "chunk_ids": [
+        "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33"
+      ],
+      "context_text": "A.4 SME owners and natural person beneficiaries (all programmes except SMP ESS, EUAF, CUST/FISC, CCEI, PERI)",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "document_references": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICScs",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSpt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSbg",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSfi",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSit",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSel",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSsv",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICShu",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSmt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 31,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSlt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf"
+        }
+      ],
+      "estimated_context_tokens": 170,
+      "evidence_id": "E005",
+      "locator": {
+        "group_key": "('A.4 SME owners and natural person beneficiaries (all programmes except SMP ESS, EUAF, CUST/FISC, CCEI, PERI)',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/1074"
+        ]
+      },
+      "occurrence_count": 24,
+      "occurrences": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "c733aab4d1b748b1750989c7079413675e944860438d41aafec89c2be29211bf",
+          "occurrence_id": "08095299f59a7f1b9f035744bf5472dbba8d6406203cb3f1d3ae4d681d955884",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 5,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "cs",
+            "variant_reference": "50146584TOPICScs"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 5,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "cs",
+          "variant_reference": "50146584TOPICScs"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "656db4ecac1eba96382de700f236b00e6046a0edd5186c6157c9c1dd0cadd822",
+          "occurrence_id": "0895fb3f0807123c76ba50808a7cf301c172126cb98aa253ef43235db328af89",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "pt",
+            "variant_reference": "50146584TOPICSpt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "pt",
+          "variant_reference": "50146584TOPICSpt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "be4367e3cc8f4d16be40f6137f9f4d596aba7ceefbb94c1c07fdd60271629042",
+          "occurrence_id": "268c0b01ec6c3e019003953804cf3bc98343cdc1fdd118ca5ab566582ca32061",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "bg",
+            "variant_reference": "50146584TOPICSbg"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "bg",
+          "variant_reference": "50146584TOPICSbg"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "63406fd8212886a2ec77064aca328170ca87227b23587cf1188bbb68166469ca",
+          "occurrence_id": "450c395d094ff85f6c01e5cad491a3a673f44228a70cf80a111a4dc6c5bc8ff7",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 9,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "fi",
+            "variant_reference": "50146584TOPICSfi"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 9,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "fi",
+          "variant_reference": "50146584TOPICSfi"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "7faaed84132876508b3861de6077a082eb6f759f2ad626e8574ad529dd301589",
+          "occurrence_id": "466268da436a138a43329828b500f51c9f7c65f0b520ed7b4b506f7e3183f31b",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 2,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "it",
+            "variant_reference": "50146584TOPICSit"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 2,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "it",
+          "variant_reference": "50146584TOPICSit"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "0ad4c60bfe55c67a193cd53773047f6d84e7f77447ed523b9fd021c1901e9618",
+          "occurrence_id": "56a46fe98742f6f8fa5ac9c7cddbb66b6d8d79e49310224a396385d44c9ae442",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 9,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "el",
+            "variant_reference": "50146584TOPICSel"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 9,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "el",
+          "variant_reference": "50146584TOPICSel"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "f5036fd06c474c587172a2d49dd4a46ce8dd80c7597ac12e3302ea20ce9a7a83",
+          "occurrence_id": "572eea8f6392e36099b641cbe2dc0420c3e18e15a7fd4df585be479f59886a31",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 3,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "sv",
+            "variant_reference": "50146584TOPICSsv"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 3,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "sv",
+          "variant_reference": "50146584TOPICSsv"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "3ba733dea7870dd96950ce07c432eeae0f13eb17b61a1e401e17deecc926eddd",
+          "occurrence_id": "596f9cb9588ac48f105fd1aebe6dde7628716694ab66ceed2b1c49b4d55e4ee6",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "hu",
+            "variant_reference": "50146584TOPICShu"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "hu",
+          "variant_reference": "50146584TOPICShu"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "a55b123a8a8e26ab83243524edf4867cef70cdf0b2b0c44efd0e9b1001e08ee1",
+          "occurrence_id": "6c323c7ce62bd7d73adb15994755cabe5e1e51489b62abf180a3f8bc7fb842d9",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 6,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "mt",
+            "variant_reference": "50146584TOPICSmt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 6,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "mt",
+          "variant_reference": "50146584TOPICSmt"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+          "corpus_document_id": 31,
+          "document_occurrence_key": "8e6721dda05eacac7f807d9fd43eaaa2eff1667dbf7c1eb1b54b8fa71017fd06",
+          "occurrence_id": "7626db1bd1df85e1a7a7a32d4a8685364ba33844fd114167acc6ac5688152517",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/1074"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 10,
+            "source_path": "metadata.topicConditions[0].a[28].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+            "variant_language": "lt",
+            "variant_reference": "50146584TOPICSlt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 10,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[28].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf",
+          "variant_language": "lt",
+          "variant_reference": "50146584TOPICSlt"
+        }
+      ],
+      "occurrences_truncated": true,
+      "page_end": 65,
+      "page_start": 65,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "024329d28a9d7d8259c11991d489d5c7b11d38f0b0f754a5e3931f0e9e5e7073",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 5,
+        "retrieval_details": {},
+        "retriever": "sqlite-fts5-bm25",
+        "score": -34.14180622354057,
+        "score_order": "lower_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 5,
+          "retrieval_details": {},
+          "retriever": "sqlite-fts5-bm25",
+          "score": -34.14180622354057,
+          "score_order": "lower_is_better"
+        }
+      ],
+      "text": "[additional OPTION for programmes with SME owner unit cost: A.4 The work of SME owners for the action (i.e. owners of beneficiaries that are small and medium-sized enterprises 20 not receiving a salary) or natural person beneficiaries (i.e. beneficiaries that are natural persons not receiving a salary) may be declared as personnel costs, if they fulfil the general eligibility conditions and are calculated as unit costs in accordance with the method set out in Annex 2a.]",
+      "text_fingerprint": "8b94ba85d2914f92cd46527b3467d9fa97f6f58610f56b74d548b44837e2f1bc",
+      "text_origin": "docling_processed_text"
+    },
+    {
+      "block_type": "paragraph",
+      "chunk_ids": [
+        "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a"
+      ],
+      "context_text": "Small or medium sized enterprise (SME)",
+      "document_id": "a3bd3f2821ccd64c085aa66e82b28f36ba40ec3db38a0d520aa87a2c37329965",
+      "document_references": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSet",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSfr",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSen",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSbg",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSda",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSsl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSnl",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSit",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSde",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "corpus_document_id": 30,
+          "corpus_reference": null,
+          "file_name": null,
+          "reference": "50146584TOPICSpt",
+          "relation": "sedia_regulatory_or_complementary",
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf"
+        }
+      ],
+      "estimated_context_tokens": 35,
+      "evidence_id": "E006",
+      "locator": {
+        "group_key": "('Small or medium sized enterprise (SME)',)|paragraph|#/body",
+        "source_refs": [
+          "#/texts/132"
+        ]
+      },
+      "occurrence_count": 24,
+      "occurrences": [
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "45c328dba9edb598221278feb4b34270c43feb5a8246f1b082ce3cfca6308282",
+          "occurrence_id": "0036275709df33c235afb72dec1800bf3ccbe2ae80a2a5c84609b3e43c37ed82",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 3,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "et",
+            "variant_reference": "50146584TOPICSet"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 3,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "et",
+          "variant_reference": "50146584TOPICSet"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "6559151e9b25050a9559eab3d8c13125a17b65fd1c9bd0850ade5470691cc329",
+          "occurrence_id": "13a93983169868eca8ccbaa08caff6051a4f00846d28b5ee1b2a833807a9621a",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 2,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "fr",
+            "variant_reference": "50146584TOPICSfr"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 2,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "fr",
+          "variant_reference": "50146584TOPICSfr"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "913417ee34b398b1689c7c937dcb8329a1f7cbfffdf770c9c86f5d53d137a66a",
+          "occurrence_id": "20c7eb3d19fdd96b563c9a392767ef3f81299c0ffe9fdcdc3ebc8458e88cb97d",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "en",
+            "variant_reference": "50146584TOPICSen"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "en",
+          "variant_reference": "50146584TOPICSen"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "d33002fd02430208ddef3291e10deb0bca5b8ba7fd1595a3e31781da5a4bcd82",
+          "occurrence_id": "2e69229ebb3af931a8f25b0c93ab3271f927182628cd950aacaffa83e233f30a",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "bg",
+            "variant_reference": "50146584TOPICSbg"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "bg",
+          "variant_reference": "50146584TOPICSbg"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "c337cb50ef22ea42dbf93e042cc50aedb19f1f53819540f9f7b9ab6b4173b5ad",
+          "occurrence_id": "3a3e9cb505c7a13f45150284c074687d76afa63c7c15b179684e2a7fd4afa9f2",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 4,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "da",
+            "variant_reference": "50146584TOPICSda"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 4,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "da",
+          "variant_reference": "50146584TOPICSda"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "0de27675cc58ef27c82050587262fc37c24b2a2f8819b241ebfee85e86fa9ad0",
+          "occurrence_id": "41d826ef0b29e7cc1c2fcae0359368d0bb87851cb4803acda0101b6ea8d44ab6",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 3,
+            "result_position": 1,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "sl",
+            "variant_reference": "50146584TOPICSsl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 3,
+          "result_position": 1,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "sl",
+          "variant_reference": "50146584TOPICSsl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "eb46a5302f96f7a1f5a6cdabec9748c7c68dc84d8d240f817ca52fa7126c3944",
+          "occurrence_id": "5a1de995fbd3af2caec4602b20996063f8443605f85fe292d88b0d329a4eca8c",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "nl",
+            "variant_reference": "50146584TOPICSnl"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "nl",
+          "variant_reference": "50146584TOPICSnl"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "4a5c9ba12c6422a18b901224ddf1b853d0266eba1630ad62f050cc11ce93561f",
+          "occurrence_id": "5fd229c98c33c08c488a3721b0c065001976027f0f41203a0fb5df49d58b0dbe",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 1,
+            "result_position": 2,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "it",
+            "variant_reference": "50146584TOPICSit"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 1,
+          "result_position": 2,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "it",
+          "variant_reference": "50146584TOPICSit"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "8734f2b84dd3a5970bef65715fa5193667fc8f1ea8f8bb793a628697241da93f",
+          "occurrence_id": "7829fdfee563486e2662e9091caeb4c9a43c16b1b45995dd0463afcdfefc91b1",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 8,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "de",
+            "variant_reference": "50146584TOPICSde"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 8,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "de",
+          "variant_reference": "50146584TOPICSde"
+        },
+        {
+          "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+          "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+          "corpus_document_id": 30,
+          "document_occurrence_key": "a5e4b537da805dc04e5b9b12f4a09e27ded296d302e0a896b351a2a411e4939d",
+          "occurrence_id": "94cc173deab558a4e4d225031ed6fb4c5cb0dbcc5bd36dbde0b3f58084994ae0",
+          "provenance": {
+            "callIdentifier": [
+              "HORIZON-CL6-2027-02"
+            ],
+            "chunk_locator": [
+              "#/texts/132"
+            ],
+            "identifier": [
+              "HORIZON-CL6-2027-02-FARM2FORK-03"
+            ],
+            "result_page": 2,
+            "result_position": 7,
+            "source_path": "metadata.topicConditions[0].a[27].url",
+            "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+            "variant_language": "pt",
+            "variant_reference": "50146584TOPICSpt"
+          },
+          "relation": "sedia_regulatory_or_complementary",
+          "result_page": 2,
+          "result_position": 7,
+          "source": "sedia",
+          "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "source_path": "metadata.topicConditions[0].a[27].url",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/rules-lev-lear-fca_en.pdf",
+          "variant_language": "pt",
+          "variant_reference": "50146584TOPICSpt"
+        }
+      ],
+      "occurrences_truncated": true,
+      "page_end": 11,
+      "page_start": 11,
+      "quote_fidelity": "Texto canónico indexado; no se garantiza literalidad exacta del PDF original.",
+      "representation_sha256": "d77e99d7fdbd4b05e44759b12a13a48c128d0e44ab30c3858a265cf903bab719",
+      "representation_type": "docling_json",
+      "retrieval": {
+        "rank": 6,
+        "retrieval_details": {},
+        "retriever": "sqlite-fts5-bm25",
+        "score": -33.37597014996439,
+        "score_order": "lower_is_better"
+      },
+      "selection_reason": "Siguiente candidato elegible por ranking dentro del presupuesto",
+      "source_hits": [
+        {
+          "rank": 6,
+          "retrieval_details": {},
+          "retriever": "sqlite-fts5-bm25",
+          "score": -33.37597014996439,
+          "score_order": "lower_is_better"
+        }
+      ],
+      "text": "and",
+      "text_fingerprint": "f0589583de06050461a588bc824e516b97672a2ebb3fde1ea88d96778c93a0cc",
+      "text_origin": "docling_processed_text"
+    }
+  ],
+  "limitations": [
+    {
+      "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+      "code": "document_representation_missing",
+      "detail": "No existe representación procesada utilizable para document_id=27.",
+      "path": null,
+      "source": "sedia",
+      "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "stage": "catalog"
+    },
+    {
+      "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+      "code": "representation_missing",
+      "detail": "Falta la representación primaria docling_json.",
+      "path": null,
+      "source": "sedia",
+      "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "stage": "catalog"
+    },
+    {
+      "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+      "code": "document_representation_missing",
+      "detail": "No existe representación procesada utilizable para document_id=29.",
+      "path": null,
+      "source": "sedia",
+      "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "stage": "catalog"
+    },
+    {
+      "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+      "code": "document_representation_missing",
+      "detail": "No existe representación procesada utilizable para document_id=32.",
+      "path": null,
+      "source": "sedia",
+      "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "stage": "catalog"
+    },
+    {
+      "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+      "code": "document_representation_missing",
+      "detail": "No existe representación procesada utilizable para document_id=34.",
+      "path": null,
+      "source": "sedia",
+      "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "stage": "catalog"
+    },
+    {
+      "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+      "code": "document_representation_missing",
+      "detail": "No existe representación procesada utilizable para document_id=23.",
+      "path": null,
+      "source": "sedia",
+      "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "stage": "catalog"
+    },
+    {
+      "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+      "code": "document_representation_missing",
+      "detail": "No existe representación procesada utilizable para document_id=28.",
+      "path": null,
+      "source": "sedia",
+      "source_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "stage": "catalog"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/0",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/11",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/15",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/16",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/17",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/20",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/22",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/24",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/4",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/1",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/17",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/19",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/2",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/21",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/22",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/24",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/4",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "380c0c387baf4a12874308b26f9b1fb1bef1baf10a5e89483c721fc1a515dc10",
+      "path": "#/tables/8",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "8dab2a05072a92b3147a94087a4d8659329b0b4cacb5eaf6dfa37405f287399c",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "8dab2a05072a92b3147a94087a4d8659329b0b4cacb5eaf6dfa37405f287399c",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "8dab2a05072a92b3147a94087a4d8659329b0b4cacb5eaf6dfa37405f287399c",
+      "path": "#/tables/4",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "a3bd3f2821ccd64c085aa66e82b28f36ba40ec3db38a0d520aa87a2c37329965",
+      "path": "#/tables/0",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "a3bd3f2821ccd64c085aa66e82b28f36ba40ec3db38a0d520aa87a2c37329965",
+      "path": "#/tables/1",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "ad68dc6647828e868a5e003145989805f636c00609e498ac0b8aafde72d4c136",
+      "path": "#/tables/0",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "ad68dc6647828e868a5e003145989805f636c00609e498ac0b8aafde72d4c136",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "ae1d596a70df3b41bf5e0ef12c7cc66588471e9e8f864d72fb82c0ac11e3e139",
+      "path": "#/tables/0",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "ae1d596a70df3b41bf5e0ef12c7cc66588471e9e8f864d72fb82c0ac11e3e139",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "ae1d596a70df3b41bf5e0ef12c7cc66588471e9e8f864d72fb82c0ac11e3e139",
+      "path": "#/tables/7",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "ae1d596a70df3b41bf5e0ef12c7cc66588471e9e8f864d72fb82c0ac11e3e139",
+      "path": "#/tables/1",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "ae1d596a70df3b41bf5e0ef12c7cc66588471e9e8f864d72fb82c0ac11e3e139",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "ae1d596a70df3b41bf5e0ef12c7cc66588471e9e8f864d72fb82c0ac11e3e139",
+      "path": "#/tables/4",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "ae1d596a70df3b41bf5e0ef12c7cc66588471e9e8f864d72fb82c0ac11e3e139",
+      "path": "#/tables/5",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/11",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/13",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/2",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/20",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/22",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/23",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/24",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/25",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/27",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/29",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/32",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/36",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/37",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/47",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/48",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/59",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/60",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/0",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/1",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/11",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/15",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/18",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/19",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/20",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/21",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/23",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/25",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/26",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/28",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/29",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/30",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/31",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/32",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/33",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/34",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/35",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/38",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/41",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/42",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/45",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/48",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/5",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/51",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/52",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/53",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/58",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/59",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/6",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/60",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/7",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "af0d1612898a52eba02c25fe39bf8f1f5cb1a1c1cb3e894b0b38b707ef49bbd7",
+      "path": "#/tables/9",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_complex_structure",
+      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa.",
+      "document_id": "f1e784b7be33236e227c602cce43117d5020f7105ed6c217463751bc087d8444",
+      "path": "#/tables/2",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "f1e784b7be33236e227c602cce43117d5020f7105ed6c217463751bc087d8444",
+      "path": "#/tables/2",
+      "stage": "chunking"
+    },
+    {
+      "code": "table_header_structure_unknown",
+      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera.",
+      "document_id": "f1e784b7be33236e227c602cce43117d5020f7105ed6c217463751bc087d8444",
+      "path": "#/tables/3",
+      "stage": "chunking"
+    }
+  ],
+  "origin": {
+    "catalog_generation": 87,
+    "chunk_fingerprint": "0a073e566a07003ee4f0ad6e74643179f2478bb4376746694a0667c9cc2771de",
+    "chunk_generation": 11107,
+    "selected_snapshots": [
+      "5c910bfe-1749-432f-8326-4dea314930a2"
+    ]
+  },
+  "query": {
+    "purpose": null,
+    "scope": {
+      "block_types": [],
+      "calls": [
+        [
+          "sedia",
+          "HORIZON-CL6-2027-02-FARM2FORK-03"
+        ]
+      ],
+      "capture_ids": [],
+      "corpus_document_ids": [],
+      "document_ids": [],
+      "document_languages": [],
+      "representation_types": [],
+      "sources": [],
+      "variant_languages": []
+    },
+    "text": "eligible countries countries eligible países elegibles países participantes eligible applicants eligible entities beneficiaries solicitantes elegibles beneficiarios SME eligibility small and medium-sized enterprises micro enterprise requisitos de tamaño de entidad PYME elegible"
+  },
+  "retrieval": {
+    "candidate_count": 30,
+    "configuration": {
+      "bm25_weights": {
+        "context": 0.5,
+        "text": 1.0
+      },
+      "catalog_generation": 87,
+      "chunk_generation": 11107,
+      "eligible_candidates": 6652,
+      "fingerprint": "4185f898d1a3cb0acfd6946cdec5c13b298893a12bbb184827b245c367346b77",
+      "statistics_scope": "índice FTS completo; los filtros limitan candidatos, no estadísticas BM25",
+      "tokenizer": "unicode61 remove_diacritics 2",
+      "version": "fts5-unicode61-v1"
+    },
+    "retriever": "sqlite-fts5-bm25",
+    "warnings": []
+  },
+  "schema_version": "evidence-bundle-v1",
+  "selection": {
+    "configuration": {
+      "document_limit": null,
+      "duplicate_policy": "normalized-text-v1",
+      "max_evidence": 6,
+      "strategy": "ranked-budget-v1",
+      "token_budget": 1600,
+      "version": "evidence-selection-v1"
+    },
+    "decisions": [
+      {
+        "chunk_id": "31d5ecae4c42e6c94eefef45277c3d4ec6a7adf7e41c3600568027745075a743",
+        "decision": "selected",
+        "estimated_tokens": 70,
+        "evidence_id": "E001"
+      },
+      {
+        "chunk_id": "5fc1a9da022f125bb422c8a4612a23890cfe30264b727156e3d4c395d4a6800d",
+        "decision": "selected",
+        "estimated_tokens": 128,
+        "evidence_id": "E002"
+      },
+      {
+        "chunk_id": "f8c11e257b05906755c397d603044b7bb2bfdf8b53120a81280491b3dad0fadc",
+        "decision": "selected",
+        "estimated_tokens": 336,
+        "evidence_id": "E003"
+      },
+      {
+        "chunk_id": "b1be3e13e59755f30795f1a96f97689ebe25a7e238f6b446e6987a8e486f216b",
+        "decision": "selected",
+        "estimated_tokens": 448,
+        "evidence_id": "E004"
+      },
+      {
+        "chunk_id": "b73dc85de5117d3d02380e54f292713199a94e46445bb9e68ef01b1dd2f54f33",
+        "decision": "selected",
+        "estimated_tokens": 618,
+        "evidence_id": "E005"
+      },
+      {
+        "chunk_id": "31fd018df0155933462463e3bf157cf2e518cc0a8c6dc58cb9c00a7ca616321a",
+        "decision": "selected",
+        "estimated_tokens": 653,
+        "evidence_id": "E006"
+      },
+      {
+        "chunk_id": "59925cdc5496f4d9bab2522845a0293072d677c745c8d1da4701f42859b00892",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "58a00a3c9581845e3bed5b822d411bd2843d5c87bc0c3ceaf4e53af77e9bd24d",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "7885a33dcf8f339531adb811e8c2aa43f3001c049832c93cdd20db04daec8a7b",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "b03d6b698570e13de3f3ec03e15d331d33bbe6636a220ea4e9bc4330c11623b4",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "73f516fc22f217ede9efccc202bc24cf0f0f7c1eff0a9b402b23c8fb8c144ec4",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "da74db119ca52b6b8f60319233f3ac8377eaf9afd9c9fe825c54ac5bd146412c",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "b7b25e6a9a1a8b932a3f8e10996ed35e1670cd72b0d2e5c13507151335249165",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "579f774d7be79144cb75d14f1d0648cf478eecbaff826a8678f209733c5c489a",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "954f6c18203a544274fc1ea14c8227f0a42cafebe3b16e83919bd4cb6a8f3f1a",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "88c080a313dfd2260693e0036635fdf7c4353b3d0d1ed3ef878fdc3e1dbe421f",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "962a22ea04be5f1df4e6a8963e776326fcba228c0eca3a54431dc5ed692cdd86",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "426743b08a912cc1697ea21958c2b8db98e435f96ccf38b31ae8c9394e5bd76a",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "0be4435247ec3ce46625525209fa60f723ed03cae4e5a784a12f2d0148664055",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "6faddc621c9093b1ae04f67272d22742fa71fb71e8b946822120b1f5bf20f633",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "a6e8a0e885176d995afd309e3e5331041823ba14e535e3f6eba17df0d864dac7",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "006b0ee08d540915de09915eb867136830c6c3ae52da3e93a8a3d5cf6b83537d",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "4673162341b6d4bad90a99f181085742dc30a199a272a7e64c0559a9a146c81a",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "b29c84293215f6d6e297ee7b299813074b0b873aed4afe19c8fe494c8b2276e9",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "09e131ce86bc6ab2be5f7598e2567ff5092866684754cc997a203139fccee56f",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "c1577e195aea1b8bdf7839a084198c981f22693f550a98cf7867afb884ef0db1",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "0a3be5424c7aa0d5f64fd8477c214cd2411bea04a7ce2209c3990b48b5b5b331",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "6ac1a04ccd960c05f749706487ec8af2b23b640d537522b383700870e471e3a6",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "0298ebcb09cb908538f223279d6716aad3bcd713349c0c2c78e158aed46cf14d",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      },
+      {
+        "chunk_id": "10a4c49ed73378bca47dc91cfbcd3afdcb20aa313bc826c87cb8886f80244e0e",
+        "decision": "evidence_limit_reached",
+        "reason": "Se alcanzó el máximo de evidencias"
+      }
+    ],
+    "estimated_tokens": 653,
+    "selected_count": 6,
+    "strategy": "ranked-budget-v1",
+    "token_budget": 1600,
+    "token_estimator": "utf8-bytes-div-4-v1"
+  },
+  "identity": {
+    "bundle_id": "eb-27c95c2f8532491a93ca2216a1b417b0",
+    "content_fingerprint": "c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21",
+    "built_at": "2026-12-02T20:44:53.326170+00:00"
+  }
+}

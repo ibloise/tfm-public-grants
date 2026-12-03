@@ -1,0 +1,9 @@
+{
+  "fields": [
+    "eligible_countries",
+    "eligible_entity_types"
+  ],
+  "bundle_fingerprint": "c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21",
+  "bundle_file": "evidence-bundle-01.json",
+  "prompt_sha256": "9a06124723e00d22e64bd154a30176dd8ad52fe62ac17a229765413ccf849009"
+}

@@ -1,0 +1,47 @@
+{
+  "fields": [
+    {
+      "field": "total_budget",
+      "status": "extracted",
+      "value": {
+        "amount": "1817944.00",
+        "currency": "EUR",
+        "unit": "currency",
+        "operator": null,
+        "scope": null,
+        "approximate": false
+      },
+      "original_value": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros",
+      "evidence_ids": [
+        "E003"
+      ],
+      "justification": "El documento E003 establece explícitamente el límite presupuestario global de la convocatoria.",
+      "warnings": [],
+      "alternatives": [],
+      "error": null
+    },
+    {
+      "field": "max_grant",
+      "status": "ambiguous",
+      "value": null,
+      "original_value": "El importe de la subvención podrá ser de hasta un 100% del presupuesto de la actividad subvencionada. Se establecen los módulos económicos máximos en función de la actividad que deba desarrollarse, determinados por el anexo III...",
+      "evidence_ids": [
+        "E004"
+      ],
+      "justification": "El documento E004 indica un límite del 100% del coste pero remite a un 'anexo III' para los módulos económicos máximos específicos. No se proporciona el valor numérico de dichos módulos en el texto extraído, por lo que no es posible determinar un importe fijo único.",
+      "warnings": [
+        "El valor exacto depende de un documento externo (anexo III) no incluido en las evidencias proporcionadas."
+      ],
+      "alternatives": [
+        {
+          "value": null,
+          "reasoning": "No hay evidencia numérica directa del módulo máximo por actividad en el texto actual.",
+          "evidence_ids": [
+            "E004"
+          ]
+        }
+      ],
+      "error": null
+    }
+  ]
+}

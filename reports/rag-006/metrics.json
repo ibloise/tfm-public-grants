@@ -1,5 +1,5 @@
 {
-  "status": "partial_execution_stopped",
+  "status": "completed_with_gpu_continuation",
   "model": {
     "requested": "qwen3.5:9b",
     "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
@@ -8,9 +8,9 @@
     "parameters": "9.0B",
     "quantization": "Q4_K_M",
     "configured_context": 8192,
-    "observed_processor": "100% CPU",
+    "observed_processor": "100% CPU in historical runs; 100% GPU in continuation",
     "observed_model_size_gb": 6.5,
-    "note": "GPU is required for the next evaluation run; no GPU inference was performed."
+    "note": "Historical CPU runs are retained; continuation runs used the verified GPU."
   },
   "corpus_smoke": {
     "directory": "/tmp/rag006-corpus",
@@ -39,8 +39,27 @@
     {"run_id":"run-298f2a1734d04ec6b84276a640501d15","source":"bdns","call":"945390","strategy":"grouped","prompt":"v1","fields":["total_budget","max_grant"],"status":"completed_with_issues","input_tokens":1448,"output_tokens":148,"latency_ms":91239,"finish_reason":"stop","issue":"Localized thousands/decimal separators made amount fail Decimal validation."},
     {"run_id":"run-969e7e27b523440fb22fb53385ec6f80","source":"bdns","call":"945390","strategy":"fieldwise","prompt":"v2","fields":["total_budget"],"status":"completed","input_tokens":1352,"output_tokens":208,"latency_ms":121161,"finish_reason":"stop","issue":null,"extracted_value":{"amount":"1817944.00","currency":"EUR","scope":"convocatoria_completa"},"evidence_ids":["E003"]}
   ],
-  "targeted_tests": {"command":".venv/bin/python -m pytest -q tests/test_extraction.py -rs","passed":11,"failed":0},
-  "full_suite": {"status":"pending"},
+  "targeted_tests": {"command":".venv/bin/python -m pytest -q tests/test_extraction.py -rs","included_in_full_suite":true,"failed":0},
+  "full_suite": {"command":".venv/bin/python -m pytest -q -rs","status":"passed","passed":317,"skipped":7,"failed":0,"duration_seconds":14.10,"skip_reason":"Integraciones HTTP opcionales requieren TFM_INTEGRATION=1"},
   "interrupted_run": {"fields":["eligible_entity_types","entity_size_requirements"],"strategy":"grouped","reason":"User requested stop; Ctrl-C sent before provider returned; no run artifact persisted."},
+  "gpu_continuation": {
+    "provider_version": "0.40.17",
+    "model": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M",
+    "ollama_ps_processor": "100% GPU",
+    "effective_context": 4096,
+    "nvidia_smi_memory_after_runs_mib": 6912,
+    "extraction_run_count": 4,
+    "generation_call_count": 5,
+    "probe": {"response": "GPU_OK", "processor": "100% GPU"},
+    "runs": [
+      {"run_id":"run-619af80782cf47ce8a62f914f14a2902","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"grouped","prompt":"v2","fields":["eligible_countries","eligible_entity_types"],"bundle_fingerprint":"c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21","status":"completed","input_tokens":1288,"output_tokens":523,"latency_ms":12486,"validation":"valid","note":"eligible_entity_types extraído; eligible_countries not_found; revisar semánticamente E005, mencionado en justificación pero no citado"},
+      {"run_id":"run-6e8c2b636c184e2094517a1c30eb31ce","source":"bdns","call":"945390","strategy":"grouped","prompt":"v2","fields":["total_budget","max_grant"],"bundle_fingerprint":"320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa","status":"completed_with_issues","input_tokens":1555,"output_tokens":457,"latency_ms":11502,"estimated_prompt_tokens":2845,"validation":"ambiguous_requires_alternatives_and_evidence","note":"total_budget extraído como 1817944.00 EUR con E003; max_grant ambiguo sin alternativas"},
+      {"run_id":"run-4468ec9048a240118b834d7d52d6f9dd","source":"bdns","call":"945390","strategy":"fieldwise","prompt":"v2","fields":["total_budget","max_grant"],"bundle_fingerprint":"320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa","status":"completed","input_tokens":2731,"output_tokens":612,"latency_ms":14495,"validation":"valid","note":"total_budget extracted con E003; max_grant not_found con E002; dos llamadas"},
+      {"run_id":"run-353d26c22a8546bb913384136704dfa6","source":"sedia","call":"HORIZON-CL6-2027-02-FARM2FORK-03","strategy":"fieldwise","prompt":"v2","fields":["project_duration"],"bundle_fingerprint":"45c336239736796d4e695c079d1f00855533fa7042ed7cca30db98fdebe432ff","status":"completed","input_tokens":1547,"output_tokens":195,"latency_ms":5605,"validation":"valid","note":"not_found con evidencia E001-E006 que muestra plantilla de duración sin valor numérico"}
+    ],
+    "note": "Ollama ps comprobó GPU antes y después de las extracciones; no se usó num_gpu=0."
+  },
   "evaluation_warning": "These few responses are functional observations, not a relevance or accuracy benchmark."
 }

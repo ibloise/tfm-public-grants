@@ -182,7 +182,8 @@ def main(argv=None):
             run_cmd.add_argument('--capture-id')
             run_cmd.add_argument('--retriever', choices=['lexical', 'vector', 'hybrid'], default='hybrid')
             run_cmd.add_argument('--profile')
-            run_cmd.add_argument('--device', default='cpu')
+            run_cmd.add_argument('--device', choices=['cuda'], default='cuda',
+                                 help='dispositivo para recuperación vectorial/híbrida')
         else:
             run_cmd.add_argument('--input', required=True)
         run_cmd.add_argument('--field', action='append')
@@ -193,12 +194,10 @@ def main(argv=None):
         run_cmd.add_argument('--base-url', default='http://127.0.0.1:11434')
         run_cmd.add_argument('--output-directory', default='corpus/rag/extraction-runs')
         run_cmd.add_argument('--dry-run', action='store_true')
-        run_cmd.add_argument('--max-tokens', type=int, default=2048)
-        run_cmd.add_argument('--context-window', type=int, default=8192)
+        run_cmd.add_argument('--max-tokens', type=int, default=768)
+        run_cmd.add_argument('--context-window', type=int, default=4096)
         run_cmd.add_argument('--temperature', type=float, default=0.0)
         run_cmd.add_argument('--seed', type=int, default=42)
-        run_cmd.add_argument('--num-gpu', type=int,
-                             help='opción Ollama: capas a GPU; por defecto Ollama decide, 0 fuerza CPU')
         run_cmd.add_argument('--max-evidence', type=int, default=12)
         run_cmd.add_argument('--evidence-token-budget', type=int, default=4000)
     args = parser.parse_args(argv)
@@ -303,13 +302,17 @@ def main(argv=None):
                         retrieved, catalog_generation=int(cat['value']) if cat else 0,
                         chunk_generation=int(chunks['value']) if chunks else 0,
                         snapshots=(capture_id,) if capture_id else (), limitations=limitations))
+                    if args.retriever != 'lexical':
+                        del retriever, vector, provider, store
+                        import torch
+                        if torch.cuda.is_available():
+                            torch.cuda.empty_cache()
             task = ExtractionTask(source=source, call_id=call_id, capture_id=capture_id, fields=requested,
                 strategy=args.strategy, retriever='prebuilt' if args.extract_command == 'from-evidence' else args.retriever,
                 queries=query_map if args.extract_command == 'run' else {}, model=args.model,
                 temperature=args.temperature, seed=args.seed, max_tokens=args.max_tokens,
                 context_window=args.context_window,
-                provider_options={**({'num_gpu': args.num_gpu} if args.num_gpu is not None else {}),
-                                  'think': False},
+                provider_options={'think': False},
                 evidence_mode='prebuilt_snapshot' if args.extract_command == 'from-evidence' else 'retrieved',
                 bundle_fingerprints=[b.data['identity']['content_fingerprint'] for b in bundles])
             if args.dry_run:

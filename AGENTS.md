@@ -24,6 +24,7 @@ Fuentes iniciales:
 - La CLI delega en servicios reutilizables por una futura interfaz web mínima.
 - No introducir dependencias sin justificación.
 - Documenta en español
+- El usuario autoriza el uso de GPU para ejecutar modelos. Ejecutar los modelos en GPU y verificar que el runtime confirma su uso efectivo; no iniciar inferencias en CPU ni permitir que caigan silenciosamente a CPU. Si la GPU no está disponible o no se puede confirmar su uso, detenerse y explicar el bloqueo antes de ejecutar el modelo.
 ## Documentación de referencia
 
 BDNS:

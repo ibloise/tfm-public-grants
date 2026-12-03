@@ -4,11 +4,13 @@
 
 - Suite local: `.venv/bin/python -m pytest -q -rs`.
 - Ollama local disponible; en esta exploración no se descargó ningún modelo.
-- Modelo inspeccionado: `qwen3.5:9b`, Q4_K_M, 9B, contexto anunciado 262.144.
-- Las ejecuciones documentadas solicitaron contexto 8.192 y salida 512–1.024.
-- La ejecución realizada fue CPU (`--num-gpu 0`); para continuar hay que
-  autorizar/configurar GPU y comprobar `ollama ps` y memoria efectiva antes de
-  nuevas corridas. No reutilizar el contexto teórico anunciado sin verificarlo.
+- Modelo: `qwen3.5:9b`, Q4_K_M, 9B, digest
+  `56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90`.
+- Las nueve ejecuciones históricas fueron CPU; la continuación ejecutó cuatro
+  tareas (cinco llamadas al proveedor) en GPU. `ollama ps` confirmó `100% GPU`,
+  contexto efectivo 4.096.
+- No se debe asumir utilizable el contexto anunciado de 262.144. El adaptador
+  ahora exige que el modelo ya esté activo en GPU antes de inferir.
 
 ## Corpus
 
@@ -33,20 +35,30 @@ cp -a corpus /tmp/rag006-corpus
   --evidence-token-budget 1600 --max-evidence 6
 ```
 
-Tras autorizar el acceso GPU en el host, ejecutar una extracción real retirando
-`--dry-run` y dejando `--num-gpu` sin especificar para que Ollama seleccione el
-dispositivo. Verificar dispositivo con `ollama ps`.
-Durante esta exploración se forzó CPU mediante `--num-gpu 0`; esa opción no se
-debe conservar para la corrida GPU.
+Preparar y verificar el modelo en GPU. La inferencia del CLI aborta si `/api/ps`
+no confirma que el modelo está cargado en GPU:
+
+```sh
+ollama run qwen3.5:9b 'Responde únicamente: GPU_OK'
+ollama ps
+```
 
 Para repetir inferencia sobre el mismo contexto (comparación de estrategias):
 
 ```sh
 .venv/bin/python -m public_grants.cli extract from-evidence \
-  --input <run-dir>/evidence-bundle-01.json \
-  --field max_grant --strategy fieldwise \
+  --input reports/rag-006/runs/run-969e7e27b523440fb22fb53385ec6f80/evidence-bundle-01.json \
+  --field total_budget --field max_grant --strategy grouped \
   --provider ollama --model qwen3.5:9b \
-  --context-window 8192 --max-tokens 512
+  --context-window 4096 --max-tokens 768 \
+  --output-directory reports/rag-006/runs
+
+.venv/bin/python -m public_grants.cli extract from-evidence \
+  --input reports/rag-006/runs/run-969e7e27b523440fb22fb53385ec6f80/evidence-bundle-01.json \
+  --field total_budget --field max_grant --strategy fieldwise \
+  --provider ollama --model qwen3.5:9b \
+  --context-window 4096 --max-tokens 768 \
+  --output-directory reports/rag-006/runs
 ```
 
 No reejecutar automáticamente: cada ejecución añade artefactos inmutables y

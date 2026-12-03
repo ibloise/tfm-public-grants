@@ -166,9 +166,43 @@ def test_ollama_adapter_maps_native_chat_fields(monkeypatch):
         assert url.endswith('/api/chat')
         assert kwargs['json']['format']['type'] == 'object'
         return Response()
+    class StatusResponse:
+        def raise_for_status(self): pass
+        def json(self):
+            return {'models': [{'name': 'qwen2.5:7b-instruct-q4_K_M',
+                                'size': 100, 'size_vram': 100, 'context_length': 4096}]}
     monkeypatch.setattr('public_grants.llm.httpx.post', fake_post)
+    monkeypatch.setattr('public_grants.llm.httpx.get', lambda *args, **kwargs: StatusResponse())
     result = OllamaProvider().generate(GenerationRequest(model='qwen2.5:7b-instruct-q4_K_M',
         messages=[{'role': 'user', 'content': 'x'}], json_schema={'type': 'object'}))
     assert result.response == '{"fields":[]}'
     assert result.input_tokens == 11 and result.output_tokens == 5
     assert result.generation_ms == 3
+
+
+def test_ollama_adapter_refuses_inference_when_gpu_is_not_confirmed(monkeypatch):
+    class StatusResponse:
+        def raise_for_status(self): pass
+        def json(self):
+            return {'models': [{'name': 'qwen2.5:7b',
+                                'size': 100, 'size_vram': 0, 'context_length': 4096}]}
+    monkeypatch.setattr('public_grants.llm.httpx.get', lambda *args, **kwargs: StatusResponse())
+    monkeypatch.setattr('public_grants.llm.httpx.post', lambda *args, **kwargs: pytest.fail(
+        'No debe llamar a /api/chat si Ollama no confirma GPU'))
+    result = OllamaProvider().generate(GenerationRequest(model='qwen2.5:7b',
+        messages=[{'role': 'user', 'content': 'x'}]))
+    assert result.error['type'] == 'gpu_not_confirmed'
+
+
+def test_ollama_adapter_refuses_context_change_after_gpu_check(monkeypatch):
+    class StatusResponse:
+        def raise_for_status(self): pass
+        def json(self):
+            return {'models': [{'name': 'qwen2.5:7b',
+                                'size': 100, 'size_vram': 100, 'context_length': 4096}]}
+    monkeypatch.setattr('public_grants.llm.httpx.get', lambda *args, **kwargs: StatusResponse())
+    monkeypatch.setattr('public_grants.llm.httpx.post', lambda *args, **kwargs: pytest.fail(
+        'No debe crear un runner con otro contexto después de confirmar GPU'))
+    result = OllamaProvider().generate(GenerationRequest(model='qwen2.5:7b',
+        messages=[{'role': 'user', 'content': 'x'}], context_window=8192))
+    assert result.error['type'] == 'gpu_context_mismatch'

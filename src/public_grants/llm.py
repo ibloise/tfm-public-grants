@@ -65,6 +65,24 @@ class OllamaProvider:
         response.raise_for_status()
         return response.json()
 
+    def _loaded_model_status(self, name):
+        response = httpx.get(f'{self.base_url}/api/ps', timeout=self.timeout_seconds)
+        response.raise_for_status()
+        models = response.json().get('models', [])
+        model = next((item for item in models
+                      if item.get('name') == name or item.get('model') == name), None)
+        if not model:
+            return None, None
+        processor = model.get('processor')
+        if processor is None:
+            size, size_vram = model.get('size'), model.get('size_vram')
+            if isinstance(size_vram, int) and size_vram > 0:
+                processor = ('100% GPU' if isinstance(size, int) and size_vram >= size
+                             else 'partial GPU')
+            else:
+                processor = 'CPU'
+        return processor, model.get('context_length')
+
     def generate(self, request):
         request = _request(request)
         started = time.perf_counter()
@@ -76,6 +94,25 @@ class OllamaProvider:
             options['num_predict'] = request.max_tokens
         if request.context_window is not None:
             options['num_ctx'] = request.context_window
+        try:
+            processor, loaded_context = self._loaded_model_status(request.model)
+        except (httpx.HTTPError, ValueError) as exc:
+            return GenerationResult(response='', provider='ollama', requested_model=request.model,
+                total_ms=(time.perf_counter()-started)*1000,
+                error={'type': 'gpu_check_failed', 'message': str(exc)})
+        if not processor or 'gpu' not in processor.casefold():
+            return GenerationResult(response='', provider='ollama', requested_model=request.model,
+                total_ms=(time.perf_counter()-started)*1000,
+                error={'type': 'gpu_not_confirmed', 'message':
+                    f"El modelo {request.model} no figura cargado en GPU (processor={processor!r}); "
+                    'cárguelo en GPU y compruebe `ollama ps` antes de inferir.'})
+        if (request.context_window is not None and loaded_context is not None
+                and request.context_window != loaded_context):
+            return GenerationResult(response='', provider='ollama', requested_model=request.model,
+                total_ms=(time.perf_counter()-started)*1000,
+                error={'type': 'gpu_context_mismatch', 'message':
+                    f'El modelo está cargado con contexto {loaded_context}, pero la tarea solicita '
+                    f'{request.context_window}; cárguelo con el contexto solicitado antes de inferir.'})
         body = {'model': request.model, 'messages': request.messages, 'stream': False,
                 'options': options}
         if think is not None:

@@ -305,10 +305,15 @@ public-grants extract inspect --run <run_id>
 Las ejecuciones escriben artefactos JSON bajo
 `corpus/rag/extraction-runs/<run_id>/`. `from-evidence` reutiliza exactamente
 el bundle suministrado. Ollama usa su API HTTP local y no descarga modelos;
-selecciona el dispositivo por defecto y `--num-gpu 0` fuerza CPU. La generación
-se limita por defecto a 8.192 tokens de contexto y 2.048 de salida. El tamaño
-estimado usa el estimador UTF-8 de EvidenceBundle y no sustituye al tokenizer
-real. Compruebe `ollama ps` para confirmar el uso efectivo de GPU. Consulte
+antes de inferir, comprueba `/api/ps` y exige que el modelo solicitado esté
+cargado en GPU; si no puede confirmarlo, falla sin llamar al modelo. Cárguelo y
+verifique `ollama ps` primero. El CLI exige además que el contexto solicitado
+coincida con el ya cargado; por defecto usa 4.096 tokens de contexto y 768 de
+salida, valores comprobados con `qwen3.5:9b` en la RTX 3060. La recuperación
+vectorial/híbrida también usa CUDA y libera el modelo de embeddings antes de
+cargar la inferencia Ollama. El CLI no permite forzar inferencia en CPU. El
+tamaño estimado usa el estimador UTF-8 de
+EvidenceBundle y no sustituye al tokenizer real. Consulte
 [RAG-006](docs/development/rag-006.md) para estados, contratos, preparación y
 límites.
 

@@ -1,0 +1,24 @@
+{
+  "fields": [
+    {
+      "field": "total_budget",
+      "status": "extracted",
+      "value": {
+        "amount": "1817944.00",
+        "currency": "EUR",
+        "unit": "currency",
+        "operator": "eq",
+        "scope": "convocatoria_completa",
+        "approximate": false
+      },
+      "original_value": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros",
+      "evidence_ids": [
+        "E003"
+      ],
+      "justification": "El documento E003 establece explícitamente la cuantía máxima total de la convocatoria en 1.817.944,00 euros.",
+      "warnings": [],
+      "alternatives": [],
+      "error": null
+    }
+  ]
+}
