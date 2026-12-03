@@ -1,0 +1,43 @@
+{
+  "response": "{\n  \"fields\": [\n    {\n      \"field\": \"total_budget\",\n      \"status\": \"not_found\",\n      \"value\": null,\n      \"original_value\": null,\n      \"evidence_ids\": [],\n      \"justification\": \"Aunque el documento menciona 'Cuantía total máxima de la convocatoria' como contexto (E001, E002, E003, E005) y habla de 'fondos disponibles' (E005), no se proporciona un valor numérico explícito para la dotación global en ninguna de las evidencias. Se mencionan porcentajes de reparto (50%/50%) y límites por proyecto (hasta 100% del coste, módulos máximos en anexo III), pero no el monto total asignado a la convocatoria.\",\n      \"warnings\": [\n        \"Ausencia de valor numérico explícito para 'Cuantía total máxima' o 'dotación global' en el texto proporcionado.\",\n        \"Mención de 'fondos disponibles' sin cuantificarlos (E005).\",\n        \"Referencia a anexo III para módulos económicos, pero no se incluye el contenido del anexo ni la suma total.\"\n      ],\n      \"alternatives\": [],\n      \"error\": null\n    }\n  ]\n}",
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5606337412,
+      "size_vram": 5606337412,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_predict": 512,
+    "num_ctx": 4096,
+    "think": false
+  },
+  "finish_reason": "stop",
+  "input_tokens": 2048,
+  "output_tokens": 299,
+  "load_ms": 0.983159,
+  "prompt_eval_ms": 276.859,
+  "generation_ms": 6810.85,
+  "total_ms": 7235.340470000665,
+  "warnings": [],
+  "error": null
+}

@@ -1,0 +1,254 @@
+{
+  "schema_version": "consolidated-call-v1",
+  "call": {
+    "source": "sedia",
+    "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03"
+  },
+  "capture_ids": [
+    "5c910bfe-1749-432f-8326-4dea314930a2"
+  ],
+  "fields": [
+    {
+      "field": "total_budget",
+      "definition": {
+        "id": "total_budget",
+        "name": "Presupuesto total",
+        "description": "Dotación total asignada a la convocatoria completa.",
+        "data_type": "monetary_amount",
+        "cardinality": "zero_or_one",
+        "unit": "currency",
+        "semantics": "No equivale a presupuesto de topic, coste elegible ni máximo por proyecto o beneficiario.",
+        "instructions": "Extraer la dotación global explícita de la convocatoria.",
+        "queries": [
+          "total call budget",
+          "overall budget",
+          "presupuesto total de la convocatoria",
+          "dotación total"
+        ],
+        "evidence_requirements": [
+          "Ámbito convocatoria explícito"
+        ],
+        "validation_rules": [
+          "Decimal no negativo",
+          "Moneda explícita o incertidumbre"
+        ],
+        "related_fields": [
+          "topic_budget",
+          "max_grant"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [
+        {
+          "candidate": {
+            "field": "total_budget",
+            "status": "not_found",
+            "value": null,
+            "original_value": null,
+            "evidence_ids": [],
+            "justification": "No se encuentra una dotación total explícita para la convocatoria completa en los documentos proporcionados. El documento [E008] menciona un 'Indicative budget' de EUR 12.00 million, pero este corresponde específicamente al 'topic' (HORIZON-CL6-2026-02-FARM2FORK-03) y no a la convocatoria completa ('Call'). El documento [E004] y [E005] muestran rangos de valores para 'estimated budget: maximum grant amount' pero no una dotación global fija de la convocatoria.",
+            "warnings": [],
+            "alternatives": [],
+            "error": null
+          },
+          "source_run_id": "run-9052ca3f76d74973b292d36f8098628a",
+          "valid": false,
+          "verification_status": "not_evaluated",
+          "verification": {},
+          "bundle_fingerprint": "6b41c24891f80e74673efd05ca82c9bb81e1b5dc6f00db13c0cb205d31b1283b",
+          "evidence_ids": []
+        }
+      ],
+      "extraction_statuses": [
+        "not_found"
+      ],
+      "verification_statuses": [
+        "not_evaluated"
+      ],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    },
+    {
+      "field": "max_grant",
+      "definition": {
+        "id": "max_grant",
+        "name": "Ayuda máxima",
+        "description": "Límite de ayuda por proyecto o beneficiario según el ámbito citado.",
+        "data_type": "monetary_amount",
+        "cardinality": "zero_or_many",
+        "unit": "currency",
+        "semantics": "Distinguir máximo por proyecto, beneficiario, acción y coste elegible total.",
+        "instructions": "No convertir techo de coste total elegible en importe de ayuda.",
+        "queries": [
+          "maximum grant amount",
+          "maximum funding per project",
+          "EU contribution per project",
+          "maximum grant per beneficiary",
+          "importe máximo de la ayuda",
+          "cuantía máxima por proyecto",
+          "importe máximo por beneficiario"
+        ],
+        "evidence_requirements": [
+          "Texto explícito y ámbito del límite"
+        ],
+        "validation_rules": [
+          "Decimal no negativo",
+          "Conservar operador y scope"
+        ],
+        "related_fields": [
+          "min_grant",
+          "total_budget",
+          "topic_budget"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [],
+      "extraction_statuses": [],
+      "verification_statuses": [],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    },
+    {
+      "field": "project_duration",
+      "definition": {
+        "id": "project_duration",
+        "name": "Duración del proyecto",
+        "description": "Duración prevista o permitida del proyecto.",
+        "data_type": "duration",
+        "cardinality": "zero_or_one",
+        "unit": "months",
+        "semantics": "Distinguir duración del proyecto de plazo de solicitud.",
+        "instructions": "Conservar rango, operador y aproximación.",
+        "queries": [
+          "project duration",
+          "duration of the project",
+          "duración del proyecto",
+          "duración máxima"
+        ],
+        "evidence_requirements": [
+          "Duración referida al proyecto"
+        ],
+        "validation_rules": [
+          "Unidad interpretable",
+          "Conservar límites"
+        ],
+        "related_fields": [],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [],
+      "extraction_statuses": [],
+      "verification_statuses": [],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    },
+    {
+      "field": "eligible_entity_types",
+      "definition": {
+        "id": "eligible_entity_types",
+        "name": "Tipos de entidad elegibles",
+        "description": "Tipos de entidad que pueden participar o recibir financiación.",
+        "data_type": "list",
+        "cardinality": "zero_or_one",
+        "unit": null,
+        "semantics": "Distinguir coordinador, participante y beneficiario cuando el texto lo permita.",
+        "instructions": "Conservar condiciones y excepciones explícitas.",
+        "queries": [
+          "eligible applicants",
+          "eligible entities",
+          "beneficiaries",
+          "solicitantes elegibles",
+          "beneficiarios"
+        ],
+        "evidence_requirements": [
+          "Rol de entidad y regla"
+        ],
+        "validation_rules": [
+          "No equiparar participante y beneficiario"
+        ],
+        "related_fields": [
+          "entity_size_requirements"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [],
+      "extraction_statuses": [],
+      "verification_statuses": [],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    },
+    {
+      "field": "eligible_countries",
+      "definition": {
+        "id": "eligible_countries",
+        "name": "Países elegibles",
+        "description": "Países incluidos o excluidos explícitamente.",
+        "data_type": "list",
+        "cardinality": "zero_or_one",
+        "unit": null,
+        "semantics": "Conservar inclusión/exclusión y excepciones.",
+        "instructions": "No inferir elegibilidad por pertenencia a una región si no se expresa.",
+        "queries": [
+          "eligible countries",
+          "countries eligible",
+          "países elegibles",
+          "países participantes"
+        ],
+        "evidence_requirements": [
+          "Regla de país y condiciones"
+        ],
+        "validation_rules": [
+          "Conservar exclusiones"
+        ],
+        "related_fields": [],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [],
+      "extraction_statuses": [],
+      "verification_statuses": [],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    }
+  ],
+  "source_extraction_runs": [
+    "run-9052ca3f76d74973b292d36f8098628a",
+    "run-038474ba9ee5468c8a3376ef69c92d83",
+    "run-e5062a4697d74c42b01ab633d6a55e1b"
+  ],
+  "source_verification_runs": [],
+  "built_at": "2026-12-03T18:39:41.823509+00:00",
+  "limitations": [
+    "La resolución automática no es certificación jurídica ni validación humana."
+  ],
+  "schema_version_fields": "grant-field-catalog-v2",
+  "fingerprint": "36033c9fc5b649855a256a55699a6fb377907c1b368cf1f458c8c95b789dada7"
+}

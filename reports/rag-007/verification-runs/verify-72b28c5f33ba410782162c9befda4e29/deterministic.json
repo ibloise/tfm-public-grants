@@ -1,0 +1,45 @@
+{
+  "source_run_id": "run-969e7e27b523440fb22fb53385ec6f80",
+  "extraction_fingerprint": "b7b20852a7781e099c2b684dff8ed88c989d453a73c909ef65275f666dee3172",
+  "fields": [
+    {
+      "field": "total_budget",
+      "source_run_id": "run-969e7e27b523440fb22fb53385ec6f80",
+      "source_output_index": 1,
+      "extraction_status": "extracted",
+      "candidate": {
+        "field": "total_budget",
+        "status": "extracted",
+        "value": {
+          "amount": "1817944.00",
+          "currency": "EUR",
+          "unit": "euros",
+          "operator": "eq",
+          "scope": "convocatoria_completa",
+          "approximate": false
+        },
+        "original_value": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros",
+        "evidence_ids": [
+          "E003"
+        ],
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      },
+      "evidence_ids": [
+        "E003"
+      ],
+      "bundle_fingerprint": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+      "checks": {
+        "format_valid": true,
+        "field_valid": true,
+        "citations_resolvable": true,
+        "literal_transcription": "normalized_match"
+      },
+      "issues": [],
+      "semantic_eligible": true,
+      "verification_status": "not_evaluated"
+    }
+  ],
+  "global_issues": []
+}

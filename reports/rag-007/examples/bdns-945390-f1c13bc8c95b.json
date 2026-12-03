@@ -1,0 +1,136 @@
+{
+  "schema_version": "consolidated-call-v1",
+  "call": {
+    "source": "bdns",
+    "call_id": "945390"
+  },
+  "capture_ids": null,
+  "fields": [
+    {
+      "field": "total_budget",
+      "definition": {
+        "id": "total_budget",
+        "name": "Presupuesto total",
+        "description": "Dotación total asignada a la convocatoria completa.",
+        "data_type": "monetary_amount",
+        "cardinality": "zero_or_one",
+        "unit": "currency",
+        "semantics": "No equivale a presupuesto de topic, coste elegible ni máximo por proyecto o beneficiario.",
+        "instructions": "Extraer la dotación global explícita de la convocatoria.",
+        "queries": [
+          "total call budget",
+          "overall budget",
+          "presupuesto total de la convocatoria",
+          "dotación total"
+        ],
+        "evidence_requirements": [
+          "Ámbito convocatoria explícito"
+        ],
+        "validation_rules": [
+          "Decimal no negativo",
+          "Moneda explícita o incertidumbre"
+        ],
+        "related_fields": [
+          "topic_budget",
+          "max_grant"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "resolved",
+      "selected_candidate": {
+        "field": "total_budget",
+        "status": "extracted",
+        "value": {
+          "amount": "1817944.00",
+          "currency": "EUR",
+          "unit": "euros",
+          "operator": "eq",
+          "scope": "convocatoria_completa",
+          "approximate": false
+        },
+        "original_value": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros",
+        "evidence_ids": [
+          "E003"
+        ],
+        "justification": "El documento E003 establece explícitamente la cuantía máxima total de la convocatoria en 1.817.944,00 euros.",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      },
+      "candidates": [
+        {
+          "candidate": {
+            "field": "total_budget",
+            "status": "extracted",
+            "value": {
+              "amount": "1817944.00",
+              "currency": "EUR",
+              "unit": "euros",
+              "operator": "eq",
+              "scope": "convocatoria_completa",
+              "approximate": false
+            },
+            "original_value": "La cuantía máxima prevista para la presente convocatoria es de 1.817.944,00 euros",
+            "evidence_ids": [
+              "E003"
+            ],
+            "justification": "El documento E003 establece explícitamente la cuantía máxima total de la convocatoria en 1.817.944,00 euros.",
+            "warnings": [],
+            "alternatives": [],
+            "error": null
+          },
+          "source_run_id": "run-969e7e27b523440fb22fb53385ec6f80",
+          "valid": true,
+          "verification_status": "supported",
+          "verification": {
+            "field": "total_budget",
+            "verification_status": "supported",
+            "evidence_ids": [
+              "E003"
+            ],
+            "checks": {
+              "concept_match": "La evidencia menciona 'Cuantía total máxima de la convocatoria', alineándose con el concepto de dotación global.",
+              "value_extraction": "El valor extraído (1.817.944,00) coincide exactamente con el texto de la evidencia.",
+              "unit_consistency": "La unidad 'euros' y la moneda 'EUR' son consistentes con la evidencia.",
+              "scope_validation": "El ámbito 'convocatoria_completa' se respalda por la frase 'para la presente convocatoria'.",
+              "semantic_distinction": "La evidencia aclara que es una cuantía máxima consignada en el presupuesto, evitando confundirla con coste elegible o máximo por proyecto.",
+              "validation_rules": "El valor es decimal no negativo y la moneda está explícita."
+            },
+            "issues": [],
+            "explanation": "La evidencia E003 proporciona una declaración explícita sobre la cuantía máxima total de la convocatoria (1.817.944,00 euros), cumpliendo con todos los requisitos semánticos, de unidad y de ámbito definidos para el campo 'total_budget'. No hay contradicciones ni ambigüedades."
+          },
+          "bundle_fingerprint": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+          "bundle_file": "evidence-bundle-01.json",
+          "extraction_run_directory": "reports/rag-006/runs/run-969e7e27b523440fb22fb53385ec6f80",
+          "evidence_ids": [
+            "E003"
+          ]
+        }
+      ],
+      "extraction_statuses": [
+        "extracted"
+      ],
+      "verification_statuses": [
+        "supported"
+      ],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Candidato formalmente válido y respaldado; candidatos equivalentes conservados."
+      }
+    }
+  ],
+  "source_extraction_runs": [
+    "run-969e7e27b523440fb22fb53385ec6f80"
+  ],
+  "source_verification_runs": [
+    "verify-72b28c5f33ba410782162c9befda4e29"
+  ],
+  "built_at": "2026-12-03T18:45:49.946764+00:00",
+  "limitations": [
+    "La resolución automática no es certificación jurídica ni validación humana."
+  ],
+  "schema_version_fields": "grant-field-catalog-v2",
+  "fingerprint": "f1c13bc8c95bf325badb01dc14085843b860c2946c4ef2fd25c85d100a92af88"
+}

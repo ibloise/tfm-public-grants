@@ -200,6 +200,30 @@ def main(argv=None):
         run_cmd.add_argument('--seed', type=int, default=42)
         run_cmd.add_argument('--max-evidence', type=int, default=12)
         run_cmd.add_argument('--evidence-token-budget', type=int, default=4000)
+    verify = sub.add_parser('verify', help='verifica extracciones sin modificar sus artefactos')
+    verify_commands = verify.add_subparsers(dest='verify_command', required=True)
+    verify_run = verify_commands.add_parser('run')
+    verify_run.add_argument('--input', required=True, help='directorio de extraction run')
+    verify_run.add_argument('--provider', choices=['ollama', 'synthetic'], default='ollama')
+    verify_run.add_argument('--model', default='qwen3.5:9b')
+    verify_run.add_argument('--base-url', default='http://127.0.0.1:11434')
+    verify_run.add_argument('--output-directory', default='corpus/rag/verification-runs')
+    verify_run.add_argument('--deterministic-only', action='store_true',
+                            help='valida y verifica estructura/citas sin ejecutar un LLM')
+    verify_inspect = verify_commands.add_parser('inspect')
+    verify_inspect.add_argument('--input', required=True)
+    consolidate = sub.add_parser('consolidate', help='consolida candidatos de extracción')
+    consolidate_commands = consolidate.add_subparsers(dest='consolidate_command', required=True)
+    consolidate_run = consolidate_commands.add_parser('run')
+    consolidate_run.add_argument('--source', choices=['bdns', 'sedia'], required=True)
+    consolidate_run.add_argument('--id', required=True)
+    consolidate_run.add_argument('--extraction', action='append', required=True)
+    consolidate_run.add_argument('--verification', action='append', default=[])
+    consolidate_run.add_argument('--capture-id', action='append')
+    consolidate_run.add_argument('--field', action='append')
+    consolidate_run.add_argument('--output-directory', default='corpus/rag/consolidated-calls')
+    consolidate_inspect = consolidate_commands.add_parser('inspect')
+    consolidate_inspect.add_argument('--input', required=True)
     args = parser.parse_args(argv)
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
@@ -220,7 +244,7 @@ def main(argv=None):
         catalog = load_field_catalog()
         if args.extract_command == 'fields':
             selected = [catalog[args.field]] if args.field else catalog.values()
-            print(json.dumps({'schema_version': 'grant-field-catalog-v1',
+            print(json.dumps({'schema_version': 'grant-field-catalog-v2',
                               'fields': [item.model_dump() for item in selected]}, ensure_ascii=False, indent=2))
             return 0
         if args.extract_command == 'inspect':
@@ -229,9 +253,11 @@ def main(argv=None):
                 manifest = json.loads((run_path / 'manifest.json').read_text(encoding='utf-8'))
                 task = json.loads((run_path / 'task.json').read_text(encoding='utf-8'))
                 outputs = []
-                for path in sorted(run_path.glob('manifest-output-*.json')):
-                    item = json.loads(path.read_text(encoding='utf-8'))
-                    prefix = path.stem.rsplit('-', 1)[-1]
+                for index, call in enumerate(manifest.get('calls', []), 1):
+                    prefix = f'{index:02}'
+                    item = dict(call)
+                    item['prompt'] = json.loads((run_path / f'prompt-{prefix}.json').read_text(encoding='utf-8'))
+                    item['provider'] = json.loads((run_path / f'raw-response-{prefix}.json').read_text(encoding='utf-8'))
                     item['validation'] = json.loads((run_path / f'validation-{prefix}.json').read_text(encoding='utf-8'))
                     item['result'] = json.loads((run_path / f'result-{prefix}.json').read_text(encoding='utf-8'))
                     outputs.append(item)
@@ -258,6 +284,8 @@ def main(argv=None):
                 call = (scope.get('calls') or [[None, None]])[0]
                 source, call_id = call[0], call[1]
                 capture_id = (scope.get('capture_ids') or [None])[0]
+                shared_bundle_fingerprint = bundles[0].data['identity']['content_fingerprint']
+                bundle_assignments = {}
             else:
                 source, call_id, capture_id = args.source, args.id, args.capture_id
                 query_map = {name: catalog[name].queries for name in requested}
@@ -268,6 +296,8 @@ def main(argv=None):
                 # Cada unidad fieldwise recupera con su consulta propia; agrupado usa una consulta explícita
                 # de unión fijada por el catálogo, sin planificación generativa.
                 retrieval_groups = group_fields(requested) if args.strategy == 'grouped' else [[name] for name in requested]
+                bundle_assignments = {}
+                shared_bundle_fingerprint = None
                 for names in retrieval_groups:
                     query_text = ' '.join(dict.fromkeys(q for name in names for q in catalog[name].queries))
                     query = RetrievalQuery(query_text, scope, top_k=30)
@@ -302,6 +332,7 @@ def main(argv=None):
                         retrieved, catalog_generation=int(cat['value']) if cat else 0,
                         chunk_generation=int(chunks['value']) if chunks else 0,
                         snapshots=(capture_id,) if capture_id else (), limitations=limitations))
+                    bundle_assignments['|'.join(names)] = bundles[-1].data['identity']['content_fingerprint']
                     if args.retriever != 'lexical':
                         del retriever, vector, provider, store
                         import torch
@@ -314,12 +345,19 @@ def main(argv=None):
                 context_window=args.context_window,
                 provider_options={'think': False},
                 evidence_mode='prebuilt_snapshot' if args.extract_command == 'from-evidence' else 'retrieved',
-                bundle_fingerprints=[b.data['identity']['content_fingerprint'] for b in bundles])
+                bundle_fingerprints=[b.data['identity']['content_fingerprint'] for b in bundles],
+                bundle_assignments=bundle_assignments,
+                shared_bundle_fingerprint=shared_bundle_fingerprint)
             if args.dry_run:
+                group_bundle = ({key: next(b for b in bundles
+                    if b.data['identity']['content_fingerprint'] == fingerprint)
+                    for key, fingerprint in bundle_assignments.items()} if bundle_assignments else
+                    {('|'.join(group)): bundles[0] for group in
+                     (group_fields(requested) if args.strategy == 'grouped' else [[name] for name in requested])})
                 output = {'task': task.model_dump(mode='json'), 'bundles': [b.to_dict() for b in bundles],
                           'prompts': [build_prompt([catalog[field_name] for field_name in group],
-                            bundles[min(i, len(bundles)-1)], strategy=args.strategy)
-                            for i, group in enumerate(group_fields(requested) if args.strategy == 'grouped' else [[name] for name in requested])],
+                            group_bundle['|'.join(group)], strategy=args.strategy)
+                            for group in (group_fields(requested) if args.strategy == 'grouped' else [[name] for name in requested])],
                           'model_requested': args.model, 'inference': 'not_executed'}
                 print(json.dumps(output, ensure_ascii=False, indent=2)); return 0
             provider = OllamaProvider(args.base_url) if args.provider == 'ollama' else SyntheticProvider('{}')
@@ -328,6 +366,129 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=False, indent=2)); return 0 if result['status'] == 'completed' else 1
         except (ValueError, RuntimeError, OSError, KeyError) as exc:
             parser.error(str(exc))
+    if args.command == 'verify':
+        from pathlib import Path
+        if args.verify_command == 'inspect':
+            target = Path(args.input)
+            if target.is_dir():
+                document = {'manifest': json.loads((target / 'manifest.json').read_text(encoding='utf-8')),
+                    'results': [json.loads(path.read_text(encoding='utf-8'))
+                                for path in sorted(target.glob('field-*.json'))]}
+                deterministic = target / 'deterministic.json'
+                if deterministic.exists():
+                    document['deterministic'] = json.loads(deterministic.read_text(encoding='utf-8'))
+                print(json.dumps(document, ensure_ascii=False, indent=2)); return 0
+            print(target.read_text(encoding='utf-8')); return 0
+        from .verification import DeterministicVerifier, SemanticVerifier, run_semantic_verification
+        from .llm import OllamaProvider, SyntheticProvider
+        root = Path(args.input)
+        try:
+            manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
+            task = json.loads((root / 'task.json').read_text(encoding='utf-8'))
+            fields = []
+            global_issues = []
+            bundle_map = {}
+            calls = list(manifest.get('calls', []))
+            if not calls:
+                for path in sorted(root.glob('manifest-output-*.json')):
+                    calls.append(json.loads(path.read_text(encoding='utf-8')))
+            for index, call in enumerate(calls, 1):
+                bundle_path = root / call['bundle_file']
+                bundle = EvidenceBundle.load(bundle_path)
+                bundle_map[call['bundle_fingerprint']] = bundle
+                validation = json.loads((root / f"validation-{index:02}.json").read_text(encoding='utf-8'))
+                fake_extraction = {'run_id': manifest['run_id'], 'outputs': [
+                    {'validation': validation, 'bundle_fingerprint': call['bundle_fingerprint'],
+                     'provider': json.loads((root / f"raw-response-{index:02}.json").read_text(encoding='utf-8')),
+                     'fields': call.get('fields', [])}]}
+                checked = DeterministicVerifier().verify(fake_extraction, bundle, task)
+                global_issues.extend(checked.get('global_issues', []))
+                for item in checked['fields']:
+                    item['source_run_id'] = manifest['run_id']
+                    item['bundle_fingerprint'] = call['bundle_fingerprint']
+                fields.extend(checked['fields'])
+            if args.deterministic_only:
+                from .extraction import _write_json_atomic
+                out_root = Path(args.output_directory) / f"deterministic-{manifest['run_id']}"
+                out_root.mkdir(parents=True, exist_ok=False)
+                deterministic = {'schema_version': 'deterministic-verification-v1',
+                    'source_run_id': manifest['run_id'], 'task': task, 'fields': fields,
+                    'global_issues': global_issues}
+                _write_json_atomic(out_root / 'deterministic.json', deterministic)
+                _write_json_atomic(out_root / 'manifest.json', {
+                    'run_id': out_root.name, 'schema_version': 'deterministic-verification-run-v1',
+                    'status': 'completed_with_issues' if global_issues or any(item['issues'] for item in fields)
+                              else 'completed',
+                    'source_run_id': manifest['run_id'],
+                    'bundle_fingerprints': sorted(bundle_map),
+                    'field_count': len(fields), 'global_issue_count': len(global_issues)})
+                print(json.dumps({'path': str(out_root), 'fields': fields,
+                    'global_issues': global_issues}, ensure_ascii=False, indent=2)); return 0
+            if args.provider == 'synthetic':
+                parser.error('El proveedor sintético requiere inyección desde Python; use --deterministic-only')
+            provider = OllamaProvider(args.base_url)
+            verifier = SemanticVerifier(provider, model=args.model)
+            candidates = [item for item in fields if item['semantic_eligible']]
+            fingerprint = __import__('hashlib').sha256((root / 'manifest.json').read_bytes() +
+                (root / 'task.json').read_bytes()).hexdigest()
+            result = run_semantic_verification(candidates, bundle_map, verifier,
+                args.output_directory, source_run_id=manifest['run_id'],
+                extraction_fingerprint=fingerprint)
+            from .extraction import _write_json_atomic
+            _write_json_atomic(Path(args.output_directory) / result['manifest']['run_id'] /
+                'deterministic.json', {'source_run_id': manifest['run_id'],
+                    'extraction_fingerprint': fingerprint, 'fields': fields,
+                    'global_issues': global_issues})
+            result['deterministic'] = fields
+            print(json.dumps(result, ensure_ascii=False, indent=2)); return 0
+        except (OSError, ValueError, KeyError) as exc:
+            parser.error(f'No se puede verificar la ejecución: {exc}')
+    if args.command == 'consolidate':
+        from pathlib import Path
+        from .consolidation import consolidate_call, persist_consolidated
+        if args.consolidate_command == 'inspect':
+            print(Path(args.input).read_text(encoding='utf-8')); return 0
+        def read_run(path):
+            root = Path(path); manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
+            task = json.loads((root / 'task.json').read_text(encoding='utf-8'))
+            outputs = []
+            for index, call in enumerate(manifest.get('calls', []), 1):
+                record = dict(call)
+                record['extraction_run_directory'] = str(root)
+                record['validation'] = json.loads((root / f'validation-{index:02}.json').read_text(encoding='utf-8'))
+                outputs.append(record)
+            if not outputs:
+                from .extraction import ExtractionTask, ExtractionValidator
+                for index, path_item in enumerate(sorted(root.glob('manifest-output-*.json')), 1):
+                    record = json.loads(path_item.read_text(encoding='utf-8'))
+                    bundle = EvidenceBundle.load(root / record['bundle_file'])
+                    provider_response = json.loads((root / f'raw-response-{index:02}.json').read_text(encoding='utf-8'))
+                    record['extraction_run_directory'] = str(root)
+                    record['validation'] = ExtractionValidator().validate(
+                        provider_response.get('response', ''), record['fields'], bundle,
+                        task=ExtractionTask.model_validate(task))
+                    outputs.append(record)
+            return {'run_id': manifest['run_id'], 'task': task, 'outputs': outputs}
+        try:
+            extractions = [read_run(path) for path in args.extraction]
+            verifications = []
+            for path in args.verification:
+                root = Path(path); manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
+                results = []
+                for index, result_path in enumerate(sorted(root.glob('field-*.json')), 1):
+                    result = json.loads(result_path.read_text(encoding='utf-8'))
+                    call = next((item for item in manifest.get('calls', [])
+                                 if item.get('index') == index), {})
+                    result.setdefault('source_run_id', manifest.get('source_run_id'))
+                    result.setdefault('bundle_fingerprint', call.get('bundle_fingerprint'))
+                    results.append(result)
+                verifications.append({'manifest': manifest, 'results': results})
+            result = consolidate_call(source=args.source, call_id=args.id, extractions=extractions,
+                verifications=verifications, capture_ids=args.capture_id, fields=args.field)
+            target = persist_consolidated(result, args.output_directory)
+            print(json.dumps({'path': str(target), 'result': result}, ensure_ascii=False, indent=2)); return 0
+        except (OSError, ValueError, KeyError) as exc:
+            parser.error(f'No se puede consolidar: {exc}')
     if args.command == 'corpus':
         if args.corpus_command == 'reconcile':
             captures = []

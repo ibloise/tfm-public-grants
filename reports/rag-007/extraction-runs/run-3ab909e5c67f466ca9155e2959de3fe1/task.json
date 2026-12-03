@@ -1,0 +1,30 @@
+{
+  "task_id": "task-d8ff6a99ba524406aef6906d9beece5a",
+  "source": "bdns",
+  "call_id": "945390",
+  "capture_id": "20261129T142156042109+0000",
+  "fields": [
+    "total_budget",
+    "max_grant"
+  ],
+  "strategy": "fieldwise",
+  "retriever": "prebuilt",
+  "queries": {},
+  "schema_version": "grant-extraction-v2",
+  "prompt_version": "grant-field-extraction-v3",
+  "model": "qwen3.5:9b",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 512,
+  "context_window": 4096,
+  "context_safety_margin": 512,
+  "provider_options": {
+    "think": false
+  },
+  "evidence_mode": "prebuilt_snapshot",
+  "bundle_fingerprints": [
+    "2c7eb0a691c7ac36c2126181ce3e16c6aa7adff95f9d56257743494335b2e798"
+  ],
+  "bundle_assignments": {},
+  "shared_bundle_fingerprint": "2c7eb0a691c7ac36c2126181ce3e16c6aa7adff95f9d56257743494335b2e798"
+}

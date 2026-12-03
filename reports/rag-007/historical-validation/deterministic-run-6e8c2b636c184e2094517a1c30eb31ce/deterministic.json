@@ -1,0 +1,43 @@
+{
+  "source_run_id": "run-6e8c2b636c184e2094517a1c30eb31ce",
+  "task": {
+    "task_id": "task-0526c7e16d4f467c8c5bbaafeb181c41",
+    "source": "bdns",
+    "call_id": "945390",
+    "capture_id": null,
+    "fields": [
+      "total_budget",
+      "max_grant"
+    ],
+    "strategy": "grouped",
+    "retriever": "prebuilt",
+    "queries": {},
+    "schema_version": "grant-extraction-v1",
+    "prompt_version": "grant-field-extraction-v2",
+    "model": "qwen3.5:9b",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 768,
+    "context_window": 4096,
+    "provider_options": {
+      "think": false
+    },
+    "evidence_mode": "prebuilt_snapshot",
+    "bundle_fingerprints": [
+      "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa"
+    ]
+  },
+  "fields": [],
+  "global_issues": [
+    {
+      "output_index": 1,
+      "bundle_fingerprint": "320411123a04deaf83853249a5bdae11ced43b8ed98fee001d8ff0e5de0187aa",
+      "issues": [
+        {
+          "code": "schema_invalid",
+          "message": "1 validation error for ExtractionResponse\nfields.1.alternatives.0.reasoning\n  Extra inputs are not permitted [type=extra_forbidden, input_value='No hay evidencia numéri...dad en el texto actual.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+        }
+      ]
+    }
+  ]
+}

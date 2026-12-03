@@ -1,0 +1,38 @@
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "justification_mentions_undeclared_citation",
+      "field": "total_budget",
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E008"
+      ]
+    }
+  ],
+  "warnings": [],
+  "checks": [
+    {
+      "field": "total_budget",
+      "literal_status": "not_declared",
+      "valid_citations": [],
+      "field_valid": false
+    }
+  ],
+  "parsed": {
+    "fields": [
+      {
+        "field": "total_budget",
+        "status": "not_found",
+        "value": null,
+        "original_value": null,
+        "evidence_ids": [],
+        "justification": "No se encuentra una dotación total explícita para la convocatoria completa en los documentos proporcionados. El documento [E008] menciona un 'Indicative budget' de EUR 12.00 million, pero este corresponde específicamente al 'topic' (HORIZON-CL6-2026-02-FARM2FORK-03) y no a la convocatoria completa ('Call'). El documento [E004] y [E005] muestran rangos de valores para 'estimated budget: maximum grant amount' pero no una dotación global fija de la convocatoria.",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      }
+    ]
+  }
+}

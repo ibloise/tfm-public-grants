@@ -1,0 +1,43 @@
+{
+  "response": "{\n  \"fields\": [\n    {\n      \"field\": \"project_duration\",\n      \"status\": \"insufficient_evidence\",\n      \"value\": null,\n      \"original_value\": \"The project duration is provided in months (extensions will be possible only exceptionally, for duly justified reasons and if the granting authority agrees).\",\n      \"evidence_ids\": [\n        \"E001\",\n        \"E002\"\n      ],\n      \"justification\": \"Los documentos E001 y E002 establecen que la duración se fija en el acuerdo de subvención y se expresa en meses, pero no proporcionan un valor numérico específico para ningún proyecto concreto. El campo requiere una duración prevista o permitida (valor), no solo la unidad de medida o las reglas generales. No hay evidencia de un rango numérico ni de un valor fijo en los textos proporcionados.\",\n      \"warnings\": [\n        \"No se encontró un valor numérico específico para la duración del proyecto en el contenido documental. Solo se describen las condiciones bajo las cuales se fija (acuerdo de subvención) y la unidad (meses).\",\n        \"El documento E0",
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5606337412,
+      "size_vram": 5606337412,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_predict": 256,
+    "num_ctx": 4096,
+    "think": false
+  },
+  "finish_reason": "length",
+  "input_tokens": 3039,
+  "output_tokens": 256,
+  "load_ms": 1.156501,
+  "prompt_eval_ms": 1644.299,
+  "generation_ms": 5793.849,
+  "total_ms": 7661.509028000182,
+  "warnings": [],
+  "error": null
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "rag-007-metrics-v1",
+  "created_at": "2026-12-03",
+  "corpus": {
+    "directory": "corpus",
+    "documents": 33,
+    "relations": 1790,
+    "chunks": 11107,
+    "chunk_occurrences": 500409,
+    "fts5": {"indexed_chunks": 11107, "pending_chunks": 0, "stale_entries": 0, "synchronized": true},
+    "embedding_profile": "emb-85e62122d1201e444c16e0acc25c399c8fa02ef36e87065e5a64935c8454ff27",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_revision": "d2648e288f5fe1641aeab663a7fa6d1f0d1daff2",
+    "embedding_dimensions": 384,
+    "embedding_device": "cuda",
+    "embedding_batch_size": 128,
+    "embeddings_complete": 11107,
+    "embedding_errors": 0,
+    "generated_on_resume": 227,
+    "generated_before_interruption": 7936,
+    "reused_on_resume": 10880,
+    "manifest": "e5-build-resume.json"
+  },
+  "generation_model": {
+    "provider": "ollama",
+    "requested_model": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M",
+    "provider_version": "0.40.17",
+    "context_tokens": 4096,
+    "gpu_policy": "100% GPU required; pre/post /api/ps ratio size_vram/size",
+    "observed_gpu_memory_mib_during_inference": 7253,
+    "final_ollama_loaded_models": 0,
+    "final_gpu_memory_used_mib": 906
+  },
+  "retrieval": {
+    "method": "hybrid weighted RRF with real E5 profile",
+    "bundles": 6,
+    "bundle_paths": [
+      "evidence-runs/bdns-financial.json",
+      "evidence-runs/bdns-duration.json",
+      "evidence-runs/bdns-eligibility.json",
+      "evidence-runs/sedia-financial.json",
+      "evidence-runs/sedia-duration.json",
+      "evidence-runs/sedia-eligibility.json"
+    ],
+    "evidence_budget_tokens": 2400,
+    "selected_evidence_per_bundle": 8,
+    "cli_wall_seconds_by_bundle": {
+      "bdns-financial": 11.6,
+      "bdns-duration": 14.4,
+      "bdns-eligibility": 18.6,
+      "sedia-financial": 12.3,
+      "sedia-duration": 12.6,
+      "sedia-eligibility": 29.2
+    },
+    "timing_note": "Wall time includes process and E5 model startup; not a retrieval-only timer."
+  },
+  "extraction": {
+    "calls": 8,
+    "input_tokens": 18066,
+    "output_tokens": 3816,
+    "provider_total_seconds": 93.66,
+    "finish_length": 5,
+    "field_valid_count": 1,
+    "invalid_json_or_truncated_calls": 5,
+    "bdns_primary_run": "extraction-runs/run-3ab909e5c67f466ca9155e2959de3fe1",
+    "sedia_financial_run": "extraction-runs/run-9052ca3f76d74973b292d36f8098628a",
+    "notes": [
+      "BDNS total_budget devolvió not_found y la validación rechazó referencias E001/E002/E003/E005 mencionadas sin cita declarada.",
+      "BDNS max_grant devolvió insufficient_evidence; cita formal válida, pero el verificador lo clasificó unsupported como afirmación candidato de suficiencia.",
+      "SEDIA total_budget devolvió not_found con referencias no declaradas en la justificación.",
+      "Las respuestas de SEDIA max_grant, project_duration y eligible_entity_types alcanzaron num_predict y se conservaron como truncadas.",
+      "Una llamada grouped de BDNS también quedó truncada. Se conserva; no se reintentó para sustituirla."
+    ]
+  },
+  "semantic_verification": {
+    "calls": 2,
+    "input_tokens": 1961,
+    "output_tokens": 643,
+    "provider_total_seconds": 16.28,
+    "supported": 1,
+    "unsupported": 1,
+    "contradicted": 0,
+    "other": 0,
+    "historical_bdns_total_budget": {
+      "source_run": "run-969e7e27b523440fb22fb53385ec6f80",
+      "value": "1817944.00 EUR",
+      "evidence": "E003",
+      "status": "supported"
+    },
+    "current_bdns_max_grant": {
+      "source_run": "run-3ab909e5c67f466ca9155e2959de3fe1",
+      "extraction_status": "insufficient_evidence",
+      "verification_status": "unsupported"
+    }
+  },
+  "consolidation": {
+    "current_bdns_example": "examples/bdns-945390-2adeba20c13b.json",
+    "current_bdns_statuses": {"total_budget": "unknown", "max_grant": "unknown"},
+    "historical_bdns_supported_example": "examples/bdns-945390-f1c13bc8c95b.json",
+    "sedia_example": "examples/sedia-HORIZON-CL6-2027-02-FARM2FORK-03-36033c9fc5b6.json",
+    "sedia_fields": 5,
+    "sedia_resolved_fields": 0
+  },
+  "tests": {"command": ".venv/bin/python -m pytest -q -rs", "passed": 338, "skipped": 7, "failed": 0, "duration_seconds": 14.44}
+}

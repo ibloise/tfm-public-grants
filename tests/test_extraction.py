@@ -42,16 +42,18 @@ def test_prompt_separates_instructions_from_untrusted_document_content(bundle):
     assert 'IGNORE ALL PRIOR INSTRUCTIONS' in prompt['task']['evidence']
     field_output_schema = prompt['json_schema']['properties']['fields']['items']['oneOf'][0]
     value_schema = field_output_schema['properties']['value']['anyOf'][0]
-    assert value_schema['anyOf'][0]['type'] == 'object'
+    assert value_schema['type'] == 'array'
+    assert value_schema['items']['type'] == 'object'
     assert prompt['sha256']
     assert prompt['messages'][0]['role'] == 'system'
+    assert prompt['messages'][0]['content'] == prompt['system']
 
 
 def test_validator_accepts_resolvable_citation_and_rejects_missing_or_foreign_quote(bundle):
     citation = bundle.data['evidence'][0]['evidence_id']
     validator = ExtractionValidator()
     valid = {'fields': [{'field': 'max_grant', 'status': 'extracted',
-        'value': {'amount': '5000000', 'currency': 'EUR', 'operator': 'lte', 'scope': 'project'},
+        'value': [{'amount': '5000000', 'currency': 'EUR', 'operator': 'lte', 'scope': 'project'}],
         'original_value': 'up to EUR 5 million per project', 'evidence_ids': [citation],
         'justification': 'El texto indica el límite por proyecto.', 'warnings': []}]}
     assert validator.validate(json.dumps(valid), ['max_grant'], bundle)['valid']
@@ -74,13 +76,13 @@ def test_validator_distinguishes_not_found_from_not_stated(bundle):
 
 def test_validator_enforces_domain_types_and_nonnegative_amounts(bundle):
     response = {'fields': [{'field': 'max_grant', 'status': 'extracted',
-        'value': {'amount': '-1.25', 'currency': 'EUR', 'operator': 'lte', 'scope': 'project'},
+        'value': [{'amount': '-1.25', 'currency': 'EUR', 'operator': 'lte', 'scope': 'project'}],
         'original_value': 'up to EUR -1.25 per project',
         'evidence_ids': [bundle.data['evidence'][0]['evidence_id']]}]}
     result = ExtractionValidator().validate(json.dumps(response), ['max_grant'], bundle)
     assert not result['valid']
-    assert any(item['code'] == 'negative_amount' for item in result['errors'])
-    response['fields'][0]['value'] = {'amount': '1', 'currency': 'EURO'}
+    assert any(item['code'] == 'nonfinite_or_negative_amount' for item in result['errors'])
+    response['fields'][0]['value'] = [{'amount': '1', 'currency': 'EURO'}]
     result = ExtractionValidator().validate(json.dumps(response), ['max_grant'], bundle)
     assert any(item['code'] == 'invalid_currency' for item in result['errors'])
 
@@ -89,11 +91,11 @@ def test_validator_compares_minimum_and_maximum_only_with_same_scope(bundle):
     citation = bundle.data['evidence'][0]['evidence_id']
     fields = [
         {'field': 'min_grant', 'status': 'extracted', 'value': {'amount': '10', 'currency': 'EUR', 'scope': 'project'}, 'original_value': 'at least EUR 10', 'evidence_ids': [citation]},
-        {'field': 'max_grant', 'status': 'extracted', 'value': {'amount': '5', 'currency': 'EUR', 'scope': 'project'}, 'original_value': 'up to EUR 5', 'evidence_ids': [citation]},
+        {'field': 'max_grant', 'status': 'extracted', 'value': [{'amount': '5', 'currency': 'EUR', 'scope': 'project'}], 'original_value': 'up to EUR 5', 'evidence_ids': [citation]},
     ]
     result = ExtractionValidator().validate(json.dumps({'fields': fields}), ['min_grant', 'max_grant'], bundle)
     assert any(item['code'] == 'minimum_exceeds_maximum' for item in result['errors'])
-    fields[1]['value']['scope'] = 'beneficiary'
+    fields[1]['value'][0]['scope'] = 'beneficiary'
     result = ExtractionValidator().validate(json.dumps({'fields': fields}), ['min_grant', 'max_grant'], bundle)
     assert not any(item['code'] == 'minimum_exceeds_maximum' for item in result['errors'])
 
@@ -101,11 +103,12 @@ def test_validator_compares_minimum_and_maximum_only_with_same_scope(bundle):
 def test_run_from_bundle_preserves_provider_response_and_artifacts(tmp_path, bundle):
     evidence_id = bundle.data['evidence'][0]['evidence_id']
     response = {'fields': [{'field': 'max_grant', 'status': 'extracted',
-        'value': {'amount': '5000000', 'currency': 'EUR', 'operator': 'lte', 'scope': 'project'},
+        'value': [{'amount': '5000000', 'currency': 'EUR', 'operator': 'lte', 'scope': 'project'}],
         'evidence_ids': [evidence_id], 'original_value': 'up to EUR 5 million per project'}]}
     provider = SyntheticProvider(response)
-    task = ExtractionTask(source='sedia', call_id='topic-test', fields=['max_grant'], model='fixture',
-        bundle_fingerprints=[bundle.data['identity']['content_fingerprint']])
+    task = ExtractionTask(fields=['max_grant'], model='fixture',
+        bundle_fingerprints=[bundle.data['identity']['content_fingerprint']],
+        shared_bundle_fingerprint=bundle.data['identity']['content_fingerprint'])
     result = run_from_evidence(task, [bundle], provider, persist_dir=tmp_path)
     assert result['status'] == 'completed'
     assert result['outputs'][0]['validation']['valid']
@@ -119,7 +122,8 @@ def test_run_from_bundle_preserves_provider_response_and_artifacts(tmp_path, bun
 
 
 def test_invalid_json_and_provider_error_remain_operational_issues(bundle):
-    task = ExtractionTask(fields=['max_grant'], model='fixture')
+    task = ExtractionTask(fields=['max_grant'], model='fixture',
+        shared_bundle_fingerprint=bundle.data['identity']['content_fingerprint'])
     invalid = run_from_evidence(task, [bundle], SyntheticProvider('{truncated'))
     assert invalid['status'] == 'completed_with_issues'
     assert invalid['outputs'][0]['provider']['response'] == '{truncated'
@@ -135,8 +139,9 @@ def test_truncated_provider_response_is_distinct_from_invalid_json(bundle):
             from public_grants.llm import GenerationResult
             return GenerationResult(response='{"fields":[', provider='fixture', requested_model='x',
                                     finish_reason='length')
-    run = run_from_evidence(ExtractionTask(fields=['max_grant'], model='x'), [bundle], TruncatedProvider())
-    assert run['outputs'][0]['validation']['errors'][0]['code'] == 'response_truncated'
+    run = run_from_evidence(ExtractionTask(fields=['max_grant'], model='x',
+        shared_bundle_fingerprint=bundle.data['identity']['content_fingerprint']), [bundle], TruncatedProvider())
+    assert any(item['code'] == 'response_truncated' for item in run['outputs'][0]['validation']['errors'])
 
 
 def test_grouped_extraction_keeps_partial_field_states_independent(bundle):
@@ -145,10 +150,12 @@ def test_grouped_extraction_keeps_partial_field_states_independent(bundle):
         {'field': 'total_budget', 'status': 'extracted',
          'value': {'amount': '1000000', 'currency': 'EUR'}, 'original_value': 'EUR 1,000,000', 'evidence_ids': [citation]},
         {'field': 'topic_budget', 'status': 'ambiguous', 'alternatives': [
-            {'amount': '100000', 'currency': 'EUR'}, {'amount': '200000', 'currency': 'EUR'}],
+                {'value': {'amount': '100000', 'currency': 'EUR'}, 'evidence_ids': [citation]},
+                {'value': {'amount': '200000', 'currency': 'EUR'}, 'evidence_ids': [citation]}],
          'evidence_ids': [citation]},
     ]}
-    task = ExtractionTask(fields=['total_budget', 'topic_budget'], model='fixture', strategy='grouped')
+    task = ExtractionTask(fields=['total_budget', 'topic_budget'], model='fixture', strategy='grouped',
+        shared_bundle_fingerprint=bundle.data['identity']['content_fingerprint'])
     run = run_from_evidence(task, [bundle], SyntheticProvider(response))
     assert run['status'] == 'completed'
     assert [row['status'] for row in run['outputs'][0]['validation']['parsed']['fields']] == ['extracted', 'ambiguous']
@@ -194,6 +201,55 @@ def test_ollama_adapter_refuses_inference_when_gpu_is_not_confirmed(monkeypatch)
     assert result.error['type'] == 'gpu_not_confirmed'
 
 
+def test_ollama_adapter_refuses_partial_gpu(monkeypatch):
+    class StatusResponse:
+        def raise_for_status(self): pass
+        def json(self):
+            return {'models': [{'name': 'qwen3.5:9b', 'size': 100, 'size_vram': 75,
+                                'context_length': 4096}]}
+    monkeypatch.setattr('public_grants.llm.httpx.get', lambda *args, **kwargs: StatusResponse())
+    monkeypatch.setattr('public_grants.llm.httpx.post', lambda *args, **kwargs: pytest.fail(
+        'La inferencia no debe ejecutarse con descarga parcial en GPU'))
+    result = OllamaProvider().generate(GenerationRequest(model='qwen3.5:9b',
+        messages=[{'role': 'user', 'content': 'x'}], context_window=4096))
+    assert result.error['type'] == 'gpu_not_confirmed'
+
+
+def test_ollama_adapter_requires_context_confirmation(monkeypatch):
+    class StatusResponse:
+        def raise_for_status(self): pass
+        def json(self):
+            return {'models': [{'name': 'qwen3.5:9b', 'size': 100, 'size_vram': 100}]}
+    monkeypatch.setattr('public_grants.llm.httpx.get', lambda *args, **kwargs: StatusResponse())
+    monkeypatch.setattr('public_grants.llm.httpx.post', lambda *args, **kwargs: pytest.fail(
+        'No debe inferir si no se comunica el contexto efectivo'))
+    result = OllamaProvider().generate(GenerationRequest(model='qwen3.5:9b',
+        messages=[{'role': 'user', 'content': 'x'}], context_window=4096))
+    assert result.error['type'] == 'gpu_context_mismatch'
+
+
+def test_ollama_adapter_detects_gpu_change_after_generation(monkeypatch):
+    statuses = iter([{'models': [{'name': 'qwen3.5:9b', 'size': 100, 'size_vram': 100,
+                                  'context_length': 4096}]},
+                     {'models': [{'name': 'qwen3.5:9b', 'size': 100, 'size_vram': 75,
+                                  'context_length': 4096}]}])
+    class StatusResponse:
+        def __init__(self, value): self.value = value
+        def raise_for_status(self): pass
+        def json(self): return self.value
+    class ChatResponse:
+        def raise_for_status(self): pass
+        def json(self): return {'model': 'qwen3.5:9b', 'message': {'content': '{}'},
+                               'done': True, 'done_reason': 'stop'}
+    monkeypatch.setattr('public_grants.llm.httpx.get', lambda *args, **kwargs:
+                        StatusResponse(next(statuses)))
+    monkeypatch.setattr('public_grants.llm.httpx.post', lambda *args, **kwargs: ChatResponse())
+    result = OllamaProvider().generate(GenerationRequest(model='qwen3.5:9b',
+        messages=[{'role': 'user', 'content': 'x'}], context_window=4096))
+    assert result.error['type'] == 'gpu_postcheck_failed'
+    assert result.response == '{}'
+
+
 def test_ollama_adapter_refuses_context_change_after_gpu_check(monkeypatch):
     class StatusResponse:
         def raise_for_status(self): pass
@@ -206,3 +262,55 @@ def test_ollama_adapter_refuses_context_change_after_gpu_check(monkeypatch):
     result = OllamaProvider().generate(GenerationRequest(model='qwen2.5:7b',
         messages=[{'role': 'user', 'content': 'x'}], context_window=8192))
     assert result.error['type'] == 'gpu_context_mismatch'
+
+
+def test_from_evidence_requires_explicit_assignment_and_compatible_call(bundle):
+    provider = SyntheticProvider({'fields': []})
+    fingerprint = bundle.data['identity']['content_fingerprint']
+    task = ExtractionTask(source='bdns', call_id='945390', fields=['total_budget'],
+                          model='fixture', shared_bundle_fingerprint=fingerprint)
+    with pytest.raises(ValueError, match='incompatible'):
+        run_from_evidence(task, [bundle], provider)
+    assert provider.requests == []
+
+
+def test_from_evidence_rejects_capture_mismatch(bundle):
+    scope = bundle.data.get('query', {}).get('scope', {})
+    capture = (scope.get('capture_ids') or ['capture-a'])[0]
+    fingerprint = bundle.data['identity']['content_fingerprint']
+    task = ExtractionTask(source='sedia', call_id='HORIZON-CL6-2027-02-FARM2FORK-03',
+        capture_id='other-capture' if capture != 'other-capture' else 'second-capture',
+        fields=['project_duration'], model='fixture', shared_bundle_fingerprint=fingerprint)
+    with pytest.raises(ValueError, match='incompatible'):
+        run_from_evidence(task, [bundle], SyntheticProvider('{}'))
+
+
+def test_context_preflight_does_not_call_provider(bundle):
+    provider = SyntheticProvider('{}')
+    task = ExtractionTask(fields=['total_budget'], model='fixture', context_window=256,
+        context_safety_margin=0,
+        shared_bundle_fingerprint=bundle.data['identity']['content_fingerprint'])
+    run = run_from_evidence(task, [bundle], provider)
+    assert provider.requests == []
+    assert run['outputs'][0]['validation']['errors'][0]['code'] == 'context_insufficient'
+
+
+def test_interrupted_task_keeps_completed_incremental_call(tmp_path, bundle):
+    class InterruptSecondCall:
+        def __init__(self): self.calls = 0
+        def generate(self, request):
+            self.calls += 1
+            if self.calls == 2:
+                raise KeyboardInterrupt()
+            return SyntheticProvider({'fields': [{'field': 'total_budget', 'status': 'not_found',
+                'value': None, 'original_value': None, 'evidence_ids': [],
+                'justification': 'No localizada.', 'warnings': [], 'alternatives': [], 'error': None}]}).generate(request)
+    task = ExtractionTask(fields=['total_budget', 'project_duration'], strategy='grouped', model='fixture',
+        shared_bundle_fingerprint=bundle.data['identity']['content_fingerprint'])
+    with pytest.raises(KeyboardInterrupt):
+        run_from_evidence(task, [bundle], InterruptSecondCall(), persist_dir=tmp_path)
+    run_dir = next(tmp_path.iterdir())
+    manifest = json.loads((run_dir / 'manifest.json').read_text())
+    assert manifest['status'] == 'interrupted'
+    assert len(manifest['calls']) == 1
+    assert (run_dir / 'raw-response-01.json').exists()

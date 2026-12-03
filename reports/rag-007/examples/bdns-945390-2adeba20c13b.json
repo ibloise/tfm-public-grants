@@ -1,0 +1,193 @@
+{
+  "schema_version": "consolidated-call-v1",
+  "call": {
+    "source": "bdns",
+    "call_id": "945390"
+  },
+  "capture_ids": [
+    "20261129T142156042109+0000"
+  ],
+  "fields": [
+    {
+      "field": "total_budget",
+      "definition": {
+        "id": "total_budget",
+        "name": "Presupuesto total",
+        "description": "Dotación total asignada a la convocatoria completa.",
+        "data_type": "monetary_amount",
+        "cardinality": "zero_or_one",
+        "unit": "currency",
+        "semantics": "No equivale a presupuesto de topic, coste elegible ni máximo por proyecto o beneficiario.",
+        "instructions": "Extraer la dotación global explícita de la convocatoria.",
+        "queries": [
+          "total call budget",
+          "overall budget",
+          "presupuesto total de la convocatoria",
+          "dotación total"
+        ],
+        "evidence_requirements": [
+          "Ámbito convocatoria explícito"
+        ],
+        "validation_rules": [
+          "Decimal no negativo",
+          "Moneda explícita o incertidumbre"
+        ],
+        "related_fields": [
+          "topic_budget",
+          "max_grant"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [
+        {
+          "candidate": {
+            "field": "total_budget",
+            "status": "not_found",
+            "value": null,
+            "original_value": null,
+            "evidence_ids": [],
+            "justification": "Aunque el documento menciona 'Cuantía total máxima de la convocatoria' como contexto (E001, E002, E003, E005) y habla de 'fondos disponibles' (E005), no se proporciona un valor numérico explícito para la dotación global en ninguna de las evidencias. Se mencionan porcentajes de reparto (50%/50%) y límites por proyecto (hasta 100% del coste, módulos máximos en anexo III), pero no el monto total asignado a la convocatoria.",
+            "warnings": [
+              "Ausencia de valor numérico explícito para 'Cuantía total máxima' o 'dotación global' en el texto proporcionado.",
+              "Mención de 'fondos disponibles' sin cuantificarlos (E005).",
+              "Referencia a anexo III para módulos económicos, pero no se incluye el contenido del anexo ni la suma total."
+            ],
+            "alternatives": [],
+            "error": null
+          },
+          "source_run_id": "run-3ab909e5c67f466ca9155e2959de3fe1",
+          "valid": false,
+          "verification_status": "not_evaluated",
+          "verification": {},
+          "bundle_fingerprint": "2c7eb0a691c7ac36c2126181ce3e16c6aa7adff95f9d56257743494335b2e798",
+          "evidence_ids": []
+        }
+      ],
+      "extraction_statuses": [
+        "not_found"
+      ],
+      "verification_statuses": [
+        "not_evaluated"
+      ],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    },
+    {
+      "field": "max_grant",
+      "definition": {
+        "id": "max_grant",
+        "name": "Ayuda máxima",
+        "description": "Límite de ayuda por proyecto o beneficiario según el ámbito citado.",
+        "data_type": "monetary_amount",
+        "cardinality": "zero_or_many",
+        "unit": "currency",
+        "semantics": "Distinguir máximo por proyecto, beneficiario, acción y coste elegible total.",
+        "instructions": "No convertir techo de coste total elegible en importe de ayuda.",
+        "queries": [
+          "maximum grant amount",
+          "maximum funding per project",
+          "EU contribution per project",
+          "maximum grant per beneficiary",
+          "importe máximo de la ayuda",
+          "cuantía máxima por proyecto",
+          "importe máximo por beneficiario"
+        ],
+        "evidence_requirements": [
+          "Texto explícito y ámbito del límite"
+        ],
+        "validation_rules": [
+          "Decimal no negativo",
+          "Conservar operador y scope"
+        ],
+        "related_fields": [
+          "min_grant",
+          "total_budget",
+          "topic_budget"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [
+        {
+          "candidate": {
+            "field": "max_grant",
+            "status": "insufficient_evidence",
+            "value": null,
+            "original_value": "El importe de la subvención podrá ser de hasta un 100% del presupuesto de la actividad subvencionada. Se establecen los módulos económicos máximos en función de la actividad que deba desarrollarse, determinados por el anexo III...",
+            "evidence_ids": [
+              "E002",
+              "E005"
+            ],
+            "justification": "No se proporciona un valor numérico específico para el límite máximo de ayuda (ni global ni por proyecto), solo porcentajes relativos al presupuesto o referencia a anexos externos no contenidos en la evidencia. La ausencia de un número concreto impide extraer el campo con valor.",
+            "warnings": [
+              "El documento menciona 'módulos económicos máximos' pero no los enumera, haciendo imposible determinar un límite numérico único."
+            ],
+            "alternatives": [],
+            "error": null
+          },
+          "source_run_id": "run-3ab909e5c67f466ca9155e2959de3fe1",
+          "valid": true,
+          "verification_status": "unsupported",
+          "verification": {
+            "field": "max_grant",
+            "verification_status": "unsupported",
+            "evidence_ids": [
+              "E002",
+              "E005"
+            ],
+            "checks": {
+              "concept_match": "partial",
+              "value_extractable": "false",
+              "unit_identified": "currency",
+              "scope_identified": "project/beneficiary",
+              "operator_identified": "percentage_of_budget",
+              "exceptions_identified": "cost_limit, requested_amount_cap"
+            },
+            "issues": [
+              "El texto define el límite como un porcentaje (100%) del presupuesto o el coste de la actividad, no como un importe monetario fijo.",
+              "No se proporciona un valor numérico único ni una unidad monetaria específica para 'max_grant' en las evidencias.",
+              "La evidencia menciona 'módulos económicos máximos' pero indica que dependen de un anexo externo (anexo III) no incluido en el texto proporcionado, impidiendo la extracción del valor."
+            ],
+            "explanation": "Las evidencias respaldan la existencia de un límite conceptual basado en el presupuesto o coste (100%), pero no permiten extraer un 'valor' numérico específico para el campo 'max_grant' debido a la dependencia de documentos externos y la naturaleza porcentual del límite. Por tanto, no se cumple el requisito de tener un valor cuantificable directo."
+          },
+          "bundle_fingerprint": "2c7eb0a691c7ac36c2126181ce3e16c6aa7adff95f9d56257743494335b2e798",
+          "evidence_ids": [
+            "E002",
+            "E005"
+          ]
+        }
+      ],
+      "extraction_statuses": [
+        "insufficient_evidence"
+      ],
+      "verification_statuses": [
+        "unsupported"
+      ],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    }
+  ],
+  "source_extraction_runs": [
+    "run-3ab909e5c67f466ca9155e2959de3fe1"
+  ],
+  "source_verification_runs": [
+    "verify-623e220ab6044aa4bd607578575c7bb5"
+  ],
+  "built_at": "2026-12-03T18:39:33.315964+00:00",
+  "limitations": [
+    "La resolución automática no es certificación jurídica ni validación humana."
+  ],
+  "schema_version_fields": "grant-field-catalog-v2",
+  "fingerprint": "2adeba20c13bb9f50594b029463957a0b7e8880e6d917996f1c35cdc489f1c36"
+}

@@ -1,0 +1,74 @@
+{
+  "source_run_id": "run-353d26c22a8546bb913384136704dfa6",
+  "task": {
+    "task_id": "task-669d5288717f4a0b8f8718b88c50110d",
+    "source": "sedia",
+    "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "capture_id": null,
+    "fields": [
+      "project_duration"
+    ],
+    "strategy": "fieldwise",
+    "retriever": "prebuilt",
+    "queries": {},
+    "schema_version": "grant-extraction-v1",
+    "prompt_version": "grant-field-extraction-v2",
+    "model": "qwen3.5:9b",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 768,
+    "context_window": 4096,
+    "provider_options": {
+      "think": false
+    },
+    "evidence_mode": "prebuilt_snapshot",
+    "bundle_fingerprints": [
+      "45c336239736796d4e695c079d1f00855533fa7042ed7cca30db98fdebe432ff"
+    ]
+  },
+  "fields": [
+    {
+      "field": "project_duration",
+      "source_run_id": "run-353d26c22a8546bb913384136704dfa6",
+      "source_output_index": 1,
+      "extraction_status": "not_found",
+      "candidate": {
+        "field": "project_duration",
+        "status": "not_found",
+        "value": null,
+        "original_value": null,
+        "evidence_ids": [
+          "E001",
+          "E002",
+          "E003",
+          "E004",
+          "E005",
+          "E006"
+        ],
+        "justification": "Las evidencias E001 a E006 describen el formato, la definición y las condiciones para fijar la duración del proyecto (en meses), pero no proporcionan un valor numérico específico ni una duración fija para ningún proyecto concreto. La evidencia E001 muestra campos vacíos '[number of months]'. Las demás evidencias son textos generales sobre cómo se establece la duración.",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      },
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006"
+      ],
+      "bundle_fingerprint": "45c336239736796d4e695c079d1f00855533fa7042ed7cca30db98fdebe432ff",
+      "checks": {
+        "format_valid": true,
+        "field_valid": true,
+        "citations_resolvable": true,
+        "literal_transcription": "not_declared"
+      },
+      "issues": [],
+      "semantic_eligible": true,
+      "verification_status": "not_evaluated"
+    }
+  ],
+  "global_issues": []
+}

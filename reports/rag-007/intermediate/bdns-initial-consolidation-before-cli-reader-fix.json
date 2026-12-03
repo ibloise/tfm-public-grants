@@ -1,0 +1,112 @@
+{
+  "schema_version": "consolidated-call-v1",
+  "call": {
+    "source": "bdns",
+    "call_id": "945390"
+  },
+  "capture_ids": [
+    "20261129T142156042109+0000"
+  ],
+  "fields": [
+    {
+      "field": "total_budget",
+      "definition": {
+        "id": "total_budget",
+        "name": "Presupuesto total",
+        "description": "Dotación total asignada a la convocatoria completa.",
+        "data_type": "monetary_amount",
+        "cardinality": "zero_or_one",
+        "unit": "currency",
+        "semantics": "No equivale a presupuesto de topic, coste elegible ni máximo por proyecto o beneficiario.",
+        "instructions": "Extraer la dotación global explícita de la convocatoria.",
+        "queries": [
+          "total call budget",
+          "overall budget",
+          "presupuesto total de la convocatoria",
+          "dotación total"
+        ],
+        "evidence_requirements": [
+          "Ámbito convocatoria explícito"
+        ],
+        "validation_rules": [
+          "Decimal no negativo",
+          "Moneda explícita o incertidumbre"
+        ],
+        "related_fields": [
+          "topic_budget",
+          "max_grant"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [],
+      "extraction_statuses": [],
+      "verification_statuses": [],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    },
+    {
+      "field": "max_grant",
+      "definition": {
+        "id": "max_grant",
+        "name": "Ayuda máxima",
+        "description": "Límite de ayuda por proyecto o beneficiario según el ámbito citado.",
+        "data_type": "monetary_amount",
+        "cardinality": "zero_or_many",
+        "unit": "currency",
+        "semantics": "Distinguir máximo por proyecto, beneficiario, acción y coste elegible total.",
+        "instructions": "No convertir techo de coste total elegible en importe de ayuda.",
+        "queries": [
+          "maximum grant amount",
+          "maximum funding per project",
+          "EU contribution per project",
+          "maximum grant per beneficiary",
+          "importe máximo de la ayuda",
+          "cuantía máxima por proyecto",
+          "importe máximo por beneficiario"
+        ],
+        "evidence_requirements": [
+          "Texto explícito y ámbito del límite"
+        ],
+        "validation_rules": [
+          "Decimal no negativo",
+          "Conservar operador y scope"
+        ],
+        "related_fields": [
+          "min_grant",
+          "total_budget",
+          "topic_budget"
+        ],
+        "allowed_currencies": null,
+        "version": "1.0"
+      },
+      "consolidation_status": "unknown",
+      "selected_candidate": null,
+      "candidates": [],
+      "extraction_statuses": [],
+      "verification_statuses": [],
+      "issues": [],
+      "selection_policy": {
+        "name": "conservative-supported-v1",
+        "reason": "Sin candidato utilizable; la recuperación limitada no demuestra ausencia documental."
+      }
+    }
+  ],
+  "source_extraction_runs": [
+    "run-3ab909e5c67f466ca9155e2959de3fe1"
+  ],
+  "source_verification_runs": [
+    "verify-623e220ab6044aa4bd607578575c7bb5"
+  ],
+  "built_at": "2026-12-03T18:39:04.318237+00:00",
+  "limitations": [
+    "La resolución automática no es certificación jurídica ni validación humana."
+  ],
+  "schema_version_fields": "grant-field-catalog-v2",
+  "fingerprint": "b2cd2727f31c7b29fda6f03b9ee0fb3bfcff553d6102c2816eca89995f4c2792"
+}

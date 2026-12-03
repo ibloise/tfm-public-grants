@@ -1,0 +1,137 @@
+{
+  "source_run_id": "run-619af80782cf47ce8a62f914f14a2902",
+  "task": {
+    "task_id": "task-7a8b630c2bba425091ad86be693775af",
+    "source": "sedia",
+    "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "capture_id": null,
+    "fields": [
+      "eligible_countries",
+      "eligible_entity_types"
+    ],
+    "strategy": "grouped",
+    "retriever": "prebuilt",
+    "queries": {},
+    "schema_version": "grant-extraction-v1",
+    "prompt_version": "grant-field-extraction-v2",
+    "model": "qwen3.5:9b",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 768,
+    "context_window": 4096,
+    "provider_options": {
+      "think": false
+    },
+    "evidence_mode": "prebuilt_snapshot",
+    "bundle_fingerprints": [
+      "c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21"
+    ]
+  },
+  "fields": [
+    {
+      "field": "eligible_entity_types",
+      "source_run_id": "run-619af80782cf47ce8a62f914f14a2902",
+      "source_output_index": 1,
+      "extraction_status": "extracted",
+      "candidate": {
+        "field": "eligible_entity_types",
+        "status": "extracted",
+        "value": [
+          {
+            "items": [
+              "private entity",
+              "public body",
+              "non-profit organisation",
+              "for profit organisation",
+              "small or medium sized enterprise (SME)",
+              "middle-capitalisation enterprise (mid-cap)",
+              "non-governmental organisation (NGO)",
+              "civil society organisation (CSO)",
+              "international organisation (IO)",
+              "research organisation",
+              "secondary or higher education establishment"
+            ],
+            "inclusion": null,
+            "exclusions": [
+              {
+                "condition": "SME owners and natural person beneficiaries may be declared as personnel costs only if they are not receiving a salary",
+                "exceptions": [
+                  "SMP ESS",
+                  "EUAF",
+                  "CUST/FISC",
+                  "CCEI",
+                  "PERI"
+                ]
+              }
+            ]
+          }
+        ],
+        "original_value": "private entity or public body\n\nnon-profit or for profit organisation\n\nsmall or medium sized enterprise (SME)\n\nmiddle-capitalisation enterprise (mid-cap)\n\nnon-governmental organisation (NGO)\n\ncivil society organisation (CSO)\n\ninternational organisation (IO)\n\nresearch organisation\n\nsecondary or higher education establishment.",
+        "evidence_ids": [
+          "E004"
+        ],
+        "justification": "La lista de entidades elegibles se extrae directamente del documento E004. Las condiciones adicionales sobre dueños de PYME y beneficiarios naturales (sin salario) y las excepciones de programas se encuentran en E005.",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      },
+      "evidence_ids": [
+        "E004"
+      ],
+      "bundle_fingerprint": "c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21",
+      "checks": {
+        "format_valid": true,
+        "field_valid": false,
+        "citations_resolvable": true,
+        "literal_transcription": "exact_match"
+      },
+      "issues": [
+        {
+          "code": "invalid_field_value",
+          "field": "eligible_entity_types",
+          "data_type": "list",
+          "cardinality": "zero_or_one",
+          "message": "el campo admite como máximo un valor"
+        },
+        {
+          "code": "justification_mentions_undeclared_citation",
+          "field": "eligible_entity_types",
+          "evidence_ids": [
+            "E005"
+          ]
+        }
+      ],
+      "semantic_eligible": false,
+      "verification_status": "not_evaluated"
+    },
+    {
+      "field": "eligible_countries",
+      "source_run_id": "run-619af80782cf47ce8a62f914f14a2902",
+      "source_output_index": 1,
+      "extraction_status": "not_found",
+      "candidate": {
+        "field": "eligible_countries",
+        "status": "not_found",
+        "value": null,
+        "original_value": null,
+        "evidence_ids": [],
+        "justification": "No se encontraron menciones explícitas a países incluidos o excluidos en los documentos proporcionados.",
+        "warnings": [],
+        "alternatives": [],
+        "error": null
+      },
+      "evidence_ids": [],
+      "bundle_fingerprint": "c0a3b99f55e85bde3298e00780d7520a4308a91c76119bfec47c5d214fb32b21",
+      "checks": {
+        "format_valid": true,
+        "field_valid": true,
+        "citations_resolvable": true,
+        "literal_transcription": "not_declared"
+      },
+      "issues": [],
+      "semantic_eligible": true,
+      "verification_status": "not_evaluated"
+    }
+  ],
+  "global_issues": []
+}

@@ -296,7 +296,7 @@ public-grants extract fields
 public-grants extract run --directory corpus --source sedia \
   --id HORIZON-CL6-2027-02-FARM2FORK-03 --field max_grant \
   --retriever hybrid --profile emb-<sha256-completo> --model qwen3.5:9b \
-  --evidence-token-budget 4000 --context-window 8192
+  --evidence-token-budget 4000 --context-window 4096
 public-grants extract from-evidence --input evidence.json \
   --field project_duration --model qwen3.5:9b --dry-run
 public-grants extract inspect --run <run_id>
@@ -316,6 +316,22 @@ tamaño estimado usa el estimador UTF-8 de
 EvidenceBundle y no sustituye al tokenizer real. Consulte
 [RAG-006](docs/development/rag-006.md) para estados, contratos, preparación y
 límites.
+
+RAG-007 añade verificación determinista y semántica y una consolidación
+conservadora inspeccionable sin LLM:
+
+```sh
+public-grants verify run --input <extraction-run> --model qwen3.5:9b
+public-grants verify run --input <extraction-run> --deterministic-only
+public-grants consolidate run --source bdns --id 945390 \
+  --extraction <extraction-run> --verification <verification-run>
+```
+
+Los estados de extracción, verificación y consolidación son independientes.
+Una respuesta no respaldada o no verificada no se consolida como valor
+resuelto. La consola requiere contexto 4.096 y confirmación de GPU íntegra en
+Ollama. El informe de alcance y limitaciones está en
+[RAG-007](docs/development/rag-007.md).
 
 ## Clientes migrados
 

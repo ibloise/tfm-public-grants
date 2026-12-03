@@ -1,0 +1,29 @@
+{
+  "task_id": "task-0dab39ef7981470e96c324541d6055ec",
+  "source": "sedia",
+  "call_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+  "capture_id": "5c910bfe-1749-432f-8326-4dea314930a2",
+  "fields": [
+    "project_duration"
+  ],
+  "strategy": "fieldwise",
+  "retriever": "prebuilt",
+  "queries": {},
+  "schema_version": "grant-extraction-v2",
+  "prompt_version": "grant-field-extraction-v3",
+  "model": "qwen3.5:9b",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 256,
+  "context_window": 4096,
+  "context_safety_margin": 512,
+  "provider_options": {
+    "think": false
+  },
+  "evidence_mode": "prebuilt_snapshot",
+  "bundle_fingerprints": [
+    "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3"
+  ],
+  "bundle_assignments": {},
+  "shared_bundle_fingerprint": "e22cf77f40e7b8ce3ff6faf000e8c4e86f4f33a48f6986996cbf6f2dcb07d2a3"
+}

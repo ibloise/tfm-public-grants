@@ -1,0 +1,17 @@
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "invalid_json",
+      "message": "Unterminated string starting at: line 56 column 26 (char 2748)"
+    },
+    {
+      "code": "response_truncated",
+      "finish_reason": "length",
+      "detail": "El proveedor alcanzó el límite de generación; no se promociona aunque el JSON parsee."
+    }
+  ],
+  "warnings": [],
+  "checks": [],
+  "parsed": null
+}
