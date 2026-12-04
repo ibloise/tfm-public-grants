@@ -6,6 +6,7 @@ import pytest
 from public_grants.consolidation import consolidate_call
 from public_grants.consolidation import compare_candidates
 from public_grants.extraction import ExtractionValidator
+from public_grants.extraction import ListValue
 from public_grants.llm import GenerationResult, SyntheticProvider
 from public_grants.rag.evidence import EvidenceBundle
 from public_grants.verification import (DeterministicVerifier, SemanticVerifier,
@@ -226,7 +227,8 @@ def test_candidate_fingerprint_changes_with_value_scope_evidence_and_alternative
     original = candidate_fingerprint(base, **args)
     for key, changed in [('value', {'amount': '11', 'currency': 'EUR', 'scope': 'project'}),
                          ('evidence_ids', ['E002']), ('status', 'ambiguous'),
-                         ('alternatives', [{'value': 'other'}])]:
+                         ('alternatives', [{'value': 'other'}]), ('scope', 'beneficiary'),
+                         ('conditions', ['condition'])]:
         candidate = {**base, key: changed}
         assert candidate_fingerprint(candidate, **args) != original
     assert candidate_fingerprint(base, **{**args, 'output_index': 2}) != original
@@ -307,7 +309,124 @@ def test_interrupted_alternative_run_keeps_completed_subcall(tmp_path, bundle):
     manifest = json.loads((run / 'manifest.json').read_text())
     assert manifest['status'] == 'interrupted'
     assert len(manifest['calls']) == 1
-    assert (run / 'call-001-01.json').exists()
+    artifact = json.loads((run / 'call-001-01.json').read_text())
+    assert artifact['candidate_fingerprint'] == manifest['calls'][0]['candidate_fingerprint']
+
+
+@pytest.mark.parametrize('status', ['unsupported', 'contradicted', 'indeterminate', 'error', 'not_evaluated'])
+def test_not_applicable_requires_positive_semantic_state_verification(status):
+    candidate = {'field': 'project_duration', 'status': 'not_applicable',
+        'value': None, 'evidence_ids': ['E001']}
+    extraction = {'run_id': 'state-run', 'task': {'source': 'bdns', 'call_id': '1',
+        'schema_version': 'v1'}, 'outputs': [{'bundle_fingerprint': 'bundle-state',
+        'validation': {'valid': True, 'parsed': {'fields': [candidate]}, 'checks': [
+            {'field': 'project_duration', 'field_valid': True}]}}]}
+    fp = candidate_fingerprint(candidate, source_run_id='state-run', output_index=1,
+        bundle_fingerprint='bundle-state', schema_version='v1')
+    verification = {'results': [{'candidate_fingerprint': fp,
+        'candidate_snapshot': candidate, 'source_run_id': 'state-run', 'source_output_index': 1,
+        'schema_version': 'v1', 'bundle_fingerprint': 'bundle-state',
+        'verification_type': 'extraction_state',
+        'verification': {'verification_status': status}}]}
+    result = consolidate_call(source='bdns', call_id='1', extractions=[extraction],
+        verifications=[verification], fields=['project_duration'])
+    assert result['fields'][0]['candidates'][0]['verification_status'] == status
+    assert result['fields'][0]['consolidation_status'] != 'not_applicable'
+
+
+def test_not_applicable_requires_validity_and_no_operational_blockers():
+    candidate = {'field': 'project_duration', 'status': 'not_applicable', 'value': None,
+        'evidence_ids': ['E001']}
+    def run(*, valid=True, operational_issues=None):
+        extraction = {'run_id': 'state-run', 'task': {'source': 'bdns', 'call_id': '1',
+            'schema_version': 'v1'}, 'outputs': [{'bundle_fingerprint': 'bundle-state',
+            'operational_issues': operational_issues or [], 'validation': {'valid': valid,
+            'parsed': {'fields': [candidate]}, 'checks': [{'field': 'project_duration',
+            'field_valid': valid}]}}]}
+        fp = candidate_fingerprint(candidate, source_run_id='state-run', output_index=1,
+            bundle_fingerprint='bundle-state', schema_version='v1')
+        verification = {'results': [{'candidate_fingerprint': fp, 'candidate_snapshot': candidate,
+            'source_run_id': 'state-run', 'source_output_index': 1, 'schema_version': 'v1',
+            'bundle_fingerprint': 'bundle-state', 'verification_type': 'extraction_state',
+            'verification': {'verification_status': 'supported'}}]}
+        return consolidate_call(source='bdns', call_id='1', extractions=[extraction],
+            verifications=[verification], fields=['project_duration'])
+    assert run()['fields'][0]['consolidation_status'] == 'not_applicable'
+    assert run(valid=False)['fields'][0]['consolidation_status'] != 'not_applicable'
+    assert run(operational_issues=[{'code': 'provider_error'}])['fields'][0][
+        'consolidation_status'] != 'not_applicable'
+
+
+def test_listvalue_comparison_preserves_inclusion_exclusion_conditions_and_scope():
+    def candidate(value, *, conditions=None, scope=None):
+        return {'value': ListValue.model_validate(value).model_dump(mode='json'),
+            'conditions': conditions or [], 'scope': scope}
+    es, fr = {'original': 'ES'}, {'original': 'FR'}
+    assert compare_candidates('eligible_countries', candidate({'items': [es, fr], 'inclusion': 'include'}),
+        candidate({'items': [fr, es], 'inclusion': 'include'})) == 'equivalent'
+    assert compare_candidates('eligible_countries', candidate({'items': [es], 'exclusions': [fr]}),
+        candidate({'items': [es], 'exclusions': []})) == 'indeterminate'
+    assert compare_candidates('eligible_countries', candidate({'items': [es]}, conditions=['if SME']),
+        candidate({'items': [es]}, conditions=['if research body'])) == 'indeterminate'
+    assert compare_candidates('eligible_countries', candidate({'items': [es]}, scope='call'),
+        candidate({'items': [es]}, scope='topic')) == 'indeterminate'
+    assert compare_candidates('eligible_countries', {'value': [es]}, {'value': [es]}) == 'equivalent'
+    assert compare_candidates('eligible_countries', {'value': {'items': 'ES'}},
+        {'value': {'items': 'ES'}}) == 'indeterminate'
+
+
+@pytest.mark.parametrize(('left', 'right', 'expected'), [
+    ({'minimum': '9', 'unit': 'months'}, {'maximum': '36', 'unit': 'months'}, 'compatible'),
+    ({'minimum': '12', 'unit': 'months'}, {'maximum': '9', 'unit': 'months'}, 'incompatible'),
+    ({'value': '12', 'unit': 'months'}, {'value': '12.00', 'unit': 'months'}, 'equivalent'),
+    ({'minimum': '1', 'maximum': '4', 'unit': 'months'},
+     {'minimum': '5', 'maximum': '9', 'unit': 'months'}, 'incompatible'),
+    ({'value': '12', 'unit': 'months'}, {'value': '12', 'unit': 'years'}, 'indeterminate'),
+])
+def test_duration_comparison_uses_serialized_decimal_bounds(left, right, expected):
+    from public_grants.extraction import DurationValue
+    left_json = DurationValue.model_validate(left).model_dump(mode='json')
+    right_json = DurationValue.model_validate(right).model_dump(mode='json')
+    assert compare_candidates('project_duration', {'value': left_json},
+        {'value': right_json}) == expected
+
+
+@pytest.mark.parametrize('bad_value', ['NaN', 'Infinity', 'not-a-number'])
+def test_duration_comparison_rejects_non_numeric_serialized_values(bad_value):
+    assert compare_candidates('project_duration', {'value': {'value': bad_value, 'unit': 'months'}},
+        {'value': {'value': '12', 'unit': 'months'}}) == 'indeterminate'
+
+
+def test_alternative_identity_is_canonical_across_result_and_persisted_artifacts(tmp_path, bundle):
+    candidate = {'field': 'max_grant', 'status': 'ambiguous', 'evidence_ids': ['E001'],
+        'alternatives': [{'value': [{'amount': '10', 'currency': 'EUR'}], 'scope': 'project',
+            'conditions': ['for action A'], 'evidence_ids': ['E001']},
+            {'value': [{'amount': '20', 'currency': 'EUR'}], 'scope': 'beneficiary',
+            'conditions': ['for action B'], 'evidence_ids': ['E002']}]}
+    class Good:
+        def generate(self, request):
+            return GenerationResult(response=json.dumps({'field': 'max_grant',
+                'verification_status': 'supported', 'evidence_ids': ['E001'], 'checks': {},
+                'issues': [], 'explanation': 'Cita.'}), provider='fixture', requested_model=request.model)
+    fp_bundle = bundle.data['identity']['content_fingerprint']
+    result = run_semantic_verification([{'candidate': candidate, 'bundle_fingerprint': fp_bundle,
+        'source_run_id': 'canonical-run', 'source_output_index': 4, 'schema_version': 'v1'}],
+        bundle, SemanticVerifier(Good(), model='fixture', context_window=8192), output_directory=tmp_path,
+        source_run_id='different-run')
+    run = tmp_path / result['manifest']['run_id']
+    grouped = result['results'][0]['verification']['alternatives']
+    fingerprints = []
+    for subcall in grouped:
+        fp = subcall['candidate_fingerprint']
+        fingerprints.append(fp)
+        assert subcall['candidate']['candidate_fingerprint'] == fp
+        assert subcall['candidate']['scope'] == subcall['scope']
+        assert subcall['candidate']['conditions'] == subcall['conditions']
+        assert subcall['verification_run']['candidate_fingerprint'] == fp
+        call_artifact = json.loads((run / f"call-001-{subcall['alternative_index']:02}.json").read_text())
+        assert call_artifact['candidate_fingerprint'] == fp
+        assert result['manifest']['calls'][subcall['alternative_index'] - 1]['candidate_fingerprint'] == fp
+    assert fingerprints[0] != fingerprints[1]
 
 
 def test_deterministic_only_cli_persists_inspection_artifact(tmp_path):

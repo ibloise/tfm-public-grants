@@ -60,9 +60,26 @@ def compare_candidates(field: str, left: dict, right: dict) -> str:
     """Comparación conservadora. Nunca elimina operadores, ámbito ni condiciones."""
     lv, rv = left.get('value'), right.get('value')
     if field in {'eligible_countries', 'eligible_entity_types'}:
-        if not isinstance(lv, list) or not isinstance(rv, list):
+        # v2 usa ListValue; se aceptan listas históricas de forma explícita.
+        def list_parts(candidate, value):
+            if isinstance(value, dict) and set(value) <= {'items', 'inclusion', 'exclusions'} and 'items' in value:
+                items, inclusion, exclusions = value['items'], value.get('inclusion'), value.get('exclusions', [])
+            elif isinstance(value, list):
+                items, inclusion, exclusions = value, None, []
+            else:
+                return None
+            if not isinstance(items, list) or not isinstance(exclusions, list):
+                return None
+            conditions = candidate.get('conditions', [])
+            scope = value.get('scope') if isinstance(value, dict) else None
+            scope = scope or candidate.get('scope')
+            return (sorted(_canonical(x) for x in items), inclusion,
+                    sorted(_canonical(x) for x in exclusions),
+                    sorted(_canonical(x) for x in conditions or []), _canonical(scope))
+        left_parts, right_parts = list_parts(left, lv), list_parts(right, rv)
+        if left_parts is None or right_parts is None:
             return 'indeterminate'
-        return 'equivalent' if set(_canonical(x) for x in lv) == set(_canonical(x) for x in rv) else 'indeterminate'
+        return 'equivalent' if left_parts == right_parts else 'indeterminate'
     if not isinstance(lv, dict) or not isinstance(rv, dict):
         return 'equivalent' if _canonical(lv) == _canonical(rv) else 'indeterminate'
     ls = lv.get('scope') or left.get('scope')
@@ -85,19 +102,40 @@ def compare_candidates(field: str, left: dict, right: dict) -> str:
     if field == 'project_duration':
         if lv.get('unit') != rv.get('unit'):
             return 'indeterminate'
-        # Mínimo y máximo son complementarios, no discrepantes.
-        def dec(value):
-            try: return Decimal(str(value)) if value is not None else None
-            except InvalidOperation: return value
-        left_bounds = tuple(dec(lv.get(key)) for key in ('minimum', 'maximum', 'value')) + (lv.get('operator'),)
-        right_bounds = tuple(dec(rv.get(key)) for key in ('minimum', 'maximum', 'value')) + (rv.get('operator'),)
+        def bounds(value):
+            parsed = []
+            try:
+                for key in ('minimum', 'maximum', 'value'):
+                    raw = value.get(key)
+                    number = Decimal(str(raw)) if raw is not None else None
+                    if number is not None and not number.is_finite():
+                        return None
+                    parsed.append(number)
+            except (InvalidOperation, ValueError, TypeError):
+                return None
+            if not any(item is not None for item in parsed):
+                return None
+            minimum, maximum, exact = parsed
+            if minimum is not None and maximum is not None and minimum > maximum:
+                return None
+            return minimum, maximum, exact, value.get('operator')
+        left_bounds, right_bounds = bounds(lv), bounds(rv)
+        if left_bounds is None or right_bounds is None:
+            return 'indeterminate'
+        if left_bounds[3] != right_bounds[3]:
+            return 'indeterminate'
         if left_bounds == right_bounds:
             return 'equivalent'
-        if lv.get('minimum') is not None and rv.get('maximum') is not None and lv['minimum'] <= rv['maximum']:
-            return 'compatible'
-        if rv.get('minimum') is not None and lv.get('maximum') is not None and rv['minimum'] <= lv['maximum']:
-            return 'compatible'
-        return 'incompatible'
+        lmin, lmax, lexact, _ = left_bounds
+        rmin, rmax, rexact, _ = right_bounds
+        lmin = lexact if lexact is not None else lmin
+        lmax = lexact if lexact is not None else lmax
+        rmin = rexact if rexact is not None else rmin
+        rmax = rexact if rexact is not None else rmax
+        lower_bounds = [item for item in (lmin, rmin) if item is not None]
+        upper_bounds = [item for item in (lmax, rmax) if item is not None]
+        return ('incompatible' if lower_bounds and upper_bounds and max(lower_bounds) > min(upper_bounds)
+                else 'compatible')
     return 'equivalent' if _canonical(lv) == _canonical(rv) else 'indeterminate'
 
 
@@ -170,7 +208,9 @@ def consolidate_call(*, source: str, call_id: str, extractions: list[dict],
                           if item.get('field') == candidate.get('field')), None)
             valid = bool(check.get('field_valid') if check else record['validation'].get('valid'))
             provider = record['output'].get('provider') or {}
-            operationally_blocked = bool(provider.get('error')) or provider.get('finish_reason') in {'length', 'max_tokens'}
+            operationally_blocked = (bool(provider.get('error'))
+                or provider.get('finish_reason') in {'length', 'max_tokens'}
+                or bool(record['output'].get('operational_issues')))
             valid = valid and not operationally_blocked
             candidate_fp = candidate_fingerprint(candidate, source_run_id=record['run_id'],
                 output_index=record['output'].get('output_index', 1),
@@ -183,9 +223,9 @@ def consolidate_call(*, source: str, call_id: str, extractions: list[dict],
             if verification_record.get('bundle_fingerprint') and verification_record['bundle_fingerprint'] != record['output'].get('bundle_fingerprint'):
                 verification = {}
             if verification_record.get('verification_type') == 'extraction_state':
-                # Un juicio sobre incertidumbre no respalda un valor positivo.
-                verification = {**verification, 'verification_status': 'state_supported',
-                    'verification_type': 'extraction_state'}
+                # La dimensión de tipo no debe sustituir el veredicto semántico.
+                if verification.get('verification_status') == VerificationStatus.SUPPORTED:
+                    verification = {**verification, 'verification_status': 'state_supported'}
             if len(linked) > 1:
                 verification = {'verification_status': 'indeterminate',
                     'issues': ['Varias verificaciones enlazadas; seleccione una explícitamente.']}

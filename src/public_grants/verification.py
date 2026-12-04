@@ -158,20 +158,20 @@ class SemanticVerifier:
                 candidate = {**field, 'status': ExtractionStatus.EXTRACTED.value,
                     'value': alternative.get('value'),
                     'original_value': alternative.get('original_value'),
+                    'scope': alternative.get('scope'),
+                    'conditions': copy.deepcopy(alternative.get('conditions', [])),
                     'evidence_ids': alternative.get('evidence_ids', []),
                     'alternatives': []}
-                candidate['candidate_fingerprint'] = candidate_fingerprint(candidate,
-                    source_run_id=field.get('_source_run_id'),
-                    output_index=field.get('_source_output_index'),
-                    bundle_fingerprint=bundle.data['identity']['content_fingerprint'],
-                    schema_version=field.get('_schema_version', 'grant-extraction-v2'))
+                identity = {'source_run_id': field.get('_source_run_id', field.get('source_run_id')),
+                    'output_index': field.get('_source_output_index', field.get('source_output_index')),
+                    'bundle_fingerprint': bundle.data['identity']['content_fingerprint'],
+                    'schema_version': field.get('_schema_version', field.get('schema_version', 'grant-extraction-v2'))}
+                candidate['candidate_fingerprint'] = candidate_fingerprint(candidate, **identity)
                 evidence_ids.extend(candidate['evidence_ids'])
                 outcome = self.verify_candidate(candidate, bundle, task=task, on_call=on_call)
                 checked_alternatives.append({'alternative_index': index,
                     'scope': alternative.get('scope'), 'conditions': alternative.get('conditions', []),
-                    'candidate_fingerprint': candidate_fingerprint(candidate,
-                        source_run_id=field.get('source_run_id'), output_index=field.get('source_output_index'),
-                        bundle_fingerprint=field.get('bundle_fingerprint')),
+                    'candidate_fingerprint': candidate['candidate_fingerprint'],
                     'candidate': copy.deepcopy(candidate), 'verification_run': outcome,
                     'verification': outcome.get('verification'), 'issues': outcome.get('issues', [])})
             return {'schema_version': 'semantic-verification-v2', 'field': field.get('field'),
@@ -329,7 +329,7 @@ def run_semantic_verification(fields: list[dict], bundle: EvidenceBundle | dict[
             candidate = copy.deepcopy(field.get('candidate', field))
             if field.get('candidate_fingerprint'):
                 candidate['candidate_fingerprint'] = field['candidate_fingerprint']
-            candidate['_source_run_id'] = source_run_id
+            candidate['_source_run_id'] = field.get('source_run_id') or source_run_id
             candidate['_source_output_index'] = field.get('source_output_index')
             candidate['_schema_version'] = (field.get('schema_version') or
                 'grant-extraction-v2')
