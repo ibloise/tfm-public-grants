@@ -150,6 +150,8 @@ class OllamaProvider:
             body['think'] = think
         if request.json_schema:
             body['format'] = request.json_schema
+        schema_fingerprint = (hashlib.sha256(json.dumps(request.json_schema, ensure_ascii=False,
+            sort_keys=True, separators=(',', ':')).encode()).hexdigest() if request.json_schema else None)
         try:
             response = httpx.post(f'{self.base_url}/api/chat', json=body,
                                   timeout=request.timeout_seconds or self.timeout_seconds)
@@ -161,7 +163,9 @@ class OllamaProvider:
                     provider='ollama', requested_model=request.model,
                     effective_model={'name': data.get('model'), 'gpu_before': gpu_before,
                                      'gpu_after': gpu_after or {}},
-                    effective_parameters=options, finish_reason=data.get('done_reason'),
+                    effective_parameters={**options, 'format': 'json_schema' if request.json_schema else None,
+                        'schema_sha256': schema_fingerprint}, effective_schema=request.json_schema,
+                    finish_reason=data.get('done_reason'),
                     input_tokens=data.get('prompt_eval_count'), output_tokens=data.get('eval_count'),
                     total_ms=(time.perf_counter()-started)*1000,
                     error={'type': 'gpu_postcheck_failed', 'message':
@@ -171,7 +175,9 @@ class OllamaProvider:
                     provider='ollama', requested_model=request.model,
                     effective_model={'name': data.get('model'), 'gpu_before': gpu_before,
                                      'gpu_after': gpu_after},
-                    effective_parameters=options, finish_reason=data.get('done_reason'),
+                    effective_parameters={**options, 'format': 'json_schema' if request.json_schema else None,
+                        'schema_sha256': schema_fingerprint}, finish_reason=data.get('done_reason'),
+                    effective_schema=request.json_schema,
                     input_tokens=data.get('prompt_eval_count'), output_tokens=data.get('eval_count'),
                     total_ms=(time.perf_counter()-started)*1000,
                     error={'type': 'gpu_context_postcheck_failed', 'message':
@@ -183,7 +189,10 @@ class OllamaProvider:
                 requested_model=request.model,
                 effective_model={'name': data.get('model'), **self._model_identity(data.get('model')),
                                  'gpu_execution': gpu_after},
-                effective_parameters={**options, **({'think': think} if think is not None else {})},
+                effective_parameters={**options, **({'think': think} if think is not None else {}),
+                    'format': 'json_schema' if request.json_schema else None,
+                    'schema_sha256': schema_fingerprint},
+                effective_schema=request.json_schema,
                 finish_reason=data.get('done_reason'),
                 input_tokens=data.get('prompt_eval_count'), output_tokens=data.get('eval_count'),
                 load_ms=to_ms(timings['load_duration']), prompt_eval_ms=to_ms(timings['prompt_eval_duration']),
@@ -192,7 +201,9 @@ class OllamaProvider:
                 warnings=[] if data.get('done', True) else ['La respuesta Ollama no indica finalización normal'])
         except (httpx.HTTPError, ValueError, KeyError) as exc:
             return GenerationResult(response='', provider='ollama', requested_model=request.model,
-                effective_parameters={**options, **({'think': think} if think is not None else {})},
+                effective_parameters={**options, **({'think': think} if think is not None else {}),
+                    'format': 'json_schema' if request.json_schema else None,
+                    'schema_sha256': schema_fingerprint}, effective_schema=request.json_schema,
                 total_ms=(time.perf_counter()-started)*1000,
                 error={'type': type(exc).__name__, 'message': str(exc)})
 
@@ -220,6 +231,7 @@ class OllamaProvider:
 
 class CodexCLIProvider:
     """Proveedor aislado para Codex CLI; no habilita búsqueda ni herramientas."""
+    ADAPTER_VERSION = 'codex-json-schema-v2'
     def __init__(self, model='gpt-6-luna', *, timeout_seconds=300.0,
                  codex_command=None, bwrap_command=None, reasoning_effort='medium'):
         self.model = model
@@ -257,11 +269,21 @@ class CodexCLIProvider:
         definitions = schema.get('$defs', {})
         adaptations: list[dict[str, str]] = []
 
+        def flexible_json(path):
+            # Codex exige tipo en cada nodo. Any de Pydantic genera {}, así que
+            # se codifica en un envoltorio inequívoco y se restaura antes de validar.
+            adaptations.append({'path': path, 'change': 'flexible_json_to_text'})
+            return {'type': 'object', 'properties': {'$json': {'type': 'string'}},
+                'required': ['$json'], 'additionalProperties': False,
+                'description': 'Valor JSON original serializado en $json.'}
+
         def adapt(node, path='$'):
             if isinstance(node, list):
                 return [adapt(item, path) for item in node]
             if not isinstance(node, dict):
                 return node
+            if not node:
+                return flexible_json(path)
             if '$ref' in node:
                 ref = node['$ref']
                 name = ref.rsplit('/', 1)[-1]
@@ -277,6 +299,10 @@ class CodexCLIProvider:
                     continue
                 if key == 'anyOf':
                     result[key] = [adapt(item, path) for item in value]
+                    continue
+                if key == 'type' and isinstance(value, list):
+                    result['anyOf'] = [adapt({'type': item}, path) for item in value]
+                    adaptations.append({'path': path, 'change': 'type_union_to_anyOf'})
                     continue
                 if key == 'const':
                     result['enum'] = [value]
@@ -324,6 +350,11 @@ class CodexCLIProvider:
 
             def restore(parent, index):
                 if index == len(parts):
+                    if change == 'flexible_json_to_text' and isinstance(parent, dict) and set(parent) == {'$json'}:
+                        try:
+                            return json.loads(parent['$json'])
+                        except ValueError:
+                            return parent['$json']
                     if change == 'open_object_to_json_text' and isinstance(parent, str):
                         return json.loads(parent)
                     if change == 'map_to_key_value_array' and isinstance(parent, list):
@@ -415,7 +446,9 @@ class CodexCLIProvider:
                     item = event.get('item') or {}
                     if event.get('type') in {'error', 'turn.failed'} or item.get('type') == 'error':
                         cli_errors.append({'event_type': event.get('type'),
-                            'code': item.get('code'), 'message': item.get('message') or
+                            'code': item.get('code') or self._nested_error_code(item.get('message') or
+                                item.get('error') or event.get('message') or event.get('error')),
+                            'message': item.get('message') or
                                 item.get('error') or event.get('message') or event.get('error')})
                 if tool_events:
                     return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
@@ -426,11 +459,17 @@ class CodexCLIProvider:
                                'events': tool_events})
                 response_path = root/'workspace'/'response.json'
                 if completed.returncode != 0:
+                    schema_rejection = any(
+                        str(item.get('code', '')).lower() == 'invalid_json_schema' or
+                        'invalid_json_schema' in str(item.get('message', '')).lower()
+                        for item in cli_errors)
                     return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
                         effective_model={'name': self.model},
                         effective_parameters={'reasoning_effort': self.reasoning_effort},
                         total_ms=(time.perf_counter()-started)*1000,
-                        error={'type': 'codex_cli_failed', 'message': completed.stderr[-2000:],
+                        error={'type': 'provider_schema_incompatible' if schema_rejection else 'codex_cli_failed',
+                               'classification': 'provider_schema_compatibility' if schema_rejection else None,
+                               'message': completed.stderr[-2000:],
                                'events': cli_errors,
                                'returncode': completed.returncode})
                 usage = next((event.get('usage') or (event.get('turn') or {}).get('usage')
@@ -459,6 +498,7 @@ class CodexCLIProvider:
                         'transport_schema_sha256': hashlib.sha256(json.dumps(
                             transport_schema, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
                         'schema_adaptations': schema_adaptations,
+                        'schema_adapter_version': self.ADAPTER_VERSION,
                         'events': [event.get('type') for event in events],
                         'tool_events': tool_events},
                     input_tokens=usage.get('input_tokens'), output_tokens=usage.get('output_tokens'),
@@ -483,6 +523,18 @@ class CodexCLIProvider:
             return (result.stdout or result.stderr).strip().splitlines()[-1]
         except (OSError, subprocess.SubprocessError, IndexError):
             return 'unknown'
+
+    @staticmethod
+    def _nested_error_code(value):
+        if isinstance(value, dict):
+            nested = value.get('error', value)
+            return nested.get('code') if isinstance(nested, dict) else None
+        if isinstance(value, str):
+            try:
+                return CodexCLIProvider._nested_error_code(json.loads(value))
+            except ValueError:
+                return None
+        return None
 
 
 class SyntheticProvider:

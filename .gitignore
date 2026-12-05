@@ -67,6 +67,7 @@ htmlcov/
 /reports/exp-001-corpus/
 /reports/exp-001-lite/
 /reports/exp-001-lite.zip
+/reports/exp-002-lite/
 
 # Bundles, prompts, respuestas y verificaciones históricas con texto documental
 /reports/exp-000/runs/extractions/

@@ -191,10 +191,50 @@ def extract_row(row, args, model_key, context='rag'):
     bundle = EvidenceBundle.load(bundle_path)
     prompt = build_prompt([load_field_catalog()[row['field_id']]], bundle, strategy='fieldwise')
     schema_fingerprint = hashlib.sha256(canonical(prompt['json_schema']).encode()).hexdigest()
+    schema_retry_fields = {'eligible_countries', 'eligible_entity_types', 'entity_size_requirements'}
+    retry_schema = (getattr(args, 'retry_schema_rejections', False) and model_key == 'luna' and
+        row['field_id'] in schema_retry_fields)
+    if retry_schema:
+        # Los resultados terminales del modelo son inmutables: solo habilitamos
+        # nueva identidad para rechazos previos del transporte.
+        prior_files = list((args.output / 'runs' / 'extract' / row['sample_id']).glob(f'{context}-luna-*.json'))
+        for prior_file in prior_files:
+            prior_data = json.loads(prior_file.read_text(encoding='utf-8'))
+            if prior_data.get('status') in {'completed', 'completed_with_issues', 'invalid_response'}:
+                return 'skipped'
+        history = []
+        attempts_root = args.output / 'runs' / 'attempts' / 'cli' / row['sample_id']
+        if attempts_root.exists():
+            for archive in attempts_root.glob('*/attempt-*.json'):
+                try:
+                    history.append(json.loads(archive.read_text(encoding='utf-8')))
+                except (OSError, ValueError):
+                    continue
+        for prior_file in prior_files:
+            try:
+                prior_data = json.loads(prior_file.read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                continue
+            if any((output.get('provider') or {}).get('error', {}).get('type') ==
+                   'provider_schema_incompatible' for output in prior_data.get('outputs', [])):
+                history.append(prior_data)
+        rejected = [item for item in history if any(
+            (output.get('provider') or {}).get('error', {}).get('type') ==
+            'provider_schema_incompatible' for output in item.get('outputs', []))]
+        # Un rechazo histórico previo a inferencia no consume el presupuesto
+        # de reintentos posteriores a la corrección.
+        new_rejection_ids = {item.get('execution_fingerprint') for item in rejected
+            if item.get('schema_adapter_version') == CodexCLIProvider.ADAPTER_VERSION}
+        if len(new_rejection_ids) >= 2:
+            return 'failed_retry_limit'
     fingerprint = hashlib.sha256(canonical({'sample_id': row['sample_id'], 'model': model,
         'provider': provider_name, 'bundle': bundle.data['identity']['content_fingerprint'],
         'field': row['field_id'], 'config_sha256': hashlib.sha256(args.config.read_bytes()).hexdigest(),
-        'prompt_sha256': prompt['sha256'], 'schema_sha256': schema_fingerprint}).encode()).hexdigest()
+        'prompt_sha256': prompt['sha256'], 'schema_sha256': schema_fingerprint,
+        **({'schema_adapter_version': CodexCLIProvider.ADAPTER_VERSION,
+            'transport_schema_sha256': hashlib.sha256(canonical(
+                CodexCLIProvider._transport_schema(prompt['json_schema'])[0]).encode()).hexdigest()}
+           if retry_schema else {})}).encode()).hexdigest()
     result_path = args.output / 'runs' / 'extract' / row['sample_id'] / f'{context}-{model_key}-{fingerprint}.json'
     if result_path.exists():
         prior = json.loads(result_path.read_text(encoding='utf-8'))
@@ -236,6 +276,12 @@ def extract_row(row, args, model_key, context='rag'):
         'call_id': row['call_id'], 'field_id': row['field_id'], 'provider': provider_name,
         'model': model, 'bundle_fingerprint': bundle.data['identity']['content_fingerprint'],
         'prompt_sha256': prompt['sha256'], 'schema_sha256': schema_fingerprint,
+        **({'schema_adapter_version': CodexCLIProvider.ADAPTER_VERSION,
+            'transport_schema_sha256': hashlib.sha256(canonical(
+                CodexCLIProvider._transport_schema(prompt['json_schema'])[0]).encode()).hexdigest(),
+            'original_schema': prompt['json_schema'],
+            'transport_schema': CodexCLIProvider._transport_schema(prompt['json_schema'])[0]}
+           if provider_name == 'codex-cli' else {}),
         'task': task.model_dump(mode='json'),
         'outputs': run['outputs']}
     if run['status'] in {'completed','completed_with_issues'} and any(

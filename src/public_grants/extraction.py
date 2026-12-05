@@ -311,7 +311,9 @@ class ExtractionRun(BaseModel):
 class ExtractionValidator:
     """Valida formato, estados y referencias; no evalúa suficiencia semántica."""
     def validate(self, raw: str, requested_fields: list[str], bundle: EvidenceBundle,
-                 task: ExtractionTask | None = None):
+                 task: ExtractionTask | None = None, *, validation_profile: str = 'original'):
+        if validation_profile not in {'original', 'simplified-v1'}:
+            raise ValueError(f'Perfil de validación desconocido: {validation_profile}')
         errors: list[dict[str, Any]] = []
         warnings: list[dict[str, Any]] = []
         checks: list[dict[str, Any]] = []
@@ -375,7 +377,8 @@ class ExtractionValidator:
                 errors.append({'code': 'not_applicable_requires_documentary_basis', 'field': row.field})
             if row.status == ExtractionStatus.NOT_FOUND and row.alternatives:
                 errors.append({'code': 'not_found_must_not_include_candidates', 'field': row.field})
-            if row.status == ExtractionStatus.INSUFFICIENT_EVIDENCE and not row.evidence_ids:
+            if (row.status == ExtractionStatus.INSUFFICIENT_EVIDENCE and not row.evidence_ids
+                    and validation_profile != 'simplified-v1'):
                 errors.append({'code': 'insufficient_evidence_requires_citations', 'field': row.field})
             if row.status == ExtractionStatus.ERROR and not row.error:
                 errors.append({'code': 'error_state_requires_details', 'field': row.field})
@@ -755,6 +758,7 @@ def run_from_evidence(task: ExtractionTask, bundles: list[EvidenceBundle], provi
             if provider_result.get('error'):
                 error_type = provider_result['error'].get('type')
                 code = {'context_overflow_estimate': 'context_insufficient',
+                        'provider_schema_incompatible': 'provider_schema_compatibility',
                         'gpu_not_confirmed': 'gpu_not_confirmed',
                         'gpu_context_mismatch': 'gpu_context_mismatch',
                         'gpu_check_failed': 'gpu_check_failed',

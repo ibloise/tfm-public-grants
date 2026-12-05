@@ -143,10 +143,16 @@ VERIFY_SYSTEM = """Evalúa exclusivamente si las evidencias suministradas respal
 
 class SemanticVerifier:
     def __init__(self, provider, *, model='qwen3.5:9b', context_window=4096,
-                 temperature=0.0, seed=42, max_tokens=384, include_extractor_justification=False):
+                 temperature=0.0, seed=42, max_tokens=384, include_extractor_justification=False,
+                 applicability_profile='baseline-v2', target_call=None):
         self.provider, self.model, self.context_window = provider, model, context_window
         self.temperature, self.seed, self.max_tokens = temperature, seed, max_tokens
         self.include_extractor_justification = include_extractor_justification
+        if applicability_profile not in {'baseline-v2', 'applicability-diagnostic-v1'}:
+            raise ValueError(f'Perfil de aplicabilidad desconocido: {applicability_profile}')
+        if applicability_profile == 'applicability-diagnostic-v1' and not target_call:
+            raise ValueError('El perfil diagnóstico requiere la identidad de la convocatoria objetivo.')
+        self.applicability_profile, self.target_call = applicability_profile, target_call
 
     def verify_candidate(self, field: dict, bundle: EvidenceBundle, *, task: dict | None = None,
                          on_call=None) -> dict:
@@ -222,9 +228,19 @@ class SemanticVerifier:
             ' Evalúa la coherencia del estado de extracción, no el respaldo de un valor positivo. '
             'Un estado supported en esta modalidad solo significa que la incertidumbre o inaplicabilidad '
             'está coherentemente expresada para estas evidencias; nunca confirma ausencia global.')
+        if self.applicability_profile == 'applicability-diagnostic-v1':
+            system += (' Verifica además si la afirmación aplica a la convocatoria objetivo, si representa '
+                'el concepto solicitado, si cada condición se conserva y si se confunden ejemplos, otras '
+                'convocatorias o definiciones generales con requisitos reales. No determines aplicabilidad '
+                'usando conocimiento externo; marca indeterminate si la evidencia no la aclara. En checks '
+                'incluye target_call, concept, evidence_support, conditions_preserved y '
+                'example_or_definition_confusion; usa supported/unsupported/unclear con justificación breve.')
+            content['target_call'] = self.target_call
         messages = [{'role': 'system', 'content': system},
                     {'role': 'user', 'content': json.dumps(content, ensure_ascii=False)}]
-        prompt = {'version': 'grant-semantic-verification-v2', 'messages': messages,
+        prompt = {'version': ('grant-semantic-verification-v3-applicability' if
+                  self.applicability_profile == 'applicability-diagnostic-v1' else
+                  'grant-semantic-verification-v2'), 'messages': messages,
                   'json_schema': schema, 'sha256': hashlib.sha256(json.dumps(
                       {'messages': messages, 'schema': schema}, ensure_ascii=False,
                       sort_keys=True).encode()).hexdigest()}
@@ -246,7 +262,9 @@ class SemanticVerifier:
         preflight['provider_input_tokens'] = generated.input_tokens
         preflight['provider_context_effective'] = (generated.effective_model or {}).get(
             'gpu_execution', {}).get('context_length')
-        result = {'schema_version': 'semantic-verification-v2', 'field': field.get('field'),
+        result = {'schema_version': ('semantic-verification-applicability-v1' if
+                  self.applicability_profile == 'applicability-diagnostic-v1' else
+                  'semantic-verification-v2'), 'field': field.get('field'),
                   'candidate_fingerprint': field.get('candidate_fingerprint'),
                   'verification_type': verification_type, 'preflight': preflight,
                   'prompt': prompt, 'provider': generated.__dict__ if hasattr(generated, '__dict__') else generated,

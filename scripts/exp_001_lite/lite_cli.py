@@ -70,11 +70,14 @@ def _runner_lock(output):
 def _defaults(parser):
     parser.add_argument('--config',type=Path,default=rl.ROOT/'reports/exp-001-lite/experiment_config.json')
     parser.add_argument('--sample',type=Path,default=rl.ROOT/'reports/exp-001-lite/sample.jsonl')
+    parser.add_argument('--sample-id',action='append',help='Limita la operación a este sample_id; se puede repetir.')
     parser.add_argument('--output',type=Path,default=rl.ROOT/'reports/exp-001-lite')
     parser.add_argument('--corpus',type=Path,default=rl.ROOT/'corpus_exp001')
     parser.add_argument('--limit',type=int)
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--retry-errors',action='store_true')
+    parser.add_argument('--retry-schema-rejections',action='store_true',
+        help='Reintenta solo rechazos invalid_json_schema de los tres campos afectados, con máximo dos intentos nuevos.')
     parser.add_argument('--verbose',action='store_true')
     return parser
 
@@ -106,6 +109,8 @@ def make_parser():
 def _selected_rows(args, subsample=None):
     rows=[r for r in _read(args.sample) if r.get('sample_role')=='primary']
     if subsample: rows=[r for r in rows if r.get('subsamples',{}).get(subsample)]
+    sample_ids=getattr(args,'sample_id',None)
+    if sample_ids: rows=[r for r in rows if r.get('sample_id') in set(sample_ids)]
     return rows
 
 
