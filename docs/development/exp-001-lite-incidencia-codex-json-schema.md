@@ -14,13 +14,21 @@ el transporte Codex.
 
 El adaptador asigna a cada nodo flexible un envoltorio JSON tipado (`{"$json":
 "..."}`), que se restaura a su valor JSON original antes de validar con el
-contrato semántico sin cambios. También normaliza uniones de tipos y conserva
-las transformaciones de alternativas ya existentes. Los rechazos se clasifican
-como incompatibilidad del esquema del proveedor; no son conectividad transitoria
-y no provocan reintentos automáticos.
+contrato semántico sin cambios. La versión `codex-json-schema-v3` falla de forma
+explícita ante wrappers o JSON restaurado malformados; ya no conserva el texto
+malformado como si fuera el valor original. Registra el nodo, la versión y el
+error junto con la respuesta de transporte. También conserva los esquemas
+original y de transporte y la respuesta restaurada por separado.
+
+El cambio de restauración no altera el esquema de transporte. Los rechazos HTTP
+400 `invalid_json_schema` siguen siendo incompatibilidad del proveedor, no
+conectividad transitoria, y no generan una respuesta terminal del modelo.
 
 Los artefactos históricos se mantienen. La reanudación explícita de Luna se
 limita a los tres campos afectados, conserva las respuestas terminales y admite
 hasta dos intentos con el adaptador corregido por caso. Cada resultado nuevo
 registra versión del adaptador, fingerprint y esquemas original/de transporte.
 No se modificaron prompts, contratos semánticos, catálogo, muestra ni bundles.
+Las respuestas históricas que solo conservaron la respuesta ya restaurada no se
+pueden reconstruir offline como respuestas de transporte; no se reejecutan para
+intentar recuperarlas.

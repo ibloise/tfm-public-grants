@@ -6,7 +6,12 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
 import unicodedata
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'src'))
+from public_grants.experiment_results import resolve_experiment_result
 
 
 def rows(path):
@@ -60,8 +65,10 @@ def main(argv=None):
         reference=silver.get((row['call_id'],row['field_id']))
         adapted=normalized.get((row['call_id'],row['field_id']),{})
         run_dir=args.runs/row['sample_id']
-        files=sorted(run_dir.glob(f'{args.context}-{args.model}-*.json'))
-        model_run=json.loads(files[-1].read_text(encoding='utf-8')) if files else None
+        files=list(run_dir.glob(f'{args.context}-{args.model}-*.json'))
+        resolution=resolve_experiment_result(files,context=args.context,
+            expected={'sample_id':row['sample_id'],'field_id':row['field_id']})
+        model_run=resolution.record if resolution.status=='resolved' else resolution.record
         extraction=(model_run.get('outputs') or [{}])[0] if model_run else {}
         validation=extraction.get('validation') or {}
         parsed=validation.get('parsed') or {}
@@ -69,8 +76,15 @@ def main(argv=None):
         reasons=[]
         if reference is None:
             status='reference_missing'
-        elif not model_run:
-            status='not_executed'
+        elif resolution.status=='identity_conflict':
+            status='result_identity_conflict'
+            reasons.append('Existen respuestas terminales incompatibles; no se seleccionó ninguna.')
+        elif not model_run or not resolution.has_response:
+            if model_run and model_run.get('status') in {'failed','error_recoverable','error_definitive'}:
+                status='provider_error'
+                reasons.append('El proveedor no generó respuesta; no es una extracción del modelo.')
+            else:
+                status='not_executed'
         elif model_run.get('status')=='failed':
             status='provider_error'
             reasons.append('Fallo operativo del proveedor; no es una respuesta de extracción.')
@@ -111,7 +125,9 @@ def main(argv=None):
             'set_metrics':set_scores,'reasons':reasons,
             'predicted_evidence_ids':predicted.get('evidence_ids',[]) if predicted else [],
             'bundle_fingerprint':model_run.get('bundle_fingerprint') if model_run else None,
-            'execution_fingerprint':model_run.get('execution_fingerprint') if model_run else None})
+            'execution_fingerprint':model_run.get('execution_fingerprint') if model_run else None,
+            'result_identity_status':resolution.status,
+            'candidate_artifacts':list(resolution.candidates) if resolution.status=='identity_conflict' else []})
     args.output.mkdir(parents=True,exist_ok=True)
     target=args.output/f'{args.context}-{args.model}.jsonl'
     target.write_text(''.join(json.dumps(item,ensure_ascii=False,sort_keys=True)+'\n' for item in result),encoding='utf-8')

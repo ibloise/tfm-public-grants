@@ -97,14 +97,65 @@ def _normalize_quote(value: str) -> str:
     return ' '.join(value.split())
 
 
-def validate_compact(raw: str, field_id: str, bundle: EvidenceBundle) -> dict[str, Any]:
+def _schema_issues(value: Any, schema: dict[str, Any], path: str = '$') -> list[dict[str, Any]]:
+    """Valida el subconjunto JSON Schema usado por el contrato compacto."""
+    errors = []
+    alternatives = schema.get('anyOf') or schema.get('oneOf')
+    if alternatives:
+        attempts = [_schema_issues(value, child, path) for child in alternatives]
+        valid = [not issues for issues in attempts]
+        if not any(valid) or (schema.get('oneOf') and sum(valid) != 1):
+            errors.append({'code': 'schema_union_mismatch', 'path': path})
+        return errors
+    expected = schema.get('type')
+    type_ok = {
+        'object': lambda x: isinstance(x, dict),
+        'array': lambda x: isinstance(x, list),
+        'string': lambda x: isinstance(x, str),
+        'integer': lambda x: isinstance(x, int) and not isinstance(x, bool),
+        'number': lambda x: (isinstance(x, (int, float)) and not isinstance(x, bool)),
+        'boolean': lambda x: isinstance(x, bool),
+        'null': lambda x: x is None,
+    }
+    if expected in type_ok and not type_ok[expected](value):
+        return [{'code': 'schema_type_mismatch', 'path': path, 'expected': expected}]
+    if 'enum' in schema and not any(value == item for item in schema['enum']):
+        errors.append({'code': 'schema_enum_mismatch', 'path': path})
+    if isinstance(value, dict):
+        for key in schema.get('required', []):
+            if key not in value:
+                errors.append({'code': 'schema_required_property_missing', 'path': f'{path}.{key}'})
+        properties = schema.get('properties') or {}
+        if schema.get('additionalProperties') is False:
+            for key in value.keys() - properties.keys():
+                errors.append({'code': 'schema_additional_property', 'path': f'{path}.{key}'})
+        for key, child in properties.items():
+            if key in value:
+                errors.extend(_schema_issues(value[key], child, f'{path}.{key}'))
+    if isinstance(value, list):
+        if len(value) < schema.get('minItems', 0):
+            errors.append({'code': 'schema_min_items', 'path': path})
+        if len(value) > schema.get('maxItems', float('inf')):
+            errors.append({'code': 'schema_max_items', 'path': path})
+        if isinstance(schema.get('items'), dict):
+            for index, child in enumerate(value):
+                errors.extend(_schema_issues(child, schema['items'], f'{path}[{index}]'))
+    return errors
+
+
+def _validate_compact(raw: str, field_id: str, bundle: EvidenceBundle) -> dict[str, Any]:
     try:
         item = json.loads(raw)
     except (TypeError, ValueError) as exc:
-        return {'valid': False, 'errors': [{'code': 'invalid_json', 'message': str(exc)}]}
+        return {'valid': False, 'errors': [{'code': 'invalid_json', 'message': str(exc)}],
+            'layers': {'parse': 'invalid', 'schema': 'not_evaluable',
+                'representation': 'not_evaluable', 'citations': 'not_evaluable'}}
+    schema_errors = _schema_issues(item, build_compact_schema(field_id))
     errors = []
     if not isinstance(item, dict) or set(item) != {'status', 'value', 'evidence_ids', 'quote', 'alternatives'}:
-        return {'valid': False, 'errors': [{'code': 'compact_contract_keys'}], 'parsed': item}
+        return {'valid': False, 'errors': [{'code': 'compact_contract_keys'}, *schema_errors], 'parsed': item,
+            'layers': {'parse': 'valid', 'schema': 'invalid' if schema_errors else 'valid',
+                'representation': 'not_evaluable', 'citations': 'not_evaluable'}}
     status = item.get('status')
     if status not in STATUSES: errors.append({'code': 'invalid_status'})
     evidence = {entry['evidence_id']: entry for entry in bundle.data.get('evidence', [])}
@@ -174,8 +225,34 @@ def validate_compact(raw: str, field_id: str, bundle: EvidenceBundle) -> dict[st
         quote = _normalize_quote(item.get('quote')) if isinstance(item.get('quote'), str) else ''
         if not quote or not any(eid in evidence and quote in _normalize_quote(evidence[eid]['text']) for eid in ids):
             errors.append({'code': 'quote_not_in_cited_evidence', 'path': 'quote'})
-    return {'valid': not errors, 'errors': errors, 'parsed': item,
-        'schema_version': CONTRACT_VERSION}
+    all_errors = schema_errors + errors
+    citation_codes = {'invalid_citation', 'invalid_alternative_citation',
+        'quote_not_in_cited_evidence', 'not_stated_requires_explicit_quote',
+        'literal_quote_required', 'positive_requires_value_quote_and_citations',
+        'alternative_requires_citations'}
+    representation_codes = {'invalid_typed_value', 'invalid_alternative_shape',
+        'invalid_alternative_scope', 'invalid_alternative_conditions', 'schema_type_mismatch',
+        'schema_union_mismatch', 'schema_enum_mismatch', 'schema_required_property_missing',
+        'schema_additional_property', 'schema_min_items', 'schema_max_items'}
+    return {'valid': not all_errors, 'errors': all_errors, 'parsed': item,
+        'schema_version': CONTRACT_VERSION,
+        'layers': {'parse': 'valid', 'schema': 'invalid' if schema_errors else 'valid',
+            'representation': 'invalid' if any(e.get('code') in representation_codes for e in all_errors) else 'valid',
+            'citations': 'invalid' if any(e.get('code') in citation_codes for e in all_errors) else 'valid',
+            'semantic_grounding': 'not_evaluable'}}
+
+
+def validate_compact(raw: str, field_id: str, bundle: EvidenceBundle) -> dict[str, Any]:
+    """Devuelve errores estructurados también ante entradas de forma inesperada."""
+    try:
+        return _validate_compact(raw, field_id, bundle)
+    except Exception as exc:
+        return {'valid':False,'errors':[{'code':'validator_internal_error',
+            'error_type':type(exc).__name__,'message':str(exc)},
+            ],'parsed':None,'schema_version':CONTRACT_VERSION,
+            'layers':{'parse':'not_evaluable','schema':'not_evaluable',
+                'representation':'not_evaluable','citations':'not_evaluable',
+                'semantic_grounding':'not_evaluable'}}
 
 
 def adapt_compact(item: dict[str, Any], *, field_id: str, call_id: str,

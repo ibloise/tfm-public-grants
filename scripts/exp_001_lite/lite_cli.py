@@ -125,6 +125,17 @@ def _retrieval_records(args):
     return _read(args.output/'retrieval_results.jsonl')
 
 
+def _resolved_model_run(args, sample_id, model_key, context, field_id=None):
+    paths=list((args.output/'runs/extract'/sample_id).glob(f'{context}-{model_key}-*.json'))
+    expected={'sample_id':sample_id}
+    if field_id: expected['field_id']=field_id
+    resolution=rl.resolve_experiment_result(paths,context=context,expected=expected)
+    if resolution.status=='identity_conflict':
+        return None, {'status':'identity_conflict','identity_incident':resolution.incident,
+            'candidate_artifacts':list(resolution.candidates)}
+    return (Path(resolution.artifact),resolution.record) if resolution.record else (None,None)
+
+
 def _latest_successful_retrieval(args, retriever):
     latest={}
     for row in _retrieval_records(args):
@@ -279,22 +290,22 @@ def status_report(args):
         'blocked':sum(r.get('status')=='not_evaluable_rrf_unavailable' for r in selection_rows),
         'valid':len(selected),'invalid':0,'recoverable_errors':0,'definitive_errors':0,
         'not_evaluable':0,'elapsed_ms':0}
-    runs=[]
-    for path in (args.output/'runs/extract').glob('*/*.json'):
-        try: runs.append(json.loads(path.read_text(encoding='utf-8')))
-        except (OSError,ValueError): continue
     oracle_plan={r['sample_id']:r for r in _read(args.output/'oracle_context_plan.jsonl')}
     oracle_not_eval=sum(oracle_plan.get(r['sample_id'],{}).get('status')=='no_evaluable' for r in _selected_rows(args,'oracle_context'))
     for context,expected in [('rag',len(primary)),('oracle',sum(bool(r.get('subsamples',{}).get('oracle_context')) for r in primary))]:
         for model in MODELS:
-            matching={}
-            for run in runs:
-                if run.get('model')!=_model_definition(args,model).get('name'): continue
-                if context=='oracle' and oracle_plan.get(run.get('sample_id'),{}).get('status')!='ready':continue
-                run_file=next((p for p in (args.output/'runs/extract').glob(f"{run.get('sample_id')}/*.json")
-                    if p.name.startswith(f'{context}-{model}-') and p.is_file()),None)
-                if run_file: matching[run['sample_id']]=run
-            counts=Counter(_execution_status(r) for r in matching.values())
+            matching={};counts=Counter()
+            for sample_row in primary:
+                is_oracle=bool(sample_row.get('subsamples',{}).get('oracle_context'))
+                if context=='oracle' and (not is_oracle or oracle_plan.get(sample_row['sample_id'],{}).get('status')!='ready'):
+                    continue
+                _,run=_resolved_model_run(args,sample_row['sample_id'],model,context,sample_row['field_id'])
+                if run is None: continue
+                if run.get('status')=='identity_conflict':
+                    counts['identity_conflict']+=1
+                    continue
+                matching[sample_row['sample_id']]=run
+                counts[_execution_status(run)]+=1
             non_eval=oracle_not_eval if context=='oracle' else counts['not_evaluable']
             completed=counts['valid']+counts['invalid']+non_eval
             operational_errors=counts['recoverable']+counts['definitive']
@@ -305,21 +316,39 @@ def status_report(args):
                 'blocked':bundle_blocked if context=='rag' and not matching else 0,
                 'valid':counts['valid'],'invalid':counts['invalid'],'recoverable_errors':counts['recoverable'],
                 'definitive_errors':counts['definitive'],'not_evaluable':non_eval,
+                'identity_conflicts':counts['identity_conflict'],
                 'elapsed_ms':sum(_run_elapsed(r) for r in matching.values())}
     verification_files=list((args.output/'runs/verify').glob('*/*.json'))
     for extractor,verifier in VERIFY_CONFIGS:
-        matches=[p for p in verification_files if p.name.startswith(f'{extractor}-by-{verifier}-')]
-        states=Counter(json.loads(p.read_text(encoding='utf-8')).get('status') for p in matches)
-        stage[f'verification:{extractor}->{verifier}']={'expected':50,'completed':sum(v for k,v in states.items() if k in {'completed','no_evaluable'}),
-            'pending':max(0,50-sum(v for k,v in states.items() if k in {'completed','no_evaluable'})),
+        candidates=[]
+        for path in verification_files:
+            if not path.name.startswith(f'{extractor}-by-{verifier}-'): continue
+            try: item=json.loads(path.read_text(encoding='utf-8'))
+            except (OSError,ValueError): continue
+            if item.get('reason')=='extractor_result_missing' or 'missing-extraction' in path.name: continue
+            candidates.append(item)
+        candidates=_unique_verification_records(candidates)
+        states=Counter(item.get('status') for item in candidates.values())
+        verification_expected=sum(bool(r.get('subsamples',{}).get('verification')) for r in primary)
+        stage[f'verification:{extractor}->{verifier}']={'expected':verification_expected,
+            'completed':sum(states[k] for k in ('completed','no_evaluable')),
+            'pending':max(0,verification_expected-sum(states[k] for k in ('completed','no_evaluable',
+                'error_recoverable','error_definitive','identity_conflict'))),
             'valid':states['completed'],'invalid':states['failed'],'recoverable_errors':states['error_recoverable'],
-            'definitive_errors':states['error_definitive'],'not_evaluable':states['no_evaluable'],'elapsed_ms':0}
+            'definitive_errors':states['error_definitive'],'not_evaluable':states['no_evaluable'],
+            'identity_conflicts':states['identity_conflict'],'elapsed_ms':sum(
+                (item.get('result',{}).get('provider') or {}).get('total_ms',0) for item in candidates.values())}
     return {'experiment_id':'EXP-001-LITE','primary_calls':len({r['call_id'] for r in primary}),
         'primary_pairs':len(primary),'stages':stage}
 
 
 def _execution_status(run):
+    if run.get('status')=='identity_conflict': return 'identity_conflict'
     if run.get('status')=='failed':
+        candidate=rl.resolve_experiment_result([run])
+        if candidate.has_response:
+            outputs=run.get('outputs') or []
+            return 'valid' if outputs and all(bool((o.get('validation') or {}).get('valid')) for o in outputs) else 'invalid'
         message=json.dumps(run.get('outputs',[]),ensure_ascii=False).lower()
         return 'recoverable' if any(x in message for x in ('timeout','connect','routing','quota','codex_cli_failed','provider_error')) else 'definitive'
     if run.get('status')=='not_evaluable': return 'not_evaluable'
@@ -608,8 +637,7 @@ def run_selection(args):
 
 
 def _model_run(args,row,model,context):
-    paths=sorted((args.output/'runs/extract'/row['sample_id']).glob(f'{context}-{model}-*.json'))
-    return (paths[-1],json.loads(paths[-1].read_text(encoding='utf-8'))) if paths else (None,None)
+    return _resolved_model_run(args,row['sample_id'],model,context,row.get('field_id'))
 
 
 def _pending_extractions(args,model,context):
@@ -620,6 +648,7 @@ def _pending_extractions(args,model,context):
     pending=[]
     for row in rows:
         _,run=_model_run(args,row,model,context)
+        if run and run.get('status')=='identity_conflict':continue
         if run is None or run.get('status') not in {'completed','completed_with_issues','invalid_response','not_evaluable'}:
             if run is None or run.get('status')!='failed' or args.retry_errors: pending.append(row)
     return rows,pending
@@ -800,14 +829,40 @@ def _refresh_extraction_csv(args):
 
 
 def _refresh_verification_csv(args):
-    latest={}
-    for row in _read(args.output/'verification_results.jsonl'):
-        latest[(row.get('sample_id'),row.get('extractor'),row.get('verifier'))]=row
+    latest=_unique_verification_records(_read(args.output/'verification_results.jsonl'))
     columns=['sample_id','call_id','field_id','extractor','verifier','status','deterministic_eligibility',
-        'verification_status','consolidation_status','elapsed_ms']
+        'verification_status','consolidation_status','elapsed_ms','source_run_id','bundle_fingerprint',
+        'candidate_fingerprint','source_result_fingerprint','reason']
     with (args.output/'verification_results.csv').open('w',encoding='utf-8',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=columns);writer.writeheader()
         writer.writerows({k:r.get(k) for k in columns} for r in latest.values())
+
+
+def _unique_verification_records(records):
+    """Reduce append-only verification history to logical candidate outcomes."""
+    grouped={}
+    for row in records:
+        fingerprint=row.get('candidate_fingerprint') or row.get('source_result_fingerprint')
+        if row.get('status')=='no_evaluable' and not fingerprint:
+            continue
+        key=(row.get('sample_id'),row.get('extractor'),row.get('verifier'),fingerprint)
+        grouped.setdefault(key,[]).append(row)
+    result={}
+    terminal={'completed','no_evaluable'}
+    for key,items in grouped.items():
+        finished=[item for item in items if item.get('status') in terminal]
+        if finished:
+            signatures={json.dumps({k:item.get(k) for k in (
+                'status','verification_status','consolidation_status','deterministic_eligibility','reason')},
+                sort_keys=True,ensure_ascii=False) for item in finished}
+            if len(signatures)>1:
+                result[key]={**finished[-1],'status':'identity_conflict',
+                    'reason':'multiple_incompatible_terminal_verifications_for_candidate'}
+            else:
+                result[key]=finished[-1]
+        else:
+            result[key]=items[-1]
+    return result
 
 
 def run_verification(args,configurations):
@@ -815,12 +870,23 @@ def run_verification(args,configurations):
     for extractor,verifier in configurations:
         for row in sample:
             path,run=_model_run(args,row,extractor,'rag')
-            # Invalid original extractions count as not evaluable; they are never rerun here.
+            source_fp=hashlib.sha256(path.read_bytes()).hexdigest() if path else None
             result_dir=args.output/'runs/verify'/row['sample_id']
             existing=list(result_dir.glob(f'{extractor}-by-{verifier}-*.json'))
-            if any(json.loads(p.read_text(encoding='utf-8')).get('status') in {'completed','no_evaluable'} for p in existing): continue
-            if existing and not args.retry_errors and all(json.loads(p.read_text(encoding='utf-8')).get('status') in
-                {'error_recoverable','error_definitive','failed_retry_limit'} for p in existing):continue
+            effective=[]
+            for candidate_path in existing:
+                try:record=json.loads(candidate_path.read_text(encoding='utf-8'))
+                except (OSError,ValueError):continue
+                if record.get('reason')=='extractor_result_missing' or 'missing-extraction' in candidate_path.name:continue
+                if source_fp and (record.get('source_result_fingerprint')==source_fp or
+                    (not record.get('source_result_fingerprint') and record.get('source_run_id')==run.get('run_id'))):
+                    effective.append(record)
+            terminal=[item for item in effective if item.get('status')=='completed' or
+                (item.get('status')=='no_evaluable' and (item.get('candidate_fingerprint') or
+                    item.get('source_result_fingerprint')))]
+            if terminal:continue
+            if effective and not args.retry_errors and all(item.get('status') in
+                {'error_recoverable','error_definitive','failed_retry_limit'} for item in effective):continue
             jobs.append((row,extractor,verifier))
     if args.dry_run:
         print(json.dumps({'stage':'verification','configurations':[f'{a}->{b}' for a,b in configurations],
@@ -853,9 +919,12 @@ def run_verification(args,configurations):
                     errors+=1;consecutive+=1
                 else:
                     consecutive=0;completed+=state in {'completed','no_evaluable','skipped'}
-                result_files=sorted((args.output/'runs/verify'/row['sample_id']).glob(f'{extractor}-by-{verifier}-*.json'))
-                if result_files:
-                    result=json.loads(result_files[-1].read_text(encoding='utf-8'))
+                source_path,source_run=_model_run(args,row,extractor,'rag')
+                source_fp=hashlib.sha256(source_path.read_bytes()).hexdigest() if source_path else None
+                result_files=list((args.output/'runs/verify'/row['sample_id']).glob(f'{extractor}-by-{verifier}-*.json'))
+                result=next((json.loads(p.read_text(encoding='utf-8')) for p in result_files
+                    if source_fp and json.loads(p.read_text(encoding='utf-8')).get('source_result_fingerprint')==source_fp),None)
+                if result:
                     verification=(result.get('result',{}).get('verification') or {})
                     _append_jsonl(args.output/'verification_results.jsonl',{'schema_version':'lite-verification-row-v1',
                         'sample_id':row['sample_id'],'call_id':row['call_id'],'field_id':row['field_id'],
@@ -864,7 +933,11 @@ def run_verification(args,configurations):
                         'verification_status':verification.get('verification_status'),
                         'consolidation_status':(result.get('consolidation',{}).get('fields') or [{}])[0].get('consolidation_status'),
                         'elapsed_ms':(result.get('result',{}).get('provider') or {}).get('total_ms'),
-                        'source_run_id':result.get('source_run_id'),'bundle_fingerprint':result.get('bundle_fingerprint')})
+                        'source_run_id':result.get('source_run_id'),'bundle_fingerprint':result.get('bundle_fingerprint'),
+                        'candidate_fingerprint':result.get('candidate_fingerprint') or
+                            (result.get('result',{}).get('candidate_fingerprint')),
+                        'source_result_fingerprint':result.get('source_result_fingerprint'),
+                        'reason':result.get('reason')})
             print(f'EXP-001-LITE | Verification {extractor}->{verifier} | {index}/{len(group)} | {row["call_id"]} | {row["field_id"]} | {state}')
             if consecutive>=3: print(f'{verifier}: proveedor suspendido tras tres errores consecutivos.',file=sys.stderr);break
     _refresh_verification_csv(args)
@@ -902,8 +975,8 @@ def run_compare(args):
                     result.get('reference_comparability') not in {'partially_comparable','semantic_adjudication_required','negative_reference_uncertain'}): continue
                 row=sample.get(result['sample_id']);ref=refs.get((result['call_id'],result['field_id']))
                 annotation=silver.get((result['call_id'],result['field_id']))
-                model_run=next((x for x in sorted((args.output/'runs/extract'/result['sample_id']).glob(f'{context}-{model}-*.json'))),None)
-                run=json.loads(model_run.read_text(encoding='utf-8')) if model_run else {}
+                model_run,run=_resolved_model_run(args,result['sample_id'],model,context,result['field_id'])
+                run=run or {}
                 extraction=(run.get('outputs') or [{}])[0];parsed=(extraction.get('validation') or {}).get('parsed') or {}
                 predicted=next((x for x in parsed.get('fields',[]) if x.get('field')==result['field_id']),{})
                 evidence_ids=annotation.get('original_evidence_ids',[]) if annotation else []
@@ -984,7 +1057,8 @@ def build_report(args):
     selection_counts=Counter(r.get('status') for r in _read(args.output/'selection_results.jsonl'))
     selection_metrics=list(csv.DictReader((args.output/'selection_metrics.csv').open(encoding='utf-8'))) if (args.output/'selection_metrics.csv').exists() else []
     selection_global={r.get('retriever'):r for r in selection_metrics if r.get('field_id')=='__GLOBAL__'}
-    verification_rows=_read(args.output/'verification_results.jsonl')
+    verification_rows=list(csv.DictReader((args.output/'verification_results.csv').open(encoding='utf-8'))) \
+        if (args.output/'verification_results.csv').exists() else []
     corpus_total={}
     corpus_csv=args.output/'corpus_metrics.csv'
     if corpus_csv.exists():

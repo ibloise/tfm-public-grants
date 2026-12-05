@@ -61,10 +61,14 @@ def test_pending_extraction_skips_invalid_completed_results_but_retries_provider
     row=json.loads(args.sample.read_text().splitlines()[0])
     folder=args.output/'runs/extract'/row['sample_id'];folder.mkdir(parents=True)
     path=folder/f"rag-qwen-{row['sample_id']}.json"
-    path.write_text(json.dumps({'status':'completed_with_issues','model':'qwen3.5:9b','outputs':[{'validation':{'valid':False}}]}))
+    path.write_text(json.dumps({'status':'completed_with_issues','sample_id':row['sample_id'],
+        'field_id':row['field_id'],'model':'qwen3.5:9b','bundle_fingerprint':'fixture',
+        'configuration_fingerprint':'fixture-config','outputs':[{'validation':{'valid':False},
+            'provider':{'response':'malformed but generated'}}]}))
     rows,pending=cli._pending_extractions(args,'qwen','rag')
     assert len(rows)==1 and pending==[]
-    path.write_text(json.dumps({'status':'failed','model':'qwen3.5:9b','outputs':[]}))
+    path.write_text(json.dumps({'status':'failed','sample_id':row['sample_id'],'field_id':row['field_id'],
+        'context':'rag','model':'qwen3.5:9b','outputs':[]}))
     args.retry_errors=False
     assert cli._pending_extractions(args,'qwen','rag')[1]==[]
     args.retry_errors=True
@@ -158,8 +162,11 @@ def test_positive_extraction_against_not_stated_is_review_not_hallucination(tmp_
     (tmp_path/'silver.jsonl').write_text(json.dumps(silver)+'\n')
     (tmp_path/'normalized.jsonl').write_text(json.dumps(normalized)+'\n')
     run_dir=tmp_path/'runs'/row['sample_id'];run_dir.mkdir(parents=True)
-    run={'status':'completed','model':'qwen3.5:9b','outputs':[{'validation':{'valid':True,'parsed':{'fields':[
-        {'field':row['field_id'],'status':'extracted','value':'5','evidence_ids':['e1']}]}}}]}
+    run={'status':'completed','sample_id':row['sample_id'],'field_id':row['field_id'],
+        'context':'rag','bundle_fingerprint':'bundle','configuration_fingerprint':'cfg',
+        'model':'qwen3.5:9b','outputs':[{'validation':{'valid':True,'parsed':{'fields':[
+        {'field':row['field_id'],'status':'extracted','value':'5','evidence_ids':['e1']}] }},
+        'provider':{'response':'{"fields":[]}'}}]}
     (run_dir/'rag-qwen-fp.json').write_text(json.dumps(run))
     compare_lite.main(['--model','qwen','--context','rag','--sample',str(sample_path),'--silver',str(tmp_path/'silver.jsonl'),
         '--normalized-reference',str(tmp_path/'normalized.jsonl'),'--runs',str(tmp_path/'runs'),'--output',str(out)])
@@ -178,9 +185,11 @@ def test_compare_writes_semantic_queue_with_both_evidence_sides(tmp_path,monkeyp
     (out/'evidence_mapping.jsonl').write_text(json.dumps({'evidence_id':'ev-ref','original_text':'reference quote',
         'localized_text':'reference quote','original_locator':'p. 1','match_type':'ambiguous_match','document_sha256':'abc'})+'\n')
     run_dir=out/'runs/extract'/row['sample_id'];run_dir.mkdir(parents=True)
-    (run_dir/'rag-qwen-fp.json').write_text(json.dumps({'status':'completed','model':'qwen3.5:9b',
+    (run_dir/'rag-qwen-fp.json').write_text(json.dumps({'status':'completed','sample_id':row['sample_id'],
+        'field_id':row['field_id'],'context':'rag','model':'qwen3.5:9b',
         'execution_fingerprint':'fp','bundle_fingerprint':'bundle','outputs':[{'validation':{'parsed':{'fields':[
-            {'field':row['field_id'],'status':'extracted','value':'5','original_value':'five','evidence_ids':['ev-cited']}]}}}]}))
+            {'field':row['field_id'],'status':'extracted','value':'5','original_value':'five','evidence_ids':['ev-cited']}] }},
+            'provider':{'response':'generated'}}]}))
     def fake_compare(argv):
         parsed=compare_lite.argparse.ArgumentParser();parsed.add_argument('--model');parsed.add_argument('--context')
         a,_=parsed.parse_known_args(argv);target=out/'comparisons'/f'{a.context}-{a.model}.jsonl';target.parent.mkdir(exist_ok=True)
@@ -197,3 +206,53 @@ def test_compare_writes_semantic_queue_with_both_evidence_sides(tmp_path,monkeyp
     assert case['astra_original']['evidence'][0]['original_text']=='reference quote'
     assert case['extraction']['evidence_ids']==['ev-cited']
     assert case['reason']==['No literalmente comparable.']
+
+
+def test_status_counts_effective_verification_once_and_ignores_missing_extraction_history(tmp_path):
+    sample_path,_=_sample_file(tmp_path,1)
+    row=json.loads(sample_path.read_text().splitlines()[0])
+    row['subsamples']={'verification':True}
+    sample_path.write_text(json.dumps(row)+'\n')
+    args=_args(tmp_path);args.sample=sample_path;args.output.mkdir()
+    folder=args.output/'runs/verify'/row['sample_id'];folder.mkdir(parents=True)
+    effective={'status':'completed','sample_id':row['sample_id'],'extractor':'qwen','verifier':'ministral',
+        'candidate_fingerprint':'candidate-1','source_result_fingerprint':'result-1','result':{'provider':{'total_ms':5}}}
+    (folder/'qwen-by-ministral-aa.json').write_text(json.dumps(effective))
+    (folder/'qwen-by-ministral-zz.json').write_text(json.dumps(effective))
+    (folder/'qwen-by-ministral-missing-extraction.json').write_text(json.dumps({
+        'status':'no_evaluable','reason':'extractor_result_missing','sample_id':row['sample_id'],
+        'extractor':'qwen','verifier':'ministral'}))
+    stage=cli.status_report(args)['stages']['verification:qwen->ministral']
+    assert stage['expected']==1 and stage['completed']==1 and stage['valid']==1 and stage['pending']==0
+
+
+def test_verification_history_flags_incompatible_terminal_results_for_same_candidate():
+    base={'sample_id':'s1','extractor':'qwen','verifier':'ministral',
+        'candidate_fingerprint':'candidate','status':'completed','verification_status':'supported',
+        'consolidation_status':'accepted'}
+    records=cli._unique_verification_records([base,{**base,'verification_status':'contradicted',
+        'consolidation_status':'rejected'}])
+    assert len(records)==1
+    assert next(iter(records.values()))['status']=='identity_conflict'
+
+
+def test_comparison_uses_generated_terminal_response_instead_of_filename_order(tmp_path):
+    sample_path,rows=_sample_file(tmp_path,1);row=rows[0];runs=tmp_path/'runs';folder=runs/row['sample_id']
+    folder.mkdir(parents=True)
+    (folder/'rag-qwen-a.json').write_text(json.dumps({'status':'failed','sample_id':row['sample_id'],
+        'field_id':row['field_id'],'model':'qwen3.5:9b','provider':'ollama','execution_fingerprint':'fp',
+        'outputs':[{'provider':{'response':'','error':{'type':'provider_schema_incompatible'}}}]}))
+    (folder/'rag-qwen-z.json').write_text(json.dumps({'status':'completed_with_issues','sample_id':row['sample_id'],
+        'field_id':row['field_id'],'model':'qwen3.5:9b','provider':'ollama','context':'rag',
+        'execution_fingerprint':'fp','bundle_fingerprint':'bundle','outputs':[{'validation':{
+            'valid':False,'parsed':None,'errors':[{'code':'invalid_json'}]},'provider':{'response':'not json'}}]}))
+    silver=tmp_path/'silver.jsonl';silver.write_text(json.dumps({'call_id':row['call_id'],
+        'current_field_id':row['field_id'],'candidate_value':'20','candidate_state':'extracted'})+'\n')
+    normalized=tmp_path/'normalized.jsonl';normalized.write_text(json.dumps({'call_id':row['call_id'],
+        'field_id':row['field_id'],'comparability':'directly_comparable','fit_for_comparison':True})+'\n')
+    out=tmp_path/'comparisons'
+    compare_lite.main(['--model','qwen','--context','rag','--sample',str(sample_path),'--silver',str(silver),
+        '--normalized-reference',str(normalized),'--runs',str(runs),'--output',str(out)])
+    result=json.loads((out/'rag-qwen.jsonl').read_text().splitlines()[0])
+    assert result['comparison_status']=='invalid_response'
+    assert result['execution_fingerprint']=='fp'

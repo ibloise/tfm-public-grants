@@ -13,6 +13,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
 from public_grants.extraction import ExtractionTask, build_prompt, load_field_catalog, run_from_evidence
+from public_grants.experiment_results import resolve_experiment_result
 from public_grants.llm import CodexCLIProvider, OllamaProvider
 from public_grants.rag.evidence import EvidenceBundle, EvidenceSelectionConfig, EvidenceSelector
 from public_grants.rag.hybrid import HybridConfig, HybridRetriever
@@ -293,21 +294,33 @@ def extract_row(row, args, model_key, context='rag'):
 
 def verify_row(row, args, extractor_key, verifier_key):
     extract_dir = args.output / 'runs' / 'extract' / row['sample_id']
-    matches = sorted(extract_dir.glob(f'rag-{extractor_key}-*.json'))
+    matches = list(extract_dir.glob(f'rag-{extractor_key}-*.json'))
+    resolution = resolve_experiment_result(matches, context='rag', expected={
+        'sample_id': row['sample_id'], 'field_id': row['field_id']})
     output_dir = args.output / 'runs' / 'verify' / row['sample_id']
     output_path = output_dir / f'{extractor_key}-by-{verifier_key}-missing-extraction.json'
-    if not matches:
+    if resolution.status == 'identity_conflict':
+        conflict_id = hashlib.sha256(canonical(list(resolution.candidates)).encode()).hexdigest()
+        output_path = output_dir / f'{extractor_key}-by-{verifier_key}-identity-conflict-{conflict_id}.json'
+        if not output_path.exists():
+            write_atomic(output_path, {'status': 'identity_conflict', 'reason': resolution.incident,
+                'sample_id': row['sample_id'], 'extractor': extractor_key, 'verifier': verifier_key,
+                'candidate_artifacts': list(resolution.candidates)})
+        return 'identity_conflict'
+    if resolution.record is None or not resolution.has_response:
         if output_path.exists(): return 'skipped'
         write_atomic(output_path, {'status': 'no_evaluable', 'reason': 'extractor_result_missing',
             'sample_id': row['sample_id'], 'extractor': extractor_key, 'verifier': verifier_key})
         return 'no_evaluable'
-    extraction = json.loads(matches[-1].read_text(encoding='utf-8'))
+    extraction = resolution.record
+    selected_path = Path(resolution.artifact)
     source_bundle_fingerprint = extraction.get('bundle_fingerprint')
     source_run_id = extraction.get('run_id')
+    source_result_fingerprint = hashlib.sha256(selected_path.read_bytes()).hexdigest()
     verify_key = hashlib.sha256(canonical({'sample_id':row['sample_id'],
         'source_run_id':source_run_id,'extractor':extractor_key,'verifier':verifier_key,
         'bundle':source_bundle_fingerprint,
-        'extractor_result':hashlib.sha256(matches[-1].read_bytes()).hexdigest()}).encode()).hexdigest()
+        'extractor_result':source_result_fingerprint}).encode()).hexdigest()
     output_path = output_dir / f'{extractor_key}-by-{verifier_key}-{verify_key}.json'
     if output_path.exists():
         prior=json.loads(output_path.read_text(encoding='utf-8'))
@@ -325,7 +338,9 @@ def verify_row(row, args, extractor_key, verifier_key):
     if not candidates:
         write_atomic(output_path, {'status': 'no_evaluable', 'reason': 'extraction_invalid_or_issues',
             'source_status': extraction.get('status'), 'sample_id': row['sample_id'],
-            'extractor': extractor_key, 'verifier': verifier_key})
+            'extractor': extractor_key, 'verifier': verifier_key,
+            'source_result_fingerprint': source_result_fingerprint,
+            'source_run_id': source_run_id,'bundle_fingerprint':source_bundle_fingerprint})
         return 'no_evaluable'
     bundle = EvidenceBundle.load(args.output / 'bundles' / f"{row['sample_id']}.json")
     scope_data=bundle.data.get('query',{}).get('scope',{})
@@ -338,6 +353,9 @@ def verify_row(row, args, extractor_key, verifier_key):
         if output_path.exists() and json.loads(output_path.read_text(encoding='utf-8')).get('status')=='no_evaluable': return 'skipped'
         write_atomic(output_path, {'status': 'no_evaluable', 'reason': 'deterministic_validation_blocked_semantic_verification',
             'sample_id': row['sample_id'],'extractor': extractor_key, 'verifier': verifier_key,
+            'source_result_fingerprint':source_result_fingerprint,'source_run_id':source_run_id,
+            'bundle_fingerprint':source_bundle_fingerprint,
+            'candidate_fingerprint':(eligible or {}).get('candidate_fingerprint'),
             'deterministic':deterministic})
         return 'no_evaluable'
     provider_name, model = configured_model(args, verifier_key)
@@ -359,6 +377,8 @@ def verify_row(row, args, extractor_key, verifier_key):
     payload={'status': execution_status, 'sample_id': row['sample_id'],
         'extractor': extractor_key, 'verifier': verifier_key, 'source_run_id': extraction.get('run_id'),
         'field_id':row['field_id'],'call_id':call_id,'bundle_fingerprint': bundle.data['identity']['content_fingerprint'],
+        'source_result_fingerprint':source_result_fingerprint,
+        'candidate_fingerprint':eligible.get('candidate_fingerprint'),
         'deterministic':deterministic,'result': result,'consolidation':consolidation}
     write_atomic(output_path,payload)
     write_atomic(args.output/'consolidated'/f'{row["sample_id"]}-{extractor_key}-by-{verifier_key}-{consolidation["fingerprint"][:12]}.json',consolidation)

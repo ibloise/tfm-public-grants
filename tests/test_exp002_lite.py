@@ -1,11 +1,13 @@
 import json
 from pathlib import Path
+import sys
 from types import SimpleNamespace
 
 from public_grants.extraction import ExtractionTask, ExtractionValidator, load_field_catalog
 from public_grants.experimental_extraction import (ADAPTER_VERSION, CONTRACT_VERSION,
     adapt_compact, build_compact_prompt, build_compact_schema, validate_compact)
-from public_grants.llm import GenerationRequest, GenerationResult, OllamaProvider
+from public_grants.llm import (CodexCLIProvider, GenerationRequest, GenerationResult,
+    OllamaProvider, SchemaRestorationError)
 from public_grants.rag.evidence import EvidenceBundle
 from public_grants.verification import SemanticVerifier
 import scripts.exp_002_lite as runner
@@ -172,6 +174,8 @@ def test_v2_run_persists_raw_response_schemas_and_resumes_without_reinfer(monkey
                 provider='fixture', requested_model=request.model, effective_schema=request.json_schema,
                 finish_reason='stop', input_tokens=20, output_tokens=10, total_ms=5)
     monkeypatch.setattr(runner, 'OllamaProvider', FixtureProvider)
+    monkeypatch.setattr(runner, '_ensure_local_model_loaded', lambda *_:{'provider':'ollama',
+        'model':'qwen3.5:9b','digest':'fixture','processor':'100% GPU','context_length':8192})
     assert runner.run_case(row, 'qwen', 'V2') == 'completed'
     artifacts = list(tmp_path.glob('runs/v2/qwen/synthetic-sample/attempt-*.json'))
     saved = json.loads(artifacts[0].read_text())
@@ -211,6 +215,7 @@ def test_prepare_selects_two_per_field_and_preserves_baseline_artifacts(monkeypa
                 result_path = source / 'runs/extract' / sample_id / f'rag-{model}-fixture.json'
                 result_path.parent.mkdir(parents=True, exist_ok=True)
                 result_path.write_text(json.dumps({'status': 'completed_with_issues',
+                    'sample_id':sample_id,'field_id':field,
                     'outputs': [{'fields': [field], 'validation': {'valid': False},
                                  'provider': {'response': 'fixture', 'output_tokens': 1024,
                                               'finish_reason': 'length'}}]}))
@@ -232,8 +237,115 @@ def test_prepare_selects_two_per_field_and_preserves_baseline_artifacts(monkeypa
     assert set(counts.values()) == {2}
     assert all(len(row['baseline']) == 2 for row in manifest['rows'])
     assert all(path.read_bytes() == before for path, before in baseline_paths)
+    manifest_hash=__import__('hashlib').sha256((runner.OUT/'manifest.json').read_bytes()).hexdigest()
+    runner.prepare()
+    assert __import__('hashlib').sha256((runner.OUT/'manifest.json').read_bytes()).hexdigest()==manifest_hash
     runner.main(['status'])
     assert 'baseline_reused' in capsys.readouterr().out
     runner.main(['report'])
     assert (runner.OUT / 'paired_comparison.csv').exists()
     assert (runner.OUT / 'adjudication_queue.jsonl').exists()
+
+
+def test_luna_v2_uses_codex_without_ollama_generation_limits_and_keeps_transport(monkeypatch,tmp_path):
+    bundle=EvidenceBundle.load(BUNDLE_PATH);scope=bundle.data['query']['scope']
+    row={'sample_id':'luna-fixture','call_id':scope['calls'][0][1],'call_title':'Synthetic topic',
+        'field_id':'eligible_entity_types','bundle_path':str(BUNDLE_PATH.relative_to(ROOT)),
+        'bundle_fingerprint':bundle.data['identity']['content_fingerprint']}
+    monkeypatch.setattr(runner,'OUT',tmp_path)
+    requests=[]
+    class FixtureCodex:
+        ADAPTER_VERSION='fixture-codex-adapter'
+        def __init__(self,model,reasoning_effort):
+            assert model=='gpt-6-luna' and reasoning_effort=='medium'
+        def _cli_version(self):return 'codex-cli 0.174.0'
+        def generate(self,request):
+            requests.append(request)
+            raw=json.dumps({'status':'insufficient_evidence','value':None,'evidence_ids':[],
+                'quote':'','alternatives':[]})
+            return GenerationResult(response=raw,transport_response=raw,provider='codex-cli',
+                requested_model=request.model,effective_schema=request.json_schema,finish_reason='completed',
+                input_tokens=100,output_tokens=20,total_ms=12)
+    monkeypatch.setattr(runner,'CodexCLIProvider',FixtureCodex)
+    assert runner.run_case(row,'luna','V2')=='completed'
+    assert len(requests)==1
+    request=requests[0]
+    assert request.model=='gpt-6-luna' and request.parameters=={'reasoning_effort':'medium'}
+    assert request.context_window is None and request.max_tokens is None and request.seed is None
+    saved=json.loads(next((tmp_path/'runs/v2/luna/luna-fixture').glob('attempt-*.json')).read_text())
+    assert saved['provider']=='codex-cli' and saved['provider_identity']['reasoning_effort']=='medium'
+    assert saved['raw_response']==saved['transport_response']
+    assert saved['original_schema']==saved['schema']
+
+
+def test_luna_v1_is_rejected_and_v0_pending_is_explicit(monkeypatch,tmp_path,capsys):
+    monkeypatch.setattr(runner,'OUT',tmp_path)
+    with __import__('pytest').raises(SystemExit):
+        runner.main(['run','--variant','v1','--model','luna'])
+    left={'execution_status':'baseline_pending','response_generated':False}
+    right={'execution_status':'completed_with_issues','response_generated':True,
+        'truncated':False,'parse_status':'valid','schema_conformance_status':'valid',
+        'domain_validity_status':'valid','state':'extracted','abstention':False,
+        'positive_coverage':True}
+    paired=runner._pair_record('s1','luna','topic_budget','V0','V2',left,right)
+    assert paired['comparison_status']=='baseline_pending'
+
+
+def test_compact_validation_returns_structured_failures_for_malformed_values():
+    bundle=EvidenceBundle.load(BUNDLE_PATH)
+    malformed=[None,'not json','[]',json.dumps({'status':[],'value':[],'evidence_ids':[{}],
+        'quote':{},'alternatives':[{'value':[],'evidence_ids':{},'quote':3,'scope':[], 'conditions':{}}]})]
+    for raw in malformed:
+        result=validate_compact(raw,'eligible_entity_types',bundle)
+        assert isinstance(result,dict) and result.get('valid') is False
+        assert isinstance(result.get('errors'),list)
+
+
+def test_flexible_transport_restoration_rejects_malformed_json_with_node():
+    adaptation=[{'path':'$.payload','change':'flexible_json_to_text'}]
+    try:
+        CodexCLIProvider._restore_transport_response('{"payload":{"$json":"{broken"}}',adaptation)
+    except SchemaRestorationError as exc:
+        assert exc.path=='$.payload'
+    else:raise AssertionError('La restauración inválida no debe degradarse silenciosamente a texto.')
+
+
+def test_abstention_contract_is_shared_and_parse_errors_are_not_abstentions():
+    field={'status':'not_found','value':None,'evidence_ids':[],'quote':'','alternatives':[]}
+    v0=runner._output_metrics({'variant':'V0','field_id':'topic_budget','raw_response':'{}',
+        'provider_result':{'response':'{}'},'validation':{'valid':True,'parsed':{'fields':[field]},'errors':[]}})
+    v1=runner._output_metrics({'variant':'V1','field_id':'topic_budget','raw_response':'{}',
+        'provider_result':{'response':'{}'},'domain_validation':{'valid':True,'parsed':{'fields':[field]},'errors':[]}})
+    v2=runner._output_metrics({'variant':'V2','field_id':'topic_budget','raw_response':'{}',
+        'provider_result':{'response':'{}'},'compact_schema_validation':{'valid':True,
+            'parsed':field,'errors':[],'layers':{'schema':'valid'}}})
+    assert v0['abstention'] is v1['abstention'] is v2['abstention'] is True
+    invalid=runner._output_metrics({'variant':'V2','field_id':'topic_budget','raw_response':'{broken',
+        'provider_result':{'response':'{broken'},'compact_schema_validation':{'valid':False,
+            'parsed':None,'errors':[{'code':'invalid_json'}]}})
+    assert invalid['parse_status']=='invalid' and invalid['abstention'] is None
+    assert invalid['state']=='error'
+    assert invalid['grounding_status']=='not_evaluable'
+
+
+def test_local_gpu_model_is_not_warmed_when_already_loaded_and_is_warmed_when_missing(monkeypatch):
+    full={'processor':'100% GPU','context_length':8192,'digest':'fixture-digest','name':'qwen3.5:9b'}
+    class Provider:
+        def __init__(self,statuses):self.statuses=iter(statuses);self.calls=0
+        def _loaded_model_status(self,model):self.calls+=1;return next(self.statuses)
+        def _model_identity(self,model):return {'digest':'fixture-digest'}
+    warmed=[]
+    monkeypatch.setitem(sys.modules,'run_lite',SimpleNamespace(warm_local_model=lambda model:warmed.append(model)))
+    already=Provider([full])
+    runner._ensure_local_model_loaded('qwen3.5:9b',already)
+    assert warmed==[] and already.calls==1
+    missing=Provider([None,full])
+    runner._ensure_local_model_loaded('qwen3.5:9b',missing)
+    assert warmed==['qwen3.5:9b'] and missing.calls==2
+
+
+def test_exp002_writer_lock_rejects_a_second_writer(monkeypatch,tmp_path):
+    monkeypatch.setattr(runner,'OUT',tmp_path)
+    with runner.writer_lock():
+        with __import__('pytest').raises(RuntimeError,match='otro escritor'):
+            with runner.writer_lock():pass

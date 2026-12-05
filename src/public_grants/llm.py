@@ -35,6 +35,8 @@ class GenerationResult:
     response: str
     provider: str
     requested_model: str
+    transport_response: str | None = None
+    restoration_error: dict[str, Any] | None = None
     effective_model: dict[str, Any] = field(default_factory=dict)
     effective_parameters: dict[str, Any] = field(default_factory=dict)
     effective_schema: dict[str, Any] | None = None
@@ -54,6 +56,12 @@ class GenerationResult:
 
 class LLMProvider(Protocol):
     def generate(self, request: GenerationRequest | dict[str, Any]) -> GenerationResult: ...
+
+
+class SchemaRestorationError(ValueError):
+    def __init__(self, path: str, message: str):
+        super().__init__(message)
+        self.path = path
 
 
 def generation_preflight(request: GenerationRequest, *, safety_margin: int = 512) -> dict[str, Any]:
@@ -231,7 +239,7 @@ class OllamaProvider:
 
 class CodexCLIProvider:
     """Proveedor aislado para Codex CLI; no habilita búsqueda ni herramientas."""
-    ADAPTER_VERSION = 'codex-json-schema-v2'
+    ADAPTER_VERSION = 'codex-json-schema-v3'
     def __init__(self, model='gpt-6-luna', *, timeout_seconds=300.0,
                  codex_command=None, bwrap_command=None, reasoning_effort='medium'):
         self.model = model
@@ -350,24 +358,43 @@ class CodexCLIProvider:
 
             def restore(parent, index):
                 if index == len(parts):
-                    if change == 'flexible_json_to_text' and isinstance(parent, dict) and set(parent) == {'$json'}:
+                    if change == 'flexible_json_to_text':
+                        if not isinstance(parent,dict) or set(parent)!={'$json'} or not isinstance(parent.get('$json'),str):
+                            raise SchemaRestorationError(adaptation['path'],
+                                f"Envoltorio flexible JSON malformado en {adaptation['path']}.")
                         try:
                             return json.loads(parent['$json'])
-                        except ValueError:
-                            return parent['$json']
+                        except (TypeError, ValueError) as exc:
+                            raise SchemaRestorationError(adaptation['path'],
+                                f'Restauración JSON inválida en {adaptation["path"]}: {exc}') from exc
                     if change == 'open_object_to_json_text' and isinstance(parent, str):
-                        return json.loads(parent)
+                        try:return json.loads(parent)
+                        except (TypeError,ValueError) as exc:
+                            raise SchemaRestorationError(adaptation['path'],
+                                f'Restauración de objeto inválida en {adaptation["path"]}: {exc}') from exc
                     if change == 'map_to_key_value_array' and isinstance(parent, list):
-                        return {item['key']: item['value'] for item in parent}
+                        try:
+                            keys=[item['key'] for item in parent]
+                            if len(keys)!=len(set(keys)):raise ValueError('claves duplicadas')
+                            return {item['key']: item['value'] for item in parent}
+                        except (KeyError,TypeError,ValueError) as exc:
+                            raise SchemaRestorationError(adaptation['path'],
+                                f'Restauración de mapa inválida en {adaptation["path"]}: {exc}') from exc
+                    if change == 'map_to_key_value_array':
+                        raise SchemaRestorationError(adaptation['path'],
+                            f'Respuesta de mapa no es una lista en {adaptation["path"]}.')
                     return parent
                 key = parts[index]
                 if key == '*':
                     if isinstance(parent, list):
                         return [restore(item, index + 1) for item in parent]
-                    return parent
+                    raise SchemaRestorationError(adaptation['path'],
+                        f'Respuesta no es lista en el nodo {adaptation["path"]}.')
                 if isinstance(parent, dict) and key in parent:
                     parent[key] = restore(parent[key], index + 1)
-                return parent
+                    return parent
+                raise SchemaRestorationError(adaptation['path'],
+                    f'Falta el nodo de transporte {adaptation["path"]}.')
             data = restore(data, 0)
         return json.dumps(data, ensure_ascii=False)
 
@@ -477,14 +504,30 @@ class CodexCLIProvider:
                     (event.get('turn') or {}).get('usage')), {})
                 response = (response_path.read_text(encoding='utf-8') if response_path.is_file()
                     else (agent_messages[-1] if agent_messages else ''))
-                response = self._restore_transport_response(response, schema_adaptations)
+                transport_response = response
                 if not response:
                     return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
                         total_ms=(time.perf_counter()-started)*1000,
                         error={'type': 'codex_response_missing', 'message': 'No se recibió respuesta estructurada.',
                             'events': cli_errors, 'stderr_tail': completed.stderr[-2000:]})
+                try:
+                    response = self._restore_transport_response(response, schema_adaptations)
+                except (TypeError, ValueError, json.JSONDecodeError) as exc:
+                    return GenerationResult(response='', transport_response=transport_response,
+                        restoration_error={'adapter_version': self.ADAPTER_VERSION,
+                            'node':getattr(exc,'path','$transport_response'),
+                            'error_type': type(exc).__name__, 'message': str(exc)},
+                        provider='codex-cli', requested_model=self.model,
+                        effective_model={'name': self.model, 'cli_version': self._cli_version()},
+                        effective_schema=transport_schema,
+                        effective_parameters={'reasoning_effort': self.reasoning_effort,
+                            'schema_adaptations': schema_adaptations,
+                            'schema_adapter_version': self.ADAPTER_VERSION},
+                        total_ms=(time.perf_counter()-started)*1000,
+                        error={'type': 'schema_restoration_failed', 'message': str(exc),
+                            'adapter_version': self.ADAPTER_VERSION})
                 cli_version = self._cli_version()
-                return GenerationResult(response=response,
+                return GenerationResult(response=response, transport_response=transport_response,
                     provider='codex-cli', requested_model=self.model,
                     effective_model={'name': self.model, 'cli_version': cli_version},
                     effective_schema=transport_schema,
