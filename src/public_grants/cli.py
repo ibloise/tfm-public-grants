@@ -189,7 +189,7 @@ def main(argv=None):
         run_cmd.add_argument('--field', action='append')
         run_cmd.add_argument('--group', choices=['financial', 'temporal', 'eligibility'])
         run_cmd.add_argument('--strategy', choices=['fieldwise', 'grouped'], default='fieldwise')
-        run_cmd.add_argument('--provider', choices=['ollama', 'synthetic'], default='ollama')
+        run_cmd.add_argument('--provider', choices=['ollama', 'codex-cli', 'synthetic'], default='ollama')
         run_cmd.add_argument('--model', default='qwen3.5:9b')
         run_cmd.add_argument('--base-url', default='http://127.0.0.1:11434')
         run_cmd.add_argument('--output-directory', default='corpus/rag/extraction-runs')
@@ -204,7 +204,7 @@ def main(argv=None):
     verify_commands = verify.add_subparsers(dest='verify_command', required=True)
     verify_run = verify_commands.add_parser('run')
     verify_run.add_argument('--input', required=True, help='directorio de extraction run')
-    verify_run.add_argument('--provider', choices=['ollama', 'synthetic'], default='ollama')
+    verify_run.add_argument('--provider', choices=['ollama', 'codex-cli', 'synthetic'], default='ollama')
     verify_run.add_argument('--model', default='qwen3.5:9b')
     verify_run.add_argument('--base-url', default='http://127.0.0.1:11434')
     verify_run.add_argument('--output-directory', default='corpus/rag/verification-runs')
@@ -240,7 +240,7 @@ def main(argv=None):
     if args.command == 'extract':
         from .extraction import (ExtractionTask, build_prompt, group_fields, load_field_catalog,
                                  run_from_evidence)
-        from .llm import OllamaProvider, SyntheticProvider
+        from .llm import CodexCLIProvider, OllamaProvider, SyntheticProvider
         catalog = load_field_catalog()
         if args.extract_command == 'fields':
             selected = [catalog[args.field]] if args.field else catalog.values()
@@ -360,7 +360,9 @@ def main(argv=None):
                             for group in (group_fields(requested) if args.strategy == 'grouped' else [[name] for name in requested])],
                           'model_requested': args.model, 'inference': 'not_executed'}
                 print(json.dumps(output, ensure_ascii=False, indent=2)); return 0
-            provider = OllamaProvider(args.base_url) if args.provider == 'ollama' else SyntheticProvider('{}')
+            provider = (OllamaProvider(args.base_url) if args.provider == 'ollama' else
+                        CodexCLIProvider(model=args.model) if args.provider == 'codex-cli' else
+                        SyntheticProvider('{}'))
             result = run_from_evidence(task, bundles, provider,
                 persist_dir=args.output_directory)
             print(json.dumps(result, ensure_ascii=False, indent=2)); return 0 if result['status'] == 'completed' else 1
@@ -380,7 +382,7 @@ def main(argv=None):
                 print(json.dumps(document, ensure_ascii=False, indent=2)); return 0
             print(target.read_text(encoding='utf-8')); return 0
         from .verification import DeterministicVerifier, SemanticVerifier, run_semantic_verification
-        from .llm import OllamaProvider, SyntheticProvider
+        from .llm import CodexCLIProvider, OllamaProvider, SyntheticProvider
         root = Path(args.input)
         try:
             manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
@@ -426,7 +428,8 @@ def main(argv=None):
                     'global_issues': global_issues}, ensure_ascii=False, indent=2)); return 0
             if args.provider == 'synthetic':
                 parser.error('El proveedor sintético requiere inyección desde Python; use --deterministic-only')
-            provider = OllamaProvider(args.base_url)
+            provider = (OllamaProvider(args.base_url) if args.provider == 'ollama' else
+                        CodexCLIProvider(model=args.model))
             verifier = SemanticVerifier(provider, model=args.model)
             candidates = [item for item in fields if item['semantic_eligible']]
             fingerprint = __import__('hashlib').sha256((root / 'manifest.json').read_bytes() +

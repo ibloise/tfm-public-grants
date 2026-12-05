@@ -2,7 +2,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import copy
+import hashlib
 import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
 import time
 from typing import Any, Protocol
 
@@ -29,9 +37,13 @@ class GenerationResult:
     requested_model: str
     effective_model: dict[str, Any] = field(default_factory=dict)
     effective_parameters: dict[str, Any] = field(default_factory=dict)
+    effective_schema: dict[str, Any] | None = None
     finish_reason: str | None = None
     input_tokens: int | None = None
     output_tokens: int | None = None
+    reasoning_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    cache_write_input_tokens: int | None = None
     load_ms: float | None = None
     prompt_eval_ms: float | None = None
     generation_ms: float | None = None
@@ -204,6 +216,273 @@ class OllamaProvider:
             return identity
         except Exception as exc:
             return {'identity_warning': str(exc)}
+
+
+class CodexCLIProvider:
+    """Proveedor aislado para Codex CLI; no habilita búsqueda ni herramientas."""
+    def __init__(self, model='gpt-6-luna', *, timeout_seconds=300.0,
+                 codex_command=None, bwrap_command=None, reasoning_effort='medium'):
+        self.model = model
+        self.timeout_seconds = timeout_seconds
+        self.codex_command = codex_command or shutil.which('codex')
+        self.bwrap_command = bwrap_command or shutil.which('bwrap')
+        self.reasoning_effort = reasoning_effort
+
+    @staticmethod
+    def _events(stdout: str) -> tuple[list[dict], list[dict]]:
+        events, tool_events = [], []
+        ordinary_item_types = {'agent_message', 'reasoning', 'summary', 'plan_update', 'error'}
+        for line in stdout.splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(event, dict):
+                continue
+            events.append(event)
+            item = event.get('item')
+            if isinstance(item, dict):
+                item_type = item.get('type')
+                if item_type and item_type not in ordinary_item_types:
+                    tool_events.append({'event_type': event.get('type'), 'item_type': item_type,
+                        'item_id': item.get('id')})
+            event_type = str(event.get('type', '')).lower()
+            if any(token in event_type for token in ('tool', 'mcp', 'web_search', 'command_execution')):
+                tool_events.append({'event_type': event_type, 'item_id': event.get('item_id')})
+        return events, tool_events
+
+    @staticmethod
+    def _transport_schema(schema: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, str]]]:
+        """Adapta sintaxis al subconjunto estricto; la respuesta se restaura al contrato original."""
+        definitions = schema.get('$defs', {})
+        adaptations: list[dict[str, str]] = []
+
+        def adapt(node, path='$'):
+            if isinstance(node, list):
+                return [adapt(item, path) for item in node]
+            if not isinstance(node, dict):
+                return node
+            if '$ref' in node:
+                ref = node['$ref']
+                name = ref.rsplit('/', 1)[-1]
+                if ref.startswith('#/$defs/') and name in definitions:
+                    return adapt(copy.deepcopy(definitions[name]), path)
+            result = {}
+            for key, value in node.items():
+                if key in {'title', 'default', '$defs'}:
+                    continue
+                if key == 'oneOf':
+                    result['anyOf'] = [adapt(item, path) for item in value]
+                    adaptations.append({'path': path, 'change': 'oneOf_to_anyOf'})
+                    continue
+                if key == 'anyOf':
+                    result[key] = [adapt(item, path) for item in value]
+                    continue
+                if key == 'const':
+                    result['enum'] = [value]
+                    adaptations.append({'path': path, 'change': 'const_to_enum'})
+                    continue
+                if key == 'properties' and isinstance(value, dict):
+                    result[key] = {name: adapt(child, f'{path}.{name}')
+                        for name, child in value.items()}
+                elif key == 'items':
+                    result[key] = adapt(value, f'{path}.*')
+                elif key == 'additionalProperties':
+                    result[key] = adapt(value, path)
+                else:
+                    result[key] = adapt(value, path)
+            if node.get('type') == 'object':
+                extra = node.get('additionalProperties', False)
+                if isinstance(extra, dict):
+                    # Representa mapas como pares y se reconstruyen tras la respuesta.
+                    result = {'type': 'array', 'items': {'type': 'object',
+                        'properties': {'key': {'type': 'string'}, 'value': adapt(extra, f'{path}.*.value')},
+                        'required': ['key', 'value'], 'additionalProperties': False}}
+                    adaptations.append({'path': path, 'change': 'map_to_key_value_array'})
+                elif extra is True:
+                    result = {'anyOf': [{'type': 'string'}, {'type': 'null'}],
+                        'description': 'Objeto JSON codificado como texto; el proveedor lo reconstruye antes de validar.'}
+                    adaptations.append({'path': path, 'change': 'open_object_to_json_text'})
+                else:
+                    props = result.get('properties', {})
+                    result['properties'] = props
+                    result['required'] = sorted(props)
+                    result['additionalProperties'] = False
+            return result
+
+        transport = adapt(copy.deepcopy(schema))
+        return transport, adaptations
+
+    @staticmethod
+    def _restore_transport_response(response: str, adaptations: list[dict[str, str]]) -> str:
+        if not adaptations:
+            return response
+        data = json.loads(response)
+        for adaptation in adaptations:
+            parts = adaptation['path'].removeprefix('$.').split('.')
+            change = adaptation['change']
+
+            def restore(parent, index):
+                if index == len(parts):
+                    if change == 'open_object_to_json_text' and isinstance(parent, str):
+                        return json.loads(parent)
+                    if change == 'map_to_key_value_array' and isinstance(parent, list):
+                        return {item['key']: item['value'] for item in parent}
+                    return parent
+                key = parts[index]
+                if key == '*':
+                    if isinstance(parent, list):
+                        return [restore(item, index + 1) for item in parent]
+                    return parent
+                if isinstance(parent, dict) and key in parent:
+                    parent[key] = restore(parent[key], index + 1)
+                return parent
+            data = restore(data, 0)
+        return json.dumps(data, ensure_ascii=False)
+
+    def _isolated_command(self, sandbox_root: Path, schema_path: Path,
+                          response_path: Path) -> tuple[list[str], dict[str, str]]:
+        if not self.codex_command:
+            raise FileNotFoundError('No se encuentra la CLI codex')
+        codex_home = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex')).expanduser()
+        auth_source = codex_home / 'auth.json'
+        if not auth_source.is_file() and not os.environ.get('OPENAI_API_KEY'):
+            raise FileNotFoundError('No hay auth.json ni OPENAI_API_KEY para Codex CLI')
+        # La CLI usa el estado local de autenticación/catálogo. No se monta el
+        # repositorio ni se abre una sesión previa; --ignore-user-config y
+        # --ephemeral evitan cargar configuración o historial de usuario.
+        work = sandbox_root / 'workspace'
+        work.mkdir(parents=True, exist_ok=True)
+        (work / 'tmp').mkdir(exist_ok=True)
+        temporary_home = sandbox_root / 'home'
+        temporary_home.mkdir(exist_ok=True)
+        temporary_codex_home = sandbox_root / 'codex-home'
+        temporary_codex_home.mkdir(exist_ok=True)
+        if auth_source.is_file():
+            shutil.copy2(auth_source, temporary_codex_home / 'auth.json')
+        command = [str(Path(self.codex_command).resolve()), 'exec', '--model', self.model,
+            '--sandbox', 'read-only', '--ignore-user-config', '--ignore-rules',
+            '--skip-git-repo-check', '--ephemeral',
+            '--json',
+            '--disable', 'shell_tool', '--disable', 'apps',
+            '-c', 'web_search="disabled"',
+            '--output-schema', str(schema_path),
+            '--output-last-message', str(response_path),
+            '-c', 'approval_policy="never"',
+            '-c', f'model_reasoning_effort="{self.reasoning_effort}"', '-']
+        environment = {'HOME': str(temporary_home), 'CODEX_HOME': str(temporary_codex_home),
+            'TMPDIR': str(work / 'tmp'), 'PATH': os.environ.get('PATH', '/usr/local/bin:/usr/bin:/bin')}
+        for key in ('OPENAI_API_KEY', 'HTTPS_PROXY', 'HTTP_PROXY', 'ALL_PROXY', 'NO_PROXY'):
+            if key in os.environ:
+                environment[key] = os.environ[key]
+        return command, environment
+
+    def generate(self, request):
+        request = _request(request)
+        started = time.perf_counter()
+        if not request.json_schema:
+            return GenerationResult(response='', provider='codex-cli', requested_model=request.model,
+                error={'type': 'schema_required', 'message': 'Codex requiere JSON Schema para esta ejecución.'})
+        if request.model != self.model:
+            return GenerationResult(response='', provider='codex-cli', requested_model=request.model,
+                error={'type': 'model_mismatch', 'message': f'Proveedor configurado para {self.model}.'})
+        try:
+            with tempfile.TemporaryDirectory(prefix='public-grants-luna-') as temporary:
+                root = Path(temporary)
+                schema_path = root / 'workspace' / 'schema.json'
+                schema_path.parent.mkdir(parents=True, exist_ok=True)
+                transport_schema, schema_adaptations = self._transport_schema(request.json_schema)
+                schema_path.write_text(json.dumps(transport_schema, ensure_ascii=False), encoding='utf-8')
+                command, environment = self._isolated_command(root, schema_path, root/'workspace'/'response.json')
+                environment['CODEX_MODEL_REASONING_EFFORT'] = self.reasoning_effort
+                if 'OPENAI_API_KEY' in os.environ:
+                    environment['OPENAI_API_KEY'] = os.environ['OPENAI_API_KEY']
+                prompt = '\n\n'.join(f"{message['role'].upper()}:\n{message['content']}"
+                    for message in request.messages)
+                # The renderer may add source filenames or URLs. Luna only needs
+                # the quoted text and structural locator, not local/source IDs.
+                prompt = re.sub(r'(?m)^Documento:.*$', 'Documento: fuente documental', prompt)
+                completed = subprocess.run(command, input=prompt, capture_output=True, text=True,
+                    cwd=root/'workspace', env=environment, timeout=request.timeout_seconds or self.timeout_seconds,
+                    shell=False, check=False)
+                events, tool_events = self._events(completed.stdout)
+                agent_messages = [event.get('item', {}).get('text') for event in events
+                    if event.get('type') == 'item.completed' and
+                    (event.get('item') or {}).get('type') == 'agent_message' and
+                    isinstance((event.get('item') or {}).get('text'), str)]
+                cli_errors = []
+                for event in events:
+                    item = event.get('item') or {}
+                    if event.get('type') in {'error', 'turn.failed'} or item.get('type') == 'error':
+                        cli_errors.append({'event_type': event.get('type'),
+                            'code': item.get('code'), 'message': item.get('message') or
+                                item.get('error') or event.get('message') or event.get('error')})
+                if tool_events:
+                    return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
+                        effective_model={'name': self.model},
+                        effective_parameters={'reasoning_effort': self.reasoning_effort},
+                        total_ms=(time.perf_counter()-started)*1000,
+                        error={'type': 'codex_tool_use', 'message': 'La sesión emitió un evento de herramienta y se invalida.',
+                               'events': tool_events})
+                response_path = root/'workspace'/'response.json'
+                if completed.returncode != 0:
+                    return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
+                        effective_model={'name': self.model},
+                        effective_parameters={'reasoning_effort': self.reasoning_effort},
+                        total_ms=(time.perf_counter()-started)*1000,
+                        error={'type': 'codex_cli_failed', 'message': completed.stderr[-2000:],
+                               'events': cli_errors,
+                               'returncode': completed.returncode})
+                usage = next((event.get('usage') or (event.get('turn') or {}).get('usage')
+                    for event in reversed(events) if event.get('usage') or
+                    (event.get('turn') or {}).get('usage')), {})
+                response = (response_path.read_text(encoding='utf-8') if response_path.is_file()
+                    else (agent_messages[-1] if agent_messages else ''))
+                response = self._restore_transport_response(response, schema_adaptations)
+                if not response:
+                    return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
+                        total_ms=(time.perf_counter()-started)*1000,
+                        error={'type': 'codex_response_missing', 'message': 'No se recibió respuesta estructurada.',
+                            'events': cli_errors, 'stderr_tail': completed.stderr[-2000:]})
+                cli_version = self._cli_version()
+                return GenerationResult(response=response,
+                    provider='codex-cli', requested_model=self.model,
+                    effective_model={'name': self.model, 'cli_version': cli_version},
+                    effective_schema=transport_schema,
+                    effective_parameters={'reasoning_effort': self.reasoning_effort,
+                        'sandbox': 'read-only', 'shell_tool': False, 'apps': False,
+                        'web_search': False, 'mcp': False,
+                        'temporary_working_directory': True, 'ignore_rules': True,
+                        'ignore_user_config': True, 'ephemeral': True,
+                        'approval_policy': 'never', 'schema_sha256': hashlib.sha256(
+                            json.dumps(request.json_schema, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+                        'transport_schema_sha256': hashlib.sha256(json.dumps(
+                            transport_schema, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+                        'schema_adaptations': schema_adaptations,
+                        'events': [event.get('type') for event in events],
+                        'tool_events': tool_events},
+                    input_tokens=usage.get('input_tokens'), output_tokens=usage.get('output_tokens'),
+                    reasoning_tokens=usage.get('reasoning_output_tokens'),
+                    cached_input_tokens=usage.get('cached_input_tokens'),
+                    cache_write_input_tokens=usage.get('cache_write_input_tokens'),
+                    total_ms=(time.perf_counter()-started)*1000,
+                    finish_reason='completed', warnings=[])
+        except subprocess.TimeoutExpired as exc:
+            return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
+                total_ms=(time.perf_counter()-started)*1000,
+                error={'type': 'timeout', 'message': f'Timeout tras {exc.timeout} segundos.'})
+        except (OSError, ValueError, RuntimeError) as exc:
+            return GenerationResult(response='', provider='codex-cli', requested_model=self.model,
+                total_ms=(time.perf_counter()-started)*1000,
+                error={'type': 'codex_isolation_or_execution_error', 'message': str(exc)})
+
+    def _cli_version(self):
+        try:
+            result = subprocess.run([self.codex_command, '--version'], capture_output=True,
+                text=True, timeout=5, shell=False, check=False)
+            return (result.stdout or result.stderr).strip().splitlines()[-1]
+        except (OSError, subprocess.SubprocessError, IndexError):
+            return 'unknown'
 
 
 class SyntheticProvider:

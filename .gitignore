@@ -43,6 +43,46 @@ htmlcov/
 # Corpus local generado por la CLI (SQLite, documentos y capturas)
 /corpus/
 
+# Corpus histórico local de Astra para EXP-001 (originales y metadatos)
+/corpus_eu_60/
+/corpus.zip
+/.zip
+
+# Derivados locales de alineación que contienen citas/documentos del corpus
+/reports/exp-001-prep-v2/evidence_mapping.jsonl
+/reports/exp-001-prep-v2/manual_review.xlsx
+/reports/exp-001-prep/evidence_mapping.jsonl
+/reports/exp-001-prep/manual_review.xlsx
+/reports/exp-001-prep-v2/
+/reports/exp-001-prep-interrupted-v1/
+
+# Corpus experimental local, separado del corpus piloto y sus índices
+/corpus_exp001/
+
+# Auditorías, muestras y derivados locales de evaluación EXP-001
+/audit_v2.zip
+/bdns-pilot.json
+/sedia-pilot.json
+/reports/exp-001-prep/
+/reports/exp-001-corpus/
+/reports/exp-001-lite/
+/reports/exp-001-lite.zip
+
+# Bundles, prompts, respuestas y verificaciones históricas con texto documental
+/reports/exp-000/runs/extractions/
+/reports/exp-000/runs/verifications/
+/reports/exp-000/runs/context-4096/response.json
+/reports/exp-000/runs/context-8192/response.json
+/reports/exp-000/runs/prompt-schema-cross/old/raw-response.json
+/reports/rag-006/runs/
+/reports/rag-005/evidence-examples/
+/reports/rag-005/runs/cpu-baseline/evidence-examples/
+/reports/rag-007/evidence-runs/
+/reports/rag-007/extraction-runs/
+/reports/rag-007/verification-runs/
+/reports/exp-000/runs/prompt-schema-cross/
+/reports/exp-000/runs/verification-linkage-audit.json
+
 # Datos y cachés locales de modelos/LLM; no ignora fixtures del repositorio
 .cache/huggingface/
 .cache/torch/

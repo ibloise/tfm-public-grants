@@ -1,9 +1,0 @@
-{
-  "run_id": "deterministic-run-6e8c2b636c184e2094517a1c30eb31ce",
-  "schema_version": "deterministic-verification-run-v1",
-  "status": "completed",
-  "source_run_id": "run-6e8c2b636c184e2094517a1c30eb31ce",
-  "bundle_fingerprints": [],
-  "field_count": 0,
-  "global_issue_count": 0
-}
