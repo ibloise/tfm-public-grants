@@ -345,6 +345,24 @@ class CallClassificationStore:
                 sql+=' ORDER BY created_at DESC'
                 return [dict(r) for r in db.execute(sql,params)]
             except sqlite3.OperationalError:return []
+    def for_pilot(self,pilot,*,model=None):
+        """Último intento por caso/modelo, limitado a versión y contexto congelado."""
+        version=pilot.get('classifier_version') or CLASSIFIER_VERSION
+        rows=self.rows(); selected={}
+        for item in pilot.get('calls',[]):
+            key=(item['source'],str(item['identifier']))
+            fingerprint=item.get('context_fingerprint')
+            if not fingerprint:continue
+            for row in rows:
+                if (row['source'],str(row['source_id']))!=key:continue
+                if model is not None and row['model']!=model:continue
+                if row.get('classifier_version')!=version or row.get('context_fingerprint')!=fingerprint:continue
+                result_key=(*key,row['model'])
+                if result_key not in selected:
+                    result=dict(row)
+                    result['characterization']=_json_or(result.get('characterization_json'),{})
+                    selected[result_key]=result
+        return selected
     def completed(self,source,source_id,model,context_fp,version=CLASSIFIER_VERSION):
         with CallRepository._connect(self.path) as db:
             try: row=db.execute('''SELECT * FROM agent001_classifications WHERE source=? AND source_id=?

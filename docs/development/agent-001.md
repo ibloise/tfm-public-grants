@@ -30,6 +30,18 @@ Opciones disponibles: `--corpus`, `--output`, `--limit`, `--dry-run` y `--retry-
 
 `classify` usa el proveedor Ollama existente con `qwen3.5:9b` o `ministral-3:8b`. No inicia el servidor ni descarga modelos. Antes de inferir, Ollama exige identidad del modelo cargado, 100% de ejecución GPU y contexto efectivo de 8192; si no confirma GPU, no envía la solicitud. Para embeddings, `index`, `evaluate-search` y la búsqueda interactiva reutilizan el perfil de `rag/embeddings.sqlite3` bajo el corpus configurado, cargan el modelo local exclusivamente en CUDA y rechazan la operación antes de inferir si CUDA no está disponible. `--dry-run` no carga proveedores.
 
+La inicialización de cada bloque reutiliza la precarga de EXP-002/EXP-001 y recarga el modelo si GPU o contexto no son compatibles. Para reintentar un caso fallido por modelo, use primero `classify --model qwen --limit 1 --retry-errors` y después `classify --model ministral --limit 1 --retry-errors`. Para reintentar el piloto completo y encadenar las etapas dependientes solo si cada etapa finaliza correctamente:
+
+```bash
+.venv/bin/python scripts/agent_001.py classify --model qwen --retry-errors && \
+.venv/bin/python scripts/agent_001.py classify --model ministral --retry-errors && \
+.venv/bin/python scripts/agent_001.py index && \
+.venv/bin/python scripts/agent_001.py evaluate-search && \
+.venv/bin/python scripts/agent_001.py export
+```
+
+El índice enriquecido y las exportaciones del piloto solo usan filas que coinciden con la convocatoria, modelo, versión y fingerprint del contexto registrado en `pilot.json`. Los intentos fallidos previos permanecen en la base de datos y en `logs/`.
+
 La reanudación omite clasificaciones completadas para el mismo modelo, versión y contexto. Los errores se omiten hasta que se solicite `--retry-errors`. `index` construye perfiles enriched solo si las 20 caracterizaciones del modelo están completadas, para mantener los mismos IDs entre rankings.
 
 ## Visor y exportaciones

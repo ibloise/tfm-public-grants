@@ -109,23 +109,84 @@ def classify(args):
     if not pilot:raise RuntimeError('No existe piloto; ejecute prepare primero.')
     if args.model not in MODELS:raise ValueError(f'Modelo no soportado: {args.model}')
     limit=min(args.limit,len(pilot['calls'])) if args.limit else len(pilot['calls'])
+    store=CallClassificationStore(corpus)
+    existing=store.for_pilot(pilot,model=args.model)
+    selected=pilot['calls'][:limit]
+    pending=[]
+    for item in selected:
+        key=(item['source'],str(item['identifier']),args.model)
+        prior=existing.get(key)
+        if prior and prior['execution_status']=='completed':continue
+        if prior and not args.retry_errors:continue
+        pending.append(item)
     if args.dry_run:
-        for item in pilot['calls'][:limit]:
+        for item in selected:
             prepared=_prepared_for(output,item);print(f"{args.model} · {item['identifier']} · {len(prepared['serialized'])} caracteres · {prepared['fingerprint'][:12]}")
-        print(f'Dry-run: {limit} casos, sin inicializar proveedor ni inferir.')
-        return
-    store=CallClassificationStore(corpus);store.ensure_schema()
-    repo=CallRepository(corpus);provider=OllamaProvider()
+        print(f'Dry-run: {len(pending)} casos pendientes, sin inicializar proveedor ni inferir.')
+        return 0
+    if not pending:
+        print(f'{args.model}: no hay casos pendientes; no se inicializa Ollama.')
+        for item in selected:
+            key=(item['source'],str(item['identifier']),args.model);prior=existing.get(key)
+            if prior and prior['execution_status']!='completed':
+                error=_read_json(prior.get('error'))
+                print(f"{item['identifier']} · Error anterior conservado · {error.get('type','Error')} · {error.get('message','Sin detalle')}")
+        return 1 if any((existing.get((x['source'],str(x['identifier']),args.model)) or {}).get('execution_status')!='completed' for x in selected) else 0
+    provider=OllamaProvider()
+    try:
+        identity=_initialize_local_model(MODELS[args.model],provider)
+    except Exception as exc:
+        print(f"Error operativo de inicialización · {type(exc).__name__} · {exc}",file=sys.stderr)
+        return 1
+    print(f"Modelo confirmado · {identity['model']} · digest={identity['digest']} · GPU={identity['processor']} · contexto={identity['context_length']}")
+    store.ensure_schema();repo=CallRepository(corpus)
     classifier=CallClassifier(provider,model=MODELS[args.model],model_key=args.model,store=store,output_root=output)
-    errors=0
-    for i,item in enumerate(pilot['calls'][:limit],1):
+    failures=0;operational_streak=0
+    for i,item in enumerate(selected,1):
+        key=(item['source'],str(item['identifier']),args.model)
+        prior=existing.get(key)
+        if prior and prior['execution_status']=='completed':
+            print(f"[{i}/{len(selected)}] {args.model} {item['identifier']} · Clasificación previamente completada")
+            continue
+        if prior and not args.retry_errors:
+            error=_read_json(prior.get('error'))
+            print(f"[{i}/{len(selected)}] {args.model} {item['identifier']} · Error anterior conservado · {error.get('type','Error')} · {error.get('message','Sin detalle')}")
+            failures+=1;operational_streak=0;continue
         call=repo.get(item['source'],item['identifier'])
         prepared=_prepared_for(output,item);started=time.perf_counter()
         result=classifier.classify(call,prepared,retry_errors=args.retry_errors)
         elapsed=(time.perf_counter()-started)*1000
-        print(f"[{i}/{limit}] {args.model} {item['identifier']} · {result['status']} · {elapsed:.0f} ms")
-        if result['status']=='failed':errors+=1
-    print(f'Finalizado {args.model}: {limit} convocatoria(s), errores nuevos={errors}.')
+        status=result.get('status')
+        if status=='skipped_completed':
+            print(f"[{i}/{len(selected)}] {args.model} {item['identifier']} · Clasificación previamente completada · {elapsed:.0f} ms")
+            operational_streak=0;continue
+        if status=='skipped_error':
+            latest=store.for_pilot(pilot,model=args.model).get(key,{})
+            error=_read_json(latest.get('error'))
+            print(f"[{i}/{len(selected)}] {args.model} {item['identifier']} · Error anterior conservado · {error.get('type','Error')} · {error.get('message','Sin detalle')}")
+            failures+=1;operational_streak=0;continue
+        if status=='completed':
+            print(f"[{i}/{len(selected)}] {args.model} {item['identifier']} · Clasificación completada · {elapsed:.0f} ms")
+            operational_streak=0;continue
+        error=result.get('error') or {};error_type=error.get('type','Error');message=error.get('message','Sin detalle')
+        failures+=1
+        if error_type=='invalid_classification':
+            print(f"[{i}/{len(selected)}] {args.model} {item['identifier']} · Respuesta inválida · {error_type} · {message} · {elapsed:.0f} ms")
+            operational_streak=0
+        else:
+            print(f"[{i}/{len(selected)}] {args.model} {item['identifier']} · Error nuevo de inferencia · {error_type} · {message} · {elapsed:.0f} ms")
+            operational_streak+=1
+            if operational_streak>=3:
+                print('Bloque interrumpido tras tres errores operativos consecutivos.',file=sys.stderr)
+                return 1
+    print(f'Bloque {args.model}: {len(selected)} convocatorias, fallos/no completados={failures}.')
+    return 1 if failures else 0
+
+def _initialize_local_model(model,provider):
+    scripts_dir=ROOT/'scripts'
+    if str(scripts_dir) not in sys.path:sys.path.insert(0,str(scripts_dir))
+    import exp_002_lite
+    return exp_002_lite._ensure_local_model_loaded(model,provider)
 
 def _embedding_provider(corpus):
     import sqlite3
@@ -149,26 +210,33 @@ def build_index(args):
     corpus=Path(args.corpus).resolve();output=Path(args.output);pilot=_read(_pilot_path(output),{})
     if not pilot:raise RuntimeError('Ejecute prepare primero.')
     repo=CallRepository(corpus);calls=[repo.get(x['source'],x['identifier']) for x in pilot['calls']]
-    calls=[x for x in calls if x];store=CallClassificationStore(corpus)
+    missing_calls=[x for x,call in zip(pilot['calls'],calls) if call is None]
+    if missing_calls:raise RuntimeError(f"No se pudieron resolver {len(missing_calls)} convocatorias del manifiesto: {[x['identifier'] for x in missing_calls]}")
+    store=CallClassificationStore(corpus);pilot_rows=store.for_pilot(pilot)
     if args.dry_run:
         print(f"Dry-run: baseline para {len(calls)} convocatorias; índices enriched para cada modelo que tenga todas sus clasificaciones. No se carga el embedder ni se indexa.")
         for model in MODELS:
-            complete=sum(bool((store.latest(c['source'],c['identifier'],model) or {}).get('execution_status')=='completed') for c in calls)
+            complete=sum(bool((pilot_rows.get((c['source'],str(c['identifier']),model)) or {}).get('execution_status')=='completed') for c in calls)
             print(f'{model}: {complete}/{len(calls)} clasificaciones completadas')
-        return
+        return 0
     embedder=_embedding_provider(corpus);index=CallSearchIndex(corpus)
-    print('Construyendo perfil baseline…');print(index.build(calls,embedder,model='baseline'))
+    output.mkdir(parents=True,exist_ok=True)
+    def build_and_record(model,classifications=None):
+        result=index.build(calls,embedder,model=model,classifications=classifications)
+        print(result)
+        _append(output/'logs'/'index-builds.jsonl',{'created_at':datetime.now(timezone.utc).isoformat(),**result})
+    print('Construyendo perfil baseline…');build_and_record('baseline')
     for model in MODELS:
         classifications={}
         missing=[]
         for call in calls:
-            row=store.latest(call['source'],call['identifier'],model)
+            row=pilot_rows.get((call['source'],str(call['identifier']),model))
             if not row or row.get('execution_status')!='completed':missing.append(call['identifier']);continue
             classifications[(call['source'],str(call['identifier']))]=row
         if missing:
             print(f'{model}: perfil enriquecido omitido; faltan {len(missing)} clasificaciones completadas.');continue
         print(f'Construyendo perfil enriched:{model}…')
-        print(index.build(calls,embedder,classifications=classifications,model=model))
+        build_and_record(model,classifications)
 
 def evaluate_search(args):
     corpus=Path(args.corpus).resolve();output=Path(args.output);queries=_read(QUERIES,[])
@@ -188,9 +256,8 @@ def _exports(args):
     corpus=Path(args.corpus).resolve();output=Path(args.output);output.mkdir(parents=True,exist_ok=True)
     store=CallClassificationStore(corpus);repo=CallRepository(corpus)
     calls={(c['source'],str(c['identifier'])):c for c in repo.calls()};by_key={}
-    for row in store.rows():
-        key=(row['source'],str(row['source_id']),row['model'])
-        if key not in by_key:by_key[key]=row
+    selected=_read(_pilot_path(output),{}) or {}
+    by_key=store.for_pilot(selected)
     functional=[]
     for (source,ident,model),row in sorted(by_key.items()):
         official=calls.get((source,ident),{});chars=_read_json(row.get('characterization_json'))
@@ -200,7 +267,6 @@ def _exports(args):
             'programme':official.get('programme'),'status':official.get('status'),'opening_date':official.get('opening_date'),
             'closing_date':official.get('closing_date'),'budget':official.get('budget'),'url':official.get('url'),
             'latency_ms':row.get('latency_ms'),'input_tokens':row.get('input_tokens'),'output_tokens':row.get('output_tokens'),**chars})
-    selected=_read(_pilot_path(output),{}) or {}
     included={(r['source'],r['identifier'],r['model']) for r in functional}
     for item in selected.get('calls',[]):
         source,ident=item['source'],str(item['identifier']);official=calls.get((source,ident),{})
@@ -315,7 +381,8 @@ def parser():
 
 def main(argv=None):
     args=parser().parse_args(argv)
-    {'prepare':prepare,'status':status,'classify':classify,'index':build_index,
+    result={'prepare':prepare,'status':status,'classify':classify,'index':build_index,
      'evaluate-search':evaluate_search,'export':_exports}[args.command](args)
+    return result if isinstance(result,int) else 0
 
-if __name__=='__main__':main()
+if __name__=='__main__':raise SystemExit(main())

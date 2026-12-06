@@ -36,14 +36,12 @@ def _move_comparison(delta,count):
     import streamlit as st
     st.session_state['comparison_case']=(int(st.session_state.get('comparison_case',0))+delta)%count
 
-def _classification_rows(store):
-    grouped={}
-    for row in store.rows():
-        key=(row['source'],str(row['source_id']),row['model'])
-        if key in grouped:continue
-        row['characterization']=_safe_json(row.get('characterization_json'))
-        grouped[key]=row
-    return grouped
+def _classification_rows(store,pilot_path):
+    import json
+    pilot_path=Path(pilot_path)
+    try:pilot=json.loads(pilot_path.read_text(encoding='utf-8'))
+    except (OSError,ValueError):return {}
+    return store.for_pilot(pilot)
 
 def _safe_json(value):
     import json
@@ -70,7 +68,7 @@ def main():
         repo=CallRepository(args.corpus);calls=repo.calls()
     except (OSError,ValueError) as exc:
         st.error(f'No se puede leer el corpus configurado: {exc}');return
-    classifications=CallClassificationStore(args.corpus);by_call_model=_classification_rows(classifications)
+    classifications=CallClassificationStore(args.corpus);by_call_model=_classification_rows(classifications,Path(args.output)/'pilot.json')
     reviews=HumanReviewStore(args.output)
     st.title('Convocatorias de financiación')
     st.caption('Exploración y evaluación del piloto de caracterización. La información inferida orienta la búsqueda; no determina elegibilidad.')

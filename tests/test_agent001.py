@@ -123,6 +123,36 @@ def test_baseline_and_enriched_call_profiles_search_without_inferred_exclusion(t
     assert service.search_calls('clean energy',filters={'source':'different'},index_profile='baseline')==[]
 
 
+def test_enriched_index_keeps_parent_classification_identity(tmp_path):
+    root=make_corpus(tmp_path);call=CallRepository(root).get('sedia','C-1')
+    index=CallSearchIndex(root);embedder=DeterministicEmbeddingProvider(dimensions=16)
+    index.build([call],embedder,model='qwen',classifications={('sedia','C-1'):{
+        'classification_id':'classification-123','context_fingerprint':'context-456',
+        'characterization':characterization()}})
+    with sqlite3.connect(index.path) as db:
+        identity=db.execute('SELECT classification_id,classification_context_fingerprint FROM call_search_documents').fetchone()
+    assert identity==('classification-123','context-456')
+
+
+def test_pilot_selection_requires_version_and_frozen_context(tmp_path):
+    root=make_corpus(tmp_path);repo=CallRepository(root);call=repo.get('sedia','C-1')
+    store=CallClassificationStore(root);store.ensure_schema()
+    for version,fingerprint,summary in [('old-version','old-context','old'),
+            ('agent-001-v1','wrong-context','wrong'),('agent-001-v1','pilot-context','pilot')]:
+        store.save(call=call,model='qwen',classifier_version=version,context_fp=fingerprint,
+            status='completed',characterization=characterization(summary=summary))
+    pilot={'classifier_version':'agent-001-v1','calls':[{'source':'sedia','identifier':'C-1','context_fingerprint':'pilot-context'}]}
+    found=store.for_pilot(pilot,model='qwen')
+    assert found[('sedia','C-1','qwen')]['characterization']['summary']=='pilot'
+
+
+def test_call_index_returns_compact_embedding_window_statistics(tmp_path):
+    root=make_corpus(tmp_path);call=CallRepository(root).get('sedia','C-1')
+    result=CallSearchIndex(root).build([call],DeterministicEmbeddingProvider(dimensions=16),model='baseline')
+    assert result['embedding_stats']=={'inputs':1,'inputs_over_limit':0,'windows':1,
+        'truncated_inputs':0,'max_input_tokens':6}
+
+
 def test_context_uses_existing_retriever_only_for_sparse_official_description(tmp_path):
     root=make_corpus(tmp_path);call=CallRepository(root).get('sedia','C-1');call['description']=''
     class Retriever:
@@ -148,9 +178,12 @@ def test_rag_index_can_be_opened_in_read_only_mode(tmp_path):
 def test_exports_are_compact_and_include_pending_model_rows(tmp_path):
     root=make_corpus(tmp_path);repo=CallRepository(root);call=repo.get('sedia','C-1')
     store=CallClassificationStore(root);store.ensure_schema()
-    store.save(call=call,model='qwen',context_fp='fixture',status='completed',characterization=characterization())
+    context=build_call_context(call,repo)
+    store.save(call=call,model='qwen',context_fp=context['fingerprint'],status='completed',characterization=characterization())
     output=tmp_path/'reports';output.mkdir()
-    (output/'pilot.json').write_text(json.dumps({'calls':[{'source':'sedia','identifier':'C-1','context_path':'contexts/missing.json'}]}))
+    (output/'pilot.json').write_text(json.dumps({'classifier_version':'agent-001-v1','calls':[
+        {'source':'sedia','identifier':'C-1','context_fingerprint':context['fingerprint'],
+         'context_path':'contexts/missing.json'}]}))
     spec=importlib.util.spec_from_file_location('agent001_cli_test',Path(__file__).resolve().parents[1]/'scripts'/'agent_001.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     module._exports(SimpleNamespace(corpus=str(root),output=str(output)))

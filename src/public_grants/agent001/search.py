@@ -47,9 +47,9 @@ class CallSearchIndex:
         profile='baseline' if model=='baseline' else f'enriched:{model}:{version}'
         records=[]
         for call in calls:
-            cls=(classifications or {}).get((call['source'],str(call['identifier']))) or {}
-            characterization=cls.get('characterization') or {}
-            if model!='baseline' and not cls: continue
+            classification=(classifications or {}).get((call['source'],str(call['identifier']))) or {}
+            characterization=classification.get('characterization') or {}
+            if model!='baseline' and not classification: continue
             summary=characterization.get('summary','')
             topics=characterization.get('topics',[]) if model!='baseline' else call.get('topics',[])
             indexed_topics=topics if model!='baseline' else []
@@ -57,7 +57,10 @@ class CallSearchIndex:
             activities=characterization.get('activities',[]) if model!='baseline' else []
             rep='\n'.join(x for x in [call.get('title',''),call.get('description',''),summary,
                 ' '.join(indexed_topics),' '.join(sectors),' '.join(activities)] if x)
-            records.append({'call':call,'cls':characterization,'summary':summary,'topics':topics,
+            records.append({'call':call,'cls':characterization,
+                'classification_id':classification.get('classification_id'),
+                'context_fingerprint':classification.get('context_fingerprint'),
+                'summary':summary,'topics':topics,
                 'indexed_topics':indexed_topics,'sectors':sectors,'activities':activities,'representation':rep,'fp':_hash(rep)})
         _ensure_runtime(embedder)
         vectors=embedder.embed_documents([r['representation'] for r in records]) if records else np.empty((0,info.dimensions),np.float32)
@@ -76,7 +79,7 @@ class CallSearchIndex:
                     json.dumps(row['activities'],ensure_ascii=False),json.dumps(cls.get('target_entities',[]),ensure_ascii=False),
                     json.dumps(cls.get('geographic_scope',[]),ensure_ascii=False),cls.get('participation_mode','unknown'),
                     cls.get('funding_type','unknown'),call.get('programme'),call.get('status'),call.get('closing_date'),
-                    call.get('url'),rep,row['fp'],cls.get('classification_id'),cls.get('context_fingerprint'),
+                call.get('url'),rep,row['fp'],row['classification_id'],row['context_fingerprint'],
                     _encode(vector),int(info.dimensions))
                 db.execute('INSERT INTO call_search_documents VALUES('+','.join('?'*23)+')',values)
                 fts_content=' '.join((call.get('description') or '',row['summary'],' '.join(row['indexed_topics']),
@@ -89,7 +92,15 @@ class CallSearchIndex:
             db.commit()
         except Exception:db.rollback();raise
         finally:db.close()
-        return {'profile':profile,'documents':len(records),'embedding_model':info.model,'dimensions':info.dimensions}
+        stats=getattr(embedder,'last_document_stats',None) or []
+        embedding_stats=None
+        if stats:
+            embedding_stats={'inputs':len(stats),'inputs_over_limit':sum(x.get('token_count',0)>info.max_sequence_length for x in stats),
+                'windows':sum(x.get('window_count',0) for x in stats),
+                'truncated_inputs':sum(bool(x.get('truncated',0)) for x in stats),
+                'max_input_tokens':max(x.get('token_count',0) for x in stats)}
+        return {'profile':profile,'documents':len(records),'embedding_model':info.model,
+            'dimensions':info.dimensions,'embedding_stats':embedding_stats}
 
 class CallSearchService:
     def __init__(self,index:CallSearchIndex,embedder):self.index=index;self.embedder=embedder

@@ -360,7 +360,9 @@ def _validate_domain(raw, row, bundle, task, variant):
 def _ensure_local_model_loaded(model, provider=None):
     provider=provider or OllamaProvider()
     loaded=provider._loaded_model_status(model)
-    if not loaded:
+    if (not loaded or loaded.get('name') not in (None, model)
+            or loaded.get('processor')!='100% GPU'
+            or loaded.get('context_length')!=CONTEXT):
         scripts_dir=ROOT/'scripts/exp_001_lite'
         if str(scripts_dir) not in sys.path:sys.path.insert(0,str(scripts_dir))
         import run_lite as exp001
@@ -370,9 +372,11 @@ def _ensure_local_model_loaded(model, provider=None):
         raise RuntimeError(f'Modelo local no confirmado íntegramente en GPU con contexto {CONTEXT}: {loaded!r}')
     identity=provider._model_identity(model)
     actual=loaded.get('digest') or identity.get('digest')
-    if not actual:
+    if not actual or not identity.get('digest'):
         raise RuntimeError(f'Ollama no confirmó la identidad/digest del modelo {model}.')
-    if loaded.get('name') and loaded.get('name')!=model:
+    if loaded.get('digest') and identity.get('digest') and loaded['digest']!=identity['digest']:
+        raise RuntimeError(f'El digest del modelo cargado no coincide con la identidad Ollama de {model}.')
+    if loaded.get('name')!=model:
         raise RuntimeError(f'Identidad Ollama inesperada: solicitado {model}, cargado {loaded.get("name")}.')
     return {'provider':'ollama','model':model,'digest':actual,'processor':loaded.get('processor'),
         'context_length':loaded.get('context_length')}
