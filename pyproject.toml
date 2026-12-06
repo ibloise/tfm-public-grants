@@ -15,6 +15,7 @@ public-grants = "public_grants.cli:main"
 test = ["pytest>=8"]
 documents = ["docling>=2,<3"]
 embeddings = ["sentence-transformers>=3,<6"]
+review = ["streamlit>=1.40,<2"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

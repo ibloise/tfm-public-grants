@@ -1,5 +1,7 @@
 import itertools
 import json
+import csv
+import shutil
 from pathlib import Path
 
 import scripts.exp_005_lite as exp5
@@ -16,6 +18,7 @@ EVIDENCE_ID = BUNDLE.data['evidence'][0]['evidence_id']
 
 
 def test_call_context_reaches_effective_generation_request_without_extractor_or_reference(monkeypatch, tmp_path):
+    monkeypatch.setattr(exp5, 'verify_frozen_assignment', lambda *args: [])
     sent = {}
     context = {'source': 'sedia', 'identifier': 'TOPIC-1', 'topic_id': 'TOPIC-1',
         'parent_call_id': 'CALL-1', 'title': 'Target title', 'programme': 'Programme',
@@ -123,6 +126,7 @@ def test_strict_duplicate_preserves_provenance_from_each_extractor():
 
 
 def test_invalid_provider_response_is_persisted_and_completed_attempt_is_not_repeated(monkeypatch, tmp_path):
+    monkeypatch.setattr(exp5, 'verify_frozen_assignment', lambda *args: [])
     class InvalidProvider:
         calls = 0
         def generate(self, request):
@@ -142,7 +146,7 @@ def test_invalid_provider_response_is_persisted_and_completed_attempt_is_not_rep
     assert exp5._run_one(candidate, 'qwen', provider, {'processor': '100% GPU'}) == 'invalid_response'
     saved = json.loads((tmp_path / 'runs/qwen/candidate-2/attempt-001.json').read_text())
     assert saved['raw_response'] == 'not-json'
-    assert exp5._run_one(candidate, 'qwen', provider, {'processor': '100% GPU'}) == 'preserved'
+    assert exp5._run_one(candidate, 'qwen', provider, {'processor': '100% GPU'}) == 'invalid_response'
     assert provider.calls == 1
 
 
@@ -156,13 +160,14 @@ def test_structurally_excluded_candidate_is_logged_without_provider_call(monkeyp
     class NeverCall:
         def generate(self, request): raise AssertionError('No debe invocarse el proveedor.')
     monkeypatch.setattr(exp5, 'OUT', tmp_path)
-    assert exp5._run_one(candidate, 'qwen', NeverCall(), None) == 'excluded'
+    assert exp5._run_one(candidate, 'qwen', NeverCall(), None) == 'excluded_structural'
     saved = json.loads((tmp_path / 'runs/qwen/candidate-3/attempt-001.json').read_text())
     assert saved['inference_invoked'] is False
     assert saved['deterministic_decision']['issues'] == ['invalid_evidence_ids']
 
 
 def test_provider_operational_error_is_persisted_without_semantic_status(monkeypatch, tmp_path):
+    monkeypatch.setattr(exp5, 'verify_frozen_assignment', lambda *args: [])
     case = {'sample_id': 'case-4', 'call_id': 'TOPIC-1', 'field_id': 'expected_grants',
         'call_context': {'source': 'sedia', 'identifier': 'TOPIC-1'},
         'bundle_path': 'reports/rag-005-close/examples/sedia-exceptions.json',
@@ -182,6 +187,7 @@ def test_provider_operational_error_is_persisted_without_semantic_status(monkeyp
 
 
 def test_completed_verification_is_reused_on_resume(monkeypatch, tmp_path):
+    monkeypatch.setattr(exp5, 'verify_frozen_assignment', lambda *args: [])
     case = {'sample_id': 'case-5', 'call_id': 'TOPIC-1', 'field_id': 'expected_grants',
         'call_context': {'source': 'sedia', 'identifier': 'TOPIC-1'},
         'bundle_path': 'reports/rag-005-close/examples/sedia-exceptions.json',
@@ -217,3 +223,88 @@ def test_offline_report_handles_prepared_manifest_without_inference(monkeypatch,
     assert (tmp_path / 'REPORT.md').is_file()
     report = (tmp_path / 'REPORT.md').read_text()
     assert 'no se calculan sensibilidad' in report
+
+
+def test_report_and_export_handle_null_validation_and_mixed_attempt_states_offline(monkeypatch, tmp_path):
+    monkeypatch.setattr(exp5, 'OUT', ROOT / 'reports/exp-005-lite')
+    manifest = exp5.load_manifest(original=True)
+    original_bytes = (ROOT / 'reports/exp-005-lite/manifest.json').read_bytes()
+    monkeypatch.setattr(exp5, 'OUT', tmp_path)
+    exp5.write_json(tmp_path / 'manifest.json', manifest)
+    eligible = next(c for c in manifest['candidates'] if c.get('verifiers'))
+    verifier = eligible['verifiers'][0]
+    states = [
+        {'status': 'completed', 'inference_invoked': True, 'validation': None,
+         'global_status': 'supported', 'judgment': {'grounding':'supported','concept':'supported','applicability':'supported'}},
+        {'status': 'truncated', 'inference_invoked': True, 'validation': None},
+        {'status': 'context_incident', 'inference_invoked': False, 'validation': None},
+        {'status': 'technical_error', 'inference_invoked': True, 'validation': None},
+        {'status': 'started', 'inference_invoked': True, 'validation': None},
+    ]
+    # Distinct candidate directories ensure every operational state survives reporting.
+    selected = [c for c in manifest['candidates'] if verifier in c.get('verifiers', [])][:len(states)]
+    for candidate, state in zip(selected, states):
+        folder = tmp_path / 'runs' / verifier / candidate['candidate_id']
+        folder.mkdir(parents=True)
+        exp5.write_json(folder / 'attempt-001.json', {'candidate_id':candidate['candidate_id'],
+            'verifier':verifier, 'attempt':1, 'sample_id':candidate['case']['sample_id'],
+            'call_id':candidate['case']['call_id'], 'field_id':candidate['case']['field_id'],
+            'input_tokens':17 if state['inference_invoked'] else None,
+            'output_tokens':5 if state['inference_invoked'] else None,
+            'latency_ms':12 if state['inference_invoked'] else None, **state})
+    exp5.report()
+    with (tmp_path / 'paired_comparison.csv').open(encoding='utf-8') as stream:
+        rows = list(csv.DictReader(stream))
+    assert any(row.get('status') == 'completed' for row in rows)
+    assert (tmp_path / 'metrics.csv').is_file()
+    exp5.export_diagnostics()
+    archive_path = tmp_path / 'EXP-005-LITE-diagnostics.zip'
+    assert archive_path.is_file()
+    assert (ROOT / 'reports/exp-005-lite/manifest.json').read_bytes() == original_bytes
+
+
+def test_frozen_bundle_and_source_integrity_blocks_provider_invocation(monkeypatch, tmp_path):
+    source_manifest = exp5.load_manifest(original=True)
+    source_case = source_manifest['cases'][0]
+    source_bundle_path = ROOT / source_case['bundle_path']
+    original_bundle = EvidenceBundle.load(source_bundle_path)
+    context = source_case['call_context']
+    bundle_path = tmp_path / 'bundle.json'
+    shutil.copyfile(source_bundle_path, bundle_path)
+    monkeypatch.setattr(exp5, 'ROOT', tmp_path)
+    bundle = EvidenceBundle.load(bundle_path)
+    evidence_id = bundle.data['evidence'][0]['evidence_id']
+    context = dict(context)
+    cid = str(context['identifier'])
+    source_path = tmp_path / 'source.json'
+    raw_candidate = {'value': '1', 'evidence_ids': [evidence_id]}
+    source_candidate = {'candidate_index':0, 'raw_candidate':raw_candidate, 'value_text':'1',
+        'normalization':{'normalized_value':None}, 'evidence_ids':[evidence_id]}
+    artifact = {'sample_id':'s1','call_id':cid,'field_id':'expected_grants','model_key':'qwen',
+        'candidate_validation':{'candidates':[source_candidate]}}
+    exp5.write_json(source_path, artifact)
+    fp = bundle.data['identity']['content_fingerprint']
+    candidate_id = fingerprint(exp5._candidate_identity('s1','expected_grants','1',None,fp,[evidence_id]))
+    source_hash = exp5.sha256_file(source_path)
+    occurrence_id = 'occ-1'
+    item = {'candidate_id':candidate_id,'candidate_fingerprint':candidate_id,'value_original':'1',
+        'normalized_value':None,'bundle_fingerprint':fp,'evidence_ids':[evidence_id],
+        'normalization_status':'not_normalizable',
+        'structural_validation':{'structurally_valid':True},
+        'case':{'sample_id':'s1','call_id':cid,'field_id':'expected_grants','call_context':context,
+            'bundle_path':'bundle.json','bundle_hash':exp5.sha256_file(bundle_path)},
+        'assignments':[{'extractor':'qwen','verifier':'ministral','occurrence_ids':[occurrence_id]}],
+        'occurrences':[{'occurrence_id':occurrence_id,'extractor':'qwen','source_artifact':'source.json',
+            'source_artifact_sha256':source_hash,'candidate_index':0,'raw_candidate':raw_candidate,
+            'structural_validation':{'structurally_valid':True}}]}
+    monkeypatch.setattr(exp5, 'structural_decision', lambda *args, **kwargs: {'structurally_valid':True})
+    assert exp5.verify_frozen_assignment(item, 'ministral', 'qwen') == []
+    source_path.write_text(source_path.read_text() + ' ', encoding='utf-8')
+    issues = exp5.verify_frozen_assignment(item, 'ministral', 'qwen')
+    assert any(issue['code']=='source_artifact_sha256_mismatch' for issue in issues)
+    class NeverCall:
+        def generate(self, request): raise AssertionError('La integridad fallida debe impedir inferencia.')
+    monkeypatch.setattr(exp5, 'OUT', tmp_path / 'out')
+    assert exp5._run_one(item, 'ministral', NeverCall(), {'processor':'100% GPU'}, extractor='qwen') == 'integrity_incident'
+    stored = json.loads((tmp_path / 'out/runs/ministral' / candidate_id / 'attempt-001.json').read_text())
+    assert stored['inference_invoked'] is False
