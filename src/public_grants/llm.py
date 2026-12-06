@@ -357,6 +357,10 @@ class CodexCLIProvider:
             change = adaptation['change']
 
             def restore(parent, index):
+                # Un subárbol nulo se conserva tal cual; la validación posterior
+                # contra el esquema original decide si el null era admisible.
+                if parent is None:
+                    return None
                 if index == len(parts):
                     if change == 'flexible_json_to_text':
                         if not isinstance(parent,dict) or set(parent)!={'$json'} or not isinstance(parent.get('$json'),str):

@@ -27,6 +27,7 @@ from public_grants.experiment_results import resolve_experiment_result
 from public_grants.call_context import CallContext, call_context_from_bundle
 
 OUT = ROOT / 'reports/exp-002-lite'
+EXPERIMENT_ID = 'EXP-002-LITE'
 SOURCE = ROOT / 'reports/exp-001-lite'
 SAMPLE = SOURCE / 'sample.jsonl'
 MODELS = {'qwen': 'qwen3.5:9b', 'ministral': 'ministral-3:8b'}
@@ -42,11 +43,11 @@ ABSTENTION_STATES = {'ambiguous', 'conflicting', 'insufficient_evidence', 'not_f
 @contextmanager
 def writer_lock():
     OUT.mkdir(parents=True, exist_ok=True)
-    with (OUT / '.exp002-writer.lock').open('a+') as stream:
+    with (OUT / f'.{EXPERIMENT_ID.lower()}-writer.lock').open('a+') as stream:
         try:
             fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
-            raise RuntimeError('Ya hay otro escritor de EXP-002-LITE activo.') from exc
+            raise RuntimeError(f'Ya hay otro escritor de {EXPERIMENT_ID} activo.') from exc
         try:
             yield
         finally:
@@ -390,7 +391,7 @@ def run_case(row, model_key, variant, *, retry_errors=False):
     target_dir.mkdir(parents=True, exist_ok=True)
     generation_config=({'reasoning_effort':'medium'} if provider_name=='codex-cli' else {
         'max_tokens':MAX_TOKENS,'context_window':CONTEXT,'temperature':0,'seed':42,'think':False})
-    fingerprint = digest({'experiment': 'EXP-002-LITE', 'sample': row['sample_id'],
+    fingerprint = digest({'experiment': EXPERIMENT_ID, 'sample': row['sample_id'],
         'model': model,'provider':provider_name, 'variant': variant, 'bundle': row['bundle_fingerprint'],
         'sample_seed':SEED,'generation_config':generation_config,
         'contract': 'original-v3' if variant == 'V1' else CONTRACT_VERSION,
@@ -442,7 +443,7 @@ def run_case(row, model_key, variant, *, retry_errors=False):
     if provider_name=='codex-cli':
         preflight.update({'context_gate_applicable':False,'reasoning_effort':'medium',
             'no_local_context_or_generation_budget_applied':True})
-    base = {'schema_version': 'exp-002-lite-case-v1', 'experiment_id': 'EXP-002-LITE',
+    base = {'schema_version': f'{EXPERIMENT_ID.lower()}-case-v1', 'experiment_id': EXPERIMENT_ID,
         'variant': variant, 'model_key': model_key, 'model': model,
         'sample_id': row['sample_id'], 'call_id': row['call_id'], 'field_id': row['field_id'],
         'bundle_fingerprint': row['bundle_fingerprint'], 'execution_fingerprint': fingerprint,
@@ -748,7 +749,7 @@ def main(argv=None):
         if args.model!='luna' and pending:
             identity=_ensure_local_model_loaded(ALL_MODELS[args.model])
             print(f"GPU confirmada: {identity['model']}; {identity['processor']}; contexto={identity['context_length']}; digest={identity['digest']}")
-        if not pending:print(f'EXP-002-LITE | {args.variant.upper()} | {args.model}: no hay casos pendientes.')
+        if not pending:print(f'{EXPERIMENT_ID} | {args.variant.upper()} | {args.model}: no hay casos pendientes.')
         consecutive_errors=0; operational_errors=0; partial=False
         for index,row in enumerate(pending,1):
             try:
@@ -759,7 +760,7 @@ def main(argv=None):
             except Exception as exc:
                 state='error_definitive';operational_errors+=1;consecutive_errors+=1
                 print(f"Caso {row['sample_id']} suspendido: {type(exc).__name__}: {exc}",file=sys.stderr)
-            print(f"EXP-002-LITE | {args.variant.upper()} | {args.model} | {index}/{len(pending)} | "
+            print(f"{EXPERIMENT_ID} | {args.variant.upper()} | {args.model} | {index}/{len(pending)} | "
                   f"{row['call_id']} | {row['field_id']} | {state}",flush=True)
             if state in {'failed','context_incident','error_definitive','retry_limit'}:
                 operational_errors+=state in {'failed','error_definitive'}

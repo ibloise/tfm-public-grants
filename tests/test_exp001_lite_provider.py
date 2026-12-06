@@ -73,6 +73,27 @@ def test_codex_schema_transport_round_trip_preserves_dynamic_objects():
         'checks': {'value': 'supported'}, 'error': {'code': 'E1'}, 'kind': 'fixture'}
 
 
+def test_codex_transport_restoration_preserves_null_object_and_list_subtrees():
+    adaptations = [
+        {'path': '$.payload.inner.value', 'change': 'flexible_json_to_text'},
+        {'path': '$.items.*.payload.value', 'change': 'flexible_json_to_text'},
+    ]
+    response = json.dumps({'payload': None, 'items': None})
+    restored = json.loads(CodexCLIProvider._restore_transport_response(response, adaptations))
+    assert restored == {'payload': None, 'items': None}
+
+
+def test_codex_transport_restoration_still_rejects_non_null_invalid_structures():
+    adaptation = [{'path': '$.items.*.payload.value', 'change': 'flexible_json_to_text'}]
+    for response in (json.dumps({'items': 'not-a-list'}), json.dumps({'items': [{}]})):
+        try:
+            CodexCLIProvider._restore_transport_response(response, adaptation)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('La estructura inválida no debe restaurarse silenciosamente.')
+
+
 def test_codex_schema_transport_handles_catalog_flexible_nodes_and_all_fields():
     bundle = EvidenceBundle.load(Path(__file__).parents[1] /
         'reports/rag-005-close/examples/sedia-exceptions.json')
