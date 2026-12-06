@@ -12,6 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
+from public_grants.call_context import call_context_from_bundle, resolve_call_context
 from public_grants.extraction import ExtractionTask, build_prompt, load_field_catalog, run_from_evidence
 from public_grants.experiment_results import resolve_experiment_result
 from public_grants.llm import CodexCLIProvider, OllamaProvider
@@ -77,7 +78,9 @@ def materialize_retrieval(row, args, catalog, retrievers):
         if prior.get('status') == 'completed':
             return 'skipped'
     scope = RetrievalScope(calls=(('sedia', row['call_id']),))
-    query = RetrievalQuery(' '.join(catalog[row['field_id']].queries), scope, top_k=30)
+    call_context=resolve_call_context(args.corpus,'sedia',row['call_id'],title=row.get('title'))
+    query = RetrievalQuery(' '.join(catalog[row['field_id']].queries), scope, top_k=30,
+        call_context=call_context)
     rankings = {}
     for name in ('bm25', 'e5', 'rrf'):
         started = time.perf_counter()
@@ -151,9 +154,11 @@ def materialize_oracle(row, args):
         else:
             scope=RetrievalScope(calls=(('sedia',row['call_id']),))
             query=' '.join(load_field_catalog()[row['field_id']].queries)
+            call_context=resolve_call_context(args.corpus,'sedia',row['call_id'])
             retrieval=RetrievalResult(query,query,scope,'reference-evidence-map',
                 {'mapping_sha256':sha256_file(args.output/'evidence_mapping.jsonl'),
-                 'independent_of_retriever_rankings':True,'approximate_partial_matches_included':True},
+                 'independent_of_retriever_rankings':True,'approximate_partial_matches_included':True,
+                 'call_context':call_context.to_dict()},
                 tuple(hits),0.0)
             snapshots=tuple(sorted({x['capture_id'] for x in occurrences_all if x.get('capture_id')}))
             bundle=EvidenceSelector().select(retrieval,purpose='approximate_reference_context',snapshots=snapshots)
@@ -260,8 +265,10 @@ def extract_row(row, args, model_key, context='rag'):
         return 'not_evaluable'
     scope = bundle.data['query']['scope']
     source, call_id = (scope.get('calls') or [['sedia', row['call_id']]])[0]
+    call_context=call_context_from_bundle(bundle)
     extraction_config=json.loads(args.config.read_text(encoding='utf-8')).get('extraction', {})
     task = ExtractionTask(source=source, call_id=call_id,
+        call_context=call_context.to_dict() if call_context else None,
         capture_id=(scope.get('capture_ids') or [None])[0], fields=[row['field_id']],
         model=model, strategy='fieldwise', retriever='prebuilt',
         temperature=extraction_config.get('temperature', 0), seed=extraction_config.get('seed', 42),

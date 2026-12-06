@@ -465,7 +465,9 @@ def run_retrieval(args,retriever_names):
             query_text=' '.join(catalog[row['field_id']].queries)
             scope=rl.RetrievalScope(calls=(('sedia',row['call_id']),))
             try:
-                result=retrievers[name].retrieve(rl.RetrievalQuery(query_text,scope,top_k=30))
+                call_context=rl.resolve_call_context(args.corpus,'sedia',row['call_id'],title=row.get('title'))
+                result=retrievers[name].retrieve(rl.RetrievalQuery(query_text,scope,top_k=30,
+                    call_context=call_context))
                 full_hits=[_serialize_hit(h) for h in result.hits]
                 # Los rankings antiguos BM25 se mantienen; los nuevos registran su recuperador propio.
                 record={'schema_version':'lite-retrieval-result-v1','experiment_id':'EXP-001-LITE',

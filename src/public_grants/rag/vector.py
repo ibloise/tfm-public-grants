@@ -625,4 +625,8 @@ class VectorRetriever:
             'timings_ms':{'total':total,'query_embedding':query_ms,
                 'vector_load_and_validate':load_ms,'similarity_and_rank':score_ms}}
         warnings=() if status['synchronized'] else ('Perfil parcial; los candidatos ausentes no pudieron recuperarse.',)
-        return RetrievalResult(query.text,query.text,query.scope,'numpy-cosine',config,hits,total,warnings)
+        result = RetrievalResult(query.text,query.text,query.scope,'numpy-cosine',config,hits,total,warnings)
+        if query.call_context:
+            from .applicability import prioritize_call_scope
+            result = prioritize_call_scope(result, self.rag, query)
+        return result

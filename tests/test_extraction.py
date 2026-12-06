@@ -49,6 +49,19 @@ def test_prompt_separates_instructions_from_untrusted_document_content(bundle):
     assert prompt['messages'][0]['content'] == prompt['system']
 
 
+def test_extraction_prompt_carries_explicit_call_context_as_identity_not_field_evidence(bundle):
+    data=copy.deepcopy(bundle.to_dict())
+    data['query']['call_context']={'source':'sedia','identifier':'TOPIC-A',
+        'topic_id':'TOPIC-A','parent_call_id':'CALL-A','title':'Objetivo','version':'call-context-v1'}
+    stable={key:value for key,value in data.items() if key!='identity'}
+    data['identity']['content_fingerprint']=_sha(_canonical(_without_runtime_fields(stable)))
+    contextual=EvidenceBundle(data)
+    prompt=build_prompt([load_field_catalog()['expected_grants']],contextual,strategy='fieldwise')
+    assert prompt['task']['target_call']['topic_id']=='TOPIC-A'
+    assert 'no son evidencia documental' in prompt['system']
+    assert prompt['version']=='grant-field-extraction-v4-call-context'
+
+
 def test_validator_accepts_resolvable_citation_and_rejects_missing_or_foreign_quote(bundle):
     citation = bundle.data['evidence'][0]['evidence_id']
     validator = ExtractionValidator()

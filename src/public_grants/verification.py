@@ -15,8 +15,10 @@ from pydantic import BaseModel, ConfigDict, Field
 from .extraction import (ExtractionStatus, ExtractionValidator, _normalize_transcription,
                          load_field_catalog, _write_json_atomic)
 from .llm import GenerationRequest, generation_preflight
+from .call_context import call_context_from_bundle
 from .rag.evidence import EvidenceBundle
 from .rag.evidence import TokenEstimator
+from .rag.applicability import classify_applicability
 
 
 def candidate_fingerprint(candidate: dict, *, source_run_id=None, output_index=None,
@@ -156,6 +158,10 @@ class SemanticVerifier:
 
     def verify_candidate(self, field: dict, bundle: EvidenceBundle, *, task: dict | None = None,
                          on_call=None) -> dict:
+        bundle_context=call_context_from_bundle(bundle)
+        target_call=self.target_call or (bundle_context.to_dict() if bundle_context else None)
+        applicability_active=(self.applicability_profile=='applicability-diagnostic-v1' or
+            bool(bundle_context))
         if field.get('status') in {ExtractionStatus.AMBIGUOUS.value,
                                    ExtractionStatus.CONFLICTING.value} and field.get('alternatives'):
             checked_alternatives = []
@@ -193,10 +199,18 @@ class SemanticVerifier:
             return self._error(field, {'type': 'invalid_citation', 'evidence_id': str(exc)})
         field = copy.deepcopy(field)
         status = field.get('status')
+        if bundle_context and status == ExtractionStatus.EXTRACTED.value and evidence:
+            scope_results=[classify_applicability(item,bundle_context) for item in evidence]
+            if all(item['classification']=='other_topic_specific' for item in scope_results):
+                return self._result(field,VerificationStatus.UNSUPPORTED,{
+                    'evidence_ids':ids,'checks':{'applicability':'unsupported',
+                    'evidence_support':'out_of_scope'},
+                    'issues':['Todas las citas están estructuralmente asignadas a otro topic.'],
+                    'explanation':'La cita no es aplicable a la convocatoria objetivo.'})
         # La procedencia completa permanece en el bundle archivado; al juez se le
         # envían solo los datos que necesita para valorar el contenido citado.
         evidence_payload = [{k: item.get(k) for k in ('evidence_id', 'text', 'context_text',
-            'locator')} for item in evidence]
+            'locator','applicability')} for item in evidence]
         if status == ExtractionStatus.NOT_FOUND.value:
             # A bounded citation set can only establish insufficiency of this context.
             if not evidence:
@@ -228,18 +242,18 @@ class SemanticVerifier:
             ' Evalúa la coherencia del estado de extracción, no el respaldo de un valor positivo. '
             'Un estado supported en esta modalidad solo significa que la incertidumbre o inaplicabilidad '
             'está coherentemente expresada para estas evidencias; nunca confirma ausencia global.')
-        if self.applicability_profile == 'applicability-diagnostic-v1':
+        if applicability_active:
             system += (' Verifica además si la afirmación aplica a la convocatoria objetivo, si representa '
                 'el concepto solicitado, si cada condición se conserva y si se confunden ejemplos, otras '
                 'convocatorias o definiciones generales con requisitos reales. No determines aplicabilidad '
                 'usando conocimiento externo; marca indeterminate si la evidencia no la aclara. En checks '
                 'incluye target_call, concept, evidence_support, conditions_preserved y '
                 'example_or_definition_confusion; usa supported/unsupported/unclear con justificación breve.')
-            content['target_call'] = self.target_call
+            content['target_call'] = target_call
         messages = [{'role': 'system', 'content': system},
                     {'role': 'user', 'content': json.dumps(content, ensure_ascii=False)}]
-        prompt = {'version': ('grant-semantic-verification-v3-applicability' if
-                  self.applicability_profile == 'applicability-diagnostic-v1' else
+        prompt = {'version': ('grant-semantic-verification-v4-call-applicability' if
+                  applicability_active else
                   'grant-semantic-verification-v2'), 'messages': messages,
                   'json_schema': schema, 'sha256': hashlib.sha256(json.dumps(
                       {'messages': messages, 'schema': schema}, ensure_ascii=False,
@@ -264,6 +278,7 @@ class SemanticVerifier:
             'gpu_execution', {}).get('context_length')
         result = {'schema_version': ('semantic-verification-applicability-v1' if
                   self.applicability_profile == 'applicability-diagnostic-v1' else
+                  'semantic-verification-call-applicability-v1' if applicability_active else
                   'semantic-verification-v2'), 'field': field.get('field'),
                   'candidate_fingerprint': field.get('candidate_fingerprint'),
                   'verification_type': verification_type, 'preflight': preflight,

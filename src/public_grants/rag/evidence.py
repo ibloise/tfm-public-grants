@@ -124,6 +124,11 @@ class EvidenceRenderer:
             parts.append(f"Tipo: {item.get('block_type') or 'desconocido'}")
             if item.get('context_text'):
                 parts.extend(['Contexto:', item['context_text']])
+            applicability=item.get('applicability') or {}
+            if applicability:
+                parts.append('Ámbito de convocatoria: ' + str(applicability.get('classification','unknown')))
+                if applicability.get('basis'):
+                    parts.append('Fundamento del ámbito: ' + '; '.join(applicability['basis']))
             parts.extend(['Evidencia:', item['text']])
             rendered.append('\n'.join(parts))
         return '\n\n'.join(rendered)
@@ -155,6 +160,12 @@ class EvidenceSelector:
         warnings = list(getattr(retrieval_result, 'warnings', ()))
         candidates = list(retrieval_result.hits)
         for hit in candidates:
+            applicability = (hit.retrieval_details or {}).get('call_applicability')
+            if applicability and applicability.get('classification') == 'other_topic_specific':
+                decisions.append({'chunk_id':hit.chunk_id,'decision':'excluded_other_topic',
+                    'applicability':applicability,
+                    'reason':'Fragmento estructuralmente asignado a otro topic; no se usa como evidencia directa.'})
+                continue
             if hit.chunk_id in by_chunk:
                 decisions.append({'chunk_id': hit.chunk_id, 'decision': 'duplicate_chunk',
                                   'reason': 'El chunk ya está representado en el bundle'})
@@ -193,6 +204,8 @@ class EvidenceSelector:
                                   'reason': 'No se pudo conservar una procedencia resoluble'})
                 continue
             item = self._item(hit, len(selected) + 1, text_fingerprint)
+            if applicability:
+                item['applicability'] = applicability
             proposed = selected + [item]
             rendered = self.renderer.render_items(proposed)
             cost = self.estimator.count(rendered)
@@ -203,12 +216,23 @@ class EvidenceSelector:
                                   'reason': 'Evidencia completa y etiquetas exceden el presupuesto'})
                 continue
             item['estimated_context_tokens'] = cost - self.estimator.count(self.renderer.render_items(selected))
-            item['selection_reason'] = 'Siguiente candidato elegible por ranking dentro del presupuesto'
+            item['selection_reason'] = ('Prioridad por ámbito de convocatoria y ranking dentro del presupuesto'
+                if applicability else 'Siguiente candidato elegible por ranking dentro del presupuesto')
             selected.append(item)
             document_counts[hit.document_id] = document_counts.get(hit.document_id, 0) + 1
             by_text[text_fingerprint] = len(selected) - 1
             decisions.append({'chunk_id': hit.chunk_id, 'decision': 'selected',
                               'evidence_id': item['evidence_id'], 'estimated_tokens': cost})
+        # Cada candidato debe conservar el diagnóstico de ámbito, aunque el
+        # selector lo haya descartado por duplicación, presupuesto u otro límite.
+        applicability_by_chunk = {
+            hit.chunk_id: (hit.retrieval_details or {}).get('call_applicability')
+            for hit in candidates
+        }
+        for decision in decisions:
+            applicability = applicability_by_chunk.get(decision.get('chunk_id'))
+            if applicability:
+                decision.setdefault('applicability', applicability)
         prior_tokens = 0
         for position, item in enumerate(selected, 1):
             current_tokens = self.estimator.count(self.renderer.render_items(selected[:position]))
@@ -225,7 +249,8 @@ class EvidenceSelector:
         content = {
             'schema_version': EvidenceBundle.SCHEMA_VERSION,
             'query': {'text': retrieval_result.original_query, 'scope': asdict(retrieval_result.scope),
-                      'purpose': purpose},
+                      'purpose': purpose,
+                      'call_context':retrieval_result.configuration.get('call_context')},
             'origin': {'catalog_generation': (catalog_generation if catalog_generation is not None
                            else retrieval_result.configuration.get('catalog_generation', 'unknown')),
                        'chunk_generation': (chunk_generation if chunk_generation is not None else
@@ -239,6 +264,7 @@ class EvidenceSelector:
                           'configuration': retrieval_result.configuration,
                           'candidate_count': len(candidates), 'warnings': warnings},
             'selection': {'strategy': self.config.strategy, 'configuration': asdict(self.config),
+                          'call_applicability_version':retrieval_result.configuration.get('applicability_version'),
                           'token_estimator': self.estimator.version,
                           'token_budget': self.config.token_budget,
                           'estimated_tokens': context_tokens, 'selected_count': len(selected),

@@ -10,6 +10,7 @@ from .services import AcquisitionService
 from .corpus import CorpusIndex
 from .processing import DocumentProcessingService
 from .sedia_reconciliation import reconcile_sedia
+from .call_context import resolve_call_context, call_context_from_bundle
 from .rag import (ChunkingConfig, LexicalConfig, LexicalIndex, LexicalRetriever, RAGChunkService,
                   RAGIndex, RetrievalQuery, RetrievalScope, build_catalog,
                   EmbeddingBuildService, EmbeddingStore, SentenceTransformerProvider,
@@ -285,9 +286,11 @@ def main(argv=None):
                 source, call_id = call[0], call[1]
                 capture_id = (scope.get('capture_ids') or [None])[0]
                 shared_bundle_fingerprint = bundles[0].data['identity']['content_fingerprint']
+                call_context=call_context_from_bundle(bundles[0])
                 bundle_assignments = {}
             else:
                 source, call_id, capture_id = args.source, args.id, args.capture_id
+                call_context=resolve_call_context(args.directory,source,call_id)
                 query_map = {name: catalog[name].queries for name in requested}
                 bundles = []
                 if args.retriever != 'lexical' and not args.profile:
@@ -300,7 +303,7 @@ def main(argv=None):
                 shared_bundle_fingerprint = None
                 for names in retrieval_groups:
                     query_text = ' '.join(dict.fromkeys(q for name in names for q in catalog[name].queries))
-                    query = RetrievalQuery(query_text, scope, top_k=30)
+                    query = RetrievalQuery(query_text, scope, top_k=30,call_context=call_context)
                     if args.retriever == 'lexical':
                         retriever = LexicalRetriever(args.directory)
                     else:
@@ -339,6 +342,7 @@ def main(argv=None):
                         if torch.cuda.is_available():
                             torch.cuda.empty_cache()
             task = ExtractionTask(source=source, call_id=call_id, capture_id=capture_id, fields=requested,
+                call_context=call_context.to_dict() if call_context else None,
                 strategy=args.strategy, retriever='prebuilt' if args.extract_command == 'from-evidence' else args.retriever,
                 queries=query_map if args.extract_command == 'run' else {}, model=args.model,
                 temperature=args.temperature, seed=args.seed, max_tokens=args.max_tokens,
@@ -544,8 +548,11 @@ def main(argv=None):
                     block_types=tuple(args.block_types or ()),
                     document_languages=tuple(args.document_languages or ()),
                     variant_languages=tuple(args.variant_languages or ()))
+                call_context=(resolve_call_context(args.directory,*scope.calls[0])
+                    if len(scope.calls)==1 else None)
                 query = RetrievalQuery(args.query, scope, args.top_k, args.raw_match,
-                    args.max_occurrences, False if not args.all_provenance else True)
+                    args.max_occurrences, False if not args.all_provenance else True,
+                    call_context=call_context)
                 if args.retriever in {'vector', 'hybrid'}:
                     if not args.profile:
                         parser.error('--retriever vector requiere --profile')
@@ -598,8 +605,10 @@ def main(argv=None):
                 if args.retriever == 'lexical':
                     retriever=LexicalRetriever(args.directory, config=LexicalConfig(
                         text_weight=args.text_weight, context_weight=args.context_weight))
+                    call_context=(resolve_call_context(args.directory,*scope.calls[0])
+                        if len(scope.calls)==1 else None)
                     query=RetrievalQuery(args.query,scope,args.candidate_top_k,
-                                         max_occurrences_per_hit=10)
+                                         max_occurrences_per_hit=10,call_context=call_context)
                 else:
                     if not args.profile:
                         parser.error(f'--retriever {args.retriever} requiere --profile')
@@ -617,8 +626,10 @@ def main(argv=None):
                     if provider.describe().profile_id != args.profile:
                         parser.error('El modelo/dependencias locales no coinciden con la identidad del perfil')
                     vector=VectorRetriever(args.directory,args.profile,provider)
+                    call_context=(resolve_call_context(args.directory,*scope.calls[0])
+                        if len(scope.calls)==1 else None)
                     query=RetrievalQuery(args.query,scope,args.candidate_top_k,
-                                         max_occurrences_per_hit=100)
+                                         max_occurrences_per_hit=100,call_context=call_context)
                     if args.retriever == 'hybrid':
                         lexical=LexicalRetriever(args.directory,config=LexicalConfig(
                             text_weight=args.text_weight,context_weight=args.context_weight))

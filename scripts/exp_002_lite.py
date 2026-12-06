@@ -24,6 +24,7 @@ from public_grants.llm import (CodexCLIProvider, GenerationRequest, GenerationRe
     OllamaProvider, generation_preflight)
 from public_grants.rag.evidence import EvidenceBundle
 from public_grants.experiment_results import resolve_experiment_result
+from public_grants.call_context import CallContext, call_context_from_bundle
 
 OUT = ROOT / 'reports/exp-002-lite'
 SOURCE = ROOT / 'reports/exp-001-lite'
@@ -209,7 +210,13 @@ def load_manifest():
 
 
 def _output_metrics(record):
-    provider = record.get('provider_result') or record.get('provider') or {}
+    # Historical rows may store a provider name in `provider`, while the
+    # inference payload lives in `provider_result`. V0 projections can also
+    # place that payload directly in `provider`.
+    provider_result = record.get('provider_result')
+    provider_metadata = record.get('provider')
+    provider = (provider_result if isinstance(provider_result, dict) else
+        provider_metadata if isinstance(provider_metadata, dict) else {})
     validation = record.get('validation') or {}
     compact = record.get('compact_schema_validation') or {}
     domain = record.get('domain_validation') or validation
@@ -223,30 +230,32 @@ def _output_metrics(record):
     field = compact_field if record.get('variant') == 'V2' else domain_field
     state = field.get('status') or field.get('state')
     raw_response = record.get('raw_response') or provider.get('response') or ''
-    response_generated = bool(raw_response or record.get('transport_response') or provider.get('transport_response'))
+    transport_response = record.get('transport_response') or provider.get('transport_response')
+    response_generated = bool(raw_response or transport_response)
     parsed_ok = bool(domain_fields or isinstance(compact_parsed, dict) and compact_parsed)
     state_set=ABSTENTION_STATES|{'extracted','error'}
     if state not in state_set:state='error' if response_generated else None
+    repr_codes={'invalid_typed_value','invalid_field_value','invalid_alternative_value',
+        'invalid_alternative_shape','invalid_alternative_scope','invalid_alternative_conditions'}
+    consistency_codes={'status_value_mismatch','alternatives_incompatible_with_status',
+        'uncertainty_main_value_forbidden','two_founded_alternatives_required',
+        'positive_requires_value_quote_and_citations'}
+    citation_codes={'invalid_citation','invalid_alternative_citation','quote_not_in_cited_evidence',
+        'not_stated_requires_explicit_quote','literal_quote_required',
+        'extracted_requires_value_original_and_evidence'}
     if not response_generated:
         parse_status = schema_status = representation_status = citation_status = domain_status = 'not_evaluable'
+        consistency_status='not_evaluable'
     else:
         parse_status = 'valid' if parsed_ok else 'invalid'
         compact_layers=compact.get('layers') or {}
         schema_errors = compact.get('errors') if record.get('variant') == 'V2' else validation.get('errors')
         if record.get('variant')=='V2':schema_status=compact_layers.get('schema','invalid' if schema_errors else 'not_evaluable')
         else:schema_status='valid' if parsed_ok else 'invalid'
-        repr_codes={'invalid_typed_value','invalid_field_value','invalid_alternative_value',
-            'invalid_alternative_shape','invalid_alternative_scope','invalid_alternative_conditions'}
         representation_status='invalid' if any(e.get('code') in repr_codes for e in all_errors) else (
             'valid' if parsed_ok else 'not_evaluable')
-        consistency_codes={'status_value_mismatch','alternatives_incompatible_with_status',
-            'uncertainty_main_value_forbidden','two_founded_alternatives_required',
-            'positive_requires_value_quote_and_citations'}
         consistency_status='invalid' if any(e.get('code') in consistency_codes for e in all_errors) else (
             'valid' if parsed_ok else 'not_evaluable')
-        citation_codes={'invalid_citation','invalid_alternative_citation','quote_not_in_cited_evidence',
-            'not_stated_requires_explicit_quote','literal_quote_required',
-            'extracted_requires_value_original_and_evidence'}
         citation_status='invalid' if any(e.get('code') in citation_codes for e in all_errors) else (
             'valid' if parsed_ok else 'not_evaluable')
         domain_status='valid' if domain.get('valid') is True else (
@@ -313,8 +322,18 @@ def _baseline_metrics(row, model):
 
 
 def _variant_prompt(row, bundle, variant):
+    context=call_context_from_bundle(bundle)
+    if context is None:
+        calls=(bundle.data.get('query',{}).get('scope') or {}).get('calls') or []
+        source=str(calls[0][0]) if calls else 'unknown'
+        context=CallContext(source,str(row['call_id']),
+            topic_id=str(row['call_id']) if source=='sedia' else None,title=row['call_title'])
+    elif not context.title:
+        context=CallContext(context.source,context.identifier,context.topic_id,
+            context.parent_call_id,row['call_title'],context.programme,context.alternate_ids)
     if variant == 'V1':
-        return build_prompt([load_field_catalog()[row['field_id']]], bundle, strategy='fieldwise')
+        return build_prompt([load_field_catalog()[row['field_id']]], bundle,
+            strategy='fieldwise',call_context=context.to_dict())
     return build_compact_prompt(row['field_id'], bundle, call_id=row['call_id'], call_title=row['call_title'])
 
 
@@ -531,6 +550,10 @@ def _result_record(row, model, variant):
             'abstention':None,'positive_coverage':None}
     item=resolution.record
     metrics=_output_metrics({**item,'variant':variant.upper(),'field_id':row['field_id']})
+    provider_result=item.get('provider_result')
+    provider_result=provider_result if isinstance(provider_result,dict) else {}
+    provider_error=provider_result.get('error')
+    provider_error=provider_error if isinstance(provider_error,dict) else {}
     status=('completed' if item.get('status')=='completed' else
         'completed_with_issues' if resolution.has_response else item.get('status','unknown'))
     metrics.update({'sample_id':row['sample_id'],'call_id':row['call_id'],'field_id':row['field_id'],
@@ -539,7 +562,7 @@ def _result_record(row, model, variant):
         'configuration_fingerprint':item.get('configuration_fingerprint'),
         'bundle_fingerprint':item.get('bundle_fingerprint'),
         'artifact':str(Path(resolution.artifact).relative_to(ROOT)) if resolution.artifact else None,
-        'provider_error':(item.get('provider_result') or {}).get('error',{}).get('type'),
+        'provider_error':provider_error.get('type'),
         'incidence_code':(item.get('incidence') or {}).get('code')})
     return metrics
 

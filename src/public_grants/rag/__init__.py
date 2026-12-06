@@ -16,6 +16,9 @@ from .hybrid import HybridConfig, HybridRetriever, reciprocal_rank_fusion
 from .evidence import (EvidenceBundle, EvidenceRenderer, EvidenceSelectionConfig,
                        EvidenceSelector, TokenEstimator)
 from .evaluation import annotation_covers_hit, evaluate_retrieval
+from .applicability import (APPLICABILITY_VERSION, classify_applicability,
+                            prioritize_call_scope)
+from ..call_context import CallContext, call_context_from_bundle, resolve_call_context
 
 __all__ = [
     'Chunk', 'ChunkOccurrence', 'ChunkingConfig', 'CorpusCatalogBuilder', 'DocumentBlock', 'DocumentRelation',
@@ -30,4 +33,6 @@ __all__ = [
     'build_match_query', 'HybridConfig', 'HybridRetriever', 'reciprocal_rank_fusion',
     'EvidenceBundle', 'EvidenceRenderer', 'EvidenceSelectionConfig', 'EvidenceSelector',
     'TokenEstimator', 'annotation_covers_hit', 'evaluate_retrieval',
+    'CallContext', 'call_context_from_bundle', 'resolve_call_context',
+    'APPLICABILITY_VERSION', 'classify_applicability', 'prioritize_call_scope',
 ]

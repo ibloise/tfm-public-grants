@@ -99,7 +99,7 @@ class HybridRetriever:
                     'rrf_contributions': fused[chunk_id]['contributions'],
                     'rrf_score': fused[chunk_id]['score'],
                 }))
-        return RetrievalResult(query.text, query.text, query.scope, 'weighted-rrf-v1',
+        result = RetrievalResult(query.text, query.text, query.scope, 'weighted-rrf-v1',
             {'version': self.config.version, **asdict(self.config),
              'profile_id': self.vector.profile_id,
              'lexical': lexical_result.configuration,
@@ -115,6 +115,10 @@ class HybridRetriever:
                                 - lexical_result.elapsed_ms - vector_result.elapsed_ms)}},
             tuple(output), (time.perf_counter()-started)*1000,
             tuple(lexical_result.warnings + vector_result.warnings))
+        if query.call_context:
+            from .applicability import prioritize_call_scope
+            result = prioritize_call_scope(result, self.rag, query)
+        return result
 
     def _generation(self):
         with self.rag.connect() as db:

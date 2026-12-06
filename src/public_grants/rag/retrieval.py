@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from typing import Any, Protocol
 
+from ..call_context import CallContext
 from .index import RAGIndex
 from .chunking import CHUNKER_VERSION
 
@@ -50,6 +51,7 @@ class RetrievalQuery:
     raw_match: bool = False
     max_occurrences_per_hit: int = 10
     include_all_provenance: bool = False
+    call_context: CallContext | dict[str, Any] | None = None
 
     def __post_init__(self):
         if not isinstance(self.text, str) or not self.text.strip():
@@ -58,6 +60,7 @@ class RetrievalQuery:
             raise ValueError('top_k debe ser mayor que cero')
         if self.max_occurrences_per_hit < 1:
             raise ValueError('max_occurrences_per_hit debe ser mayor que cero')
+        object.__setattr__(self, 'call_context', CallContext.from_mapping(self.call_context))
 
 
 @dataclass(frozen=True)
@@ -441,7 +444,7 @@ class LexicalRetriever:
             raise
         hits = RetrievalServices.build_hits(rows, occurrences, score_order='lower_is_better',
                                             retriever='sqlite-fts5-bm25')
-        return RetrievalResult(query.text, match, scope, 'sqlite-fts5-bm25',
+        result = RetrievalResult(query.text, match, scope, 'sqlite-fts5-bm25',
             {'version': self.lexical.config.version, 'fingerprint': self.lexical.config.fingerprint,
              'tokenizer': self.lexical.config.tokenizer,
              'catalog_generation': status['pipeline']['catalog_generation'],
@@ -451,6 +454,10 @@ class LexicalRetriever:
              'eligible_candidates': eligible_count,
              'statistics_scope': 'índice FTS completo; los filtros limitan candidatos, no estadísticas BM25'},
             hits, (time.perf_counter()-start)*1000)
+        if query.call_context:
+            from .applicability import prioritize_call_scope
+            result = prioritize_call_scope(result, self.index, query)
+        return result
 
     def _occurrences(self, db, rows, scope, query):
         if not rows:

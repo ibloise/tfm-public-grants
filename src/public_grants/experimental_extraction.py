@@ -9,11 +9,12 @@ from typing import Any
 
 from .extraction import (ExtractionStatus, ExtractionValidator, _value_schema,
                          load_field_catalog)
+from .call_context import CallContext, call_context_from_bundle
 from .rag.evidence import EvidenceBundle, EvidenceRenderer
 
 CONTRACT_VERSION = 'grant-field-extraction-compact-v1'
 ADAPTER_VERSION = 'compact-to-domain-v1'
-PROMPT_VERSION = 'grant-field-prompt-applicability-v1'
+PROMPT_VERSION = 'grant-field-prompt-call-context-v2'
 STATUSES = [item.value for item in ExtractionStatus if item != ExtractionStatus.ERROR]
 
 
@@ -46,6 +47,16 @@ def build_compact_prompt(field_id: str, bundle: EvidenceBundle, *, call_id: str,
                          call_title: str) -> dict[str, Any]:
     definition = load_field_catalog()[field_id]
     schema = build_compact_schema(field_id)
+    target_context = call_context_from_bundle(bundle)
+    if target_context is None:
+        calls=(bundle.data.get('query',{}).get('scope') or {}).get('calls') or []
+        source=str(calls[0][0]) if calls else 'unknown'
+        target_context=CallContext(source,str(call_id),
+            topic_id=str(call_id) if source=='sedia' else None,title=call_title)
+    else:
+        target_context=CallContext(target_context.source,target_context.identifier,
+            target_context.topic_id,target_context.parent_call_id,
+            target_context.title or call_title,target_context.programme,target_context.alternate_ids)
     system = (
         'Extrae un único campo de la convocatoria objetivo usando solo el bundle. '
         'Devuelve únicamente el objeto JSON indicado. No incluyas convocatoria, campo, identidad, '
@@ -68,7 +79,8 @@ def build_compact_prompt(field_id: str, bundle: EvidenceBundle, *, call_id: str,
         'no aplicables. Si la aplicabilidad no puede determinarse, expresa incertidumbre.'
     )
     applicability = (
-        f'Convocatoria/topic objetivo: {call_id} — {call_title}. '
+        f'Convocatoria/topic objetivo: {json.dumps(target_context.to_dict(),ensure_ascii=False,sort_keys=True)}. '
+        'La identidad indicada delimita el objetivo y no es evidencia del valor extraído. '
         'Distingue información específica de este objetivo, normativa general aplicable, información '
         'de otras convocatorias, ejemplos/plantillas/simulaciones y definiciones generales sin requisito '
         'específico. No uses ejemplos administrativos de formularios como valores de convocatoria. '
@@ -79,8 +91,7 @@ def build_compact_prompt(field_id: str, bundle: EvidenceBundle, *, call_id: str,
     )
     field_definition = definition.model_dump(mode='json')
     field_definition.pop('id', None)
-    task = {'field_definition': field_definition, 'target': {
-        'call_id': call_id, 'call_title': call_title},
+    task = {'field_definition': field_definition, 'target': target_context.to_dict(),
         'evidence': EvidenceRenderer().render(bundle)}
     messages = [{'role': 'system', 'content': system + '\n' + applicability},
         {'role': 'user', 'content': json.dumps(task, ensure_ascii=False, sort_keys=True)}]

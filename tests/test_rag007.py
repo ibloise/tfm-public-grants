@@ -9,6 +9,7 @@ from public_grants.extraction import ExtractionValidator
 from public_grants.extraction import ListValue
 from public_grants.llm import GenerationResult, SyntheticProvider
 from public_grants.rag.evidence import EvidenceBundle
+from public_grants.rag.evidence import _canonical, _sha, _without_runtime_fields
 from public_grants.verification import (DeterministicVerifier, SemanticVerifier,
                                         candidate_fingerprint, run_semantic_verification)
 
@@ -31,6 +32,26 @@ def test_semantic_verifier_uses_only_declared_evidence_and_excludes_justificatio
     assert result['verification']['verification_status'] == 'supported'
     assert 'justification' not in json.loads(provider.requests[0].messages[1]['content'])['candidate']
     assert provider.requests[0].json_schema['properties']['verification_status']['enum']
+
+
+def test_call_scope_blocks_supported_when_all_citations_belong_to_another_topic(bundle):
+    data=json.loads(json.dumps(bundle.to_dict()))
+    data['query']['call_context']={'source':'sedia','identifier':'HORIZON-HLTH-2027-03-TOOL-08',
+        'topic_id':'HORIZON-HLTH-2027-03-TOOL-08','parent_call_id':'HORIZON-HLTH-2027-03',
+        'title':'Target topic','version':'call-context-v1'}
+    item=data['evidence'][0]
+    item['text']='Expected grants: 6 for HORIZON-HLTH-2026-01-ENVHLTH-04'
+    item['context_text']='HORIZON-HLTH-2026-01-ENVHLTH-04 > Expected grants'
+    stable={key:value for key,value in data.items() if key!='identity'}
+    data['identity']['content_fingerprint']=_sha(_canonical(_without_runtime_fields(stable)))
+    scoped=EvidenceBundle(data)
+    provider=SyntheticProvider({'field':'expected_grants','verification_status':'supported',
+        'evidence_ids':['E001'],'checks':{},'issues':[],'explanation':'Supported.'})
+    result=SemanticVerifier(provider,model='fixture').verify_candidate({
+        'field':'expected_grants','status':'extracted','value':6,'evidence_ids':['E001']},scoped)
+    assert result['verification']['verification_status']=='unsupported'
+    assert provider.requests==[]
+    assert 'otro topic' in result['verification']['issues'][0]
 
 
 def test_semantic_verifier_rejects_citation_outside_input_bundle(bundle):
