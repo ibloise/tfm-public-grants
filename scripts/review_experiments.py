@@ -9,6 +9,7 @@ sys.path.insert(0,str(ROOT/'src'))
 from public_grants.agent001.classification import CallClassificationStore,CallRepository
 from public_grants.agent001.search import CallSearchIndex,CallSearchService,_default_embedder
 from public_grants.agent001.review import HumanReviewStore
+from public_grants.agent002.persistence import EvaluationStore
 
 DIMENSIONS=[('summary','Resumen'),('topics','Temáticas'),('sectors','Sectores'),('activities','Actividades financiadas'),
     ('target_entities','Destinatarios potenciales'),('geographic_scope','Ámbito geográfico'),
@@ -19,6 +20,7 @@ def _args():
     parser=argparse.ArgumentParser(add_help=False)
     parser.add_argument('--corpus',default=os.getenv('PUBLIC_GRANTS_CORPUS',str(ROOT/'corpus_exp001')))
     parser.add_argument('--output',default=os.getenv('AGENT001_OUTPUT',str(ROOT/'reports'/'agent-001')))
+    parser.add_argument('--agent002-output',default=os.getenv('AGENT002_OUTPUT',str(ROOT/'reports'/'agent-002')))
     args,_=parser.parse_known_args();return args
 
 def _display(value):
@@ -72,7 +74,8 @@ def main():
     reviews=HumanReviewStore(args.output)
     st.title('Convocatorias de financiación')
     st.caption('Exploración y evaluación del piloto de caracterización. La información inferida orienta la búsqueda; no determina elegibilidad.')
-    screen=st.sidebar.radio('Sección',['Explorador de convocatorias','Comparación de clasificadores','Evaluación del buscador'],key='agent001_screen')
+    screen=st.sidebar.radio('Sección',['Explorador de convocatorias','Comparación de clasificadores',
+        'Evaluación del buscador','Evaluaciones documentales'],key='agent001_screen')
 
     if screen=='Explorador de convocatorias':
         st.subheader('Explorador de convocatorias')
@@ -173,7 +176,7 @@ def main():
             if row and row['execution_status']=='completed':
                 with column:_rating_form(reviews,call,model,f"compare-{call['source']}-{call['identifier']}")
 
-    else:
+    elif screen=='Evaluación del buscador':
         st.subheader('Evaluación del buscador')
         query=st.text_area('Describe qué tipo de financiación buscas',height=90,
             placeholder='Somos una PYME industrial interesada en eficiencia energética…',key='search_query')
@@ -222,5 +225,71 @@ def main():
                         key=f'search-rating-{source}-{ident}')
                     if st.button('Guardar relevancia',key=f'search-save-{source}-{ident}'):
                         reviews.rate_search(data['query'],source,ident,rating);st.success('Valoración guardada.')
+
+    else:
+        _render_agent002(st,args)
+
+
+def _render_agent002(st,args):
+    st.subheader('Evaluaciones documentales')
+    store=EvaluationStore(args.agent002_output);items=store.list()
+    if not items:st.info('Aún no hay evaluaciones. Ejecútalas desde la CLI con `scripts/agent_002.py evaluate`.');return
+    labels={item['evaluation_id']:(f"{item.get('call',{}).get('title') or item.get('call',{}).get('identifier')} · "
+        f"{item.get('status','desconocido')} · {item.get('objective','')}") for item in items}
+    current=st.session_state.get('agent002_evaluation')
+    ids=[item['evaluation_id'] for item in items]
+    chosen=st.selectbox('Evaluación',ids,index=ids.index(current) if current in ids else 0,
+        format_func=lambda value:labels[value],key='agent002_evaluation')
+    manifest=store.manifest(chosen);result=store.result(chosen)
+    call=manifest.get('call',{})
+    st.markdown(f"### {call.get('title') or call.get('identifier')}")
+    st.caption(f"{call.get('identifier')} · {call.get('source')} · {manifest.get('model')} · {manifest.get('status')}")
+    st.markdown('**Objetivo**');st.write(manifest.get('objective',''))
+    if not result:st.info('La evaluación aún no tiene resultado final; puede reanudarse desde la CLI.');return
+    st.markdown('**Conclusión documental**');st.write(result.get('conclusion') or 'Sin conclusión registrada.')
+    evidences={row.get('evidence_id'):row for row in store.evidences(chosen)}
+    st.markdown('**Requisitos, condiciones y excepciones identificados**')
+    findings=result.get('findings',[])
+    if not findings:st.info('No se han registrado hallazgos.')
+    for finding in findings:
+        title=f"{finding.get('id')} · {finding.get('statement')}"
+        with st.expander(title):
+            st.caption(f"{finding.get('kind','hallazgo')} · {finding.get('obligation','unknown')} · {finding.get('verification_status','unverified')}")
+            for key,label in (('conditions','Condiciones'),('exceptions','Excepciones')):
+                values=finding.get(key,[])
+                if values:st.markdown(f'**{label}:** '+'; '.join(values))
+            citation_ids=[eid for eid in finding.get('evidence_ids',[]) if eid in evidences]
+            if citation_ids:
+                evidence_id=st.selectbox('Consultar evidencia',citation_ids,key=f"agent002-evidence-{chosen}-{finding.get('id')}")
+                evidence=evidences[evidence_id]
+                st.markdown(f"**{evidence_id} · {' / '.join(evidence.get('section_hierarchy') or []) or 'Sección no indicada'}**")
+                page=evidence.get('page_start')
+                if page:st.caption(f"Página {page}"+(f"–{evidence.get('page_end')}" if evidence.get('page_end') not in (None,page) else ''))
+                st.text(evidence.get('text',''))
+                if evidence.get('context_text'):st.caption(evidence['context_text'])
+            else:st.info('El hallazgo no tiene evidencias registradas en esta evaluación.')
+    for key,label in (('pending_questions','Cuestiones pendientes'),('contradictions','Contradicciones'),
+                      ('coverage_limitations','Limitaciones de cobertura')):
+        values=result.get(key,[])
+        if values:
+            st.markdown(f'**{label}**')
+            for value in values:st.markdown(f'- {value}')
+    with st.expander('Cronología de acciones'):
+        actions=store.actions(chosen)
+        rows=[{'Iteración':item.get('iteration'),'Acción':item.get('action'),
+            'Estado':item.get('status'),'Detalle':_action_label(item)} for item in actions]
+        if rows:st.dataframe(rows,use_container_width=True,hide_index=True)
+        else:st.caption('No hay acciones registradas.')
+
+
+def _action_label(item):
+    args=item.get('arguments') or {};result=item.get('result') or {}
+    if item.get('action')=='search_evidence':return args.get('query','')
+    if item.get('action')=='expand_evidence':return args.get('evidence_id','')
+    if item.get('action')=='update_memory':return f"{result.get('finding_count',0)} hallazgos en memoria"
+    if item.get('action')=='read_evidence':return ', '.join(args.get('evidence_ids',[]))
+    error=item.get('error')
+    if isinstance(error,dict):return f"{error.get('type','Error')}: {error.get('message','')}"
+    return error or ''
 
 if __name__=='__main__':main()

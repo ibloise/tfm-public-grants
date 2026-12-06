@@ -35,9 +35,17 @@ def _json(value): return json.dumps(value, ensure_ascii=False, sort_keys=True, s
 class EmbeddingStore:
     SCHEMA_VERSION = 2
 
-    def __init__(self, directory, *, path=None):
+    def __init__(self, directory, *, path=None, read_only=False):
         root = Path(directory).resolve()
         self.path = Path(path) if path is not None else root / 'rag' / 'embeddings.sqlite3'
+        self.read_only = read_only
+        if read_only:
+            if not self.path.is_file(): raise FileNotFoundError(self.path)
+            with self.connect() as db:
+                db.execute('PRAGMA query_only=ON')
+                if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='embedding_profiles'").fetchone():
+                    raise RuntimeError(f'No existe el esquema de embeddings en {self.path}')
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.execute('''CREATE TABLE IF NOT EXISTS embedding_profiles(
@@ -79,9 +87,10 @@ class EmbeddingStore:
 
     @contextmanager
     def connect(self):
-        db = sqlite3.connect(self.path)
+        db = sqlite3.connect(f'{self.path.resolve().as_uri()}?mode=ro', uri=True) if self.read_only else sqlite3.connect(self.path)
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
+        if self.read_only: db.execute('PRAGMA query_only=ON')
         try:
             yield db; db.commit()
         except Exception:
@@ -512,10 +521,10 @@ def _decode_vector(blob, dimensions, dtype='float32'):
 
 class VectorRetriever:
     def __init__(self, directory, profile_id: str, provider: EmbeddingProvider, *,
-                 index_path=None, store=None, allow_partial=False):
+                 index_path=None, store=None, allow_partial=False, read_only=False):
         self.root=Path(directory).resolve()
-        self.rag=RAGIndex(directory,path=index_path)
-        self.store=store or EmbeddingStore(directory)
+        self.rag=RAGIndex(directory,path=index_path,read_only=read_only)
+        self.store=store or EmbeddingStore(directory,read_only=read_only)
         self.profile_id=profile_id
         self.provider=provider
         self.allow_partial=allow_partial
