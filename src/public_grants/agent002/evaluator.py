@@ -10,7 +10,8 @@ SYSTEM_PROMPT=(
     'Eres un evaluador documental de una única convocatoria. Investiga el objetivo usando solo las herramientas disponibles y '
     'la documentación devuelta por ellas. No uses conocimiento externo ni concluyas que una condición no existe porque no haya '
     'aparecido en una búsqueda. Identifica requisitos, condiciones, excepciones y dudas con citas evidence_ids. Los hallazgos '
-    'registrados siguen sin verificar. No emitas un veredicto definitivo de elegibilidad. En cada turno devuelve exactamente una '
+    'registrados siguen sin verificar. Al finalizar, identifica los IDs de hallazgos sustentadores (F001, etc.); una conclusión '
+    'sin referencias válidas no se tratará como respaldada. No emitas un veredicto definitivo de elegibilidad. En cada turno devuelve exactamente una '
     'acción JSON con action y arguments; no añadas razonamiento ni texto fuera del JSON. Puedes finalizar cuando la investigación '
     'sea suficiente o cuando la documentación no permita resolver el objetivo.'
 )
@@ -32,15 +33,27 @@ class EvaluationController:
                 self.total_tokens_in+=record.get('input_tokens') or 0
                 self.total_tokens_out+=record.get('output_tokens') or 0
                 self.total_latency_ms+=record.get('latency_ms') or 0
-        self.tools.restore_actions(store.actions(evaluation_id))
+        actions=store.actions(evaluation_id);action_iterations={x.get('iteration') for x in actions}
+        if logs.is_dir():
+            for path in sorted(logs.glob('iteration-*.json')):
+                record=store._read(path,{})
+                iteration=record.get('iteration')
+                if iteration is not None and iteration not in action_iterations:
+                    store.append_action(evaluation_id,{'iteration':iteration,'action':'checkpoint_recovered',
+                        'arguments':{},'status':'incomplete','error':{'type':'CheckpointRecovery',
+                            'message':'Había un log de inferencia sin acción confirmada; se conserva y no se repite.'},'at':_now()})
+                    action_iterations.add(iteration)
+            actions=store.actions(evaluation_id)
+        self.iterations=len(actions)
+        self.tools.restore_actions(actions)
 
     def run(self,max_iterations=12):
-        if not isinstance(max_iterations,int) or isinstance(max_iterations,bool) or not 1<=max_iterations<=12:
-            raise ValueError('max_iterations debe estar entre 1 y 12.')
+        if not isinstance(max_iterations,int) or isinstance(max_iterations,bool) or not 1<=max_iterations<=100:
+            raise ValueError('max_iterations debe estar entre 1 y 100.')
         self.manifest['status']='running';self.manifest['updated_at']=_now()
         self.manifest['model_identity']=self.model_identity
         self.store.save_manifest(self.evaluation_id,self.manifest)
-        recent_result=None
+        recent_result=None;tool_errors=0
         remaining=max(0,max_iterations-self.iterations)
         for _ in range(remaining):
             iteration=self.iterations+1
@@ -107,6 +120,7 @@ class EvaluationController:
                 print(f'[{iteration}/{max_iterations}] finish_evaluation · evaluación completada')
                 return self.store.result(self.evaluation_id)
             started_tool=time.perf_counter()
+            tool_recoverable=False
             try:
                 tool_result=self._execute(action)
                 status='repeated' if tool_result.get('repeated') else 'completed'
@@ -114,6 +128,7 @@ class EvaluationController:
             except Exception as exc:
                 tool_result={'error':f'{type(exc).__name__}: {exc}'};status='error'
                 tool_error={'type':type(exc).__name__,'message':str(exc)}
+                tool_recoverable=isinstance(exc,(KeyError,ValueError,TypeError))
             action_record={'iteration':iteration,'action':action['action'],'arguments':action['arguments'],
                 'status':status,'result':self._action_summary(tool_result),'error':tool_error,
                 'elapsed_ms':(time.perf_counter()-started_tool)*1000,'at':_now()}
@@ -123,7 +138,14 @@ class EvaluationController:
             self.store.save_manifest(self.evaluation_id,self.manifest)
             recent_result=tool_result
             print(f"[{iteration}/{max_iterations}] {action['action']} · {self._progress(action['action'],tool_result)}")
-            if status=='repeated':
+            if status=='error' and tool_recoverable:
+                tool_errors+=1;recent_result={'tool_error':tool_error,'instruction':'Corrige argumentos o IDs y vuelve a intentarlo.'}
+                if tool_errors>=3:
+                    self._record_terminal('partial','Tres errores corregibles consecutivos impidieron avanzar.')
+                    return self.store.result(self.evaluation_id)
+                continue
+            elif status=='repeated':
+                tool_errors=0
                 self.repeated_searches+=1
                 if self.repeated_searches>=2:
                     self.memory['coverage_limitations']=_unique(self.memory.get('coverage_limitations',[])+[
@@ -131,7 +153,7 @@ class EvaluationController:
                     self.store.save_memory(self.evaluation_id,self.memory)
                     self._record_terminal('partial','Búsquedas repetidas sin progreso; se conserva la evaluación parcial.')
                     return self.store.result(self.evaluation_id)
-            else:self.repeated_searches=0
+            else:self.repeated_searches=0;tool_errors=0
             if status=='error':
                 self._record_terminal('interrupted',f"La herramienta {action['action']} falló: {tool_result['error']}")
                 return self.store.result(self.evaluation_id)
@@ -140,29 +162,36 @@ class EvaluationController:
         return self.store.result(self.evaluation_id)
 
     def _context(self,iteration,recent_result):
+        findings=self.memory.get('findings',[])
+        progress=[{'id':x.get('id'),'statement':x.get('statement'),'kind':x.get('kind'),
+            'obligation':x.get('obligation'),'verification_status':x.get('verification_status'),
+            'evidence_count':len(x.get('evidence_ids',[]))} for x in findings[-20:]]
         return {'evaluation_id':self.evaluation_id,'iteration':iteration,'max_iterations':self.manifest['max_iterations'],
             'call':self.manifest['call'],'call_context':self.manifest['call_context'],
-            'objective':self.manifest['objective'],'memory':self.memory,
+            'objective':self.manifest['objective'],'memory_progress':{'finding_count':len(findings),
+                'recent_findings':progress,'pending_questions':self.memory.get('pending_questions',[])[:20],
+                'contradictions':self.memory.get('contradictions',[])[:10],
+                'coverage_limitations':self.memory.get('coverage_limitations',[])[:10]},
             'recent_tool_result':recent_result,
             'available_tools':{
                 'search_evidence':{'description':'Busca evidencia en el RAG dentro de la convocatoria fijada.','arguments':{'query':'texto','top_k':'1..8'}},
                 'read_evidence':{'description':'Lee evidencias guardadas anteriormente.','arguments':{'evidence_ids':['E001']}},
                 'expand_evidence':{'description':'Lee chunks próximos y relacionados de una evidencia.','arguments':{'evidence_id':'E001'}},
-                'read_memory':{'description':'Consulta la memoria de trabajo actual.','arguments':{}},
+                'read_memory':{'description':'Consulta hallazgos seleccionados o una página de la memoria.','arguments':{'finding_ids':['F001'],'offset':0,'limit':20}},
                 'update_memory':{'description':'Añade o modifica hallazgos y reemplaza listas de dudas, contradicciones o limitaciones.',
                     'arguments':{'changes':{'findings':[{'id':'F001 opcional para actualizar','statement':'texto',
                         'kind':'requirement/condition/exception/other','obligation':'mandatory/optional/conditional/unknown',
                         'conditions':['texto'],'exceptions':['texto'],'evidence_ids':['E001']}],
                         'retire_findings':['F001'],'pending_questions':['texto'],'contradictions':['texto'],
                         'coverage_limitations':['texto']}}},
-                'finish_evaluation':{'description':'Finaliza con una conclusión documental.','arguments':{'conclusion':'texto'}}}}
+                'finish_evaluation':{'description':'Finaliza identificando hallazgos sustentadores mediante sus IDs y asuntos abiertos.','arguments':{'conclusion':'texto'}}}}
 
     def _execute(self,action):
         name=action['action'];args=action['arguments']
         if name=='search_evidence':return self.tools.search_evidence(**args)
         if name=='read_evidence':return self.tools.read_evidence(**args)
         if name=='expand_evidence':return self.tools.expand_evidence(**args)
-        if name=='read_memory':return self.tools.read_memory()
+        if name=='read_memory':return self.tools.read_memory(**args)
         if name=='update_memory':
             result=self.tools.update_memory(**args);self.store.save_memory(self.evaluation_id,self.memory);return result
         raise ValueError(f'Herramienta no ejecutable: {name}')
@@ -195,7 +224,6 @@ class EvaluationController:
         print(f"[{iteration}/{self.manifest['max_iterations']}] proveedor · error · {message['type']}")
 
     def _record_terminal(self,status,conclusion):
-        self.manifest.update(status=status,updated_at=_now(),iterations=self.iterations)
         evidence={item['evidence_id']:item for item in self.store.evidences(self.evaluation_id)}
         findings=[]
         for item in self.memory.get('findings',[]):
@@ -203,6 +231,14 @@ class EvaluationController:
                    'locator':evidence.get(eid,{}).get('locator',{}),'page_start':evidence.get(eid,{}).get('page_start'),
                    'page_end':evidence.get(eid,{}).get('page_end')} for eid in item.get('evidence_ids',[])]
             findings.append({**item,'references':refs})
+        if status=='completed':
+            import re
+            cited=set(re.findall(r'\bF\d{3,}\b',conclusion))
+            valid={item['id'] for item in findings}
+            if not cited or not cited.issubset(valid):
+                status='partial'
+                conclusion='La investigación terminó, pero la conclusión no identifica hallazgos válidos que la sustenten; permanece indeterminada.'
+        self.manifest.update(status=status,updated_at=_now(),iterations=self.iterations)
         result={'evaluation_id':self.evaluation_id,'call':self.manifest['call'],'objective':self.manifest['objective'],
             'model':self.manifest['model'],'status':status,'conclusion':conclusion,'findings':findings,
             'pending_questions':self.memory.get('pending_questions',[]),

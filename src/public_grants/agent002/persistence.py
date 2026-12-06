@@ -70,10 +70,23 @@ class EvaluationStore:
 
     def save_manifest(self,evaluation_id,value):self._atomic(self.path(evaluation_id)/'evaluation.json',value)
     def save_memory(self,evaluation_id,value):self._atomic(self.path(evaluation_id)/'memory.json',value)
-    def append_action(self,evaluation_id,value):self.append(self.path(evaluation_id)/'actions.jsonl',value)
+    def append_action(self,evaluation_id,value):
+        path=self.path(evaluation_id)/'actions.jsonl'
+        iteration=value.get('iteration')
+        if iteration is not None:
+            existing=[row for row in self.read_lines(path) if row.get('iteration')==iteration]
+            if existing:
+                if existing[0]==value:return
+                raise ValueError(f'Ya existe una acción diferente para la iteración {iteration}.')
+        self.append(path,value)
     def append_evidence(self,evaluation_id,value):self.append(self.path(evaluation_id)/'evidence.jsonl',value)
     def append_log(self,evaluation_id,iteration,value):
-        self._atomic(self.path(evaluation_id)/'logs'/f'iteration-{iteration:04d}.json',value)
+        path=self.path(evaluation_id)/'logs'/f'iteration-{iteration:04d}.json'
+        if path.exists():
+            previous=self._read(path)
+            if previous==value:return
+            raise FileExistsError(f'El log de iteración {iteration} ya existe y no se sobrescribe.')
+        self._atomic(path,value)
     def actions(self,evaluation_id):return self.read_lines(self.path(evaluation_id)/'actions.jsonl')
     def evidences(self,evaluation_id):return self.read_lines(self.path(evaluation_id)/'evidence.jsonl')
     def save_result(self,evaluation_id,value):self._atomic(self.path(evaluation_id)/'result.json',value)

@@ -84,7 +84,7 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
                   output=DEFAULT_OUTPUT):
     """Investiga una convocatoria con evidencia RAG; no determina elegibilidad final."""
     if not isinstance(objective,str) or not objective.strip():raise ValueError('objective no puede estar vacío.')
-    if not 1<=max_iterations<=12:raise ValueError('max_iterations debe estar entre 1 y 12.')
+    if not isinstance(max_iterations,int) or isinstance(max_iterations,bool) or not 1<=max_iterations<=100:raise ValueError('max_iterations debe estar entre 1 y 100.')
     corpus=Path(corpus).resolve();store=EvaluationStore(output)
     existing=None
     if evaluation_id and store.path(evaluation_id).exists():
@@ -117,14 +117,10 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
         store.create(evaluation_id,manifest,memory)
     else:
         manifest=existing;memory=store.memory(evaluation_id)
-        if doc_identity_changed:=(_document_identity(corpus,call['source'],call_id)['fingerprint']!=
-                                  existing.get('document_identity',{}).get('fingerprint')):
-            memory['coverage_limitations']=list(dict.fromkeys(memory.get('coverage_limitations',[])+[
-                'La versión documental disponible cambió desde el inicio; las evidencias previas se conservan como snapshots históricos.']))
-            manifest['document_identity_changed_on_resume']=True
-            store.save_memory(evaluation_id,memory)
+        if _document_identity(corpus,call['source'],call_id)['fingerprint'] != existing.get('document_identity',{}).get('fingerprint'):
+            raise ValueError('Cambió la identidad documental. La evaluación histórica se conserva; inicie una nueva evaluación o realice una revisión explícita.')
     prior_actions=store.actions(evaluation_id)
-    limit=min(max_iterations,manifest.get('max_iterations',max_iterations))
+    limit=max(max_iterations,manifest.get('max_iterations',max_iterations))
     if len(prior_actions)>=limit:
         prior_result=store.result(evaluation_id)
         if prior_result:return prior_result
@@ -139,6 +135,9 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
     provider=OllamaProvider()
     try:
         identity=_initialize_model(model_name,provider)
+        expected=manifest.get('model_identity') if existing is not None else None
+        if expected and expected!=identity:
+            raise ValueError('La identidad del modelo cambió desde la ejecución anterior; inicie una evaluación nueva para conservar trazabilidad.')
         retriever=_make_retriever(corpus)
     except Exception as exc:
         manifest.update(status='interrupted',updated_at=_now(),operational_error={'type':type(exc).__name__,'message':str(exc)})
@@ -152,7 +151,8 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
     manifest['status']='running';manifest['model_identity']=identity;manifest['max_iterations']=limit
     store.save_manifest(evaluation_id,manifest)
     tools=EvaluationTools(corpus=corpus,store=store,evaluation_id=evaluation_id,
-        source=call['source'],call_id=call_id,call_context=context,retriever=retriever,memory=memory)
+        source=call['source'],call_id=call_id,call_context=context,retriever=retriever,memory=memory,
+        objective=objective.strip(),context_window=8192,max_generation_tokens=1200)
     controller=EvaluationController(store=store,evaluation_id=evaluation_id,manifest=manifest,
         memory=memory,tools=tools,provider=provider,model=model_name,model_identity=identity)
     return controller.run(limit)

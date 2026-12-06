@@ -70,11 +70,13 @@ def generation_preflight(request: GenerationRequest, *, safety_margin: int = 512
     estimator = TokenEstimator()
     messages = sum(estimator.count(str(message.get('content', ''))) for message in request.messages)
     schema = estimator.count(json.dumps(request.json_schema, ensure_ascii=False)) if request.json_schema else 0
-    margin = max(safety_margin, (messages + 4) // 5)
+    effective_input = messages + schema
+    margin = max(safety_margin, (effective_input + 4) // 5)
     context = request.context_window
-    fits = context is None or messages + margin + (request.max_tokens or 0) <= context
+    fits = context is None or effective_input + margin + (request.max_tokens or 0) <= context
     return {'fits': fits, 'context_requested': context, 'context_effective': None,
         'message_tokens_estimated': messages, 'schema_tokens_estimated_separately': schema,
+        'effective_input_tokens_estimated': effective_input,
         'safety_margin_tokens': margin, 'generation_reserved_tokens': request.max_tokens or 0,
         'estimator': estimator.version, 'exact_tokenization': False}
 

@@ -10,6 +10,8 @@ from public_grants.agent001.classification import CallClassificationStore,CallRe
 from public_grants.agent001.search import CallSearchIndex,CallSearchService,_default_embedder
 from public_grants.agent001.review import HumanReviewStore
 from public_grants.agent002.persistence import EvaluationStore
+from public_grants.agent003.persistence import Agent003Store
+from public_grants.agent002.persistence import EvaluationStore as Agent002Store
 
 DIMENSIONS=[('summary','Resumen'),('topics','Temáticas'),('sectors','Sectores'),('activities','Actividades financiadas'),
     ('target_entities','Destinatarios potenciales'),('geographic_scope','Ámbito geográfico'),
@@ -21,6 +23,7 @@ def _args():
     parser.add_argument('--corpus',default=os.getenv('PUBLIC_GRANTS_CORPUS',str(ROOT/'corpus_exp001')))
     parser.add_argument('--output',default=os.getenv('AGENT001_OUTPUT',str(ROOT/'reports'/'agent-001')))
     parser.add_argument('--agent002-output',default=os.getenv('AGENT002_OUTPUT',str(ROOT/'reports'/'agent-002')))
+    parser.add_argument('--agent003-output',default=os.getenv('AGENT003_OUTPUT',str(ROOT/'reports'/'agent-003')))
     args,_=parser.parse_known_args();return args
 
 def _display(value):
@@ -75,7 +78,7 @@ def main():
     st.title('Convocatorias de financiación')
     st.caption('Exploración y evaluación del piloto de caracterización. La información inferida orienta la búsqueda; no determina elegibilidad.')
     screen=st.sidebar.radio('Sección',['Explorador de convocatorias','Comparación de clasificadores',
-        'Evaluación del buscador','Evaluaciones documentales'],key='agent001_screen')
+        'Evaluación del buscador','Evaluaciones documentales','Elegibilidad'],key='agent001_screen')
 
     if screen=='Explorador de convocatorias':
         st.subheader('Explorador de convocatorias')
@@ -226,8 +229,61 @@ def main():
                     if st.button('Guardar relevancia',key=f'search-save-{source}-{ident}'):
                         reviews.rate_search(data['query'],source,ident,rating);st.success('Valoración guardada.')
 
-    else:
+    elif screen=='Evaluaciones documentales':
         _render_agent002(st,args)
+    else:
+        _render_agent003(st,args)
+
+
+def _render_agent003(st,args):
+    st.subheader('Evaluación de elegibilidad')
+    store=Agent003Store(args.agent003_output);items=store.list_assessments()
+    if not items:st.info('Aún no hay evaluaciones de elegibilidad. Ejecútalas mediante `scripts/agent_003.py`.');return
+    labels={x['assessment_id']:f"{x.get('call',{}).get('title') or x.get('call',{}).get('identifier')} · {x.get('conclusion',{}).get('status','en curso')}" for x in items}
+    previous=st.session_state.get('agent003_assessment');ids=[x['assessment_id'] for x in items]
+    chosen=st.selectbox('Evaluación',ids,index=ids.index(previous) if previous in ids else 0,
+        format_func=lambda value:labels[value],key='agent003_assessment')
+    row=store.assessment(chosen);conclusion=row.get('conclusion') or {}
+    st.markdown(f"### {row.get('call',{}).get('title') or row.get('call',{}).get('identifier')}")
+    st.caption(f"Resultado: {conclusion.get('status','en curso')} · Perfil: {row.get('profile_fingerprint','')[:10]}")
+    st.write(conclusion.get('qualification','Evaluación en curso.'))
+    st.markdown('**Perfil evaluado**')
+    profile=row.get('applicant_profile',{})
+    for key,label in (('entity_type','Tipo de entidad'),('country','País'),('activities','Actividades'),
+        ('project_description','Proyecto'),('consortium','Consorcio'),('additional_facts','Otros datos')):
+        value=profile.get(key)
+        if isinstance(value,dict):value=value.get('value','Desconocido') if value.get('known',True) else 'Desconocido'
+        if isinstance(value,list):value=', '.join(str(x.get('value',x) if isinstance(x,dict) else x) for x in value) or 'No indicado'
+        st.markdown(f"- **{label}:** {value if value not in (None,'') else 'Desconocido'}")
+    records=row.get('requirements',[])
+    table=[]
+    for item in records:
+        req=item.get('requirement',{});ver=item.get('verification') or {};out=item.get('outcome') or {}
+        table.append({'Requisito':req.get('statement'),'Obligación':req.get('obligation'),
+            'Verificación':ver.get('global_status','Pendiente'),'Cumplimiento':out.get('status','Pendiente')})
+    if table:st.dataframe(table,use_container_width=True,hide_index=True)
+    if records:
+        labels={str(i):f"{x.get('requirement',{}).get('id')} · {x.get('requirement',{}).get('statement')}" for i,x in enumerate(records)}
+        selection=st.selectbox('Consultar requisito',list(labels),format_func=lambda x:labels[x],key='agent003_requirement')
+        item=records[int(selection)];req=item.get('requirement',{});ver=item.get('verification') or {};out=item.get('outcome') or {}
+        for key,label in (('conditions','Condiciones'),('exceptions','Excepciones')):
+            values=req.get(key,[])
+            if values:st.markdown(f"**{label}:** {'; '.join(values)}")
+        st.markdown('**Verificación documental**');st.write(ver.get('explanation') or ver.get('error',{}).get('message','Pendiente'))
+        if ver.get('document_followup_question'):
+            st.info('Ampliación documental sugerida: '+ver['document_followup_question'])
+        st.markdown('**Evaluación del perfil**');st.write(out.get('justification','Pendiente'))
+        if out.get('additional_information_needed'):
+            st.markdown('**Información necesaria**')
+            for question in out['additional_information_needed']:st.markdown(f'- {question}')
+        try:evidences={x['evidence_id']:x for x in Agent002Store(args.agent002_output).evidences(row['evaluation_id'])}
+        except (OSError,KeyError):evidences={}
+        for eid in req.get('evidence_ids',[]):
+            evidence=evidences.get(eid)
+            if evidence:
+                with st.expander(f"Evidencia {eid} · {evidence.get('locator',{}).get('label') or 'Documento'}"):
+                    st.text(evidence.get('text',''))
+                    if evidence.get('context_text'):st.caption(evidence['context_text'])
 
 
 def _render_agent002(st,args):

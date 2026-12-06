@@ -43,7 +43,15 @@ def validate_action(value):
         conclusion=arguments.get('conclusion')
         if not isinstance(conclusion,str) or not conclusion.strip():raise ActionValidationError('finish_evaluation requiere conclusion.')
         arguments={'conclusion':conclusion.strip()}
+    elif action=='read_memory':
+        ids=arguments.get('finding_ids')
+        offset=arguments.get('offset',0);limit=arguments.get('limit',20)
+        if ids is not None and (not isinstance(ids,list) or any(not isinstance(x,str) for x in ids)):
+            raise ActionValidationError('finding_ids debe ser una lista de IDs.')
+        if not isinstance(offset,int) or isinstance(offset,bool) or offset<0 or not isinstance(limit,int) or isinstance(limit,bool) or not 1<=limit<=50:
+            raise ActionValidationError('Paginación inválida para read_memory.')
+        arguments={'finding_ids':ids,'offset':offset,'limit':limit}
     else:
-        if arguments:raise ActionValidationError('read_memory no acepta argumentos.')
+        if arguments:raise ActionValidationError('La acción no acepta argumentos.')
         arguments={}
     return {'action':action,'arguments':arguments}

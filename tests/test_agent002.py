@@ -121,6 +121,25 @@ def test_search_scope_is_fixed_evidence_ids_are_stable_and_memory_requires_known
     assert restored.search_evidence('same first query')['evidence_ids']==['E001']
 
 
+def test_memory_rejects_uncited_or_invalid_finding_atomically_and_never_reuses_ids(tmp_path):
+    _,_,tools,_,memory=make_tools(tmp_path)
+    tools.search_evidence('eligibility')
+    with pytest.raises(ValueError):
+        tools.update_memory({'pending_questions':['should not apply'], 'findings':[{'statement':'No citation','evidence_ids':[]}]})
+    assert memory['pending_questions']==[] and memory['findings']==[]
+    tools.update_memory({'findings':[{'statement':'Requirement','evidence_ids':['E001']}]})
+    tools.update_memory({'retire_findings':['F001']})
+    with pytest.raises(ValueError):tools.update_memory({'findings':[{'id':'F001','statement':'Reused','evidence_ids':['E001']}]})
+
+
+def test_read_memory_supports_compact_selection_and_pagination(tmp_path):
+    _,_,tools,_,memory=make_tools(tmp_path)
+    tools.search_evidence('eligibility')
+    tools.update_memory({'findings':[{'statement':'Requirement one','evidence_ids':['E001']} ]})
+    assert tools.read_memory(limit=1)['findings'][0]['id']=='F001'
+    assert tools.read_memory(finding_ids=['F001'])['returned_count']==1
+
+
 def test_expand_evidence_returns_neighboring_chunks_in_same_call_scope(tmp_path):
     _,store,tools,_,_=make_tools(tmp_path)
     item=tools._from_chunk_row({'chunk_id':'chunk-1','indexed_document_id':'doc-1','text':'A consortium of three entities is required.',
@@ -142,7 +161,7 @@ def test_end_to_end_synthetic_search_memory_and_finish(tmp_path):
         {'action':'update_memory','arguments':{'changes':{'findings':[{'statement':'A consortium is required.',
             'kind':'requirement','obligation':'mandatory','conditions':['Three participating entities'],
             'exceptions':[],'evidence_ids':['E001']}]}}},
-        {'action':'finish_evaluation','arguments':{'conclusion':'The document requires a consortium; other eligibility conditions remain outside this search.'}},
+        {'action':'finish_evaluation','arguments':{'conclusion':'F001: The document requires a consortium; other eligibility conditions remain outside this search.'}},
     ])
     result=controller(store,tools,memory,provider).run(12)
     assert result['status']=='completed' and len(result['findings'])==1
@@ -168,7 +187,7 @@ def test_iteration_limit_is_partial_and_can_resume_from_persisted_memory(tmp_pat
         source='sedia',call_id='CALL-1',call_context=CallContext('sedia','CALL-1'),
         retriever=FakeRetriever(),memory=restored_memory)
     finished=controller(store,resumed_tools,restored_memory,FakeProvider([
-        {'action':'finish_evaluation','arguments':{'conclusion':'La memoria persistida conserva el requisito.'}}])).run(12)
+        {'action':'finish_evaluation','arguments':{'conclusion':'F001: La memoria persistida conserva el requisito.'}}])).run(12)
     assert finished['status']=='completed' and len(store.evidences('eval-test'))==1
     assert len(store.actions('eval-test'))==3
 

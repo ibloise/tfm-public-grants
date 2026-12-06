@@ -1,0 +1,41 @@
+[
+  {
+    "profile_id": "synthetic-sme-individual-v1",
+    "synthetic": true,
+    "intended_call_id": "HORIZON-CL5-2027-01-D1-13",
+    "applicant_profile": {
+      "entity_type": {"value": "PYME", "source": "applicant", "known": true},
+      "country": {"value": "España", "source": "applicant", "known": true},
+      "activities": [{"value": "Desarrollo de software", "source": "applicant"}],
+      "project_description": {"value": "Proyecto de software para apoyar transiciones climáticas sostenibles", "source": "applicant"},
+      "consortium": {"value": "Participación individual", "source": "applicant", "known": true},
+      "additional_facts": []
+    }
+  },
+  {
+    "profile_id": "synthetic-sme-international-consortium-v1",
+    "synthetic": true,
+    "intended_call_id": "HORIZON-HLTH-2027-03-TOOL-08",
+    "applicant_profile": {
+      "entity_type": {"value": "PYME", "source": "applicant", "known": true},
+      "country": {"value": "España", "source": "applicant", "known": true},
+      "activities": [{"value": "Desarrollo informático e inteligencia artificial sanitaria", "source": "applicant"}],
+      "project_description": {"value": "Desarrollo de herramientas de IA para salud", "source": "applicant"},
+      "consortium": {"value": "Consorcio internacional; composición parcial no especificada", "known": true},
+      "additional_facts": []
+    }
+  },
+  {
+    "profile_id": "synthetic-natural-person-outside-institutional-scope-v1",
+    "synthetic": true,
+    "intended_call_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+    "applicant_profile": {
+      "entity_type": {"value": "Persona física", "source": "applicant", "known": true},
+      "country": {"value": "Estados Unidos", "source": "applicant", "known": true},
+      "activities": [],
+      "project_description": {"value": "Solicitud individual sin afiliación institucional", "source": "applicant", "known": true},
+      "consortium": {"value": null, "known": false},
+      "additional_facts": []
+    }
+  }
+]
