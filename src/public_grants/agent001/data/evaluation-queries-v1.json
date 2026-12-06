@@ -1,0 +1,10 @@
+[
+  {"query_id":"pyme-software","profile":"Soy una PYME de desarrollo informático y busco apoyo para crecer."},
+  {"query_id":"ai-health","profile":"Busco financiación para proyectos de inteligencia artificial aplicada a la salud."},
+  {"query_id":"biotech-research","profile":"Somos un centro de investigación interesado en biotecnología y salud."},
+  {"query_id":"industrial-energy","profile":"Buscamos financiación para eficiencia energética y descarbonización industrial."},
+  {"query_id":"digital-skills","profile":"Organización que quiere formar profesionales en competencias digitales avanzadas."},
+  {"query_id":"biodiversity","profile":"Entidad científica interesada en biodiversidad, restauración de ecosistemas y enfoque One Health."},
+  {"query_id":"manufacturing-sme","profile":"Empresa industrial pequeña que busca innovar y digitalizar sus procesos de fabricación."},
+  {"query_id":"consortium-rd","profile":"Universidades y empresas queremos colaborar en investigación y desarrollo tecnológico."}
+]

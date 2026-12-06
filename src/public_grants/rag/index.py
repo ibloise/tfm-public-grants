@@ -12,31 +12,36 @@ from .models import Chunk, ChunkOccurrence, DocumentRelation, IndexedDocument
 class RAGIndex:
     SCHEMA_VERSION = 4
 
-    def __init__(self, directory, *, path=None):
+    def __init__(self, directory, *, path=None, read_only=False):
         directory = Path(directory)
         self.path = Path(path) if path is not None else directory / 'rag' / 'rag.sqlite3'
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.connect() as db:
-            version = db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0, 1, 2, 3, self.SCHEMA_VERSION):
-                raise RuntimeError(f'Versión de RAGIndex no soportada: {version}')
-            self._create_schema(db)
-            self._migrate_chunk_schema(db)
-            db.execute(f'PRAGMA user_version={self.SCHEMA_VERSION}')
-            db.execute('INSERT OR REPLACE INTO rag_meta(key,value) VALUES (?,?)',
-                       ('schema_version', str(self.SCHEMA_VERSION)))
+        self.read_only = read_only
+        if read_only:
+            if not self.path.is_file(): raise FileNotFoundError(self.path)
+        else:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.connect() as db:
+                version = db.execute('PRAGMA user_version').fetchone()[0]
+                if version not in (0, 1, 2, 3, self.SCHEMA_VERSION):
+                    raise RuntimeError(f'Versión de RAGIndex no soportada: {version}')
+                self._create_schema(db)
+                self._migrate_chunk_schema(db)
+                db.execute(f'PRAGMA user_version={self.SCHEMA_VERSION}')
+                db.execute('INSERT OR REPLACE INTO rag_meta(key,value) VALUES (?,?)',
+                           ('schema_version', str(self.SCHEMA_VERSION)))
 
     @contextmanager
     def connect(self):
         """Abre una conexión corta; el índice no conserva conexiones permanentes."""
-        db = sqlite3.connect(self.path)
+        db = sqlite3.connect(f'{self.path.resolve().as_uri()}?mode=ro', uri=True) if self.read_only else sqlite3.connect(self.path)
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
+        if self.read_only: db.execute('PRAGMA query_only=ON')
         try:
             yield db
-            db.commit()
+            if not self.read_only: db.commit()
         except Exception:
-            db.rollback()
+            if not self.read_only: db.rollback()
             raise
         finally:
             db.close()

@@ -1,250 +1,228 @@
-"""Visor local y de solo lectura del corpus y de los experimentos."""
+"""Visor legible de convocatorias y resultados de AGENT-001."""
 from __future__ import annotations
-import argparse, json, os, sys
+import argparse,os,sys
+from datetime import date
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from public_grants.review.repositories import ReviewRepository
-from public_grants.review.experimental_artifacts import ExperimentalArtifacts
-from public_grants.review.document_access import DocumentAccess
-from public_grants.review.adjudication import AdjudicationStore
+from public_grants.agent001.classification import CallClassificationStore,CallRepository
+from public_grants.agent001.search import CallSearchIndex,CallSearchService,_default_embedder
+from public_grants.agent001.review import HumanReviewStore
 
-def parse_args():
-    p=argparse.ArgumentParser(add_help=False)
-    p.add_argument('--corpus',default=os.getenv('PUBLIC_GRANTS_CORPUS',str(ROOT/'corpus')))
-    p.add_argument('--experiments',default=os.getenv('PUBLIC_GRANTS_REPORTS',str(ROOT/'reports')))
-    p.add_argument('--adjudications',default=os.getenv('PUBLIC_GRANTS_ADJUDICATIONS',str(ROOT/'reports/exp-005-lite/adjudications-human.jsonl')))
-    p.add_argument('--rag-index',default=os.getenv('PUBLIC_GRANTS_RAG_INDEX'))
-    args,_=p.parse_known_args(); return args
+DIMENSIONS=[('summary','Resumen'),('topics','Temáticas'),('sectors','Sectores'),('activities','Actividades financiadas'),
+    ('target_entities','Destinatarios potenciales'),('geographic_scope','Ámbito geográfico'),
+    ('participation_mode','Modalidad de participación'),('funding_type','Tipo de financiación')]
+MODELS=('qwen','ministral')
 
-def _go_results():
+def _args():
+    parser=argparse.ArgumentParser(add_help=False)
+    parser.add_argument('--corpus',default=os.getenv('PUBLIC_GRANTS_CORPUS',str(ROOT/'corpus_exp001')))
+    parser.add_argument('--output',default=os.getenv('AGENT001_OUTPUT',str(ROOT/'reports'/'agent-001')))
+    args,_=parser.parse_known_args();return args
+
+def _display(value):
+    if value in (None,'',[],{}):return 'Sin dato disponible'
+    if isinstance(value,list):return ', '.join(str(x) for x in value) or 'Sin dato disponible'
+    return str(value)
+
+def _field_display(key,value):
+    categories={'participation_mode':{'individual':'Individual','consortium':'Consorcio','both':'Ambos','unknown':'Desconocido'},
+        'funding_type':{'grant':'Subvención','loan':'Préstamo','mixed':'Instrumento mixto','other':'Otro','unknown':'Desconocido'}}
+    if key in categories:return categories[key].get(value,str(value or 'Desconocido'))
+    return _display(value)
+
+def _move_comparison(delta,count):
     import streamlit as st
-    st.session_state['section']='Resultados experimentales'
+    st.session_state['comparison_case']=(int(st.session_state.get('comparison_case',0))+delta)%count
 
-def _move_case(delta,count):
+def _classification_rows(store):
+    grouped={}
+    for row in store.rows():
+        key=(row['source'],str(row['source_id']),row['model'])
+        if key in grouped:continue
+        row['characterization']=_safe_json(row.get('characterization_json'))
+        grouped[key]=row
+    return grouped
+
+def _safe_json(value):
+    import json
+    try:return json.loads(value) if value else {}
+    except (ValueError,TypeError):return {}
+
+def _rating_form(reviews,call,model,key_suffix):
     import streamlit as st
-    st.session_state['exp_case']=(int(st.session_state.get('exp_case',0))+delta)%count
+    existing=reviews.get_classification(call['source'],call['identifier'],model) or {}
+    with st.container(border=True):
+        st.caption(f'Valoración humana · {model.title()}')
+        rating=st.selectbox('Valoración',['Pendiente de revisión','Adecuada','Parcialmente adecuada','Inadecuada'],
+            index=['Pendiente de revisión','Adecuada','Parcialmente adecuada','Inadecuada'].index(existing.get('rating','Pendiente de revisión')),
+            key=f'rating-{key_suffix}-{model}')
+        observations=st.text_input('Observaciones opcionales',value=existing.get('observations',''),key=f'obs-{key_suffix}-{model}')
+        if st.button('Guardar valoración',key=f'save-{key_suffix}-{model}'):
+            reviews.rate_classification(call['source'],call['identifier'],model,rating,observations)
+            st.success('Valoración guardada.')
 
 def main():
     import streamlit as st
-    args=parse_args()
-    st.set_page_config(page_title='Revisión experimental',layout='wide')
-    repo=ReviewRepository(args.corpus,args.rag_index)
-    artifacts=ExperimentalArtifacts(args.experiments)
-    documents=DocumentAccess([args.corpus,args.experiments])
-    adjudications=AdjudicationStore(args.adjudications)
-    st.title('Explorador documental y experimental')
-    st.caption(f'Corpus: `{args.corpus}` · Artefactos: `{args.experiments}` · SQLite en solo lectura')
-    if st.sidebar.button('Actualizar datos'): st.cache_data.clear()
-    section=st.sidebar.radio('Sección',['Resumen del sistema','Convocatorias','Documentos','Chunks e indexación','Resultados experimentales','Adjudicación manual'],key='section')
-    @st.cache_data(ttl=60)
-    def cached_stats(corpus,rag): return ReviewRepository(corpus,rag).stats()
-    @st.cache_data(ttl=60)
-    def cached_calls(corpus): return ReviewRepository(corpus).calls(limit=5000)
-    @st.cache_data(ttl=30)
-    def cached_candidates(root): return ExperimentalArtifacts(root).candidates()
-    stats=cached_stats(args.corpus,args.rag_index)
-    calls=cached_calls(args.corpus) if stats.get('corpus') else []
-    exp_candidates, exp_cases=cached_candidates(args.experiments)
-    call_keys={(str((c.get('case') or {}).get('call_context',{}).get('source','')),str((c.get('case') or {}).get('call_id',''))) for c in exp_candidates}
-    selected=st.session_state.get('call_key')
-    def select_call(options):
-        labels=[f"{r['source']} · {r['source_id']} · {r.get('title') or 'sin título'}" for r in options]
-        if not labels: st.info('No hay convocatorias en la fuente disponible.'); return None
-        idx=next((i for i,r in enumerate(options) if (r['source'],str(r['source_id']))==selected),0)
-        chosen=st.selectbox('Convocatoria',range(len(options)),format_func=lambda i:labels[i],index=idx)
-        row=options[chosen]; st.session_state['call_key']=(row['source'],str(row['source_id'])); return row
-    if section=='Resumen del sistema':
-        if stats['corpus'] is None: st.warning('Base de corpus no disponible; no se creará al abrir el visor.')
-        else:
-            a,b=st.columns(2); a.metric('Convocatorias',stats['corpus']['calls']); b.metric('Documentos',stats['corpus']['documents'])
-            obs=stats.get('statuses',{}); st.write('Estados de descarga',obs)
-        if stats['rag']:
-            a,b,c,d=st.columns(4); a.metric('IndexedDocuments',stats['rag']['indexed_documents']); b.metric('Chunks',stats['rag']['chunks']); c.metric('ChunkOccurrences',stats['rag']['chunk_occurrences']); d.metric('Entradas léxicas',stats['rag']['lexical_entries'])
-            embeds=stats.get('embeddings')
-            st.write('Cobertura léxica',f"{stats['rag']['lexical_entries']}/{stats['rag']['chunks']}" if stats['rag']['chunks'] else 'desconocida')
-            st.write('Perfiles y cobertura de embeddings',embeds if embeds is not None else 'desconocida: almacén no disponible')
-        else: st.info('Índice RAG no disponible.')
-        st.subheader('Experimentos disponibles')
-        st.json(artifacts.available())
-        human_count=len(adjudications.load())
-        extraction_manifest=artifacts._json(artifacts._path(5,'manifest-derived-v2.json')) or artifacts._json(artifacts._path(5,'manifest.json')) or {}
-        planned=sum(int(x.get('planned',0)) for x in extraction_manifest.get('planned_evaluations_by_pair',[]))
-        a,b,c,d=st.columns(4); a.metric('Casos EXP-005',len(exp_cases)); b.metric('Candidatos únicos',len(exp_candidates)); c.metric('Evaluaciones planificadas',planned); d.metric('Adjudicados',f'{human_count}/{len(exp_candidates)}')
-        summaries=artifacts.summary()
-        for number,summary in summaries.items():
-            if summary.get('metrics'):
-                with st.expander(f"Métricas EXP-{number:03d}"):
-                    st.dataframe(summary['metrics'],use_container_width=True,hide_index=True)
-    elif section=='Convocatorias':
-        src=st.selectbox('Fuente',['Todas']+sorted({r['source'] for r in calls}))
-        query=st.text_input('Buscar identificador o título')
-        rows=[r for r in calls if (src=='Todas' or r['source']==src) and (not query or query.lower() in r['source_id'].lower() or query.lower() in str(r.get('title') or '').lower())]
-        row=select_call(rows)
-        if row:
-            record=repo.call(row['source'],row['source_id']) or {}
-            raw=record.get('raw',{}); st.subheader(str(row['source_id']))
-            st.write(row.get('title') or raw.get('summary') or 'Título no localizado en la captura')
-            st.json(raw)
-            linked=repo.documents_for_call(row['source'],row['source_id']); st.subheader(f'Documentos asociados ({len(linked)})')
-            st.dataframe(linked,use_container_width=True,hide_index=True)
-            case_rows=[c for c in exp_candidates if str((c.get('case') or {}).get('call_id'))==str(row['source_id'])]
-            st.write(f'Pares convocatoria-campo EXP-005: {len(case_rows)}')
-            if case_rows and st.button('Abrir resultados experimentales',on_click=_go_results): pass
-    elif section=='Documentos':
-        row=select_call(calls)
-        if row:
-            linked=repo.documents_for_call(row['source'],row['source_id'])
-            if linked:
-                ix=st.selectbox('Documento',range(len(linked)),format_func=lambda i:f"{linked[i]['document_id']} · {linked[i]['reference']} · {linked[i]['document_status']}")
-                doc=linked[ix]; st.json(doc)
-                original=documents.resolve(doc.get('path') or '')
-                if original:
-                    import mimetypes
-                    mime=mimetypes.guess_type(original.name)[0] or 'application/octet-stream'
-                    st.download_button('Descargar original local',original.read_bytes(),file_name=original.name,mime=mime)
-                idx_docs=repo.indexed_documents_for_call(row['source'],row['source_id'])
-                matches=[d for d in idx_docs if d.get('source_content_sha256')==doc.get('sha256') or d.get('path')==doc.get('path')]
-                for d in matches:
-                    path=documents.resolve(d['path']); st.caption(f"Representación {d['representation_type']} · {d['representation_sha256']}")
-                    st.write(f"Procesamiento: {d.get('processing_status') or 'no indexado'} · chunks: {d.get('chunk_count')}")
-                    if d.get('processing_error'): st.error(d['processing_error'])
-                    if path:
-                        if path.suffix.lower()=='.pdf': st.download_button('Descargar original / PDF',path.read_bytes(),file_name=path.name,mime='application/pdf')
-                        elif st.button(f"Leer {path.name}",key=d['document_id']): st.text_area('Representación',documents.read_text(path),height=450)
-            else: st.info('No hay documentos asociados.')
-    elif section=='Chunks e indexación':
-        row=select_call(calls); term=st.text_input('Texto o identificador (búsqueda explícita)')
-        if row and st.button('Buscar chunks'):
-            chunks=repo.chunks(source=row['source'],source_id=row['source_id'],search=term or None,limit=250)
-            st.write(f'{len(chunks)} chunks')
-            for c in chunks:
-                with st.expander(f"{c['chunk_id'][:14]} · {c['block_type']} · páginas {c['page_start']}–{c['page_end']}"):
-                    st.write(c['context_text']); st.text(c['text']); st.json({'sections':c['section_hierarchy_json'],'locator':c['locator_json'],'document':c['document_path'],'representation':c['document_representation'],'token_estimate':c['token_estimate']})
-                    st.dataframe(repo.occurrences(c['chunk_id']),use_container_width=True,hide_index=True)
-    elif section in ('Resultados experimentales','Adjudicación manual'):
-        if not exp_candidates: st.warning('No se encontró el manifiesto EXP-005 de candidatos.'); return
-        saved=adjudications.load()
-        candidates=exp_candidates
-        if section=='Adjudicación manual':
-            include_reviewed=st.checkbox('Incluir adjudicaciones previas')
-            if not include_reviewed: candidates=[c for c in candidates if c['candidate_id'] not in saved]
-        filters=st.columns(2); search=filters[0].text_input('Convocatoria o campo'); expfilter=filters[1].selectbox('Contrato',['Todos','EXP-005'])
-        if search: candidates=[c for c in candidates if search.lower() in str(c.get('case',{})).lower()]
-        st.caption(f'{len(candidates)} resultados')
-        if not candidates: return
-        if int(st.session_state.get('exp_case',0))>=len(candidates): st.session_state['exp_case']=0
-        labels=[f"{c['case'].get('call_id')} · {c['case'].get('field_id')} · {c['candidate_id'][:10]}" for c in candidates]
-        left,center,right=st.columns([1,8,1])
-        left.button('← Anterior',on_click=_move_case,args=(-1,len(candidates)))
-        ix=center.selectbox('Caso convocatoria-campo',range(len(candidates)),format_func=lambda i:labels[i],key='exp_case')
-        right.button('Siguiente →',on_click=_move_case,args=(1,len(candidates)))
-        c=candidates[ix]; case=c.get('case',{}); st.subheader(f"{case.get('call_id')} · {case.get('field_id')}")
-        st.caption(f"{case.get('call_title','')} · sample_id={case.get('sample_id')}")
-        if section=='Resultados experimentales':
-            tabs=st.tabs(['Extracciones','EvidenceBundle','Verificaciones y logs','Evolución'])
-            with tabs[0]:
-                cols=st.columns(3)
-                for col,model in zip(cols,['qwen','ministral','luna']):
-                    with col:
-                        st.markdown(f'**{model}**')
-                        executions=artifacts.extractions(c,model)
-                        if executions:
-                            for item in executions:
-                                run=item['artifact'] or {}
-                                st.write(f"Estado: {run.get('status','desconocido')} · fin: {run.get('finish_reason','—')}")
-                                st.write('Candidatos', (run.get('candidate_validation') or {}).get('candidates',[]))
-                                st.write('Incidencia',run.get('incidence') or run.get('candidate_validation_error'))
-                                with st.expander('Log de extracción'):
-                                    st.json(run)
-                        else: st.info('Sin ejecución de extracción disponible')
-                        provenance=artifacts.attempt(c,model)
-                        if provenance: st.caption('Este candidato deduplicado conserva procedencia de este extractor.')
-                st.write('Valor',c.get('value_original')); st.write('Normalizado',c.get('normalized_value')); st.write('Evidencias citadas',c.get('evidence_ids')); st.write('Validación estructural',c.get('structural_validation'))
-            with tabs[1]:
-                bundle=artifacts.load_case_bundle(c)
-                if bundle is None: st.warning('EvidenceBundle histórico no disponible')
-                else:
-                    st.caption(f"Fuente histórica: {case.get('bundle_path')} · hash={case.get('bundle_hash')}")
-                    cited=set(c.get('evidence_ids') or [])
-                    mode=st.radio('Contenido',['Bundle completo','Evidencias citadas'],horizontal=True)
-                    evidence=bundle.get('evidence',bundle.get('evidences',[]))
-                    for ev in evidence:
-                        eid=ev.get('evidence_id',ev.get('id'))
-                        if mode=='Evidencias citadas' and eid not in cited: continue
-                        with st.expander(f"{eid} · {ev.get('block_type')} · páginas {ev.get('page_start')}–{ev.get('page_end')}"):
-                            st.write(ev.get('context_text')); st.text(ev.get('text','')); st.json({k:v for k,v in ev.items() if k not in ('text','context_text')})
-                            for chunk_id in ev.get('chunk_ids',[]):
-                                if st.button(f'Buscar chunk actual {chunk_id[:12]}',key=chunk_id): st.session_state['chunk_lookup']={'id':chunk_id,'sha':ev.get('representation_sha256')}
-                    lookup=st.session_state.get('chunk_lookup')
-                    if lookup:
-                        current=repo.chunks(search=lookup['id'],limit=5); st.write('Comparación con chunk actual'); st.json(current)
-                        exact=next((x for x in current if x['chunk_id']==lookup['id']),None)
-                        if exact and lookup.get('sha') and exact.get('representation_sha256')!=lookup['sha']:
-                            st.warning('La representación actual difiere del hash congelado en la evidencia histórica.')
-            with tabs[2]:
-                st.write('Asignaciones de verificador',c.get('assignments')); st.write('Relaciones deduplicadas',c.get('occurrences'))
-                verifications=artifacts.verifications(c)
-                if verifications:
-                    import pandas as pd
-                    table=[]
-                    for v in verifications:
-                        judgment=v.get('judgment') or {}
-                        table.append({'Dimensión':v.get('verifier'),'Grounding':judgment.get('grounding'),
-                            'Concept':judgment.get('concept'),'Applicability':judgment.get('applicability'),
-                            'Global':v.get('global_status'),'Aceptación':v.get('acceptance'),
-                            'Estado':v.get('status')})
-                    st.dataframe(pd.DataFrame(table),use_container_width=True,hide_index=True)
-                    for v in verifications:
-                        with st.expander(f"{v.get('verifier')} · intento {v.get('attempt')} · {v.get('status')}"):
-                            st.write((v.get('judgment') or {}).get('explanation'))
-                            for key in ('system_prompt','user_prompt','messages','original_schema','transport_schema','raw_response','restored_response','validation','model_identity','requested_configuration','effective_configuration','input_tokens','output_tokens','reasoning_tokens','latency_ms','finish_reason','context_effective','gpu_confirmed','error','execution_fingerprint'):
-                                if v.get(key) is not None: st.write(key); st.json(v.get(key))
-                            st.download_button('Descargar JSON de ejecución',json.dumps(v,ensure_ascii=False,indent=2),file_name=f"{v.get('candidate_id')}-{v.get('verifier')}-attempt-{v.get('attempt')}.json",mime='application/json',key=f"download-{v.get('execution_fingerprint')}")
-                else: st.info('No se encontraron intentos de verificación para este candidato.')
-            with tabs[3]:
-                for n in range(1,6):
-                    f=ROOT/'reports'/f'exp-{n:03d}-lite'
-                    if f.exists(): st.write(f'EXP-{n:03d}',list(f.glob('*.csv'))[:4])
-        else:
-            st.info('Modo ciego: se muestra el candidato y sus evidencias; se ocultan identidades y verificaciones.')
-            st.write('Candidato textual',c.get('value_original')); st.write('Valor normalizado',c.get('normalized_value'))
-            cited=set(c.get('evidence_ids') or [])
-            for ev in c.get('evidence',[]):
-                if ev.get('evidence_id') in cited:
-                    st.markdown(f"**{ev.get('evidence_id')}** · {ev.get('context_text','')}"); st.text(ev.get('text',''))
-            show_astra=st.checkbox('Consultar referencia Astra auxiliar (se registrará)')
-            if show_astra: st.json(c.get('reference_astra_auxiliary'))
-            scope=st.radio('Alcance de corrección',['evidencias suministradas','documentación complementaria'],horizontal=True)
-            review_extra=st.checkbox('Consultar contexto documental complementario (se registrará)')
-            if review_extra:
-                context=case.get('call_context') or {}; source=context.get('source') or 'sedia'
-                linked=repo.documents_for_call(source,case.get('call_id'))
-                st.dataframe(linked,use_container_width=True,hide_index=True)
-                if st.button('Cargar hasta 100 chunks de la convocatoria'):
-                    st.session_state['extra_chunks']=repo.chunks(source=source,source_id=case.get('call_id'),limit=100)
-                if st.session_state.get('extra_chunks'):
-                    for chunk in st.session_state['extra_chunks']:
-                        with st.expander(f"{chunk['chunk_id'][:12]} · {chunk['block_type']} · {chunk['page_start']}"):
-                            st.write(chunk['context_text']); st.text(chunk['text'])
-            else: st.session_state.pop('extra_chunks',None)
-            if scope=='documentación complementaria': st.caption('La evaluación respecto a las evidencias suministradas se conserva diferenciada del diagnóstico documental.')
-            prior=saved.get(c['candidate_id'],{}).get('adjudication',{})
-            dims=['supported','partial','unsupported','uncertain']
-            x,y,z=st.columns(3)
-            grounding=x.selectbox('Fundamentación',dims,index=dims.index(prior['grounding']) if prior.get('grounding') in dims else 3)
-            concept=y.selectbox('Concepto',dims,index=dims.index(prior['concept']) if prior.get('concept') in dims else 3)
-            applicability=z.selectbox('Aplicabilidad',dims,index=dims.index(prior['applicability']) if prior.get('applicability') in dims else 3)
-            global_v=st.selectbox('Corrección global',['Indeterminado','Correcto','Incorrecto'],index={'Correcto':1,'Incorrecto':2}.get(prior.get('global_correctness'),0))
-            norm=st.selectbox('Normalización',['No evaluada','Correcta','Incorrecta','No aplicable'])
-            notes=st.text_area('Observaciones',prior.get('observations',''))
-            if st.button('Guardar adjudicación'):
-                value={'grounding':grounding,'concept':concept,'applicability':applicability,'global_correctness':{'Correcto':True,'Incorrecto':False,'Indeterminado':None}[global_v], 'normalization_correct':{'Correcta':True,'Incorrecta':False,'No aplicable':None,'No evaluada':None}[norm],'observations':notes}
-                adjudications.save(c['candidate_id'],c.get('candidate_fingerprint'),case.get('sample_id'),value,scope,consulted_astra=show_astra,consulted_extra=review_extra)
-                st.success('Adjudicación guardada con historial.'); st.rerun()
-            allow_models=c['candidate_id'] in saved or st.checkbox('Abandonar modo ciego sin guardar')
-            if allow_models:
-                st.json(c.get('verifications',{}))
+    args=_args();st.set_page_config(page_title='Convocatorias · AGENT-001',layout='wide')
+    try:
+        repo=CallRepository(args.corpus);calls=repo.calls()
+    except (OSError,ValueError) as exc:
+        st.error(f'No se puede leer el corpus configurado: {exc}');return
+    classifications=CallClassificationStore(args.corpus);by_call_model=_classification_rows(classifications)
+    reviews=HumanReviewStore(args.output)
+    st.title('Convocatorias de financiación')
+    st.caption('Exploración y evaluación del piloto de caracterización. La información inferida orienta la búsqueda; no determina elegibilidad.')
+    screen=st.sidebar.radio('Sección',['Explorador de convocatorias','Comparación de clasificadores','Evaluación del buscador'],key='agent001_screen')
 
-if __name__=='__main__': main()
+    if screen=='Explorador de convocatorias':
+        st.subheader('Explorador de convocatorias')
+        search=st.text_input('Buscar por título, identificador o descripción')
+        a,b,c=st.columns(3)
+        sources=['Todas']+sorted({str(row['source']) for row in calls})
+        programs=['Todos']+sorted({str(row.get('programme')) for row in calls if row.get('programme')})
+        source=a.selectbox('Fuente',sources);program=b.selectbox('Programa',programs)
+        status=c.text_input('Estado (opcional)')
+        date_filter=st.checkbox('Filtrar fecha de cierre')
+        cutoff=st.date_input('Cierre hasta',value=date.today()) if date_filter else None
+        filtered=[]
+        for call in calls:
+            if source!='Todas' and call['source']!=source:continue
+            if program!='Todos' and program not in str(call.get('programme') or ''):continue
+            if status and status.casefold() not in str(call.get('status') or '').casefold():continue
+            if cutoff and call.get('closing_date'):
+                try:
+                    if date.fromisoformat(str(call['closing_date'])[:10])>cutoff:continue
+                except ValueError:pass
+            if search and search.casefold() not in ' '.join((call.get('title',''),call['identifier'],call.get('description',''))).casefold():continue
+            cls=next((by_call_model.get((call['source'],str(call['identifier']),model)) for model in MODELS
+                      if by_call_model.get((call['source'],str(call['identifier']),model),{}).get('execution_status')=='completed'),None)
+            char=(cls or {}).get('characterization',{})
+            filtered.append({'Título':call['title'],'Identificador':call['identifier'],'Programa':call.get('programme') or '—',
+                'Fuente':call['source'],'Estado':call.get('status') or 'Desconocido','Cierre':call.get('closing_date') or '—',
+                'Resumen':char.get('summary') or call.get('description','')[:240],
+                'Temáticas':_display(char.get('topics') or call.get('topics'))})
+        st.caption(f'{len(filtered)} convocatorias')
+        if filtered:st.dataframe(filtered,use_container_width=True,hide_index=True)
+        options=[(c['source'],str(c['identifier'])) for c in calls]
+        if not options:st.info('El corpus no contiene convocatorias.');return
+        current=st.session_state.get('explorer_call',options[0])
+        if current not in options:current=options[0]
+        chosen=st.selectbox('Abrir ficha',options,index=options.index(current),
+            format_func=lambda key:next(f"{x['title']} · {x['identifier']}" for x in calls if (x['source'],str(x['identifier']))==key),key='explorer_call')
+        call=next(x for x in calls if (x['source'],str(x['identifier']))==chosen)
+        st.divider();st.header(call['title']);st.caption(f"{call['identifier']} · {call.get('programme') or 'Programa no indicado'} · {call['source']}")
+        st.markdown('**Información oficial de la convocatoria**')
+        st.write(call.get('description') or 'La fuente no proporcionó una descripción textual en la captura disponible.')
+        left,right=st.columns(2)
+        left.write(f"**Estado:** {call.get('status') or 'Desconocido'}")
+        left.write(f"**Apertura:** {call.get('opening_date') or 'No indicada'}")
+        left.write(f"**Cierre:** {call.get('closing_date') or 'No indicada'}")
+        left.write(f"**Presupuesto original:** {_display(call.get('budget'))}")
+        if call.get('url'):right.link_button('Abrir convocatoria oficial',call['url'])
+        st.markdown('**Caracterización generada · orientativa**')
+        available=[(model,by_call_model.get((call['source'],str(call['identifier']),model))) for model in MODELS]
+        available=[(m,r) for m,r in available if r and r.get('execution_status')=='completed']
+        if available:
+            tabs=st.tabs([m.title() for m,_ in available])
+            for tab,(model,row) in zip(tabs,available):
+                with tab:
+                    char=row['characterization']
+                    for field,label in DIMENSIONS:
+                        st.markdown(f'**{label}**')
+                        st.write(_field_display(field,char.get(field)))
+                    _rating_form(reviews,call,model,f"explorer-{call['source']}-{call['identifier']}")
+        else:st.info('Aún no hay una caracterización completada para esta convocatoria.')
+        st.markdown('**Documentación de la fuente**')
+        if call.get('url'):st.link_button('Página oficial y documentación disponible',call['url'])
+
+    elif screen=='Comparación de clasificadores':
+        st.subheader('Comparación de Qwen y Ministral')
+        pilot=_safe_json((Path(args.output)/'pilot.json').read_text(encoding='utf-8')) if (Path(args.output)/'pilot.json').is_file() else {}
+        items=pilot.get('calls',[])
+        if not items:st.info('Prepara el piloto desde la CLI: `python scripts/agent_001.py prepare`.');return
+        ix=int(st.session_state.get('comparison_case',0))
+        if ix>=len(items):ix=0;st.session_state['comparison_case']=0
+        prev,navigation,next_=st.columns([1,8,1])
+        prev.button('← Anterior',on_click=_move_comparison,args=(-1,len(items)))
+        chosen=navigation.selectbox('Convocatoria del piloto',range(len(items)),index=ix,
+            format_func=lambda i:f"{items[i]['title']} · {items[i]['identifier']}",key='comparison_case')
+        next_.button('Siguiente →',on_click=_move_comparison,args=(1,len(items)))
+        item=items[chosen];call=repo.get(item['source'],item['identifier'])
+        if not call:st.warning('La convocatoria ya no está disponible en el corpus.');return
+        st.markdown(f"### {call['title']}  \n`{call['identifier']}` · {call.get('programme') or 'Programa no indicado'}")
+        st.markdown('**Descripción oficial**');st.write(call.get('description') or 'Sin descripción disponible.')
+        qwen=by_call_model.get((call['source'],str(call['identifier']),'qwen'))
+        ministral=by_call_model.get((call['source'],str(call['identifier']),'ministral'))
+        summaries=st.columns(2)
+        for column,model,row in zip(summaries,MODELS,[qwen,ministral]):
+            with column:
+                st.markdown(f'#### {model.title()}')
+                if not row:st.info('Pendiente')
+                elif row['execution_status']!='completed':st.error(f"Clasificación {row['execution_status']}: {row.get('error') or 'sin detalle'}")
+                else:st.write(row['characterization'].get('summary') or 'Sin resumen.')
+        table=[]
+        for key,label in DIMENSIONS:
+            def value(row):
+                if not row:return 'Pendiente'
+                if row['execution_status']!='completed':return f"Error · {row['execution_status']}"
+                return _field_display(key,row['characterization'].get(key))
+            table.append({'Dimensión':label,'Qwen':value(qwen),'Ministral':value(ministral)})
+        st.dataframe(table,use_container_width=True,hide_index=True)
+        a,b=st.columns(2)
+        for column,model,row in ((a,'qwen',qwen),(b,'ministral',ministral)):
+            if row and row['execution_status']=='completed':
+                with column:_rating_form(reviews,call,model,f"compare-{call['source']}-{call['identifier']}")
+
+    else:
+        st.subheader('Evaluación del buscador')
+        query=st.text_area('Describe qué tipo de financiación buscas',height=90,
+            placeholder='Somos una PYME industrial interesada en eficiencia energética…',key='search_query')
+        left,right=st.columns([1,4]);top_k=left.selectbox('Resultados por índice',[5,10,15],index=1)
+        if right.button('Buscar convocatorias',type='primary',disabled=not query.strip()):
+            try:
+                profile_names=['baseline',*(f'enriched:{model}:agent-001-v1' for model in MODELS)]
+                index=CallSearchIndex(args.corpus)
+                existing={profile['profile'] for profile in index.profiles()}
+                missing=[profile for profile in profile_names if profile not in existing]
+                if missing:raise RuntimeError('Faltan índices para la comparación: ejecuta `classify` para ambos modelos y después `index`.')
+                embedder=_default_embedder(args.corpus);service=CallSearchService(index,embedder)
+                results={profile:service.search_calls(query,top_k=top_k,index_profile=profile) for profile in profile_names}
+                st.session_state['search_results']={'query':query,'profiles':results}
+            except Exception as exc:st.error(str(exc))
+        data=st.session_state.get('search_results')
+        if data:
+            st.caption(f"Resultados para: {data['query']}")
+            labels={'baseline':'Metadatos originales','enriched:qwen:agent-001-v1':'Enriquecido · Qwen',
+                    'enriched:ministral:agent-001-v1':'Enriquecido · Ministral'}
+            profiles=data['profiles'];keyed={}
+            for profile,rows in profiles.items():
+                for position,row in enumerate(rows,1):keyed.setdefault((row['source'],str(row['identifier'])),{})[profile]=(position,row)
+            table=[]
+            for (source,ident),per_profile in keyed.items():
+                result=next(iter(per_profile.values()))[1]
+                entry={'Convocatoria':result['title'],'Identificador':ident,'Resumen':(result.get('summary') or result.get('description') or '')[:220],
+                    'Temáticas':_display(result.get('topics'))}
+                for profile,label in labels.items():entry[label]=per_profile.get(profile,('—',{}))[0]
+                table.append(entry)
+            table.sort(key=lambda row:min((x for x in (row[labels[p]] for p in labels) if isinstance(x,int)),default=999))
+            st.dataframe(table,use_container_width=True,hide_index=True)
+            st.markdown('**Valoración humana de resultados**')
+            for (source,ident),per_profile in keyed.items():
+                result=next(iter(per_profile.values()))[1]
+                with st.expander(f"{result['title']} · {ident}"):
+                    for profile,label in labels.items():
+                        position,row=per_profile.get(profile,(None,None))
+                        if row:
+                            st.markdown(f"**{label} · puesto {position} · {row['score']:.4f}**")
+                            st.write(row.get('summary') or row.get('description') or 'Sin resumen disponible.')
+                            if row.get('url'):st.link_button('Ficha oficial',row['url'],key=f'url-{profile}-{ident}')
+                    current=reviews.get_search(data['query'],source,ident) or {}
+                    rating=st.selectbox('Relevancia',['Pendiente','Relevante','No relevante','Dudosa'],
+                        index=['Pendiente','Relevante','No relevante','Dudosa'].index(current.get('rating','Pendiente')),
+                        key=f'search-rating-{source}-{ident}')
+                    if st.button('Guardar relevancia',key=f'search-save-{source}-{ident}'):
+                        reviews.rate_search(data['query'],source,ident,rating);st.success('Valoración guardada.')
+
+if __name__=='__main__':main()

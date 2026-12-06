@@ -129,8 +129,10 @@ class LexicalConfig:
 
 class LexicalIndex:
     """Mantiene una fila FTS por chunk y sincroniza en transacción SQLite."""
-    def __init__(self, directory, *, index_path=None, config=None, initialize=True):
-        self.index = RAGIndex(directory, path=index_path)
+    def __init__(self, directory, *, index_path=None, config=None, initialize=True, read_only=False):
+        if initialize and read_only:
+            raise ValueError('Un índice léxico de solo lectura no puede inicializarse ni modificarse.')
+        self.index = RAGIndex(directory, path=index_path, read_only=read_only)
         self.config = config or LexicalConfig()
         if initialize:
             self._initialize()
@@ -398,9 +400,10 @@ class RetrievalServices:
 
 
 class LexicalRetriever:
-    def __init__(self, directory, *, index_path=None, config=None):
+    def __init__(self, directory, *, index_path=None, config=None, read_only=False):
         self.root = Path(directory).resolve()
-        self.lexical = LexicalIndex(directory, index_path=index_path, config=config)
+        self.lexical = LexicalIndex(directory, index_path=index_path, config=config,
+                                    initialize=not read_only, read_only=read_only)
         self.index = self.lexical.index
 
     @staticmethod

@@ -1,0 +1,162 @@
+import csv
+import json
+import importlib.util
+import sqlite3
+import zipfile
+from pathlib import Path
+from types import SimpleNamespace
+from types import SimpleNamespace
+
+import pytest
+
+from public_grants.agent001.classification import (
+    OUTPUT_SCHEMA, CallClassificationStore, CallClassifier, CallRepository,
+    build_call_context, validate_characterization, ClassificationSchemaError,
+)
+from public_grants.agent001.search import CallSearchIndex, CallSearchService
+from public_grants.llm import SyntheticProvider
+from public_grants.rag.embeddings import DeterministicEmbeddingProvider
+from public_grants.rag.index import RAGIndex
+from public_grants.rag.retrieval import RetrievalQuery
+
+
+def characterization(**overrides):
+    value={'summary':'Financiación de proyectos de energía limpia.','topics':['energía limpia'],
+        'sectors':['industria'],'activities':['I+D energética'],'target_entities':[],
+        'geographic_scope':['Unión Europea'],'participation_mode':'consortium','funding_type':'grant'}
+    value.update(overrides);return value
+
+
+def make_corpus(tmp_path,calls=None):
+    root=tmp_path/'corpus';root.mkdir()
+    db=sqlite3.connect(root/'index.sqlite3')
+    db.executescript('''CREATE TABLE calls(source TEXT,source_id TEXT,acquisition_status TEXT,PRIMARY KEY(source,source_id));
+      CREATE TABLE captures(id TEXT PRIMARY KEY,source TEXT,source_id TEXT,captured_at TEXT,raw_json TEXT,status TEXT,manifest_json TEXT);''')
+    for i,call in enumerate(calls or [{'identifier':'C-1','title':'Clean energy','description':'Support clean energy research.'}]):
+        ident=call['identifier'];payload={'results':[{'identifier':ident,'title':call['title'],'summary':call['description'],
+            'url':f'https://example.test/{ident}','metadata':{'identifier':[ident],'title':[call['title']],
+            'summary':[call['description']],'deadlineDate':['2028-01-01'],'frameworkProgramme':['Horizon']}}]}
+        db.execute('INSERT INTO calls VALUES(?,?,?)',('sedia',ident,'acquired'))
+        db.execute('INSERT INTO captures VALUES(?,?,?,?,?,?,?)',(f'cap-{i}','sedia',ident,'2026-01-01',json.dumps(payload),'completed','{}'))
+    db.commit();db.close();return root
+
+
+def test_context_tracks_call_identity_and_compact_fingerprint(tmp_path):
+    root=make_corpus(tmp_path)
+    repo=CallRepository(root);call=repo.get('sedia','C-1')
+    prepared=build_call_context(call,repo)
+    assert call['call_context']['identifier']=='C-1'
+    assert call['title']=='Clean energy'
+    assert 'legal conditions' not in prepared['serialized'].lower()
+    assert len(prepared['fingerprint'])==64
+    assert prepared['context']['description']=='Support clean energy research.'
+
+
+def test_call_identity_matches_all_official_identifier_variants(tmp_path):
+    root=make_corpus(tmp_path)
+    with sqlite3.connect(root/'index.sqlite3') as db:
+        raw=json.loads(db.execute('SELECT raw_json FROM captures').fetchone()[0])
+        item=raw['results'][0];item.pop('identifier');item['metadata']['identifier']=['ALIAS','C-1']
+        db.execute('UPDATE captures SET raw_json=?',(json.dumps(raw),))
+    assert CallRepository(root).get('sedia','C-1')['title']=='Clean energy'
+
+
+def test_call_identity_matches_all_official_identifier_variants(tmp_path):
+    root=make_corpus(tmp_path)
+    with sqlite3.connect(root/'index.sqlite3') as db:
+        raw=json.loads(db.execute('SELECT raw_json FROM captures').fetchone()[0])
+        item=raw['results'][0];item.pop('identifier');item['metadata']['identifier']=['ALIAS','C-1']
+        db.execute('UPDATE captures SET raw_json=?',(json.dumps(raw),))
+    assert CallRepository(root).get('sedia','C-1')['title']=='Clean energy'
+
+
+def test_structural_validation_accepts_unknown_and_rejects_bad_dimensions():
+    assert validate_characterization(characterization(funding_type='unknown'))['funding_type']=='unknown'
+    with pytest.raises(ClassificationSchemaError):validate_characterization(characterization(topics='energy'))
+    with pytest.raises(ClassificationSchemaError):validate_characterization({'summary':'incompleta'})
+
+
+def test_persistence_coexists_by_model_and_resume_skips_completed(tmp_path):
+    root=make_corpus(tmp_path);repo=CallRepository(root);call=repo.get('sedia','C-1')
+    prepared=build_call_context(call,repo);store=CallClassificationStore(root);store.ensure_schema()
+    provider=SyntheticProvider(characterization())
+    classifier=CallClassifier(provider,model='fixture-qwen',model_key='qwen',store=store,output_root=tmp_path/'out')
+    first=classifier.classify(call,prepared);second=classifier.classify(call,prepared)
+    assert first['status']=='completed' and second['status']=='skipped_completed'
+    other=CallClassifier(SyntheticProvider(characterization()),model='fixture-ministral',model_key='ministral',store=store,output_root=tmp_path/'out')
+    assert other.classify(call,prepared)['status']=='completed'
+    assert {x['model'] for x in store.rows()}=={'qwen','ministral'}
+    revised=CallClassifier(SyntheticProvider(characterization(summary='Versión revisada.')),model='fixture-qwen',
+        model_key='qwen',classifier_version='agent-001-v2',store=store,output_root=tmp_path/'out')
+    assert revised.classify(call,prepared)['status']=='completed'
+    qwen_versions={x['classifier_version'] for x in store.rows() if x['model']=='qwen'}
+    assert qwen_versions=={'agent-001-v1','agent-001-v2'}
+    with sqlite3.connect(root/'index.sqlite3') as db:
+        assert db.execute('select count(*) from calls').fetchone()[0]==1
+        assert db.execute('select count(*) from agent001_classifications').fetchone()[0]==3
+
+
+def test_failed_attempt_is_preserved_and_retried_only_explicitly(tmp_path):
+    root=make_corpus(tmp_path);repo=CallRepository(root);call=repo.get('sedia','C-1')
+    prepared=build_call_context(call,repo);store=CallClassificationStore(root);store.ensure_schema()
+    provider=SyntheticProvider('not-json')
+    classifier=CallClassifier(provider,model='fixture',model_key='qwen',store=store,output_root=tmp_path/'out')
+    assert classifier.classify(call,prepared)['status']=='failed'
+    assert classifier.classify(call,prepared)['status']=='skipped_error'
+    assert classifier.classify(call,prepared,retry_errors=True)['status']=='failed'
+    assert len(provider.requests)==2 and len(store.rows())==2
+
+
+def test_baseline_and_enriched_call_profiles_search_without_inferred_exclusion(tmp_path):
+    root=make_corpus(tmp_path);call=CallRepository(root).get('sedia','C-1')
+    embedder=DeterministicEmbeddingProvider(dimensions=16)
+    index=CallSearchIndex(root)
+    base=index.build([call],embedder,model='baseline')
+    enriched=index.build([call],embedder,model='qwen',classifications={('sedia','C-1'):{
+        'characterization':characterization(target_entities=['research organization'])}})
+    assert base['documents']==enriched['documents']==1
+    service=CallSearchService(index,embedder)
+    baseline=service.search_calls('SME clean energy funding',top_k=3,index_profile='baseline')
+    enriched_result=service.search_calls('SME clean energy funding',top_k=3,index_profile=enriched['profile'])
+    assert baseline[0]['identifier']=='C-1' and enriched_result[0]['identifier']=='C-1'
+    assert 'vector' not in baseline[0] and 'representation' not in baseline[0]
+    assert service.search_calls('clean energy',filters={'source':'different'},index_profile='baseline')==[]
+
+
+def test_context_uses_existing_retriever_only_for_sparse_official_description(tmp_path):
+    root=make_corpus(tmp_path);call=CallRepository(root).get('sedia','C-1');call['description']=''
+    class Retriever:
+        def retrieve(self,query):
+            assert isinstance(query,RetrievalQuery)
+            assert query.scope.calls==( ('sedia','C-1'), )
+            return SimpleNamespace(hits=[SimpleNamespace(chunk_id='historic-chunk',text='Expected impact: clean energy.',
+                context_text='Objectives',locator={'section_hierarchy':['Scope']},document_page_start=2,document_page_end=2)])
+    prepared=build_call_context(call,CallRepository(root),retriever=Retriever())
+    assert prepared['context']['supplementary_fragments'][0]['chunk_id']=='historic-chunk'
+    assert prepared['references']==[{'chunk_id':'historic-chunk'}]
+
+
+def test_rag_index_can_be_opened_in_read_only_mode(tmp_path):
+    root=tmp_path/'corpus';RAGIndex(root)
+    reader=RAGIndex(root,read_only=True)
+    with reader.connect() as db, pytest.raises(sqlite3.OperationalError):
+        db.execute("INSERT INTO rag_meta(key,value) VALUES('blocked','yes')")
+    with sqlite3.connect(root/'rag'/'rag.sqlite3') as db:
+        assert db.execute("SELECT 1 FROM rag_meta WHERE key='blocked'").fetchone() is None
+
+
+def test_exports_are_compact_and_include_pending_model_rows(tmp_path):
+    root=make_corpus(tmp_path);repo=CallRepository(root);call=repo.get('sedia','C-1')
+    store=CallClassificationStore(root);store.ensure_schema()
+    store.save(call=call,model='qwen',context_fp='fixture',status='completed',characterization=characterization())
+    output=tmp_path/'reports';output.mkdir()
+    (output/'pilot.json').write_text(json.dumps({'calls':[{'source':'sedia','identifier':'C-1','context_path':'contexts/missing.json'}]}))
+    spec=importlib.util.spec_from_file_location('agent001_cli_test',Path(__file__).resolve().parents[1]/'scripts'/'agent_001.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    module._exports(SimpleNamespace(corpus=str(root),output=str(output)))
+    with (output/'classifications.csv').open(encoding='utf-8-sig') as stream:
+        rows=list(csv.DictReader(stream))
+    assert {row['model']:row['execution_status'] for row in rows}=={'qwen':'completed','ministral':'pending'}
+    packaged=zipfile.ZipFile(output/'AGENT-001-review.zip')
+    assert 'classifications.jsonl' in packaged.namelist()
+    assert all(not name.startswith(('logs/','evidence-bundles/')) for name in packaged.namelist())
