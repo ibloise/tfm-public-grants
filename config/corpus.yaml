@@ -1,0 +1,12 @@
+version: 1
+sources:
+  sedia:
+    enabled: true
+    selection:
+      mode: explicit
+      identifiers: []
+  bdns:
+    enabled: true
+    selection:
+      mode: explicit
+      identifiers: []

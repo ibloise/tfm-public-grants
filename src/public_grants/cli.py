@@ -23,6 +23,9 @@ from dataclasses import asdict
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='public-grants')
     sub = parser.add_subparsers(dest='command', required=True)
+    init_cmd=sub.add_parser('init', help='inicializa la base operativa vacía y el almacén documental')
+    init_cmd.add_argument('--config',default='config/application.yaml')
+    init_cmd.add_argument('--corpus-manifest',default='config/corpus.yaml')
     for name in ('discover', 'acquire'):
         cmd = sub.add_parser(name)
         cmd.add_argument('--source', choices=['bdns', 'sedia'], required=True)
@@ -708,6 +711,9 @@ def main(argv=None):
             result['embedding_store_exists']=embedding_path.exists()
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
+    if args.command == 'init':
+        from .persistence.cli import main as init_main
+        return init_main(['--config',args.config,'--corpus-manifest',args.corpus_manifest])
     if args.command == 'acquire' and args.plan:
         if args.latest is not None or args.identifiers:
             parser.error('--plan no se puede combinar con --latest o --id')

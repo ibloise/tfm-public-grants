@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "public-grants"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["httpx>=0.28,<1", "numpy>=1.26,<3", "pydantic>=2.7,<3"]
+dependencies = ["httpx>=0.28,<1", "numpy>=1.26,<3", "pydantic>=2.7,<3", "SQLAlchemy>=2.0,<3", "alembic>=1.13,<2", "PyYAML>=6,<7"]
 
 [project.scripts]
 public-grants = "public_grants.cli:main"

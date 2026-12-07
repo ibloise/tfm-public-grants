@@ -1,0 +1,22 @@
+"""Almacén físico de originales y derivados direccionado por SHA-256."""
+from hashlib import sha256
+from pathlib import Path
+import os, tempfile
+
+class DocumentStorage:
+    def __init__(self,root):
+        self.root=Path(root); self.originals=self.root/'originals'; self.derived=self.root/'derived'
+    def initialize(self):
+        self.originals.mkdir(parents=True,exist_ok=True); self.derived.mkdir(parents=True,exist_ok=True)
+    def put(self,content:bytes,*,derived=False,suffix=''):
+        digest=sha256(content).hexdigest(); base=self.derived if derived else self.originals
+        target=base/digest[:2]/(digest+suffix); target.parent.mkdir(parents=True,exist_ok=True)
+        if not target.exists():
+            fd,tmp=tempfile.mkstemp(dir=target.parent,prefix='.pending-')
+            try:
+                with os.fdopen(fd,'wb') as stream: stream.write(content); stream.flush(); os.fsync(stream.fileno())
+                try: os.link(tmp,target)
+                except FileExistsError: pass
+            finally:
+                if os.path.exists(tmp): os.unlink(tmp)
+        return target,digest
