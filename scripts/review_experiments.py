@@ -66,21 +66,273 @@ def _rating_form(reviews,call,model,key_suffix):
             reviews.rate_classification(call['source'],call['identifier'],model,rating,observations)
             st.success('Valoración guardada.')
 
+def _render_evidence_details(st,evidence,evidence_id):
+    st.markdown(f"**Evidencia {evidence_id} · {evidence.get('locator',{}).get('label') or 'Documento'}**")
+    references=evidence.get('document_references') or []
+    source_name=next((x.get('title') or x.get('name') or x.get('filename') for x in references
+        if isinstance(x,dict) and (x.get('title') or x.get('name') or x.get('filename'))),None)
+    if source_name:st.caption(f'Documento de origen: {source_name}')
+    st.caption(' / '.join(evidence.get('section_hierarchy') or []) or 'Sección no indicada')
+    if evidence.get('page_start'):st.caption(f"Página {evidence['page_start']}"+(f"–{evidence['page_end']}" if evidence.get('page_end') not in (None,evidence.get('page_start')) else ''))
+    st.text(evidence.get('text') or '')
+    if evidence.get('context_text'):st.caption(evidence['context_text'])
+    for reference in references:
+        if isinstance(reference,str) and reference.startswith(('http://','https://')):
+            st.link_button('Abrir documento original',reference)
+        elif isinstance(reference,dict):
+            url=reference.get('url') or reference.get('href')
+            if url:st.link_button('Abrir documento original',url)
+
+def _render_assistant(st,args):
+    import json
+    from public_grants.agent004.service import chat,conversations
+    from public_grants.agent004.persistence import ConversationStore
+    from public_grants.agent001.search import CallSearchIndex
+    st.subheader('Asistente de financiación pública')
+    st.caption('Consulta convocatorias, requisitos y evaluaciones trazables. La relevancia temática no implica elegibilidad.')
+    output=Path(args.output).parent/'agent-004'
+    try:rows=conversations(output=output)
+    except (OSError,ValueError):rows=[]
+    known=[x['conversation_id'] for x in rows]
+    current=st.session_state.get('agent005_conversation')
+    left,right=st.columns([4,1])
+    if right.button('Nueva conversación',use_container_width=True):
+        data=ConversationStore(output).create();st.session_state['agent005_conversation']=data['conversation_id'];st.rerun()
+    if known:
+        labels={x['conversation_id']:f"{x['conversation_id'][:8]} · {len(x.get('messages',[]))} mensajes" for x in rows}
+        selected=left.selectbox('Conversaciones anteriores',known,
+            index=known.index(current) if current in known else 0,
+            format_func=lambda value:labels[value],key='agent005_conversation_select')
+        st.session_state['agent005_conversation']=selected
+    elif current not in known:
+        st.info('Crea una conversación para empezar. No se cargan modelos hasta enviar un mensaje.')
+        return
+    conversation_id=st.session_state['agent005_conversation']
+    conversation=ConversationStore(output).load(conversation_id)
+    facts=conversation.get('profile',{}).get('facts',{})
+    st.sidebar.caption(f"Estado del último turno: {conversation.get('turn_status','idle')}")
+    with st.sidebar:
+        st.markdown('### Perfil del solicitante')
+        labels={'entity_type':'Tipo de entidad','country':'País','sector':'Sector','activities':'Actividades',
+            'project_description':'Proyecto','consortium':'Consorcio'}
+        if not facts:st.caption('Aún no hay datos registrados.')
+        for key,item in facts.items():
+            certainty={'explicit':'Confirmado por el usuario','inferred':'Inferido, pendiente de confirmar','unknown':'Desconocido'}.get(item.get('certainty'),'Desconocido')
+            value=item.get('value') or 'Sin dato'
+            st.markdown(f"**{labels.get(key,key.replace('_',' ').title())}:** {value}")
+            st.caption(certainty)
+        st.caption(f"Versión de perfil {conversation.get('profile',{}).get('version',0)}")
+        with st.expander('Modelos y ejecución efectivos'):
+            log_path=ConversationStore(output).path(conversation_id)/'logs'/'inference.jsonl'
+            latest=None
+            if log_path.is_file():
+                for line in log_path.read_text(encoding='utf-8').splitlines():
+                    try:latest=json.loads(line)
+                    except ValueError:continue
+            if latest:
+                actual=latest.get('effective_model') or {}
+                st.write(f"Orquestador efectivo: {actual.get('name') or latest.get('model')}")
+                identity=' · '.join(str(actual.get(key)) for key in ('family','parameter_size','quantization') if actual.get(key))
+                if identity:st.caption(identity)
+                gpu=actual.get('gpu_execution') or {}
+                if gpu:st.caption(f"Runtime GPU: {gpu.get('processor','estado no indicado')} · contexto cargado {gpu.get('context_length','no indicado')}")
+            actual_components=[]
+            for ref in conversation.get('results',[]):
+                if ref.get('kind') not in {'investigation','assessment'}:continue
+                try:_,artifact=ConversationStore(output).result(conversation_id,ref['result_id'])
+                except (OSError,ValueError,KeyError):continue
+                names=artifact.get('models') or {}
+                model=artifact.get('model') or artifact.get('model_name')
+                if names:actual_components.append(', '.join(f'{key}: {value}' for key,value in names.items()))
+                elif model:actual_components.append(f"Evaluador documental: {model}")
+            for value in dict.fromkeys(actual_components):st.caption(value)
+        with st.expander('Configuración avanzada de modelos y búsqueda'):
+            model_options=['qwen','ministral','luna']
+            orchestrator=st.selectbox('Orquestador',model_options,index=0,key='agent005_orchestrator')
+            evaluator=st.selectbox('Evaluador documental',['qwen','ministral'],index=0,key='agent005_evaluator')
+            verifier=st.selectbox('Verificador',model_options,index=2,key='agent005_verifier')
+            assessor=st.selectbox('Evaluador de cumplimiento',model_options,index=0,key='agent005_assessor')
+            try:profiles={x['profile'] for x in CallSearchIndex(args.corpus).profiles()}
+            except (OSError,ValueError):profiles={'baseline'}
+            enriched='enriched:qwen:agent-001-v1'
+            default_profile=enriched if enriched in profiles else 'baseline'
+            profile_options=['baseline']+sorted(x for x in profiles if x!='baseline')
+            search_profile=st.selectbox('Perfil de búsqueda',profile_options,
+                index=profile_options.index(default_profile),key='agent005_search_profile')
+            st.caption(f"Uso efectivo: {orchestrator} · {evaluator} · {verifier} · {assessor} · {search_profile}")
+            if enriched not in profiles:st.info('Índice enriquecido Qwen no disponible; se usa baseline.')
+            max_iterations=st.number_input('Límite de iteraciones',min_value=1,max_value=20,value=10,step=1)
+    for message in conversation.get('messages',[]):
+        with st.chat_message('user' if message.get('role')=='user' else 'assistant'):
+            st.markdown(message.get('content',''))
+            if message.get('references'):
+                with st.expander('Referencias consultadas'):
+                    st.caption('Se comprueba que las evidencias pertenecen al resultado citado; esa comprobación no valida semánticamente la afirmación de la respuesta.')
+                    for ref in message['references']:
+                        st.caption(f"{ref.get('kind')} · {ref.get('source') or ''}/{ref.get('call_id') or ''} · {ref.get('evaluation_id') or ref.get('result_id')}")
+                        if ref.get('evidence_ids'):
+                            st.write('Evidencias: '+', '.join(ref['evidence_ids']))
+                            try:
+                                _,artifact=ConversationStore(output).result(conversation_id,ref['result_id'])
+                                evaluation_id=ref.get('evaluation_id') or artifact.get('evaluation_id')
+                                if evaluation_id:
+                                    evidence_store=EvaluationStore(args.agent002_output)
+                                    evidence={x.get('evidence_id'):x for x in evidence_store.evidences(evaluation_id)}
+                                    for evidence_id in ref['evidence_ids']:
+                                        row=evidence.get(evidence_id)
+                                        if row is None and '::' in evidence_id:
+                                            source_evaluation,local_id=evidence_id.split('::',1)
+                                            row=next((x for x in evidence_store.evidences(source_evaluation)
+                                                if x.get('evidence_id')==local_id),None)
+                                        if row:
+                                            _render_evidence_details(st,row,evidence_id)
+                            except (OSError,ValueError,KeyError):st.caption('La evidencia citada no está disponible en el almacén local.')
+    recommendations=conversation.get('recommended_calls',[])
+    if recommendations:
+        st.markdown('### Convocatorias recomendadas')
+        st.caption('Ordenadas por relevancia temática; no constituyen una evaluación de elegibilidad.')
+        recovered=conversation.get('recovered_calls',[])
+        st.caption(f"{len(recovered)} recuperadas · {len(recommendations)} recomendadas · {len(conversation.get('selected_calls',[]))} seleccionadas · {len(conversation.get('evaluated_calls',[]))} evaluadas")
+        if len(recommendations)>10:st.caption(f'Mostrando las 10 más recientes; hay {len(recommendations)-10} recomendaciones anteriores en “Más recomendaciones”.')
+        for item in recommendations[-10:]:
+            title=item.get('title') or item.get('call_id')
+            with st.container(border=True):
+                st.markdown(f"**{title}**")
+                st.caption(f"{item.get('programme') or 'Programa no indicado'} · Cierre: {item.get('closing_date') or 'No indicado'} · Estado: {item.get('status') or 'No indicado'}")
+                st.write(item.get('summary') or 'Resumen no disponible.')
+                if item.get('topics'):st.caption('Temáticas: '+', '.join(item['topics']))
+                if item.get('summary_truncated') or item.get('topics_truncated'):
+                    st.caption('Se muestra un resumen compacto; consulta la ficha para los datos completos.')
+                if item.get('url'):st.link_button('Fuente oficial',item['url'])
+                a,b,c=st.columns(3)
+                if a.button('Consultar ficha',key=f"call-detail-{item['source']}-{item['call_id']}"):
+                    st.session_state['agent005_seed']=f"Consulta la ficha de la convocatoria {item['call_id']} de {item['source']}."
+                if b.button('Seleccionar',key=f"call-select-{item['source']}-{item['call_id']}"):
+                    st.session_state['agent005_seed']=f"Selecciono la convocatoria {item['call_id']} de {item['source']}."
+                if c.button('Evaluar elegibilidad',key=f"call-assess-{item['source']}-{item['call_id']}"):
+                    st.session_state['agent005_seed']=f"Selecciono {item['call_id']} de {item['source']} y solicito una evaluación global de elegibilidad."
+        if len(recommendations)>10:
+            with st.expander(f"Más recomendaciones ({len(recommendations)-10})"):
+                for item in recommendations[:-10]:
+                    st.markdown(f"- **{item.get('title') or item.get('call_id')}** · {item.get('source')}/{item.get('call_id')} · {item.get('programme') or 'Programa no indicado'}")
+        recommended_keys={(x.get('source'),str(x.get('call_id'))) for x in recommendations}
+        remaining=[x for x in recovered if (x.get('source'),str(x.get('call_id'))) not in recommended_keys]
+        if remaining:
+            with st.expander(f"Otras convocatorias recuperadas ({len(remaining)})"):
+                for item in remaining:
+                    st.markdown(f"- **{item.get('title') or item.get('call_id')}** · {item.get('programme') or 'Programa no indicado'} · posición {item.get('position')}")
+    assessments=[(ref,ConversationStore(output).result(conversation_id,ref['result_id'])[1])
+        for ref in conversation.get('results',[]) if ref.get('kind')=='assessment']
+    if assessments:
+        st.markdown('### Evaluaciones de elegibilidad')
+        for ref,assessment in assessments:
+            conclusion=assessment.get('conclusion') or {};status=conclusion.get('status','indeterminate')
+            label={'eligible':'Elegible según los requisitos evaluados','not_eligible':'No elegible por impedimentos establecidos',
+                'indeterminate':'Elegibilidad indeterminada'}.get(status,'Elegibilidad indeterminada')
+            if assessment.get('scope')!='eligibility':label='Evaluación focalizada · no permite concluir elegibilidad global'
+            with st.container(border=True):
+                st.markdown(f"**{label}**")
+                if ref.get('profile_version')!=conversation.get('profile',{}).get('version'):
+                    st.warning(f"Esta evaluación corresponde a la versión {ref.get('profile_version')} del perfil; la versión actual es {conversation.get('profile',{}).get('version')}.")
+                st.write(conclusion.get('qualification') or 'Conclusión no disponible.')
+                rows=[]
+                blockers=set(conclusion.get('blocking_requirement_ids',[]))
+                for item in assessment.get('requirements',[]):
+                    req=item.get('requirement',{});ver=item.get('verification') or {};outcome=item.get('outcome') or {}
+                    rows.append({'Requisito':req.get('statement') or req.get('id'),
+                        'Verificación documental':ver.get('global_status') or 'Pendiente',
+                        'Cumplimiento':outcome.get('status') or 'Indeterminado',
+                        'Impedimento obligatorio':'Sí' if req.get('id') in blockers else ''})
+                if rows:st.dataframe(rows,use_container_width=True,hide_index=True)
+                if assessment.get('call',{}).get('url'):st.link_button('Abrir fuente oficial',assessment['call']['url'])
+                evidence_store=EvaluationStore(args.agent002_output)
+                try:evidence_by_id={x.get('evidence_id'):x for x in evidence_store.evidences(assessment['evaluation_id'])}
+                except (OSError,KeyError,ValueError):evidence_by_id={}
+                for item in assessment.get('requirements',[]):
+                    req=item.get('requirement') or {};ver=item.get('verification') or {};outcome=item.get('outcome') or {}
+                    title=req.get('statement') or req.get('id') or 'Requisito'
+                    with st.expander(f"Detalle · {title}"):
+                        if req.get('conditions'):st.markdown('**Condiciones:** '+'; '.join(req['conditions']))
+                        if req.get('exceptions'):st.markdown('**Alternativas y excepciones:** '+'; '.join(req['exceptions']))
+                        st.markdown('**Verificación documental**');st.write(ver.get('explanation') or ver.get('global_status') or 'Pendiente')
+                        st.markdown('**Cumplimiento del perfil**');st.write(outcome.get('justification') or 'Indeterminado')
+                        ids=req.get('evidence_ids') or []
+                        for evidence_id in ids:
+                            evidence=evidence_by_id.get(evidence_id)
+                            if evidence:
+                                _render_evidence_details(st,evidence,evidence_id)
+                            else:st.caption(f'Evidencia {evidence_id}: no disponible en el almacén local.')
+                pending=[q for item in assessment.get('requirements',[]) for q in (item.get('outcome') or {}).get('additional_information_needed',[])]
+                if pending:
+                    st.markdown('**Información pendiente**')
+                    for question in dict.fromkeys(pending):st.markdown(f'- {question}')
+    with st.expander('Exportar conversación'):
+        if st.button('Preparar paquete de revisión',key=f'export-{conversation_id}'):
+            from public_grants.agent004.exports import export_conversation
+            path=export_conversation(conversation_id,output=output,agent002_output=args.agent002_output)
+            st.session_state['agent005_export_path']=str(path)
+        export_path=st.session_state.get('agent005_export_path')
+        if export_path and Path(export_path).is_file():
+            st.download_button('Descargar paquete ZIP',Path(export_path).read_bytes(),
+                file_name=f'{conversation_id}.zip',mime='application/zip')
+    prompt=st.chat_input('Describe tu entidad o pregunta sobre financiación…')
+    prompt=prompt or st.session_state.pop('agent005_seed',None)
+    if prompt:
+        progress=st.status('Iniciando turno…',expanded=True)
+        labels={'search_calls':'Buscando convocatorias','get_call':'Consultando ficha de convocatoria',
+            'investigate_call':'Investigando documentación','assess_call':'Evaluando cumplimiento',
+            'investigating_documentation':'Investigando documentación','identifying_requirements':'Identificando requisitos',
+            'verifying_requirements':'Verificando requisitos','evaluating_compliance':'Evaluando cumplimiento',
+            'search_evidence':'Buscando evidencias','read_evidence':'Consultando evidencias',
+            'expand_evidence':'Ampliando contexto documental','update_memory':'Actualizando hallazgos',
+            'update_profile':'Actualizando perfil','respond':'Elaborando respuesta'}
+        def on_event(event):
+            action=event.get('event','')
+            details=event.get('details') or {};label=labels.get(action,action.replace('_',' ').capitalize())
+            if details.get('call_id'):label+=f" · {details['call_id']}"
+            if details.get('requirement_id'):label+=f" · {details['requirement_id']}"
+            if details.get('iteration') is not None:label+=f" · iteración {details['iteration']}"
+            if details.get('completed') is not None and details.get('total') is not None:
+                label+=f" · {details['completed']}/{details['total']} requisitos"
+            if event.get('status')=='cached':label+=' · resultado reutilizado'
+            progress.update(label=label,state='running')
+        try:
+            result=chat(prompt,conversation_id=conversation_id,corpus=args.corpus,output=output,
+                agent002_output=args.agent002_output,agent003_output=args.agent003_output,
+                orchestrator_model=orchestrator,evaluator_model=evaluator,verifier_model=verifier,
+                assessment_model=assessor,search_profiles=profiles,on_event=on_event,
+                max_iterations=int(max_iterations))
+            progress.update(label='Turno completado',state='complete')
+            st.rerun()
+        except Exception as exc:
+            progress.update(label='No se pudo completar el turno',state='error')
+            st.error(f'{type(exc).__name__}: {exc}')
+    if conversation.get('turn_status') in {'interrupted','partial','failed'}:
+        if st.button('Reintentar último turno'):
+            try:
+                result=chat('',conversation_id=conversation_id,corpus=args.corpus,output=output,
+                    agent002_output=args.agent002_output,agent003_output=args.agent003_output,
+                    orchestrator_model=orchestrator,evaluator_model=evaluator,verifier_model=verifier,
+                    assessment_model=assessor,search_profiles=profiles,max_iterations=int(max_iterations),retry=True)
+                st.rerun()
+            except Exception as exc:st.error(f'{type(exc).__name__}: {exc}')
+
 def main():
     import streamlit as st
-    args=_args();st.set_page_config(page_title='Convocatorias · AGENT-001',layout='wide')
+    args=_args();st.set_page_config(page_title='Asistente de financiación pública',layout='wide')
     try:
         repo=CallRepository(args.corpus);calls=repo.calls()
     except (OSError,ValueError) as exc:
         st.error(f'No se puede leer el corpus configurado: {exc}');return
     classifications=CallClassificationStore(args.corpus);by_call_model=_classification_rows(classifications,Path(args.output)/'pilot.json')
     reviews=HumanReviewStore(args.output)
-    st.title('Convocatorias de financiación')
-    st.caption('Exploración y evaluación del piloto de caracterización. La información inferida orienta la búsqueda; no determina elegibilidad.')
-    screen=st.sidebar.radio('Sección',['Explorador de convocatorias','Comparación de clasificadores',
-        'Evaluación del buscador','Evaluaciones documentales','Elegibilidad'],key='agent001_screen')
+    screen=st.sidebar.radio('Sección',['Asistente','Explorador de convocatorias','Evaluaciones documentales',
+        'Elegibilidad','Experimentos y revisión','Comparación de clasificadores','Evaluación del buscador'],
+        index=0,key='agent001_screen')
 
-    if screen=='Explorador de convocatorias':
+    if screen=='Asistente':
+        _render_assistant(st,args)
+    elif screen=='Explorador de convocatorias':
         st.subheader('Explorador de convocatorias')
         search=st.text_input('Buscar por título, identificador o descripción')
         a,b,c=st.columns(3)
@@ -141,6 +393,14 @@ def main():
         st.markdown('**Documentación de la fuente**')
         if call.get('url'):st.link_button('Página oficial y documentación disponible',call['url'])
 
+    elif screen=='Experimentos y revisión':
+        st.subheader('Experimentos y revisión')
+        st.caption('Las vistas de comparación y búsqueda experimental siguen disponibles en la navegación secundaria.')
+        st.markdown('- Comparación de clasificadores: revisión humana de AGENT-001.\n- Evaluación del buscador: comparación de perfiles de búsqueda.')
+        if st.button('Abrir comparación de clasificadores'):
+            st.session_state['agent001_screen']='Comparación de clasificadores';st.rerun()
+        if st.button('Abrir evaluación del buscador'):
+            st.session_state['agent001_screen']='Evaluación del buscador';st.rerun()
     elif screen=='Comparación de clasificadores':
         st.subheader('Comparación de Qwen y Ministral')
         pilot=_safe_json((Path(args.output)/'pilot.json').read_text(encoding='utf-8')) if (Path(args.output)/'pilot.json').is_file() else {}

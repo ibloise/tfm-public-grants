@@ -1,12 +1,21 @@
 """Memoria conversacional atómica con artefactos independientes por resultado."""
 from __future__ import annotations
 from datetime import datetime,timezone
-import json,os,re,tempfile,uuid
+import json,os,re,tempfile,uuid,fcntl
+from contextlib import contextmanager
 from pathlib import Path
 
 _ID=re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$')
 def now():return datetime.now(timezone.utc).isoformat()
 def fingerprint(value):return __import__('hashlib').sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def semantic_profile(value):
+    """Datos funcionales del perfil; excluye procedencia y marcas temporales."""
+    facts=value.get('facts',{}) if isinstance(value,dict) else {}
+    return {key:{'value':item.get('value'),'certainty':item.get('certainty','explicit')}
+        for key,item in sorted(facts.items()) if isinstance(item,dict) and item.get('certainty','explicit')=='explicit'}
+
+def profile_fingerprint(value):return fingerprint(semantic_profile(value))
 
 class ConversationStore:
     def __init__(self,root='reports/agent-004'):
@@ -14,6 +23,14 @@ class ConversationStore:
     def path(self,conversation_id):
         if not isinstance(conversation_id,str) or not _ID.fullmatch(conversation_id):raise ValueError('conversation_id no válido.')
         return self.conversations/conversation_id
+    @contextmanager
+    def lock(self,conversation_id):
+        folder=self.path(conversation_id);folder.mkdir(parents=True,exist_ok=True)
+        with (folder/'.turn.lock').open('a',encoding='utf-8') as stream:
+            try:fcntl.flock(stream.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError as exc:raise RuntimeError('Ya hay un turno ejecutándose en esta conversación.') from exc
+            try:yield
+            finally:fcntl.flock(stream.fileno(),fcntl.LOCK_UN)
     @staticmethod
     def _atomic(path,value):
         path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
@@ -35,7 +52,8 @@ class ConversationStore:
         folder.mkdir(parents=True);(folder/'results').mkdir();(folder/'logs').mkdir()
         data={'conversation_id':conversation_id,'created_at':now(),'updated_at':now(),
             'messages':[],'profile':{'version':0,'facts':{}},'profile_history':[],
-            'selected_calls':[],'results':[],'pending_questions':[],'turn_status':'idle'}
+            'recovered_calls':[],'recommended_calls':[],'selected_calls':[],'evaluated_calls':[],
+            'results':[],'turns':[],'pending_questions':[],'turn_status':'idle'}
         self._atomic(folder/'conversation.json',data);return data
     def load(self,conversation_id):
         data=self._read(self.path(conversation_id)/'conversation.json')
@@ -45,11 +63,11 @@ class ConversationStore:
     def append_message(self,conversation_id,role,content):
         data=self.load(conversation_id);msg={'message_id':uuid.uuid4().hex,'role':role,'content':content,'at':now()}
         data['messages'].append(msg);self.save(conversation_id,data);return msg
-    def save_result(self,conversation_id,kind,artifact,summary,*,profile_version=None,profile_fingerprint=None):
+    def save_result(self,conversation_id,kind,artifact,summary,*,profile_version=None,profile_fingerprint=None,turn_id=None):
         data=self.load(conversation_id);result_id='R'+uuid.uuid4().hex[:12]
         artifact_path=self.path(conversation_id)/'results'/f'{result_id}.json';self._atomic(artifact_path,artifact)
         ref={'result_id':result_id,'kind':kind,'summary':summary,'artifact_file':artifact_path.name,
-            'profile_version':profile_version,'profile_fingerprint':profile_fingerprint,'created_at':now()}
+            'profile_version':profile_version,'profile_fingerprint':profile_fingerprint,'turn_id':turn_id,'created_at':now()}
         data['results'].append(ref);self.save(conversation_id,data);return ref
     def result(self,conversation_id,result_id):
         data=self.load(conversation_id);ref=next((x for x in data['results'] if x['result_id']==result_id),None)
@@ -60,7 +78,12 @@ class ConversationStore:
         with path.open('a',encoding='utf-8') as stream:
             stream.write(json.dumps({'at':now(),**event},ensure_ascii=False)+'\n');stream.flush();os.fsync(stream.fileno())
     def append_log(self,conversation_id,turn_id,iteration,value):
-        self._atomic(self.path(conversation_id)/'logs'/f'{turn_id}-{iteration:03d}.json',value)
+        """Conserva cada registro técnico/funcional sin sobrescribir la métrica de inferencia."""
+        folder=self.path(conversation_id)/'logs';folder.mkdir(parents=True,exist_ok=True)
+        name='actions.jsonl' if 'action' in value else 'inference.jsonl'
+        with (folder/name).open('a',encoding='utf-8') as stream:
+            stream.write(json.dumps({'turn_id':turn_id,'iteration':iteration,'at':now(),**value},ensure_ascii=False)+'\n')
+            stream.flush();os.fsync(stream.fileno())
     def list(self):
         if not self.conversations.is_dir():return []
         return [v for p in self.conversations.iterdir() if p.is_dir() for v in [self._read(p/'conversation.json')] if v]

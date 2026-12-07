@@ -69,6 +69,7 @@ def test_end_to_end_discovery_profile_update_and_reused_research(tmp_path,monkey
         action('search_calls',{'query':'PYME española IA salud','top_k':5,'index_profile':'baseline'}),
         # Filled dynamically in Fake generation via a sentinel.
         {'action':'__respond_discovery__'},
+        action('select_call',{'source':'sedia','call_id':'CALL-1'}),
         action('assess_call',{'source':'sedia','call_id':'CALL-1'}),
         {'action':'__respond_first_assessment__'},
         action('update_profile',{'changes':[{'field':'consortium','value':'Universidad francesa participante','certainty':'explicit'}]}),
@@ -108,4 +109,5 @@ def test_end_to_end_discovery_profile_update_and_reused_research(tmp_path,monkey
     saved=conversation(first['conversation_id'],output=common['output'])
     assert saved['profile']['version']==2
     assert len(saved['results'])==3
+    assert saved['selected_calls']==[{'source':'sedia','call_id':'CALL-1'}]
     assert len(conversations(output=common['output']))==1

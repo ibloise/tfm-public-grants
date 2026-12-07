@@ -33,6 +33,10 @@ ASSESS_SCHEMA={'type':'object','additionalProperties':False,'properties':{
 
 def _now():return datetime.now(timezone.utc).isoformat()
 def _fingerprint(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def _semantic_profile(value):
+    facts=value.get('facts',{}) if isinstance(value,dict) else {}
+    return {key:{'value':item.get('value'),'certainty':item.get('certainty','explicit')}
+        for key,item in sorted(facts.items()) if isinstance(item,dict) and item.get('certainty','explicit')=='explicit'}
 def _identity(manifest):return (manifest.get('document_identity') or {}).get('fingerprint')
 def _model_signature(value):
     if not isinstance(value,dict):return None
@@ -113,7 +117,7 @@ def _global(r):
     return 'supported'
 
 def verify_evaluation(evaluation_id,*,model='luna',source=None,provider=None,
-        agent002_output=DEFAULT_AGENT002,output=DEFAULT_OUTPUT,corpus=DEFAULT_CORPUS):
+        agent002_output=DEFAULT_AGENT002,output=DEFAULT_OUTPUT,corpus=DEFAULT_CORPUS,on_event=None):
     """Verifica hallazgos AGENT-002. Nunca recibe datos del solicitante."""
     a2,manifest,result,evidence=_files(evaluation_id,agent002_output,output)
     _check_identity(corpus,manifest)
@@ -133,6 +137,7 @@ def verify_evaluation(evaluation_id,*,model='luna',source=None,provider=None,
         model_identity=initialized_identity or model_identity
     signature=_model_signature(model_identity)
     active=[]
+    total=len(requirements)
     for requirement in result.get('findings',[]):
         ids=requirement.get('evidence_ids') or []
         if requirement.get('kind') not in {'requirement','condition','exception'} or not ids:continue
@@ -140,7 +145,13 @@ def verify_evaluation(evaluation_id,*,model='luna',source=None,provider=None,
         fingerprint=_fingerprint({k:requirement.get(k) for k in ('statement','kind','obligation','conditions','exceptions','evidence_ids')})
         prior=matching(requirement,signature)
         if prior:
-            active.append(prior);continue
+            active.append(prior)
+            if on_event:on_event({'event':'verifying_requirements','status':'cached','details':{
+                'evaluation_id':evaluation_id,'requirement_id':requirement.get('id'),
+                'completed':len(active),'total':total}})
+            continue
+        if on_event:on_event({'event':'verifying_requirements','status':'running','details':{
+            'evaluation_id':evaluation_id,'requirement_id':requirement.get('id'),'completed':len(active),'total':total}})
         payload={'call_context':manifest.get('call_context'),'requirement':{k:requirement.get(k) for k in
             ('id','statement','kind','obligation','conditions','exceptions')},
             'evidence':[{'evidence_id':eid,'text':evidence[eid].get('text'),
@@ -163,6 +174,8 @@ def verify_evaluation(evaluation_id,*,model='luna',source=None,provider=None,
                 'evidence_ids':ids,'model':model,'model_name':model_name,'model_identity':model_identity,
                 'contract_version':VERIFY_VERSION,'technical_status':'error','error':{'type':type(exc).__name__,'message':str(exc)},'created_at':_now()}
         items.append(row);active.append(row);store.save_verifications(evaluation_id,items)
+        if on_event:on_event({'event':'verifying_requirements','status':'completed' if row.get('technical_status')=='completed' else 'error',
+            'details':{'evaluation_id':evaluation_id,'requirement_id':requirement.get('id'),'completed':len(active),'total':total}})
         print(f"Verificación {requirement['id']} · {row['technical_status']} · {row.get('global_status',row.get('error'))}")
     return {'evaluation_id':evaluation_id,'document_identity':identity,'items':active,
         'status':'completed' if all(x.get('technical_status')=='completed' for x in active) else 'partial'}
@@ -170,9 +183,14 @@ def verify_evaluation(evaluation_id,*,model='luna',source=None,provider=None,
 def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=None,
         evaluator_model='qwen',verifier_model='luna',assessment_model='qwen',
         agent002_output=DEFAULT_AGENT002,output=DEFAULT_OUTPUT,provider_factory=None,corpus=DEFAULT_CORPUS,
-        objective='Investigar requisitos de elegibilidad',allow_research=False,max_iterations=12):
+        objective='Investigar requisitos de elegibilidad',allow_research=False,max_iterations=12,on_event=None):
     """Contrasta perfil y requisitos; investigación y verificación se ejecutan por separado."""
     if not isinstance(applicant_profile,dict):raise ValueError('applicant_profile debe ser un objeto JSON.')
+    if 'facts' not in applicant_profile:
+        applicant_profile={'version':0,'facts':{key:{'value':value,'certainty':'explicit'}
+            for key,value in applicant_profile.items()}}
+    applicant_profile={**applicant_profile,'facts':{key:item for key,item in (applicant_profile.get('facts') or {}).items()
+        if isinstance(item,dict) and item.get('certainty','explicit')=='explicit'}}
     a2_store=EvaluationStore(agent002_output)
     if not evaluation_id:
         candidates=[]
@@ -183,8 +201,9 @@ def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=Non
         if candidates:evaluation_id=candidates[0]['evaluation_id']
         elif allow_research:
             from ..agent002.service import evaluate_call
+            if on_event:on_event({'event':'investigating_documentation','status':'started','details':{'source':source,'call_id':str(call_id)}})
             research=evaluate_call(call_id,objective,source=source,model=evaluator_model,max_iterations=max_iterations,
-                corpus=corpus,output=agent002_output,scope='eligibility')
+                corpus=corpus,output=agent002_output,scope='eligibility',on_event=on_event)
             if research.get('status')!='completed':raise RuntimeError(f"La investigación documental finalizó como {research.get('status')}.")
             evaluation_id=research['evaluation_id']
         else:raise ValueError('No existe una investigación AGENT-002 compatible; proporcione evaluation_id o allow_research=True.')
@@ -193,10 +212,14 @@ def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=Non
     if str(manifest.get('call',{}).get('identifier'))!=str(call_id):raise ValueError('La evaluación documental corresponde a otra convocatoria.')
     if manifest.get('scope','focused')!='eligibility':
         raise ValueError('La evaluación documental es focalizada; no permite consolidar elegibilidad global.')
+    if on_event:on_event({'event':'identifying_requirements','status':'completed','details':{
+        'evaluation_id':evaluation_id,'requirement_count':len(result.get('findings',[]))}})
     store=Agent003Store(output)
+    if on_event:on_event({'event':'verifying_requirements','status':'started','details':{
+        'evaluation_id':evaluation_id,'requirement_count':sum(x.get('kind') in {'requirement','condition'} for x in result.get('findings',[]))}})
     verify_provider=provider_factory(verifier_model) if provider_factory else None
     verification=verify_evaluation(evaluation_id,model=verifier_model,provider=verify_provider,
-        agent002_output=agent002_output,output=output,corpus=corpus)
+        agent002_output=agent002_output,output=output,corpus=corpus,on_event=on_event)
     verifier_identity=_selected_model_identity(verifier_model,verify_provider) if provider_factory else _selected_model_identity(verifier_model)
     verified_by_fingerprint={x.get('requirement_fingerprint'):x for x in verification['items']
         if x.get('document_identity')==_identity(manifest) and x.get('model')==verifier_model and
@@ -205,7 +228,7 @@ def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=Non
     requirement_fingerprints={req['id']:_fingerprint({k:req.get(k) for k in
         ('statement','kind','obligation','conditions','exceptions','evidence_ids')}) for req in requirements}
     selected_verifications={req_id:verified_by_fingerprint.get(fp) for req_id,fp in requirement_fingerprints.items()}
-    profile_hash=_fingerprint(applicant_profile)
+    profile_hash=_fingerprint(_semantic_profile(applicant_profile))
     assessment_identity=None if provider_factory else _selected_model_identity(assessment_model)
     config={'evaluation_id':evaluation_id,'document_identity':_identity(manifest),'profile_fingerprint':profile_hash,
         'evaluator_model':manifest.get('model'),'evaluator_version':manifest.get('evaluator_version'),
@@ -239,7 +262,9 @@ def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=Non
             raise RuntimeError('La identidad efectiva del modelo de cumplimiento cambió antes de la inferencia.')
     elif compliance_provider is not None:
         model_identity=getattr(compliance_provider,'model_identity',None)
-    for req,fp,vr in pending:
+    for index,(req,fp,vr) in enumerate(pending,1):
+        if on_event:on_event({'event':'evaluating_compliance','status':'running','details':{
+            'call_id':str(call_id),'requirement_id':req.get('id'),'completed':index-1,'total':len(pending)}})
         if req.get('kind') not in {'requirement','condition'}:continue
         row={'requirement':req,'requirement_fingerprint':fp,'verification':vr,
             'verification_fingerprint':(vr or {}).get('requirement_fingerprint'),'outcome':None}
@@ -268,6 +293,8 @@ def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=Non
                     'profile_facts_used':[],'additional_information_needed':[],'technical_status':'error'}
         initial['requirements']=[x for x in initial.get('requirements',[]) if x.get('requirement_fingerprint')!=fp]
         initial['requirements'].append(row);store.save_assessment(assessment_id,initial)
+        if on_event:on_event({'event':'evaluating_compliance','status':'completed' if row.get('outcome',{}).get('technical_status')!='error' else 'error',
+            'details':{'call_id':str(call_id),'requirement_id':req.get('id'),'completed':index,'total':len(pending)}})
     open_coverage=(result.get('status')!='completed' or bool(result.get('pending_questions') or result.get('coverage_limitations')) or
         result.get('coverage_status')!='sufficient')
     initial['conclusion']=consolidate(initial['requirements'],coverage_open=open_coverage,

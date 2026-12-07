@@ -82,7 +82,7 @@ def _new_id(call_id):
 
 def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|None=None,
                   max_iterations:int=12,evaluation_id:str|None=None,corpus=DEFAULT_CORPUS,
-                  output=DEFAULT_OUTPUT,scope='focused'):
+                  output=DEFAULT_OUTPUT,scope='focused',on_event=None):
     """Investiga una convocatoria con evidencia RAG; no determina elegibilidad final."""
     if not isinstance(objective,str) or not objective.strip():raise ValueError('objective no puede estar vacío.')
     if scope not in {'focused','eligibility'}:raise ValueError('scope debe ser focused o eligibility.')
@@ -159,7 +159,7 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
         source=call['source'],call_id=call_id,call_context=context,retriever=retriever,memory=memory,
         objective=objective.strip(),context_window=8192,max_generation_tokens=1200)
     controller=EvaluationController(store=store,evaluation_id=evaluation_id,manifest=manifest,
-        memory=memory,tools=tools,provider=provider,model=model_name,model_identity=identity)
+        memory=memory,tools=tools,provider=provider,model=model_name,model_identity=identity,on_event=on_event)
     return controller.run(limit)
 
 

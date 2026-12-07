@@ -97,6 +97,17 @@ htmlcov/
 *.ggml
 *.model
 
+# Estado local de AGENT-004/005; los artefactos históricos ya versionados se conservan
+/reports/agent-002/evaluations/
+/reports/agent-002/exports/
+/reports/agent-003/evaluations/
+/reports/agent-003/assessments/
+/reports/agent-003/exports/
+/reports/agent-004/conversations/
+/reports/agent-004/exports/
+/reports/agent-005/runs/
+/reports/agent-005/exports/
+
 # Notebooks, logs y archivos temporales del editor
 .ipynb_checkpoints/
 *.log

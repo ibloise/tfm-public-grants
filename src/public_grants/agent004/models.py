@@ -1,7 +1,7 @@
 """Contrato limitado de acciones del agente conversacional."""
 from __future__ import annotations
 
-ACTION_NAMES=('search_calls','get_call','investigate_call','assess_call','read_profile',
+ACTION_NAMES=('search_calls','get_call','select_call','investigate_call','assess_call','read_profile',
               'update_profile','read_previous_result','respond')
 ACTION_SCHEMA={'type':'object','additionalProperties':False,'properties':{
     'action':{'type':'string','enum':list(ACTION_NAMES)},'arguments':{'type':'object'}},
@@ -22,7 +22,7 @@ def validate_action(value):
         if not isinstance(filters,dict):raise ActionValidationError('filters debe ser un objeto.')
         if not isinstance(profile,str) or not profile.strip():raise ActionValidationError('index_profile debe ser texto.')
         args={'query':query.strip(),'top_k':top,'filters':filters,'index_profile':profile.strip()}
-    elif action in {'get_call','assess_call'}:
+    elif action in {'get_call','select_call','assess_call'}:
         source=args.get('source');call_id=args.get('call_id')
         if not isinstance(source,str) or not source or not isinstance(call_id,str) or not call_id:
             raise ActionValidationError(f'{action} requiere source y call_id.')
@@ -40,6 +40,11 @@ def validate_action(value):
         result_id=args.get('result_id')
         if not isinstance(result_id,str) or not result_id:raise ActionValidationError('read_previous_result requiere result_id.')
         args={'result_id':result_id}
+        for key in ('requirement_id','evidence_id','evaluation_id'):
+            value=args.get(key)
+            if value is not None:
+                if not isinstance(value,str) or not value:raise ActionValidationError(f'{key} debe ser texto no vacío.')
+                args[key]=value
     elif action=='respond':
         answer=args.get('answer');refs=args.get('references',[])
         questions=args.get('pending_questions',[])

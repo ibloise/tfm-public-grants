@@ -22,10 +22,11 @@ SYSTEM_PROMPT=(
 
 class EvaluationController:
     def __init__(self,*,store,evaluation_id,manifest,memory,tools,provider,model,model_identity,
-                 context_window=8192,max_tokens=1200):
+                 context_window=8192,max_tokens=1200,on_event=None):
         self.store=store;self.evaluation_id=evaluation_id;self.manifest=manifest;self.memory=memory
         self.tools=tools;self.provider=provider;self.model=model;self.model_identity=model_identity
         self.context_window=context_window;self.max_tokens=max_tokens
+        self.on_event=on_event
         self.iterations=len(store.actions(evaluation_id));self.total_tokens_in=0;self.total_tokens_out=0
         self.total_latency_ms=0.0;self.invalid_actions=0;self.repeated_searches=0
         logs=store.path(evaluation_id)/'logs'
@@ -136,6 +137,9 @@ class EvaluationController:
                 'status':status,'result':self._action_summary(tool_result),'error':tool_error,
                 'elapsed_ms':(time.perf_counter()-started_tool)*1000,'at':_now()}
             self.store.append_action(self.evaluation_id,action_record)
+            if self.on_event:self.on_event({'event':action['action'],'status':status,
+                'details':{'evaluation_id':self.evaluation_id,'iteration':iteration,
+                    'action':action['action'],'result':self._action_summary(tool_result)}})
             self.store.save_memory(self.evaluation_id,self.memory)
             self.manifest.update(status='running',updated_at=_now(),iterations=self.iterations)
             self.store.save_manifest(self.evaluation_id,self.manifest)

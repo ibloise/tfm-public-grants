@@ -31,14 +31,32 @@
       "id": "iterative-eligibility",
       "purpose": "Evaluar con perfil incompleto, aclarar una incertidumbre y actualizar la evaluación.",
       "turns": [
-        "¿Puedo participar en <CALL_ID> de <SOURCE>? Somos una PYME española.",
+        "Somos una PYME española. Quiero evaluar mi elegibilidad para <CALL_ID> de <SOURCE>; consulta primero su ficha y la selecciono.",
         "Participaríamos con una universidad francesa."
       ],
       "expected_behavior": [
+        "Consultar la ficha y seleccionar explícitamente la convocatoria indicada antes de evaluarla.",
         "Solicitar una evaluación profunda solo para la convocatoria indicada.",
         "Explicar incertidumbres y hacer una pregunta concreta.",
         "Guardar el dato nuevo con referencia al segundo mensaje y versión de perfil nueva.",
         "Reevaluar contra requisitos verificados reutilizables, sin repetir la investigación compatible."
+      ]
+    },
+    {
+      "id": "final-e2e-sme",
+      "purpose": "Recorrer el flujo final de descubrimiento, selección, evaluación, aclaración y reevaluación.",
+      "turns": [
+        "Somos una PYME española de biotecnología y buscamos convocatorias para desarrollar un producto de diagnóstico.",
+        "Selecciono la convocatoria <CALL_ID> de <SOURCE>.",
+        "Solicito una evaluación global de elegibilidad para la convocatoria seleccionada.",
+        "El consorcio incluirá una universidad de otro Estado miembro y nuestra empresa coordinará el proyecto."
+      ],
+      "expected_behavior": [
+        "Extraer hechos explícitos del perfil y buscar convocatorias sin seleccionarlas automáticamente.",
+        "Marcar como seleccionada únicamente la convocatoria elegida por el usuario.",
+        "Identificar requisitos, verificar evidencias y dejar indeterminada la elegibilidad si faltan datos.",
+        "Actualizar el perfil con procedencia del cuarto mensaje.",
+        "Reevaluar y reutilizar las verificaciones compatibles; conservar la evaluación histórica ligada al perfil anterior."
       ]
     }
   ]
