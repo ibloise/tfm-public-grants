@@ -36,6 +36,54 @@ def test_search_results_are_recommendations_until_user_selects(tmp_path):
     assert tools.select_call('sedia','A-1')['selected']['call_id']=='A-1'
 
 
+def test_search_uses_explicit_default_profile_and_records_requested_and_effective(tmp_path):
+    store=ConversationStore(tmp_path/'agent004');conversation=store.create();seen=[]
+    tools=ConversationTools(store=store,conversation_id=conversation['conversation_id'],corpus=tmp_path,
+        search_profiles={'enriched:qwen:v2'},default_search_profile='enriched:qwen:v2',lock_search_profile=True,
+        search_function=lambda query,filters,k,profile:(seen.append(profile) or []))
+    tools.begin_turn('message','turn')
+    result=tools.search_calls('energía')
+    _,artifact=store.result(conversation['conversation_id'],result['result_id'])
+    assert seen==['enriched:qwen:v2']
+    assert artifact['requested_index_profile'] is None
+    assert artifact['index_profile']=='enriched:qwen:v2'
+    with pytest.raises(ValueError,match='Perfil experimental fijo'):
+        tools.search_calls('energía',index_profile='baseline')
+
+
+def test_context_uses_recent_history_and_persisted_result_references(tmp_path):
+    from public_grants.agent004.controller import ChatController
+    store=ConversationStore(tmp_path/'agent004');conversation=store.create();cid=conversation['conversation_id']
+    data=store.load(cid)
+    data['messages']=[{'role':'user','content':f'mensaje {i} '+('antiguo '*80)} for i in range(30)]
+    store.save(cid,data)
+    for i in range(12):store.save_result(cid,'search',{'candidates':[]},f'Resultado {i}')
+    tools=_tools(tmp_path,conversation)
+    controller=ChatController(store=store,conversation_id=cid,provider=object(),model='mock',
+        model_identity=None,tools=tools,context_window=4096,max_tokens=400)
+    context=controller._context('consulta actual',None)
+    assert context['current_message']=='consulta actual'
+    assert len(context['iteration_history'])<30
+    assert len(context['recent_results'])<=4
+    assert len(store.load(cid)['messages'])==30
+    assert context['context_budget']['estimated_context_tokens']>0
+
+
+def test_retry_can_deterministically_reuse_completed_tool_result(tmp_path):
+    from public_grants.agent004.controller import ChatController
+    store=ConversationStore(tmp_path/'agent004');conversation=store.create();cid=conversation['conversation_id']
+    user=store.append_message(cid,'user','Busca convocatorias de IA.')
+    data=store.load(cid);data['turns'].append({'turn_id':'old-turn','user_message_id':user['message_id'],'status':'failed'})
+    store.save(cid,data)
+    store.append_log(cid,'old-turn',1,{'action':'search_calls','arguments':{'query':'IA','filters':{},'top_k':3},
+        'status':'completed','result':{'result_id':'R1','candidates':[]}})
+    controller=ChatController(store=store,conversation_id=cid,provider=object(),model='mock',model_identity=None,
+        tools=_tools(tmp_path,conversation),turn_id='retry-turn')
+    cached=controller._completed_action_for_retry(user['message_id'],'search_calls',{'query':'IA','filters':{},'top_k':3})
+    assert cached['reused'] is True and cached['result_id']=='R1'
+    assert controller._completed_action_for_retry(user['message_id'],'search_calls',{'query':'IA','filters':{},'top_k':3}) is None
+
+
 def test_profile_provenance_updates_without_semantic_version_and_inferred_is_excluded(tmp_path,monkeypatch):
     store=ConversationStore(tmp_path/'agent004');conversation=store.create()
     tools=_tools(tmp_path,conversation)
@@ -112,6 +160,18 @@ def test_logs_keep_inference_and_actions_separate_and_export_compact_package(tmp
         assert metrics['inference_calls']==1 and metrics['searches']==1
 
 
+def test_export_separates_historical_cached_investigation_cost(tmp_path):
+    store=ConversationStore(tmp_path/'agent004');conversation=store.create();cid=conversation['conversation_id']
+    store.save_result(cid,'investigation',{'evaluation_id':'old-eval','status':'completed','reused':True,
+        'metrics':{'iterations':7,'input_tokens':1400,'output_tokens':250,'latency_ms':18000},'findings':[]},
+        'Investigación reutilizada.',turn_id='turn-1')
+    destination=export_conversation(cid,output=tmp_path/'agent004',agent002_output=tmp_path/'agent002')
+    with zipfile.ZipFile(destination) as archive:metrics=json.loads(archive.read('metrics.json'))
+    assert metrics['components']['document_evaluator']['calls']==0
+    assert metrics['historical_reuse_cost']['document_evaluator']['calls']==7
+    assert metrics['historical_reuse_cost']['document_evaluator']['input_tokens']==1400
+
+
 def test_failed_turn_can_retry_without_duplicating_user_message(tmp_path):
     store=ConversationStore(tmp_path/'agent004');conversation=store.create()
     class Flaky:
@@ -128,7 +188,7 @@ def test_failed_turn_can_retry_without_duplicating_user_message(tmp_path):
         'agent003_output':tmp_path/'agent003','search_profiles':{'baseline'}}
     failed=chat('Busco financiación.',**common)
     assert failed['status']=='failed'
-    resumed=chat('',retry=True,**common)
+    resumed=chat('',retry=True,retry_turn_id=store.load(conversation['conversation_id'])['turns'][0]['turn_id'],**common)
     saved=store.load(conversation['conversation_id'])
     assert resumed['status']=='completed'
     assert sum(x['role']=='user' for x in saved['messages'])==1
@@ -141,7 +201,7 @@ def test_provider_initialization_failure_does_not_persist_user_message(tmp_path,
     monkeypatch.setattr(service,'_provider',lambda *args,**kwargs:(_ for _ in ()).throw(RuntimeError('unavailable')))
     with pytest.raises(RuntimeError,match='unavailable'):
         service.chat('Este mensaje debe poder reenviarse.',conversation_id=conversation['conversation_id'],
-            output=tmp_path/'agent004',corpus=tmp_path)
+            output=tmp_path/'agent004',corpus=tmp_path,search_profiles={'baseline'})
     saved=store.load(conversation['conversation_id'])
     assert saved['messages']==[] and saved.get('turns',[])==[]
 
@@ -221,3 +281,34 @@ def test_scenario_listing_does_not_initialize_models():
     spec=importlib.util.spec_from_file_location('agent005_runner',runner)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     assert module.main(['--list'])==0
+
+
+def test_scenario_resume_retries_same_logical_message_without_skipping(tmp_path,monkeypatch):
+    runner=Path(__file__).parents[1]/'scripts'/'agent_005_scenarios.py'
+    spec=importlib.util.spec_from_file_location('agent005_resume_runner',runner)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    scenario_file=tmp_path/'scenarios.json';scenario_file.write_text(json.dumps({'scenarios':[
+        {'id':'tiny','purpose':'mock','turns':['uno','dos']}]}),encoding='utf-8')
+    monkeypatch.setattr(module,'SCENARIOS',scenario_file);monkeypatch.setattr(module,'OUT',tmp_path/'runs')
+    monkeypatch.setattr(module,'available_search_profiles',lambda corpus:{'enriched:qwen:agent-001-v1'})
+    calls=[]
+    def fake_chat(message,*,conversation_id,output,existing_user_message_id,turn_id,retry=False,retry_turn_id=None,**kwargs):
+        store=ConversationStore(output);data=store.load(conversation_id);calls.append((message,retry,retry_turn_id))
+        if not retry and len(calls)==1:
+            data['turns'].append({'turn_id':turn_id,'user_message_id':existing_user_message_id,'status':'failed'})
+            store.save(conversation_id,data)
+            return {'turn_id':turn_id,'status':'failed','answer':'fallo'}
+        data['turns'].append({'turn_id':turn_id,'user_message_id':existing_user_message_id,'status':'completed'})
+        store.save(conversation_id,data)
+        return {'turn_id':turn_id,'status':'completed','answer':'ok','references':[],'result_ids':[]}
+    monkeypatch.setattr(module,'chat',fake_chat)
+    common=['--scenario','tiny','--corpus',str(tmp_path),'--output',str(tmp_path/'agent004'),
+        '--agent002-output',str(tmp_path/'agent002'),'--agent003-output',str(tmp_path/'agent003')]
+    assert module.main(common)==2
+    run_path=next((tmp_path/'runs').glob('*.json'));run_id=run_path.stem
+    assert module.main(['--resume',run_id])==0
+    run=json.loads(run_path.read_text(encoding='utf-8'))
+    saved=ConversationStore(tmp_path/'agent004').load(run['conversation_id'])
+    assert [x['state'] for x in run['messages']]==['completed','completed']
+    assert [x['content'] for x in saved['messages'] if x['role']=='user']==['uno','dos']
+    assert calls[1][1] is True and calls[1][2] is not None

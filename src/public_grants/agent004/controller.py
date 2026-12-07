@@ -25,7 +25,7 @@ class ChatController:
         self.model_identity=model_identity;self.tools=tools;self.context_window=context_window
         self.max_tokens=max_tokens;self.max_iterations=max_iterations;self.max_deep_evaluations=max_deep_evaluations
         self.prepare_model=prepare_model
-        self.turn_id=turn_id or uuid.uuid4().hex[:12];self.invalid_actions=0;self.tool_errors=0
+        self.turn_id=turn_id or uuid.uuid4().hex[:12];self.invalid_actions=0;self.tool_errors=0;self.reused_actions=set()
 
     def run(self,user_message,user_message_id):
         self.tools.begin_turn(user_message_id,self.turn_id)
@@ -63,7 +63,9 @@ class ChatController:
                     'max_tokens':self.max_tokens,'max_iterations':self.max_iterations,
                     'orchestrator':self.model,'document_evaluator':self.tools.evaluator_model,
                     'verifier':self.tools.verifier_model,'compliance_evaluator':self.tools.assessment_model,
-                    'search_profiles':sorted(self.tools.search_profiles or []),'corpus':str(self.tools.corpus)},
+                    'search_profiles':sorted(self.tools.search_profiles),'default_search_profile':self.tools.default_search_profile,
+                    'requested_search_profile':self.tools.requested_search_profile,
+                    'lock_search_profile':self.tools.lock_search_profile,'corpus':str(self.tools.corpus)},
                 'prompt':request.messages,'response':result.response}
             if result.error:
                 self.store.append_log(self.conversation_id,self.turn_id,iteration,technical)
@@ -90,7 +92,11 @@ class ChatController:
             self.tools._emit(name,'started',args)
             before=time.perf_counter()
             try:
-                value=self._execute(name,args);status='completed';error=None
+                cached=self._completed_action_for_retry(user_message_id,name,args)
+                if cached is not None:
+                    value=cached;status='reused';error=None
+                else:
+                    value=self._execute(name,args);status='completed';error=None
             except Exception as exc:
                 value={'error':f'{type(exc).__name__}: {exc}'};error={'type':type(exc).__name__,'message':str(exc)}
                 status='recoverable_error' if isinstance(exc,(ValueError,KeyError,TypeError)) else 'error'
@@ -103,7 +109,7 @@ class ChatController:
         return self._finish('partial','Se alcanzó el límite de acciones de este turno. Los resultados disponibles se conservaron.',[],
             ['Puedes continuar con una pregunta más concreta.'])
 
-    def _completed_action_for_retry(self,user_message_id):
+    def _completed_action_for_retry(self,user_message_id,name=None,args=None):
         data=self.store.load(self.conversation_id)
         prior_ids={x.get('turn_id') for x in data.get('turns',[])
             if x.get('user_message_id')==user_message_id and x.get('turn_id')!=self.turn_id}
@@ -113,9 +119,21 @@ class ChatController:
         for line in path.read_text(encoding='utf-8').splitlines():
             try:row=json.loads(line)
             except ValueError:continue
-            if row.get('turn_id') in prior_ids and row.get('status') in {'completed','repeated'}:
+            if row.get('turn_id') in prior_ids and row.get('status') in {'completed','repeated','reused'}:
                 matches.append(row)
         if not matches:return None
+        if name is not None:
+            signature=(name,json.dumps(args or {},sort_keys=True,ensure_ascii=False,separators=(',',':')))
+            if signature in self.reused_actions:return None
+            row=next((x for x in reversed(matches) if x.get('action')==name and
+                json.dumps(x.get('arguments') or {},sort_keys=True,ensure_ascii=False,separators=(',',':'))==signature[1]),None)
+            if row is None:return None
+            self.reused_actions.add(signature)
+            cached=row.get('result')
+            if isinstance(cached,dict):
+                cached=dict(cached);cached['reused']=True;cached['reused_from_turn_id']=row.get('turn_id')
+            else:cached={'summary':'Resultado completado en el intento anterior.','result_id':None,'reused':True}
+            return cached
         row=matches[-1]
         return {'previous_completed_action':row.get('action'),'result':row.get('result'),
             'instruction':'Este resultado pertenece al mismo turno reintentado. Continúa desde él; no repitas la operación salvo que sea necesario.'}
@@ -137,25 +155,33 @@ class ChatController:
         functional_profile={'version':profile.get('version',0),'facts':{
             key:{'value':item.get('value'),'certainty':item.get('certainty','explicit')}
             for key,item in sorted(profile.get('facts',{}).items()) if isinstance(item,dict)}}
-        results=[{'result_id':x['result_id'],'kind':x['kind'],'summary':x['summary'],
+        all_results=data.get('results',[])
+        results=[{'result_id':x['result_id'],'kind':x['kind'],'summary':str(x.get('summary',''))[:300],
+            'summary_truncated':len(str(x.get('summary','')))>300,
             'profile_version':x.get('profile_version'),
             'turn_id':x.get('turn_id'),
-            'profile_compatible':x.get('profile_fingerprint') in (None,profile_fp)} for x in data.get('results',[])]
+            'profile_compatible':x.get('profile_fingerprint') in (None,profile_fp)} for x in all_results[-4:]]
+        history=[{'message_id':x.get('message_id'),'role':x.get('role'),'content':x.get('content','')}
+            for x in data.get('messages',[]) if x.get('role') in {'user','assistant'}][-6:]
+        selected=data.get('selected_calls',[])[-3:]
         context={'conversation_id':self.conversation_id,'turn_id':self.turn_id,'iteration_limit':self.max_iterations,
             'context_budget':{'window_tokens':self.context_window,'generation_reserve_tokens':self.max_tokens,
-                'estimated_context_tokens':None,'component_estimates':{},
-                'policy':'El preflight contabiliza historial, perfil, convocatorias, resultados y reserva de generación; si no cabe, se detiene sin omitirlos.'},
-            'iteration_history':data.get('messages',[]),'current_message':message,
-            'applicant_profile':functional_profile,'selected_calls':data.get('selected_calls',[]),
-            'recommended_calls':data.get('recommended_calls',[]),'evaluated_results':[
+                'estimated_context_tokens':None,'component_estimates':{},'omitted_history_messages':0,
+                'omitted_result_references':max(0,len(all_results)-len(results)),
+                'policy':'Contexto medido con TokenEstimator y reserva de salida; memoria persistente íntegra. Hay resultados anteriores consultables por result_id.'},
+            'iteration_history':history,'current_message':message,
+            'applicant_profile':functional_profile,'selected_calls':selected,
+            'recommended_calls':data.get('recommended_calls',[])[-5:],'evaluated_results':[
                 {'result_id':x['result_id'],'kind':x['kind'],'profile_version':x.get('profile_version'),
                  'profile_compatible':x.get('profile_fingerprint') in (None,profile_fp)}
-                for x in data.get('results',[]) if x.get('kind')=='assessment'],
-            'recent_results':results,'pending_questions':data.get('pending_questions',[]),
-            'recent_tool_result':recent,'available_tools':{
+                for x in data.get('results',[]) if x.get('kind')=='assessment'][-4:],
+            'recent_results':results,'pending_questions':data.get('pending_questions',[])[-8:],
+            'recent_tool_result':_context_tool_result(recent),'available_tools':{
               'search_calls':{'description':'Recupera convocatorias ordenadas por relevancia temática. Las primeras cinco son recomendaciones; ninguna queda seleccionada por la búsqueda.',
                   'available_profiles':sorted(self.tools.search_profiles or []),
-                  'arguments':{'query':'texto','filters':{},'top_k':'1..10','index_profile':'baseline o perfil enriquecido disponible'}},
+                  'default_profile':self.tools.default_search_profile,'profile_fixed':self.tools.lock_search_profile,
+                  'requested_profile':self.tools.requested_search_profile,
+                  'arguments':{'query':'texto','filters':{},'top_k':'1..10','index_profile':'opcional; omítelo para usar el perfil seleccionado'}},
               'get_call':{'arguments':{'source':'fuente','call_id':'identificador'}},
               'select_call':{'arguments':{'source':'fuente','call_id':'identificador'},'description':'Marca una convocatoria recuperada como seleccionada por el usuario.'},
               'investigate_call':{'arguments':{'source':'fuente','call_id':'identificador','objective':'pregunta documental focalizada'}},
@@ -166,12 +192,28 @@ class ChatController:
                   'arguments':{'result_id':'R...','requirement_id':'F001 opcional','evidence_id':'E001 opcional','evaluation_id':'E... opcional'}},
               'respond':{'arguments':{'answer':'respuesta natural','references':[{'result_id':'R...','source':'sedia','call_id':'ID','evaluation_id':'E...','evidence_ids':['E001']}],
                   'pending_questions':['pregunta opcional']}}}}
-        components={key:max(1,len(json.dumps(context.get(key),ensure_ascii=False,separators=(',',':')))//4)
-            for key in ('iteration_history','current_message','applicant_profile','selected_calls',
-                'recommended_calls','evaluated_results','recent_results','pending_questions','recent_tool_result')}
-        encoded=json.dumps(context,ensure_ascii=False,separators=(',',':'))
-        context['context_budget']['component_estimates']=components
-        context['context_budget']['estimated_context_tokens']=max(1,len(encoded)//4)
+        def preflight():
+            request=GenerationRequest(model=self.model,messages=[{'role':'system','content':SYSTEM_PROMPT},
+                {'role':'user','content':json.dumps(context,ensure_ascii=False)}],json_schema=ACTION_SCHEMA,
+                context_window=self.context_window,max_tokens=self.max_tokens)
+            return generation_preflight(request)
+        check=preflight()
+        while not check['fits'] and context['iteration_history']:
+            context['iteration_history'].pop(0);context['context_budget']['omitted_history_messages']+=1
+            check=preflight()
+        while not check['fits'] and context['recent_results']:
+            context['recent_results'].pop(0);context['context_budget']['omitted_result_references']+=1
+            check=preflight()
+        if context['context_budget']['omitted_history_messages'] or context['context_budget']['omitted_result_references']:
+            context['context_budget']['additional_information']=(
+                'Se omitieron referencias antiguas del contexto por presupuesto; la memoria sigue persistida. '
+                'Solicita read_previous_result con result_id para recuperar convocatorias, requisitos o evidencias concretas.')
+        context['context_budget']['component_estimates']={k:generation_preflight(GenerationRequest(
+            model=self.model,messages=[{'role':'user','content':json.dumps(context.get(k),ensure_ascii=False)}],
+            context_window=self.context_window,max_tokens=0))['effective_input_tokens_estimated'] for k in
+            ('iteration_history','current_message','applicant_profile','selected_calls','recommended_calls',
+             'evaluated_results','recent_results','pending_questions','recent_tool_result')}
+        context['context_budget']['estimated_context_tokens']=check['effective_input_tokens_estimated']
         return context
 
     def _action(self,iteration,name,args,status,result,*,time_ms=None,error=None):
@@ -203,3 +245,13 @@ def _small(value):
         if len(text)>12000:return {'summary':'Resultado persistido; usa read_previous_result para consultarlo.','result_id':value.get('result_id')}
         return value
     except (TypeError,ValueError):return str(value)[:1000]
+
+def _context_tool_result(value):
+    if value is None:return None
+    compact=_small(value)
+    try:encoded=json.dumps(compact,ensure_ascii=False)
+    except (TypeError,ValueError):encoded=str(compact)
+    if len(encoded)>6000:
+        return {'summary':'Resultado completo persistido; consulta selectivamente con read_previous_result.',
+            'result_id':value.get('result_id') if isinstance(value,dict) else None,'additional_information_available':True}
+    return compact

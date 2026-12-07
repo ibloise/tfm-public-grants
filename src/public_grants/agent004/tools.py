@@ -3,6 +3,7 @@ from __future__ import annotations
 from ..agent001.classification import CallClassificationStore,CallRepository
 from ..agent001.search import CallSearchIndex,CallSearchService,_default_embedder
 from ..agent002.persistence import EvaluationStore
+from ..agent003.persistence import Agent003Store
 from ..agent002.service import evaluate_call,_document_identity,DEFAULT_CORPUS as AG2_CORPUS,DEFAULT_OUTPUT as AG2_OUTPUT
 from ..agent003.service import assess_eligibility,DEFAULT_OUTPUT as AG3_OUTPUT
 from ..llm import OllamaProvider
@@ -11,12 +12,15 @@ from .persistence import profile_fingerprint
 class ConversationTools:
     def __init__(self,*,store,conversation_id,corpus,agent002_output=AG2_OUTPUT,agent003_output=AG3_OUTPUT,
         orchestrator_model='qwen',evaluator_model='qwen',verifier_model='luna',assessment_model='qwen',
-        search_profiles=None,max_deep_evaluations=3,on_event=None,search_function=None):
+        search_profiles=None,default_search_profile='baseline',requested_search_profile=None,lock_search_profile=False,
+        max_deep_evaluations=3,on_event=None,search_function=None):
         self.store=store;self.conversation_id=conversation_id;self.corpus=corpus
         self.agent002_output=agent002_output;self.agent003_output=agent003_output
         self.orchestrator_model=orchestrator_model;self.evaluator_model=evaluator_model
         self.verifier_model=verifier_model;self.assessment_model=assessment_model
-        self.search_profiles=search_profiles;self.max_deep_evaluations=max_deep_evaluations
+        self.search_profiles=set(search_profiles or []);self.default_search_profile=default_search_profile
+        self.requested_search_profile=requested_search_profile or default_search_profile
+        self.lock_search_profile=lock_search_profile;self.max_deep_evaluations=max_deep_evaluations
         self.on_event=on_event;self.search_function=search_function
         self.deep_evaluations=0;self.investigations=0;self.max_investigations_per_turn=3;self.current_user_message_id=None;self.turn_id=None
 
@@ -57,19 +61,27 @@ class ConversationTools:
             data['profile']=snapshot;self.store.save(self.conversation_id,data)
         return {'profile':self.read_profile(),'profile_fingerprint':profile_fingerprint({'facts':facts})}
 
-    def search_calls(self,query,filters=None,top_k=10,index_profile='baseline'):
-        if self.search_profiles is not None and index_profile not in self.search_profiles:
-            raise ValueError(f'Perfil de búsqueda no configurado: {index_profile}')
+    def search_calls(self,query,filters=None,top_k=10,index_profile=None):
+        requested_profile=index_profile
+        effective_profile=index_profile or self.default_search_profile
+        if self.lock_search_profile and index_profile and index_profile!=self.default_search_profile:
+            raise ValueError(f'Perfil experimental fijo {self.default_search_profile}; el orquestador solicitó {index_profile}.')
+        if not self.search_profiles:
+            raise RuntimeError('No hay perfiles de búsqueda comprobados para este corpus.')
+        if effective_profile not in self.search_profiles:
+            raise ValueError(f'Perfil de búsqueda no disponible: solicitado={effective_profile}; disponibles={sorted(self.search_profiles)}')
         if self.search_function:
-            rows=self.search_function(query,filters or {},top_k,index_profile)
+            rows=self.search_function(query,filters or {},top_k,effective_profile)
         else:
             if self.orchestrator_model!='luna':OllamaProvider().unload_other_models('__embedding_runtime__')
             embedder=_default_embedder(self.corpus)
-            rows=CallSearchService(CallSearchIndex(self.corpus),embedder).search_calls(query,filters,top_k,index_profile)
-        artifact={'kind':'search','query':query,'index_profile':index_profile,'candidates':rows,
+            rows=CallSearchService(CallSearchIndex(self.corpus),embedder).search_calls(query,filters,top_k,effective_profile)
+        artifact={'kind':'search','query':query,'requested_search_profile':self.requested_search_profile,
+            'requested_index_profile':requested_profile,
+            'index_profile':effective_profile,'candidates':rows,
             'recommended_call_ids':[{'source':x.get('source'),'call_id':str(x.get('identifier'))}
                 for x in rows[:5]]}
-        summary=f"{len(rows)} convocatorias recuperadas con perfil {index_profile}."
+        summary=f"{len(rows)} convocatorias recuperadas con perfil {effective_profile}."
         ref=self.store.save_result(self.conversation_id,'search',artifact,summary,turn_id=self.turn_id)
         compact=[{'source':x.get('source'),'call_id':str(x.get('identifier')),'title':x.get('title'),
             'programme':x.get('programme'),'summary':(x.get('summary') or x.get('description') or '')[:500],
@@ -86,7 +98,9 @@ class ConversationTools:
             if not any(x.get('source')==row['source'] and str(x.get('call_id'))==row['call_id'] for x in data.get('recommended_calls',[])):
                 data.setdefault('recommended_calls',[]).append(row)
         self.store.save(self.conversation_id,data)
-        return {'result_id':ref['result_id'],'index_profile':index_profile,'candidates':compact,
+        return {'result_id':ref['result_id'],'requested_search_profile':self.requested_search_profile,
+            'requested_index_profile':requested_profile,
+            'index_profile':effective_profile,'candidates':compact,
             'recommendations':recommendations,'recommendation_count':len(recommendations),
             'note':'Relevancia temática no implica elegibilidad.'}
 
@@ -156,10 +170,12 @@ class ConversationTools:
                 'statement_truncated':len(x.get('statement') or '')>400,'obligation':x.get('obligation'),
                 'evidence_ids':x.get('evidence_ids',[])} for x in result.get('findings',[])[:12]],
             'pending_questions':result.get('pending_questions',[]),'coverage_limitations':result.get('coverage_limitations',[])}
+        result['reused']=reused
         ref=self.store.save_result(self.conversation_id,'investigation',result,
             f"Investigación {result.get('status')} · {len(result.get('findings',[]))} hallazgos.",turn_id=self.turn_id)
         summary['result_id']=ref['result_id'];summary['call']={'source':source,'call_id':str(call_id)}
         summary['reused']=reused
+        summary['historical_metrics']=result.get('metrics') if reused else None
         return summary
 
     def assess_call(self,source,call_id):
@@ -167,6 +183,13 @@ class ConversationTools:
             return {'status':'budget_exhausted','message':f'Límite de {self.max_deep_evaluations} evaluaciones profundas por turno.'}
         self.deep_evaluations+=1
         profile=self.read_profile();from ..agent003.service import assess_eligibility
+        a2_before={x.get('evaluation_id') for x in EvaluationStore(self.agent002_output).list()}
+        a3_store=Agent003Store(self.agent003_output)
+        prior_verifications=[{'evaluation_id':group.get('evaluation_id'),**x}
+            for group in a3_store.list_verifications() for x in group.get('items',[])]
+        verify_before={(x.get('evaluation_id'),x.get('requirement_fingerprint'),x.get('model'),x.get('created_at'))
+            for x in prior_verifications}
+        assessments_before={x.get('assessment_id'):x for x in a3_store.list_assessments()}
         selected=any(x.get('source')==source and str(x.get('call_id'))==str(call_id)
             for x in self.store.load(self.conversation_id).get('selected_calls',[]))
         if not selected:raise ValueError('Selecciona explícitamente la convocatoria antes de evaluar elegibilidad.')
@@ -177,7 +200,37 @@ class ConversationTools:
             agent002_output=self.agent002_output,output=self.agent003_output,corpus=self.corpus,
             allow_research=True,objective='Investigar requisitos de elegibilidad',
             on_event=lambda event:self._emit(event['event'],event['status'],event.get('details')))
+        # Métricas locales de esta operación: solo diferencia de registros nuevos.
+        a2_after=EvaluationStore(self.agent002_output).list()
+        new_evaluations=[x for x in a2_after if x.get('evaluation_id') not in a2_before]
+        verify_after=a3_store.verifications(result.get('evaluation_id')) if result.get('evaluation_id') else []
+        new_verifications=[x for x in verify_after if (result.get('evaluation_id'),x.get('requirement_fingerprint'),
+            x.get('model'),x.get('created_at')) not in verify_before]
+        reused_verifications=[x for x in prior_verifications if x.get('evaluation_id')==result.get('evaluation_id')
+            and x.get('technical_status')=='completed']
+        previous_assessment=assessments_before.get(result.get('assessment_id'),{})
+        prior_rows={x.get('requirement_fingerprint'):x for x in previous_assessment.get('requirements',[])}
+        new_compliance=[]
+        for item in result.get('requirements',[]):
+            outcome=item.get('outcome') or {};old=prior_rows.get(item.get('requirement_fingerprint'),{}).get('outcome') or {}
+            if outcome.get('technical') and outcome.get('technical')!=old.get('technical'):
+                new_compliance.append(outcome['technical'])
+        old_eval=next((x for x in a2_after if x.get('evaluation_id')==result.get('evaluation_id')),None)
+        old_eval_metrics=(EvaluationStore(self.agent002_output).result(result.get('evaluation_id')).get('metrics') or {}) if old_eval and result.get('evaluation_id') in a2_before else {}
+        prior_compliance=[(x.get('outcome') or {}).get('technical') for x in previous_assessment.get('requirements',[])
+            if (x.get('outcome') or {}).get('technical')]
+        result['_conversation_metrics']={
+            'document_evaluator':_operation_metrics(new_evaluations,lambda x:x.get('metrics') or {},'evaluation_id'),
+            'requirement_verifier':_technical_metrics(new_verifications),
+            'compliance_evaluator':_technical_metrics(new_compliance),
+            'reused_assessment':bool(result.get('reused')),
+            'historical_reuse_cost':{
+                'document_evaluator':_operation_metrics([{'metrics':old_eval_metrics,'evaluation_id':result.get('evaluation_id')}]
+                    if old_eval_metrics else [],lambda x:x.get('metrics') or {},'evaluation_id'),
+                'requirement_verifier':_technical_metrics(reused_verifications),
+                'compliance_evaluator':_technical_metrics(prior_compliance)}}
         summary={'assessment_id':result.get('assessment_id'),'evaluation_id':result.get('evaluation_id'),
+            'reused':bool(result.get('reused')),'conversation_metrics':result.get('_conversation_metrics'),
             'status':result.get('conclusion',{}).get('status'),'conclusion':result.get('conclusion',{}).get('qualification'),
             'requirement_count':len(result.get('requirements',[])),
             'additional_requirements_in_saved_result':max(0,len(result.get('requirements',[]))-20),
@@ -211,7 +264,7 @@ class ConversationTools:
             rows=artifact.get('requirements',[]) if ref['kind']=='assessment' else artifact.get('findings',[])
             row=next((x for x in rows if (x.get('requirement') or x).get('id')==requirement_id),None)
             if row is None:raise KeyError(f'No existe el requisito {requirement_id} en {result_id}.')
-            value['requirement']=row
+            value['requirement']=_bounded_value(row)
         if evidence_id:
             if evidence_id not in _artifact_evidence_ids(ref['kind'],artifact):
                 raise ValueError(f'La evidencia {evidence_id} no pertenece al resultado {result_id}.')
@@ -233,6 +286,7 @@ class ConversationTools:
             value['evidence']={'evaluation_id':selected,'evidence_id':evidence_id,
                 **{k:evidence.get(k) for k in ('text','context_text','section_hierarchy','locator','page_start',
                     'page_end','document_id','document_references')}}
+            value['evidence']=_bounded_value(value['evidence'])
         return value
 
     def validate_references(self,references):
@@ -300,6 +354,34 @@ def _artifact_evaluation_ids(artifact):
         elif isinstance(value,list):
             for item in value:walk(item)
     walk(artifact);return found
+
+def _bounded_value(value,limit=4000):
+    """Limita texto devuelto al orquestador e indica cada campo que requiere consulta focalizada."""
+    if isinstance(value,dict):return {key:_bounded_value(item,limit) for key,item in value.items()}
+    if isinstance(value,list):
+        rows=[_bounded_value(item,limit) for item in value[:20]]
+        if len(value)>20:rows.append({'additional_items_available':len(value)-20,'note':'Consulta por identificador para recuperar los elementos omitidos.'})
+        return rows
+    if isinstance(value,str) and len(value)>limit:
+        return {'text':value[:limit],'text_truncated':True,'additional_text_available':True}
+    return value
+
+def _operation_metrics(rows,metrics_of,key):
+    metrics=[metrics_of(row) for row in rows]
+    return {'calls':sum(int(x.get('iterations') or x.get('inference_calls') or 0) for x in metrics),
+        'input_tokens':sum(int(x.get('input_tokens') or 0) for x in metrics),
+        'output_tokens':sum(int(x.get('output_tokens') or 0) for x in metrics),
+        'latency_ms':round(sum(float(x.get('latency_ms') or 0) for x in metrics),2),
+        'failures':sum(x.get('status') not in (None,'completed') for x in rows),'reuses':0,
+        'operation_ids':[x.get(key) for x in rows if x.get(key)]}
+
+def _technical_metrics(rows):
+    values=[x.get('technical') if isinstance(x,dict) and isinstance(x.get('technical'),dict) else x
+        for x in rows]
+    return {'calls':len(values),'input_tokens':sum(int(x.get('input_tokens') or 0) for x in values),
+        'output_tokens':sum(int(x.get('output_tokens') or 0) for x in values),
+        'latency_ms':round(sum(float(x.get('latency_ms') or 0) for x in values),2),
+        'failures':sum(bool(x.get('error')) for x in values),'reuses':0}
 
 def _compact(kind,artifact):
     if kind=='search':

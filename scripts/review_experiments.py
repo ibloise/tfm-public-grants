@@ -153,15 +153,20 @@ def _render_assistant(st,args):
             verifier=st.selectbox('Verificador',model_options,index=2,key='agent005_verifier')
             assessor=st.selectbox('Evaluador de cumplimiento',model_options,index=0,key='agent005_assessor')
             try:profiles={x['profile'] for x in CallSearchIndex(args.corpus).profiles()}
-            except (OSError,ValueError):profiles={'baseline'}
+            except (OSError,ValueError):profiles=set()
             enriched='enriched:qwen:agent-001-v1'
-            default_profile=enriched if enriched in profiles else 'baseline'
-            profile_options=['baseline']+sorted(x for x in profiles if x!='baseline')
+            qwen_profiles=sorted(x for x in profiles if x.startswith('enriched:qwen:'))
+            default_profile=(enriched if enriched in profiles else qwen_profiles[-1] if qwen_profiles
+                else 'baseline' if 'baseline' in profiles else sorted(profiles)[0] if profiles else None)
+            profile_options=sorted(profiles)
             search_profile=st.selectbox('Perfil de búsqueda',profile_options,
-                index=profile_options.index(default_profile),key='agent005_search_profile')
-            st.caption(f"Uso efectivo: {orchestrator} · {evaluator} · {verifier} · {assessor} · {search_profile}")
-            if enriched not in profiles:st.info('Índice enriquecido Qwen no disponible; se usa baseline.')
+                index=profile_options.index(default_profile) if default_profile else None,
+                key='agent005_search_profile',disabled=not profile_options) if profile_options else None
+            st.caption(f"Uso efectivo: {orchestrator} · {evaluator} · {verifier} · {assessor} · {search_profile or 'ninguno'}")
+            if not profiles:st.error('No hay perfiles de búsqueda disponibles. Comprueba el corpus y sus índices antes de iniciar modelos.')
+            elif search_profile=='baseline' and qwen_profiles:st.info('Se usa baseline, según la selección actual; los perfiles enriquecidos siguen disponibles.')
             max_iterations=st.number_input('Límite de iteraciones',min_value=1,max_value=20,value=10,step=1)
+            max_output_tokens=st.number_input('Reserva de salida del orquestador',min_value=256,max_value=1536,value=800,step=64)
     for message in conversation.get('messages',[]):
         with st.chat_message('user' if message.get('role')=='user' else 'assistant'):
             st.markdown(message.get('content',''))
@@ -275,7 +280,7 @@ def _render_assistant(st,args):
         if export_path and Path(export_path).is_file():
             st.download_button('Descargar paquete ZIP',Path(export_path).read_bytes(),
                 file_name=f'{conversation_id}.zip',mime='application/zip')
-    prompt=st.chat_input('Describe tu entidad o pregunta sobre financiación…')
+    prompt=st.chat_input('Describe tu entidad o pregunta sobre financiación…',disabled=not profiles)
     prompt=prompt or st.session_state.pop('agent005_seed',None)
     if prompt:
         progress=st.status('Iniciando turno…',expanded=True)
@@ -300,20 +305,27 @@ def _render_assistant(st,args):
             result=chat(prompt,conversation_id=conversation_id,corpus=args.corpus,output=output,
                 agent002_output=args.agent002_output,agent003_output=args.agent003_output,
                 orchestrator_model=orchestrator,evaluator_model=evaluator,verifier_model=verifier,
-                assessment_model=assessor,search_profiles=profiles,on_event=on_event,
-                max_iterations=int(max_iterations))
+                assessment_model=assessor,search_profiles=profiles,default_search_profile=search_profile,
+                lock_search_profile=True,on_event=on_event,max_iterations=int(max_iterations),
+                max_tokens=int(max_output_tokens))
             progress.update(label='Turno completado',state='complete')
             st.rerun()
         except Exception as exc:
             progress.update(label='No se pudo completar el turno',state='error')
             st.error(f'{type(exc).__name__}: {exc}')
-    if conversation.get('turn_status') in {'interrupted','partial','failed'}:
-        if st.button('Reintentar último turno'):
+    retryable=[x for x in conversation.get('turns',[]) if x.get('status') in {'interrupted','partial','failed','running','pending'}]
+    if retryable:
+        retry_labels=[f"{x.get('turn_id')} · {x.get('status')} · {x.get('user_message_id')}" for x in retryable]
+        selected_retry=st.selectbox('Turno que se reintentará',retry_labels,key='agent005_retry_selection')
+        st.session_state['agent005_retry_turn']=retryable[retry_labels.index(selected_retry)]['turn_id']
+        if st.button('Reintentar turno seleccionado'):
             try:
                 result=chat('',conversation_id=conversation_id,corpus=args.corpus,output=output,
                     agent002_output=args.agent002_output,agent003_output=args.agent003_output,
                     orchestrator_model=orchestrator,evaluator_model=evaluator,verifier_model=verifier,
-                    assessment_model=assessor,search_profiles=profiles,max_iterations=int(max_iterations),retry=True)
+                    assessment_model=assessor,search_profiles=profiles,default_search_profile=search_profile,
+                    lock_search_profile=True,max_iterations=int(max_iterations),max_tokens=int(max_output_tokens),
+                    retry=True,retry_turn_id=st.session_state.get('agent005_retry_turn'))
                 st.rerun()
             except Exception as exc:st.error(f'{type(exc).__name__}: {exc}')
 

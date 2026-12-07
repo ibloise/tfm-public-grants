@@ -16,12 +16,13 @@ def validate_action(value):
     if not isinstance(args,dict):raise ActionValidationError('arguments debe ser un objeto JSON.')
     if action=='search_calls':
         query=args.get('query');top=args.get('top_k',5);filters=args.get('filters') or {}
-        profile=args.get('index_profile','baseline')
+        profile=args.get('index_profile')
         if not isinstance(query,str) or not query.strip():raise ActionValidationError('search_calls requiere query.')
         if not isinstance(top,int) or isinstance(top,bool) or not 1<=top<=10:raise ActionValidationError('top_k debe estar entre 1 y 10.')
         if not isinstance(filters,dict):raise ActionValidationError('filters debe ser un objeto.')
-        if not isinstance(profile,str) or not profile.strip():raise ActionValidationError('index_profile debe ser texto.')
-        args={'query':query.strip(),'top_k':top,'filters':filters,'index_profile':profile.strip()}
+        if profile is not None and (not isinstance(profile,str) or not profile.strip()):raise ActionValidationError('index_profile debe ser texto.')
+        args={'query':query.strip(),'top_k':top,'filters':filters}
+        if profile is not None:args['index_profile']=profile.strip()
     elif action in {'get_call','select_call','assess_call'}:
         source=args.get('source');call_id=args.get('call_id')
         if not isinstance(source,str) or not source or not isinstance(call_id,str) or not call_id:

@@ -96,66 +96,98 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
     _jsonl(folder/'evidence.jsonl',list(cited.values()))
     technical,actions=_read_logs(store.path(conversation_id)/'logs')
     counts=Counter(x.get('action','unknown') for x in actions if x.get('status')=='completed')
-    a2_calls=[];verification_calls={};compliance_calls={};seen_evaluations=set();seen_assessments=set()
+    def metric(calls=0,input_tokens=0,output_tokens=0,latency_ms=0,failures=0,reuses=0):
+        return {'calls':calls,'input_tokens':input_tokens,'output_tokens':output_tokens,
+            'latency_ms':round(latency_ms,2),'failures':failures,'reuses':reuses}
+    component_metrics={'orchestrator':metric(len(technical),
+        sum(x.get('input_tokens') or 0 for x in technical),sum(x.get('output_tokens') or 0 for x in technical),
+        sum(x.get('latency_ms') or 0 for x in technical),sum(bool(x.get('error')) for x in technical)),
+        'document_evaluator':metric(),'requirement_verifier':metric(),'compliance_evaluator':metric(),
+        'search_retrieval':metric()}
+    historical_cost={name:metric() for name in ('document_evaluator','requirement_verifier','compliance_evaluator')};historical_incomplete=False
     for ref,artifact in artifacts:
-        evaluation_id=artifact.get('evaluation_id')
-        if evaluation_id and evaluation_id not in seen_evaluations:
-            seen_evaluations.add(evaluation_id)
-            log_dir=EvaluationStore(agent002_output).path(evaluation_id)/'logs'
-            for path in sorted(log_dir.glob('iteration-*.json')):
-                try:a2_calls.append(json.loads(path.read_text(encoding='utf-8')))
-                except (OSError,ValueError):continue
-        assessment_id=artifact.get('assessment_id')
-        if assessment_id and assessment_id not in seen_assessments:
-            seen_assessments.add(assessment_id)
-            for item in artifact.get('requirements',[]):
-                row=item.get('outcome') or {};ver=item.get('verification') or {}
-                if row.get('technical'):
-                    key=(assessment_id,item.get('requirement_fingerprint'),row.get('model_name'))
-                    compliance_calls[key]=row['technical']
-                if ver.get('technical'):
-                    key=(item.get('requirement_fingerprint'),ver.get('model'),ver.get('document_identity'))
-                    verification_calls[key]=ver['technical']
-    a3_verify=list(verification_calls.values());a3_assess=list(compliance_calls.values())
-    component_metrics={'orchestrator':{'inference_calls':len(technical),
-        'input_tokens':sum(x.get('input_tokens') or 0 for x in technical),
-        'output_tokens':sum(x.get('output_tokens') or 0 for x in technical),
-        'latency_ms':round(sum(x.get('latency_ms') or 0 for x in technical),2)},
-        'document_evaluator':{'inference_calls':len(a2_calls),
-        'input_tokens':sum(x.get('input_tokens') or 0 for x in a2_calls),
-        'output_tokens':sum(x.get('output_tokens') or 0 for x in a2_calls),
-        'latency_ms':round(sum(x.get('latency_ms') or 0 for x in a2_calls),2)},
-        'requirement_verifier':{'inference_calls':len(a3_verify),
-        'input_tokens':sum(x.get('input_tokens') or 0 for x in a3_verify),
-        'output_tokens':sum(x.get('output_tokens') or 0 for x in a3_verify),
-        'latency_ms':round(sum(x.get('latency_ms') or 0 for x in a3_verify),2)},
-        'compliance_evaluator':{'inference_calls':len(a3_assess),
-        'input_tokens':sum(x.get('input_tokens') or 0 for x in a3_assess),
-        'output_tokens':sum(x.get('output_tokens') or 0 for x in a3_assess),
-        'latency_ms':round(sum(x.get('latency_ms') or 0 for x in a3_assess),2)}}
+        kind=ref.get('kind')
+        if kind=='investigation':
+            if artifact.get('reused'):
+                historical=artifact.get('metrics') or {}
+                old=historical_cost['document_evaluator']
+                old['calls']+=int(historical.get('iterations') or 0);old['input_tokens']+=int(historical.get('input_tokens') or 0)
+                old['output_tokens']+=int(historical.get('output_tokens') or 0);old['latency_ms']+=float(historical.get('latency_ms') or 0)
+                old['reuses']+=1
+            elif artifact.get('metrics'):
+                m=artifact['metrics'];v=component_metrics['document_evaluator']
+                v['calls']+=int(m.get('iterations') or 0);v['input_tokens']+=int(m.get('input_tokens') or 0)
+                v['output_tokens']+=int(m.get('output_tokens') or 0);v['latency_ms']+=float(m.get('latency_ms') or 0)
+                v['failures']+=int(artifact.get('status')!='completed')
+            else:historical_incomplete=True
+        if kind=='assessment':
+            current=artifact.get('_conversation_metrics')
+            if current:
+                for name in ('document_evaluator','requirement_verifier','compliance_evaluator'):
+                    m=current.get(name) or {};v=component_metrics[name]
+                    for key in ('calls','input_tokens','output_tokens','latency_ms','failures','reuses'):
+                        v[key]+=m.get(key) or 0
+                if current.get('reused_assessment'):historical_cost.setdefault('assessment',metric())['reuses']+=1
+                for name,m in (current.get('historical_reuse_cost') or {}).items():
+                    old=historical_cost.setdefault(name,metric())
+                    for key in ('calls','input_tokens','output_tokens','latency_ms','failures','reuses'):
+                        old[key]+=m.get(key) or 0
+            else:historical_incomplete=True
+    search_actions=[x for x in actions if x.get('action')=='search_calls']
+    component_metrics['search_retrieval']=metric(
+        calls=sum(x.get('status')=='completed' for x in search_actions),
+        latency_ms=sum(x.get('elapsed_ms') or 0 for x in search_actions),
+        failures=sum(x.get('status') not in {'completed','reused'} for x in search_actions),
+        reuses=sum(x.get('status')=='reused' for x in search_actions))
+    component_metrics['document_evaluator']['latency_ms']=round(component_metrics['document_evaluator']['latency_ms'],2)
+    historical_cost['document_evaluator']['latency_ms']=round(historical_cost['document_evaluator']['latency_ms'],2)
+    per_turn_components={x.get('turn_id'):{name:metric() for name in
+        ('document_evaluator','requirement_verifier','compliance_evaluator')} for x in data.get('turns',[])}
+    for ref,artifact in artifacts:
+        target=per_turn_components.get(ref.get('turn_id'))
+        if not target:continue
+        if ref.get('kind')=='investigation' and not artifact.get('reused') and artifact.get('metrics'):
+            m=artifact['metrics'];target['document_evaluator']=metric(int(m.get('iterations') or 0),
+                int(m.get('input_tokens') or 0),int(m.get('output_tokens') or 0),float(m.get('latency_ms') or 0),
+                int(artifact.get('status')!='completed'))
+        if ref.get('kind')=='assessment':
+            for name,m in (artifact.get('_conversation_metrics') or {}).items():
+                if name in target:target[name]=m
     turn_metrics=[]
     for turn in data.get('turns',[]):
         turn_id=turn.get('turn_id');turn_inference=[x for x in technical if x.get('turn_id')==turn_id]
         turn_actions=[x for x in actions if x.get('turn_id')==turn_id]
+        turn_components=per_turn_components.get(turn_id,{})
+        other_calls=sum((turn_components.get(k) or {}).get('calls',0) for k in ('document_evaluator','requirement_verifier','compliance_evaluator'))
+        other_input=sum((turn_components.get(k) or {}).get('input_tokens',0) for k in ('document_evaluator','requirement_verifier','compliance_evaluator'))
+        other_output=sum((turn_components.get(k) or {}).get('output_tokens',0) for k in ('document_evaluator','requirement_verifier','compliance_evaluator'))
+        other_latency=sum((turn_components.get(k) or {}).get('latency_ms',0) for k in ('document_evaluator','requirement_verifier','compliance_evaluator'))
         try:elapsed=round((datetime.fromisoformat(turn['finished_at'])-datetime.fromisoformat(turn['started_at'])).total_seconds()*1000,2)
         except (KeyError,TypeError,ValueError):elapsed=None
         turn_metrics.append({'turn_id':turn_id,'status':turn.get('status'),'response_time_ms':elapsed,
-            'inference_calls':len(turn_inference),'input_tokens':sum(x.get('input_tokens') or 0 for x in turn_inference),
-            'output_tokens':sum(x.get('output_tokens') or 0 for x in turn_inference),
+            'inference_calls':len(turn_inference)+other_calls,
+            'input_tokens':sum(x.get('input_tokens') or 0 for x in turn_inference)+other_input,
+            'output_tokens':sum(x.get('output_tokens') or 0 for x in turn_inference)+other_output,
+            'inference_latency_ms':round(sum(x.get('latency_ms') or 0 for x in turn_inference)+other_latency,2),
             'searches':sum(x.get('action')=='search_calls' and x.get('status')=='completed' for x in turn_actions),
             'investigations':sum(x.get('action')=='investigate_call' and x.get('status')=='completed' for x in turn_actions),
             'assessments':sum(x.get('action')=='assess_call' and x.get('status')=='completed' for x in turn_actions),
-            'errors':sum(bool(x.get('error')) for x in turn_inference+turn_actions)})
+            'errors':sum(bool(x.get('error')) for x in turn_inference+turn_actions),
+            'components':turn_components})
     identified={(row.get('evaluation_id'),row.get('requirement_id')) for row in requirements
         if row.get('evaluation_id') and row.get('requirement_id')}
     verified={(row.get('evaluation_id'),row.get('requirement_id')) for row in verification
         if row.get('status')=='supported' and row.get('evaluation_id') and row.get('requirement_id')}
+    infer_components=[component_metrics[x] for x in ('orchestrator','document_evaluator','requirement_verifier','compliance_evaluator')]
+    total_calls=sum(x['calls'] for x in infer_components)
     metrics={'conversation_id':conversation_id,'turns':len(data.get('turns',[])),
         'completed_turns':sum(x.get('status')=='completed' for x in data.get('turns',[])),
         'total_response_time_ms':sum(x.get('response_time_ms') or 0 for x in turn_metrics),
-        'total_inference_latency_ms':round(sum(x.get('latency_ms') or 0 for x in technical),2),
-        'inference_calls':len(technical),'input_tokens':sum(x.get('input_tokens') or 0 for x in technical),
-        'output_tokens':sum(x.get('output_tokens') or 0 for x in technical),'actions':dict(counts),
+        'elapsed_wall_ms':_elapsed_wall_ms(data.get('turns',[])),
+        'total_inference_latency_ms':round(sum(x['latency_ms'] for x in infer_components),2),
+        'inference_calls':total_calls,'input_tokens':sum(x['input_tokens'] for x in infer_components),
+        'output_tokens':sum(x['output_tokens'] for x in infer_components),'orchestrator':component_metrics['orchestrator'],
+        'actions':dict(counts),
         'searches':counts.get('search_calls',0),'investigations':counts.get('investigate_call',0),
         'assessments':counts.get('assess_call',0),'errors':sum(bool(x.get('error')) for x in technical+actions),
         'recoveries':sum(x.get('status')=='completed' and any(y.get('turn_id')==x.get('turn_id') and y.get('status') in {'error','recoverable_error','invalid_reference'}
@@ -163,7 +195,10 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
         'requirements_identified':len(identified),'requirements_verified':len(verified),
         'budget_exhaustions':sum(isinstance(x.get('result'),dict) and x['result'].get('status')=='budget_exhausted' for x in actions),
         'cached_evaluations':sum(bool(x.get('result',{}).get('reused')) for x in actions if isinstance(x.get('result'),dict)),
-        'components':component_metrics,'per_turn':turn_metrics}
+        'components':component_metrics,'historical_reuse_cost':historical_cost,
+        'historical_metrics_incomplete':historical_incomplete,
+        'historical_metrics_note':'Los costes históricos reutilizados se separan de las llamadas actuales. Conversaciones antiguas sin métricas estructuradas pueden tener costes incompletos.',
+        'per_turn':turn_metrics}
     (folder/'metrics.json').write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     configs=[]
     for row in technical:
@@ -190,6 +225,10 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
     effective={'conversation_id':conversation_id,'effective':configs[-1] if configs else None,
         'search_profiles_used':list(dict.fromkeys(artifact.get('index_profile') for ref,artifact in artifacts
             if ref.get('kind')=='search' and artifact.get('index_profile'))),
+        'search_profiles_requested':list(dict.fromkeys(artifact.get('requested_search_profile') for ref,artifact in artifacts
+            if ref.get('kind')=='search' and artifact.get('requested_search_profile'))),
+        'search_profiles_overridden_by_model':list(dict.fromkeys(artifact.get('requested_index_profile') for ref,artifact in artifacts
+            if ref.get('kind')=='search')),
         'component_models':component_models,
         'results':[{'result_id':x.get('result_id'),
         'kind':x.get('kind'),'turn_id':x.get('turn_id')} for x in data.get('results',[])]}
@@ -217,6 +256,15 @@ def _read_logs(folder):
                 try:values[kind].append(json.loads(line))
                 except ValueError:continue
     return values['inference'],values['actions']
+
+def _elapsed_wall_ms(turns):
+    starts=[];ends=[]
+    for row in turns:
+        try:
+            if row.get('started_at'):starts.append(datetime.fromisoformat(row['started_at']))
+            if row.get('finished_at'):ends.append(datetime.fromisoformat(row['finished_at']))
+        except (TypeError,ValueError):continue
+    return round((max(ends)-min(starts)).total_seconds()*1000,2) if starts and ends else None
 
 def _csv(path,rows,columns):
     with path.open('w',encoding='utf-8-sig',newline='') as stream:

@@ -239,7 +239,7 @@ def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=Non
     config_fingerprint=_fingerprint(config)
     assessment_id='assessment-'+config_fingerprint[:24]
     previous=store.assessment(assessment_id)
-    if previous and previous.get('status')=='completed':return previous
+    if previous and previous.get('status')=='completed':return {**previous,'reused':True}
     initial=previous or {'assessment_id':assessment_id,'config_fingerprint':config_fingerprint,
         'evaluation_id':evaluation_id,'call':manifest['call'],'scope':manifest.get('scope'),
         'document_identity':_identity(manifest),'applicant_profile':applicant_profile,'profile_fingerprint':profile_hash,
@@ -302,6 +302,7 @@ def assess_eligibility(call_id,applicant_profile,*,source=None,evaluation_id=Non
         contradictions=result.get('contradictions',[]))
     has_errors=any(x.get('outcome',{}).get('technical_status')=='error' for x in initial['requirements'])
     initial['status']='partial' if has_errors else 'completed';initial['updated_at']=_now();store.save_assessment(assessment_id,initial)
+    initial['reused']=False
     return initial
 
 def investigate_followup(evaluation_id,question,*,model='qwen',max_iterations=12,
