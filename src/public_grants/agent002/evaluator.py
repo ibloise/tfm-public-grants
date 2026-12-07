@@ -29,16 +29,18 @@ class EvaluationController:
         self.on_event=on_event
         self.iterations=len(store.actions(evaluation_id));self.total_tokens_in=0;self.total_tokens_out=0
         self.total_latency_ms=0.0;self.invalid_actions=0;self.repeated_searches=0
-        logs=store.path(evaluation_id)/'logs'
-        if logs.is_dir():
+        logs=store.path(evaluation_id)/'logs' if store.path(evaluation_id) is not None else None
+        records=store.logs(evaluation_id) if hasattr(store,'logs') else []
+        if logs is not None and logs.is_dir():
             for path in logs.glob('iteration-*.json'):
-                try:record=json.loads(path.read_text(encoding='utf-8'))
+                try:records.append(json.loads(path.read_text(encoding='utf-8')))
                 except (OSError,ValueError):continue
-                self.total_tokens_in+=record.get('input_tokens') or 0
-                self.total_tokens_out+=record.get('output_tokens') or 0
-                self.total_latency_ms+=record.get('latency_ms') or 0
+        for record in records:
+            self.total_tokens_in+=record.get('input_tokens') or 0
+            self.total_tokens_out+=record.get('output_tokens') or 0
+            self.total_latency_ms+=record.get('latency_ms') or 0
         actions=store.actions(evaluation_id);action_iterations={x.get('iteration') for x in actions}
-        if logs.is_dir():
+        if logs is not None and logs.is_dir():
             for path in sorted(logs.glob('iteration-*.json')):
                 record=store._read(path,{})
                 iteration=record.get('iteration')

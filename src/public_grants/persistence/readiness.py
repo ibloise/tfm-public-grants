@@ -6,7 +6,7 @@ from sqlalchemy import select
 from .models import (Chunk, ChunkEmbedding, ChunkOccurrence, DocumentObject,
     DocumentReference, DocumentRepresentation, EmbeddingProfile, Grant,
     GrantCapture, GrantClassification, GrantLexicalIndex, GrantSearchRepresentation,
-    IndexedDocument, LexicalDocument)
+    IndexedDocument, LexicalDocument, ChunkLexicalIndex, ModelInference)
 
 def _as_date(value):
     if isinstance(value,datetime):return value.date()
@@ -42,6 +42,29 @@ def officially_cancelled(record)->bool:
     return any(x in official for x in ('cancel','anulad','revocad','retirad','desierta'))
 
 def _fingerprint(value):return sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),default=str).encode()).hexdigest()
+def resolve_characterization(session, grant, application=None):
+    """Devuelve solo el resultado de clasificación vigente y compatible."""
+    context={k:getattr(grant,k) for k in ('title','description','program','awarding_body','official_status','budget_amount','official_url')}
+    context.update(grant.source_metadata or {})
+    config_fp=''
+    if application:
+        limits=application.inference.per_role.get('classification',{})
+        config_fp=_fingerprint({'model':application.models.classification,'prompt':'agent-001-v2',
+            'context_tokens':limits.get('context_tokens',application.inference.context_tokens),
+            'max_output_tokens':limits.get('max_output_tokens',application.inference.max_output_tokens)})
+    query=select(GrantClassification).where(GrantClassification.grant_id==grant.id,
+        GrantClassification.context_fingerprint==_fingerprint(context),GrantClassification.prompt_version=='agent-001-v2',
+        GrantClassification.classifier_version=='agent-001-v2',GrantClassification.status=='complete',
+        GrantClassification.configuration_fingerprint==config_fp)
+    rows=list(session.scalars(query.order_by(GrantClassification.created_at.desc())))
+    if application:
+        model=application.models.classification
+        for row in rows:
+            inference=session.get(ModelInference,row.inference_id) if row.inference_id else None
+            if (row.model_id==model or row.model_id.startswith(model+'@')) and inference and inference.status=='complete' and inference.effective_model==row.model_id:
+                return row
+        return None
+    return rows[0] if rows else None
 def _status(total,ready):return 'unknown' if total==0 else ('ready' if ready==total else ('missing' if ready==0 else 'partial'))
 
 def preparation_status(session,grant_id,*,application=None,storage=None):
@@ -82,8 +105,8 @@ def preparation_status(session,grant_id,*,application=None,storage=None):
     chunks=list(session.scalars(chunk_query))
     current_occurrences=list(session.scalars(select(ChunkOccurrence).where(ChunkOccurrence.capture_id==capture.id,ChunkOccurrence.reference_id.in_({r.id for r in refs} or {'__none__'}))))
     occurrence_ids={o.chunk_id for o in current_occurrences};accessible={c.id for c in chunks}&occurrence_ids
-    lexical_docs={x.indexed_document_id for x in session.scalars(select(LexicalDocument).where(LexicalDocument.indexed_document_id.in_(indexed_ids or {'__none__'})))}
-    lexical_chunks={c.id for c in chunks if c.id in accessible and c.indexed_document_id in lexical_docs}
+    lexical_chunk_ids=set(session.scalars(select(ChunkLexicalIndex.chunk_id).where(ChunkLexicalIndex.chunk_id.in_(accessible or {'__none__'}))))
+    lexical_chunks={c.id for c in chunks if c.id in accessible and c.id in lexical_chunk_ids}
     profile_ids=set()
     if application:
         expected={'model':application.embedding.model,'revision':application.embedding.revision,'dimensions':application.embedding.dimensions,
@@ -99,9 +122,7 @@ def preparation_status(session,grant_id,*,application=None,storage=None):
                 import numpy as np
                 vec=np.frombuffer(emb.vector_blob,dtype=np.float32)
                 if np.isfinite(vec).all() and (not emb.normalized or abs(float(np.linalg.norm(vec))-1)<1e-4):vector_chunks.add(emb.chunk_id)
-    metadata={k:getattr(grant,k) for k in ('title','description','program','awarding_body','official_status','budget_amount','official_url')};metadata.update(grant.source_metadata or {})
-    context_fingerprint=_fingerprint(metadata)
-    compatible=bool(session.scalar(select(GrantClassification.id).where(GrantClassification.grant_id==grant_id,GrantClassification.context_fingerprint==context_fingerprint).limit(1)))
+    compatible=resolve_characterization(session,grant,application) is not None
     # Una convocatoria puede descubrirse por metadatos aunque todavía no tenga LLM.
     search_rep=session.scalar(select(GrantSearchRepresentation.id).where(GrantSearchRepresentation.grant_id==grant_id).limit(1))
     search_lex=bool(session.scalar(select(GrantLexicalIndex.id).where(GrantLexicalIndex.grant_id==grant_id).limit(1)))

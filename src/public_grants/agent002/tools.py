@@ -4,9 +4,7 @@ import hashlib,json,re,sqlite3
 from datetime import datetime,timezone
 from pathlib import Path
 
-from ..rag.evidence import EvidenceSelectionConfig,EvidenceSelector,TokenEstimator
-from ..rag.index import RAGIndex
-from ..rag.retrieval import RetrievalQuery,RetrievalScope
+from ..rag.evidence import TokenEstimator
 from ..rag.applicability import classify_applicability
 
 
@@ -19,6 +17,8 @@ def _json(value,default):
 class EvaluationTools:
     def __init__(self,*,corpus,store,evaluation_id,source,call_id,call_context,retriever,memory,
                  objective='',context_window=8192,max_generation_tokens=1200):
+        from ..rag.evidence import EvidenceSelectionConfig,EvidenceSelector
+        from ..rag.index import RAGIndex
         self.corpus=Path(corpus).resolve();self.store=store;self.evaluation_id=evaluation_id
         self.source=str(source);self.call_id=str(call_id);self.call_context=call_context
         self.retriever=retriever;self.memory=memory;self.rag=RAGIndex(self.corpus,read_only=True)
@@ -54,6 +54,8 @@ class EvaluationTools:
         return min(self.evidence_read_budget,self.context_window-self.max_generation_tokens-512-fixed)
 
     def search_evidence(self,query,top_k=5):
+        from ..rag.evidence import EvidenceSelectionConfig,EvidenceSelector
+        from ..rag.retrieval import RetrievalQuery,RetrievalScope
         key=self._query_key(query)
         if key in self.searches:
             return {'repeated':True,'message':'Consulta repetida. Revisa las evidencias previas o formula una búsqueda distinta.',

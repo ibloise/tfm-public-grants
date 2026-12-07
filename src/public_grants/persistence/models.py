@@ -99,12 +99,21 @@ class LexicalDocument(Base):
     __tablename__='lexical_documents'
     id: Mapped[str]=idcol(); indexed_document_id: Mapped[str]=mapped_column(ForeignKey('indexed_documents.id', ondelete='CASCADE'), unique=True, nullable=False)
     text: Mapped[str]=mapped_column(Text, nullable=False); context: Mapped[str]=mapped_column(Text, default='', nullable=False)
+class ChunkLexicalIndex(Base):
+    """Una fila FTS por chunk; las ocurrencias aportan la procedencia al recuperar."""
+    __tablename__='chunk_lexical_index'
+    id: Mapped[str]=idcol(); chunk_id: Mapped[str]=mapped_column(ForeignKey('chunks.id', ondelete='CASCADE'), unique=True, nullable=False)
+    text: Mapped[str]=mapped_column(Text, nullable=False); context: Mapped[str]=mapped_column(Text, default='', nullable=False)
 class GrantClassification(Base):
     __tablename__='grant_classifications'
     id: Mapped[str]=idcol(); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id', ondelete='CASCADE'), nullable=False)
     model_id: Mapped[str]=mapped_column(String(240), nullable=False); prompt_version: Mapped[str]=mapped_column(String(120), nullable=False)
     result: Mapped[dict]=mapped_column(JSON, nullable=False); created_at: Mapped[datetime]=stamp()
     context_fingerprint: Mapped[str]=mapped_column(String(64), nullable=False, default='')
+    status: Mapped[str]=mapped_column(String(24),nullable=False,default='complete')
+    classifier_version: Mapped[str]=mapped_column(String(120),nullable=False,default='agent-001-v2')
+    configuration_fingerprint: Mapped[str]=mapped_column(String(64),nullable=False,default='')
+    inference_id: Mapped[str|None]=mapped_column(ForeignKey('model_inferences.id',name='fk_grant_classifications_inference_id_model_inferences'))
 class GrantSearchRepresentation(Base):
     __tablename__='grant_search_representations'
     id: Mapped[str]=idcol(); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id', ondelete='CASCADE'), nullable=False)
@@ -129,6 +138,9 @@ class SearchResult(Base):
     id: Mapped[str]=idcol(); run_id: Mapped[str]=mapped_column(ForeignKey('search_runs.id',ondelete='CASCADE'),nullable=False)
     grant_id: Mapped[str|None]=mapped_column(ForeignKey('grants.id')); chunk_id: Mapped[str|None]=mapped_column(ForeignKey('chunks.id'))
     representation_id: Mapped[str|None]=mapped_column(ForeignKey('grant_search_representations.id'))
+    document_representation_id: Mapped[str|None]=mapped_column(ForeignKey('document_representations.id',name='fk_search_results_document_representation_id_document_representations'))
+    capture_id: Mapped[str|None]=mapped_column(ForeignKey('grant_captures.id',name='fk_search_results_capture_id_grant_captures'))
+    reference_id: Mapped[str|None]=mapped_column(ForeignKey('document_references.id',name='fk_search_results_reference_id_document_references'))
     final_position: Mapped[int]=mapped_column(Integer,nullable=False); lexical_position: Mapped[int|None]=mapped_column(Integer)
     vector_position: Mapped[int|None]=mapped_column(Integer); lexical_score: Mapped[float|None]=mapped_column(Float)
     vector_score: Mapped[float|None]=mapped_column(Float); rrf_score: Mapped[float]=mapped_column(Float,nullable=False)
@@ -147,6 +159,7 @@ class Evidence(Base):
     __tablename__='evidences'
     id: Mapped[str]=idcol(); investigation_id: Mapped[str]=mapped_column(ForeignKey('investigations.id', ondelete='CASCADE'), nullable=False)
     representation_id: Mapped[str]=mapped_column(ForeignKey('document_representations.id'), nullable=False); chunk_id: Mapped[str]=mapped_column(ForeignKey('chunks.id'), nullable=False)
+    capture_id: Mapped[str|None]=mapped_column(ForeignKey('grant_captures.id')); reference_id: Mapped[str|None]=mapped_column(ForeignKey('document_references.id'))
     quote: Mapped[str]=mapped_column(Text, nullable=False); locator: Mapped[dict]=mapped_column(JSON, default=dict, nullable=False)
 class FindingEvidence(Base):
     __tablename__='finding_evidence'
@@ -178,6 +191,13 @@ class ConversationGrant(Base):
     __tablename__='conversation_grants'
     __table_args__=(CheckConstraint("state IN ('recovered','recommended','selected','investigated','evaluated')",name='ck_conversation_grant_state'),)
     id: Mapped[str]=idcol(); conversation_id: Mapped[str]=mapped_column(ForeignKey('conversations.id', ondelete='CASCADE'), nullable=False); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id'), nullable=False); state: Mapped[str]=mapped_column(String(32), nullable=False); created_at: Mapped[datetime]=stamp()
+class ConversationResult(Base):
+    __tablename__='conversation_results'
+    id: Mapped[str]=idcol(); conversation_id: Mapped[str]=mapped_column(ForeignKey('conversations.id',ondelete='CASCADE'),nullable=False)
+    kind: Mapped[str]=mapped_column(String(48),nullable=False); summary: Mapped[str]=mapped_column(Text,nullable=False)
+    artifact: Mapped[dict]=mapped_column(JSON,nullable=False); profile_version: Mapped[int|None]=mapped_column(Integer)
+    profile_fingerprint: Mapped[str|None]=mapped_column(String(64)); turn_id: Mapped[str|None]=mapped_column(ForeignKey('turns.id'))
+    created_at: Mapped[datetime]=stamp()
 class EligibilityEvaluation(Base):
     __tablename__='eligibility_evaluations'
     id: Mapped[str]=idcol(); conversation_id: Mapped[str]=mapped_column(ForeignKey('conversations.id', ondelete='CASCADE'), nullable=False); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id'), nullable=False); profile_id: Mapped[str]=mapped_column(ForeignKey('applicant_profiles.id'), nullable=False); status: Mapped[str]=mapped_column(String(32), nullable=False); result: Mapped[dict]=mapped_column(JSON, nullable=False); created_at: Mapped[datetime]=stamp()

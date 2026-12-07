@@ -17,9 +17,9 @@ from .config import ApplicationConfig, CorpusManifest
 from .models import (AcquisitionError, AcquisitionRun, Chunk, ChunkEmbedding,
     ChunkOccurrence, DocumentObject, DocumentReference, DocumentRepresentation,
     EmbeddingProfile, Grant, GrantCapture, GrantClassification, GrantEmbedding,
-    GrantLexicalIndex, GrantSearchRepresentation, IndexedDocument, LexicalDocument,
+    GrantLexicalIndex, GrantSearchRepresentation, IndexedDocument, LexicalDocument, ChunkLexicalIndex,
     ModelInference, PipelineRun, PipelineTask, ProcessingTask, SearchResult, SearchRun, Source)
-from .readiness import officially_cancelled, preparation_status, temporal_status
+from .readiness import officially_cancelled, preparation_status, temporal_status, resolve_characterization
 from .storage import DocumentStorage
 from ..rag.chunking import (DocumentBlock, StructuralChunker, ChunkingConfig as StructuralConfig,
                             estimate_tokens)
@@ -427,7 +427,14 @@ class OperationalPipeline:
                 row=s.scalar(select(LexicalDocument).where(LexicalDocument.indexed_document_id==idx))
                 if row is None:s.add(LexicalDocument(id=_id('lexical',idx),indexed_document_id=idx,text=text_body,context=context));count+=1
                 elif row.text!=text_body or row.context!=context:row.text=text_body;row.context=context;count+=1
-        return {'lexical_documents_updated':count}
+                for chunk in chunks:
+                    chunk_context=' '.join(str(x) for x in [chunk.locator.get('context_text',''), *chunk.section_hierarchy] if x)
+                    chunk_row=s.scalar(select(ChunkLexicalIndex).where(ChunkLexicalIndex.chunk_id==chunk.id))
+                    if chunk_row is None:
+                        s.add(ChunkLexicalIndex(id=_id('chunk-lexical',chunk.id),chunk_id=chunk.id,text=chunk.text,context=chunk_context));count+=1
+                    elif chunk_row.text!=chunk.text or chunk_row.context!=chunk_context:
+                        chunk_row.text=chunk.text;chunk_row.context=chunk_context;count+=1
+        return {'lexical_documents_and_chunks_updated':count}
 
     def _indexed_for(self,grant_ids=None):
         with self.sessions() as s:
@@ -512,8 +519,7 @@ class OperationalPipeline:
         for grant in grants:
             context=self._classification_context(grant);fingerprint=_hash(context)
             with self.sessions() as s:
-                current=s.scalar(select(GrantClassification).where(GrantClassification.grant_id==grant.id,
-                  GrantClassification.context_fingerprint==fingerprint).order_by(GrantClassification.created_at.desc()).limit(1))
+                current=self.current_characterization(s,grant)
             if current:continue
             started=datetime.now(timezone.utc)
             try:
@@ -530,17 +536,24 @@ class OperationalPipeline:
             effective_digest=effective_identity.get('digest') if isinstance(effective_identity,dict) else None
             model_id=(f'{effective_name}@{str(effective_digest)[:12]}' if effective_name and effective_digest else
                 (output.get('model',self.config.models.classification) if isinstance(output,dict) else self.config.models.classification))
+            prompt_version=output.get('prompt_version','agent-001-v2') if isinstance(output,dict) else 'agent-001-v2'
+            classifier_version=output.get('classifier_version',prompt_version) if isinstance(output,dict) else prompt_version
+            limits=self.config.inference.per_role.get('classification',{})
+            configuration_fingerprint=_hash({'model':self.config.models.classification,'prompt':'agent-001-v2',
+                'context_tokens':limits.get('context_tokens',self.config.inference.context_tokens),
+                'max_output_tokens':limits.get('max_output_tokens',self.config.inference.max_output_tokens)})
             inference_id=str(uuid.uuid4());classification=GrantClassification(id=str(uuid.uuid4()),grant_id=grant.id,
               model_id=model_id,
-              prompt_version=output.get('prompt_version','agent-001-v2') if isinstance(output,dict) else 'agent-001-v2',
-              result=result,context_fingerprint=fingerprint)
+              prompt_version=prompt_version,classifier_version=classifier_version,configuration_fingerprint=configuration_fingerprint,
+              status='complete',inference_id=inference_id,result=result,context_fingerprint=fingerprint)
             with self.sessions.begin() as s:
-                s.add(classification)
                 s.add(ModelInference(id=inference_id,requested_model=self.config.models.classification,
                   effective_model=classification.model_id,tokens_input=output.get('input_tokens') if isinstance(output,dict) else None,
                   tokens_output=output.get('output_tokens') if isinstance(output,dict) else None,latency_ms=output.get('latency_ms') if isinstance(output,dict) else None,
                   status='complete',attempts=[{'prompt_version':classification.prompt_version,'started_at':started.isoformat(),
                     'effective_model_identity':effective_identity,'preflight':output.get('preflight') if isinstance(output,dict) else None}]))
+                s.flush()
+                s.add(classification)
             count+=1
         return {'classified':count,'pending':0}
 
@@ -550,8 +563,7 @@ class OperationalPipeline:
         for grant in grants:
             context=self._classification_context(grant);context_fingerprint=_hash(context)
             with self.sessions() as s:
-                cls=s.scalar(select(GrantClassification).where(GrantClassification.grant_id==grant.id,
-                  GrantClassification.context_fingerprint==context_fingerprint).order_by(GrantClassification.created_at.desc()).limit(1))
+                cls=self.current_characterization(s,grant)
             official={k:getattr(grant,k) for k in ('source_id','official_id','title','description','program','awarding_body','opening_at','closing_at','indefinite_deadline','deadline_original','official_status','budget_amount','currency','official_url','source_metadata')}
             text_body='\n'.join(f'{k}: {v}' for k,v in official.items() if v not in (None,'',{},[]))
             fingerprint=_hash([official,cls.context_fingerprint if cls else None,cls.result if cls else None]);representation_id=_id('grant-representation',grant.id,fingerprint)
@@ -582,18 +594,43 @@ class OperationalPipeline:
         context.update(_mapping(grant.source_metadata))
         return context
 
-    def search_grants(self, query, *, source=None, identifier=None, temporal=None, limit=None):
+    def current_characterization(self, session, grant):
+        """Una sola regla para indexación y búsqueda; nunca elige por fecha solamente."""
+        return resolve_characterization(session,grant,self.config)
+
+    def search_grants(self, query, *, source=None, identifier=None, temporal=None, temporal_states=None,
+                      opening_from=None, opening_to=None, closing_from=None, closing_to=None,
+                      overlaps_from=None, overlaps_to=None, include_historical=False,
+                      reference_date=None, limit=None):
         profile_id,_=self._profile();limit=limit or self.config.retrieval.final_top_k
         with self.sessions() as s:
             q=select(Grant)
             if source:q=q.where(Grant.source_id==source)
             if identifier is not None:q=q.where(Grant.official_id==str(identifier))
-            grants=list(s.scalars(q));grants=[g for g in grants if temporal is None or temporal_status(g)==temporal]
+            grants=list(s.scalars(q))
+            parsed_reference=_date(reference_date)
+            today=parsed_reference.date() if parsed_reference else date.today()
+            states=set(temporal_states or ([temporal] if temporal else ()))
+            allowed={'open','upcoming','closed','unknown'} if (include_historical or identifier is not None) else {'open','upcoming','unknown'}
+            if states:allowed=states
+            if not allowed.issubset({'open','upcoming','closed','unknown'}):raise ValueError('temporal_states contiene estados no admitidos.')
+            def within(g):
+                if temporal_status(g,today) not in allowed:return False
+                opening=g.opening_at.date() if g.opening_at else None
+                closing=g.closing_at.date() if g.closing_at else None
+                for bound,actual,lower in ((opening_from,opening,True),(opening_to,opening,False),(closing_from,closing,True),(closing_to,closing,False)):
+                    parsed=_date(bound);expected=parsed.date() if parsed else None
+                    if expected and (actual is None or (actual<expected if lower else actual>expected)):return False
+                parsed_start,parsed_end=_date(overlaps_from),_date(overlaps_to)
+                start=parsed_start.date() if parsed_start else None;end=parsed_end.date() if parsed_end else None
+                if start and closing and closing<start:return False
+                if end and opening and opening>end:return False
+                return True
+            grants=[g for g in grants if within(g)]
             current_reps={};current_ids=set()
             for grant in grants:
                 context_fingerprint=_hash(self._classification_context(grant))
-                cls=s.scalar(select(GrantClassification).where(GrantClassification.grant_id==grant.id,
-                    GrantClassification.context_fingerprint==context_fingerprint).order_by(GrantClassification.created_at.desc()).limit(1))
+                cls=self.current_characterization(s,grant)
                 official={k:getattr(grant,k) for k in ('source_id','official_id','title','description','program','awarding_body','opening_at','closing_at','indefinite_deadline','deadline_original','official_status','budget_amount','currency','official_url','source_metadata')}
                 fingerprint=_hash([official,cls.context_fingerprint if cls else None,cls.result if cls else None])
                 rep_id=_id('grant-representation',grant.id,fingerprint);current_reps[grant.id]=rep_id;current_ids.add(rep_id)
@@ -618,39 +655,41 @@ class OperationalPipeline:
                     if self._valid_blob(emb.vector_blob,emb.dimensions,emb.normalized):vec.append((emb.grant_id,float(np.dot(qvec,np.frombuffer(emb.vector_blob,dtype=np.float32)))))
         results=self._fuse(grants,lex,vec,limit)
         with self.sessions.begin() as s:
-            run=SearchRun(id=str(uuid.uuid4()),kind='grant',query=query,filters={'source':source,'identifier':identifier,'temporal':temporal},profile_id=profile_id);s.add(run);s.flush()
+            run=SearchRun(id=str(uuid.uuid4()),kind='grant',query=query,filters={'source':source,'identifier':identifier,
+                'temporal':temporal,'temporal_states':sorted(states),'opening_from':opening_from,'opening_to':opening_to,
+                'closing_from':closing_from,'closing_to':closing_to,'overlaps_from':overlaps_from,'overlaps_to':overlaps_to,
+                'include_historical':include_historical,'reference_date':str(reference_date) if reference_date is not None else None},profile_id=profile_id);s.add(run);s.flush()
             for item in results:s.add(SearchResult(id=str(uuid.uuid4()),run_id=run.id,grant_id=item['grant'].id,representation_id=current_reps[item['grant'].id],
                 final_position=item['position'],lexical_position=item['lexical_position'],vector_position=item['vector_position'],
                 lexical_score=item.get('lexical_score'),vector_score=item.get('vector_score'),rrf_score=item['score']))
         return results
 
-    def search_documents(self, query, *, grant_id=None, limit=10):
+    def search_documents(self, query, *, grant_id=None, capture_id=None, representation_ids=None, limit=10):
         profile_id,_=self._profile();limit=limit or self.config.retrieval.final_top_k
-        words=[x.casefold() for x in re.findall(r'\w+',query)];match_query=' OR '.join('"'+x+'"' for x in words)
+        from ..agent001.search import _lexical_terms
+        words=_lexical_terms(query);match_query=' OR '.join('"'+x.replace('"','')+'"' for x in words)
         with self.sessions() as s:
             q=select(Chunk,ChunkOccurrence,DocumentRepresentation,GrantCapture).join(ChunkOccurrence,ChunkOccurrence.chunk_id==Chunk.id).join(GrantCapture,GrantCapture.id==ChunkOccurrence.capture_id).join(IndexedDocument,IndexedDocument.id==Chunk.indexed_document_id).join(DocumentRepresentation,DocumentRepresentation.id==IndexedDocument.representation_id)
             q=q.where(DocumentRepresentation.processor==self.config.processing.processor,
                 DocumentRepresentation.version==str(self.config.processing.version),DocumentRepresentation.config_hash==self._active_processing_hash(),
                 Chunk.chunking_version==self._active_chunking_version())
             if grant_id:q=q.where(GrantCapture.grant_id==grant_id)
+            if capture_id:q=q.where(GrantCapture.id==capture_id)
+            if representation_ids is not None:q=q.where(DocumentRepresentation.id.in_(representation_ids or {'__none__'}))
             rows=list(s.execute(q).unique());current=[]
             for chunk,occ,rep,cap in rows:
                 latest=s.scalar(select(GrantCapture.id).where(GrantCapture.grant_id==cap.grant_id).order_by(GrantCapture.version.desc()).limit(1))
                 if latest==cap.id:current.append((chunk,occ,rep,cap))
-            current_by_id={row[0].id:row for row in current};index_ids={row[0].indexed_document_id for row in current}
+            current_by_id={row[0].id:row for row in current}
             origins={}
             for chunk,occ,rep,cap in current:
                 origins.setdefault(chunk.id,[]).append({'grant_id':cap.grant_id,'capture_id':cap.id,
                     'reference_id':occ.reference_id,'relation':occ.relation,'provenance':occ.provenance})
             lexical=[];vector=[]
-            if match_query and index_ids:
-                marks=','.join(f':i{x}' for x,_ in enumerate(index_ids));params={'q':match_query,**{f'i{x}':v for x,v in enumerate(index_ids)}}
-                doc_scores=s.execute(text(f'SELECT ld.indexed_document_id,bm25(document_fts) score FROM document_fts JOIN lexical_documents ld ON ld.rowid=document_fts.rowid WHERE document_fts MATCH :q AND ld.indexed_document_id IN ({marks})'),params).all()
-                doc_map={doc:float(score) for doc,score in doc_scores}
-                for cid,row in current_by_id.items():
-                    chunk=row[0];body=(chunk.text+' '+str(chunk.locator.get('context_text',''))).casefold()
-                    hits=sum(body.count(term) for term in words)
-                    if chunk.indexed_document_id in doc_map and hits:lexical.append((cid,float(doc_map[chunk.indexed_document_id])-1e-6*hits,float(doc_map[chunk.indexed_document_id])))
+            if match_query and current_by_id:
+                marks=','.join(f':c{x}' for x,_ in enumerate(current_by_id));params={'q':match_query,**{f'c{x}':v for x,v in enumerate(current_by_id)}}
+                rows=s.execute(text(f'SELECT cli.chunk_id,bm25(chunk_fts) score FROM chunk_fts JOIN chunk_lexical_index cli ON cli.rowid=chunk_fts.rowid WHERE chunk_fts MATCH :q AND cli.chunk_id IN ({marks}) ORDER BY score'),params).all()
+                lexical=[(cid,float(score),float(score)) for cid,score in rows]
             qvec=np.asarray(self.embedding_provider.embed_queries([self.config.embedding.query_prefix+query])[0],dtype=np.float32)
             if qvec.shape!=(self.config.embedding.dimensions,) or not np.isfinite(qvec).all():raise ValueError('Embedding de consulta inválido.')
             qnorm=float(np.linalg.norm(qvec))
@@ -674,8 +713,10 @@ class OperationalPipeline:
               'position':pos,'lexical_position':lex_rank.get(cid),'vector_position':vec_rank.get(cid),
               'lexical_score':lex_score.get(cid),'vector_score':vec_score.get(cid)})
         with self.sessions.begin() as s:
-            run=SearchRun(id=str(uuid.uuid4()),kind='document',query=query,filters={'grant_id':grant_id},profile_id=profile_id);s.add(run);s.flush()
-            for item in results:s.add(SearchResult(id=str(uuid.uuid4()),run_id=run.id,grant_id=item['grant_id'],chunk_id=item['chunk_id'],representation_id=None,
+            run=SearchRun(id=str(uuid.uuid4()),kind='document',query=query,filters={'grant_id':grant_id,'capture_id':capture_id,
+                'representation_ids':list(representation_ids) if representation_ids is not None else None},profile_id=profile_id);s.add(run);s.flush()
+            for item in results:s.add(SearchResult(id=str(uuid.uuid4()),run_id=run.id,grant_id=item['grant_id'],chunk_id=item['chunk_id'],
+                document_representation_id=item['representation_id'],capture_id=item['capture_id'],reference_id=item['reference_id'],
                 final_position=item['position'],lexical_position=item['lexical_position'],vector_position=item['vector_position'],
                 lexical_score=item['lexical_score'],vector_score=item['vector_score'],rrf_score=item['score']))
         return results
@@ -722,15 +763,32 @@ class OperationalPipeline:
             rep_ids={r.id for r in representations}
             indexed_ids=set(s.scalars(select(IndexedDocument.id).where(IndexedDocument.representation_id.in_(rep_ids or {'__none__'}))))
             chunk_ids=set(s.scalars(select(Chunk.id).where(Chunk.indexed_document_id.in_(indexed_ids or {'__none__'}))))
+            latest_captures={}
+            for grant_id in {row[0] for row in s.execute(select(GrantCapture.grant_id,GrantCapture.id).order_by(GrantCapture.version.desc()))}:
+                latest_captures[grant_id]=s.scalar(select(GrantCapture.id).where(GrantCapture.grant_id==grant_id).order_by(GrantCapture.version.desc()).limit(1))
+            if scoped_grants is not None:latest_captures={gid:cid for gid,cid in latest_captures.items() if gid in scoped_grants}
+            eligible_rows=s.execute(select(Chunk.id,Chunk.indexed_document_id,ChunkOccurrence.capture_id,GrantCapture.grant_id,
+                DocumentRepresentation.processor,DocumentRepresentation.version,DocumentRepresentation.config_hash,Chunk.chunking_version)
+                .join(ChunkOccurrence,ChunkOccurrence.chunk_id==Chunk.id).join(GrantCapture,GrantCapture.id==ChunkOccurrence.capture_id)
+                .join(IndexedDocument,IndexedDocument.id==Chunk.indexed_document_id)
+                .join(DocumentRepresentation,DocumentRepresentation.id==IndexedDocument.representation_id)).all()
+            expected_chunks={row[0] for row in eligible_rows if latest_captures.get(row[3])==row[2]
+                and row[4]==self.config.processing.processor and row[5]==str(self.config.processing.version)
+                and row[6]==self._active_processing_hash() and row[7]==self._active_chunking_version()}
+            existing_chunk_lex=set(s.scalars(select(ChunkLexicalIndex.chunk_id).where(ChunkLexicalIndex.chunk_id.in_(expected_chunks or {'__none__'}))))
+            missing_lexical=expected_chunks-existing_chunk_lex
             embeddings=list(s.scalars(select(ChunkEmbedding).where(ChunkEmbedding.chunk_id.in_(chunk_ids or {'__none__'}))))
             grant_query=select(GrantSearchRepresentation)
             if scoped_grants is not None:grant_query=grant_query.where(GrantSearchRepresentation.grant_id.in_(scoped_grants or {'__none__'}))
             grant_reps=list(s.scalars(grant_query));grant_rep_ids={x.id for x in grant_reps}
             grant_embeddings=list(s.scalars(select(GrantEmbedding).where(GrantEmbedding.representation_id.in_(grant_rep_ids or {'__none__'}))))
+            expected_grants=set(scoped_grants) if scoped_grants is not None else set(s.scalars(select(Grant.id)))
+            grants_with_rep={r.grant_id for r in grant_reps}
+            grant_lexical_reps=set(s.scalars(select(GrantLexicalIndex.representation_id).where(GrantLexicalIndex.representation_id.in_(grant_rep_ids or {'__none__'}))))
             chunk_hashes={c.id:c.content_hash for c in s.scalars(select(Chunk).where(Chunk.id.in_(chunk_ids or {'__none__'})))}
             grant_fingerprints={r.id:r.fingerprint for r in grant_reps}
         with self.sessions.begin() as s:
-            for table in ('document_fts','grant_fts'):
+            for table in ('document_fts','chunk_fts','grant_fts'):
                 try:s.execute(text(f"INSERT INTO {table}({table},rank) VALUES('integrity-check',1)"))
                 except Exception as exc:issues.append({'code':'fts_integrity','table':table,'detail':str(exc)})
         for obj in objects:
@@ -745,4 +803,23 @@ class OperationalPipeline:
         for emb in grant_embeddings:
             profile=profiles.get(emb.profile_id)
             if profile is None or profile.dimensions!=emb.dimensions or emb.dtype!='float32' or not self._valid_blob(emb.vector_blob,emb.dimensions,emb.normalized) or grant_fingerprints.get(emb.representation_id)!=emb.representation_hash:issues.append({'code':'embedding_invalid','embedding_id':emb.id})
+        if missing_lexical:issues.append({'code':'chunk_lexical_coverage_missing','chunk_ids':sorted(missing_lexical)})
+        expected_profile={'model':self.config.embedding.model,'revision':self.config.embedding.revision,
+            'dimensions':self.config.embedding.dimensions,'normalization':self.config.embedding.normalization,
+            'dtype':self.config.embedding.dtype,'document_prefix':self.config.embedding.document_prefix,
+            'length_policy':self.config.embedding.length_policy,'max_sequence_length':self.config.embedding.max_sequence_length}
+        active_profiles={p.id for p in profiles.values() if all(v is None or p.config.get(k)==v for k,v in expected_profile.items())}
+        missing_grant_reps=expected_grants-grants_with_rep
+        if missing_grant_reps:issues.append({'code':'grant_representation_coverage_missing','grant_ids':sorted(missing_grant_reps)})
+        missing_grant_lexical={r.id for r in grant_reps if r.id not in grant_lexical_reps}
+        if missing_grant_lexical:issues.append({'code':'grant_lexical_coverage_missing','representation_ids':sorted(missing_grant_lexical)})
+        grant_vector_reps={e.representation_id for e in grant_embeddings if e.profile_id in active_profiles
+            and self._valid_blob(e.vector_blob,e.dimensions,e.normalized) and e.representation_hash==grant_fingerprints.get(e.representation_id)}
+        missing_grant_vectors={r.id for r in grant_reps}-grant_vector_reps
+        if missing_grant_vectors:issues.append({'code':'grant_vector_coverage_missing','representation_ids':sorted(missing_grant_vectors),'profile_ids':sorted(active_profiles)})
+        if expected_chunks:
+            vector_chunks={e.chunk_id for e in embeddings if e.profile_id in active_profiles and e.chunk_id in expected_chunks
+                and self._valid_blob(e.vector_blob,e.dimensions,e.normalized) and e.representation_hash==chunk_hashes.get(e.chunk_id)}
+            missing_vectors=expected_chunks-vector_chunks
+            if missing_vectors:issues.append({'code':'chunk_vector_coverage_missing','chunk_ids':sorted(missing_vectors),'profile_ids':sorted(active_profiles)})
         return {'ok':not issues,'issues':issues,'objects':len(objects),'representations':len(representations),'embeddings':len(embeddings)+len(grant_embeddings)}

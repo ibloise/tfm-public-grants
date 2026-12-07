@@ -1,0 +1,173 @@
+"""Verificación documental y cumplimiento persistidos en el almacén unificado."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import hashlib, json, uuid
+
+from sqlalchemy import select
+
+from ..agent002.operational import SQLInvestigationStore
+from ..persistence.models import (ApplicantProfile, Conversation, EligibilityEvaluation, Finding, ProfileFact,
+    Grant, Investigation, ModelConfiguration, ModelInference, RequirementAssessment,
+    Verification)
+from ..agent003.eligibility import consolidate
+from .contracts import (ASSESS_SCHEMA,ASSESS_VERSION,VERIFY_SCHEMA,VERIFY_VERSION,RATING,
+    generate_json as _generate,global_status as _global)
+
+
+def _fp(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),default=str).encode()).hexdigest()
+def _req_fp(item):return _fp({k:item.get(k) for k in ('statement','kind','obligation','conditions','exceptions','evidence_ids')})
+def _semantic_profile(value):
+    facts=value.get('facts',{}) if isinstance(value,dict) else {}
+    return {key:{'value':item.get('value'),'certainty':item.get('certainty','explicit')}
+        for key,item in sorted(facts.items()) if isinstance(item,dict) and item.get('certainty','explicit')=='explicit'}
+def _model_name(provider,configured):
+    return getattr(provider,'model',None) or configured
+
+
+class OperationalEligibilityService:
+    def __init__(self,knowledge,*,verifier_provider,compliance_provider):
+        self.knowledge=knowledge;self.sessions=knowledge.sessions
+        self.verifier_provider=verifier_provider;self.compliance_provider=compliance_provider
+
+    def assess(self,investigation_id,applicant_profile,*,conversation_id=None,on_event=None):
+        if not isinstance(applicant_profile,dict):raise ValueError('applicant_profile debe ser un objeto JSON.')
+        facts=applicant_profile.get('facts')
+        if facts is None:facts={key:{'value':value,'certainty':'explicit'} for key,value in applicant_profile.items() if key!='version'}
+        explicit={k:v for k,v in facts.items() if isinstance(v,dict) and v.get('certainty','explicit')=='explicit'}
+        profile={'version':applicant_profile.get('version',0),'facts':explicit}
+        with self.sessions() as s:
+            investigation=s.get(Investigation,investigation_id)
+            if investigation is None:raise KeyError(f'No existe la investigación {investigation_id}.')
+            grant=s.get(Grant,investigation.grant_id)
+            manifest=(investigation.scope or {}).get('manifest',{})
+            if manifest.get('scope')!='eligibility':raise ValueError('AGENT-003 requiere un inventario AGENT-002 con scope eligibility.')
+            memory=dict(investigation.memory or {});result=(investigation.scope or {}).get('result') or {}
+            if investigation.status!='completed' or not result:raise ValueError('La investigación documental no está completada.')
+            if result.get('scope')!='eligibility':raise ValueError('La investigación no corresponde al inventario de elegibilidad.')
+            requirements=[x for x in memory.get('findings',[]) if x.get('kind') in {'requirement','condition'}]
+            finding_rows=list(s.scalars(select(Finding).where(Finding.investigation_id==investigation_id)))
+            finding_ids={x.attributes.get('external_id'):x.id for x in finding_rows}
+            evidence_rows=SQLInvestigationStore(self.sessions,self.knowledge).evidences(investigation_id)
+            evidence={x['evidence_id']:x for x in evidence_rows}
+            doc_fp=investigation.document_fingerprint
+        model_cfg=self.knowledge.pipeline.config.models
+        verifier_model=_model_name(self.verifier_provider,model_cfg.verification)
+        compliance_model=_model_name(self.compliance_provider,model_cfg.compliance)
+        verifier_identity=getattr(self.verifier_provider,'model_identity',{'model':verifier_model})
+        compliance_identity=getattr(self.compliance_provider,'model_identity',{'model':compliance_model})
+        profile_fp=_fp(_semantic_profile(profile))
+        if conversation_id:
+            with self.sessions() as s:
+                previous=list(s.scalars(select(EligibilityEvaluation).where(EligibilityEvaluation.conversation_id==conversation_id,
+                    EligibilityEvaluation.grant_id==grant.id).order_by(EligibilityEvaluation.created_at.desc())))
+            for old in previous:
+                saved=old.result or {};models=saved.get('models',{})
+                if saved.get('document_identity')==doc_fp and saved.get('profile_fingerprint')==profile_fp and \
+                    models.get('verifier')==verifier_model and models.get('verifier_identity')==verifier_identity and \
+                    models.get('compliance')==compliance_model and models.get('compliance_identity')==compliance_identity and \
+                    saved.get('contract_versions')=={'verify':VERIFY_VERSION,'assess':ASSESS_VERSION} and old.status=='completed':
+                    return {**saved,'reused':True}
+        verifications={};assessment_items=[]
+        for requirement in requirements:
+            ids=requirement.get('evidence_ids',[]);fp=_req_fp(requirement)
+            if any(eid not in evidence for eid in ids):raise ValueError(f'Evidencia no persistida para {requirement.get("id")}.')
+            with self.sessions() as s:
+                previous=[x for x in s.scalars(select(Verification).where(Verification.investigation_id==investigation_id,
+                    Verification.finding_id.is_not(None))) if x.result.get('requirement_fingerprint')==fp and
+                    x.result.get('document_identity')==doc_fp and x.verifier_model==verifier_model and
+                    x.result.get('contract_version')==VERIFY_VERSION and x.status=='completed' and
+                    x.result.get('model_identity')==verifier_identity]
+            if previous:verification=previous[-1].result
+            else:
+                payload={'call_context':manifest.get('call_context'),'requirement':requirement,
+                    'evidence':[{'evidence_id':eid,'text':evidence[eid]['text'],'context_text':evidence[eid].get('context_text'),
+                        'locator':evidence[eid].get('locator'),'section_hierarchy':evidence[eid].get('section_hierarchy')} for eid in ids]}
+                try:
+                    answer,metrics=_generate(self.verifier_provider,verifier_model,payload,VERIFY_SCHEMA,max_tokens=384,
+                        system='Verifica solo el requisito frente a las evidencias suministradas. No uses conocimiento externo. Distingue grounding, interpretation y applicability.')
+                    if any(answer.get(k) not in RATING for k in ('grounding','interpretation','applicability')):raise ValueError('Categoría de verificación inválida.')
+                    global_status=_global(answer)
+                    verification={'requirement_id':requirement['id'],'requirement_fingerprint':fp,'document_identity':doc_fp,
+                        'evidence_ids':ids,'model':verifier_model,'model_identity':verifier_identity,'contract_version':VERIFY_VERSION,
+                        'technical_status':'completed',**answer,'global_status':global_status,'policy_accepted':global_status=='supported','metrics':metrics}
+                    status='completed';error=None
+                except Exception as exc:
+                    verification={'requirement_id':requirement['id'],'requirement_fingerprint':fp,'document_identity':doc_fp,
+                        'evidence_ids':ids,'model':verifier_model,'model_identity':verifier_identity,'contract_version':VERIFY_VERSION,
+                        'technical_status':'error','error':{'type':type(exc).__name__,'message':str(exc)}}
+                    status='error';error=str(exc)
+                with self.sessions.begin() as s:
+                    finding=s.scalar(select(Finding).where(Finding.investigation_id==investigation_id,
+                        Finding.attributes['external_id'].as_string()==requirement['id']))
+                    row=Verification(id=str(uuid.uuid4()),investigation_id=investigation_id,finding_id=finding.id if finding else None,
+                        verifier_model=verifier_model,status=status,result=verification);s.add(row)
+                    s.add(ModelInference(id=str(uuid.uuid4()),requested_model=verifier_model,effective_model=verifier_model,
+                        tokens_input=(verification.get('metrics') or {}).get('input_tokens'),tokens_output=(verification.get('metrics') or {}).get('output_tokens'),
+                        latency_ms=(verification.get('metrics') or {}).get('latency_ms'),status=status,error=error,attempts=[{'agent':'agent003-verification','contract_version':VERIFY_VERSION,
+                            'requirement_fingerprint':fp,'model_identity':verifier_identity,'metrics':verification.get('metrics')}]))
+            verifications[requirement['id']]=verification
+            item=self._assess_one(requirement,verification,profile,evidence,doc_fp,compliance_model,compliance_identity)
+            item['finding_id']=finding_ids.get(requirement.get('id'));assessment_items.append(item)
+        conclusion=consolidate(assessment_items,coverage_open=(result.get('coverage_status')!='sufficient' or
+            bool(result.get('pending_questions') or result.get('coverage_limitations'))),scope='eligibility',
+            inventory_sufficient=result.get('coverage_status')=='sufficient' and result.get('status')=='completed',
+            contradictions=result.get('contradictions',[]))
+        status='partial' if any(x['outcome'].get('technical_status')!='completed' for x in assessment_items) else 'completed'
+        evaluation_id=str(uuid.uuid4());output={'evaluation_id':evaluation_id,'investigation_id':investigation_id,
+            'grant_id':grant.id,'source':grant.source_id,'official_id':grant.official_id,'document_identity':doc_fp,
+            'profile':profile,'profile_fingerprint':profile_fp,'verifications':list(verifications.values()),
+            'requirements':assessment_items,'conclusion':conclusion,'status':status,
+            'models':{'verifier':verifier_model,'verifier_identity':verifier_identity,
+                'compliance':compliance_model,'compliance_identity':compliance_identity},'contract_versions':{'verify':VERIFY_VERSION,'assess':ASSESS_VERSION}}
+        with self.sessions.begin() as s:
+            conversation=s.get(Conversation,conversation_id) if conversation_id else None
+            if conversation is None:
+                conversation=Conversation(id=str(uuid.uuid4()),state={'origin':'agent003-direct'});s.add(conversation);s.flush();conversation_id=conversation.id
+            profile_row=s.scalar(select(ApplicantProfile).where(ApplicantProfile.conversation_id==conversation_id,
+                ApplicantProfile.version==profile.get('version',0)))
+            if profile_row is None:
+                profile_row=ApplicantProfile(id=str(uuid.uuid4()),conversation_id=conversation_id,version=profile.get('version',0));s.add(profile_row);s.flush()
+                for name,value in profile.get('facts',{}).items():
+                    s.add(ProfileFact(id=str(uuid.uuid4()),profile_id=profile_row.id,name=name,value={'value':value.get('value')},
+                        certainty=value.get('certainty','explicit')))
+            eval_row=EligibilityEvaluation(id=evaluation_id,conversation_id=conversation_id,
+                grant_id=grant.id,profile_id=profile_row.id,status=status,result=output)
+            s.add(eval_row);s.flush()
+            for item in assessment_items:
+                s.add(RequirementAssessment(id=str(uuid.uuid4()),evaluation_id=evaluation_id,
+                    finding_id=item.get('finding_id'),status=item['outcome']['status'],detail=item))
+        return output
+
+    def _assess_one(self,requirement,verification,profile,evidence,doc_fp,model,identity):
+        metrics={};error=None
+        if not verification.get('policy_accepted') or verification.get('technical_status')!='completed':
+            outcome={'status':'unknown','justification':'El requisito no tiene verificación documental supported.',
+                'profile_facts_used':[],'additional_information_needed':['Revisar o verificar el requisito documental.'],'technical_status':'completed'}
+        else:
+            payload={'applicant_profile':profile,'requirement':{k:requirement.get(k) for k in ('statement','obligation','conditions','exceptions')},
+                'evidence':[{'evidence_id':eid,'text':evidence[eid]['text']} for eid in requirement.get('evidence_ids',[])]}
+            try:
+                answer,metrics=_generate(self.compliance_provider,model,payload,ASSESS_SCHEMA,max_tokens=384,
+                    system='Contrasta el requisito verificado solo con hechos explícitos. No infieras datos ausentes; usa unknown si falta información.')
+                if answer.get('status') not in {'met','not_met','unknown','not_applicable'}:raise ValueError('Estado de cumplimiento no admitido.')
+                if answer.get('applicability') not in {'applicable','not_applicable','unknown'}:raise ValueError('Aplicabilidad no admitida.')
+                if answer.get('condition_status') not in {'satisfied','not_satisfied','unresolved','not_applicable'}:raise ValueError('Estado de condición no admitido.')
+                if any(not isinstance(answer.get(k),list) or any(not isinstance(v,str) for v in answer[k])
+                    for k in ('profile_facts_used','additional_information_needed')):raise ValueError('Listas de perfil o información pendiente no válidas.')
+                outcome={**answer,'technical_status':'completed','metrics':metrics,'model_identity':identity,'contract_version':ASSESS_VERSION}
+            except Exception as exc:
+                error=f'{type(exc).__name__}: {exc}'
+                outcome={'status':'unknown','justification':f'Error técnico: {type(exc).__name__}: {exc}',
+                    'profile_facts_used':[],'additional_information_needed':[],'technical_status':'error'}
+        with self.sessions.begin() as s:
+            effective=(identity or {}).get('model') if isinstance(identity,dict) else identity
+            s.add(ModelInference(id=str(uuid.uuid4()),requested_model=model,effective_model=effective,
+                tokens_input=metrics.get('input_tokens'),tokens_output=metrics.get('output_tokens'),
+                latency_ms=metrics.get('latency_ms'),status='failed' if error else 'complete',error=error,
+                attempts=[{'agent':'agent003-compliance','contract_version':ASSESS_VERSION,
+                    'requirement_fingerprint':_req_fp(requirement),'document_identity':doc_fp,
+                    'profile_fingerprint':_fp(_semantic_profile(profile)),'model_identity':identity}]))
+        return {'requirement':requirement,'requirement_fingerprint':_req_fp(requirement),
+            'verification':verification,'verification_fingerprint':verification.get('requirement_fingerprint'),
+            'outcome':outcome,'finding_id':None}

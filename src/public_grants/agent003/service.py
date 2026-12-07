@@ -9,27 +9,12 @@ from ..agent002.service import _document_identity
 from ..llm import GenerationRequest,OllamaProvider,CodexCLIProvider,generation_preflight
 from .eligibility import consolidate
 from .persistence import Agent003Store
+from .contracts import ASSESS_SCHEMA,ASSESS_VERSION,RATING,VERIFY_SCHEMA,VERIFY_VERSION,global_status
 
 ROOT=Path(__file__).resolve().parents[3]
 DEFAULT_AGENT002=ROOT/'reports/agent-002';DEFAULT_OUTPUT=ROOT/'reports/agent-003'
 DEFAULT_CORPUS=ROOT/'corpus_exp001'
 MODELS={'qwen':'qwen3.5:9b','ministral':'ministral-3:8b','luna':'gpt-6-luna'}
-VERIFY_VERSION='agent-003-requirement-verifier-v1';ASSESS_VERSION='agent-003-compliance-v1'
-RATING={'supported','partial','unsupported','uncertain'}
-VERIFY_SCHEMA={'type':'object','additionalProperties':False,'properties':{
-    'grounding':{'type':'string','enum':sorted(RATING)},'interpretation':{'type':'string','enum':sorted(RATING)},
-    'applicability':{'type':'string','enum':sorted(RATING)},'explanation':{'type':'string'}},
-    'required':['grounding','interpretation','applicability','explanation']}
-ASSESS_SCHEMA={'type':'object','additionalProperties':False,'properties':{
-    'status':{'type':'string','enum':['met','not_met','unknown','not_applicable']},
-    'applicability':{'type':'string','enum':['applicable','not_applicable','unknown']},
-    'condition_status':{'type':'string','enum':['satisfied','not_satisfied','unresolved','not_applicable']},
-    'justification':{'type':'string'},'profile_facts_used':{'type':'array','items':{'type':'string'}},
-    'additional_information_needed':{'type':'array','items':{'type':'string'}},
-    'condition_unresolved':{'type':'boolean'},'unresolved_alternatives':{'type':'boolean'},
-    'exceptions_unresolved':{'type':'boolean'}},
-    'required':['status','applicability','condition_status','justification','profile_facts_used',
-        'additional_information_needed','condition_unresolved','unresolved_alternatives','exceptions_unresolved']}
 
 def _now():return datetime.now(timezone.utc).isoformat()
 def _fingerprint(value):return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()

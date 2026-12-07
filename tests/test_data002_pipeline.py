@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from public_grants.persistence.config import ApplicationConfig, CorpusManifest
 from public_grants.persistence.database import initialize_application, make_engine, session_factory
 from public_grants.persistence.models import (Chunk, ChunkOccurrence, DocumentObject,
-    DocumentReference, Grant, GrantCapture, GrantEmbedding, GrantLexicalIndex,
+    DocumentReference, Grant, GrantCapture, GrantEmbedding, GrantLexicalIndex, ChunkLexicalIndex,
     GrantSearchRepresentation)
 from public_grants.persistence.pipeline import OperationalPipeline
 from public_grants.rag.embeddings import DeterministicEmbeddingProvider, EmbeddingModelInfo
@@ -87,6 +87,7 @@ def test_synthetic_multisource_build_is_incremental_and_searchable(tmp_path):
     assert outcome['grant-index']['grant_vectors_created_or_repaired']==2
     with pipe.sessions() as s:
         assert s.scalar(select(func.count()).select_from(ChunkOccurrence))>=3
+        assert s.scalar(select(func.count()).select_from(ChunkLexicalIndex))==s.scalar(select(func.count()).select_from(Chunk))
         assert s.scalar(select(func.count()).select_from(GrantLexicalIndex))==2
         assert s.scalar(select(func.count()).select_from(GrantSearchRepresentation))==2
         assert s.scalar(select(func.count()).select_from(GrantEmbedding))==2
@@ -99,6 +100,10 @@ def test_synthetic_multisource_build_is_incremental_and_searchable(tmp_path):
     assert len(pipe.search_grants('energía'))==2
     assert len(pipe.search_grants('energía',temporal='open'))==2
     assert pipe.search_documents('requisitos')
+    # BM25 se calcula por fragmento en FTS5; la procedencia procede de las ocurrencias vigentes.
+    result=pipe.search_documents('presupuesto técnico',grant_id=None)
+    assert all(item['capture_id'] and item['reference_id'] and item['representation_id'] for item in result)
+    assert pipe.search_grants('energía',temporal_states={'closed'},include_historical=True,reference_date='2028-01-01')
     assert pipe.check()['ok']
     statuses=pipe.status()
     assert len(statuses)==2 and all(x['discovery']=='ready' for x in statuses)

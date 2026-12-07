@@ -1,17 +1,16 @@
 """Registro de herramientas conversacionales acotadas a servicios de dominio."""
 from __future__ import annotations
 from datetime import date
-from ..agent001.classification import CallClassificationStore,CallRepository
-from ..agent001.search import CallSearchIndex,CallSearchService,_default_embedder
-from ..agent002.persistence import EvaluationStore
-from ..agent003.persistence import Agent003Store
-from ..agent002.service import evaluate_call,_document_identity,DEFAULT_CORPUS as AG2_CORPUS,DEFAULT_OUTPUT as AG2_OUTPUT
-from ..agent003.service import assess_eligibility,DEFAULT_OUTPUT as AG3_OUTPUT
-from ..llm import OllamaProvider
-from .persistence import profile_fingerprint
+AG2_OUTPUT=None;AG3_OUTPUT=None
+def profile_fingerprint(value):
+    import hashlib,json
+    facts=value.get('facts',{}) if isinstance(value,dict) else {}
+    semantic={key:{'value':item.get('value'),'certainty':item.get('certainty','explicit')}
+        for key,item in sorted(facts.items()) if isinstance(item,dict) and item.get('certainty','explicit')=='explicit'}
+    return hashlib.sha256(json.dumps(semantic,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 class ConversationTools:
-    def __init__(self,*,store,conversation_id,corpus,agent002_output=AG2_OUTPUT,agent003_output=AG3_OUTPUT,
+    def __init__(self,*,store,conversation_id,corpus,agent002_output=None,agent003_output=None,
         orchestrator_model='qwen',evaluator_model='qwen',verifier_model='luna',assessment_model='qwen',
         search_profiles=None,default_search_profile='baseline',requested_search_profile=None,lock_search_profile=False,
         max_deep_evaluations=3,on_event=None,search_function=None,lexical_search_weight=1.0,
@@ -121,6 +120,8 @@ class ConversationTools:
         if self.search_function:
             rows=self.search_function(query,effective_filters,top_k,effective_profile)
         else:
+            from ..agent001.search import CallSearchIndex,CallSearchService,_default_embedder
+            from ..llm import OllamaProvider
             if self.orchestrator_model!='luna':OllamaProvider().unload_other_models('__embedding_runtime__')
             embedder=_default_embedder(self.corpus)
             rows=CallSearchService(CallSearchIndex(self.corpus),embedder,lexical_weight=self.lexical_search_weight,
@@ -177,6 +178,7 @@ class ConversationTools:
         return {'selected':item}
 
     def get_call(self,source,call_id):
+        from ..agent001.classification import CallClassificationStore,CallRepository
         call=CallRepository(self.corpus).get(source,call_id)
         if not call:raise KeyError(f'No existe la convocatoria {source}/{call_id}.')
         official={key:call.get(key) for key in ('source','identifier','title','description','programme','status',
@@ -202,6 +204,8 @@ class ConversationTools:
             'full_result_available':True}
 
     def investigate_call(self,source,call_id,objective):
+        from ..agent002.persistence import EvaluationStore
+        from ..agent002.service import evaluate_call,_document_identity
         if self.investigations>=self.max_investigations_per_turn:
             return {'status':'budget_exhausted','message':'Límite de 3 investigaciones documentales por turno.'}
         self.investigations+=1
@@ -244,10 +248,13 @@ class ConversationTools:
         return {'kind':'investigation',**summary}
 
     def assess_call(self,source,call_id):
+        from ..agent002.persistence import EvaluationStore
+        from ..agent003.persistence import Agent003Store
+        from ..agent003.service import assess_eligibility
         if self.deep_evaluations>=self.max_deep_evaluations:
             return {'status':'budget_exhausted','message':f'Límite de {self.max_deep_evaluations} evaluaciones profundas por turno.'}
         self.deep_evaluations+=1
-        profile=self.read_profile();from ..agent003.service import assess_eligibility
+        profile=self.read_profile()
         a2_before={x.get('evaluation_id') for x in EvaluationStore(self.agent002_output).list()}
         a3_store=Agent003Store(self.agent003_output)
         prior_verifications=[{'evaluation_id':group.get('evaluation_id'),**x}
@@ -324,6 +331,7 @@ class ConversationTools:
         return {'kind':'assessment',**summary}
 
     def read_previous_result(self,result_id,requirement_id=None,evidence_id=None,evaluation_id=None):
+        from ..agent002.persistence import EvaluationStore
         ref,artifact=self.store.result(self.conversation_id,result_id)
         value={'result_id':result_id,'kind':ref['kind'],'summary':ref['summary'],
             'profile_version':ref.get('profile_version'),

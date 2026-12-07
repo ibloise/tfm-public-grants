@@ -41,6 +41,10 @@ def main(argv=None):
         if cmd is sync_cmd:
             cmd.add_argument('--stage',action='append',choices=['process','chunk','lexical','embed','classify','grant-index'])
             cmd.add_argument('--dry-run',action='store_true')
+    agent_cmd=sub.add_parser('agent',help='consulta persistencia y conversaciones de los agentes operativos')
+    agent_cmd.add_argument('agent_command',choices=['status','conversation'])
+    agent_cmd.add_argument('--config',default='config/application.yaml')
+    agent_cmd.add_argument('--id',dest='conversation_id')
     cmd = sub.add_parser('discover')
     for name in ('discover',):
         cmd = sub.choices[name]
@@ -243,6 +247,27 @@ def main(argv=None):
     consolidate_inspect = consolidate_commands.add_parser('inspect')
     consolidate_inspect.add_argument('--input', required=True)
     args = parser.parse_args(argv)
+    if args.command=='agent':
+        from sqlalchemy import func,select
+        from .persistence.config import ApplicationConfig
+        from .persistence.database import make_engine,session_factory
+        from .persistence.models import (ActionExecution,Conversation,EligibilityEvaluation,Evidence,
+            Finding,Investigation,Message,ModelInference)
+        from .agent004.operational import SQLConversationStore
+        config=ApplicationConfig.load(args.config);engine=make_engine(config.database);sessions=session_factory(engine)
+        try:
+            if args.agent_command=='conversation':
+                if not args.conversation_id:parser.error('agent conversation requiere --id.')
+                result=SQLConversationStore(sessions).load(args.conversation_id)
+            else:
+                with sessions() as session:
+                    result={'database':config.database,'agents':['AGENT-001','AGENT-002','AGENT-003','AGENT-004'],
+                        'counts':{name:session.scalar(select(func.count()).select_from(model)) for name,model in (
+                            ('conversations',Conversation),('messages',Message),('investigations',Investigation),
+                            ('evidences',Evidence),('findings',Finding),('eligibility_evaluations',EligibilityEvaluation),
+                            ('inferences',ModelInference),('actions',ActionExecution))}}
+            print(json.dumps(result,ensure_ascii=False,indent=2,default=str));return 0
+        finally:engine.dispose()
     if args.command in {'init','acquire','sync','status','check'}:
         from .persistence.config import ApplicationConfig, CorpusManifest
         from .persistence.database import initialize_application, make_engine, session_factory

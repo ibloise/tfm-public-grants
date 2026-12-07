@@ -139,12 +139,18 @@ class ChatController:
         data=self.store.load(self.conversation_id)
         prior_ids={x.get('turn_id') for x in data.get('turns',[])
             if x.get('user_message_id')==user_message_id and x.get('turn_id')!=self.turn_id}
-        path=self.store.path(self.conversation_id)/'logs'/'actions.jsonl'
-        if not path.is_file() or not prior_ids:return None
+        if not prior_ids:return None
+        if hasattr(self.store,'action_logs'):
+            rows=self.store.action_logs(self.conversation_id)
+        else:
+            path=self.store.path(self.conversation_id)/'logs'/'actions.jsonl'
+            if not path.is_file():return None
+            rows=[]
+            for line in path.read_text(encoding='utf-8').splitlines():
+                try:rows.append(json.loads(line))
+                except ValueError:continue
         matches=[]
-        for line in path.read_text(encoding='utf-8').splitlines():
-            try:row=json.loads(line)
-            except ValueError:continue
+        for row in rows:
             if row.get('turn_id') in prior_ids and row.get('status') in {'completed','repeated','reused'}:
                 matches.append(row)
         if not matches:return None
@@ -166,7 +172,8 @@ class ChatController:
 
     def _execute(self,name,args):
         if args.get('call_ref'):
-            args={**args,**self.tools.resolve_call_ref(args.pop('call_ref'))}
+            reference=args.pop('call_ref')
+            args={**args,**self.tools.resolve_call_ref(reference)}
         if name=='read_previous_result' and args.get('reference'):
             reference=self.tools.store.reference(self.conversation_id,args.pop('reference'))
             if reference['kind']=='call':
