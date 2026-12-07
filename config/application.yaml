@@ -2,23 +2,49 @@ version: 1
 database: data/public_grants.sqlite3
 storage: data/storage
 embedding:
-  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-  revision: null
+  model: intfloat/multilingual-e5-small
+  revision: d2648e288f5fe1641aeab663a7fa6d1f0d1daff2
+  dimensions: 384
+  device: cuda
+  allow_download: false
+  document_prefix: 'passage: '
+  query_prefix: 'query: '
+  max_sequence_length: 512
+  length_policy: window_mean
+  normalization: l2-float32
+  dtype: float32
 models:
-  classification: unset
-  orchestration: unset
-  investigation: unset
-  verification: unset
-  compliance: unset
+  classification: qwen3.5:9b
+  orchestration: qwen3.5:9b
+  investigation: qwen3.5:9b
+  verification: gpt-6-luna
+  compliance: qwen3.5:9b
 processing:
   processor: docling
-  version: unset
-  options: {}
+  version: 2
+  options:
+    allowed_formats: [pdf, docx]
+    pdf:
+      do_ocr: false
+    docx: default
+chunking:
+  target_tokens: 400
+  max_tokens: 800
+  overlap_tokens: 50
 retrieval:
-  lexical_top_k: 20
-  vector_top_k: 20
+  lexical_top_k: 30
+  vector_top_k: 30
   final_top_k: 10
+  rrf_k: 60
+  lexical_weight: 1.0
+  vector_weight: 1.0
 inference:
-  context_tokens: 16000
+  context_tokens: 8192
   max_output_tokens: 2048
-  timeout_seconds: 120
+  timeout_seconds: 300
+  per_role:
+    classification: {context_tokens: 8192, max_output_tokens: 1200}
+    orchestration: {context_tokens: 8192, max_output_tokens: 1024}
+    investigation: {context_tokens: 8192, max_output_tokens: 2048}
+    verification: {context_tokens: 4096, max_output_tokens: 384}
+    compliance: {context_tokens: 8192, max_output_tokens: 1024}

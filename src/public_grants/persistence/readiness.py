@@ -1,52 +1,128 @@
-"""Cálculo verificable de preparación por convocatoria."""
-from datetime import date
-from sqlalchemy import func, select
-from .models import (Chunk, ChunkEmbedding, DocumentObject,
-                     DocumentReference, DocumentRepresentation,
-                     Grant, GrantCapture, GrantClassification,
-                     GrantSearchRepresentation, IndexedDocument, LexicalDocument)
+"""Estado temporal y preparación calculados sobre relaciones vigentes."""
+from datetime import date, datetime
+from hashlib import sha256
+import json
+from sqlalchemy import select
+from .models import (Chunk, ChunkEmbedding, ChunkOccurrence, DocumentObject,
+    DocumentReference, DocumentRepresentation, EmbeddingProfile, Grant,
+    GrantCapture, GrantClassification, GrantLexicalIndex, GrantSearchRepresentation,
+    IndexedDocument, LexicalDocument)
 
-def temporal_status(grant: Grant, today: date|None=None) -> str:
-    """Calcula vigencia temporal; no interpreta campos originales como `abierto`."""
-    today=today or date.today()
-    if grant.indefinite_deadline is True: return 'indefinite'
-    opening=grant.opening_at.date() if grant.opening_at else None
-    closing=grant.closing_at.date() if grant.closing_at else None
-    if opening and today<opening: return 'upcoming'
-    if closing and today>closing: return 'closed'
-    if opening or closing: return 'open'
+def _as_date(value):
+    if isinstance(value,datetime):return value.date()
+    if isinstance(value,date):return value
+    if isinstance(value,str):
+        try:return date.fromisoformat(value[:10])
+        except ValueError:return None
+    return None
+
+def temporal_status(record,today:date|None=None)->str:
+    """Devuelve open/upcoming/closed/unknown; cancelaciones son oficiales.
+
+    El indicador de plazo indefinido no sustituye al estado temporal. Una sola
+    fecha aporta solo esa frontera, salvo que el estado oficial confirme apertura.
+    """
+    today=today or date.today(); get=(lambda k:getattr(record,k,None)) if not isinstance(record,dict) else record.get
+    official=str(get('official_status') or get('status') or '').strip().casefold()
+    if any(x in official for x in ('cancel','anulad','revocad','retirad','desierta')):return 'closed'
+    opening=_as_date(get('opening_at') or get('opening_date')); closing=_as_date(get('closing_at') or get('closing_date'))
+    if opening and opening>today:return 'upcoming'
+    if closing and closing<today:return 'closed'
+    explicitly_open=official in {'open','abierta','abierto','open for submission','active','activo'}
+    if explicitly_open:
+        if opening and opening>today:return 'upcoming'
+        if closing and closing<today:return 'closed'
+        return 'open'
+    if opening and closing:return 'open' if opening<=today<=closing else ('upcoming' if today<opening else 'closed')
     return 'unknown'
 
-def _status(total:int, ready:int)->str:
-    if total==0 or ready==0: return 'missing'
-    return 'ready' if ready==total else 'partial'
+def officially_cancelled(record)->bool:
+    get=(lambda k:getattr(record,k,None)) if not isinstance(record,dict) else record.get
+    official=str(get('official_status') or get('status') or '').strip().casefold()
+    return any(x in official for x in ('cancel','anulad','revocad','retirad','desierta'))
 
-def preparation_status(session, grant_id:str)->dict:
-    """Devuelve cobertura derivada de filas enlazadas; no persiste flags duplicados."""
+def _fingerprint(value):return sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),default=str).encode()).hexdigest()
+def _status(total,ready):return 'unknown' if total==0 else ('ready' if ready==total else ('missing' if ready==0 else 'partial'))
+
+def preparation_status(session,grant_id,*,application=None,storage=None):
     grant=session.get(Grant,grant_id)
-    if grant is None: raise KeyError(f'Convocatoria inexistente: {grant_id}')
-    capture_count=session.scalar(select(func.count()).select_from(GrantCapture).where(GrantCapture.grant_id==grant_id)) or 0
-    completed_captures=session.scalar(select(func.count()).select_from(GrantCapture).where(GrantCapture.grant_id==grant_id,GrantCapture.technical_status=='completed')) or 0
-    object_ids=select(DocumentReference.object_id).where(DocumentReference.grant_id==grant_id,DocumentReference.object_id.is_not(None)).distinct()
-    object_count=session.scalar(select(func.count()).select_from(DocumentObject).where(DocumentObject.id.in_(object_ids))) or 0
-    successful_reps=select(DocumentRepresentation.object_id).join(DocumentReference,DocumentReference.object_id==DocumentRepresentation.object_id).where(DocumentReference.grant_id==grant_id).distinct()
-    processed=session.scalar(select(func.count()).select_from(DocumentObject).where(DocumentObject.id.in_(successful_reps))) or 0
-    indexed_ids=select(IndexedDocument.id).join(DocumentRepresentation).join(DocumentReference,DocumentReference.object_id==DocumentRepresentation.object_id).where(DocumentReference.grant_id==grant_id).distinct()
-    indexed_count=session.scalar(select(func.count()).select_from(IndexedDocument).where(IndexedDocument.id.in_(indexed_ids))) or 0
-    fragmented=session.scalar(select(func.count(func.distinct(Chunk.indexed_document_id))).where(Chunk.indexed_document_id.in_(indexed_ids))) or 0
-    lexical=session.scalar(select(func.count(func.distinct(LexicalDocument.indexed_document_id))).where(LexicalDocument.indexed_document_id.in_(indexed_ids))) or 0
-    chunk_ids=select(Chunk.id).where(Chunk.indexed_document_id.in_(indexed_ids))
-    vectorized=session.scalar(select(func.count(func.distinct(ChunkEmbedding.chunk_id))).where(ChunkEmbedding.chunk_id.in_(chunk_ids))) or 0
-    classified=session.scalar(select(func.count()).select_from(GrantClassification).where(GrantClassification.grant_id==grant_id)) or 0
-    represented=session.scalar(select(func.count()).select_from(GrantSearchRepresentation).where(GrantSearchRepresentation.grant_id==grant_id)) or 0
-    coverage={
-      'acquisition': _status(capture_count,completed_captures),
-      'document_processing': _status(object_count,processed),
-      'fragmentation': _status(indexed_count,fragmented),
-      'lexical_index': _status(indexed_count,lexical),
-      'vector_index': _status(session.scalar(select(func.count()).select_from(Chunk).where(Chunk.indexed_document_id.in_(indexed_ids))) or 0,vectorized),
-      'characterization': 'ready' if classified else 'missing',
-      'discovery': 'ready',
-      'documentary_investigation': 'ready' if fragmented and lexical else 'missing',
-    }
-    return coverage
+    if grant is None:raise KeyError(f'Convocatoria inexistente: {grant_id}')
+    capture=session.scalar(select(GrantCapture).where(GrantCapture.grant_id==grant_id).order_by(GrantCapture.version.desc(),GrantCapture.captured_at.desc()).limit(1))
+    base={'temporal_state':temporal_status(grant),'official_cancellation':officially_cancelled(grant),'discovery':'ready' if grant.official_id else 'partial'}
+    if capture is None:return {**base,'capture_id':None,'acquisition':'missing','document_coverage':'unknown','regulatory_coverage':'unknown','known_references':0,'downloaded_documents':0,'pending_external_references':0,'processed_documents':0,'processing':'missing','chunks':0,'fragmentation':'missing','lexical_chunks':0,'lexical_index':'missing','vector_chunks':0,'vector_index':'missing','characterization':'missing','documentary_investigation':'unavailable','errors':[],'limitations':['No existe captura adquirida.']}
+    refs=list(session.scalars(select(DocumentReference).where(DocumentReference.capture_id==capture.id)))
+    downloaded_refs=[];errors=[];pending=0
+    for ref in refs:
+        if not ref.object_id:
+            if ref.url:pending+=1
+            continue
+        obj=session.get(DocumentObject,ref.object_id)
+        if obj and (storage is None or storage.verify_path(obj.original_path,obj.sha256,obj.size_bytes)):downloaded_refs.append((ref,obj))
+        else:errors.append(f'objeto_ausente_o_hash_invalido:{ref.id}')
+    object_ids={obj.id for _,obj in downloaded_refs}
+    processing=application.processing.model_dump() if application else {'processor':'docling','version':'2','options':{}}
+    processing_hash=_fingerprint({**processing.get('options',{}),'processor':processing['processor'],'version':processing['version']})
+    reps=list(session.scalars(select(DocumentRepresentation).where(DocumentRepresentation.object_id.in_(object_ids or {'__none__'}),DocumentRepresentation.processor==processing['processor'],DocumentRepresentation.version==str(processing['version']),DocumentRepresentation.config_hash==processing_hash)))
+    valid_rep_ids=set()
+    for rep in reps:
+        path=(storage.root/rep.path) if storage else None
+        if path is None or not path.is_file():errors.append(f'representacion_ausente:{rep.id}');continue
+        if sha256(path.read_bytes()).hexdigest()!=rep.content_sha256:errors.append(f'representacion_hash_invalido:{rep.id}');continue
+        valid_rep_ids.add(rep.id)
+    indexed=list(session.scalars(select(IndexedDocument).where(IndexedDocument.representation_id.in_(valid_rep_ids or {'__none__'}))))
+    indexed_by_rep={x.representation_id:x for x in indexed};indexed_ids={x.id for x in indexed}
+    if application:
+        from ..rag.chunking import ChunkingConfig
+        chunking=application.chunking
+        active_chunk_version=ChunkingConfig(target_tokens=chunking.target_tokens,max_tokens=chunking.max_tokens,
+          overlap_tokens=chunking.overlap_tokens).fingerprint
+    else:active_chunk_version=None
+    chunk_query=select(Chunk).where(Chunk.indexed_document_id.in_(indexed_ids or {'__none__'}))
+    if active_chunk_version:chunk_query=chunk_query.where(Chunk.chunking_version==active_chunk_version)
+    chunks=list(session.scalars(chunk_query))
+    current_occurrences=list(session.scalars(select(ChunkOccurrence).where(ChunkOccurrence.capture_id==capture.id,ChunkOccurrence.reference_id.in_({r.id for r in refs} or {'__none__'}))))
+    occurrence_ids={o.chunk_id for o in current_occurrences};accessible={c.id for c in chunks}&occurrence_ids
+    lexical_docs={x.indexed_document_id for x in session.scalars(select(LexicalDocument).where(LexicalDocument.indexed_document_id.in_(indexed_ids or {'__none__'})))}
+    lexical_chunks={c.id for c in chunks if c.id in accessible and c.indexed_document_id in lexical_docs}
+    profile_ids=set()
+    if application:
+        expected={'model':application.embedding.model,'revision':application.embedding.revision,'dimensions':application.embedding.dimensions,
+          'normalization':application.embedding.normalization,'dtype':application.embedding.dtype,'document_prefix':application.embedding.document_prefix,
+          'length_policy':application.embedding.length_policy,'max_sequence_length':application.embedding.max_sequence_length}
+        for profile in session.scalars(select(EmbeddingProfile)):
+            if all(v is None or profile.config.get(k)==v for k,v in expected.items()):profile_ids.add(profile.id)
+    vector_chunks=set()
+    if profile_ids:
+        for emb in session.scalars(select(ChunkEmbedding).where(ChunkEmbedding.profile_id.in_(profile_ids),ChunkEmbedding.chunk_id.in_(accessible or {'__none__'}))):
+            prof=session.get(EmbeddingProfile,emb.profile_id)
+            if prof and emb.dtype=='float32' and emb.dimensions==prof.dimensions and len(emb.vector_blob)==4*prof.dimensions:
+                import numpy as np
+                vec=np.frombuffer(emb.vector_blob,dtype=np.float32)
+                if np.isfinite(vec).all() and (not emb.normalized or abs(float(np.linalg.norm(vec))-1)<1e-4):vector_chunks.add(emb.chunk_id)
+    metadata={k:getattr(grant,k) for k in ('title','description','program','awarding_body','official_status','budget_amount','official_url')};metadata.update(grant.source_metadata or {})
+    context_fingerprint=_fingerprint(metadata)
+    compatible=bool(session.scalar(select(GrantClassification.id).where(GrantClassification.grant_id==grant_id,GrantClassification.context_fingerprint==context_fingerprint).limit(1)))
+    # Una convocatoria puede descubrirse por metadatos aunque todavía no tenga LLM.
+    search_rep=session.scalar(select(GrantSearchRepresentation.id).where(GrantSearchRepresentation.grant_id==grant_id).limit(1))
+    search_lex=bool(session.scalar(select(GrantLexicalIndex.id).where(GrantLexicalIndex.grant_id==grant_id).limit(1)))
+    tech='ready' if capture.technical_status in {'acquired','completed','complete'} else capture.technical_status
+    all_refs_downloaded=bool(refs) and len(downloaded_refs)==len(refs)
+    # Cada referencia descargada debe poder llegar a un chunk actual, léxico y vectorial.
+    occurrence_map={}
+    for occ in current_occurrences:occurrence_map.setdefault(occ.reference_id,set()).add(occ.chunk_id)
+    reps_by_object={rep.object_id:rep.id for rep in reps if rep.id in valid_rep_ids}
+    refs_have_chunks=all(r.object_id and r.object_id in reps_by_object and reps_by_object[r.object_id] in indexed_by_rep
+        and any(c.indexed_document_id==indexed_by_rep[reps_by_object[r.object_id]].id and c.id in occurrence_map.get(r.id,set()) for c in chunks) for r in refs) if refs else False
+    fully_indexed=bool(accessible) and accessible.issubset(lexical_chunks) and accessible.issubset(vector_chunks)
+    investigable=all_refs_downloaded and refs_have_chunks and fully_indexed
+    limitations=[]
+    if not refs:limitations.append('La fuente no proporcionó referencias documentales; no se infiere ausencia de requisitos.')
+    if pending:limitations.append(f'{pending} referencias externas siguen pendientes.')
+    return {**base,'capture_id':capture.id,'acquisition':tech,'document_coverage':capture.document_coverage or 'unknown','regulatory_coverage':capture.regulatory_coverage or 'unknown',
+      'known_references':len(refs),'downloaded_documents':len(downloaded_refs),'pending_external_references':pending,
+      'processed_documents':len(valid_rep_ids),'processing':_status(len(object_ids),len(valid_rep_ids)),
+      'chunks':len(accessible),'fragmentation':_status(len(indexed_ids),len({c.indexed_document_id for c in chunks if c.id in accessible})),
+      'lexical_chunks':len(lexical_chunks),'lexical_index':_status(len(accessible),len(lexical_chunks)),
+      'vector_chunks':len(vector_chunks),'vector_index':_status(len(accessible),len(vector_chunks)),
+      'characterization':'ready' if compatible else 'missing','search_representation':'ready' if search_rep else 'missing','discovery':'ready' if search_rep and search_lex else 'partial',
+      'documentary_investigation':'ready' if investigable else ('unavailable' if not refs else 'partial'),'errors':errors,'limitations':limitations}

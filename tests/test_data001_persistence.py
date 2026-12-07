@@ -60,7 +60,7 @@ def test_init_is_empty_idempotent_and_creates_only_selected_database(tmp_path):
         assert 'grants' in names and 'document_fts' in names and 'grant_fts' in names
         assert 'corpus/index.sqlite3' not in names
         assert db.execute('pragma foreign_key_check').fetchall()==[]
-        assert db.execute('select version_num from alembic_version').fetchone()[0]=='0001_operational_schema'
+        assert db.execute('select version_num from alembic_version').fetchone()[0]=='0002_integrated_pipeline'
     assert list((tmp_path/'data').rglob('*.sqlite3'))==[database]
 
 def test_identity_dedup_shared_objects_processing_chunks_and_evidence_provenance(tmp_path):
@@ -98,12 +98,12 @@ def test_temporal_status_and_relationship_based_readiness(tmp_path):
     s,grant,*_=seeded_session(engine);s.commit()
     grant.opening_at=datetime(2026,1,1,tzinfo=timezone.utc);grant.closing_at=datetime(2026,12,31,tzinfo=timezone.utc)
     assert temporal_status(grant,date(2026,6,1))=='open'
-    grant.indefinite_deadline=True;assert temporal_status(grant,date(2026,6,1))=='indefinite'
+    grant.indefinite_deadline=True;assert temporal_status(grant,date(2026,6,1))=='open'
     states=preparation_status(s,grant.id)
-    assert states['acquisition']=='ready' and states['document_processing']=='ready'
-    assert states['fragmentation']=='ready' and states['lexical_index']=='ready'
-    assert states['vector_index']=='ready' and states['documentary_investigation']=='ready'
-    assert states['discovery']=='ready' and states['characterization']=='missing'
+    assert states['acquisition']=='ready' and states['processing']=='missing'
+    assert states['fragmentation']=='unknown' and states['lexical_index']=='unknown'
+    assert states['vector_index']=='unknown' and states['documentary_investigation']=='partial'
+    assert states['discovery']=='partial' and states['characterization']=='missing'
     s.close();engine.dispose()
 
 def test_init_cli_and_fts5_updates(tmp_path):
@@ -134,3 +134,23 @@ def test_storage_hash_dedup_and_yaml_validation(tmp_path):
     assert CorpusManifest.model_validate(valid)
     invalid={**valid,'sources':{**valid['sources'],'bdns':{'enabled':True,'selection':{'mode':'mass','identifiers':[]}}}}
     with pytest.raises(ValueError):CorpusManifest.model_validate(invalid)
+
+def test_data002_migration_upgrades_data001_uniqueness_without_data_migration(tmp_path):
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy import inspect
+    database=tmp_path/'existing.sqlite3';engine=create_engine(f'sqlite:///{database}')
+    with engine.begin() as conn:
+        conn.exec_driver_sql("CREATE TABLE alembic_version (version_num VARCHAR(32) NOT NULL PRIMARY KEY)")
+        conn.exec_driver_sql("INSERT INTO alembic_version VALUES ('0001_operational_schema')")
+        conn.exec_driver_sql("CREATE TABLE document_representations (id VARCHAR(36) PRIMARY KEY, object_id VARCHAR(36) NOT NULL, task_id VARCHAR(36), processor VARCHAR(120) NOT NULL, version VARCHAR(120) NOT NULL, config_hash VARCHAR(64) NOT NULL, kind VARCHAR(40) NOT NULL, path TEXT NOT NULL, content_sha256 VARCHAR(64) NOT NULL, language VARCHAR(24), created_at DATETIME NOT NULL, CONSTRAINT uq_representation_processing UNIQUE (object_id, processor, version, config_hash))")
+        conn.exec_driver_sql("CREATE TABLE investigations (id VARCHAR(36) PRIMARY KEY, grant_id VARCHAR(36) NOT NULL, document_fingerprint VARCHAR(64) NOT NULL, status VARCHAR(32) NOT NULL, memory TEXT NOT NULL, created_at DATETIME NOT NULL, CONSTRAINT uq_investigation_docs UNIQUE (grant_id, document_fingerprint))")
+    root=Path(__file__).parents[1]
+    cfg=Config(str(root/'alembic.ini'));cfg.set_main_option('script_location',str(root/'alembic'));cfg.set_main_option('sqlalchemy.url',f'sqlite:///{database}')
+    command.upgrade(cfg,'head')
+    inspector=inspect(engine)
+    rep_unique=next(x for x in inspector.get_unique_constraints('document_representations') if x['name']=='uq_representation_processing_kind')
+    investigation_unique=next(x for x in inspector.get_unique_constraints('investigations') if x['name']=='uq_investigation_identity')
+    assert rep_unique['column_names']==['object_id','processor','version','config_hash','kind']
+    assert investigation_unique['column_names']==['grant_id','document_fingerprint','objective','configuration_fingerprint']
+    engine.dispose()

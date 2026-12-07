@@ -26,8 +26,24 @@ def main(argv=None):
     init_cmd=sub.add_parser('init', help='inicializa la base operativa vacía y el almacén documental')
     init_cmd.add_argument('--config',default='config/application.yaml')
     init_cmd.add_argument('--corpus-manifest',default='config/corpus.yaml')
-    for name in ('discover', 'acquire'):
-        cmd = sub.add_parser(name)
+    init_cmd.add_argument('--database')
+    init_cmd.add_argument('--storage')
+    # Las operaciones DATA-002 usan la persistencia unificada y nunca los
+    # argumentos --directory ni los almacenes históricos de los comandos legados.
+    sync_cmd=sub.add_parser('sync',help='completa localmente las etapas pendientes del corpus operativo')
+    status_cmd=sub.add_parser('status',help='muestra preparación del catálogo operativo')
+    check_cmd=sub.add_parser('check',help='verifica integridad del almacén operativo')
+    for cmd in (sync_cmd,status_cmd,check_cmd):
+        cmd.add_argument('--config',default='config/application.yaml')
+        cmd.add_argument('--corpus-manifest',default='config/corpus.yaml')
+        cmd.add_argument('--source',choices=['bdns','sedia'])
+        cmd.add_argument('--id')
+        if cmd is sync_cmd:
+            cmd.add_argument('--stage',action='append',choices=['process','chunk','lexical','embed','classify','grant-index'])
+            cmd.add_argument('--dry-run',action='store_true')
+    cmd = sub.add_parser('discover')
+    for name in ('discover',):
+        cmd = sub.choices[name]
         cmd.add_argument('--source', choices=['bdns', 'sedia'], required=True)
         cmd.add_argument('--latest', type=int)
         cmd.add_argument('--id', dest='identifiers', action='append')
@@ -36,14 +52,12 @@ def main(argv=None):
         cmd.add_argument('--plan-out')
         cmd.add_argument('--directory', default='corpus')
         cmd.add_argument('--dry-run', action='store_true')
-        if name == 'acquire':
-            cmd.add_argument('--zip', action='store_true', help='solicita además el ZIP BDNS; requiere VPD')
-            cmd.add_argument('--ficha-pdf', action='store_true',
-                             help='solicita la ficha PDF BDNS; requiere VPD')
-            cmd.add_argument('--plan', help='plan previamente guardado; obligatorio para --resume')
-            mode = cmd.add_mutually_exclusive_group()
-            mode.add_argument('--resume', action='store_true', help='reanuda una ejecución incompleta del mismo plan')
-            mode.add_argument('--refresh', action='store_true', help='consulta de nuevo la fuente y crea otra captura')
+    acquire_cmd=sub.add_parser('acquire',help='adquiere exclusivamente los identificadores seleccionados en corpus.yaml')
+    acquire_cmd.add_argument('--config',default='config/application.yaml')
+    acquire_cmd.add_argument('--corpus-manifest',default='config/corpus.yaml')
+    acquire_cmd.add_argument('--source',choices=['bdns','sedia'])
+    acquire_cmd.add_argument('--id',dest='identifiers',action='append')
+    acquire_cmd.add_argument('--dry-run',action='store_true')
     process = sub.add_parser('process', help='genera representaciones derivadas de capturas locales')
     process.add_argument('--source', choices=['bdns', 'sedia'], required=True)
     process.add_argument('--id', dest='identifiers', action='append', required=True)
@@ -229,6 +243,72 @@ def main(argv=None):
     consolidate_inspect = consolidate_commands.add_parser('inspect')
     consolidate_inspect.add_argument('--input', required=True)
     args = parser.parse_args(argv)
+    if args.command in {'init','acquire','sync','status','check'}:
+        from .persistence.config import ApplicationConfig, CorpusManifest
+        from .persistence.database import initialize_application, make_engine, session_factory
+        from .persistence.pipeline import OperationalPipeline
+        config=ApplicationConfig.load(getattr(args,'config','config/application.yaml'))
+        manifest=CorpusManifest.load(getattr(args,'corpus_manifest','config/corpus.yaml'))
+        if args.command=='init':
+            path=initialize_application(args.database or config.database,args.storage or config.storage)
+            print(json.dumps({'database':str(path),'storage':args.storage or config.storage,'status':'ready'},ensure_ascii=False))
+            return 0
+        engine=make_engine(config.database); sessions=session_factory(engine)
+        clients={}
+        if args.command=='acquire':
+            sources=[args.source] if args.source else [name for name,setting in manifest.sources.items() if setting.enabled]
+            clients={name:(BDNSClient() if name=='bdns' else EUClient()) for name in sources}
+        processor=embedding_provider=classifier=None
+        if args.command=='sync' and not args.dry_run:
+            requested=set(args.stage or ['process','chunk','lexical','embed','classify','grant-index'])
+            if 'embed' in requested or 'grant-index' in requested:
+                from .rag.embeddings import SentenceTransformerProvider
+                embedding_provider=SentenceTransformerProvider(config.embedding.model,revision=config.embedding.revision,
+                    device=config.embedding.device,allow_download=config.embedding.allow_download,
+                    max_sequence_length=config.embedding.max_sequence_length,length_policy=config.embedding.length_policy,
+                    document_prefix=config.embedding.document_prefix,query_prefix=config.embedding.query_prefix)
+            if 'process' in requested:
+                class DoclingProcessor:
+                    def process(self,path):
+                        from docling.datamodel.base_models import InputFormat
+                        from docling.datamodel.pipeline_options import PdfPipelineOptions
+                        from docling.document_converter import DocumentConverter, PdfFormatOption, WordFormatOption
+                        opts=config.processing.options;pdf=PdfPipelineOptions();pdf.do_ocr=bool(opts.get('pdf',{}).get('do_ocr',False))
+                        converter=DocumentConverter(allowed_formats=[InputFormat.PDF,InputFormat.DOCX],format_options={
+                            InputFormat.PDF:PdfFormatOption(pipeline_options=pdf),InputFormat.DOCX:WordFormatOption()})
+                        converted=converter.convert(str(path)); document=converted.document
+                        return {'document_json':document.export_to_dict(),'markdown':document.export_to_markdown(),
+                                'language':None,'version':config.processing.version}
+                processor=DoclingProcessor()
+            if 'classify' in requested:
+                from .llm import OllamaProvider
+                from .agent001.classification import classify_context
+                class Classifier:
+                    def __init__(self): self.provider=OllamaProvider()
+                    def classify(self,context,model):
+                        result=classify_context(context,model,self.provider,
+                            max_tokens=config.inference.per_role.get('classification',{}).get('max_output_tokens',1200),
+                            context_window=config.inference.per_role.get('classification',{}).get('context_tokens',config.inference.context_tokens))
+                        if result.get('status')!='completed':raise ValueError(f"Caracterización no completada: {result.get('error')}")
+                        return {'result':result['characterization'],'model':model,'prompt_version':'agent-001-v2',
+                            'input_tokens':result.get('input_tokens'),'output_tokens':result.get('output_tokens'),
+                            'latency_ms':result.get('latency_ms'),'effective_model':result.get('effective_model'),
+                            'preflight':result.get('preflight')}
+                classifier=Classifier()
+        pipeline=OperationalPipeline(config,manifest,sessions,clients=clients,processor=processor,
+                                     embedding_provider=embedding_provider,classifier=classifier)
+        source=getattr(args,'source',None); identifier=getattr(args,'id',None)
+        identifiers=getattr(args,'identifiers',None)
+        try:
+            if args.command=='acquire': result=pipeline.acquire(source=source,identifier=identifier,identifiers=identifiers,dry_run=args.dry_run)
+            elif args.command=='sync': result=pipeline.sync(source=source,identifier=identifier,stages=args.stage,dry_run=args.dry_run)
+            elif args.command=='status': result=pipeline.status(source=source,identifier=identifier)
+            else: result=pipeline.check(source=source,identifier=identifier)
+            print(json.dumps(result,ensure_ascii=False,indent=2,default=str))
+            return 0 if not isinstance(result,dict) or result.get('ok',True) else 1
+        finally:
+            for client in clients.values():client.close()
+            engine.dispose()
     source = getattr(args, 'source', 'bdns')
     client_type = BDNSClient if source == 'bdns' else EUClient
     if args.command == 'acquire' and args.source == 'sedia' and (args.zip or args.ficha_pdf):

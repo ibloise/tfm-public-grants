@@ -2,6 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 import os, tempfile
+import hashlib
 
 class DocumentStorage:
     def __init__(self,root):
@@ -10,7 +11,11 @@ class DocumentStorage:
         self.originals.mkdir(parents=True,exist_ok=True); self.derived.mkdir(parents=True,exist_ok=True)
     def put(self,content:bytes,*,derived=False,suffix=''):
         digest=sha256(content).hexdigest(); base=self.derived if derived else self.originals
-        target=base/digest[:2]/(digest+suffix); target.parent.mkdir(parents=True,exist_ok=True)
+        directory=base/digest[:2];directory.mkdir(parents=True,exist_ok=True)
+        if not derived:
+            existing=next(directory.glob(digest+'*'),None)
+            if existing is not None:return existing,digest
+        target=directory/(digest+suffix)
         if not target.exists():
             fd,tmp=tempfile.mkstemp(dir=target.parent,prefix='.pending-')
             try:
@@ -20,3 +25,11 @@ class DocumentStorage:
             finally:
                 if os.path.exists(tmp): os.unlink(tmp)
         return target,digest
+    def verify_path(self,path,digest,size_bytes):
+        candidate=Path(path)
+        if not candidate.is_absolute(): candidate=self.root/candidate
+        try:
+            if candidate.stat().st_size!=size_bytes:return False
+            actual=hashlib.sha256(candidate.read_bytes()).hexdigest()
+            return actual==digest
+        except OSError:return False

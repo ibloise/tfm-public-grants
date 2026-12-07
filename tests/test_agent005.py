@@ -249,7 +249,7 @@ def test_streamlit_app_starts_without_initializing_models(tmp_path,monkeypatch):
     monkeypatch.setenv('AGENT003_OUTPUT',str(tmp_path/'agent003'))
     import public_grants.agent004.service as service
     monkeypatch.setattr(service,'_provider',lambda *args,**kwargs:(_ for _ in ()).throw(AssertionError('No debe inicializar modelos al abrir.')))
-    from streamlit.testing.v1 import AppTest
+    AppTest=pytest.importorskip('streamlit.testing.v1').AppTest
     app=AppTest.from_file(str(path)).run()
     assert not app.exception
     assert 'Asistente' in app.sidebar.radio[0].options
@@ -271,7 +271,7 @@ def test_streamlit_renders_recommendations_and_structured_references(tmp_path,mo
     monkeypatch.setenv('AGENT003_OUTPUT',str(tmp_path/'reports'/'agent-003'))
     import public_grants.agent004.service as service
     monkeypatch.setattr(service,'_provider',lambda *args,**kwargs:(_ for _ in ()).throw(AssertionError('No debe inicializar modelos.')))
-    from streamlit.testing.v1 import AppTest
+    AppTest=pytest.importorskip('streamlit.testing.v1').AppTest
     app=AppTest.from_file(str(Path(__file__).parents[1]/'scripts'/'review_experiments.py')).run()
     assert not app.exception
     assert any('históricos proceden del top de búsqueda automático' in str(item.value) for item in app.info)

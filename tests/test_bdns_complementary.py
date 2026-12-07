@@ -229,10 +229,8 @@ def test_cli_validates_vpd_before_discovering_when_supplement_is_requested():
     assert exc.value.code == 2
 
 
-def test_cli_can_supply_vpd_missing_from_a_saved_plan(tmp_path, capsys):
-    plan_path = tmp_path / 'plan.json'
-    plan_path.write_text(json.dumps(plan(vpd=None).to_dict()), encoding='utf-8')
-    assert cli_main(['acquire', '--source', 'bdns', '--plan', str(plan_path), '--vpd', 'GE',
-                     '--zip', '--ficha-pdf', '--dry-run']) == 0
-    output = capsys.readouterr().out
-    assert '"vpd": "GE"' in output
+def test_cli_acquire_uses_explicit_manifest_instead_of_saved_experimental_plan(capsys):
+    with pytest.raises(SystemExit) as exc:
+        cli_main(['acquire', '--source', 'bdns', '--plan', 'pilot.json', '--vpd', 'GE',
+                  '--zip', '--ficha-pdf', '--dry-run'])
+    assert exc.value.code == 2

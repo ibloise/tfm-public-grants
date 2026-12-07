@@ -9,6 +9,21 @@ class StrictModel(BaseModel):
 class EmbeddingConfig(StrictModel):
     model: str
     revision: str|None=None
+    dimensions: int=384
+    device: str='cuda'
+    allow_download: bool=False
+    document_prefix: str='passage: '
+    query_prefix: str='query: '
+    max_sequence_length: int=512
+    length_policy: str='window_mean'
+    normalization: str='l2-float32'
+    dtype: str='float32'
+    @model_validator(mode='after')
+    def valid_embedding(self):
+        if self.dimensions<1 or self.max_sequence_length<2: raise ValueError('Dimensiones y longitud de embeddings no válidas.')
+        if self.device!='cuda' and self.model!='synthetic': raise ValueError('La aplicación operativa exige embeddings CUDA explícitos.')
+        if self.allow_download: raise ValueError('Los modelos operativos no se descargan durante sync.')
+        return self
 
 class ModelsConfig(StrictModel):
     classification: str
@@ -22,19 +37,41 @@ class ProcessingConfig(StrictModel):
     version: str
     options: dict=Field(default_factory=dict)
 
+class ChunkingConfig(StrictModel):
+    target_tokens: int=400
+    max_tokens: int=800
+    overlap_tokens: int=50
+    @model_validator(mode='after')
+    def valid_window(self):
+        if not (1<=self.target_tokens<=self.max_tokens) or not (0<=self.overlap_tokens<self.max_tokens):
+            raise ValueError('Configuración de fragmentación no válida.')
+        return self
+
 class RetrievalConfig(StrictModel):
     lexical_top_k: int=20
     vector_top_k: int=20
     final_top_k: int=10
+    rrf_k: int=60
+    lexical_weight: float=1.0
+    vector_weight: float=1.0
     @model_validator(mode='after')
     def positive(self):
-        if min(self.lexical_top_k,self.vector_top_k,self.final_top_k)<1: raise ValueError('Los límites de recuperación deben ser positivos.')
+        if min(self.lexical_top_k,self.vector_top_k,self.final_top_k,self.rrf_k)<1 or min(self.lexical_weight,self.vector_weight)<=0: raise ValueError('Los límites de recuperación deben ser positivos.')
         return self
 
 class InferenceConfig(StrictModel):
-    context_tokens: int=16000
+    context_tokens: int=8192
     max_output_tokens: int=2048
-    timeout_seconds: int=120
+    timeout_seconds: int=300
+    per_role: dict[str,dict]=Field(default_factory=dict)
+    @model_validator(mode='after')
+    def valid_limits(self):
+        if min(self.context_tokens,self.max_output_tokens,self.timeout_seconds)<1: raise ValueError('Límites de inferencia deben ser positivos.')
+        for role,limits in self.per_role.items():
+            if not limits or set(limits)-{'context_tokens','max_output_tokens'} or min(limits.values())<1: raise ValueError(f'Límites incorrectos para {role}.')
+            context=limits.get('context_tokens',self.context_tokens);output=limits.get('max_output_tokens',self.max_output_tokens)
+            if output>=context:raise ValueError(f'La generación de {role} debe ser menor que su contexto.')
+        return self
 
 class ApplicationConfig(StrictModel):
     version: int=1
@@ -43,6 +80,7 @@ class ApplicationConfig(StrictModel):
     embedding: EmbeddingConfig
     models: ModelsConfig
     processing: ProcessingConfig
+    chunking: ChunkingConfig=Field(default_factory=ChunkingConfig)
     retrieval: RetrievalConfig=Field(default_factory=RetrievalConfig)
     inference: InferenceConfig=Field(default_factory=InferenceConfig)
 

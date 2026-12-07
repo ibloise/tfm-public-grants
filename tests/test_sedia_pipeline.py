@@ -281,14 +281,14 @@ def test_sedia_error_on_later_resource_keeps_earlier_document_indexed(tmp_path):
     assert any(item.get('sha256') == hashlib.sha256(PDF).hexdigest() for item in indexed)
 
 
-def test_cli_acquire_and_process_accept_sedia(tmp_path, monkeypatch):
+def test_cli_discovery_and_process_accept_sedia(tmp_path, monkeypatch):
     identifier = TOPIC_IDS[0]
     client = FakeSEDIAClient({identifier: envelope(identifier, [variant(identifier, 'ref')])})
     monkeypatch.setattr('public_grants.cli.EUClient', lambda: client)
     from public_grants.cli import main
-    assert main(['acquire', '--source', 'sedia', '--id', identifier,
+    assert main(['discover', '--source', 'sedia', '--id', identifier,
                  '--directory', str(tmp_path)]) == 0
-    assert client.searches == [identifier, identifier]  # selección y captura de adquisición
+    assert client.searches == [identifier]
 
     called = {}
     class Processor:

@@ -63,7 +63,7 @@ class ProcessingTask(Base):
     processor: Mapped[str]=mapped_column(String(120), nullable=False); version: Mapped[str]=mapped_column(String(120), nullable=False); config: Mapped[dict]=mapped_column(JSON, nullable=False)
     status: Mapped[str]=mapped_column(String(32), nullable=False); error: Mapped[str|None]=mapped_column(Text); created_at: Mapped[datetime]=stamp(); finished_at: Mapped[datetime|None]=mapped_column(DateTime(timezone=True))
 class DocumentRepresentation(Base):
-    __tablename__='document_representations'; __table_args__=(UniqueConstraint('object_id','processor','version','config_hash',name='uq_representation_processing'),)
+    __tablename__='document_representations'; __table_args__=(UniqueConstraint('object_id','processor','version','config_hash','kind',name='uq_representation_processing_kind'),)
     id: Mapped[str]=idcol(); object_id: Mapped[str]=mapped_column(ForeignKey('document_objects.id', ondelete='CASCADE'), nullable=False)
     task_id: Mapped[str|None]=mapped_column(ForeignKey('processing_tasks.id')); processor: Mapped[str]=mapped_column(String(120), nullable=False)
     version: Mapped[str]=mapped_column(String(120), nullable=False); config_hash: Mapped[str]=mapped_column(String(64), nullable=False)
@@ -78,19 +78,23 @@ class Chunk(Base):
     content_hash: Mapped[str]=mapped_column(String(64), nullable=False); text: Mapped[str]=mapped_column(Text, nullable=False); position: Mapped[int]=mapped_column(Integer, nullable=False)
     locator: Mapped[dict]=mapped_column(JSON, default=dict, nullable=False); page_start: Mapped[int|None]=mapped_column(Integer); page_end: Mapped[int|None]=mapped_column(Integer)
     section_hierarchy: Mapped[list]=mapped_column(JSON, default=list, nullable=False)
+    chunking_version: Mapped[str]=mapped_column(String(120),default='structural-v2',nullable=False)
 class ChunkOccurrence(Base):
     __tablename__='chunk_occurrences'
     id: Mapped[str]=idcol(); chunk_id: Mapped[str]=mapped_column(ForeignKey('chunks.id', ondelete='CASCADE'), nullable=False)
     capture_id: Mapped[str]=mapped_column(ForeignKey('grant_captures.id', ondelete='CASCADE'), nullable=False); reference_id: Mapped[str]=mapped_column(ForeignKey('document_references.id'), nullable=False)
+    relation: Mapped[str|None]=mapped_column(String(100)); provenance: Mapped[dict]=mapped_column(JSON,default=dict,nullable=False)
 class EmbeddingProfile(Base):
     __tablename__='embedding_profiles'
     id: Mapped[str]=idcol(); provider: Mapped[str]=mapped_column(String(100), nullable=False); model: Mapped[str]=mapped_column(String(240), nullable=False)
     revision: Mapped[str|None]=mapped_column(String(240)); dimensions: Mapped[int]=mapped_column(Integer, nullable=False); config: Mapped[dict]=mapped_column(JSON, nullable=False)
 class ChunkEmbedding(Base):
-    __tablename__='chunk_embeddings'; __table_args__=(UniqueConstraint('profile_id','chunk_id',name='uq_chunk_profile_embedding'),)
+    __tablename__='chunk_embeddings'; __table_args__=(UniqueConstraint('profile_id','chunk_id',name='uq_chunk_profile_embedding'),CheckConstraint('dimensions > 0',name='ck_chunk_embedding_dimensions'))
     id: Mapped[str]=idcol(); profile_id: Mapped[str]=mapped_column(ForeignKey('embedding_profiles.id', ondelete='CASCADE'), nullable=False)
     chunk_id: Mapped[str]=mapped_column(ForeignKey('chunks.id', ondelete='CASCADE'), nullable=False); vector_blob: Mapped[bytes]=mapped_column(LargeBinary, nullable=False)
-    input_hash: Mapped[str]=mapped_column(String(64), nullable=False)
+    input_hash: Mapped[str]=mapped_column(String(64), nullable=False); dimensions: Mapped[int]=mapped_column(Integer,nullable=False,default=384)
+    dtype: Mapped[str]=mapped_column(String(24),nullable=False,default='float32'); normalized: Mapped[bool]=mapped_column(Boolean,nullable=False,default=True)
+    representation_hash: Mapped[str]=mapped_column(String(64),nullable=False,default='')
 class LexicalDocument(Base):
     __tablename__='lexical_documents'
     id: Mapped[str]=idcol(); indexed_document_id: Mapped[str]=mapped_column(ForeignKey('indexed_documents.id', ondelete='CASCADE'), unique=True, nullable=False)
@@ -100,23 +104,41 @@ class GrantClassification(Base):
     id: Mapped[str]=idcol(); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id', ondelete='CASCADE'), nullable=False)
     model_id: Mapped[str]=mapped_column(String(240), nullable=False); prompt_version: Mapped[str]=mapped_column(String(120), nullable=False)
     result: Mapped[dict]=mapped_column(JSON, nullable=False); created_at: Mapped[datetime]=stamp()
+    context_fingerprint: Mapped[str]=mapped_column(String(64), nullable=False, default='')
 class GrantSearchRepresentation(Base):
     __tablename__='grant_search_representations'
     id: Mapped[str]=idcol(); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id', ondelete='CASCADE'), nullable=False)
-    version: Mapped[str]=mapped_column(String(120), nullable=False); text: Mapped[str]=mapped_column(Text, nullable=False)
+    version: Mapped[str]=mapped_column(String(120), nullable=False); text: Mapped[str]=mapped_column(Text, nullable=False); fingerprint: Mapped[str]=mapped_column(String(64),nullable=False,default='')
 class GrantEmbedding(Base):
-    __tablename__='grant_embeddings'; __table_args__=(UniqueConstraint('profile_id','grant_id','representation_id',name='uq_grant_embedding'),)
+    __tablename__='grant_embeddings'; __table_args__=(UniqueConstraint('profile_id','grant_id','representation_id',name='uq_grant_embedding'),CheckConstraint('dimensions > 0',name='ck_grant_embedding_dimensions'))
     id: Mapped[str]=idcol(); profile_id: Mapped[str]=mapped_column(ForeignKey('embedding_profiles.id'), nullable=False)
     grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id', ondelete='CASCADE'), nullable=False); representation_id: Mapped[str]=mapped_column(ForeignKey('grant_search_representations.id', ondelete='CASCADE'), nullable=False)
-    vector_blob: Mapped[bytes]=mapped_column(LargeBinary, nullable=False)
+    vector_blob: Mapped[bytes]=mapped_column(LargeBinary, nullable=False); dimensions: Mapped[int]=mapped_column(Integer,nullable=False,default=384)
+    dtype: Mapped[str]=mapped_column(String(24),nullable=False,default='float32'); normalized: Mapped[bool]=mapped_column(Boolean,nullable=False,default=True)
+    representation_hash: Mapped[str]=mapped_column(String(64),nullable=False,default='')
 class GrantLexicalIndex(Base):
     __tablename__='grant_lexical_index'
     id: Mapped[str]=idcol(); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id', ondelete='CASCADE'), nullable=False); representation_id: Mapped[str]=mapped_column(ForeignKey('grant_search_representations.id', ondelete='CASCADE'), nullable=False); text: Mapped[str]=mapped_column(Text, nullable=False)
+class SearchRun(Base):
+    __tablename__='search_runs'
+    id: Mapped[str]=idcol(); kind: Mapped[str]=mapped_column(String(32),nullable=False); query: Mapped[str]=mapped_column(Text,nullable=False)
+    filters: Mapped[dict]=mapped_column(JSON,default=dict,nullable=False); profile_id: Mapped[str|None]=mapped_column(ForeignKey('embedding_profiles.id'))
+    created_at: Mapped[datetime]=stamp()
+class SearchResult(Base):
+    __tablename__='search_results'
+    id: Mapped[str]=idcol(); run_id: Mapped[str]=mapped_column(ForeignKey('search_runs.id',ondelete='CASCADE'),nullable=False)
+    grant_id: Mapped[str|None]=mapped_column(ForeignKey('grants.id')); chunk_id: Mapped[str|None]=mapped_column(ForeignKey('chunks.id'))
+    representation_id: Mapped[str|None]=mapped_column(ForeignKey('grant_search_representations.id'))
+    final_position: Mapped[int]=mapped_column(Integer,nullable=False); lexical_position: Mapped[int|None]=mapped_column(Integer)
+    vector_position: Mapped[int|None]=mapped_column(Integer); lexical_score: Mapped[float|None]=mapped_column(Float)
+    vector_score: Mapped[float|None]=mapped_column(Float); rrf_score: Mapped[float]=mapped_column(Float,nullable=False)
 class Investigation(Base):
     __tablename__='investigations'
     id: Mapped[str]=idcol(); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id'), nullable=False); document_fingerprint: Mapped[str]=mapped_column(String(64), nullable=False)
     status: Mapped[str]=mapped_column(String(32), nullable=False); memory: Mapped[dict]=mapped_column(JSON, default=dict, nullable=False); created_at: Mapped[datetime]=stamp()
-    __table_args__=(UniqueConstraint('grant_id','document_fingerprint',name='uq_investigation_docs'),)
+    objective: Mapped[str]=mapped_column(String(240),default='general',nullable=False); scope: Mapped[dict]=mapped_column(JSON,default=dict,nullable=False)
+    configuration_fingerprint: Mapped[str]=mapped_column(String(64),default='',nullable=False)
+    __table_args__=(UniqueConstraint('grant_id','document_fingerprint','objective','configuration_fingerprint',name='uq_investigation_identity'),)
 class Finding(Base):
     __tablename__='findings'
     id: Mapped[str]=idcol(); investigation_id: Mapped[str]=mapped_column(ForeignKey('investigations.id', ondelete='CASCADE'), nullable=False)
@@ -175,6 +197,16 @@ class ModelInference(Base):
 class ToolExecution(Base):
     __tablename__='tool_executions'
     id: Mapped[str]=idcol(); conversation_id: Mapped[str|None]=mapped_column(ForeignKey('conversations.id')); turn_id: Mapped[str|None]=mapped_column(ForeignKey('turns.id')); name: Mapped[str]=mapped_column(String(160), nullable=False); input: Mapped[dict]=mapped_column(JSON, nullable=False); output: Mapped[dict|None]=mapped_column(JSON); status: Mapped[str]=mapped_column(String(32), nullable=False); error: Mapped[str|None]=mapped_column(Text); latency_ms: Mapped[float|None]=mapped_column(Float); attempts: Mapped[list]=mapped_column(JSON, default=list, nullable=False); created_at: Mapped[datetime]=stamp()
+
+class PipelineRun(Base):
+    __tablename__='pipeline_runs'
+    id: Mapped[str]=idcol(); kind: Mapped[str]=mapped_column(String(40),nullable=False); status: Mapped[str]=mapped_column(String(32),nullable=False)
+    selection: Mapped[dict]=mapped_column(JSON,default=dict,nullable=False); started_at: Mapped[datetime]=stamp(); finished_at: Mapped[datetime|None]=mapped_column(DateTime(timezone=True)); error: Mapped[str|None]=mapped_column(Text)
+class PipelineTask(Base):
+    __tablename__='pipeline_tasks'; __table_args__=(UniqueConstraint('run_id','stage','target_id',name='uq_pipeline_stage_target'),)
+    id: Mapped[str]=idcol(); run_id: Mapped[str]=mapped_column(ForeignKey('pipeline_runs.id',ondelete='CASCADE'),nullable=False); grant_id: Mapped[str|None]=mapped_column(ForeignKey('grants.id'))
+    stage: Mapped[str]=mapped_column(String(48),nullable=False); target_id: Mapped[str]=mapped_column(String(240),nullable=False); status: Mapped[str]=mapped_column(String(32),nullable=False)
+    attempts: Mapped[int]=mapped_column(Integer,default=1,nullable=False); details: Mapped[dict]=mapped_column(JSON,default=dict,nullable=False); error: Mapped[str|None]=mapped_column(Text); updated_at: Mapped[datetime]=stamp()
 
 Index('ix_capture_grant_time', GrantCapture.grant_id, GrantCapture.captured_at)
 Index('uq_active_model_purpose', ModelConfiguration.purpose, unique=True, sqlite_where=ModelConfiguration.active.is_(True))
