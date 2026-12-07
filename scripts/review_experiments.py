@@ -192,12 +192,17 @@ def _render_assistant(st,args):
                                         if row:
                                             _render_evidence_details(st,row,evidence_id)
                             except (OSError,ValueError,KeyError):st.caption('La evidencia citada no está disponible en el almacén local.')
-    recommendations=conversation.get('recommended_calls',[])
+    all_recommendations=conversation.get('recommended_calls',[])
+    recommendations=[x for x in all_recommendations if x.get('recommendation_source')=='orchestrator']
+    legacy_ranked=[x for x in all_recommendations if not x.get('recommendation_source')]
+    recovered=conversation.get('recovered_calls',[])
+    if recovered or recommendations or legacy_ranked:
+        st.caption(f"{len(recovered)} recuperadas · {len(recommendations)} recomendadas explícitamente · {len(conversation.get('selected_calls',[]))} seleccionadas · {len(conversation.get('evaluated_calls',[]))} evaluadas")
+    if legacy_ranked:
+        st.info(f'{len(legacy_ranked)} registros históricos proceden del top de búsqueda automático; se conservan como histórico y no se consideran recomendaciones explícitas.')
     if recommendations:
         st.markdown('### Convocatorias recomendadas')
-        st.caption('Ordenadas por relevancia temática; no constituyen una evaluación de elegibilidad.')
-        recovered=conversation.get('recovered_calls',[])
-        st.caption(f"{len(recovered)} recuperadas · {len(recommendations)} recomendadas · {len(conversation.get('selected_calls',[]))} seleccionadas · {len(conversation.get('evaluated_calls',[]))} evaluadas")
+        st.caption('Identificadas expresamente por el asistente; no constituyen una evaluación de elegibilidad.')
         if len(recommendations)>10:st.caption(f'Mostrando las 10 más recientes; hay {len(recommendations)-10} recomendaciones anteriores en “Más recomendaciones”.')
         for item in recommendations[-10:]:
             title=item.get('title') or item.get('call_id')

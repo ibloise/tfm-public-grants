@@ -18,7 +18,7 @@ def _tools(tmp_path, conversation, *, search=None):
         search_profiles={'baseline'},search_function=search)
 
 
-def test_search_results_are_recommendations_until_user_selects(tmp_path):
+def test_search_results_are_retrieved_but_not_automatically_recommended(tmp_path):
     store=ConversationStore(tmp_path/'agent004');conversation=store.create()
     tools=_tools(tmp_path,conversation,search=lambda *args:[{'source':'sedia','identifier':f'A-{i}',
         'title':'Programa','description':'Resumen extenso','programme':'EU','topics':['IA'],
@@ -28,9 +28,10 @@ def test_search_results_are_recommendations_until_user_selects(tmp_path):
     result=tools.search_calls('IA sanitaria',top_k=3)
     saved=store.load(conversation['conversation_id'])
     assert result['candidates'][0]['call_id']=='A-1'
-    assert len(result['recommendations'])==5
+    assert result['recommendations']==[]
     assert saved['selected_calls']==[]
-    assert len(saved['recovered_calls'])==6 and len(saved['recommended_calls'])==5
+    assert len(saved['recovered_calls'])==6 and saved['recommended_calls']==[]
+    assert result['candidates'][0]['call_ref']=='C001'
     with pytest.raises(ValueError,match='Selecciona explícitamente'):
         tools.assess_call('sedia','A-1')
     assert tools.select_call('sedia','A-1')['selected']['call_id']=='A-1'
@@ -223,9 +224,9 @@ def test_orchestrator_is_restored_after_tool_and_progress_events_are_emitted(tmp
             if self.calls==1:
                 action={'action':'search_calls','arguments':{'query':'IA','top_k':1,'index_profile':'baseline'}}
             else:
-                context=json.loads(request.messages[1]['content']);result_id=context['recent_tool_result']['result_id']
+                context=json.loads(request.messages[1]['content']);call_ref=context['recent_tool_result']['candidates'][0]['call_ref']
                 action={'action':'respond','arguments':{'answer':'Convocatoria encontrada; relevancia temática no implica elegibilidad.',
-                    'references':[{'result_id':result_id,'source':'sedia','call_id':'CALL-1'}],
+                    'references':[call_ref],
                     'pending_questions':[]}}
             return GenerationResult(json.dumps(action),provider='mock',requested_model=request.model,
                 effective_model={'name':'mock'},input_tokens=8,output_tokens=4,total_ms=2)
@@ -273,7 +274,7 @@ def test_streamlit_renders_recommendations_and_structured_references(tmp_path,mo
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_file(str(Path(__file__).parents[1]/'scripts'/'review_experiments.py')).run()
     assert not app.exception
-    assert any('Programa piloto' in str(item.value) for item in app.markdown)
+    assert any('históricos proceden del top de búsqueda automático' in str(item.value) for item in app.info)
 
 
 def test_scenario_listing_does_not_initialize_models():

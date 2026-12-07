@@ -1,5 +1,6 @@
 """Registro de herramientas conversacionales acotadas a servicios de dominio."""
 from __future__ import annotations
+from datetime import date
 from ..agent001.classification import CallClassificationStore,CallRepository
 from ..agent001.search import CallSearchIndex,CallSearchService,_default_embedder
 from ..agent002.persistence import EvaluationStore
@@ -13,7 +14,8 @@ class ConversationTools:
     def __init__(self,*,store,conversation_id,corpus,agent002_output=AG2_OUTPUT,agent003_output=AG3_OUTPUT,
         orchestrator_model='qwen',evaluator_model='qwen',verifier_model='luna',assessment_model='qwen',
         search_profiles=None,default_search_profile='baseline',requested_search_profile=None,lock_search_profile=False,
-        max_deep_evaluations=3,on_event=None,search_function=None):
+        max_deep_evaluations=3,on_event=None,search_function=None,lexical_search_weight=1.0,
+        semantic_search_weight=1.0,rrf_k=60):
         self.store=store;self.conversation_id=conversation_id;self.corpus=corpus
         self.agent002_output=agent002_output;self.agent003_output=agent003_output
         self.orchestrator_model=orchestrator_model;self.evaluator_model=evaluator_model
@@ -22,10 +24,48 @@ class ConversationTools:
         self.requested_search_profile=requested_search_profile or default_search_profile
         self.lock_search_profile=lock_search_profile;self.max_deep_evaluations=max_deep_evaluations
         self.on_event=on_event;self.search_function=search_function
+        self.lexical_search_weight=lexical_search_weight;self.semantic_search_weight=semantic_search_weight;self.rrf_k=rrf_k
         self.deep_evaluations=0;self.investigations=0;self.max_investigations_per_turn=3;self.current_user_message_id=None;self.turn_id=None
 
     def begin_turn(self,message_id,turn_id=None):self.current_user_message_id=message_id;self.turn_id=turn_id;self.deep_evaluations=0;self.investigations=0
     def read_profile(self):return self.store.load(self.conversation_id)['profile']
+
+    def resolve_call_ref(self,call_ref):
+        item=self.store.reference(self.conversation_id,call_ref)
+        if item['kind']!='call':raise ValueError(f'{call_ref} no es una referencia de convocatoria.')
+        return {'source':item['source'],'call_id':item['call_id']}
+
+    def available_references(self):
+        registry=self.store.load(self.conversation_id).get('reference_registry',{})
+        return ({key:'convocatoria recuperada' for key in registry.get('calls',{})} |
+            {key:'evidencia documental validada' for key in registry.get('evidence',{})})
+
+    def _register_evidence(self,artifact,result_id,default_evaluation_id=None):
+        records={}
+        for raw in _artifact_evidence_ids('investigation',artifact):
+            evaluation_id=default_evaluation_id
+            evidence_id=raw
+            if '::' in raw:
+                prefix,evidence_id=raw.split('::',1)
+                if prefix in _artifact_evaluation_ids(artifact):evaluation_id=prefix
+            if not evaluation_id:continue
+            ref_id=self.store.evidence_reference(self.conversation_id,evaluation_id,evidence_id,result_id)
+            records[raw]=ref_id
+        return records
+
+    def record_recommendations(self,call_refs):
+        data=self.store.load(self.conversation_id);added=[]
+        for call_ref in call_refs:
+            call=self.resolve_call_ref(call_ref)
+            ref_obj=self.store.reference(self.conversation_id,call_ref)
+            if not ref_obj.get('result_ids'):
+                raise ValueError(f'{call_ref} no se ha recuperado en esta conversación.')
+            if not any(x.get('source')==call['source'] and str(x.get('call_id'))==call['call_id']
+                for x in data.get('recommended_calls',[])):
+                data.setdefault('recommended_calls',[]).append({**call,'call_ref':call_ref,
+                    'recommendation_source':'orchestrator'});added.append(call_ref)
+        self.store.save(self.conversation_id,data)
+        return added
 
     def update_profile(self,changes):
         if not isinstance(changes,list) or not changes:raise ValueError('changes debe ser una lista no vacía.')
@@ -37,7 +77,7 @@ class ConversationTools:
             source_id=item.get('source_message_id') or self.current_user_message_id
             if not isinstance(field,str) or not field.strip():raise ValueError('Cada dato requiere field.')
             if operation not in {'set','remove'}:raise ValueError('operation debe ser set o remove.')
-            if certainty not in {'explicit','inferred','unknown'}:raise ValueError('certainty no admitida.')
+            if certainty not in {'explicit','inferred','unknown','hypothetical'}:raise ValueError('certainty no admitida.')
             if certainty!='unknown' and source_id not in user_messages:raise ValueError('El dato debe referenciar un mensaje de usuario existente.')
             value=item.get('value')
             if operation=='set' and certainty!='unknown' and value in (None,'',[],{}):raise ValueError('Un dato establecido requiere value.')
@@ -59,9 +99,17 @@ class ConversationTools:
                 data['profile_history'].append({'version':profile.get('version',0),
                     'profile_fingerprint':profile_fingerprint(profile),'facts':profile.get('facts',{})})
             data['profile']=snapshot;self.store.save(self.conversation_id,data)
-        return {'profile':self.read_profile(),'profile_fingerprint':profile_fingerprint({'facts':facts})}
+        result={'profile':self.read_profile(),'profile_fingerprint':profile_fingerprint({'facts':facts}),
+            'updated_fields':[x['field'] for x in validated]}
+        self.store.append_event(self.conversation_id,{'event':'profile_update','status':'completed',
+            'details':{'fields':result['updated_fields'],'certainty':{x['field']:x['certainty'] for x in validated},
+                'source_message_id':self.current_user_message_id}})
+        return result
 
     def search_calls(self,query,filters=None,top_k=10,index_profile=None):
+        effective_filters=dict(filters or {})
+        effective_filters.setdefault('temporal','active')
+        effective_filters.setdefault('reference_date',date.today().isoformat())
         requested_profile=index_profile
         effective_profile=index_profile or self.default_search_profile
         if self.lock_search_profile and index_profile and index_profile!=self.default_search_profile:
@@ -71,16 +119,19 @@ class ConversationTools:
         if effective_profile not in self.search_profiles:
             raise ValueError(f'Perfil de búsqueda no disponible: solicitado={effective_profile}; disponibles={sorted(self.search_profiles)}')
         if self.search_function:
-            rows=self.search_function(query,filters or {},top_k,effective_profile)
+            rows=self.search_function(query,effective_filters,top_k,effective_profile)
         else:
             if self.orchestrator_model!='luna':OllamaProvider().unload_other_models('__embedding_runtime__')
             embedder=_default_embedder(self.corpus)
-            rows=CallSearchService(CallSearchIndex(self.corpus),embedder).search_calls(query,filters,top_k,effective_profile)
-        artifact={'kind':'search','query':query,'requested_search_profile':self.requested_search_profile,
+            rows=CallSearchService(CallSearchIndex(self.corpus),embedder,lexical_weight=self.lexical_search_weight,
+                semantic_weight=self.semantic_search_weight,rrf_k=self.rrf_k).search_calls(
+                    query,effective_filters,top_k,effective_profile,reference_date=effective_filters['reference_date'])
+        artifact={'kind':'search','query':query,'lexical_query':query,'semantic_query':query,
+            'requested_filters':filters or {},'effective_filters':effective_filters,
+            'rrf_weights':{'lexical':self.lexical_search_weight,'semantic':self.semantic_search_weight,'k':self.rrf_k},
+            'requested_search_profile':self.requested_search_profile,
             'requested_index_profile':requested_profile,
-            'index_profile':effective_profile,'candidates':rows,
-            'recommended_call_ids':[{'source':x.get('source'),'call_id':str(x.get('identifier'))}
-                for x in rows[:5]]}
+            'index_profile':effective_profile,'candidates':rows,'recommended_call_ids':[]}
         summary=f"{len(rows)} convocatorias recuperadas con perfil {effective_profile}."
         ref=self.store.save_result(self.conversation_id,'search',artifact,summary,turn_id=self.turn_id)
         compact=[{'source':x.get('source'),'call_id':str(x.get('identifier')),'title':x.get('title'),
@@ -88,20 +139,27 @@ class ConversationTools:
             'summary_truncated':len(x.get('summary') or x.get('description') or '')>500,
             'topics':(x.get('topics') or [])[:8],'topics_truncated':len(x.get('topics') or [])>8,
             'full_result_available':True,'closing_date':x.get('closing_date'),'status':x.get('status'),
-            'url':x.get('url'),'position':i+1,'score':x.get('score')} for i,x in enumerate(rows)]
+            'url':x.get('url'),'position':i+1,'score':x.get('score'),
+            'temporal_state':x.get('temporal_state'),'call_ref':self.store.call_reference(
+                self.conversation_id,x.get('source'),str(x.get('identifier')))} for i,x in enumerate(rows)]
+        data=self.store.load(self.conversation_id)
+        for row in compact:self.store.link_call_reference_result(self.conversation_id,row['call_ref'],ref['result_id'])
+        # Backfill the conversational IDs into the persisted search artifact without changing raw candidates.
+        _,saved=self.store.result(self.conversation_id,ref['result_id'])
+        for original in saved.get('candidates',[]):
+            original['call_ref']=self.store.call_reference(self.conversation_id,original.get('source'),str(original.get('identifier')))
+        self.store._atomic(self.store.path(self.conversation_id)/'results'/ref['artifact_file'],saved)
         data=self.store.load(self.conversation_id)
         for row in compact:
             if not any(x.get('source')==row['source'] and str(x.get('call_id'))==row['call_id'] for x in data['recovered_calls']):
                 data['recovered_calls'].append(row)
-        recommendations=compact[:5]
-        for row in recommendations:
-            if not any(x.get('source')==row['source'] and str(x.get('call_id'))==row['call_id'] for x in data.get('recommended_calls',[])):
-                data.setdefault('recommended_calls',[]).append(row)
         self.store.save(self.conversation_id,data)
-        return {'result_id':ref['result_id'],'requested_search_profile':self.requested_search_profile,
+        return {'kind':'search','result_id':ref['result_id'],'query':query,'candidate_count':len(compact),
+            'requested_filters':filters or {},'effective_filters':effective_filters,
+            'requested_search_profile':self.requested_search_profile,
             'requested_index_profile':requested_profile,
             'index_profile':effective_profile,'candidates':compact,
-            'recommendations':recommendations,'recommendation_count':len(recommendations),
+            'recommendations':[],'recommendation_count':0,
             'note':'Relevancia temática no implica elegibilidad.'}
 
     def select_call(self,source,call_id):
@@ -134,11 +192,13 @@ class ConversationTools:
         artifact={'kind':'call','official':official,'characterizations':classes}
         ref=self.store.save_result(self.conversation_id,'call',artifact,
             f"Ficha oficial de {official.get('title')}.",turn_id=self.turn_id)
+        call_ref=self.store.call_reference(self.conversation_id,source,str(call_id))
+        self.store.link_call_reference_result(self.conversation_id,call_ref,ref['result_id'])
         compact=dict(official);description=compact.get('description') or ''
         compact['description']=description[:1000];compact['description_truncated']=len(description)>1000
         compact['topics']=(compact.get('topics') or [])[:12]
         compact['topics_truncated']=len(official.get('topics') or [])>12
-        return {'result_id':ref['result_id'],'official':compact,'characterizations':classes,
+        return {'kind':'call','result_id':ref['result_id'],'call_ref':call_ref,'official':compact,'characterizations':classes,
             'full_result_available':True}
 
     def investigate_call(self,source,call_id,objective):
@@ -173,10 +233,15 @@ class ConversationTools:
         result['reused']=reused
         ref=self.store.save_result(self.conversation_id,'investigation',result,
             f"Investigación {result.get('status')} · {len(result.get('findings',[]))} hallazgos.",turn_id=self.turn_id)
-        summary['result_id']=ref['result_id'];summary['call']={'source':source,'call_id':str(call_id)}
+        evidence_refs=self._register_evidence(result,ref['result_id'],result.get('evaluation_id'))
+        for finding in summary['findings']:
+            finding['evidence_refs']=[evidence_refs[x] for x in finding.get('evidence_ids',[]) if x in evidence_refs]
+            finding.pop('evidence_ids',None)
+        summary['evidence_references']=list(dict.fromkeys(evidence_refs.values()))
+        summary['call_ref']=self.store.call_reference(self.conversation_id,source,str(call_id))
         summary['reused']=reused
         summary['historical_metrics']=result.get('metrics') if reused else None
-        return summary
+        return {'kind':'investigation',**summary}
 
     def assess_call(self,source,call_id):
         if self.deep_evaluations>=self.max_deep_evaluations:
@@ -247,12 +312,16 @@ class ConversationTools:
         ref=self.store.save_result(self.conversation_id,'assessment',result,
             f"Elegibilidad {summary['status']} para {call_id}.",profile_version=profile.get('version'),
             profile_fingerprint=result.get('profile_fingerprint'),turn_id=self.turn_id)
-        summary['result_id']=ref['result_id']
+        evidence_refs=self._register_evidence(result,ref['result_id'],result.get('evaluation_id'))
+        for requirement in summary['requirements']:
+            requirement['evidence_refs']=[evidence_refs[x] for x in requirement.pop('evidence_ids',[]) if x in evidence_refs]
+        summary['evidence_references']=list(dict.fromkeys(evidence_refs.values()))
+        summary['call_ref']=self.store.call_reference(self.conversation_id,source,str(call_id))
         data=self.store.load(self.conversation_id)
         evaluated={'source':source,'call_id':str(call_id),'assessment_id':result.get('assessment_id'),
             'result_id':ref['result_id'],'profile_version':profile.get('version'),'status':summary['status']}
         data.setdefault('evaluated_calls',[]).append(evaluated);self.store.save(self.conversation_id,data)
-        return summary
+        return {'kind':'assessment',**summary}
 
     def read_previous_result(self,result_id,requirement_id=None,evidence_id=None,evaluation_id=None):
         ref,artifact=self.store.result(self.conversation_id,result_id)
@@ -260,14 +329,37 @@ class ConversationTools:
             'profile_version':ref.get('profile_version'),
             'profile_compatible':ref.get('profile_fingerprint') in (None,profile_fingerprint(self.read_profile())),
             'artifact':_compact(ref['kind'],artifact)}
+        value.pop('result_id',None)
+        compact=value['artifact'];registry=self.store.load(self.conversation_id).get('reference_registry',{})
+        if ref['kind']=='search':
+            for candidate in compact.get('candidates',[]):
+                candidate['call_ref']=self.store.call_reference(self.conversation_id,candidate.get('source'),
+                    str(candidate.get('call_id') or candidate.get('identifier')))
+        if ref['kind'] in {'investigation','assessment'}:
+            call=artifact.get('call') or {};source=call.get('source');call_id=call.get('identifier') or call.get('call_id')
+            if source and call_id:compact['call_ref']=self.store.call_reference(self.conversation_id,source,str(call_id))
+            eval_ids=_artifact_evaluation_ids(artifact)
+            def evidence_refs(ids):
+                output=[]
+                for raw in ids or []:
+                    ev=artifact.get('evaluation_id');local=raw
+                    if '::' in raw:
+                        prefix,local=raw.split('::',1)
+                        if prefix in eval_ids:ev=prefix
+                    found=next((key for key,item in registry.get('evidence',{}).items()
+                        if item.get('evaluation_id')==ev and item.get('evidence_id')==local),None)
+                    if found:output.append(found)
+                return output
+            for finding in compact.get('findings',[]):
+                finding['evidence_refs']=evidence_refs(finding.pop('evidence_ids',[]))
+            for requirement in compact.get('requirements',[]):
+                requirement['evidence_refs']=evidence_refs(requirement.pop('evidence_ids',[]))
         if requirement_id:
             rows=artifact.get('requirements',[]) if ref['kind']=='assessment' else artifact.get('findings',[])
             row=next((x for x in rows if (x.get('requirement') or x).get('id')==requirement_id),None)
             if row is None:raise KeyError(f'No existe el requisito {requirement_id} en {result_id}.')
             value['requirement']=_bounded_value(row)
         if evidence_id:
-            if evidence_id not in _artifact_evidence_ids(ref['kind'],artifact):
-                raise ValueError(f'La evidencia {evidence_id} no pertenece al resultado {result_id}.')
             evaluation_ids=_artifact_evaluation_ids(artifact)
             if evaluation_id and evaluation_id not in evaluation_ids:
                 raise ValueError('La evaluación solicitada no pertenece al resultado.')
@@ -280,6 +372,9 @@ class ConversationTools:
                 selected=prefix
             selected=selected or artifact.get('evaluation_id')
             if not selected:raise ValueError('No se puede determinar la evaluación de origen de la evidencia.')
+            available=_artifact_evidence_ids(ref['kind'],artifact)
+            if evidence_id not in available and f'{selected}::{evidence_id}' not in available:
+                raise ValueError(f'La evidencia {evidence_id} no pertenece al resultado {result_id}.')
             rows=EvaluationStore(self.agent002_output).evidences(selected)
             evidence=next((x for x in rows if x.get('evidence_id')==local_id),None)
             if not evidence:raise KeyError(f'No se encuentra la evidencia {evidence_id} en la evaluación {selected}.')
@@ -292,6 +387,40 @@ class ConversationTools:
     def validate_references(self,references):
         validated=[]
         for ref in references:
+            if isinstance(ref,str):
+                obj=self.store.reference(self.conversation_id,ref)
+                if obj['kind']=='call':
+                    result_ids=list(reversed(obj.get('result_ids',[])))
+                    resolved=None
+                    for result_id in result_ids:
+                        try:record,artifact=self.store.result(self.conversation_id,result_id)
+                        except (OSError,KeyError,ValueError):continue
+                        if record.get('kind')=='search' and any(x.get('source')==obj['source'] and
+                            str(x.get('identifier'))==obj['call_id'] for x in artifact.get('candidates',[])):
+                            resolved={'result_id':result_id,'kind':'search','source':obj['source'],
+                                'call_id':obj['call_id'],'evaluation_id':None,'evidence_ids':[],
+                                'conversation_ref':ref};break
+                        official=artifact.get('official') or {}
+                        if record.get('kind')=='call' and official.get('source')==obj['source'] and str(official.get('identifier'))==obj['call_id']:
+                            resolved={'result_id':result_id,'kind':'call','source':obj['source'],
+                                'call_id':obj['call_id'],'evaluation_id':None,'evidence_ids':[],
+                                'conversation_ref':ref};break
+                    if not resolved:raise ValueError(f'{ref} no tiene una búsqueda de origen válida.')
+                    validated.append(resolved);continue
+                result_ids=list(reversed(obj.get('result_ids',[])));resolved=None
+                for result_id in result_ids:
+                    try:record,artifact=self.store.result(self.conversation_id,result_id)
+                    except (OSError,KeyError,ValueError):continue
+                    if record.get('kind') not in {'investigation','assessment'}:continue
+                    available=_artifact_evidence_ids(record['kind'],artifact)
+                    if obj['evidence_id'] not in available and f"{obj['evaluation_id']}::{obj['evidence_id']}" not in available:continue
+                    if obj['evaluation_id'] not in _artifact_evaluation_ids(artifact):continue
+                    resolved={'result_id':result_id,'kind':record['kind'],'source':None,'call_id':None,
+                        'evaluation_id':obj['evaluation_id'],'evidence_ids':[obj['evidence_id']],
+                        'conversation_ref':ref};break
+                if not resolved:raise ValueError(f'{ref} no está vinculado a una evidencia persistida válida.')
+                validated.append(resolved);continue
+            if not isinstance(ref,dict):raise ValueError('La referencia debe ser un ID conversacional.')
             result_id=ref.get('result_id');evidence_ids=ref.get('evidence_ids',[])
             if not isinstance(result_id,str):raise ValueError('Cada referencia requiere result_id.')
             ref_record,artifact=self.store.result(self.conversation_id,result_id)

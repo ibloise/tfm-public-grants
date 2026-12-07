@@ -24,23 +24,32 @@ def validate_action(value):
         args={'query':query.strip(),'top_k':top,'filters':filters}
         if profile is not None:args['index_profile']=profile.strip()
     elif action in {'get_call','select_call','assess_call'}:
-        source=args.get('source');call_id=args.get('call_id')
-        if not isinstance(source,str) or not source or not isinstance(call_id,str) or not call_id:
-            raise ActionValidationError(f'{action} requiere source y call_id.')
-        args={'source':source,'call_id':call_id}
+        call_ref=args.get('call_ref')
+        if isinstance(call_ref,str) and call_ref.startswith('C'):
+            args={'call_ref':call_ref}
+        else:
+            source=args.get('source');call_id=args.get('call_id')
+            if not isinstance(source,str) or not source or not isinstance(call_id,str) or not call_id:
+                raise ActionValidationError(f'{action} requiere call_ref.')
+            args={'source':source,'call_id':call_id}
     elif action=='investigate_call':
-        source=args.get('source');call_id=args.get('call_id');objective=args.get('objective')
-        if not all(isinstance(x,str) and x.strip() for x in (source,call_id,objective)):
-            raise ActionValidationError('investigate_call requiere source, call_id y objective.')
-        args={'source':source,'call_id':call_id,'objective':objective.strip()}
+        call_ref=args.get('call_ref');objective=args.get('objective')
+        if isinstance(call_ref,str) and call_ref.startswith('C') and isinstance(objective,str) and objective.strip():
+            args={'call_ref':call_ref,'objective':objective.strip()}
+        else:
+            source=args.get('source');call_id=args.get('call_id')
+            if not all(isinstance(x,str) and x.strip() for x in (source,call_id,objective)):
+                raise ActionValidationError('investigate_call requiere call_ref y objective.')
+            args={'source':source,'call_id':call_id,'objective':objective.strip()}
     elif action=='update_profile':
         changes=args.get('changes')
         if not isinstance(changes,list) or not changes:raise ActionValidationError('update_profile requiere changes como lista no vacía.')
         args={'changes':changes}
     elif action=='read_previous_result':
-        result_id=args.get('result_id')
-        if not isinstance(result_id,str) or not result_id:raise ActionValidationError('read_previous_result requiere result_id.')
-        args={'result_id':result_id}
+        ref_id=args.get('reference') or args.get('ref_id');result_id=args.get('result_id')
+        if isinstance(ref_id,str) and ref_id:args={'reference':ref_id}
+        elif isinstance(result_id,str) and result_id:args={'result_id':result_id}
+        else:raise ActionValidationError('read_previous_result requiere reference.')
         for key in ('requirement_id','evidence_id','evaluation_id'):
             value=args.get(key)
             if value is not None:
@@ -50,9 +59,11 @@ def validate_action(value):
         answer=args.get('answer');refs=args.get('references',[])
         questions=args.get('pending_questions',[])
         if not isinstance(answer,str) or not answer.strip():raise ActionValidationError('respond requiere answer.')
-        if not isinstance(refs,list) or any(not isinstance(x,dict) for x in refs):raise ActionValidationError('references debe ser una lista de objetos.')
+        if not isinstance(refs,list) or any(not isinstance(x,(dict,str)) for x in refs):raise ActionValidationError('references debe ser una lista de IDs conversacionales.')
         if not isinstance(questions,list) or any(not isinstance(x,str) for x in questions):raise ActionValidationError('pending_questions debe ser una lista de textos.')
-        args={'answer':answer.strip(),'references':refs,'pending_questions':questions}
+        recs=args.get('recommended_refs',[])
+        if not isinstance(recs,list) or any(not isinstance(x,str) or not x.startswith('C') for x in recs):raise ActionValidationError('recommended_refs debe contener IDs C...')
+        args={'answer':answer.strip(),'references':refs,'pending_questions':questions,'recommended_refs':recs}
     else:
         if args:raise ActionValidationError(f'{action} no acepta argumentos.')
         args={}

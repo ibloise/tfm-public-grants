@@ -42,7 +42,8 @@ def _chat_unlocked(message:str,*,conversation_id:str|None=None,orchestrator_mode
         evaluator_model='qwen',verifier_model='luna',assessment_model='qwen',
         provider=None,search_function=None,search_profiles=None,default_search_profile=None,
         lock_search_profile=False,fallback_search_profile=None,allow_search_profile_fallback=False,
-        on_event=None,context_window=8192,max_tokens=800,retry=False,retry_turn_id=None,
+        on_event=None,context_window=8192,max_tokens=800,lexical_search_weight=1.0,
+        semantic_search_weight=1.0,rrf_k=60,retry=False,retry_turn_id=None,
         existing_user_message_id=None,turn_id=None):
     """Procesa un turno conversacional persistente con herramientas limitadas."""
     if not isinstance(message,str) or (not message.strip() and not retry):raise ValueError('message no puede estar vacío.')
@@ -92,7 +93,8 @@ def _chat_unlocked(message:str,*,conversation_id:str|None=None,orchestrator_mode
         evaluator_model=evaluator_model,verifier_model=verifier_model,assessment_model=assessment_model,
         search_profiles=profiles,default_search_profile=effective_profile,
         requested_search_profile=requested_profile,
-        lock_search_profile=lock_search_profile,on_event=on_event,search_function=search_function)
+        lock_search_profile=lock_search_profile,on_event=on_event,search_function=search_function,
+        lexical_search_weight=lexical_search_weight,semantic_search_weight=semantic_search_weight,rrf_k=rrf_k)
     controller=ChatController(store=store,conversation_id=data['conversation_id'],provider=p,model=model_name,
         model_identity=identity,tools=tools,context_window=context_window,max_iterations=max_iterations,
         max_tokens=max_tokens,prepare_model=prepare,turn_id=turn_id)

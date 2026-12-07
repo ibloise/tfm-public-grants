@@ -27,7 +27,10 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
              'profile_fingerprint':r.get('profile_fingerprint')} for r in data.get('results',[]) if r.get('kind')=='assessment']},
         ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     selected_ids={(x.get('source'),str(x.get('call_id'))) for x in data.get('selected_calls',[])}
-    recommended_ids={(x.get('source'),str(x.get('call_id'))) for x in data.get('recommended_calls',[])}
+    recommended_ids={(x.get('source'),str(x.get('call_id'))) for x in data.get('recommended_calls',[])
+        if x.get('recommendation_source')=='orchestrator'}
+    legacy_ranked_ids={(x.get('source'),str(x.get('call_id'))) for x in data.get('recommended_calls',[])
+        if not x.get('recommendation_source')}
     evaluated_ids={(x.get('source'),str(x.get('call_id'))) for x in data.get('evaluated_calls',[])}
     searches=[];requirements=[];verification=[];eligibility=[];cited={};result_summaries=[]
     for ref,artifact in artifacts:
@@ -39,6 +42,7 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
                     'summary':row.get('summary') or row.get('description'),'topics':' | '.join(row.get('topics') or []),
                     'closing_date':row.get('closing_date'),'status':row.get('status'),'url':row.get('url'),
                     'recommended':(row.get('source'),str(row.get('identifier'))) in recommended_ids,
+                    'legacy_top_ranked':(row.get('source'),str(row.get('identifier'))) in legacy_ranked_ids,
                     'selected':(row.get('source'),str(row.get('identifier'))) in selected_ids,
                     'evaluated':(row.get('source'),str(row.get('identifier'))) in evaluated_ids})
         if kind=='investigation':
@@ -89,12 +93,16 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
                 **{k:record.get(k) for k in ('text','context_text','section_hierarchy','locator',
                     'page_start','page_end','document_references')}}
             if record:cited[key]['evidence_id']=eid
-    _csv(folder/'search_results.csv',searches,['result_id','position','source','call_id','title','programme','summary','topics','closing_date','status','url','recommended','selected','evaluated'])
+    _csv(folder/'search_results.csv',searches,['result_id','position','source','call_id','title','programme','summary','topics','closing_date','status','url','recommended','legacy_top_ranked','selected','evaluated'])
     _csv(folder/'requirements.csv',requirements,['result_id','evaluation_id','requirement_id','statement','kind','obligation','conditions','exceptions','evidence_ids'])
     _csv(folder/'verification.csv',verification,['result_id','evaluation_id','requirement_id','statement','obligation','evidence_ids','status','explanation'])
     _csv(folder/'eligibility.csv',eligibility,['result_id','evaluation_id','requirement_id','statement','obligation','evidence_ids','status','justification','additional_information_needed'])
     _jsonl(folder/'evidence.jsonl',list(cited.values()))
     technical,actions=_read_logs(store.path(conversation_id)/'logs')
+    # Log compacto autónomo: suficiente para reconstruir acciones sin copiar inferencias ni artefactos íntegros.
+    compact_actions=[{key:row.get(key) for key in ('turn_id','iteration','at','action','arguments','status',
+        'elapsed_ms','error','result')} for row in actions]
+    _jsonl(folder/'actions.jsonl',compact_actions)
     counts=Counter(x.get('action','unknown') for x in actions if x.get('status')=='completed')
     def metric(calls=0,input_tokens=0,output_tokens=0,latency_ms=0,failures=0,reuses=0):
         return {'calls':calls,'input_tokens':input_tokens,'output_tokens':output_tokens,
@@ -173,6 +181,10 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
             'investigations':sum(x.get('action')=='investigate_call' and x.get('status')=='completed' for x in turn_actions),
             'assessments':sum(x.get('action')=='assess_call' and x.get('status')=='completed' for x in turn_actions),
             'errors':sum(bool(x.get('error')) for x in turn_inference+turn_actions),
+            'recovered_errors':sum(x.get('status') in {'invalid_reference','invalid_recommendation','recoverable_error'} for x in turn_actions
+                if any(y.get('turn_id')==x.get('turn_id') and y.get('iteration',0)>x.get('iteration',0)
+                    and y.get('status') in {'completed','reused'} for y in turn_actions)),
+            'terminal_errors':sum(bool(x.get('error')) for x in turn_inference+turn_actions),
             'components':turn_components})
     identified={(row.get('evaluation_id'),row.get('requirement_id')) for row in requirements
         if row.get('evaluation_id') and row.get('requirement_id')}
@@ -182,6 +194,10 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
     total_calls=sum(x['calls'] for x in infer_components)
     metrics={'conversation_id':conversation_id,'turns':len(data.get('turns',[])),
         'completed_turns':sum(x.get('status')=='completed' for x in data.get('turns',[])),
+        'partial_turns':sum(x.get('status')=='partial' for x in data.get('turns',[])),
+        'failed_turns':sum(x.get('status')=='failed' for x in data.get('turns',[])),
+        'interrupted_turns':sum(x.get('status')=='interrupted' for x in data.get('turns',[])),
+        'finish_reasons':dict(Counter(x.get('finish_reason') or x.get('status') or 'unknown' for x in data.get('turns',[]))),
         'total_response_time_ms':sum(x.get('response_time_ms') or 0 for x in turn_metrics),
         'elapsed_wall_ms':_elapsed_wall_ms(data.get('turns',[])),
         'total_inference_latency_ms':round(sum(x['latency_ms'] for x in infer_components),2),
@@ -189,7 +205,15 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
         'output_tokens':sum(x['output_tokens'] for x in infer_components),'orchestrator':component_metrics['orchestrator'],
         'actions':dict(counts),
         'searches':counts.get('search_calls',0),'investigations':counts.get('investigate_call',0),
-        'assessments':counts.get('assess_call',0),'errors':sum(bool(x.get('error')) for x in technical+actions),
+        'assessments':counts.get('assess_call',0),'errors':sum(bool(x.get('error')) for x in technical+actions)+
+            sum(x.get('status') in {'partial','failed','interrupted'} for x in data.get('turns',[])),
+        'recovered_errors':sum(x.get('status') in {'invalid_reference','invalid_recommendation','recoverable_error'} for x in actions
+            if any(y.get('turn_id')==x.get('turn_id') and y.get('iteration',0)>x.get('iteration',0)
+                and y.get('status') in {'completed','reused'} for y in actions)),
+        'terminal_errors':sum(bool(x.get('error')) for x in technical+actions),
+        'omitted_candidates':sum((json.loads(row.get('prompt',[{},{}])[1].get('content','{}')).get('context_budget') or {}).get('omitted_candidates',0)
+            for row in technical if len(row.get('prompt') or [])>1 and isinstance(row['prompt'][1].get('content'),str)
+            and _is_json_object(row['prompt'][1]['content'])),
         'recoveries':sum(x.get('status')=='completed' and any(y.get('turn_id')==x.get('turn_id') and y.get('status') in {'error','recoverable_error','invalid_reference'}
             for y in actions if y.get('iteration',0)<x.get('iteration',0)) for x in actions),
         'requirements_identified':len(identified),'requirements_verified':len(verified),
@@ -237,7 +261,7 @@ def export_conversation(conversation_id, *, output='reports/agent-004', agent002
     dest=Path(destination) if destination else Path(output)/'exports'/f'{conversation_id}.zip'
     dest.parent.mkdir(parents=True,exist_ok=True);tmp=dest.with_suffix(dest.suffix+'.tmp')
     names=['REPORT.md','messages.jsonl','profile.json','search_results.csv','requirements.csv','verification.csv',
-        'eligibility.csv','evidence.jsonl','metrics.json','configuration.json']
+        'eligibility.csv','evidence.jsonl','metrics.json','configuration.json','actions.jsonl']
     try:
         with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED) as archive:
             for name in names:archive.write(folder/name,name)
@@ -272,6 +296,10 @@ def _csv(path,rows,columns):
 
 def _jsonl(path,rows):
     path.write_text(''.join(json.dumps(row,ensure_ascii=False,sort_keys=True)+'\n' for row in rows),encoding='utf-8')
+
+def _is_json_object(value):
+    try:return isinstance(json.loads(value),dict)
+    except (TypeError,ValueError):return False
 
 def _evidence_ids(value):
     found=set()

@@ -53,7 +53,8 @@ class ConversationStore:
         data={'conversation_id':conversation_id,'created_at':now(),'updated_at':now(),
             'messages':[],'profile':{'version':0,'facts':{}},'profile_history':[],
             'recovered_calls':[],'recommended_calls':[],'selected_calls':[],'evaluated_calls':[],
-            'results':[],'turns':[],'pending_questions':[],'turn_status':'idle'}
+            'results':[],'turns':[],'pending_questions':[],'turn_status':'idle',
+            'reference_registry':{'calls':{},'evidence':{}}}
         self._atomic(folder/'conversation.json',data);return data
     def load(self,conversation_id):
         data=self._read(self.path(conversation_id)/'conversation.json')
@@ -69,6 +70,35 @@ class ConversationStore:
         ref={'result_id':result_id,'kind':kind,'summary':summary,'artifact_file':artifact_path.name,
             'profile_version':profile_version,'profile_fingerprint':profile_fingerprint,'turn_id':turn_id,'created_at':now()}
         data['results'].append(ref);self.save(conversation_id,data);return ref
+    def call_reference(self,conversation_id,source,call_id):
+        data=self.load(conversation_id);registry=data.setdefault('reference_registry',{'calls':{},'evidence':{}})
+        calls=registry.setdefault('calls',{});key=f'{source}\0{call_id}'
+        for ref_id,item in calls.items():
+            if item.get('key')==key:return ref_id
+        ref_id=f'C{len(calls)+1:03d}'
+        calls[ref_id]={'key':key,'source':source,'call_id':str(call_id),'result_ids':[]}
+        self.save(conversation_id,data);return ref_id
+    def evidence_reference(self,conversation_id,evaluation_id,evidence_id,result_id):
+        data=self.load(conversation_id);registry=data.setdefault('reference_registry',{'calls':{},'evidence':{}})
+        evidence=registry.setdefault('evidence',{});key=f'{evaluation_id}\0{evidence_id}'
+        for ref_id,item in evidence.items():
+            if item.get('key')==key:
+                if result_id not in item.setdefault('result_ids',[]):item['result_ids'].append(result_id)
+                self.save(conversation_id,data);return ref_id
+        ref_id=f'E{len(evidence)+1:03d}'
+        evidence[ref_id]={'key':key,'evaluation_id':evaluation_id,'evidence_id':evidence_id,
+            'result_ids':[result_id]}
+        self.save(conversation_id,data);return ref_id
+    def link_call_reference_result(self,conversation_id,ref_id,result_id):
+        data=self.load(conversation_id);item=data.get('reference_registry',{}).get('calls',{}).get(ref_id)
+        if not item:raise KeyError(f'Referencia conversacional inexistente: {ref_id}')
+        if result_id not in item.setdefault('result_ids',[]):item['result_ids'].append(result_id)
+        self.save(conversation_id,data)
+    def reference(self,conversation_id,ref_id):
+        registry=self.load(conversation_id).get('reference_registry',{})
+        for kind in ('calls','evidence'):
+            if ref_id in registry.get(kind,{}):return {'kind':kind[:-1],**registry[kind][ref_id]}
+        raise KeyError(f'Referencia conversacional inexistente: {ref_id}')
     def result(self,conversation_id,result_id):
         data=self.load(conversation_id);ref=next((x for x in data['results'] if x['result_id']==result_id),None)
         if not ref:raise KeyError(f'El resultado {result_id} no pertenece a esta conversación.')
