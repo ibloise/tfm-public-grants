@@ -163,6 +163,52 @@ def test_call_index_returns_compact_embedding_window_statistics(tmp_path):
         'truncated_inputs':0,'max_input_tokens':6}
 
 
+def test_incremental_operational_index_keeps_history_and_reuses_embeddings(tmp_path):
+    root=make_corpus(tmp_path,calls=[{'identifier':'C-1','title':'Clean energy','description':'Energy grant.'}])
+    repo=CallRepository(root);calls=repo.calls();index=CallSearchIndex(root)
+    class CountingEmbedder(DeterministicEmbeddingProvider):
+        calls=0
+        def embed_documents(self,texts):
+            self.calls+=len(texts);return super().embed_documents(texts)
+    embedder=CountingEmbedder(dimensions=16)
+    # Un perfil histórico del piloto sobrevive al flujo operativo.
+    index.build(calls,embedder,model='qwen',version='agent-001-v1',profile_name='enriched:qwen:agent-001-v1')
+    index.build(calls,embedder,model='baseline',version='operational-v1',profile_name='baseline:operational-v1')
+    operational='enriched:qwen:operational-v1'
+    index.build(calls,embedder,model='qwen',version='operational-v1',profile_name=operational)
+    first_count=embedder.calls
+    index.build(calls,embedder,model='qwen',version='operational-v1',profile_name=operational)
+    assert embedder.calls==first_count
+    with sqlite3.connect(index.path) as db:
+        assert db.execute('SELECT representation_kind FROM call_search_documents WHERE profile=?',(operational,)).fetchone()==('original',)
+    assert 'enriched:qwen:agent-001-v1' in {x['profile'] for x in index.profiles()}
+    assert index.contains(operational,'sedia','C-1')
+    new_call={**calls[0],'identifier':'C-2','title':'Solar energy support'}
+    result=index.build([*calls,new_call],embedder,model='qwen',version='operational-v1',profile_name=operational)
+    assert result['documents']==2 and result['embedded']==1
+    assert index.contains(operational,'sedia','C-1') and index.contains(operational,'sedia','C-2')
+
+
+def test_incremental_index_uses_compatible_classification_and_updates_changed_context(tmp_path):
+    root=make_corpus(tmp_path,calls=[{'identifier':'C-1','title':'Clean energy','description':'Energy grant.'}])
+    repo=CallRepository(root);call=repo.calls()[0];index=CallSearchIndex(root)
+    embedder=DeterministicEmbeddingProvider(dimensions=16)
+    profile='enriched:qwen:operational-v1'
+    cls={'execution_status':'completed','classification_id':'cls-1','context_fingerprint':'ctx-1',
+        'characterization':characterization(summary='Clean energy research funding.')}
+    index.build([call],embedder,model='qwen',version='operational-v1',profile_name=profile,
+        classifications={('sedia','C-1'):cls})
+    with sqlite3.connect(index.path) as db:
+        row=db.execute('SELECT representation_kind,classification_id FROM call_search_documents WHERE profile=?',(profile,)).fetchone()
+    assert row==('classification','cls-1')
+    changed={**call,'description':'Updated energy grant.'}
+    index.build([changed],embedder,model='qwen',version='operational-v1',profile_name=profile,
+        classifications={})
+    with sqlite3.connect(index.path) as db:
+        row=db.execute('SELECT representation_kind,classification_id,official_description FROM call_search_documents WHERE profile=?',(profile,)).fetchone()
+    assert row==('original',None,'Updated energy grant.')
+
+
 def test_context_uses_existing_retriever_only_for_sparse_official_description(tmp_path):
     root=make_corpus(tmp_path);call=CallRepository(root).get('sedia','C-1');call['description']=''
     class Retriever:

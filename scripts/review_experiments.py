@@ -154,7 +154,7 @@ def _render_assistant(st,args):
             assessor=st.selectbox('Evaluador de cumplimiento',model_options,index=0,key='agent005_assessor')
             try:profiles={x['profile'] for x in CallSearchIndex(args.corpus).profiles()}
             except (OSError,ValueError):profiles=set()
-            enriched='enriched:qwen:agent-001-v1'
+            enriched='enriched:qwen:operational-v1'
             qwen_profiles=sorted(x for x in profiles if x.startswith('enriched:qwen:'))
             default_profile=(enriched if enriched in profiles else qwen_profiles[-1] if qwen_profiles
                 else 'baseline' if 'baseline' in profiles else sorted(profiles)[0] if profiles else None)

@@ -27,6 +27,7 @@ class CallSearchIndex:
               programme TEXT,status TEXT,closing_date TEXT,url TEXT,representation TEXT NOT NULL,
               representation_fingerprint TEXT NOT NULL,classification_id TEXT,
               classification_context_fingerprint TEXT,vector BLOB,dimensions INTEGER,
+              representation_kind TEXT NOT NULL DEFAULT 'original',
               PRIMARY KEY(profile,source,source_id));
               CREATE VIRTUAL TABLE IF NOT EXISTS call_search_fts USING fts5(
                 profile UNINDEXED,source UNINDEXED,source_id UNINDEXED,title,content,
@@ -34,6 +35,9 @@ class CallSearchIndex:
               CREATE TABLE IF NOT EXISTS call_search_profiles(
                 profile TEXT PRIMARY KEY,kind TEXT NOT NULL,model TEXT,version TEXT,embedding_model TEXT,
                 dimensions INTEGER,created_at TEXT NOT NULL,document_count INTEGER NOT NULL);''')
+            columns={r[1] for r in db.execute('PRAGMA table_info(call_search_documents)')}
+            if 'representation_kind' not in columns:
+                db.execute("ALTER TABLE call_search_documents ADD COLUMN representation_kind TEXT NOT NULL DEFAULT 'original'")
             db.commit()
         finally:db.close()
     def profiles(self):
@@ -42,37 +46,56 @@ class CallSearchIndex:
             cursor=db.execute('SELECT * FROM call_search_profiles ORDER BY profile')
             columns=[c[0] for c in cursor.description]
             return [dict(zip(columns,row)) for row in cursor.fetchall()]
-    def build(self,calls,embedder,*,classifications=None,model='baseline',version='agent-001-v1',progress=None):
+    def contains(self,profile,source,source_id):
+        if not self.path.is_file():return False
+        with sqlite3.connect(f'{self.path.resolve().as_uri()}?mode=ro',uri=True) as db:
+            return db.execute('SELECT 1 FROM call_search_documents WHERE profile=? AND source=? AND source_id=?',
+                (profile,source,str(source_id))).fetchone() is not None
+    def build(self,calls,embedder,*,classifications=None,model='baseline',version='agent-001-v1',profile_name=None,progress=None):
         self.ensure_schema(); info=embedder.describe()
-        profile='baseline' if model=='baseline' else f'enriched:{model}:{version}'
+        profile=profile_name or ('baseline' if model=='baseline' else f'enriched:{model}:{version}')
         records=[]
         for call in calls:
             classification=(classifications or {}).get((call['source'],str(call['identifier']))) or {}
+            if classification.get('execution_status') not in (None, 'completed'):
+                classification={}
             characterization=classification.get('characterization') or {}
-            if model!='baseline' and not classification: continue
+            classified=bool(model!='baseline' and classification and characterization)
             summary=characterization.get('summary','')
-            topics=characterization.get('topics',[]) if model!='baseline' else call.get('topics',[])
-            indexed_topics=topics if model!='baseline' else []
-            sectors=characterization.get('sectors',[]) if model!='baseline' else []
-            activities=characterization.get('activities',[]) if model!='baseline' else []
+            topics=characterization.get('topics',[]) if classified else call.get('topics',[])
+            indexed_topics=topics
+            sectors=characterization.get('sectors',[]) if classified else []
+            activities=characterization.get('activities',[]) if classified else []
+            if not classified: summary=''
             rep='\n'.join(x for x in [call.get('title',''),call.get('description',''),summary,
                 ' '.join(indexed_topics),' '.join(sectors),' '.join(activities)] if x)
-            records.append({'call':call,'cls':characterization,
-                'classification_id':classification.get('classification_id'),
-                'context_fingerprint':classification.get('context_fingerprint'),
+            records.append({'call':call,'cls':characterization if classified else {},
+                'classification_id':classification.get('classification_id') if classified else None,
+                'context_fingerprint':classification.get('context_fingerprint') if classified else None,
+                'representation_kind':'classification' if classified else 'original',
                 'summary':summary,'topics':topics,
                 'indexed_topics':indexed_topics,'sectors':sectors,'activities':activities,'representation':rep,'fp':_hash(rep)})
+        db=sqlite3.connect(self.path); db.row_factory=sqlite3.Row
+        try:
+            old={(r['source'],r['source_id']):dict(r) for r in db.execute(
+                'SELECT * FROM call_search_documents WHERE profile=?',(profile,))}
+        finally: db.close()
+        pending=[]
+        for row in records:
+            previous=old.get((row['call']['source'],str(row['call']['identifier'])))
+            if previous and previous['representation_fingerprint']==row['fp'] and previous.get('vector'):
+                row['vector']=previous['vector']; row['dimensions']=previous['dimensions']
+            else: pending.append(row)
         _ensure_runtime(embedder)
-        vectors=embedder.embed_documents([r['representation'] for r in records]) if records else np.empty((0,info.dimensions),np.float32)
-        if len(vectors)!=len(records) or (records and vectors.shape[1]!=info.dimensions):
+        vectors=embedder.embed_documents([r['representation'] for r in pending]) if pending else np.empty((0,info.dimensions),np.float32)
+        if len(vectors)!=len(pending) or (pending and vectors.shape[1]!=info.dimensions):
             raise ValueError(f'El proveedor de embeddings devolvió una forma incompatible: {vectors.shape}')
+        for row,vector in zip(pending,vectors): row['vector']=_encode(vector); row['dimensions']=int(info.dimensions)
         _ensure_runtime(embedder)
         db=sqlite3.connect(self.path); db.row_factory=sqlite3.Row
         try:
             db.execute('BEGIN IMMEDIATE')
-            db.execute('DELETE FROM call_search_documents WHERE profile=?',(profile,))
-            db.execute('DELETE FROM call_search_fts WHERE profile=?',(profile,))
-            for row,vector in zip(records,vectors):
+            for row in records:
                 call=row['call']; cls=row['cls']; rep=row['representation']
                 values=(profile,call['source'],str(call['identifier']),call.get('title',''),call.get('description',''),
                     row['summary'],json.dumps(row['topics'],ensure_ascii=False),json.dumps(row['sectors'],ensure_ascii=False),
@@ -80,15 +103,22 @@ class CallSearchIndex:
                     json.dumps(cls.get('geographic_scope',[]),ensure_ascii=False),cls.get('participation_mode','unknown'),
                     cls.get('funding_type','unknown'),call.get('programme'),call.get('status'),call.get('closing_date'),
                 call.get('url'),rep,row['fp'],row['classification_id'],row['context_fingerprint'],
-                    _encode(vector),int(info.dimensions))
-                db.execute('INSERT INTO call_search_documents VALUES('+','.join('?'*23)+')',values)
+                    row['vector'],int(row['dimensions']),row['representation_kind'])
+                db.execute('''INSERT OR REPLACE INTO call_search_documents(
+                    profile,source,source_id,title,official_description,summary,topics_json,sectors_json,
+                    activities_json,target_entities_json,geographic_scope_json,participation_mode,funding_type,
+                    programme,status,closing_date,url,representation,representation_fingerprint,classification_id,
+                    classification_context_fingerprint,vector,dimensions,representation_kind) VALUES('''+','.join('?'*24)+')',values)
+                db.execute('DELETE FROM call_search_fts WHERE profile=? AND source=? AND source_id=?',
+                    (profile,call['source'],str(call['identifier'])))
                 fts_content=' '.join((call.get('description') or '',row['summary'],' '.join(row['indexed_topics']),
                     ' '.join(row['sectors']),' '.join(row['activities'])))
                 db.execute('INSERT INTO call_search_fts(profile,source,source_id,title,content) VALUES(?,?,?,?,?)',
                     (profile,call['source'],str(call['identifier']),call.get('title',''),fts_content))
+            document_count=db.execute('SELECT COUNT(*) FROM call_search_documents WHERE profile=?',(profile,)).fetchone()[0]
             db.execute('''INSERT OR REPLACE INTO call_search_profiles VALUES(?,?,?,?,?,?,?,?)''',
                 (profile,'baseline' if model=='baseline' else 'enriched',None if model=='baseline' else model,
-                 version,info.model,info.dimensions,datetime.now().astimezone().isoformat(),len(records)))
+                 version,info.model,info.dimensions,datetime.now().astimezone().isoformat(),document_count))
             db.commit()
         except Exception:db.rollback();raise
         finally:db.close()
@@ -99,7 +129,7 @@ class CallSearchIndex:
                 'windows':sum(x.get('window_count',0) for x in stats),
                 'truncated_inputs':sum(bool(x.get('truncated',0)) for x in stats),
                 'max_input_tokens':max(x.get('token_count',0) for x in stats)}
-        return {'profile':profile,'documents':len(records),'embedding_model':info.model,
+        return {'profile':profile,'documents':document_count,'updated':len(records),'embedded':len(pending),'embedding_model':info.model,
             'dimensions':info.dimensions,'embedding_stats':embedding_stats}
 
 class CallSearchService:

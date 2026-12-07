@@ -62,6 +62,10 @@ def _contexts(corpus,limit):
         rows.append((full,prepared))
     return rows
 
+def _operational_retriever(corpus):
+    rag_path=Path(corpus)/'rag'/'rag.sqlite3'
+    return LexicalRetriever(corpus,read_only=True) if rag_path.is_file() else None
+
 def prepare(args):
     corpus=Path(args.corpus).resolve();rows=_contexts(corpus,args.limit)
     if not rows:raise RuntimeError(f'No hay convocatorias en {corpus}')
@@ -207,36 +211,88 @@ def _read_json(value):
     except ValueError:return {}
 
 def build_index(args):
-    corpus=Path(args.corpus).resolve();output=Path(args.output);pilot=_read(_pilot_path(output),{})
-    if not pilot:raise RuntimeError('Ejecute prepare primero.')
-    repo=CallRepository(corpus);calls=[repo.get(x['source'],x['identifier']) for x in pilot['calls']]
-    missing_calls=[x for x,call in zip(pilot['calls'],calls) if call is None]
-    if missing_calls:raise RuntimeError(f"No se pudieron resolver {len(missing_calls)} convocatorias del manifiesto: {[x['identifier'] for x in missing_calls]}")
-    store=CallClassificationStore(corpus);pilot_rows=store.for_pilot(pilot)
+    corpus=Path(args.corpus).resolve();output=Path(args.output)
+    repo=CallRepository(corpus);calls=repo.calls()
+    if getattr(args,'source',None):calls=[c for c in calls if c['source']==args.source]
+    if getattr(args,'identifier',None):calls=[c for c in calls if str(c['identifier']) in set(args.identifier)]
+    if getattr(args,'limit',None):calls=calls[:args.limit]
+    store=CallClassificationStore(corpus);store.ensure_schema()
+    index=CallSearchIndex(corpus)
+    operational_version='operational-v1'
+    compatible={}
+    for call in calls:
+        prepared=build_call_context(repo.get(call['source'],call['identifier']) or call,repo,
+            retriever=_operational_retriever(corpus))
+        row=store.completed(call['source'],call['identifier'],'qwen',prepared['fingerprint'],CLASSIFIER_VERSION)
+        if row:
+            row['characterization']=_read_json(row.get('characterization_json'))
+            compatible[(call['source'],str(call['identifier']))]=row
     if args.dry_run:
-        print(f"Dry-run: baseline para {len(calls)} convocatorias; índices enriched para cada modelo que tenga todas sus clasificaciones. No se carga el embedder ni se indexa.")
-        for model in MODELS:
-            complete=sum(bool((pilot_rows.get((c['source'],str(c['identifier']),model)) or {}).get('execution_status')=='completed') for c in calls)
-            print(f'{model}: {complete}/{len(calls)} clasificaciones completadas')
+        print(f"Dry-run corpus: baseline y enriched:qwen:{operational_version} para {len(calls)} convocatorias. Clasificaciones compatibles: {len(compatible)}; fallback original: {len(calls)-len(compatible)}.")
         return 0
-    embedder=_embedding_provider(corpus);index=CallSearchIndex(corpus)
+    embedder=_embedding_provider(corpus)
     output.mkdir(parents=True,exist_ok=True)
     def build_and_record(model,classifications=None):
         result=index.build(calls,embedder,model=model,classifications=classifications)
         print(result)
         _append(output/'logs'/'index-builds.jsonl',{'created_at':datetime.now(timezone.utc).isoformat(),**result})
-    print('Construyendo perfil baseline…');build_and_record('baseline')
-    for model in MODELS:
-        classifications={}
-        missing=[]
-        for call in calls:
-            row=pilot_rows.get((call['source'],str(call['identifier']),model))
-            if not row or row.get('execution_status')!='completed':missing.append(call['identifier']);continue
-            classifications[(call['source'],str(call['identifier']))]=row
-        if missing:
-            print(f'{model}: perfil enriquecido omitido; faltan {len(missing)} clasificaciones completadas.');continue
-        print(f'Construyendo perfil enriched:{model}…')
-        build_and_record(model,classifications)
+    print('Actualizando perfil baseline:operational-v1…')
+    result=index.build(calls,embedder,model='baseline',version=operational_version,profile_name='baseline:operational-v1')
+    print(result);_append(output/'logs'/'index-builds.jsonl',{'created_at':datetime.now(timezone.utc).isoformat(),**result})
+    print(f'Actualizando perfil enriched:qwen:{operational_version} con fallback original…')
+    result=index.build(calls,embedder,model='qwen',version=operational_version,profile_name=f'enriched:qwen:{operational_version}',classifications=compatible)
+    print(result)
+    _append(output/'logs'/'index-builds.jsonl',{'created_at':datetime.now(timezone.utc).isoformat(),**result})
+
+def corpus_status(args):
+    corpus=Path(args.corpus).resolve();repo=CallRepository(corpus);calls=repo.calls()
+    store=CallClassificationStore(corpus);index=CallSearchIndex(corpus)
+    rows=store.rows(); profiles=index.profiles();retriever=_operational_retriever(corpus)
+    pending_classification=[]
+    for call in calls:
+        prepared=build_call_context(repo.get(call['source'],call['identifier']) or call,repo,retriever=retriever)
+        if not store.completed(call['source'],call['identifier'],'qwen',prepared['fingerprint'],CLASSIFIER_VERSION):
+            pending_classification.append({'source':call['source'],'identifier':call['identifier']})
+    profile_names=sorted({p['profile'] for p in profiles}|{'baseline:operational-v1','enriched:qwen:operational-v1'})
+    print(json.dumps({'corpus_calls':len(calls),'classifications':len(rows),
+        'indexes':{p['profile']:p['document_count'] for p in profiles},
+        'not_classified':pending_classification,
+        'not_indexed':{profile:[{'source':c['source'],'identifier':c['identifier']} for c in calls
+          if not index.contains(profile,c['source'],c['identifier'])] for profile in profile_names},
+        'profiles':profile_names},ensure_ascii=False,indent=2))
+
+def classify_corpus(args):
+    corpus=Path(args.corpus).resolve();repo=CallRepository(corpus);store=CallClassificationStore(corpus)
+    retriever=_operational_retriever(corpus)
+    calls=repo.calls()
+    if args.source:calls=[c for c in calls if c['source']==args.source]
+    if args.identifier:calls=[c for c in calls if str(c['identifier']) in set(args.identifier)]
+    pending=[]
+    for call in calls:
+        full=repo.get(call['source'],call['identifier']) or call
+        prepared=build_call_context(full,repo,retriever=retriever)
+        if not store.completed(call['source'],call['identifier'],args.model,prepared['fingerprint'],CLASSIFIER_VERSION):
+            pending.append((full,prepared))
+    if args.limit:pending=pending[:args.limit]
+    if args.dry_run:
+        for call,prepared in pending:print(f"Pendiente {call['source']}:{call['identifier']} · {prepared['fingerprint'][:12]}")
+        print(f'Dry-run: {len(pending)} clasificaciones pendientes; no se inicializa proveedor.')
+        return 0
+    if not pending:
+        print('No hay clasificaciones pendientes compatibles.');return 0
+    provider=OllamaProvider()
+    try:identity=_initialize_local_model(MODELS[args.model],provider)
+    except Exception as exc:
+        print(f'Error operativo de inicialización · {type(exc).__name__} · {exc}',file=sys.stderr);return 1
+    print(f"Modelo confirmado · {identity['model']} · GPU={identity['processor']}")
+    store.ensure_schema();classifier=CallClassifier(provider,model=MODELS[args.model],model_key=args.model,
+        store=store,output_root=Path(args.output),classifier_version=CLASSIFIER_VERSION)
+    failures=0
+    for i,(call,prepared) in enumerate(pending,1):
+        result=classifier.classify(call,prepared,retry_errors=args.retry_errors)
+        print(f"[{i}/{len(pending)}] {call['source']}:{call['identifier']} · {result.get('status')}")
+        if result.get('status') not in ('completed','skipped_completed'):failures+=1
+    return 1 if failures else 0
 
 def evaluate_search(args):
     corpus=Path(args.corpus).resolve();output=Path(args.output);queries=_read(QUERIES,[])
@@ -369,19 +425,29 @@ def _human_list(values):return ', '.join(str(x) for x in values) if values else 
 
 def parser():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
-    for name in ('prepare','status','classify','index','evaluate-search','export'):
+    for name in ('prepare','classify','classify-corpus','evaluate-search','export'):
         sp=sub.add_parser(name);sp.add_argument('--corpus',default=str(DEFAULT_CORPUS));sp.add_argument('--output',default=str(OUT))
+    sp=sub.add_parser('status',aliases=['coverage']);sp.add_argument('--corpus',default=str(DEFAULT_CORPUS));sp.add_argument('--output',default=str(OUT))
+    sp=sub.add_parser('index',aliases=['sync']);sp.add_argument('--corpus',default=str(DEFAULT_CORPUS));sp.add_argument('--output',default=str(OUT))
     for name in ('prepare','classify'):
         sp=sub.choices[name];sp.add_argument('--limit',type=int,default=20);sp.add_argument('--dry-run',action='store_true')
     sub.choices['classify'].add_argument('--model',choices=tuple(MODELS),required=True)
     sub.choices['classify'].add_argument('--retry-errors',action='store_true')
+    corpus_cls=sub.choices['classify-corpus'];corpus_cls.add_argument('--model',choices=tuple(MODELS),default='qwen')
+    corpus_cls.add_argument('--source',choices=('bdns','sedia'));corpus_cls.add_argument('--id',dest='identifier',action='append')
+    corpus_cls.add_argument('--limit',type=int);corpus_cls.add_argument('--retry-errors',action='store_true')
+    corpus_cls.add_argument('--dry-run',action='store_true')
     sub.choices['index'].add_argument('--dry-run',action='store_true')
+    sub.choices['index'].add_argument('--source',choices=('bdns','sedia'))
+    sub.choices['index'].add_argument('--id',dest='identifier',action='append')
+    sub.choices['index'].add_argument('--limit',type=int)
+    sub.choices['status'].add_argument('--coverage',action='store_true')
     sub.choices['evaluate-search'].add_argument('--top-k',type=int,default=10)
     return p
 
 def main(argv=None):
     args=parser().parse_args(argv)
-    result={'prepare':prepare,'status':status,'classify':classify,'index':build_index,
+    result={'prepare':prepare,'status':corpus_status,'coverage':corpus_status,'classify':classify,'classify-corpus':classify_corpus,'index':build_index,'sync':build_index,
      'evaluate-search':evaluate_search,'export':_exports}[args.command](args)
     return result if isinstance(result,int) else 0
 

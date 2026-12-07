@@ -121,7 +121,7 @@ def test_runner_stops_after_three_operational_errors_and_returns_failure(tmp_pat
     assert len(CallClassificationStore(corpus).rows())==3
 
 
-def test_index_omits_enriched_profile_when_manifest_case_is_missing(tmp_path,monkeypatch,capsys):
+def test_index_includes_enriched_profile_with_original_fallback(tmp_path,monkeypatch,capsys):
     agent=load_script('agent001_partial_index','agent_001.py');corpus=make_corpus(tmp_path/'corpus',count=2)
     output=tmp_path/'out';make_pilot(agent,corpus,output,2)
     repo=CallRepository(corpus);store=CallClassificationStore(corpus);store.ensure_schema()
@@ -134,8 +134,11 @@ def test_index_omits_enriched_profile_when_manifest_case_is_missing(tmp_path,mon
     monkeypatch.setattr(agent,'_embedding_provider',lambda _:DeterministicEmbeddingProvider(dimensions=8))
     assert agent.build_index(SimpleNamespace(corpus=str(corpus),output=str(output),dry_run=False)) is None
     profiles={row['profile'] for row in agent.CallSearchIndex(corpus).profiles()}
-    assert profiles=={'baseline'}
-    assert 'faltan 1 clasificaciones' in capsys.readouterr().out
+    assert profiles=={'baseline:operational-v1','enriched:qwen:operational-v1'}
+    with sqlite3.connect(corpus/'call-search.sqlite3') as db:
+        kinds=dict(db.execute('SELECT source_id,representation_kind FROM call_search_documents WHERE profile=?',
+            ('enriched:qwen:operational-v1',)).fetchall())
+    assert set(kinds.values())=={'original','classification'}
 
 
 def test_window_mean_chunks_long_text_without_truncating():

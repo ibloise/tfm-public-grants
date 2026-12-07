@@ -1,5 +1,30 @@
 # AGENT-001: caracterización y recuperación de convocatorias
 
+## Sincronización operativa del corpus
+
+El manifiesto `reports/agent-001/pilot.json`, las clasificaciones y los perfiles `agent-001-v1` se conservan como artefactos experimentales. El flujo operativo recorre el corpus local completo y escribe perfiles separados: `baseline:operational-v1` y `enriched:qwen:operational-v1`. Este último usa una clasificación de la versión vigente y la huella contextual actual cuando existe; en caso contrario indexa la representación original. La columna `representation_kind` identifica `classification` u `original` por convocatoria.
+
+Comandos para sincronizar las 60 convocatorias actuales:
+
+```bash
+python scripts/agent_001.py status --corpus corpus_exp001
+python scripts/agent_001.py classify-corpus --corpus corpus_exp001 --model qwen
+python scripts/agent_001.py index --corpus corpus_exp001
+python scripts/agent_001.py status --corpus corpus_exp001
+```
+
+La clasificación solo invoca el modelo para convocatorias sin resultado compatible. Para simular la selección sin inferencia, añadir `--dry-run`. La sincronización del índice se puede repetir: solo calcula embeddings para representaciones nuevas o modificadas, conserva convocatorias previas y actualiza FTS y vectores juntos.
+
+Para incorporar convocatorias nuevas de BDNS, después de adquirirlas y guardarlas en el corpus:
+
+```bash
+python scripts/agent_001.py classify-corpus --corpus corpus_exp001 --source bdns --model qwen
+python scripts/agent_001.py index --corpus corpus_exp001 --source bdns
+python scripts/agent_001.py status --corpus corpus_exp001
+```
+
+Se pueden limitar las convocatorias de trabajo con `--id ID` (repetible) y `--limit N`. La indexación acepta los mismos filtros. El índice RAG documental no forma parte de estos comandos y no se reconstruye.
+
 ## Fuentes y persistencia
 
 - `corpus/index.sqlite3` contiene convocatorias, capturas originales, relaciones y documentos descargados. AGENT-001 añade `agent001_classifications` de forma explícita al ejecutar `classify`; las filas guardan dimensiones funcionales, modelo, versión, fingerprint de entrada y referencias a contexto/log.

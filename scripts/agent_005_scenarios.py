@@ -26,7 +26,7 @@ def main(argv=None):
     p.add_argument('--source',default=os.getenv('AGENT005_SOURCE','sedia'));p.add_argument('--call-id',default=os.getenv('AGENT005_CALL_ID'))
     p.add_argument('--orchestrator',choices=['qwen','ministral','luna'],default='qwen');p.add_argument('--evaluator',choices=['qwen','ministral'],default='qwen')
     p.add_argument('--verifier',choices=['qwen','ministral','luna'],default='luna');p.add_argument('--assessor',choices=['qwen','ministral','luna'],default='qwen')
-    p.add_argument('--search-profile',default='enriched:qwen:agent-001-v1');p.add_argument('--allow-search-profile-fallback',action='store_true')
+    p.add_argument('--search-profile');p.add_argument('--allow-search-profile-fallback',action='store_true')
     p.add_argument('--fallback-search-profile');p.add_argument('--max-iterations',type=int,default=10);p.add_argument('--max-tokens',type=int,default=800)
     p.add_argument('--context-window',type=int,default=8192);p.add_argument('--corpus',default=str(ROOT/'corpus_exp001'))
     p.add_argument('--output',default=str(ROOT/'reports/agent-004'));p.add_argument('--agent002-output',default=str(ROOT/'reports/agent-002'))
@@ -40,6 +40,8 @@ def main(argv=None):
         return 0
     if a.check:
         profiles=available_search_profiles(a.corpus)
+        a.search_profile=a.search_profile or ('enriched:qwen:operational-v1' if 'enriched:qwen:operational-v1' in profiles else
+            sorted((x for x in profiles if x.startswith('enriched:qwen:')),reverse=True)[0] if any(x.startswith('enriched:qwen:') for x in profiles) else 'baseline')
         from public_grants.agent001.classification import CallRepository
         calls=CallRepository(a.corpus).calls()
         rag=Path(a.corpus)/'rag'/'rag.sqlite3'
@@ -58,6 +60,11 @@ def main(argv=None):
         if a.scenario not in scenarios:p.error('Indica --scenario con uno de los valores de --list.')
         try:snapshot=_freeze_scenario(scenarios[a.scenario],a.source,a.call_id)
         except ValueError as exc:p.error(str(exc))
+        profiles=available_search_profiles(a.corpus)
+        if not a.search_profile:
+            a.search_profile=('enriched:qwen:operational-v1' if 'enriched:qwen:operational-v1' in profiles else
+                sorted((x for x in profiles if x.startswith('enriched:qwen:')),reverse=True)[0]
+                if any(x.startswith('enriched:qwen:') for x in profiles) else 'baseline')
         config={'orchestrator':a.orchestrator,'evaluator':a.evaluator,'verifier':a.verifier,'assessor':a.assessor,
             'search_profile':a.search_profile,'allow_search_profile_fallback':a.allow_search_profile_fallback,
             'fallback_search_profile':a.fallback_search_profile,'max_iterations':a.max_iterations,'max_tokens':a.max_tokens,
