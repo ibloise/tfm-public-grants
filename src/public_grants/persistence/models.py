@@ -111,7 +111,7 @@ class GrantClassification(Base):
     result: Mapped[dict]=mapped_column(JSON, nullable=False); created_at: Mapped[datetime]=stamp()
     context_fingerprint: Mapped[str]=mapped_column(String(64), nullable=False, default='')
     status: Mapped[str]=mapped_column(String(24),nullable=False,default='complete')
-    classifier_version: Mapped[str]=mapped_column(String(120),nullable=False,default='agent-001-v2')
+    classifier_version: Mapped[str]=mapped_column(String(120),nullable=False,default='classification-v2')
     configuration_fingerprint: Mapped[str]=mapped_column(String(64),nullable=False,default='')
     inference_id: Mapped[str|None]=mapped_column(ForeignKey('model_inferences.id',name='fk_grant_classifications_inference_id_model_inferences'))
 class GrantSearchRepresentation(Base):

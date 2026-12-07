@@ -4,8 +4,8 @@ from email.utils import formatdate
 import httpx
 import pytest
 
-from public_grants import BDNSClient, HTTPClient, HTTPError, NetworkError
-from public_grants.http import DownloadTooLarge, RateLimiter
+from public_grants.acquisition import BDNSClient, HTTPClient, HTTPError, NetworkError
+from public_grants.acquisition.http import DownloadTooLarge, RateLimiter
 
 
 class Clock:
@@ -19,7 +19,7 @@ class Clock:
 
 
 def test_limiter_shared_across_instances_downloads_and_redirects(monkeypatch):
-    import public_grants.bdns as bdns
+    import public_grants.acquisition.bdns as bdns
     clock = Clock()
     limiter = RateLimiter(2, clock=lambda: clock.now, sleep=clock.sleep)
     monkeypatch.setattr(bdns, '_SHARED_LIMITER', limiter)

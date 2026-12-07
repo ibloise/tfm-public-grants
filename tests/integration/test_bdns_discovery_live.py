@@ -1,7 +1,7 @@
 """Pruebas reales acotadas: activación explícita mediante TFM_INTEGRATION=1."""
 import os
 import pytest
-from public_grants import BDNSClient
+from public_grants.acquisition import BDNSClient
 
 pytestmark = [pytest.mark.integration, pytest.mark.skipif(
     os.getenv('TFM_INTEGRATION') != '1', reason='Requiere TFM_INTEGRATION=1')]

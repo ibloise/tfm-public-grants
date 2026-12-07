@@ -2,7 +2,7 @@
 
 ## Resultado
 
-La aplicación presenta el catálogo operativo completo, prepara conversaciones persistentes, consulta el estado de preparación documental y ofrece actividad y exportación de revisión. La interfaz usa `ApplicationService`, `KnowledgeService`, `OperationalPipeline`, `SQLConversationStore`, `run_turn()` y los servicios operativos de elegibilidad y modelos. Las vistas no implementan SQL de negocio ni mantienen una copia persistente del catálogo.
+La aplicación presenta el catálogo operativo completo, prepara conversaciones persistentes, consulta el estado de preparación documental y ofrece actividad y exportación de revisión. La interfaz usa `ApplicationService`, `KnowledgeService`, `CorpusPipeline`, `ConversationStore`, `run_turn()` y los servicios operativos de elegibilidad y modelos. Las vistas no implementan SQL de negocio ni mantienen una copia persistente del catálogo.
 
 El punto de entrada experimental `scripts/review_experiments.py` redirige a la interfaz única. La aplicación no lee `reports/`, `corpus_exp001`, pilotos, ni bases de datos históricas.
 
@@ -12,7 +12,7 @@ Instalar el proyecto y arrancar Streamlit desde la raíz:
 
 ```bash
 python -m pip install -e ".[test]"
-streamlit run src/public_grants/streamlit_app.py
+streamlit run src/public_grants/ui/streamlit_app.py
 ```
 
 El primer arranque inicializa el esquema vacío y los directorios configurados. No adquiere datos, no procesa documentos y no carga modelos. Para ejecutar búsquedas vectoriales interactivas hay que instalar el extra `embeddings` y disponer localmente del modelo fijado; la búsqueda falla explícitamente si el dispositivo efectivo no cumple `application.yaml`.

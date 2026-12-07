@@ -4,8 +4,8 @@ from email.parser import BytesParser
 import httpx
 import pytest
 
-from public_grants import EUClient
-from public_grants.serialization import loads
+from public_grants.acquisition import EUClient
+from public_grants.acquisition.serialization import loads
 
 
 def test_search_form_and_original_response():

@@ -8,9 +8,9 @@ from pathlib import Path
 import httpx
 import pytest
 
-from public_grants import EUClient
-from public_grants.eu_documents import DocumentReferenceError
-from public_grants.http import DownloadTooLarge, NetworkError
+from public_grants.acquisition import EUClient
+from public_grants.acquisition.documents import DocumentReferenceError
+from public_grants.acquisition.http import DownloadTooLarge, NetworkError
 
 
 @pytest.fixture

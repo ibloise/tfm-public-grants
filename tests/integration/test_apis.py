@@ -1,6 +1,6 @@
 import os
 import pytest
-from public_grants import BDNSClient, EUClient
+from public_grants.acquisition import BDNSClient, EUClient
 
 pytestmark = [pytest.mark.integration,
               pytest.mark.skipif(os.getenv('TFM_INTEGRATION') != '1',

@@ -21,7 +21,7 @@ models:
   compliance: qwen3.5:9b
 processing:
   processor: docling
-  version: 2
+  version: '2'
   options:
     allowed_formats: [pdf, docx]
     pdf:

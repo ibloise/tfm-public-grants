@@ -5,8 +5,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from public_grants import BDNSClient, EUClient
-from public_grants.bdns import SEARCH_FILTERS
+from public_grants.acquisition import BDNSClient, EUClient
+from public_grants.acquisition.bdns import SEARCH_FILTERS
 
 API_DOCS = Path(__file__).resolve().parents[1] / 'docs' / 'api'
 

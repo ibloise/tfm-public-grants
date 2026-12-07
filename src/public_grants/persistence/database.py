@@ -33,7 +33,7 @@ def initialize_application(database, storage):
     database_path.parent.mkdir(parents=True,exist_ok=True)
     storage_path=Path(storage)
     if not storage_path.is_absolute(): storage_path=Path.cwd()/storage_path
-    from .storage import DocumentStorage
+    from ..documents.storage import DocumentStorage
     DocumentStorage(storage_path).initialize()
     cfg=Config(str(root/'alembic.ini'))
     cfg.set_main_option('script_location',str(root/'alembic'))

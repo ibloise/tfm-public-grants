@@ -1,7 +1,7 @@
 import httpx
 import pytest
-from public_grants import BDNSClient, HTTPClient, HTTPError, NetworkError
-from public_grants.serialization import dumps, loads
+from public_grants.acquisition import BDNSClient, HTTPClient, HTTPError, NetworkError
+from public_grants.acquisition.serialization import dumps, loads
 
 
 def test_bdns():
