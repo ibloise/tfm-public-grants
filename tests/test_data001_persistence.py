@@ -60,7 +60,7 @@ def test_init_is_empty_idempotent_and_creates_only_selected_database(tmp_path):
         assert 'grants' in names and 'document_fts' in names and 'grant_fts' in names
         assert 'corpus/index.sqlite3' not in names
         assert db.execute('pragma foreign_key_check').fetchall()==[]
-        assert db.execute('select version_num from alembic_version').fetchone()[0]=='0007_characterization_compatibility'
+        assert db.execute('select version_num from alembic_version').fetchone()[0]=='0008_turn_attempts'
     assert list((tmp_path/'data').rglob('*.sqlite3'))==[database]
 
 def test_identity_dedup_shared_objects_processing_chunks_and_evidence_provenance(tmp_path):

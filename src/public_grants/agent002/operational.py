@@ -7,8 +7,9 @@ import json, uuid
 from sqlalchemy import select
 
 from ..persistence.knowledge import KnowledgeService
-from ..persistence.models import (ActionExecution, Chunk, DocumentRepresentation, Evidence,
-    Finding, FindingEvidence, Grant, Investigation, ModelInference, PendingQuestion, IndexedDocument)
+from ..persistence.models import (ActionExecution, Chunk, DocumentRepresentation, Evidence, Finding,
+    FindingEvidence, Grant, GrantCapture, DocumentReference, DocumentObject, Investigation,
+    ModelInference, PendingQuestion, IndexedDocument)
 from ..rag.evidence import TokenEstimator
 from .evaluator import EvaluationController
 from .tools import EvaluationTools
@@ -19,7 +20,9 @@ def _now(): return datetime.now(timezone.utc).isoformat()
 
 class SQLInvestigationStore:
     """Adaptador compatible con el controlador AGENT-002; no escribe ficheros."""
-    def __init__(self, sessions, knowledge): self.sessions=sessions; self.knowledge=knowledge
+    def __init__(self,sessions,knowledge,*,conversation_id=None,turn_id=None,model_service_traced=False):
+        self.sessions=sessions;self.knowledge=knowledge;self.conversation_id=conversation_id;self.turn_id=turn_id
+        self.model_service_traced=model_service_traced
     def create(self, evaluation_id, manifest, memory):
         with self.sessions.begin() as s:
             grant=s.scalar(select(Grant).where(Grant.source_id==manifest['call']['source'],Grant.official_id==str(manifest['call']['identifier'])))
@@ -71,7 +74,8 @@ class SQLInvestigationStore:
             found=next((x for x in s.scalars(select(ActionExecution).where(ActionExecution.name.like(f'agent002:%')))
                 if (x.input or {}).get('investigation_id')==eid and (x.input or {}).get('iteration')==iteration),None)
             if found:return
-            s.add(ActionExecution(id=str(uuid.uuid4()),name='agent002:'+name,input={'investigation_id':eid,'iteration':iteration,'arguments':value.get('arguments',{})},
+            s.add(ActionExecution(id=str(uuid.uuid4()),conversation_id=self.conversation_id,turn_id=self.turn_id,
+                name='agent002:'+name,input={'investigation_id':eid,'iteration':iteration,'arguments':value.get('arguments',{})},
                 output=value.get('result'),status=value.get('status','completed'),error=json.dumps(value.get('error'),ensure_ascii=False) if value.get('error') else None,
                 attempts=[value]))
     def actions(self,eid):
@@ -113,19 +117,32 @@ class SQLInvestigationStore:
                     'origin':'restored'})
             return out
     def append_log(self,eid,iteration,value):
+        if self.model_service_traced:return
         with self.sessions.begin() as s:
             prior=list(s.scalars(select(ModelInference)))
             if any(x.attempts and x.attempts[0].get('investigation_id')==eid and x.attempts[0].get('iteration')==iteration for x in prior):return
             effective=value.get('effective_model')
             if isinstance(effective,dict):effective=effective.get('name') or effective.get('model')
-            s.add(ModelInference(id=str(uuid.uuid4()),requested_model=value.get('model','unknown'),effective_model=effective,
+            s.add(ModelInference(id=str(uuid.uuid4()),conversation_id=self.conversation_id,turn_id=self.turn_id,
+                requested_model=value.get('model','unknown'),effective_model=effective,
                 tokens_input=value.get('input_tokens'),tokens_output=value.get('output_tokens'),latency_ms=value.get('latency_ms'),
                 status='failed' if value.get('error') else 'complete',error=json.dumps(value.get('error'),ensure_ascii=False) if value.get('error') else None,
                 attempts=[{'investigation_id':eid,'iteration':iteration,'prompt_version':'agent-002-action-v1','record':value}]))
     def logs(self,eid):
         with self.sessions() as s:
             rows=s.scalars(select(ModelInference).order_by(ModelInference.created_at))
-            return [x.attempts[0]['record'] for x in rows if x.attempts and x.attempts[0].get('investigation_id')==eid]
+            found=[x.attempts[0]['record'] for x in rows if x.attempts and x.attempts[0].get('investigation_id')==eid]
+            if self.model_service_traced and self.conversation_id:
+                for row in s.scalars(select(ModelInference).where(ModelInference.conversation_id==self.conversation_id).order_by(ModelInference.created_at)):
+                    trace=(row.attempts or [{}])[0].get('trace_context') or {}
+                    if trace.get('agent')=='agent002' and trace.get('investigation_id')==eid:
+                        found.append({'model':row.requested_model,'effective_model':row.effective_model,
+                            'input_tokens':row.tokens_input,'output_tokens':row.tokens_output,'latency_ms':row.latency_ms,
+                            'error':row.error,'preflight':row.attempts[0].get('preflight'),
+                            'iteration':trace.get('iteration'),
+                            'request':{'system_prompt':(row.attempts[0].get('effective_prompt') or [{}])[0].get('content'),
+                                'user_prompt':(row.attempts[0].get('effective_prompt') or [{},{}])[-1].get('content')}})
+            return found
     def path(self,eid):return None
     @staticmethod
     def _read(path,default=None):return default
@@ -187,35 +204,80 @@ class OperationalEvaluationTools(EvaluationTools):
 
 
 def investigation_fingerprint(knowledge,grant_id):
-    """Huella local de capturas y representaciones relevantes para una convocatoria."""
-    status=knowledge.preparation(grant_id)
-    refs=knowledge.references(grant_id)
-    references={(r.get('sha256'),r.get('url'),r.get('role')) for r in refs}
-    payload={'references':sorted(references,key=lambda value:json.dumps(value,sort_keys=True)),
-        'processing':knowledge.pipeline._active_processing_hash(),'chunking':knowledge.pipeline._active_chunking_version()}
-    return __import__('hashlib').sha256(json.dumps(payload,sort_keys=True,default=str).encode()).hexdigest()
+    """Fingerprint semántico y local; no depende de índices ni marcas temporales."""
+    from hashlib import sha256
+    from ..persistence.models import Chunk, ChunkOccurrence
+    volatile={'capturedat','createdat','updatedat','fetchedat','downloadedat','retrievedat','lastcheckedat',
+        'fecharecepcion','datecreated','datechanged','lastupdate','lastupdated','lastmodified','modificationdate'}
+    def stable(value):
+        if isinstance(value,dict):
+            return {k:stable(v) for k,v in sorted(value.items()) if ''.join(c.lower() for c in k if c.isalnum()) not in volatile}
+        if isinstance(value,list):return [stable(x) for x in value]
+        return value
+    with knowledge.sessions() as s:
+        row=s.get(Grant,grant_id)
+        if row is None:raise KeyError(f'No existe la convocatoria {grant_id}.')
+        capture=knowledge._current_capture(s,grant_id) if hasattr(knowledge,'_current_capture') else s.scalar(
+            select(GrantCapture).where(GrantCapture.grant_id==grant_id).order_by(GrantCapture.version.desc()).limit(1))
+        refs=[]
+        if capture:
+            for ref in s.scalars(select(DocumentReference).where(DocumentReference.grant_id==grant_id,DocumentReference.capture_id==capture.id)):
+                obj=s.get(DocumentObject,ref.object_id) if ref.object_id else None
+                refs.append({'sha256':obj.sha256 if obj else None,'url':ref.url,'label':ref.label,'role':ref.role,
+                    'metadata':stable(ref.metadata_json or {}),'resolved':bool(obj)})
+        object_hashes={x['sha256'] for x in refs if x['sha256']}
+        representations=[]
+        if object_hashes:
+            for rep in s.scalars(select(DocumentRepresentation).join(IndexedDocument,IndexedDocument.representation_id==DocumentRepresentation.id)
+                    .join(Chunk,Chunk.indexed_document_id==IndexedDocument.id)
+                    .join(ChunkOccurrence,ChunkOccurrence.chunk_id==Chunk.id)
+                    .where(ChunkOccurrence.capture_id==capture.id)):
+                obj=s.get(DocumentObject,rep.object_id)
+                if obj and obj.sha256 in object_hashes and rep.processor==knowledge.pipeline.config.processing.processor \
+                        and rep.version==str(knowledge.pipeline.config.processing.version) \
+                        and rep.config_hash==knowledge.pipeline._active_processing_hash() \
+                        and rep.kind in {'markdown','docling_json'}:
+                    representations.append({'object_sha256':obj.sha256,'processor':rep.processor,'version':rep.version,
+                        'config_hash':rep.config_hash,'kind':rep.kind,'content_sha256':rep.content_sha256})
+        official={k:getattr(row,k) for k in ('source_id','official_id','title','description','program','awarding_body',
+            'opening_at','closing_at','indefinite_deadline','deadline_original','official_status','budget_amount','currency','official_url')}
+        snapshot={'grant':official,'capture_payload':stable(capture.raw_payload) if capture else {},
+            'capture_coverage':{'document':capture.document_coverage,'regulatory':capture.regulatory_coverage} if capture else None,
+            'references':sorted(refs,key=lambda x:json.dumps(x,sort_keys=True,default=str)),
+            'representations':sorted(representations,key=lambda x:json.dumps(x,sort_keys=True)),
+            'processing':knowledge.pipeline._active_processing_hash(),'chunking':knowledge.pipeline._active_chunking_version()}
+    return sha256(json.dumps(snapshot,sort_keys=True,separators=(',',':'),ensure_ascii=False,default=str).encode()).hexdigest()
+
+
+def investigation_configuration_fingerprint(knowledge,*,model,scope,provider=None):
+    from hashlib import sha256
+    identity=getattr(provider,'model_identity',None) or {'model':model}
+    config_data=knowledge.pipeline.config.model_dump(mode='json')
+    payload={'application':config_data,'model':model,'effective_model_identity':identity,'scope':scope,
+        'prompt':'agent-002-action-v1','contract':'agent-002-action-v1'}
+    return sha256(json.dumps(payload,sort_keys=True,separators=(',',':'),default=str).encode()).hexdigest(),identity
 
 
 def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_iterations=12,evaluation_id=None,
-                scope='focused',on_event=None,context_window=8192,max_tokens=1200):
+                scope='focused',on_event=None,context_window=8192,max_tokens=1200,conversation_id=None,turn_id=None):
     """Ejecuta el controlador AGENT-002 sobre documentos operativos."""
     if scope not in {'focused','eligibility'}:raise ValueError('scope debe ser focused o eligibility.')
     grant=knowledge.get_grant(source,identifier);grant_id=grant['id'];preparation=knowledge.preparation(grant_id)
     fingerprint=investigation_fingerprint(knowledge,grant_id)
     context={'source':source,'identifier':str(identifier),'title':grant.get('title')}
     from hashlib import sha256
-    config_data=knowledge.pipeline.config.model_dump(mode='json')
-    config_fingerprint=sha256(json.dumps({'application':config_data,'model':model or knowledge.pipeline.config.models.investigation,
-        'scope':scope,'contract':'agent-002-action-v1'},sort_keys=True,separators=(',',':'),default=str).encode()).hexdigest()
+    effective_model=model or knowledge.pipeline.config.models.investigation
+    config_fingerprint,model_identity=investigation_configuration_fingerprint(knowledge,model=effective_model,scope=scope,provider=provider)
     manifest={'schema_version':'agent-002-operational-v1','evaluator_version':'agent-002-v1','evaluation_id':evaluation_id or str(uuid.uuid4()),
         'call':context,'objective':objective.strip(),'scope':scope,'model':model or knowledge.pipeline.config.models.investigation,
         'call_context':context,'status':'initializing','max_iterations':max_iterations,'iterations':0,
         'document_identity':{'fingerprint':fingerprint},'created_at':_now(),'updated_at':_now(),
-        'configuration_fingerprint':config_fingerprint}
+        'configuration_fingerprint':config_fingerprint,'model_identity':model_identity,'contract_version':'agent-002-action-v1'}
     memory={'evaluation_id':manifest['evaluation_id'],'call_id':str(identifier),'objective':objective.strip(),'findings':[],
         'pending_questions':[],'contradictions':[],'coverage_limitations':preparation.get('limitations',[]),
         'coverage_status':'unknown','updated_at':_now()}
-    store=SQLInvestigationStore(knowledge.sessions,knowledge)
+    traced=bool(getattr(provider,'model_service_traced',False))
+    store=SQLInvestigationStore(knowledge.sessions,knowledge,conversation_id=conversation_id,turn_id=turn_id,model_service_traced=traced)
     if evaluation_id is None:
         with knowledge.sessions() as s:
             prior=s.scalar(select(Investigation).where(Investigation.grant_id==grant_id,
@@ -230,6 +292,8 @@ def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_
         else:store.create(manifest['evaluation_id'],manifest,memory)
     else:
         existing=store.manifest(evaluation_id)
+        if (existing.get('call') or {}).get('source')!=source or str((existing.get('call') or {}).get('identifier'))!=str(identifier):
+            raise ValueError('La investigación pertenece a otra convocatoria.')
         if existing.get('objective')!=objective.strip() or existing.get('scope')!=scope:raise ValueError('Identidad de investigación incompatible.')
         if existing.get('document_identity',{}).get('fingerprint')!=fingerprint:raise ValueError('Cambió la identidad documental; cree una investigación nueva.')
         if existing.get('configuration_fingerprint')!=config_fingerprint or existing.get('model')!=(model or knowledge.pipeline.config.models.investigation):

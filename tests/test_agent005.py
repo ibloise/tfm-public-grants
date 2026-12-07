@@ -243,38 +243,49 @@ def test_orchestrator_is_restored_after_tool_and_progress_events_are_emitted(tmp
 
 
 def test_streamlit_app_starts_without_initializing_models(tmp_path,monkeypatch):
-    path=Path(__file__).parents[1]/'scripts'/'review_experiments.py'
-    monkeypatch.setenv('AGENT001_OUTPUT',str(tmp_path/'agent001'))
-    monkeypatch.setenv('AGENT002_OUTPUT',str(tmp_path/'agent002'))
-    monkeypatch.setenv('AGENT003_OUTPUT',str(tmp_path/'agent003'))
+    import yaml
+    config={'version':1,'database':str(tmp_path/'data/public_grants.sqlite3'),'storage':str(tmp_path/'data/storage'),
+        'embedding':{'model':'synthetic','dimensions':8,'device':'cuda'},
+        'models':{x:'synthetic' for x in ('classification','orchestration','investigation','verification','compliance')},
+        'processing':{'processor':'synthetic','version':'1','options':{}}}
+    manifest={'version':1,'sources':{x:{'enabled':True,'selection':{'mode':'explicit','identifiers':[]}} for x in ('bdns','sedia')}}
+    cfg=tmp_path/'application.yaml';corpus=tmp_path/'corpus.yaml';cfg.write_text(yaml.safe_dump(config));corpus.write_text(yaml.safe_dump(manifest))
+    monkeypatch.setenv('PUBLIC_GRANTS_CONFIG_PATH',str(cfg));monkeypatch.setenv('PUBLIC_GRANTS_MANIFEST_PATH',str(corpus))
     import public_grants.agent004.service as service
     monkeypatch.setattr(service,'_provider',lambda *args,**kwargs:(_ for _ in ()).throw(AssertionError('No debe inicializar modelos al abrir.')))
-    AppTest=pytest.importorskip('streamlit.testing.v1').AppTest
-    app=AppTest.from_file(str(path)).run()
-    assert not app.exception
-    assert 'Asistente' in app.sidebar.radio[0].options
-
-
-def test_streamlit_renders_recommendations_and_structured_references(tmp_path,monkeypatch):
-    output=tmp_path/'reports'/'agent-004';store=ConversationStore(output);conversation=store.create()
-    ref=store.save_result(conversation['conversation_id'],'investigation',{'evaluation_id':'EV-1',
-        'findings':[{'id':'F1','evidence_ids':['E1']}]},'Requisitos investigados')
-    data=store.load(conversation['conversation_id']);data['recommended_calls']=[{'source':'sedia',
-        'call_id':'CALL-1','title':'Programa piloto','programme':'EU','summary':'Resumen de la convocatoria',
-        'topics':['IA'],'status':'open','closing_date':'2030-01-01','url':'https://example.test'}]
-    data['messages']=[{'role':'assistant','content':'La convocatoria contiene requisitos.',
-        'references':[{'result_id':ref['result_id'],'kind':'investigation','source':'sedia',
-            'call_id':'CALL-1','evaluation_id':'EV-1','evidence_ids':['E1']}]}]
-    store.save(conversation['conversation_id'],data)
-    monkeypatch.setenv('AGENT001_OUTPUT',str(tmp_path/'reports'/'agent-001'))
-    monkeypatch.setenv('AGENT002_OUTPUT',str(tmp_path/'reports'/'agent-002'))
-    monkeypatch.setenv('AGENT003_OUTPUT',str(tmp_path/'reports'/'agent-003'))
-    import public_grants.agent004.service as service
-    monkeypatch.setattr(service,'_provider',lambda *args,**kwargs:(_ for _ in ()).throw(AssertionError('No debe inicializar modelos.')))
+    from public_grants.streamlit_app import _service
+    _service.clear()
     AppTest=pytest.importorskip('streamlit.testing.v1').AppTest
     app=AppTest.from_file(str(Path(__file__).parents[1]/'scripts'/'review_experiments.py')).run()
     assert not app.exception
-    assert any('históricos proceden del top de búsqueda automático' in str(item.value) for item in app.info)
+    assert app.title[0].value=='Public Grants' and 'Asistente' in app.sidebar.radio[0].options
+    assert (tmp_path/'data/public_grants.sqlite3').exists()
+    _service.clear()
+
+
+def test_streamlit_renders_recommendations_and_structured_references(tmp_path,monkeypatch):
+    import yaml
+    # Los datos legacy existen deliberadamente, pero la interfaz nueva no los importa.
+    legacy=tmp_path/'reports'/'agent-004';legacy.mkdir(parents=True)
+    (legacy/'conversation.json').write_text(json.dumps({'recommended_calls':[{'title':'Programa piloto'}]}),encoding='utf-8')
+    config={'version':1,'database':str(tmp_path/'data/public_grants.sqlite3'),'storage':str(tmp_path/'data/storage'),
+        'embedding':{'model':'synthetic','dimensions':8,'device':'cuda'},
+        'models':{x:'synthetic' for x in ('classification','orchestration','investigation','verification','compliance')},
+        'processing':{'processor':'synthetic','version':'1','options':{}}}
+    manifest={'version':1,'sources':{x:{'enabled':True,'selection':{'mode':'explicit','identifiers':[]}} for x in ('bdns','sedia')}}
+    cfg=tmp_path/'application.yaml';corpus=tmp_path/'corpus.yaml';cfg.write_text(yaml.safe_dump(config));corpus.write_text(yaml.safe_dump(manifest))
+    monkeypatch.setenv('PUBLIC_GRANTS_CONFIG_PATH',str(cfg));monkeypatch.setenv('PUBLIC_GRANTS_MANIFEST_PATH',str(corpus))
+    import public_grants.agent004.service as service
+    monkeypatch.setattr(service,'_provider',lambda *args,**kwargs:(_ for _ in ()).throw(AssertionError('No debe inicializar modelos.')))
+    from public_grants.streamlit_app import _service
+    _service.clear()
+    AppTest=pytest.importorskip('streamlit.testing.v1').AppTest
+    app=AppTest.from_file(str(Path(__file__).parents[1]/'scripts'/'review_experiments.py')).run()
+    assert not app.exception
+    assert app.title[0].value=='Public Grants'
+    assert all('Comparación' not in option and 'Experimentos' not in option for option in app.sidebar.radio[0].options)
+    assert len(list((tmp_path/'data').rglob('*.sqlite3')))==1
+    _service.clear()
 
 
 def test_scenario_listing_does_not_initialize_models():

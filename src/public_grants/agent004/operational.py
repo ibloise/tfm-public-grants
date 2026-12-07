@@ -53,17 +53,20 @@ class SQLConversationStore:
             row=s.get(Conversation,conversation_id)
             if row is None:raise FileNotFoundError(conversation_id)
             row.state=data;row.updated_at=datetime.now(timezone.utc)
-            self._sync_messages(s,conversation_id,data);self._sync_turns(s,conversation_id,data)
+            self._sync_turns(s,conversation_id,data);self._sync_messages(s,conversation_id,data)
             self._sync_profile(s,conversation_id,data);self._sync_grants(s,conversation_id,data)
     def _sync_messages(self,s,cid,data):
         for item in data.get('messages',[]):
             if s.get(Message,item['message_id']) is None:
-                s.add(Message(id=item['message_id'],conversation_id=cid,role=item['role'],content=item['content']))
+                s.add(Message(id=item['message_id'],conversation_id=cid,turn_id=item.get('turn_id'),role=item['role'],content=item['content']))
     def _sync_turns(self,s,cid,data):
         for seq,item in enumerate(data.get('turns',[]),1):
             row=s.get(Turn,item['turn_id'])
-            if row is None:s.add(Turn(id=item['turn_id'],conversation_id=cid,sequence=seq,status=item.get('status','pending')))
+            if row is None:s.add(Turn(id=item['turn_id'],conversation_id=cid,sequence=seq,status=item.get('status','pending'),
+                attempt=item.get('attempt',1),retry_of_turn_id=item.get('retry_of_turn_id'),logical_turn_id=item.get('logical_turn_id') or item['turn_id']))
             else:row.status=item.get('status','pending');row.finished_at=datetime.now(timezone.utc) if row.status not in {'running','pending'} else None
+            if row is not None:
+                row.attempt=item.get('attempt',1);row.retry_of_turn_id=item.get('retry_of_turn_id');row.logical_turn_id=item.get('logical_turn_id') or item['turn_id']
     def _sync_profile(self,s,cid,data):
         profile=data.get('profile') or {'version':0,'facts':{}};version=profile.get('version',0)
         row=s.scalar(select(ApplicantProfile).where(ApplicantProfile.conversation_id==cid,ApplicantProfile.version==version))
@@ -83,8 +86,9 @@ class SQLConversationStore:
             for item in data.get(key,[]):
                 grant=s.scalar(select(Grant).where(Grant.source_id==item.get('source'),Grant.official_id==str(item.get('call_id',item.get('identifier')))))
                 if grant and (grant.id,state) not in current:s.add(ConversationGrant(id=str(uuid.uuid4()),conversation_id=cid,grant_id=grant.id,state=state))
-    def append_message(self,cid,role,content):
-        item={'message_id':str(uuid.uuid4()),'role':role,'content':content,'at':_now()}
+    def append_message(self,cid,role,content,*,turn_id=None):
+        item={'message_id':str(uuid.uuid4()),'role':role,'content':content,'at':_now(),
+            'turn_id':turn_id or getattr(self,'active_turn_id',None)}
         data=self.load(cid);data.setdefault('messages',[]).append(item);self.save(cid,data);return item
     def save_result(self,cid,kind,artifact,summary,*,profile_version=None,profile_fingerprint=None,turn_id=None):
         ref={'result_id':'R'+uuid.uuid4().hex[:12],'kind':kind,'summary':summary,'artifact_file':'db://conversation-results',
@@ -135,7 +139,7 @@ class SQLConversationStore:
             if ref in registry.get(kind,{}):return {'kind':kind[:-1],**registry[kind][ref]}
         raise KeyError(ref)
     def append_event(self,cid,event):
-        with self.sessions.begin() as s:s.add(ToolExecution(id=str(uuid.uuid4()),conversation_id=cid,name='event:'+event.get('event','unknown'),
+        with self.sessions.begin() as s:s.add(ToolExecution(id=str(uuid.uuid4()),conversation_id=cid,turn_id=getattr(self,'active_turn_id',None),name='event:'+event.get('event','unknown'),
             input=event.get('details',{}),output=event,status=event.get('status','completed')))
     def append_log(self,cid,turn_id,iteration,value):
         action=value.get('action')
@@ -172,11 +176,17 @@ class OperationalConversationTools(ConversationTools):
         mapped={}
         if filters.get('source'):mapped['source']=filters['source']
         if filters.get('identifier') is not None:mapped['identifier']=filters['identifier']
+        for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical','reference_date'):
+            if key in filters:mapped[key]=filters[key]
+        for source_key,target in (('application_period_start','overlaps_from'),('application_period_end','overlaps_to')):
+            if source_key in filters:mapped[target]=filters[source_key]
         temporal=filters.get('temporal')
-        if temporal=='active':mapped.update(temporal_states={'open','upcoming','unknown'},reference_date=filters.get('reference_date'))
-        else:
-            for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical','reference_date'):
-                if key in filters:mapped[key]=filters[key]
+        explicit=any(key in filters for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to',
+            'overlaps_from','overlaps_to','application_period_start','application_period_end','include_historical'))
+        if temporal=='any':mapped['include_historical']=True
+        elif temporal in {'active','open'} and not explicit:mapped['temporal_states']={'open','upcoming','unknown'}
+        elif temporal in {'closed','upcoming','unknown'}:mapped['temporal_states']={temporal}
+        elif not explicit:mapped['temporal_states']={'open','upcoming','unknown'}
         found=self.knowledge.search_grants(query,limit=limit,**mapped);out=[]
         for row in found:
             g=row['grant'];characterization=self.knowledge.get_grant(g.source_id,g.official_id).get('characterization')
@@ -184,20 +194,25 @@ class OperationalConversationTools(ConversationTools):
             out.append({'source':g.source_id,'identifier':g.official_id,'title':g.title,'description':g.description,
                 'programme':g.program,'status':g.official_status,'opening_date':g.opening_at,'closing_date':g.closing_at,
                 'budget':g.budget_amount,'url':g.official_url,'score':row['score'],'position':row['position'],
+                'representation_id':row.get('representation_id'),
                 'temporal_state':row['temporal_state'],'characterization':tags,'summary':tags.get('summary'),
                 'topics':tags.get('topics',[]),'sectors':tags.get('sectors',[]),'activities':tags.get('activities',[]),
                 'target_entities':tags.get('target_entities',[]),'geographic_scope':tags.get('geographic_scope',[]),
                 'participation_mode':tags.get('participation_mode'),'funding_type':tags.get('funding_type')})
         return out
     def search_calls(self,query,filters=None,top_k=10,index_profile=None):
-        filters=dict(filters or {});filters.setdefault('temporal','active');filters.setdefault('reference_date',datetime.now(timezone.utc).date().isoformat())
+        filters=dict(filters or {});filters.setdefault('reference_date',datetime.now(timezone.utc).date().isoformat())
+        explicit=any(key in filters for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to',
+            'overlaps_from','overlaps_to','application_period_start','application_period_end','include_historical'))
+        if not explicit and 'temporal' not in filters:filters['temporal']='active'
         rows=self._search(query,filters,top_k,'operational')
-        artifact={'kind':'search','query':query,'requested_filters':filters,'index_profile':'operational','candidates':rows,'recommended_call_ids':[]}
+        artifact={'kind':'search','query':query,'requested_filters':dict(filters),'effective_filters':self._effective_filters(filters),
+            'index_profile':'operational','candidates':rows,'recommended_call_ids':[]}
         ref=self.store.save_result(self.conversation_id,'search',artifact,f'{len(rows)} convocatorias recuperadas.',turn_id=self.turn_id)
         compact=[]
         for idx,row in enumerate(rows,1):
             call_ref=self.store.call_reference(self.conversation_id,row['source'],row['identifier']);self.store.link_call_reference_result(self.conversation_id,call_ref,ref['result_id'])
-            compact.append({'source':row['source'],'call_id':row['identifier'],'title':row['title'],'summary':(row['description'] or '')[:500],
+            compact.append({'source':row['source'],'call_id':row['identifier'],'title':row['title'],'summary':(row.get('summary') or row['description'] or '')[:500],
                 'full_result_available':True,'closing_date':_jsonable(row['closing_date']),'status':row['status'],'url':row['url'],
                 'position':idx,'score':row['score'],'temporal_state':row['temporal_state'],'call_ref':call_ref})
         data=self.store.load(self.conversation_id)
@@ -205,6 +220,17 @@ class OperationalConversationTools(ConversationTools):
             if not any(x.get('call_ref')==row['call_ref'] for x in data['recovered_calls']):data['recovered_calls'].append(row)
         self.store.save(self.conversation_id,data)
         return {'kind':'search','result_id':ref['result_id'],'candidate_count':len(compact),'candidates':compact,'recommendations':[],'recommendation_count':0}
+    @staticmethod
+    def _effective_filters(filters):
+        mapped={k:v for k,v in filters.items() if k!='temporal'}
+        if 'application_period_start' in mapped:mapped['overlaps_from']=mapped.pop('application_period_start')
+        if 'application_period_end' in mapped:mapped['overlaps_to']=mapped.pop('application_period_end')
+        if filters.get('temporal')=='any':mapped['include_historical']=True
+        elif filters.get('temporal') in {'active','open'}:mapped['temporal_states']=['open','upcoming','unknown']
+        elif filters.get('temporal') in {'closed','upcoming','unknown'}:mapped['temporal_states']=[filters['temporal']]
+        elif not any(k in mapped for k in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical')):
+            mapped['temporal_states']=['open','upcoming','unknown']
+        return mapped
     def get_call(self,source,call_id):
         grant=_jsonable(self.knowledge.get_grant(source,call_id));grant.update(source=source,identifier=str(call_id))
         artifact={'kind':'call','official':grant,
@@ -214,8 +240,12 @@ class OperationalConversationTools(ConversationTools):
         call_ref=self.store.call_reference(self.conversation_id,source,str(call_id));self.store.link_call_reference_result(self.conversation_id,call_ref,ref['result_id'])
         return {'kind':'call','result_id':ref['result_id'],'call_ref':call_ref,'official':grant,'preparation':artifact['preparation']}
     def investigate_call(self,source,call_id,objective):
+        limits=self.knowledge.pipeline.config.inference.per_role.get('investigation',{})
         result=investigate(knowledge=self.knowledge,source=source,identifier=call_id,objective=objective,
-            provider=self.investigator_provider,model=self.evaluator_model,scope='focused',on_event=lambda x:self._emit(x['event'],x['status'],x.get('details')))
+            provider=self.investigator_provider,model=self.evaluator_model,scope='focused',on_event=lambda x:self._emit(x['event'],x['status'],x.get('details')),
+            context_window=limits.get('context_tokens',self.knowledge.pipeline.config.inference.context_tokens),
+            max_tokens=limits.get('max_output_tokens',self.knowledge.pipeline.config.inference.max_output_tokens),
+            conversation_id=self.conversation_id,turn_id=self.turn_id)
         ref=self.store.save_result(self.conversation_id,'investigation',result,f"Investigación {result['status']}.",turn_id=self.turn_id)
         return {'kind':'investigation','result_id':ref['result_id'],'evaluation_id':result['evaluation_id'],
             'status':result['status'],'conclusion':result['conclusion'],'findings':result['findings'],
@@ -225,16 +255,27 @@ class OperationalConversationTools(ConversationTools):
         if not any(x.get('source')==source and str(x.get('call_id'))==str(call_id) for x in state.get('selected_calls',[])):
             raise ValueError('Selecciona explícitamente la convocatoria antes de evaluar elegibilidad.')
         objective='Investigar requisitos de elegibilidad';fingerprint=None
-        from ..agent002.operational import investigation_fingerprint
+        from ..agent002.operational import investigation_fingerprint,investigation_configuration_fingerprint
         gid=self.knowledge.get_grant(source,call_id)['id'];fingerprint=investigation_fingerprint(self.knowledge,gid)
+        inventory_model=getattr(self.investigator_provider,'model',None) or self.knowledge.pipeline.config.models.investigation
+        inventory_config,inventory_identity=investigation_configuration_fingerprint(self.knowledge,model=inventory_model,
+            scope='eligibility',provider=self.investigator_provider)
         with self.knowledge.sessions() as s:
             rows=list(s.scalars(select(Investigation).where(Investigation.grant_id==gid,
-                Investigation.document_fingerprint==fingerprint,Investigation.objective==objective)))
-        inventory=next((x for x in rows if (x.scope or {}).get('manifest',{}).get('scope')=='eligibility' and x.status=='completed'),None)
+                Investigation.document_fingerprint==fingerprint,Investigation.objective==objective,
+                Investigation.configuration_fingerprint==inventory_config)))
+        inventory=next((x for x in rows if (x.scope or {}).get('manifest',{}).get('scope')=='eligibility'
+            and (x.scope or {}).get('manifest',{}).get('model_identity')==inventory_identity
+            and (x.scope or {}).get('manifest',{}).get('contract_version')=='agent-002-action-v1'
+            and x.status=='completed' and (x.memory or {}).get('coverage_status')=='sufficient'),None)
         if inventory is None:
+            limits=self.knowledge.pipeline.config.inference.per_role.get('investigation',{})
             inventory_result=investigate(knowledge=self.knowledge,source=source,identifier=call_id,
                 objective=objective,provider=self.investigator_provider,model=self.evaluator_model,
-                scope='eligibility',on_event=lambda x:self._emit(x['event'],x['status'],x.get('details')))
+                scope='eligibility',on_event=lambda x:self._emit(x['event'],x['status'],x.get('details')),
+                context_window=limits.get('context_tokens',self.knowledge.pipeline.config.inference.context_tokens),
+                max_tokens=limits.get('max_output_tokens',self.knowledge.pipeline.config.inference.max_output_tokens),
+                conversation_id=self.conversation_id,turn_id=self.turn_id)
             if inventory_result.get('status')!='completed':
                 return {'status':'unknown','inventory_status':inventory_result.get('status'),
                     'coverage_limitations':inventory_result.get('coverage_limitations',[]),
@@ -242,31 +283,67 @@ class OperationalConversationTools(ConversationTools):
             with self.knowledge.sessions() as s:inventory=s.get(Investigation,inventory_result['evaluation_id'])
             if inventory is None:raise RuntimeError('No se pudo persistir el inventario documental.')
         result=OperationalEligibilityService(self.knowledge,verifier_provider=self.verifier_provider,
-            compliance_provider=self.compliance_provider).assess(inventory.id,profile,conversation_id=self.conversation_id)
+            compliance_provider=self.compliance_provider).assess(inventory.id,profile,conversation_id=self.conversation_id,
+                turn_id=self.turn_id)
         ref=self.store.save_result(self.conversation_id,'assessment',result,f"Evaluación {result['status']}.",
             profile_version=profile.get('version'),turn_id=self.turn_id)
         return {'kind':'assessment','result_id':ref['result_id'],'status':result['status'],'conclusion':result['conclusion']}
 
 
-def run_turn(*,knowledge,conversation_id,message,provider=None,model=None,investigator_provider=None,verifier_provider=None,
-             compliance_provider=None,model_service=None,max_iterations=10,context_window=8192,max_tokens=600,on_event=None):
+def run_turn(*,knowledge,conversation_id,message=None,provider=None,model=None,investigator_provider=None,verifier_provider=None,
+             compliance_provider=None,model_service=None,max_iterations=10,context_window=None,max_tokens=None,
+             retry_turn_id=None,on_event=None):
+    """Inicia un turno o reintenta un intento incompleto conservando su mensaje."""
     store=SQLConversationStore(knowledge.sessions,model_service_traced=model_service is not None)
-    data=store.create(conversation_id) if conversation_id is None else store.load(conversation_id)
-    if conversation_id is None:conversation_id=data['conversation_id']
-    user=store.append_message(conversation_id,'user',message)
-    turn_id=str(uuid.uuid4())
-    if model_service is not None:
-        provider,selected=model_service.role_provider('orchestration',conversation_id=conversation_id,turn_id=turn_id);model=selected['model']
-        investigator_provider,_=model_service.role_provider('investigation',conversation_id=conversation_id,turn_id=turn_id)
-        verifier_provider,_=model_service.role_provider('verification',conversation_id=conversation_id,turn_id=turn_id)
-        compliance_provider,_=model_service.role_provider('compliance',conversation_id=conversation_id,turn_id=turn_id)
-    if any(value is None for value in (provider,model,investigator_provider,verifier_provider,compliance_provider)):
-        raise ValueError('Proporcione los proveedores requeridos o model_service centralizado.')
-    data=store.load(conversation_id);data['turns'].append({'turn_id':turn_id,'user_message_id':user['message_id'],'status':'pending'});store.save(conversation_id,data)
-    tools=OperationalConversationTools(knowledge=knowledge,store=store,conversation_id=conversation_id,
-        orchestrator_provider=provider,investigator_provider=investigator_provider,
-        verifier_provider=verifier_provider,compliance_provider=compliance_provider,on_event=on_event)
-    controller=ChatController(store=store,conversation_id=conversation_id,provider=provider,model=model,
-        model_identity=getattr(provider,'model_identity',{'model':model}),tools=tools,context_window=context_window,
-        max_tokens=max_tokens,max_iterations=max_iterations,turn_id=turn_id)
-    return controller.run(message,user['message_id'])
+    if conversation_id is None:
+        if retry_turn_id:raise ValueError('retry_turn_id requiere conversation_id.')
+        state=store.create();conversation_id=state['conversation_id']
+    with store.lock(conversation_id):
+        data=store.load(conversation_id)
+        turn_id=str(uuid.uuid4());store.active_turn_id=turn_id
+        if model_service is not None:
+            provider,selected=model_service.role_provider('orchestration',conversation_id=conversation_id,turn_id=turn_id);model=selected['model']
+            investigator_provider,_=model_service.role_provider('investigation',conversation_id=conversation_id,turn_id=turn_id)
+            verifier_provider,_=model_service.role_provider('verification',conversation_id=conversation_id,turn_id=turn_id)
+            compliance_provider,_=model_service.role_provider('compliance',conversation_id=conversation_id,turn_id=turn_id)
+        if any(value is None for value in (provider,model,investigator_provider,verifier_provider,compliance_provider)):
+            raise ValueError('Proporcione los proveedores requeridos o model_service centralizado.')
+        if retry_turn_id:
+            prior=next((x for x in data.get('turns',[]) if x.get('turn_id')==retry_turn_id),None)
+            if prior is None:raise KeyError(f'No existe el turno {retry_turn_id}.')
+            if prior.get('status') not in {'failed','interrupted','partial','running'}:
+                raise ValueError(f'El turno {retry_turn_id} no está en un estado reintentable: {prior.get("status")}.' )
+            prior_root=prior.get('logical_turn_id') or prior.get('retry_of_turn_id') or prior['turn_id']
+            if any((x.get('logical_turn_id') or x.get('retry_of_turn_id') or x['turn_id'])==prior_root and x.get('status')=='completed'
+                    for x in data.get('turns',[])):
+                raise ValueError('Este turno ya tiene un intento completado y no debe duplicarse.')
+            message_id=prior['user_message_id']
+            original=next((x for x in data.get('messages',[]) if x.get('message_id')==message_id and x.get('role')=='user'),None)
+            if original is None:raise RuntimeError('No se encuentra el mensaje original del turno.')
+            if message is not None and message!=original.get('content'):raise ValueError('El reintento debe usar el mensaje original.')
+            message=original['content'];root=prior_root
+            attempts=[x.get('attempt',1) for x in data.get('turns',[]) if x.get('logical_turn_id')==root]
+            data['turns'].append({'turn_id':turn_id,'user_message_id':message_id,'status':'pending','attempt':max(attempts,default=1)+1,
+                'retry_of_turn_id':retry_turn_id,'logical_turn_id':root,'reused_operations':[]})
+        else:
+            if not isinstance(message,str) or not message.strip():raise ValueError('message no puede estar vacío.')
+            message_id=None
+            data['turns'].append({'turn_id':turn_id,'user_message_id':'pending','status':'pending','attempt':1,
+                'retry_of_turn_id':None,'logical_turn_id':turn_id,'reused_operations':[]})
+            store.save(conversation_id,data)
+            user=store.append_message(conversation_id,'user',message,turn_id=turn_id);message_id=user['message_id']
+            data=store.load(conversation_id);data['turns'][-1]['user_message_id']=message_id;store.save(conversation_id,data)
+        store.save(conversation_id,data)
+        app=knowledge.pipeline.config;role_limits=app.inference.per_role.get('orchestration',{})
+        effective_context=context_window or role_limits.get('context_tokens',app.inference.context_tokens)
+        effective_output=max_tokens or role_limits.get('max_output_tokens',app.inference.max_output_tokens)
+        if effective_output>=effective_context:raise ValueError('La reserva de salida debe ser inferior al contexto operativo.')
+        data=store.load(conversation_id);data['turns'][-1]['inference_limits']={'context_tokens':effective_context,
+            'max_output_tokens':effective_output,'source':'explicit_override' if context_window or max_tokens else 'application.yaml'};store.save(conversation_id,data)
+        tools=OperationalConversationTools(knowledge=knowledge,store=store,conversation_id=conversation_id,
+            orchestrator_provider=provider,investigator_provider=investigator_provider,
+            verifier_provider=verifier_provider,compliance_provider=compliance_provider,on_event=on_event)
+        controller=ChatController(store=store,conversation_id=conversation_id,provider=provider,model=model,
+            model_identity=getattr(provider,'model_identity',{'model':model}),tools=tools,context_window=effective_context,
+            max_tokens=effective_output,max_iterations=max_iterations,turn_id=turn_id)
+        return controller.run(message,message_id)

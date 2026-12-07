@@ -78,7 +78,10 @@ class EvaluationController:
                 print(f'[{iteration}/{max_iterations}] contexto · límite; evaluación parcial')
                 return self.store.result(self.evaluation_id)
             started=time.perf_counter()
-            try:result=self.provider.generate(request)
+            try:
+                if hasattr(self.provider,'set_trace_context'):
+                    self.provider.set_trace_context(agent='agent002',investigation_id=self.evaluation_id,iteration=iteration)
+                result=self.provider.generate(request)
             except Exception as exc:
                 self._record_inference_error(iteration,request,preflight,started,exc)
                 return self.store.result(self.evaluation_id)

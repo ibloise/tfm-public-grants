@@ -243,29 +243,23 @@ def test_export_contains_human_readable_review_files_without_model_logs(tmp_path
 
 
 def test_streamlit_document_evaluation_screen_renders_findings_and_evidence(tmp_path,monkeypatch):
-    pytest.importorskip('streamlit.testing.v1')
-    from streamlit.testing.v1 import AppTest
-    output=tmp_path/'reports';store=EvaluationStore(output)
-    manifest={'evaluation_id':'eval-ui','call':{'source':'sedia','identifier':'CALL-1','title':'Example call'},
-        'objective':'Consortium conditions','model':'qwen','status':'completed','max_iterations':12,'iterations':2}
-    store.create('eval-ui',manifest,{'findings':[]})
-    store.append_evidence('eval-ui',{'evidence_id':'E001','identity_key':'fixture','chunk_ids':['chunk-1'],
-        'text':'A consortium of three entities is required.','context_text':'Eligibility','section_hierarchy':['Scope'],
-        'page_start':7,'page_end':7,'document_references':[]})
-    store.save_result('eval-ui',{'evaluation_id':'eval-ui','call':manifest['call'],'objective':manifest['objective'],
-        'model':'qwen','status':'completed','conclusion':'The document requires consortium participation.',
-        'findings':[{'id':'F001','statement':'A consortium is required.','kind':'requirement',
-            'obligation':'mandatory','verification_status':'unverified','conditions':[],'exceptions':[],
-            'evidence_ids':['E001']}],'pending_questions':[],'contradictions':[],'coverage_limitations':[]})
-    monkeypatch.setenv('AGENT002_OUTPUT',str(output))
-    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'scripts'/'review_experiments.py'),
-        default_timeout=15).run()
-    app.sidebar.radio[0].set_value('Evaluaciones documentales').run()
+    import yaml
+    AppTest=pytest.importorskip('streamlit.testing.v1').AppTest
+    config={'version':1,'database':str(tmp_path/'data/public_grants.sqlite3'),'storage':str(tmp_path/'data/storage'),
+        'embedding':{'model':'synthetic','dimensions':8,'device':'cuda'},
+        'models':{x:'synthetic' for x in ('classification','orchestration','investigation','verification','compliance')},
+        'processing':{'processor':'synthetic','version':'1','options':{}}}
+    manifest={'version':1,'sources':{x:{'enabled':True,'selection':{'mode':'explicit','identifiers':[]}} for x in ('bdns','sedia')}}
+    config_path=tmp_path/'application.yaml';manifest_path=tmp_path/'corpus.yaml'
+    config_path.write_text(yaml.safe_dump(config));manifest_path.write_text(yaml.safe_dump(manifest))
+    monkeypatch.setenv('PUBLIC_GRANTS_CONFIG_PATH',str(config_path));monkeypatch.setenv('PUBLIC_GRANTS_MANIFEST_PATH',str(manifest_path))
+    from public_grants.streamlit_app import _service
+    _service.clear()
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'scripts'/'review_experiments.py'),default_timeout=15).run()
     assert not app.exception
-    rendered=' '.join(str(item.value) for item in app.markdown)+ ' '.join(str(item.value) for item in app.text)
-    assert 'The document requires consortium participation.' in rendered
-    assert app.expander[0].label=='F001 · A consortium is required.'
-    assert store.evidences('eval-ui')[0]['text']=='A consortium of three entities is required.'
+    assert app.title[0].value=='Public Grants'
+    assert 'Evaluaciones documentales' not in app.sidebar.radio[0].options
+    _service.clear()
 
 
 def test_read_only_embedding_store_does_not_create_or_modify_database(tmp_path):

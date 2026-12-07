@@ -121,6 +121,12 @@ class ChatController:
                 cached=self._completed_action_for_retry(user_message_id,name,args)
                 if cached is not None:
                     value=cached;status='reused';error=None
+                    data=self.store.load(self.conversation_id)
+                    turn=next((x for x in reversed(data.get('turns',[])) if x.get('turn_id')==self.turn_id),None)
+                    if turn is not None:
+                        reused=turn.setdefault('reused_operations',[])
+                        reused.append({'action':name,'arguments':args,'source_turn_id':cached.get('reused_from_turn_id')})
+                        self.store.save(self.conversation_id,data)
                 else:
                     value=self._execute(name,args);status='completed';error=None
             except Exception as exc:

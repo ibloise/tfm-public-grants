@@ -51,6 +51,34 @@ def _records(value):
     records=value.get('content') or value.get('results') or []
     return records if isinstance(records,list) else []
 
+def filter_grants_temporally(grants,*,temporal=None,temporal_states=None,opening_from=None,opening_to=None,
+        closing_from=None,closing_to=None,overlaps_from=None,overlaps_to=None,include_historical=False,
+        reference_date=None,direct_identifier=False):
+    """Filtro temporal único compartido por búsqueda y catálogo de aplicación."""
+    parsed_reference=_date(reference_date);today=parsed_reference.date() if parsed_reference else date.today()
+    if temporal=='any':include_historical=True
+    states=set(temporal_states or ([temporal] if temporal in {'open','upcoming','closed','unknown'} else ()))
+    allowed={'open','upcoming','closed','unknown'} if (include_historical or direct_identifier) else {'open','upcoming','unknown'}
+    if states:allowed=states
+    if not allowed.issubset({'open','upcoming','closed','unknown'}):raise ValueError('temporal_states contiene estados no admitidos.')
+    output=[]
+    for grant in grants:
+        state=temporal_status(grant,today)
+        if state not in allowed:continue
+        if officially_cancelled(grant) and not (include_historical or direct_identifier or 'closed' in allowed):continue
+        opening=grant.opening_at.date() if grant.opening_at else None
+        closing=grant.closing_at.date() if grant.closing_at else None
+        valid=True
+        for bound,actual,lower in ((opening_from,opening,True),(opening_to,opening,False),(closing_from,closing,True),(closing_to,closing,False)):
+            parsed=_date(bound);expected=parsed.date() if parsed else None
+            if expected and (actual is None or (actual<expected if lower else actual>expected)):valid=False;break
+        if not valid:continue
+        start=_date(overlaps_from);end=_date(overlaps_to);start=start.date() if start else None;end=end.date() if end else None
+        if start and closing and closing<start:continue
+        if end and opening and opening>end:continue
+        output.append(grant)
+    return output
+
 def normalize_bdns(raw):
     """Mapea campos oficiales conocidos; fechaRecepcion nunca es un plazo."""
     raw=_mapping(raw)
@@ -103,7 +131,7 @@ class OperationalPipeline:
             result[name]=ids
         return result
 
-    def acquire(self, *, source=None, identifier=None, identifiers=None, dry_run=False):
+    def acquire(self, *, source=None, identifier=None, identifiers=None, dry_run=False, progress=None):
         selection=self._selection(source,identifier,identifiers)
         if dry_run:return {'selection':selection,'dry_run':True,'count':sum(map(len,selection.values()))}
         result={'selection':selection,'acquired':0,'errors':[]}
@@ -122,6 +150,7 @@ class OperationalPipeline:
                     run_id=str(uuid.uuid4());s.add(AcquisitionRun(id=run_id,source_id=name,status='running',selection_json={'identifiers':ids}))
             source_incomplete=False
             for official_id in ids:
+                if progress:progress({'stage':'acquire','status':'started','source':name,'identifier':official_id})
                 grant_id=None
                 try:
                     if client is None: raise RuntimeError(f'No hay cliente configurado para {name}.')
@@ -167,11 +196,13 @@ class OperationalPipeline:
                             s.add(AcquisitionError(id=str(uuid.uuid4()),run_id=run_id,grant_id=grant_id,
                                 code='document_coverage_partial',detail='La captura conserva referencias documentales pendientes o fallidas.'))
                     result['acquired']+=1
+                    if progress:progress({'stage':'acquire','status':'complete','source':name,'identifier':official_id})
                 except Exception as exc:
                     result['errors'].append({'source':name,'identifier':official_id,'error':str(exc)})
                     with self.sessions.begin() as s:
                         s.add(AcquisitionError(id=str(uuid.uuid4()),run_id=run_id,grant_id=grant_id,
                             code=type(exc).__name__,detail=str(exc)))
+                    if progress:progress({'stage':'acquire','status':'failed','source':name,'identifier':official_id,'error':str(exc)})
             with self.sessions.begin() as s:
                 run=s.get(AcquisitionRun,run_id); run.status='partial' if source_incomplete or any(e['source']==name for e in result['errors']) else 'complete'; run.finished_at=datetime.now(timezone.utc)
         return result
@@ -251,7 +282,7 @@ class OperationalPipeline:
             cap.document_coverage='complete' if document_refs and all(r.object_id for r in document_refs) else ('partial' if document_refs else 'unknown')
             cap.regulatory_coverage='unknown' if not document_refs else ('partial' if any(not r.object_id for r in document_refs) else 'documented')
 
-    def sync(self, *, source=None, identifier=None, stages=None, dry_run=False):
+    def sync(self, *, source=None, identifier=None, stages=None, dry_run=False, progress=None):
         selected=self._db_grants(source,identifier)
         if dry_run:return {'grants':len(selected),'stages':stages or ['process','chunk','lexical','embed','classify','grant-index'],'dry_run':True}
         stages=stages or ['process','chunk','lexical','embed','classify','grant-index']
@@ -264,13 +295,16 @@ class OperationalPipeline:
         try:
             for stage in stages:
                 if stage not in funcs:raise ValueError(f'Etapa desconocida: {stage}')
+                if progress:progress({'stage':stage,'status':'started','grant_count':len(selected)})
                 task_id=str(uuid.uuid4())
                 with self.sessions.begin() as s:s.add(PipelineTask(id=task_id,run_id=run_id,stage=stage,target_id='selection',status='running',details={'grant_count':len(selected)}))
                 try:outcomes[stage]=funcs[stage](grant_ids=selected)
                 except Exception as exc:
                     with self.sessions.begin() as s:t=s.get(PipelineTask,task_id);t.status='failed';t.error=str(exc);t.updated_at=datetime.now(timezone.utc)
+                    if progress:progress({'stage':stage,'status':'failed','error':str(exc)})
                     raise
                 with self.sessions.begin() as s:t=s.get(PipelineTask,task_id);t.status='complete';t.details={**t.details,'result':outcomes[stage]};t.updated_at=datetime.now(timezone.utc)
+                if progress:progress({'stage':stage,'status':'complete','result':outcomes[stage]})
             outcomes['status']=[self.status_one(gid) for gid in selected]
             with self.sessions.begin() as s:r=s.get(PipelineRun,run_id);r.status='complete';r.finished_at=datetime.now(timezone.utc);r.selection={**r.selection,'result':outcomes}
         except Exception as exc:
@@ -608,25 +642,10 @@ class OperationalPipeline:
             if source:q=q.where(Grant.source_id==source)
             if identifier is not None:q=q.where(Grant.official_id==str(identifier))
             grants=list(s.scalars(q))
-            parsed_reference=_date(reference_date)
-            today=parsed_reference.date() if parsed_reference else date.today()
-            states=set(temporal_states or ([temporal] if temporal else ()))
-            allowed={'open','upcoming','closed','unknown'} if (include_historical or identifier is not None) else {'open','upcoming','unknown'}
-            if states:allowed=states
-            if not allowed.issubset({'open','upcoming','closed','unknown'}):raise ValueError('temporal_states contiene estados no admitidos.')
-            def within(g):
-                if temporal_status(g,today) not in allowed:return False
-                opening=g.opening_at.date() if g.opening_at else None
-                closing=g.closing_at.date() if g.closing_at else None
-                for bound,actual,lower in ((opening_from,opening,True),(opening_to,opening,False),(closing_from,closing,True),(closing_to,closing,False)):
-                    parsed=_date(bound);expected=parsed.date() if parsed else None
-                    if expected and (actual is None or (actual<expected if lower else actual>expected)):return False
-                parsed_start,parsed_end=_date(overlaps_from),_date(overlaps_to)
-                start=parsed_start.date() if parsed_start else None;end=parsed_end.date() if parsed_end else None
-                if start and closing and closing<start:return False
-                if end and opening and opening>end:return False
-                return True
-            grants=[g for g in grants if within(g)]
+            grants=filter_grants_temporally(grants,temporal=temporal,temporal_states=temporal_states,
+                opening_from=opening_from,opening_to=opening_to,closing_from=closing_from,closing_to=closing_to,
+                overlaps_from=overlaps_from,overlaps_to=overlaps_to,include_historical=include_historical,
+                reference_date=reference_date,direct_identifier=identifier is not None)
             current_reps={};current_ids=set()
             for grant in grants:
                 context_fingerprint=_hash(self._classification_context(grant))
@@ -654,15 +673,27 @@ class OperationalPipeline:
                 for emb in s.scalars(select(GrantEmbedding).where(GrantEmbedding.profile_id==profile_id,GrantEmbedding.grant_id.in_(ids),GrantEmbedding.representation_id.in_(current_ids or {'__none__'}))):
                     if self._valid_blob(emb.vector_blob,emb.dimensions,emb.normalized):vec.append((emb.grant_id,float(np.dot(qvec,np.frombuffer(emb.vector_blob,dtype=np.float32)))))
         results=self._fuse(grants,lex,vec,limit)
+        for item in results:item['representation_id']=current_reps[item['grant'].id]
         with self.sessions.begin() as s:
             run=SearchRun(id=str(uuid.uuid4()),kind='grant',query=query,filters={'source':source,'identifier':identifier,
-                'temporal':temporal,'temporal_states':sorted(states),'opening_from':opening_from,'opening_to':opening_to,
+                'temporal':temporal,'temporal_states':sorted(temporal_states or []),'opening_from':opening_from,'opening_to':opening_to,
                 'closing_from':closing_from,'closing_to':closing_to,'overlaps_from':overlaps_from,'overlaps_to':overlaps_to,
-                'include_historical':include_historical,'reference_date':str(reference_date) if reference_date is not None else None},profile_id=profile_id);s.add(run);s.flush()
+                'include_historical':include_historical or temporal=='any','reference_date':str(reference_date) if reference_date is not None else None},profile_id=profile_id);s.add(run);s.flush()
             for item in results:s.add(SearchResult(id=str(uuid.uuid4()),run_id=run.id,grant_id=item['grant'].id,representation_id=current_reps[item['grant'].id],
                 final_position=item['position'],lexical_position=item['lexical_position'],vector_position=item['vector_position'],
                 lexical_score=item.get('lexical_score'),vector_score=item.get('vector_score'),rrf_score=item['score']))
         return results
+
+    def catalog_grants(self,*,source=None,identifier=None,temporal_states=None,opening_from=None,opening_to=None,
+            closing_from=None,closing_to=None,overlaps_from=None,overlaps_to=None,include_historical=False,reference_date=None):
+        with self.sessions() as session:
+            query=select(Grant)
+            if source:query=query.where(Grant.source_id==source)
+            if identifier is not None:query=query.where(Grant.official_id==str(identifier))
+            grants=list(session.scalars(query.order_by(Grant.source_id,Grant.official_id)))
+        return filter_grants_temporally(grants,temporal_states=temporal_states,opening_from=opening_from,opening_to=opening_to,
+            closing_from=closing_from,closing_to=closing_to,overlaps_from=overlaps_from,overlaps_to=overlaps_to,
+            include_historical=include_historical,reference_date=reference_date,direct_identifier=identifier is not None)
 
     def search_documents(self, query, *, grant_id=None, capture_id=None, representation_ids=None, limit=10):
         profile_id,_=self._profile();limit=limit or self.config.retrieval.final_top_k
@@ -739,7 +770,11 @@ class OperationalPipeline:
                  'temporal_state':temporal_status(by_id[gid]),'official_cancellation':officially_cancelled(by_id[gid])} for gid,score,rank,lr,vr in positions[:limit]]
 
     def status_one(self,grant_id):
-        with self.sessions() as s:return preparation_status(s,grant_id,application=self.config,storage=self.storage)
+        with self.sessions() as s:
+            grant=s.get(Grant,grant_id)
+            if grant is None:raise KeyError(grant_id)
+            return {'grant_id':grant.id,'source_id':grant.source_id,'official_id':grant.official_id,
+                'title':grant.title,**preparation_status(s,grant_id,application=self.config,storage=self.storage)}
     def status(self, *, source=None, identifier=None):
         output=[]
         for gid in self._db_grants(source,identifier):output.append(self.status_one(gid))

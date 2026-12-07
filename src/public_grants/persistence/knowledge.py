@@ -33,6 +33,19 @@ class KnowledgeService:
                 'result':current.result} if current else None
             return result
 
+    def get_grant_by_id(self, grant_id):
+        with self.sessions() as session:
+            grant=session.get(Grant,grant_id)
+            if grant is None:raise KeyError(grant_id)
+            result=self._grant_dict(grant)
+            current=self.pipeline.current_characterization(session,grant) if hasattr(self.pipeline,'current_characterization') else None
+            result['characterization']={'id':current.id,'model_id':current.model_id,'prompt_version':current.prompt_version,
+                'result':current.result} if current else None
+            return result
+
+    @staticmethod
+    def _current_capture(session,grant_id):return KnowledgeService._capture(session,grant_id)
+
     @staticmethod
     def _grant_dict(grant):
         return {key:getattr(grant,key) for key in ('id','source_id','official_id','title','description','program','awarding_body',
@@ -92,3 +105,37 @@ class KnowledgeService:
             query=select(Chunk.id).where(Chunk.indexed_document_id==indexed_id,Chunk.position.between(max(0,position-radius),position+radius)).order_by(Chunk.position)
             ids=list(session.scalars(query))
         return [self.get_chunk(identifier,grant_id=grant_id) for identifier in ids]
+
+    def grant_documents(self,grant_id):
+        """Capturas, representaciones e índices vigentes con preparación derivada."""
+        with self.sessions() as session:
+            captures=list(session.scalars(select(GrantCapture).where(GrantCapture.grant_id==grant_id)
+                .order_by(GrantCapture.version.desc())))
+            output=[]
+            for capture in captures:
+                refs=list(session.scalars(select(DocumentReference).where(DocumentReference.grant_id==grant_id,
+                    DocumentReference.capture_id==capture.id)))
+                documents=[]
+                for ref in refs:
+                    obj=session.get(DocumentObject,ref.object_id) if ref.object_id else None
+                    reps=[]
+                    if obj:
+                        for rep in session.scalars(select(DocumentRepresentation).where(DocumentRepresentation.object_id==obj.id)):
+                            indexed=session.scalar(select(IndexedDocument).where(IndexedDocument.representation_id==rep.id))
+                            chunks=list(session.scalars(select(Chunk).where(Chunk.indexed_document_id==indexed.id).order_by(Chunk.position))) if indexed else []
+                            reps.append({'id':rep.id,'kind':rep.kind,'processor':rep.processor,'version':rep.version,
+                                'config_hash':rep.config_hash,'path':rep.path,'sha256':rep.content_sha256,
+                                'indexed_document_id':indexed.id if indexed else None,
+                                'chunks':[{'id':c.id,'position':c.position,'text':c.text,'locator':c.locator,
+                                    'page_start':c.page_start,'page_end':c.page_end,'section_hierarchy':c.section_hierarchy} for c in chunks]})
+                    documents.append({'reference_id':ref.id,'label':ref.label,'role':ref.role,'url':ref.url,
+                        'metadata':ref.metadata_json,'object_id':obj.id if obj else None,'sha256':obj.sha256 if obj else None,
+                        'original_path':obj.original_path if obj else None,'representations':reps})
+                output.append({'id':capture.id,'version':capture.version,'captured_at':capture.captured_at,
+                    'technical_status':capture.technical_status,'document_coverage':capture.document_coverage,
+                    'regulatory_coverage':capture.regulatory_coverage,'documents':documents})
+            return output
+
+    def search_grant_chunks(self,source,identifier,query,*,limit=10):
+        grant=self.get_grant(source,identifier)
+        return self.search_chunks(query,grant_id=grant['id'],limit=limit)
