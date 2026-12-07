@@ -43,7 +43,7 @@ def make_pilot(agent,corpus,output,count):
             'context':prepared['context'],'fingerprint':prepared['fingerprint'],'references':prepared['references']})
         items.append({'source':call['source'],'identifier':call['identifier'],'title':call['title'],
             'context_fingerprint':prepared['fingerprint'],'context_path':f'contexts/{filename}'})
-    agent._write(agent._pilot_path(output),{'classifier_version':'agent-001-v1','calls':items,'sample_count':len(items)})
+    agent._write(agent._pilot_path(output),{'classifier_version':agent.CLASSIFIER_VERSION,'calls':items,'sample_count':len(items)})
 
 
 def args(corpus,output,*,limit=20,retry=False,dry_run=False):

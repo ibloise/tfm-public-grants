@@ -1,0 +1,173 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Financiación para **Centros de Coordinación Nacional (NCC)** reconocidos por la UE, enfocada en fortalecer su operación y apoyo a la **Comunidad de Competencia en Ciberseguridad** (Cybersecurity Competence Community) mediante la adopción de soluciones avanzadas, promoción de participación transnacional y asistencia técnica a actores clave (SMEs, startups, academia, etc.). Incluye hasta el **50% del presupuesto** en apoyo financiero a terceros para impulsar soluciones de ciberseguridad.",
+    "topics": [
+      "Fortalecimiento de capacidades cibernéticas nacionales",
+      "Adopción de soluciones avanzadas de ciberseguridad",
+      "Coordinación entre NCCs y la **ECCC** (European Cybersecurity Industrial, Technology and Research Competence Centre)",
+      "Participación transnacional en proyectos de ciberseguridad",
+      "Asistencia técnica y financiera a SMEs y actores clave",
+      "Sinergias con políticas nacionales de ciberseguridad e innovación",
+      "Promoción de la **Cyber Resilience Act** y la **Directiva (EU) 2022/2555**"
+    ],
+    "sectors": [
+      "Tecnología cibernética",
+      "Seguridad de la información",
+      "Innovación en ciberseguridad",
+      "Investigación y desarrollo (I+D) en ciberseguridad",
+      "Políticas públicas de ciberseguridad",
+      "Digitalización con enfoque en resiliencia cibernética"
+    ],
+    "activities": [
+      "Actuar como punto de contacto nacional para la **Cybersecurity Competence Community**",
+      "Proveer asesoría estratégica y técnica a la **ECCC**",
+      "Promover participación de SMEs, startups, academia y sociedad civil en proyectos transnacionales",
+      "Asistir técnicamente a stakeholders en solicitudes de proyectos financiados por la ECCC",
+      "Establecer sinergias con políticas nacionales de I+D+i en ciberseguridad",
+      "Financiar a terceros (hasta 50% del presupuesto) para adoptar soluciones cibernéticas",
+      "Difundir resultados de la red de NCCs y la ECCC",
+      "Evaluar solicitudes de incorporación a la **Cybersecurity Competence Community**",
+      "Fomentar la colaboración con **Digital Innovation Hubs** y otras iniciativas europeas"
+    ],
+    "target_entities": [
+      "Centros de Coordinación Nacional (NCC) reconocidos por la Comisión Europea",
+      "Entidades públicas o privadas con capacidad para gestionar fondos y manejar información sensible"
+    ],
+    "geographic_scope": [
+      "Estados Miembros de la UE",
+      "Ámbito nacional (coordinación con políticas y estrategias cibernéticas locales)"
+    ],
+    "participation_mode": "both",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Financiación para **Centros de Coordinación Nacional (NCC)** reconocidos por la UE, enfocada en fortalecer su operación y apoyo a la **Comunidad de Competencia en Ciberseguridad** (Cybersecurity Competence Community) mediante la adopción de soluciones avanzadas, promoción de participación transnacional y asistencia técnica a actores clave (SMEs, startups, academia, etc.). Incluye hasta el **50% del presupuesto** en apoyo financiero a terceros para impulsar soluciones de ciberseguridad.\",\n  \"topics\": [\n    \"Fortalecimiento de capacidades cibernéticas nacionales\",\n    \"Adopción de soluciones avanzadas de ciberseguridad\",\n    \"Coordinación entre NCCs y la **ECCC** (European Cybersecurity Industrial, Technology and Research Competence Centre)\",\n    \"Participación transnacional en proyectos de ciberseguridad\",\n    \"Asistencia técnica y financiera a SMEs y actores clave\",\n    \"Sinergias con políticas nacionales de ciberseguridad e innovación\",\n    \"Promoción de la **Cyber Resilience Act** y la **Directiva (EU) 2022/2555**\"\n  ],\n  \"sectors\": [\n    \"Tecnología cibernética\",\n    \"Seguridad de la información\",\n    \"Innovación en ciberseguridad\",\n    \"Investigación y desarrollo (I+D) en ciberseguridad\",\n    \"Políticas públicas de ciberseguridad\",\n    \"Digitalización con enfoque en resiliencia cibernética\"\n  ],\n  \"activities\": [\n    \"Actuar como punto de contacto nacional para la **Cybersecurity Competence Community**\",\n    \"Proveer asesoría estratégica y técnica a la **ECCC**\",\n    \"Promover participación de SMEs, startups, academia y sociedad civil en proyectos transnacionales\",\n    \"Asistir técnicamente a stakeholders en solicitudes de proyectos financiados por la ECCC\",\n    \"Establecer sinergias con políticas nacionales de I+D+i en ciberseguridad\",\n    \"Financiar a terceros (hasta 50% del presupuesto) para adoptar soluciones cibernéticas\",\n    \"Difundir resultados de la red de NCCs y la ECCC\",\n    \"Evaluar solicitudes de incorporación a la **Cybersecurity Competence Community**\",\n    \"Fomentar la colaboración con **Digital Innovation Hubs** y otras iniciativas europeas\"\n  ],\n  \"target_entities\": [\n    \"Centros de Coordinación Nacional (NCC) reconocidos por la Comisión Europea\",\n    \"Entidades públicas o privadas con capacidad para gestionar fondos y manejar información sensible\"\n  ],\n  \"geographic_scope\": [\n    \"Estados Miembros de la UE\",\n    \"Ámbito nacional (coordinación con políticas y estrategias cibernéticas locales)\"\n  ],\n  \"participation_mode\": \"both\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 13441.694701003144,
+  "input_tokens": 2093,
+  "output_tokens": 660,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "ministral-3:8b",
+  "effective_model": {
+    "name": "ministral-3:8b",
+    "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+    "family": "mistral3",
+    "families": [
+      "mistral3"
+    ],
+    "parameter_size": "8.9B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 6356048280,
+      "size_vram": 6356048280,
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "name": "ministral-3:8b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 2192,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 512,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"103843\": [\n        {\n          \"action\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION - DIGITAL-SIMPLE DIGITAL Simple Grants\",\n          \"budgetYearMap\": {\n            \"2024\": \"65000000\"\n          },\n          \"deadlineDates\": [\n            \"2024-05-29\",\n            \"2024-11-28\"\n          ],\n          \"deadlineModel\": \"multiple cut-off\",\n          \"expectedGrants\": 20,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 2000000,\n          \"plannedOpeningDate\": \"2024-02-29\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2024\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"46786367\",\n      \"46786391\"\n    ],\n    \"identifier\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION\",\n    \"parent_call_id\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Deploying The Network of National Coordination Centres with Member States\",\n    \"topic_id\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2024-05-29T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: Outcomes and deliverables • Strengthened Cybersecurity Community to support the European Cybersecurity Industrial, Technology and Research Competence Centre 50 • Uptake of cybersecurity solutions • Strengthened cybersecurity capacities of stakeholders • Synergetic activities that strengthen the role of NCCs Objective: With the creation of the European Cybersecurity Industrial, Technology and Research Competence Centre (Regulation (EU) 2021/887), the National Coordination Centres (NCCs) – working together through a network – will contribute to achieving the objectives of this regulation and to foster the Cybersecurity Competence Community in each Member State, contributing to acquire the necessary capacity. National Coordination Centres can also support priority areas such as the implementation of EU legislation (Directive (EU) 2022/2555, the proposed Cyber Resilience Act38, Cybersecurity Act39). The objective is to support the operation of the NCCs and to enable them to support the cybersecurity community, including SMEs, for the uptake and dissemination of state-of-the-art cybersecurity solutions and strengthen cybersecurity capacities. Scope: The National Coordination Centre should carry out the following tasks: • Acting as contact points at the national level for the Cybersecurity Competence Community to support the EECCC in achieving its objectives and missions; • Providing expertise and actively contributing to the strategic tasks of the ECCC, taking into account relevant national and regional challenges for cybersecurity in different sectors; • Promoting, encouraging and facilitating the participation of civil society, industry in particular start-ups and SMEs, academic and research communities and other actors at Member State level in cross-border projects and cybersecurity actions funded through all relevant Union programmes; • Providing technical assistance to stakeholders by supporting the stakeholders in their application phase for projects managed by the ECCC, and in full compliance with the rules of sound financial management, especially on conflict of interests. This should be done in close coordination with relevant NCPs set up by Member States; • Seeking to establish synergies with relevant activities at national, regional and local levels, such as addressing cybersecurity in national policies on research, development and innovation in the area of, and in particular in those policies stated in the national cybersecurity strategies; • Where relevant, implementing specific actions for which grants have been awarded by the ECCC, including through provision of financial support to third parties in line with Article 204 of Regulation (EU, Euratom) 2018/1046 under the conditions specified in the grant agreements concerned; such support should in particular aim at strengthening the uptake and dissemination of state-of-the-art cybersecurity solutions (notably by SMEs); 38 Regulation (EU) No 526/2013 (Cybersecurity Act) (OJ L 151, 7.6.2019, p. 15–69). 39 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52022PC0454 49 • Promoting and disseminating the relevant outcomes of the work of the Network and the ECCC at national, regional or local level; • Assessing requests for becoming part of the Cybersecurity Competence Community by entities established in the same Member State as the NCC; •Advocating and promoting involvement by relevant entities in the activities arising from the ECCC, the Network of National Coordination Centres, and the Cybersecurity Competence Community, and monitoring, as appropriate, the level of engagement with actions awarded for cybersecurity research, developments and deployments. The aim is also to provide essential support in the domain of cybersecurity in the form of financial support to third parties. The funding should foremost facilitate the adoption and widespread use of state-of-the-art cybersecurity solutions. This should equip organisations with the latest and most effective tools and strategies available for cybersecurity, fortifying their overall cybersecurity capabilities, and helping them to become more resilient and better prepared to face the evolving challenges posed by cyber threats in the digital age. Such support should be in synergy with other actions undertaken by NCCs, such as their role as contact point, promotion of participation in cross-border projects and actions, establishing synergies with other activities, and fostering links with the ECCC and other relevant national and European actions such as the Digital Innovation Hubs. This topic targets exclusively National Coordination Centres which have been recognised by the Commission as having the capacity to manage funds to achieve the mission and objectives laid down in the Regulation establishing the European Cybersecurity Industrial, Technology and Research Competence Centre and the Network of National Coordination Centres. Indicatively 50% of the grant will be distributed via financial support to third parties. These actions aim at the operation of National Coordination Centres, which occupy a central role in the cybersecurity landscape as foreseen in Regulation (EU) 2021/887. Due to the synergetic role, they play with regards activities at national, regional and local levels, such as addressing cybersecurity in national policies on research, development and innovation in the area of, and in particular in those policies stated in the national cybersecurity strategies, they must be able to handle sensitive information, and be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control. As previously noted, participation of non-EU entities entails the risk of highly sensitive information about security infrastructure, risks and incidents being subject to legislation or pressure that obliges those non-EU entities to disclose this information to non-EU governments, with an unpredictable security risk. Therefore, based on the outlined security reasons, the actions relating to SOCs are subject to Article 12(5) of Regulation (EU) 2021/694, in consistency with WP 2021/2022.\",\n  \"identifier\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2024-02-29T00:00:00.000+0000\",\n  \"programme\": \"Deploying the Network of National coordination centers\",\n  \"source\": \"sedia\",\n  \"status\": \"Closed\",\n  \"title\": \"Deploying The Network of National Coordination Centres with Member States\",\n  \"topics\": [\n    \"DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION.json\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION"
+  },
+  "model": "ministral",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "e4e79ada44ab75e135347024c24774d69b0aac8a249b8fb0c07d715e8ba09495",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-6e1de2ebe12c-e4e79ada44ab75e1.json"
+}

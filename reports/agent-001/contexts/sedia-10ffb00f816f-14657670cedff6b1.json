@@ -1,0 +1,424 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "113253": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "10000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 3300000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113254": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "20000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 5,
+            "maxContribution": 4000000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113255": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113256": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113257": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113258": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-05 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "10500000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 3500000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113259": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "10500000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 3500000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113260": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-02 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "budgetYearMap": {
+              "2027": "5000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 5000000,
+            "minContribution": 4500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113261": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113262": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-06 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113263": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "16000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 4,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113264": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-01 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "budgetYearMap": {
+              "2027": "3500000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 3500000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113265": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-07 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "8000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 4000000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113266": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-07 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113267": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-05 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113268": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-06 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113269": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-08 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113270": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-08 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113271": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-07 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "15000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 5,
+            "maxContribution": 3000000,
+            "minContribution": 2500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113272": [
+          {
+            "action": "HORIZON-CL2-2027-01-TRANSFO-08 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "15000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 4,
+            "maxContribution": 3750000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113273": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-01 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "budgetYearMap": {
+              "2027": "5000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 5000000,
+            "minContribution": 4500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113274": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113275": [
+          {
+            "action": "HORIZON-CL2-2027-01-HERITAGE-06 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "14500000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4800000,
+            "minContribution": 4000000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ],
+        "113276": [
+          {
+            "action": "HORIZON-CL2-2027-01-DEMOCRACY-05 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-09-23"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-13"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2027"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "50149169",
+        "50149973"
+      ],
+      "identifier": "HORIZON-CL2-2027-01-DEMOCRACY-04",
+      "parent_call_id": "HORIZON-CL2-2027-01",
+      "programme": null,
+      "source": "sedia",
+      "title": "Addressing the impact of artificial intelligence, cyberviolence, and deepfakes on equality, democracy and inclusive societies",
+      "topic_id": "HORIZON-CL2-2027-01-DEMOCRACY-04",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2027-09-23T00:00:00.000+0000",
+    "description": "Expected Outcome: Projects should contribute to all of the following expected outcomes: Enhanced understanding of the impact of AI-driven technologies, including AI-generated deepfakes and automated content generation on equality, political participation, democratic processes, public trust, and social cohesion, with evidence-based insights into the",
+    "identifier": "HORIZON-CL2-2027-01-DEMOCRACY-04",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2027-05-13T00:00:00.000+0000",
+    "programme": "Culture, Creativity and Inclusive Society - 2027",
+    "source": "sedia",
+    "status": "Forthcoming",
+    "supplementary_fragments": [],
+    "title": "Addressing the impact of artificial intelligence, cyberviolence, and deepfakes on equality, democracy and inclusive societies",
+    "topics": [
+      "HORIZON-CL2-2027-01-DEMOCRACY-04"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-DEMOCRACY-04"
+  },
+  "fingerprint": "14657670cedff6b1040d21412c2b324f76cd227fea288fb26b34a10d6da85340",
+  "references": []
+}

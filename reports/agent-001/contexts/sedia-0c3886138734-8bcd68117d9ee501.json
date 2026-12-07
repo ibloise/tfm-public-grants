@@ -1,0 +1,56 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "103849": [
+          {
+            "action": "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY - DIGITAL-LS DIGITAL Lump Sum Grants",
+            "budgetYearMap": {
+              "2024": "55000000"
+            },
+            "deadlineDates": [
+              "2024-11-21"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 6,
+            "maxContribution": 0,
+            "minContribution": 0,
+            "plannedOpeningDate": "2024-07-04"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2024"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "46813062",
+        "46813163"
+      ],
+      "identifier": "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY",
+      "parent_call_id": "DIGITAL-2024-ADVANCED-DIGITAL-07",
+      "programme": null,
+      "source": "sedia",
+      "title": "Specialised Education Programmes in Key Capacity Areas",
+      "topic_id": "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2024-11-21T00:00:00.000+0000",
+    "description": "Expected Impact: Deliverables: Consortia of higher education institutions, research organisations and businesses and other stakeholders design and deliver education programmes and self-standing modules in the area of advanced digital skills for developers and users of advanced digital technologies. Higher education institutions are upgraded with digital solutions, equipment and infrastructure, with a special focus on interoperability of IT systems. Students are supported with scholarships (for participating in education programmes and internships), or via other financial and support measures. Structural and sustainable partnerships between members of the consortium are established. Objective: This topic aims at contributing to the target of reaching 20 million ICT specialists in the EU by 2030, while promoting gender convergence, as set in the Digital Decade Policy Programme. Gains from major breakthroughs in key capacity digital technological areas (e.g. artificial intelligence, data analytics, virtual worlds, photonics, quantum, cloud and edge computing, and others) cannot materialise if there are not enough people with adequate knowledge to develop, deploy and use those digital technologies and their related applications. Evidence from the Structured Dialogue on digital education and skills with Member States shows that a majority of Member States expressed concerns about the shortage of ICT specialists 1 . Even in Member States that are digital frontrunners, there is a persistent shortage of people able to develop and deploy key digital technologies 2 . There also is a significant increase in the demand for professionals combining sectoral knowledge with digital skills enabling the use of digital solutions for specific business cases. This is for example the case of employees in the manufacturing sector able to use augmented reality/virtual reality (AR/VR) tools to repair engines remotely, software developers and engineers with specific automotive expertise, or professionals in industrial sectors that are key to the green transition who are increasingly relying on advanced digital technologies in the development of renewable energy or clean and smart mobility solutions. These profiles can be referred to as users of advanced digital technologies and they are crucial to enable and support the digitalisation of traditional industrial sectors from agriculture and finance to manufacturing, automotive and medicine, and are key to achieve the twin green and digital transition. Looking at the related education offer, the 2022 JRC report shows that the offer of specialised education programme in AI, cybersecurity, HPC and data science has slightly improved in the EU 27, in particular in AI, where the number of Master programmes has increased by 20% compared to the previous year. However, it remains lower than in the United States. For cybersecurity the United Kingdom alone continue to offer as many programmes as all EU Member States together 3 . The actions in the skills pillar therefore aim at tackling this challenge, while triggering a new way of delivering these programmes, building partnerships between academia, businesses and research across the EU. 1 SWD (2023) 205 final: COMMISSION STAFF WORKING DOCUMENT accompanying the documents: Proposal for a Council Recommendation on the key enabling factors for successful digital education and training and Proposal for a Council Recommendation on improving the provision of digital skills in education and training {COM(2023) 205 final} 2 For example, over 70% of enterprises looking for ICT specialists in the Netherlands, Finland and Luxembourg found it extremely difficult to recruit ICT specialists. DESI 2022, https://digital-strategy.ec.europa.eu/en/library/digital-economy-and-society-index-desi-2022. 3 https://publications.jrc.ec.europa.eu/repository/bitstream/JRC128844/JRC128844_01.pdf Scope: The first calls for Master’s programmes’ in the Digital Europe Programme have supported the development of excellent consortia delivering education programmes and self-standing modules to build up advanced digital skills in key digital areas, mainly AI and cybersecurity 4 , as well as interdisciplinary programmes targeting the acquisition of advanced digital skills in specific sectors, such as health. The call of 2023 built on the experience of the first work programme 5 , addressing the latest initiatives to support the development and deployment of key digital skills and capacities in digital technology areas, such as AI, data, cloud computing, Internet of Things, as well as other inter-, trans- or multi-disciplinary areas, and their applications in strategic sectors. The call of 2024 will support the development and deployment of key digital skills in selected digital areas: virtual worlds, edge computing, quantum computing, photonics, and robotics and automatization. The call will also support interdisciplinary programmes that will target the acquisition of advanced green digital skills (e.g. in the area of AI, data analytics, virtual/augmented reality, robotics, cloud computing, Internet of Things, machine learning, etc.) in selected strategic sectors: agriculture, transport, renewable energy, waste management, as well as the acquisition of advanced digital skills for government and public sector. In the selected digital areas and strategic sectors there is a high demand for ICT specialists (and is expected to further grow), but at the same time the offer of education programmes for these areas/sectors is limited, what will hinder their potential for economic uptake and growth. The call should also support possible cooperation in the context of ongoing international cooperation related to digital topics (e.g. digital partnerships, trade and technology councils, policy dialogues, Talent Growth Task Force), e.g. by supporting students from those countries with financial support (e.g. via scholarships, fee waivers, or others) to participate in the education programmes including promoting female students participation. The proposals should clearly identify one digital area or one strategic sector as the main focus of their work and the challenges addressed. It is expected to fund at least the highest-ranking proposal from each above listed digital area or strategic sector providing that all thresholds are attain and within the limits of the budget available for this topic. Projects financed under this topic are encouraged to build synergies and ",
+    "identifier": "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2024-07-04T00:00:00.000+0000",
+    "programme": "Advanced Digital Skills",
+    "source": "sedia",
+    "status": "31094503",
+    "supplementary_fragments": [],
+    "title": "Specialised Education Programmes in Key Capacity Areas",
+    "topics": [
+      "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY.json"
+  },
+  "fingerprint": "8bcd68117d9ee501033a43750a8559ebbe76c0baba48b8cbcd763e90ee350df3",
+  "references": []
+}

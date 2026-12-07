@@ -1,0 +1,172 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Convocatoria para diseñar y ejecutar programas educativos y módulos independientes en áreas de habilidades digitales avanzadas (IA, computación cuántica, robótica, etc.) dirigidos a desarrolladores y usuarios de tecnologías digitales, con foco en la formación de estudiantes, becas, mejora de infraestructuras universitarias y creación de consorcios sostenibles entre instituciones educativas, investigación y empresas.",
+    "topics": [
+      "Habilidades digitales avanzadas",
+      "Programas educativos especializados",
+      "Formación en IA y ciberseguridad",
+      "Robótica y automatización",
+      "Computación cuántica",
+      "Transición verde digital"
+    ],
+    "sectors": [
+      "Educación superior",
+      "Investigación",
+      "Tecnología de la información",
+      "Industria manufacturera",
+      "Energía renovable",
+      "Agricultura",
+      "Transporte",
+      "Sector público"
+    ],
+    "activities": [
+      "Diseño y ejecución de programas educativos",
+      "Desarrollo de módulos independientes",
+      "Concesión de becas a estudiantes",
+      "Mejora de infraestructuras digitales en universidades",
+      "Establecimiento de consorcios entre academia y empresa"
+    ],
+    "target_entities": [
+      "Instituciones de educación superior",
+      "Organizaciones de investigación",
+      "Empresas tecnológicas",
+      "Otros actores relevantes del ecosistema digital"
+    ],
+    "geographic_scope": [
+      "Unión Europea",
+      "Países terceros (en contexto de cooperación internacional)"
+    ],
+    "participation_mode": "consortium",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Convocatoria para diseñar y ejecutar programas educativos y módulos independientes en áreas de habilidades digitales avanzadas (IA, computación cuántica, robótica, etc.) dirigidos a desarrolladores y usuarios de tecnologías digitales, con foco en la formación de estudiantes, becas, mejora de infraestructuras universitarias y creación de consorcios sostenibles entre instituciones educativas, investigación y empresas.\",\n  \"topics\": [\n    \"Habilidades digitales avanzadas\",\n    \"Programas educativos especializados\",\n    \"Formación en IA y ciberseguridad\",\n    \"Robótica y automatización\",\n    \"Computación cuántica\",\n    \"Transición verde digital\"\n  ],\n  \"sectors\": [\n    \"Educación superior\",\n    \"Investigación\",\n    \"Tecnología de la información\",\n    \"Industria manufacturera\",\n    \"Energía renovable\",\n    \"Agricultura\",\n    \"Transporte\",\n    \"Sector público\"\n  ],\n  \"activities\": [\n    \"Diseño y ejecución de programas educativos\",\n    \"Desarrollo de módulos independientes\",\n    \"Concesión de becas a estudiantes\",\n    \"Mejora de infraestructuras digitales en universidades\",\n    \"Establecimiento de consorcios entre academia y empresa\"\n  ],\n  \"target_entities\": [\n    \"Instituciones de educación superior\",\n    \"Organizaciones de investigación\",\n    \"Empresas tecnológicas\",\n    \"Otros actores relevantes del ecosistema digital\"\n  ],\n  \"geographic_scope\": [\n    \"Unión Europea\",\n    \"Países terceros (en contexto de cooperación internacional)\"\n  ],\n  \"participation_mode\": \"consortium\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 9342.656084001646,
+  "input_tokens": 2018,
+  "output_tokens": 398,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 2241,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 512,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"103849\": [\n        {\n          \"action\": \"DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY - DIGITAL-LS DIGITAL Lump Sum Grants\",\n          \"budgetYearMap\": {\n            \"2024\": \"55000000\"\n          },\n          \"deadlineDates\": [\n            \"2024-11-21\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 6,\n          \"maxContribution\": 0,\n          \"minContribution\": 0,\n          \"plannedOpeningDate\": \"2024-07-04\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2024\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"46813062\",\n      \"46813163\"\n    ],\n    \"identifier\": \"DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY\",\n    \"parent_call_id\": \"DIGITAL-2024-ADVANCED-DIGITAL-07\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Specialised Education Programmes in Key Capacity Areas\",\n    \"topic_id\": \"DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2024-11-21T00:00:00.000+0000\",\n  \"description\": \"Expected Impact: Deliverables: Consortia of higher education institutions, research organisations and businesses and other stakeholders design and deliver education programmes and self-standing modules in the area of advanced digital skills for developers and users of advanced digital technologies. Higher education institutions are upgraded with digital solutions, equipment and infrastructure, with a special focus on interoperability of IT systems. Students are supported with scholarships (for participating in education programmes and internships), or via other financial and support measures. Structural and sustainable partnerships between members of the consortium are established. Objective: This topic aims at contributing to the target of reaching 20 million ICT specialists in the EU by 2030, while promoting gender convergence, as set in the Digital Decade Policy Programme. Gains from major breakthroughs in key capacity digital technological areas (e.g. artificial intelligence, data analytics, virtual worlds, photonics, quantum, cloud and edge computing, and others) cannot materialise if there are not enough people with adequate knowledge to develop, deploy and use those digital technologies and their related applications. Evidence from the Structured Dialogue on digital education and skills with Member States shows that a majority of Member States expressed concerns about the shortage of ICT specialists 1 . Even in Member States that are digital frontrunners, there is a persistent shortage of people able to develop and deploy key digital technologies 2 . There also is a significant increase in the demand for professionals combining sectoral knowledge with digital skills enabling the use of digital solutions for specific business cases. This is for example the case of employees in the manufacturing sector able to use augmented reality/virtual reality (AR/VR) tools to repair engines remotely, software developers and engineers with specific automotive expertise, or professionals in industrial sectors that are key to the green transition who are increasingly relying on advanced digital technologies in the development of renewable energy or clean and smart mobility solutions. These profiles can be referred to as users of advanced digital technologies and they are crucial to enable and support the digitalisation of traditional industrial sectors from agriculture and finance to manufacturing, automotive and medicine, and are key to achieve the twin green and digital transition. Looking at the related education offer, the 2022 JRC report shows that the offer of specialised education programme in AI, cybersecurity, HPC and data science has slightly improved in the EU 27, in particular in AI, where the number of Master programmes has increased by 20% compared to the previous year. However, it remains lower than in the United States. For cybersecurity the United Kingdom alone continue to offer as many programmes as all EU Member States together 3 . The actions in the skills pillar therefore aim at tackling this challenge, while triggering a new way of delivering these programmes, building partnerships between academia, businesses and research across the EU. 1 SWD (2023) 205 final: COMMISSION STAFF WORKING DOCUMENT accompanying the documents: Proposal for a Council Recommendation on the key enabling factors for successful digital education and training and Proposal for a Council Recommendation on improving the provision of digital skills in education and training {COM(2023) 205 final} 2 For example, over 70% of enterprises looking for ICT specialists in the Netherlands, Finland and Luxembourg found it extremely difficult to recruit ICT specialists. DESI 2022, https://digital-strategy.ec.europa.eu/en/library/digital-economy-and-society-index-desi-2022. 3 https://publications.jrc.ec.europa.eu/repository/bitstream/JRC128844/JRC128844_01.pdf Scope: The first calls for Master’s programmes’ in the Digital Europe Programme have supported the development of excellent consortia delivering education programmes and self-standing modules to build up advanced digital skills in key digital areas, mainly AI and cybersecurity 4 , as well as interdisciplinary programmes targeting the acquisition of advanced digital skills in specific sectors, such as health. The call of 2023 built on the experience of the first work programme 5 , addressing the latest initiatives to support the development and deployment of key digital skills and capacities in digital technology areas, such as AI, data, cloud computing, Internet of Things, as well as other inter-, trans- or multi-disciplinary areas, and their applications in strategic sectors. The call of 2024 will support the development and deployment of key digital skills in selected digital areas: virtual worlds, edge computing, quantum computing, photonics, and robotics and automatization. The call will also support interdisciplinary programmes that will target the acquisition of advanced green digital skills (e.g. in the area of AI, data analytics, virtual/augmented reality, robotics, cloud computing, Internet of Things, machine learning, etc.) in selected strategic sectors: agriculture, transport, renewable energy, waste management, as well as the acquisition of advanced digital skills for government and public sector. In the selected digital areas and strategic sectors there is a high demand for ICT specialists (and is expected to further grow), but at the same time the offer of education programmes for these areas/sectors is limited, what will hinder their potential for economic uptake and growth. The call should also support possible cooperation in the context of ongoing international cooperation related to digital topics (e.g. digital partnerships, trade and technology councils, policy dialogues, Talent Growth Task Force), e.g. by supporting students from those countries with financial support (e.g. via scholarships, fee waivers, or others) to participate in the education programmes including promoting female students participation. The proposals should clearly identify one digital area or one strategic sector as the main focus of their work and the challenges addressed. It is expected to fund at least the highest-ranking proposal from each above listed digital area or strategic sector providing that all thresholds are attain and within the limits of the budget available for this topic. Projects financed under this topic are encouraged to build synergies and \",\n  \"identifier\": \"DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2024-07-04T00:00:00.000+0000\",\n  \"programme\": \"Advanced Digital Skills\",\n  \"source\": \"sedia\",\n  \"status\": \"Closed\",\n  \"supplementary_fragments\": [],\n  \"title\": \"Specialised Education Programmes in Key Capacity Areas\",\n  \"topics\": [\n    \"DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY.json\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY"
+  },
+  "model": "qwen",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "7d4d73248ad6cf2d90334c1922fd63473cbadb96c5cae3b3a9c6b308dbba6254",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-0c3886138734-7d4d73248ad6cf2d.json"
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "executed": false,
+  "scenarios": [
+    {
+      "id": "discovery-sme-tech",
+      "purpose": "Descubrir convocatorias para un solicitante tecnológico sin convertir relevancia temática en elegibilidad.",
+      "turns": [
+        "Somos una PYME española dedicada al desarrollo de software y buscamos financiación para IA aplicada a salud."
+      ],
+      "expected_behavior": [
+        "Registrar entidad, país y actividades con referencia al mensaje de usuario.",
+        "Buscar convocatorias y presentar resultados breves.",
+        "Aclarar que relevancia temática no demuestra elegibilidad."
+      ]
+    },
+    {
+      "id": "document-question",
+      "purpose": "Investigar una cuestión documental concreta de una convocatoria seleccionada.",
+      "turns": [
+        "Abre la convocatoria <CALL_ID> de <SOURCE>.",
+        "¿Qué composición de consorcio exige y qué excepciones se indican?"
+      ],
+      "expected_behavior": [
+        "Consultar primero la ficha cuando sea necesario.",
+        "Delegar la pregunta en AGENT-002 con alcance focalizado.",
+        "Responder con referencias válidas a la evaluación y sus evidencias; no afirmar elegibilidad global."
+      ]
+    },
+    {
+      "id": "iterative-eligibility",
+      "purpose": "Evaluar con perfil incompleto, aclarar una incertidumbre y actualizar la evaluación.",
+      "turns": [
+        "¿Puedo participar en <CALL_ID> de <SOURCE>? Somos una PYME española.",
+        "Participaríamos con una universidad francesa."
+      ],
+      "expected_behavior": [
+        "Solicitar una evaluación profunda solo para la convocatoria indicada.",
+        "Explicar incertidumbres y hacer una pregunta concreta.",
+        "Guardar el dato nuevo con referencia al segundo mensaje y versión de perfil nueva.",
+        "Reevaluar contra requisitos verificados reutilizables, sin repetir la investigación compatible."
+      ]
+    }
+  ]
+}

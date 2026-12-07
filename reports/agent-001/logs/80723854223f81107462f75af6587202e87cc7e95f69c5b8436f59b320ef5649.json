@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Convocatoria para crear una asociación europea cofinanciada centrada en el patrimonio cultural resiliente, abordando la triple crisis planetaria (cambio climático, contaminación y pérdida de biodiversidad) mediante la integración de ciencias del clima y patrimonio cultural.",
+    "topics": [
+      "HORIZON-CL2-2025-03-HERITAGE-01"
+    ],
+    "sectors": [
+      "Patrimonio Cultural",
+      "Cambio Climático",
+      "Ciencias Sociales y Humanidades (SSH)",
+      "Ciencias Naturales y Formales (STEAM)"
+    ],
+    "activities": [
+      "Desarrollo de una Agenda Estratégica de Investigación e Innovación a largo plazo",
+      "Creación de redes transnacionales entre actores de la UE, países asociados y mundiales",
+      "Generación de recomendaciones políticas basadas en investigación para gestores públicos",
+      "Intercambio de datos, herramientas y metodologías entre sectores",
+      "Fomento de la adaptación y mitigación del cambio climático en sitios y colecciones culturales"
+    ],
+    "target_entities": [
+      "Organismos financiadores de I+D",
+      "Gestores públicos y responsables políticos",
+      "Comunidades científicas",
+      "Profesionales del patrimonio cultural",
+      "Empresas",
+      "Ciudadanos e innovadores",
+      "Entidades de investigación (ej. HERA, CHANSE, JPI Climate)"
+    ],
+    "geographic_scope": [
+      "Unión Europea",
+      "Países Asociados",
+      "Mundial"
+    ],
+    "participation_mode": "consortium",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Convocatoria para crear una asociación europea cofinanciada centrada en el patrimonio cultural resiliente, abordando la triple crisis planetaria (cambio climático, contaminación y pérdida de biodiversidad) mediante la integración de ciencias del clima y patrimonio cultural.\",\n  \"topics\": [\n    \"HORIZON-CL2-2025-03-HERITAGE-01\"\n  ],\n  \"sectors\": [\n    \"Patrimonio Cultural\",\n    \"Cambio Climático\",\n    \"Ciencias Sociales y Humanidades (SSH)\",\n    \"Ciencias Naturales y Formales (STEAM)\"\n  ],\n  \"activities\": [\n    \"Desarrollo de una Agenda Estratégica de Investigación e Innovación a largo plazo\",\n    \"Creación de redes transnacionales entre actores de la UE, países asociados y mundiales\",\n    \"Generación de recomendaciones políticas basadas en investigación para gestores públicos\",\n    \"Intercambio de datos, herramientas y metodologías entre sectores\",\n    \"Fomento de la adaptación y mitigación del cambio climático en sitios y colecciones culturales\"\n  ],\n  \"target_entities\": [\n    \"Organismos financiadores de I+D\",\n    \"Gestores públicos y responsables políticos\",\n    \"Comunidades científicas\",\n    \"Profesionales del patrimonio cultural\",\n    \"Empresas\",\n    \"Ciudadanos e innovadores\",\n    \"Entidades de investigación (ej. HERA, CHANSE, JPI Climate)\"\n  ],\n  \"geographic_scope\": [\n    \"Unión Europea\",\n    \"Países Asociados\",\n    \"Mundial\"\n  ],\n  \"participation_mode\": \"consortium\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 9262.18209599756,
+  "input_tokens": 1993,
+  "output_tokens": 396,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 2234,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 512,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"109994\": [\n        {\n          \"action\": \"HORIZON-CL2-2025-03-HERITAGE-01 - HORIZON-COFUND HORIZON Programme Cofund Actions\",\n          \"budgetYearMap\": {\n            \"2025\": \"60000000\"\n          },\n          \"deadlineDates\": [\n            \"2025-10-15\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 60000000,\n          \"minContribution\": 60000000,\n          \"plannedOpeningDate\": \"2025-05-15\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2025\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"47942210\",\n      \"47942255\"\n    ],\n    \"identifier\": \"HORIZON-CL2-2025-03-HERITAGE-01\",\n    \"parent_call_id\": \"HORIZON-CL2-2025-03\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Co-funded European partnership for Resilient Cultural Heritage\",\n    \"topic_id\": \"HORIZON-CL2-2025-03-HERITAGE-01\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2025-10-15T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: In line with the European Climate Law [1] and its vision for a climate-neutral and resilient Europe by 2050, this topic aims at supporting transnational activities which will enable or contribute to several expected impacts of the Horizon Europe programme and its 2 nd Strategic Plan 2025-2027, in particular expected impact 8, related to realising the full potential of cultural heritage, and impact 21, related to advancing science for a fair transition to a climate-neutral and resilient society. [2] To that end, proposals under this topic should contribute to all of the following expected outcomes: Public funders of research and innovation actions, policy-makers and research communities are provided with a holistic and strategic research and innovation multi-annual programme of activities related to cultural heritage [3] and resilience (European Partnership for Resilient Cultural Heritage, hereafter referred to as partnership), including challenges, expected impacts, outcomes, objectives, governance, and opportunities for cooperation contributing to the achievement of the relevant UN Sustainable Development Goals (SDGs) [4] and the targets of the Paris Agreement [5] ; Investments in research and innovation at the intersection of cultural heritage and climate change sciences are increased and better co-ordinated between the two fields of research through the sharing of findings, data, tools and methodologies across sectors for the benefit of the society as a whole. To this end, research-based policy recommendations will be proposed to policy- and decision-makers in different sectors of governance at national and regional levels, with a view to overcoming existing fragmentation in the European Research Area (ERA); Research funders, businesses, policymakers, cultural heritage professionals and research communities from various scientific disciplines covered by STEAM (natural and formal sciences, technology, engineering, arts and mathematics) and SSH (social sciences and humanities), as well as actors from different economic sectors will work towards common objectives and measures. The long-term Strategic Research and Innovation Agenda (SRIA) for the partnership will aim to demonstrate the role and potential of tangible and intangible cultural heritage in advancing Europe’s climate neutrality and green transition by providing innovative and traditional knowledge-based solutions; A significantly strengthened scientific knowledge base at the intersection of heritage- and climate sciences contributes to more effective climate change adaptation and mitigation measures. Policy-makers and various stakeholders, including local communities, should be enabled to learn and draw lessons from the past, design and tailor risk management to specific threats and the resulting challenges for the traditions and living areas of different populations, cultural landscapes and sites, monuments, intangible cultural heritage and other assets, such as museums, libraries and archives collections under their responsibility; European cultural heritage professionals and stakeholders will engage with a wide range of partners from the EU, Associated Countries and worldwide, in the research and innovation actions under the partnership to address the global challenges of climate change, deploy good practices and enhance cultural heritage transnational research, its societal impact and Europe’s leading position in the field of cultural heritage and climate neutrality. Scope: The challenge of cultural heritage lies in preserving and safeguarding a society's rich history, traditions, artefacts, and knowledge. This involves addressing issues such as deterioration, damage, theft, conflict, changing societal values and new challenges such as the climate change. In addition, it is essential to strike a balance between accessibility for future generations and respect for cultural sensitivities. Proposals for the co-funded partnership on resilient cultural heritage must aim to enhance efforts to better understand and mitigate the effects of the triple planetary crisis (climate change, pollution and biodiversity loss), with focus on the impact of climate change on tangible and intangible cultural heritage, in line with the EU’s cultural and environmental policies, embodied in the Creative Europe programme and the European Green Deal. [6] The partnership will focus on resilience as the individual and collective capacity to anticipate, respond and adapt to situations where the protection and safeguarding of cultural heritage becomes more challenging due to increased risks of loss and damage. At the same time, the potential of cultural heritage to support resilience needs to be harnessed, as cultural heritage has a strong societal, environmental, economic ,psychological and well-being dimension and contributes to the construction and preservation of individual and collective identity and acceptance of incoming changes. Through its ability to bring together different stakeholders (e.g. research funders, cultural heritage authorities and professionals, citizens, innovators, policy-makers), the partnership will create a critical mass of resources to implement a long-term Strategic Research and Innovation Agenda (SRIA), building on the work of the Joint Programming Initiative (JPI) Cultural Heritage and the ARCHE Coordination and Support Action funded under Horizon Europe 2021 call for proposals in Cluster 2. Proposals should build on existing knowledge, activities and networks, notably the ones funded by the European Union, to the extent appropriate. The input of other ERA entities such as HERA [7] , CHANSE [8] , the JPI Climate [9] may be considered. Proposals should in addition take into account the findings of the first-ever European Climate Risk Assessment (EUCRA) report [10] , which calls for decisive evidence-based actions to prevent lock-in in maladaptive pathways to address climate-related risks, such as in land-use planning and long-lived infrastructure. The partnership is expected to contribute to the Communication Managing climate risks - protecting people and prosperity , which requires improving the science base for future adaptation actions and aims to foster innovation and build resilience. [11] The partnership should also develop its activities considering the 8 th Environment Action Programme Mid-Term Review as published in March 2024. [12] Given that climate change is leading to an increase in \",\n  \"identifier\": \"HORIZON-CL2-2025-03-HERITAGE-01\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2025-05-15T00:00:00.000+0000\",\n  \"programme\": \"Cluster 2 Partnerships\",\n  \"source\": \"sedia\",\n  \"status\": \"Closed\",\n  \"supplementary_fragments\": [],\n  \"title\": \"Co-funded European partnership for Resilient Cultural Heritage\",\n  \"topics\": [\n    \"HORIZON-CL2-2025-03-HERITAGE-01\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2025-03-HERITAGE-01\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL2-2025-03-HERITAGE-01"
+  },
+  "model": "qwen",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "76ef741fe3cc5bfcafe51f2eafeb13ee1ee2e8450666bae307380bdf0c3de561",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-1dbbd794c005-76ef741fe3cc5bfc.json"
+}

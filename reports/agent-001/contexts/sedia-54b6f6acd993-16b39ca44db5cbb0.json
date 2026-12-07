@@ -1,0 +1,167 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "113289": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-28 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "budgetYearMap": {
+              "2027": "6000000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 6000000,
+            "minContribution": 6000000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ],
+        "113290": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-16 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "28500000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 9500000,
+            "minContribution": 9500000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ],
+        "113291": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-32 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "30000000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 10000000,
+            "minContribution": 10000000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ],
+        "113292": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-26 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "28500000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 9500000,
+            "minContribution": 9500000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ],
+        "113293": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-25 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "28500000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 9500000,
+            "minContribution": 9500000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ],
+        "113294": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-17 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "18000000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 6000000,
+            "minContribution": 6000000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ],
+        "113295": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-27 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "22500000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 7500000,
+            "minContribution": 7500000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ],
+        "113296": [
+          {
+            "action": "HORIZON-CL5-2027-07-D3-11 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "17000000"
+            },
+            "deadlineDates": [
+              "2027-12-01"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 8500000,
+            "minContribution": 8500000,
+            "plannedOpeningDate": "2027-08-04"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2027"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "50129948",
+        "50161357"
+      ],
+      "identifier": "HORIZON-CL5-2027-07-D3-28",
+      "parent_call_id": "HORIZON-CL5-2027-07",
+      "programme": null,
+      "source": "sedia",
+      "title": "Community of practice - Data-Driven Decision-Making in Energy",
+      "topic_id": "HORIZON-CL5-2027-07-D3-28",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2027-12-01T00:00:00.000+0000",
+    "description": "Expected Outcome: Project results are expected to contribute to all the following expected outcomes: Enhanced EU cooperation to generate knowledge sharing on data and analytics used for the planning and operation of European grids, and market integration; Better EU coordination with regard to planning and simulation tools to support the development of electricity grids and integration of RES are made available to the research, academia, grid operators, and key actors in the energy value chains; Coordinated processes to generate new and innovative open-source solutions, software modules etc. that are added to the existing and/or new repositories that support the development of grids and integration of high shares of RES; Improved EU-wide cooperation and coordination of actions on developing and utilising innovative data-driven solutions for energy, including AI-powered tools. Support to researchers and research organizations to maintain their research results FAIR (findable, accessible, interoperable, reusable) beyond research project ending and accommodating for technology evolution. Promotion of opensource practices and collaboration across the energy sector value chain to foster the industrialization of shared methods and standards in and by the energy industry. Scope: Projects are expected to: Facilitate the coordination and cooperation of key actors in the energy value chains (e.g. grid operators, research and academia, providers of technologies and solutions, energy suppliers, providers of energy services traded on energy markets, representatives of consumers) to build a community of practice focused on developing and maintaining key tools and technologies for using data and analytics in planning, operating and maintaining the European electricity grids, while actively managing high shares of RES in the system; Involve, cooperate with, and/or build synergies with major European and international initiatives and groupings that are active in this field; Create a European ecosystem of innovation hubs that bring together key stakeholders in the energy sector to collaborate on digitalization projects, providing a space for experimentation and agile innovation; Showcase targeted cooperation between grid operators and research & academia for implementing specific projects and/or programmes; Build blueprints, methodologies, and repositories of open-source solutions for enhanced simulations, observation, forecasting, infrastructure asset management, and decision-making in energy with a view to reduce the overall costs of system operation; Promote the use of modern solutions, such as digital twins and AI-enabled systems. Selected projects are expected to contribute to the BRIDGE initiative [1] and actively participate in its activities. [1] https://bridge-smart-grid-storage-systems-digital-projects.ec.europa.eu/",
+    "identifier": "HORIZON-CL5-2027-07-D3-28",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2027-08-04T00:00:00.000+0000",
+    "programme": "ENERGY",
+    "source": "sedia",
+    "status": "Forthcoming",
+    "title": "Community of practice - Data-Driven Decision-Making in Energy",
+    "topics": [
+      "HORIZON-CL5-2027-07-D3-28"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-07-D3-28"
+  },
+  "fingerprint": "16b39ca44db5cbb0280ad6c458b16170ca012db2fa449f872d7430be3c9299ac",
+  "references": []
+}

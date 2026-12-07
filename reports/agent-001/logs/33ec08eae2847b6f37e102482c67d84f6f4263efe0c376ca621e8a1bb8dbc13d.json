@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Convocatoria para proyectos de investigación e innovación sobre la salud de ecosistemas y especies silvestres, predicciones de impactos en la salud humana frente a estrésores emergentes (cambio climático, contaminación) desde un enfoque One Health.",
+    "topics": [
+      "salud_ecosistemas",
+      "especies_silvestres",
+      "impactos_salud_humana",
+      "estrésores_emergentes",
+      "enfoque_one_health"
+    ],
+    "sectors": [
+      "biodiversidad",
+      "salud_publica",
+      "medio_ambiente",
+      "ciencia_clima"
+    ],
+    "activities": [
+      "investigación_transdisciplinaria",
+      "monitoreo_ecosistemas",
+      "predicción_riesgos_salud",
+      "análisis_interconexiones_especies_humanidad"
+    ],
+    "target_entities": [
+      "universidades",
+      "centros_investigación",
+      "empresas_tecnología_verde",
+      "organizaciones_no_gubernamentales",
+      "instituciones_publicas"
+    ],
+    "geographic_scope": [
+      "europeo",
+      "internacional"
+    ],
+    "participation_mode": "consortium",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Convocatoria para proyectos de investigación e innovación sobre la salud de ecosistemas y especies silvestres, predicciones de impactos en la salud humana frente a estrésores emergentes (cambio climático, contaminación) desde un enfoque One Health.\",\n  \"topics\": [\n    \"salud_ecosistemas\",\n    \"especies_silvestres\",\n    \"impactos_salud_humana\",\n    \"estrésores_emergentes\",\n    \"enfoque_one_health\"\n  ],\n  \"sectors\": [\n    \"biodiversidad\",\n    \"salud_publica\",\n    \"medio_ambiente\",\n    \"ciencia_clima\"\n  ],\n  \"activities\": [\n    \"investigación_transdisciplinaria\",\n    \"monitoreo_ecosistemas\",\n    \"predicción_riesgos_salud\",\n    \"análisis_interconexiones_especies_humanidad\"\n  ],\n  \"target_entities\": [\n    \"universidades\",\n    \"centros_investigación\",\n    \"empresas_tecnología_verde\",\n    \"organizaciones_no_gubernamentales\",\n    \"instituciones_publicas\"\n  ],\n  \"geographic_scope\": [\n    \"europeo\",\n    \"internacional\"\n  ],\n  \"participation_mode\": \"consortium\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 9339.066499000182,
+  "input_tokens": 5083,
+  "output_tokens": 316,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 3516,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 704,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"113145\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-08 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113146\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-10 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"6000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113147\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-09 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113148\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-05 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"14000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 7000000,\n          \"minContribution\": 7000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113149\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-ZEROPOLLUTION-03 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113150\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-04 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"24000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 8000000,\n          \"minContribution\": 8000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113151\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-ZEROPOLLUTION-01 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 4000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113152\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-08 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113153\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-05 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"9000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113154\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-02 - HORIZON-CSA HORIZON Coordination and Support Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"7000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 7000000,\n          \"minContribution\": 7000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113155\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-02 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"10000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 5000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113156\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-06 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"14000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 7000000,\n          \"minContribution\": 7000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113157\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-09 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113158\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-01 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"10000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 5000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113159\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-07 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"14000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 7000000,\n          \"minContribution\": 7000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113160\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-04 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"9000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113161\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-ZEROPOLLUTION-02 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"9800000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 4900000,\n          \"minContribution\": 4900000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113162\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-03 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"10000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 5000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113163\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-ZEROPOLLUTION-04 - HORIZON-CSA HORIZON Coordination and Support Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"3000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 3000000,\n          \"minContribution\": 3000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113164\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-06 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113165\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-01 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"10000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 5000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113166\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-CIRCBIO-07 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"14000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 7000000,\n          \"minContribution\": 7000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ],\n      \"113167\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-01-BIODIV-03 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"14000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-22\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 7000000,\n          \"minContribution\": 7000000,\n          \"plannedOpeningDate\": \"2027-04-20\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2027\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"50143298\",\n      \"50144450\"\n    ],\n    \"identifier\": \"HORIZON-CL6-2027-01-BIODIV-07\",\n    \"parent_call_id\": \"HORIZON-CL6-2027-01\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Health of ecosystems and wild species, predictions and impacts on human health, in the face of existing and emerging stressors, from a One Health approach\",\n    \"topic_id\": \"HORIZON-CL6-2027-01-BIODIV-07\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2027-09-22T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: Project results are expected to contribute to all the following expected outcomes: transdisciplinary research communities work together to predict the health of ecosystems and wild species (including physiology, genetic diversity, population distribution and ecology) in the face of the existing and emerging stressors induced by the indirect and direct drivers of biodiversity loss (including but not restricted to climate change and pollution), through increased knowledge and monitoring; policymakers, public authorities, stakeholders and citizens better understand the interlinkages between wild species and ecosystems health, domestic animal and plant health and human health. The progress of public au\",\n  \"identifier\": \"HORIZON-CL6-2027-01-BIODIV-07\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2027-04-20T00:00:00.000+0000\",\n  \"programme\": \"Call 01 - single stage (2027)\",\n  \"source\": \"sedia\",\n  \"status\": \"Forthcoming\",\n  \"supplementary_fragments\": [],\n  \"title\": \"Health of ecosystems and wild species, predictions and impacts on human health, in the face of existing and emerging stressors, from a One Health approach\",\n  \"topics\": [\n    \"HORIZON-CL6-2027-01-BIODIV-07\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-BIODIV-07\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL6-2027-01-BIODIV-07"
+  },
+  "model": "qwen",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "8dd3f164746fab6dcf6bf2cb54f9b1c68c92efe21b4454f0106a5adfaba816bf",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-4e6109ae4286-8dd3f164746fab6d.json"
+}

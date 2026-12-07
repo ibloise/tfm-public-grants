@@ -1,0 +1,88 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "113286": [
+          {
+            "action": "HORIZON-HLTH-2027-03-TOOL-08 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "budgetYearMap": {
+              "2027": "2900000"
+            },
+            "deadlineDates": [
+              "2027-09-16"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 2900000,
+            "minContribution": 2900000,
+            "plannedOpeningDate": "2027-06-03"
+          }
+        ],
+        "113287": [
+          {
+            "action": "HORIZON-HLTH-2027-03-TOOL-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "39300000"
+            },
+            "deadlineDates": [
+              "2027-09-16"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 4,
+            "maxContribution": 10000000,
+            "minContribution": 7000000,
+            "plannedOpeningDate": "2027-06-03"
+          }
+        ],
+        "113288": [
+          {
+            "action": "HORIZON-HLTH-2027-03-TOOL-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "39300000"
+            },
+            "deadlineDates": [
+              "2027-09-16"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 4,
+            "maxContribution": 12000000,
+            "minContribution": 10000000,
+            "plannedOpeningDate": "2027-06-03"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2027"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "50161195",
+        "50161316"
+      ],
+      "identifier": "HORIZON-HLTH-2027-03-TOOL-08",
+      "parent_call_id": "HORIZON-HLTH-2027-03",
+      "programme": null,
+      "source": "sedia",
+      "title": "Towards the next generation of frontier Artificial Intelligence models for healthcare",
+      "topic_id": "HORIZON-HLTH-2027-03-TOOL-08",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2027-09-16T00:00:00.000+0000",
+    "description": "Expected Outcome: This topic aims at supporting activities that are enabling or contributing to one or several expected impacts of destination “Developing and using new tools, technologies and digital solutions for a healthy society”. To that end, proposals under this topic should aim to deliver results that are directed at, tailored towards and contributing to all the following expected outcomes: Researchers and innovators benefit from an improved understanding of how to develop and use the next generation of frontier Artificial Intelligence (AI) models for healthcare, including how to leverage AI Factories and how to combine and expand the capabilities of existing foundation models towards inclusive and personalised medicine. Researchers and innovators benefit from an improved understanding of how to leverage highly heterogeneous and multimodal health data spanning a range of anatomical scales (i.e. the micro to the macro level). Multidisciplinary stakeholders have access to a collaboratively created roadmap for developing the next generation of frontier AI models for healthcare. Scope: The AI Continent Action Plan [1] identifies the health sector, encompassing life sciences, medical devices and healthcare delivery, as one of the key strategic sectors. The action will contribute to making European life sciences [2] and healthcare more impactful and productive by fostering the full integration of advanced AI in the health sector and biomedical research, along the objectives of the AI in Science strategy [3] and Apply AI strategy [4] . Healthcare typically involves the combining of multimodal data, ranging from electronic health records through imaging and laboratory to molecular and omics data. This information combination is performed by specialists and is often challenging towards optimised patient care. In Europe, the growing amount of accessible multimodal health data, including via the forthcoming European Health Data Space (EHDS) [5] , combined with the increasing availability of high-performance computing facilities (e.g. AI Factories), presents a unique opportunity to develop the next generation of frontier AI models for healthcare. This action anticipates and operationalises the use of such federated infrastructures for research and innovation. Moreover, regulations such as the EHDS regulation and AI Act [6] steer the direction into building an ecosystem fostering ethical and safe innovation on AI in healthcare. AI models are becoming increasingly complex and able to tackle increasingly challenging tasks. This topic will lay the foundation for the development of the next generation of frontier AI models, paving the way for new, advanced AI-powered solutions to increase efficiency and efficacy in the health sector towards improved patient outcomes. It will leverage results, methodologies, data etc. of other relevant EU-funded projects. Proposals should include all the following coordination and support activities, ensuring multidisciplinary approaches and a broad representation of stakeholders in the consortium (e.g. healthcare professionals, patients, biomedical scientists, AI developers, data engineers, ethics experts): Community building: build a large-scale and diverse pan-European community of stakeholders with the multidisciplinary expertise united as required to develop the next generation of frontier AI models for healthcare, with a view to leveraging as a community the potential of AI Factories. Where relevant, this should build on and strengthen existing EU-funded communities and networks, and could pave the way for a formalised long-term collaboration under one of the available EU instruments. Roadmap creation: review previous research to identify the most promising AI models and model development approaches. In addition, risk assess and review evidence on safety and efficacy of existing AI models with reference to the AI Act, related regulatory provisions (including any jurisprudence) and ethical and security considerations, so that frontier AI model development can proceed on a well-informed basis. Finally, create a roadmap for developing the next generation of frontier AI models. Dataset identification, curation, expansion and use: i) identification: identify the most suitable existing datasets for the development of frontier AI models for healthcare, ii) curation: identify how to validate the datasets, ensure dataset interoperability, and convert datasets into formats suitable for frontier AI model development, iii) expansion: identify additional datasets and/or annotations required for frontier AI model development, especially to ensure that datasets are representative and iv) use: identify methods and required infrastructure to allow privacy-preserving use and further expansion of the datasets in alignment with and through the EHDS. Frontier AI model preparatory activities: mapping approaches for training and evaluating frontier AI models (e.g. approaches to combine foundation models for life sciences and healthcare delivery in order to develop more advanced and multidisciplinary models towards personalised medicine). The approaches should cover all trustworthy AI aspects [7] . This action should take into account the results of other relevant projects on AI in health, in particular in the two GenAI4EU topics HORIZON-HLTH-2025-01-CARE-01: “End user-driven application of Generative Artificial Intelligence models in healthcare (GenAI4EU)” and HORIZON-HLTH-2025-01-TOOL-03: “Leveraging multimodal data to advance Generative Artificial Intelligence applicability in biomedical research (GenAI4EU)”, and leverage the AI Factories and specialised health data infrastructures funded under the Digital Europe Programme [8] , biobanks, relevant ERICs [9] , as well as the data resources accessible through the EHDS infrastructure starting in 2029, funded under EU4Health Programme (2021-2027) [10] . This topic requires the effective contribution of social sciences and humanities (SSH) disciplines and the inclusion of relevant SSH expertise, in order to produce meaningful and significant effects enhancing the societal impact of the related research activities. [1] https://digital-strategy.ec.europa.eu/en/library/ai-continent-action-plan [2] https://research-and-innovation.ec.europa.eu/strategy/strategy-research-and-innovation/jobs-and-economy/towards-strategy-european-life-sciences_en ; https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1686 [3] https://research",
+    "identifier": "HORIZON-HLTH-2027-03-TOOL-08",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2027-06-03T00:00:00.000+0000",
+    "programme": "Cluster 1 - Health (Single stage - 2027/2)",
+    "source": "sedia",
+    "status": "31094501",
+    "supplementary_fragments": [],
+    "title": "Towards the next generation of frontier Artificial Intelligence models for healthcare",
+    "topics": [
+      "HORIZON-HLTH-2027-03-TOOL-08"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-03-TOOL-08"
+  },
+  "fingerprint": "0647a02feb97838e8854f518c6e9a425e0c5e57926a77efee9630e178e0d9f2d",
+  "references": []
+}

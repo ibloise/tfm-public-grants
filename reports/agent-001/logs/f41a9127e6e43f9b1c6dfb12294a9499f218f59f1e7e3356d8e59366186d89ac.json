@@ -1,0 +1,176 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Convocatoria para desarrollar herramientas y tecnologías innovadoras que apoyen la adaptación de la salud a los cambios climáticos, mediante **Pre-commercial Procurement (PCP)**. Enfocada en soluciones para aumentar la resiliencia y preparación de sistemas de salud, comunidades e individuos frente a riesgos climáticos y ambientales. Prioriza tecnologías en vigilancia, prevención, gestión de riesgos y diagnóstico, con participación de consorcios de compradores públicos (autoridades, organizaciones de salud, etc.).",
+    "topics": [
+      "Adaptación climática y salud",
+      "Tecnologías para riesgos climáticos y ambientales",
+      "Vigilancia en tiempo real y alertas tempranas",
+      "Resiliencia de sistemas de salud",
+      "Herramientas de gestión de riesgos sanitarios",
+      "Soluciones para entornos climáticos y ecológicos",
+      "Innovación en salud pública y prevención"
+    ],
+    "sectors": [
+      "Salud pública",
+      "Tecnologías ambientales",
+      "Salud y clima",
+      "Gestión de riesgos",
+      "Tecnologías geospaciales",
+      "Innovación en servicios de salud"
+    ],
+    "activities": [
+      "Desarrollo de tecnologías de vigilancia climática y salud",
+      "Herramientas de decisión para autoridades locales",
+      "Sistemas de alerta temprana para riesgos climáticos",
+      "Tecnologías para infraestructura sanitaria resiliente",
+      "Modelos predictivos de riesgos ambientales",
+      "Soluciones para gestión de riesgos en comunidades",
+      "Reducción de exposición a factores climáticos y ambientales",
+      "Integración de datos de infraestructuras europeas de investigación"
+    ],
+    "target_entities": [
+      "Consorcios de compradores públicos (autoridades locales, gobiernos, hospitales)",
+      "Organizaciones de salud pública",
+      "Entidades de protección civil",
+      "Servicios de atención primaria",
+      "Organizaciones de gestión ambiental",
+      "Investigadores y desarrolladores de soluciones innovadoras (indirectamente, mediante licitaciones posteriores)"
+    ],
+    "geographic_scope": [
+      "UE (enfoque en consorcios con necesidades similares en múltiples regiones)",
+      "Ámbito europeo (colaboración transfronteriza)"
+    ],
+    "participation_mode": "consortium",
+    "funding_type": "other"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Convocatoria para desarrollar herramientas y tecnologías innovadoras que apoyen la adaptación de la salud a los cambios climáticos, mediante **Pre-commercial Procurement (PCP)**. Enfocada en soluciones para aumentar la resiliencia y preparación de sistemas de salud, comunidades e individuos frente a riesgos climáticos y ambientales. Prioriza tecnologías en vigilancia, prevención, gestión de riesgos y diagnóstico, con participación de consorcios de compradores públicos (autoridades, organizaciones de salud, etc.).\",\n  \"topics\": [\n    \"Adaptación climática y salud\",\n    \"Tecnologías para riesgos climáticos y ambientales\",\n    \"Vigilancia en tiempo real y alertas tempranas\",\n    \"Resiliencia de sistemas de salud\",\n    \"Herramientas de gestión de riesgos sanitarios\",\n    \"Soluciones para entornos climáticos y ecológicos\",\n    \"Innovación en salud pública y prevención\"\n  ],\n  \"sectors\": [\n    \"Salud pública\",\n    \"Tecnologías ambientales\",\n    \"Salud y clima\",\n    \"Gestión de riesgos\",\n    \"Tecnologías geospaciales\",\n    \"Innovación en servicios de salud\"\n  ],\n  \"activities\": [\n    \"Desarrollo de tecnologías de vigilancia climática y salud\",\n    \"Herramientas de decisión para autoridades locales\",\n    \"Sistemas de alerta temprana para riesgos climáticos\",\n    \"Tecnologías para infraestructura sanitaria resiliente\",\n    \"Modelos predictivos de riesgos ambientales\",\n    \"Soluciones para gestión de riesgos en comunidades\",\n    \"Reducción de exposición a factores climáticos y ambientales\",\n    \"Integración de datos de infraestructuras europeas de investigación\"\n  ],\n  \"target_entities\": [\n    \"Consorcios de compradores públicos (autoridades locales, gobiernos, hospitales)\",\n    \"Organizaciones de salud pública\",\n    \"Entidades de protección civil\",\n    \"Servicios de atención primaria\",\n    \"Organizaciones de gestión ambiental\",\n    \"Investigadores y desarrolladores de soluciones innovadoras (indirectamente, mediante licitaciones posteriores)\"\n  ],\n  \"geographic_scope\": [\n    \"UE (enfoque en consorcios con necesidades similares en múltiples regiones)\",\n    \"Ámbito europeo (colaboración transfronteriza)\"\n  ],\n  \"participation_mode\": \"consortium\",\n  \"funding_type\": \"other\"\n}",
+  "latency_ms": 12091.424412996275,
+  "input_tokens": 3207,
+  "output_tokens": 538,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "ministral-3:8b",
+  "effective_model": {
+    "name": "ministral-3:8b",
+    "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+    "family": "mistral3",
+    "families": [
+      "mistral3"
+    ],
+    "parameter_size": "8.9B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 6356048280,
+      "size_vram": 6356048280,
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "name": "ministral-3:8b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 2940,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 588,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"113106\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-DISEASE-08 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"44200000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 5,\n          \"maxContribution\": 10000000,\n          \"minContribution\": 8000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113107\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03 - HORIZON-PCP HORIZON Pre-commercial Procurement\",\n          \"budgetYearMap\": {\n            \"2027\": \"20000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113108\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-ENVHLTH-02 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"45000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 11000000,\n          \"minContribution\": 10000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113109\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-CARE-02 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"38000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 10000000,\n          \"minContribution\": 8000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113110\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-STAYHLTH-01 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"39300000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 5,\n          \"maxContribution\": 8000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113111\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-DISEASE-05 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"44200000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 5,\n          \"maxContribution\": 11000000,\n          \"minContribution\": 9000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113112\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-DISEASE-07 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"37300000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 10000000,\n          \"minContribution\": 9000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113113\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-DISEASE-06 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"37300000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 10000000,\n          \"minContribution\": 9000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113114\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-IND-01 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"24500000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 8000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ],\n      \"113115\": [\n        {\n          \"action\": \"HORIZON-HLTH-2027-01-DISEASE-10 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"11800000\"\n          },\n          \"deadlineDates\": [\n            \"2027-02-17\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 4000000,\n          \"minContribution\": 3000000,\n          \"plannedOpeningDate\": \"2026-10-29\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2027\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"50140201\",\n      \"50140305\"\n    ],\n    \"identifier\": \"HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03\",\n    \"parent_call_id\": \"HORIZON-HLTH-2027-01\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Tools and technologies to support health adaptation to climate change\",\n    \"topic_id\": \"HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2027-02-17T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: This topic aims at supporting activities that are enabling or contributing to one or several expected impacts of destination “Living and working in a health-promoting environment” and the EU Mission on Adaptation to Climate Change. To that end, proposals under this topic should aim to deliver results that are directed at, tailored towards and contributing to most of the following expected outcomes: Populations, public authorities and healthcare systems benefit from innovative solutions and technologies to increase surveillance and prevention and reduce climatic and environmental health risks. Policymakers and public authorities develop and implement environment, climate change and health policies and interventions supported by nearly fit-for-use solutions that can be further upscaled and deployed. Scope: Enhancing the adaptive capacity and resilience of healthcare systems and communities is crucial to prevent and reduce the health impacts of climate change. However, many of the urgently needed technologies, tools, systems and solutions are still at an early developmental stage, relying on further support for development and testing. Proposals under this topic are expected to close this gap and build on innovations being developed in the field, supported through, among others, EU Research and Innovation (R&I) funding. In this context, Pre-commercial Procurement (PCP) projects can drive innovation and speed up the development of technologies for health adaptation to climate change by supporting the research and development of solutions to increase the resilience and preparedness of healthcare systems, communities and individuals against climate change. By focusing on early-stage solutions, PCP fosters collaboration between public sector buyers (e.g. public authorities, local authorities, health organisations) and private developers to create climate adaptation technologies, systems and solutions in the context of human health. These solutions will accelerate the transition to more climate-resilient healthcare systems and societies. PCP actions target consortia of procurers with similar needs that want to jointly procure the development of innovative solutions for supporting adaptation efforts. This topic does not provide direct funding to developers, industry or research organisations to perform Research and Development (R&D). They will be able to respond to the call for tenders launched by consortia of procurers funded under this topic. Proposals under this topic should support the development of innovative solutions, tools and models to enhance surveillance, prediction, prevention, risk management and diagnosis (e.g. testing), supporting the adaptation, resilience, and preparedness of healthcare systems and populations to climatic and climate-related environmental health risks. More specifically proposals can support any of the areas listed below: Geospatial technologies and decision-support frameworks that help local authorities and healthcare providers track at “high resolution” and better manage direct and indirect health risks related to climate change. Real-time risk surveillance and early-warning technologies and monitoring tools that provide critical information for timely decision-making and responses related to the health risks of climate change. Technologies and solutions that facilitate the transition to climate-resilient healthcare facilities and services. Activities targeting the general infrastructure (e.g. ventilation, construction or refurbishment) are out of scope. Technologies, tools, procedures and solutions for health risk management, prevention and resilience, enhancing strategies and interventions for health adaptation to climate change in communities and occupational settings. Innovative tools reducing risk and exposure to climate related environmental factors that exacerbate health risks. This topic considers tools and technologies that could be developed and tested to support adaptation at both the community and healthcare system levels [1] . This approach would comprehensively address the needs of health authorities and those of local authorities and public organisations involved in risk management. Consortium composition could include diverse stakeholders such as hospitals, primary healthcare providers, domestic care services, municipalities, civil protection entities and government agencies. The focus can extend beyond climate variables to include other related environmental and ecological factors (for example air pollution) that interact with climate change and impact public health. Proposals are encouraged to consider, where relevant, the data, expertise and services offered by European research infrastructures [2] in the environment, climate and health domain. Con\",\n  \"identifier\": \"HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2026-10-29T00:00:00.000+0000\",\n  \"programme\": \"Cluster 1 - Health (Single stage - 2027/1)\",\n  \"source\": \"sedia\",\n  \"status\": \"Open\",\n  \"supplementary_fragments\": [],\n  \"title\": \"Tools and technologies to support health adaptation to climate change\",\n  \"topics\": [\n    \"HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03"
+  },
+  "model": "ministral",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "5c9e32c40d39acfd9729be621dca5fabf43f98ae65dd59eef4db0c9de43ab3c3",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-ce5bd1fa9315-5c9e32c40d39acfd.json"
+}

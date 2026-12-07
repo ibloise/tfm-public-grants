@@ -1,0 +1,192 @@
+{
+  "calls": [
+    {
+      "closing_date": "2027-01-20T13:00:00.000+0000",
+      "context_fingerprint": "5ffd3301835cca3b96a3e2dd18b68652ab014b436bb51debc27b3fa9ea2da136",
+      "context_path": "contexts/sedia-97ff538fe85e-5ffd3301835cca3b.json",
+      "identifier": "EuropeAid/187805/ID/ACT/MA",
+      "programme": "111111",
+      "source": "sedia",
+      "title": "Strengthening Bank Al Maghrib capacities  in payment systems security, operational resilience and prevention of fraud in payment systems and instruments."
+    },
+    {
+      "closing_date": "2024-11-21T00:00:00.000+0000",
+      "context_fingerprint": "7d4d73248ad6cf2d90334c1922fd63473cbadb96c5cae3b3a9c6b308dbba6254",
+      "context_path": "contexts/sedia-0c3886138734-7d4d73248ad6cf2d.json",
+      "identifier": "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY",
+      "programme": "Advanced Digital Skills",
+      "source": "sedia",
+      "title": "Specialised Education Programmes in Key Capacity Areas"
+    },
+    {
+      "closing_date": "2027-09-15T00:00:00.000+0000",
+      "context_fingerprint": "39c938814fb6f3dfdee60eee0d4a301be3ab0cb60337f4560e5a431a984161d1",
+      "context_path": "contexts/sedia-be8ac726db0c-39c938814fb6f3df.json",
+      "identifier": "HORIZON-CL5-2027-05-D4-06",
+      "programme": "BATTERIES and ENERGY",
+      "source": "sedia",
+      "title": "Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres"
+    },
+    {
+      "closing_date": "2027-02-16T00:00:00.000+0000",
+      "context_fingerprint": "de8ae5cac4775892a02d427ec1ef32bcce1e3740b9b6fc652b0db592c1bb91d2",
+      "context_path": "contexts/sedia-69a388aa8a08-de8ae5cac4775892.json",
+      "identifier": "HORIZON-BRIDGING-2027-04-03",
+      "programme": "Bridging actions 2027",
+      "source": "sedia",
+      "title": "Bringing innovative climate preparedness and resilience solutions closer to the market"
+    },
+    {
+      "closing_date": "2027-03-04T00:00:00.000+0000",
+      "context_fingerprint": "04a79c70a21a9ddd18fc3d8aa77db3d581b37f97eb53511db54811d34211cb90",
+      "context_path": "contexts/sedia-0f7aa70eb052-04a79c70a21a9ddd.json",
+      "identifier": "HORIZON-CL5-2027-01-D1-13",
+      "programme": "CLIMATE",
+      "source": "sedia",
+      "title": "Next generation scenarios for informing climate and sustainability transitions"
+    },
+    {
+      "closing_date": "2027-09-22T00:00:00.000+0000",
+      "context_fingerprint": "8dd3f164746fab6dcf6bf2cb54f9b1c68c92efe21b4454f0106a5adfaba816bf",
+      "context_path": "contexts/sedia-4e6109ae4286-8dd3f164746fab6d.json",
+      "identifier": "HORIZON-CL6-2027-01-BIODIV-07",
+      "programme": "Call 01 - single stage (2027)",
+      "source": "sedia",
+      "title": "Health of ecosystems and wild species, predictions and impacts on human health, in the face of existing and emerging stressors, from a One Health approach"
+    },
+    {
+      "closing_date": "2027-09-23T00:00:00.000+0000",
+      "context_fingerprint": "c5eb21fa652e0bb0eef33a3b87a2499164ca171cc7cd30156e5e8ee94309ba5f",
+      "context_path": "contexts/sedia-1084dd9f8433-c5eb21fa652e0bb0.json",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-09",
+      "programme": "Call 02 - single stage (2027)",
+      "source": "sedia",
+      "title": "African Union – European Union Partnership on Food and Nutrition Security and Sustainable Agriculture (FNSSA)"
+    },
+    {
+      "closing_date": "2027-04-08T00:00:00.000+0000",
+      "context_fingerprint": "815f56a6bd2371dd87bf9e9bd7f31e3791da40e13cf7ccc4d80ad67ddd5564e8",
+      "context_path": "contexts/sedia-f63fd0a65dbb-815f56a6bd2371dd.json",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
+      "programme": "Call 02 - two-stage (2027)",
+      "source": "sedia",
+      "title": "Strengthening plant health: addressing emerging plant pest risks"
+    },
+    {
+      "closing_date": "2027-05-11T00:00:00.000+0000",
+      "context_fingerprint": "7f2e1413cb2c7ab9805572593370ae81714fa7b7fc239f577dda8be63f915672",
+      "context_path": "contexts/sedia-877c0509ab22-7f2e1413cb2c7ab9.json",
+      "identifier": "HORIZON-CL6-2027-03-GOVERNANCE-02",
+      "programme": "Call 03 - single stage (2027)",
+      "source": "sedia",
+      "title": "Improving analytical capacity for sustainable competitiveness of the agricultural sector"
+    },
+    {
+      "closing_date": "2026-11-26T00:00:00.000+0000",
+      "context_fingerprint": "bae2fc42d2ec588bd63444fa82749e5a0b9cc98bed4c0279d99d09d3b25176ad",
+      "context_path": "contexts/sedia-bec3f00136d0-bae2fc42d2ec588b.json",
+      "identifier": "HORIZON-CL6-2026-04-GOVERNANCE-01",
+      "programme": "Call 04 - single stage (2026)",
+      "source": "sedia",
+      "title": "Additional activities for the European Partnership of Agriculture of Data"
+    },
+    {
+      "closing_date": "2027-11-04T00:00:00.000+0000",
+      "context_fingerprint": "ad60d00ee0d85df5fb3d84b09cfcf1e5d1c901d8919a2bcd1e539665a9a16b93",
+      "context_path": "contexts/sedia-6683cfc8c9c3-ad60d00ee0d85df5.json",
+      "identifier": "HORIZON-CL3-2027-01-SSRI-03",
+      "programme": "Civil Security for Society 2027",
+      "source": "sedia",
+      "title": "Demand-led innovation in security"
+    },
+    {
+      "closing_date": "2027-02-17T00:00:00.000+0000",
+      "context_fingerprint": "5c9e32c40d39acfd9729be621dca5fabf43f98ae65dd59eef4db0c9de43ab3c3",
+      "context_path": "contexts/sedia-ce5bd1fa9315-5c9e32c40d39acfd.json",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-MISSCLIMA-03",
+      "programme": "Cluster 1 - Health (Single stage - 2027/1)",
+      "source": "sedia",
+      "title": "Tools and technologies to support health adaptation to climate change"
+    },
+    {
+      "closing_date": "2027-09-16T00:00:00.000+0000",
+      "context_fingerprint": "887286e2831d0ec16237f78123c3e617a1f1f6acffb7a45e5a037cd0b3c3d8f2",
+      "context_path": "contexts/sedia-4505e879a184-887286e2831d0ec1.json",
+      "identifier": "HORIZON-HLTH-2027-03-TOOL-08",
+      "programme": "Cluster 1 - Health (Single stage - 2027/2)",
+      "source": "sedia",
+      "title": "Towards the next generation of frontier Artificial Intelligence models for healthcare"
+    },
+    {
+      "closing_date": "2025-10-15T00:00:00.000+0000",
+      "context_fingerprint": "76ef741fe3cc5bfcafe51f2eafeb13ee1ee2e8450666bae307380bdf0c3de561",
+      "context_path": "contexts/sedia-1dbbd794c005-76ef741fe3cc5bfc.json",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "programme": "Cluster 2 Partnerships",
+      "source": "sedia",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage"
+    },
+    {
+      "closing_date": "2027-09-23T00:00:00.000+0000",
+      "context_fingerprint": "14657670cedff6b1040d21412c2b324f76cd227fea288fb26b34a10d6da85340",
+      "context_path": "contexts/sedia-10ffb00f816f-14657670cedff6b1.json",
+      "identifier": "HORIZON-CL2-2027-01-DEMOCRACY-04",
+      "programme": "Culture, Creativity and Inclusive Society - 2027",
+      "source": "sedia",
+      "title": "Addressing the impact of artificial intelligence, cyberviolence, and deepfakes on equality, democracy and inclusive societies"
+    },
+    {
+      "closing_date": "2027-03-18T00:00:00.000+0000",
+      "context_fingerprint": "ce19ee2e4e2c4f5b6405bad99db19043892aa284c6bcabd1c816296067d536b4",
+      "context_path": "contexts/sedia-9c7d353362fc-ce19ee2e4e2c4f5b.json",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
+      "programme": "DIGITAL",
+      "source": "sedia",
+      "title": "Apply AI: AI-Driven Robotics for Industry: Enabling System Integration and Adoption (IA) (Partnership in AI, Data and Robotics)"
+    },
+    {
+      "closing_date": "2024-05-29T00:00:00.000+0000",
+      "context_fingerprint": "e4e79ada44ab75e135347024c24774d69b0aac8a249b8fb0c07d715e8ba09495",
+      "context_path": "contexts/sedia-6e1de2ebe12c-e4e79ada44ab75e1.json",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "programme": "Deploying the Network of National coordination centers",
+      "source": "sedia",
+      "title": "Deploying The Network of National Coordination Centres with Member States"
+    },
+    {
+      "closing_date": "2027-12-01T00:00:00.000+0000",
+      "context_fingerprint": "16b39ca44db5cbb0280ad6c458b16170ca012db2fa449f872d7430be3c9299ac",
+      "context_path": "contexts/sedia-54b6f6acd993-16b39ca44db5cbb0.json",
+      "identifier": "HORIZON-CL5-2027-07-D3-28",
+      "programme": "ENERGY",
+      "source": "sedia",
+      "title": "Community of practice - Data-Driven Decision-Making in Energy"
+    },
+    {
+      "closing_date": "2027-09-15T00:00:00.000+0000",
+      "context_fingerprint": "8fe56a4ef52f433a4762f3022d3878c653634dc4a3240b151efcb6decc0fd631",
+      "context_path": "contexts/sedia-805dd1eb9fbb-8fe56a4ef52f433a.json",
+      "identifier": "HORIZON-CL3-2027-02-CS-ECCC-02",
+      "programme": "Indirectly Managed Action by the ECCC (2027)",
+      "source": "sedia",
+      "title": "Secure Computing Continuum (IoT, Edge, Cloud, Data spaces)"
+    },
+    {
+      "closing_date": "2023-03-23T00:00:00.000+0000",
+      "context_fingerprint": "fec3aa09db875d3f648b2abd7e0363262747f69fb91008a8d4860d589da44593",
+      "context_path": "contexts/sedia-b03c4dfe0760-fec3aa09db875d3f.json",
+      "identifier": "HORIZON-CL6-2023-GOVERNANCE-01-13",
+      "programme": "Innovative governance, environmental observations and digital solutions in support of the Green Deal",
+      "source": "sedia",
+      "title": "Open source solutions for edge, cloud and mixed model applications to strengthen production and administrative capacities in agriculture"
+    }
+  ],
+  "classifier_version": "agent-001-v1",
+  "corpus": "/home/ibloise/Programming/TFM/tfm-public-grants/corpus_exp001",
+  "created_at": "2026-12-06T18:56:05.613274+00:00",
+  "experiment": "AGENT-001",
+  "requested_limit": 20,
+  "sample_count": 20,
+  "seed": 1701,
+  "version": "agent-001-pilot-v1"
+}

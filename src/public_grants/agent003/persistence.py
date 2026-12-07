@@ -30,6 +30,9 @@ class Agent003Store:
     def followup_path(self,evaluation_id):return self.root/'evaluations'/evaluation_id/'followup.json'
     def followup(self,evaluation_id):return self._read(self.followup_path(evaluation_id))
     def save_followup(self,evaluation_id,value):self._atomic(self.followup_path(evaluation_id),value)
+    def overlay_path(self,evaluation_id):return self.root/'evaluations'/evaluation_id/'inventory-overlay.json'
+    def overlay(self,evaluation_id):return self._read(self.overlay_path(evaluation_id),{'findings':[],'contradictions':[]})
+    def save_overlay(self,evaluation_id,value):self._atomic(self.overlay_path(evaluation_id),value)
     def list_verifications(self):
         folder=self.root/'evaluations';rows=[]
         if folder.is_dir():

@@ -1,0 +1,164 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Convocatoria de Compra Precomercial (PCP) para innovación impulsada por la demanda en el ámbito de la seguridad civil, enfocada en identificar necesidades de usuarios, validar tecnologías y facilitar la comercialización de soluciones innovadoras a pymes y startups.",
+    "topics": [
+      "Compra precomercial",
+      "Innovación en seguridad civil",
+      "Validación de tecnología",
+      "Comercialización de soluciones"
+    ],
+    "sectors": [
+      "Seguridad civil",
+      "Tecnología y defensa",
+      "Pymes y startups"
+    ],
+    "activities": [
+      "Desarrollo de servicios de I+D en seguridad",
+      "Creación de prototipos tecnológicos",
+      "Análisis del estado del arte y mercado",
+      "Cooperación con responsables políticos",
+      "Pilotos de despliegue"
+    ],
+    "target_entities": [
+      "Pymes",
+      "Startups",
+      "Organismos públicos compradores",
+      "Practicantes de seguridad civil"
+    ],
+    "geographic_scope": [
+      "Unión Europea"
+    ],
+    "participation_mode": "consortium",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Convocatoria de Compra Precomercial (PCP) para innovación impulsada por la demanda en el ámbito de la seguridad civil, enfocada en identificar necesidades de usuarios, validar tecnologías y facilitar la comercialización de soluciones innovadoras a pymes y startups.\",\n  \"topics\": [\n    \"Compra precomercial\",\n    \"Innovación en seguridad civil\",\n    \"Validación de tecnología\",\n    \"Comercialización de soluciones\"\n  ],\n  \"sectors\": [\n    \"Seguridad civil\",\n    \"Tecnología y defensa\",\n    \"Pymes y startups\"\n  ],\n  \"activities\": [\n    \"Desarrollo de servicios de I+D en seguridad\",\n    \"Creación de prototipos tecnológicos\",\n    \"Análisis del estado del arte y mercado\",\n    \"Cooperación con responsables políticos\",\n    \"Pilotos de despliegue\"\n  ],\n  \"target_entities\": [\n    \"Pymes\",\n    \"Startups\",\n    \"Organismos públicos compradores\",\n    \"Practicantes de seguridad civil\"\n  ],\n  \"geographic_scope\": [\n    \"Unión Europea\"\n  ],\n  \"participation_mode\": \"consortium\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 8416.168581999955,
+  "input_tokens": 4243,
+  "output_tokens": 290,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 3249,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 650,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"113196\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-SSRI-01 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"4500000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 1500000,\n          \"minContribution\": 1500000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113197\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-BM-03 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"14000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 3500000,\n          \"minContribution\": 3500000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113198\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-BM-02 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"8000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 4000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113199\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-SSRI-03 - HORIZON-PCP HORIZON Pre-commercial Procurement\",\n          \"budgetYearMap\": {\n            \"2027\": \"5830000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 5830000,\n          \"minContribution\": 5830000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113200\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-DRS-01 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"7670000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 3835000,\n          \"minContribution\": 3835000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113201\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-INFRA-01 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113202\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-SSRI-02 - HORIZON-CSA HORIZON Coordination and Support Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"2000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 1000000,\n          \"minContribution\": 1000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113203\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-FCT-05 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"8000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 4000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113204\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-FCT-04 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"9000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 4500000,\n          \"minContribution\": 4500000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113205\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-BM-01 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"8000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 4000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113206\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-DRS-03 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"9000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 3000000,\n          \"minContribution\": 3000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113207\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-DRS-04 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"8000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 4000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113208\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-FCT-03 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"6000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 3000000,\n          \"minContribution\": 3000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113209\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-DRS-02 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"6000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 3000000,\n          \"minContribution\": 3000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113210\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-FCT-02 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"6000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 3000000,\n          \"minContribution\": 3000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113211\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-FCT-01 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"7833000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 7833000,\n          \"minContribution\": 7833000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113212\": [\n        {\n          \"action\": \"HORIZON-CL3-2027-01-INFRA-02 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"7670000\"\n          },\n          \"deadlineDates\": [\n            \"2027-11-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 3835000,\n          \"minContribution\": 3835000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2027\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"50147893\",\n      \"50147919\"\n    ],\n    \"identifier\": \"HORIZON-CL3-2027-01-SSRI-03\",\n    \"parent_call_id\": \"HORIZON-CL3-2027-01\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Demand-led innovation in security\",\n    \"topic_id\": \"HORIZON-CL3-2027-01-SSRI-03\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2027-11-04T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: Project results are expected to contribute to some or all of the following expected outcomes: A community of EU civil security practitioners with common user/functional needs for innovative technology solutions is identified, supported by an industrial base, in particular SMEs and Startups, to access the public procurement market and scale up their business; Procurers facilitate the commercialisation of the innovative solutions developed by their successful suppliers by providing them with first customer references for the validation and first pilot deployment; Tested and validated capacity of EU technology and industrial base to develop and produce technology prototypes that are accessible and meet the diverse needs of the EU user community, regardless of their gender, age and ability; Improved delineation of the EU market (including demand and supply) for innovative civil security systems that can articulate alternative options for uptake in function of different industrialisation needs, commercialisation needs, acquisition needs, deployment needs and additional funding needs (beyond R&I funding). Scope: As past experience shows that pre-commercial procurement opens up the procurement market for startups and enables the public sector to address societal challenges more effectively, public procurers should make more strategic use of PCP. Applicants are invited to submit proposals for PCP action to acquire Research and Development (R&D) services and innovative civil security technology solutions. Proposals should demonstrate interest from a broader community of potential buyers, beyond the direct beneficiaries, who share similar needs and are open to jointly adopting the solutions developed, provided they are proven mature and operationally viable. The proposals are expected to include an analysis of the state of the art and market landscape, aligning research activities with identified needs and presenting a range of technical alternatives to address the challenge. Furthermore, to stimulate dialogue with the supply side, public procurers are required to organise proposals that should demonstrate sustainability of the action beyond the life of the project. The proposals should build on the outcomes of CSA projects funded under previous Horizon Europe work programmes aimed at creating Stronger grounds for pre-commercial procurement of innovative security technologies . The proposals should provide clear evidence to justify and de-risk the PCP action, demonstrating that the identified challenge is significant and necessitates a PCP action to mature certain technologies and compare alternatives. It should be shown that a consolidated group of practitioners and procurers with shared needs and requirements is committed to the PCP process, enabling informed decisions on future joint procurement of innovative solutions. Activities covered should include cooperation with policymakers to reinforce the national policy frameworks and mobilise sub\",\n  \"identifier\": \"HORIZON-CL3-2027-01-SSRI-03\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2027-05-05T00:00:00.000+0000\",\n  \"programme\": \"Civil Security for Society 2027\",\n  \"source\": \"sedia\",\n  \"status\": \"Forthcoming\",\n  \"supplementary_fragments\": [],\n  \"title\": \"Demand-led innovation in security\",\n  \"topics\": [\n    \"HORIZON-CL3-2027-01-SSRI-03\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-01-SSRI-03\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL3-2027-01-SSRI-03"
+  },
+  "model": "qwen",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "ad60d00ee0d85df5fb3d84b09cfcf1e5d1c901d8919a2bcd1e539665a9a16b93",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-6683cfc8c9c3-ad60d00ee0d85df5.json"
+}

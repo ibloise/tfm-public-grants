@@ -122,6 +122,31 @@ class OllamaProvider:
                 'name': model.get('name') or model.get('model'),
                 'context_length': model.get('context_length'), 'runner': model.get('runner')}
 
+    def loaded_models(self):
+        response=httpx.get(f'{self.base_url}/api/ps',timeout=self.timeout_seconds)
+        response.raise_for_status()
+        return response.json().get('models',[])
+
+    def unload(self, name):
+        """Descarga un modelo Ollama sin generar contenido y confirma su salida de /api/ps."""
+        response=httpx.post(f'{self.base_url}/api/generate',json={'model':name,'prompt':'',
+            'stream':False,'keep_alive':0,'options':{'num_predict':0}},timeout=self.timeout_seconds)
+        response.raise_for_status()
+        remaining=self.loaded_models()
+        if any(x.get('name')==name or x.get('model')==name for x in remaining):
+            raise RuntimeError(f'Ollama no confirmó la descarga de {name}.')
+
+    def unload_other_models(self, keep_model):
+        """Libera modelos residentes incompatibles antes de cambiar de etapa."""
+        models=self.loaded_models()
+        for item in models:
+            name=item.get('name') or item.get('model')
+            if name and name!=keep_model:self.unload(name)
+        remaining=self.loaded_models()
+        unexpected=[x.get('name') or x.get('model') for x in remaining
+            if (x.get('name') or x.get('model'))!=keep_model]
+        if unexpected:raise RuntimeError(f'Permanecen modelos incompatibles en Ollama: {unexpected}')
+
     def generate(self, request):
         request = _request(request)
         started = time.perf_counter()

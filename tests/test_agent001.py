@@ -10,8 +10,8 @@ from types import SimpleNamespace
 import pytest
 
 from public_grants.agent001.classification import (
-    OUTPUT_SCHEMA, CallClassificationStore, CallClassifier, CallRepository,
-    build_call_context, validate_characterization, ClassificationSchemaError,
+    CLASSIFIER_VERSION, OUTPUT_SCHEMA, CallClassificationStore, CallClassifier, CallRepository,
+    build_call_context, classification_prompt, validate_characterization, ClassificationSchemaError,
 )
 from public_grants.agent001.search import CallSearchIndex, CallSearchService
 from public_grants.llm import SyntheticProvider
@@ -76,6 +76,16 @@ def test_structural_validation_accepts_unknown_and_rejects_bad_dimensions():
     with pytest.raises(ClassificationSchemaError):validate_characterization({'summary':'incompleta'})
 
 
+def test_participation_mode_prompt_uses_documented_evidence_and_new_version():
+    assert CLASSIFIER_VERSION=='agent-001-v2'
+    _,user=classification_prompt({'identifier':'C-1'})
+    assert 'participación individual como única modalidad' in user
+    assert 'exige participar mediante consorcio' in user
+    assert 'permite explícitamente ambas modalidades' in user
+    assert 'la ausencia de una prohibición expresa no demuestra' in user
+    assert 'No completes información ausente con conocimiento externo' in user
+
+
 def test_persistence_coexists_by_model_and_resume_skips_completed(tmp_path):
     root=make_corpus(tmp_path);repo=CallRepository(root);call=repo.get('sedia','C-1')
     prepared=build_call_context(call,repo);store=CallClassificationStore(root);store.ensure_schema()
@@ -87,7 +97,7 @@ def test_persistence_coexists_by_model_and_resume_skips_completed(tmp_path):
     assert other.classify(call,prepared)['status']=='completed'
     assert {x['model'] for x in store.rows()}=={'qwen','ministral'}
     revised=CallClassifier(SyntheticProvider(characterization(summary='Versión revisada.')),model='fixture-qwen',
-        model_key='qwen',classifier_version='agent-001-v2',store=store,output_root=tmp_path/'out')
+        model_key='qwen',classifier_version='agent-001-v1',store=store,output_root=tmp_path/'out')
     assert revised.classify(call,prepared)['status']=='completed'
     qwen_versions={x['classifier_version'] for x in store.rows() if x['model']=='qwen'}
     assert qwen_versions=={'agent-001-v1','agent-001-v2'}
@@ -137,11 +147,11 @@ def test_enriched_index_keeps_parent_classification_identity(tmp_path):
 def test_pilot_selection_requires_version_and_frozen_context(tmp_path):
     root=make_corpus(tmp_path);repo=CallRepository(root);call=repo.get('sedia','C-1')
     store=CallClassificationStore(root);store.ensure_schema()
-    for version,fingerprint,summary in [('old-version','old-context','old'),
-            ('agent-001-v1','wrong-context','wrong'),('agent-001-v1','pilot-context','pilot')]:
+    for version,fingerprint,summary in [('agent-001-v1','old-context','old'),
+            ('agent-001-v2','wrong-context','wrong'),('agent-001-v2','pilot-context','pilot')]:
         store.save(call=call,model='qwen',classifier_version=version,context_fp=fingerprint,
             status='completed',characterization=characterization(summary=summary))
-    pilot={'classifier_version':'agent-001-v1','calls':[{'source':'sedia','identifier':'C-1','context_fingerprint':'pilot-context'}]}
+    pilot={'classifier_version':'agent-001-v2','calls':[{'source':'sedia','identifier':'C-1','context_fingerprint':'pilot-context'}]}
     found=store.for_pilot(pilot,model='qwen')
     assert found[('sedia','C-1','qwen')]['characterization']['summary']=='pilot'
 
@@ -181,7 +191,7 @@ def test_exports_are_compact_and_include_pending_model_rows(tmp_path):
     context=build_call_context(call,repo)
     store.save(call=call,model='qwen',context_fp=context['fingerprint'],status='completed',characterization=characterization())
     output=tmp_path/'reports';output.mkdir()
-    (output/'pilot.json').write_text(json.dumps({'classifier_version':'agent-001-v1','calls':[
+    (output/'pilot.json').write_text(json.dumps({'classifier_version':'agent-001-v2','calls':[
         {'source':'sedia','identifier':'C-1','context_fingerprint':context['fingerprint'],
          'context_path':'contexts/missing.json'}]}))
     spec=importlib.util.spec_from_file_location('agent001_cli_test',Path(__file__).resolve().parents[1]/'scripts'/'agent_001.py')

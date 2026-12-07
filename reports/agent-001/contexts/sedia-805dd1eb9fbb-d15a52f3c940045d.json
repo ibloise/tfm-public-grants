@@ -1,0 +1,103 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "113422": [
+          {
+            "action": "HORIZON-CL3-2027-02-CS-ECCC-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "4000000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 4000000,
+            "minContribution": 4000000,
+            "plannedOpeningDate": "2027-03-02"
+          }
+        ],
+        "113423": [
+          {
+            "action": "HORIZON-CL3-2027-02-CS-ECCC-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "24800000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 5,
+            "maxContribution": 5000000,
+            "minContribution": 4000000,
+            "plannedOpeningDate": "2027-03-02"
+          }
+        ],
+        "113424": [
+          {
+            "action": "HORIZON-CL3-2027-02-CS-ECCC-02 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "24000000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 5,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-03-02"
+          }
+        ],
+        "113425": [
+          {
+            "action": "HORIZON-CL3-2027-02-CS-ECCC-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "19000000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 4000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-03-02"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2027"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "50142731",
+        "50222270"
+      ],
+      "identifier": "HORIZON-CL3-2027-02-CS-ECCC-02",
+      "parent_call_id": "HORIZON-CL3-2027-02-CS-ECCC",
+      "programme": null,
+      "source": "sedia",
+      "title": "Secure Computing Continuum (IoT, Edge, Cloud, Data spaces)",
+      "topic_id": "HORIZON-CL3-2027-02-CS-ECCC-02",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2027-09-15T00:00:00.000+0000",
+    "description": "Expected Outcome: Proposals are expected to contribute to one or more of the following: Enhanced resilience against distributed cyber threats and adversarial attacks targeting interconnected systems, while preserving data privacy in highly dynamic and heterogeneous environments; Security solutions tailored to distributed computing systems including for example IoT and edge computing environments, integrating privacy-preserving mechanisms; Improved interoperability of security measures and cross-layer security, including the compatibility of privacy-enhancing technologies across different layers of the computing continuum and data spaces, and across providers in the multi-provider edge cloud continuum. Scope: This topic aims to advance security across the entire computing continuum, spanning IoT devices, edge computing, cloud infrastructures, AI computing environments, and data spaces. Proposals should address critical challenges such as ensuring data integrity in highly distributed and dynamic environments, implementing robust zero-trust architectures to secure interconnected and heterogeneous systems, and enabling comprehensive protection for sensitive data and processes. Privacy should be considered a core element of these approaches, ensuring that data confidentiality is preserved throughout its lifecycle, in compliance with relevant data protection frameworks, such as GDPR. Solutions are expected to deliver tangible and measurable security improvements across all layers of the continuum, prioritizing scalability, interoperability, trustworthiness, security and resilience against emerging threats. Proposals are expected to address one or more of the following: Develop advanced security solutions for edge to cloud. For example, investigating lightweight cryptographic techniques, including in combination with or based on post-quantum cryptography, incorporated in zero-trust architectures, and decentralized security models to ensure end-to-end protection from edge to cloud, while maintaining privacy during data transmission and processing. Enhance interoperability of security measures across different computing layers. Exploring security protocols, identity and access management solutions, and cross-domain authentication mechanisms to seamlessly integrate security controls across diverse computing ecosystems, including privacy-preserving protocols that enable the secure and compliant data exchange. Develop portable, deployable PQC acceleration solutions through SW/HW secure co-design to secure user data and computing tasks across heterogeneous platforms and applications in all layers of the continuum. Improve resilience against distributed cyber threats. Exploring anomaly detection, including AI-driven anomaly detection, intrusion prevention techniques, and automated response mechanisms to counter emerging threats targeting interconnected infrastructures and data spaces, while upholding privacy through techniques such as federated analysis, secure multi-party computation, Fully Homomorphic Encryption or other.",
+    "identifier": "HORIZON-CL3-2027-02-CS-ECCC-02",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2027-03-02T00:00:00.000+0000",
+    "programme": "Indirectly Managed Action by the ECCC (2027)",
+    "source": "sedia",
+    "status": "31094501",
+    "title": "Secure Computing Continuum (IoT, Edge, Cloud, Data spaces)",
+    "topics": [
+      "HORIZON-CL3-2027-02-CS-ECCC-02"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-02"
+  },
+  "fingerprint": "d15a52f3c940045dc0c5376836643ec784332f826eebcb3f3e2e4d1c1c42729b",
+  "references": []
+}

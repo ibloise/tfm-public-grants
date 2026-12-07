@@ -1,0 +1,135 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "113213": [
+          {
+            "action": "HORIZON-CL5-2027-05-D4-07 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "27000000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 4,
+            "maxContribution": 6750000,
+            "minContribution": 6750000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113214": [
+          {
+            "action": "HORIZON-CL5-2027-05-D4-05 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "20250000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 6750000,
+            "minContribution": 6750000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113215": [
+          {
+            "action": "HORIZON-CL5-2027-05-D4-06 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "15750000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 5250000,
+            "minContribution": 5250000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113216": [
+          {
+            "action": "HORIZON-CL5-2027-05-D2-08 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "18800000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 9400000,
+            "minContribution": 9400000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113217": [
+          {
+            "action": "HORIZON-CL5-2027-05-D4-09 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "13500000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 6750000,
+            "minContribution": 6750000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "116002": [
+          {
+            "action": "HORIZON-CL5-2027-05-D3-31 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "budgetYearMap": {
+              "2027": "5000000"
+            },
+            "deadlineDates": [
+              "2027-09-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 5000000,
+            "minContribution": 5000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2027"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "50130209",
+        "50148138"
+      ],
+      "identifier": "HORIZON-CL5-2027-05-D4-06",
+      "parent_call_id": "HORIZON-CL5-2027-05",
+      "programme": null,
+      "source": "sedia",
+      "title": "Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres",
+      "topic_id": "HORIZON-CL5-2027-05-D4-06",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2027-09-15T00:00:00.000+0000",
+    "description": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: Improved open access to performance data, sharing of best-practices and useful knowledge and information for owners and operators of IT infrastructure, as well as the IT and building sectors; New designs of IT rooms in buildings or small edge data centres valorise waste heat through thermal management techniques, processes and tools. Scope: The growing energy needs of the ICT sector must be met while aligning with climate neutrality and sustainability goals. Small IT rooms or small data centres are an essential part of the twin green and digital transition. It is important to address the energy and resources consumption over the full ICT value chain. Solutions already exist, such as re-using waste heat from data centres, or moving towards circular models (longer lifetimes, reparability, reuse and recyclability). Most recent analysis suggests that the energy consumption of consumer devices in 2020 accounted for roughly 50% of the overall energy consumption of ICT technologies, with the two next largest contributors being respectively the production of ICT devices (~20%) and the operation of data centres (~15%) [1] . Moreover, this is expected to change dramatically by 2030, as the overall energy consumption of ICT technologies is expected to increase by 50% over this decade. The Commission has set the strategic goal of ensuring that data centres are climate-neutral, energy- and resource efficient by 2030. However, most efforts are directed towards data centres in scope of the Energy Efficiency Directive recast. Proposals should address all of the following: Demonstrate state-of-the-art holistic and cost-effective approaches to thermal management and excess heat recovery (optionally including heat storage and/or upgrade of heat) and re-use in local or nearby site creating effective added value in existing IT rooms in buildings or small edge data centres (in the range of 100-500kW, not covered by Energy Efficiency Directive recast), taking into account thermal envelope/building (by means of simulation or digital twins, among others), integration with building automation and control systems and potential to improve the self-assessment and self-optimisation functionalities at all levels, and integration into existing BMS allowing for further development of energy services. Demonstrators should be located in both cold and warm climate Member State or Associated Country to tackle climate specific challenges of thermal management of waste heat. Develop business cases for state-of-the-art solutions for excess heat recovery & re-use (optionally including heat storage and/or upgrade), for example by re-using excess heat in an existing system in the building (such as heating or water production purposes), or in a local district heating and cooling network, or in any other local or nearby site creating effective added value to the recovered heat. Projects funded under this topic are encouraged to build synergies and leverage their outcomes with funded projects from Cluster 4 HORIZON-CL4-2027-04-DATA-09: Energy efficiency and sustainability of AI data processing in Data Centres (IA) demonstration pilots. Technology Readiness Level - Technology readiness level expected from completed projects Activities are expected to achieve TRL 6-7 by the end of the project – see General Annex B. Activities may start at any TRL. [1] eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:52022SC0341",
+    "identifier": "HORIZON-CL5-2027-05-D4-06",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2027-05-05T00:00:00.000+0000",
+    "programme": "BATTERIES and ENERGY",
+    "source": "sedia",
+    "status": "31094501",
+    "title": "Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres",
+    "topics": [
+      "HORIZON-CL5-2027-05-D4-06"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-05-D4-06"
+  },
+  "fingerprint": "cadb009cbe1987a45d04f19c05e7cced45d5d9ebdf129240dd8278aadbe51ec8",
+  "references": []
+}

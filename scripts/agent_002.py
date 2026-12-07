@@ -20,6 +20,7 @@ def parser():
     evaluate.add_argument('--objective',required=True);evaluate.add_argument('--model',default='qwen',
         help='Clave qwen/ministral o nombre de un modelo Ollama local disponible.')
     evaluate.add_argument('--max-iterations',type=int,default=12);evaluate.add_argument('--evaluation-id')
+    evaluate.add_argument('--scope',choices=['focused','eligibility'],default='focused')
     evaluate.add_argument('--dry-run',action='store_true')
     resume=sub.add_parser('resume',help='Reanuda una evaluación interrumpida.')
     resume.add_argument('--evaluation-id',required=True);resume.add_argument('--max-iterations',type=int)
@@ -63,10 +64,10 @@ def main(argv=None):
             if not call:raise KeyError(f"No existe la convocatoria {args.source}/{args.call_id}.")
             if not args.objective.strip() or not 1<=args.max_iterations<=12:raise ValueError('Objetivo o límite de iteraciones inválido.')
             print(f"Dry-run: {call['source']}/{call['identifier']} · {call['title']} · modelo={args.model} "
-                  f"· iteraciones={args.max_iterations}. Sin inicializar modelos ni escribir evaluación.")
+                  f"· alcance={args.scope} · iteraciones={args.max_iterations}. Sin inicializar modelos ni escribir evaluación.")
             return 0
         result=evaluate_call(args.call_id,args.objective,source=args.source,model=args.model,
-            max_iterations=args.max_iterations,evaluation_id=args.evaluation_id,corpus=args.corpus,output=args.output)
+            max_iterations=args.max_iterations,evaluation_id=args.evaluation_id,corpus=args.corpus,output=args.output,scope=args.scope)
         return _show_result(result)
     if args.command=='resume':
         result=resume_evaluation(args.evaluation_id,max_iterations=args.max_iterations,

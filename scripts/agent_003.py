@@ -53,7 +53,7 @@ def main(argv=None):
   return 0 if r.get('status')=='completed' else 1
  if a.command in {'assess','workflow'}:
   if a.command=='workflow':
-   r=evaluate_call(a.call_id,a.objective,source=a.source,model=a.evaluator_model,max_iterations=a.max_iterations,corpus=a.corpus,output=a.agent002_output)
+   r=evaluate_call(a.call_id,a.objective,source=a.source,model=a.evaluator_model,max_iterations=a.max_iterations,corpus=a.corpus,output=a.agent002_output,scope='eligibility')
    if r.get('status')!='completed':print(f"Investigación incompleta: {r.get('status')}");return 1
    evaluation_id=r['evaluation_id'];assessment_model=a.assessment_model;verifier_model=a.verifier_model
   else:evaluation_id=a.evaluation_id;assessment_model=a.model;verifier_model=a.verifier_model

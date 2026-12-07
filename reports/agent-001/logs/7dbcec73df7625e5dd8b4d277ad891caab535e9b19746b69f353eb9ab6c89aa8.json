@@ -1,0 +1,189 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Financiación para proyectos de **I+D+i** que fortalezcan la salud vegetal en la UE y países asociados, enfocados en **plagas emergentes** (reguladas o no) que amenazan agricultura y silvicultura, considerando factores como cambio climático, pérdida de biodiversidad y globalización. Incluye desarrollo de herramientas preventivas/curativas, evaluación de impactos socioeconómicos y enfoques multiactor y sostenible. Dos etapas de presentación (preliminar y completa).",
+    "topics": [
+      "Salud vegetal",
+      "Plagas emergentes en agricultura y silvicultura",
+      "Cambio climático e impacto en plagas",
+      "Prevención y control de plagas (biológico, agroecológico, tecnológico)",
+      "Gestión integrada de plagas (MIP)",
+      "Resistencia/tolerancia en cultivos",
+      "Evaluación de riesgos y modelos predictivos",
+      "Cooperación internacional en gestión de plagas",
+      "Inclusión de actores locales (agricultores, propietarios forestales, servicios fitosanitarios)",
+      "Enfoque de género y vulnerabilidad social"
+    ],
+    "sectors": [
+      "Agricultura",
+      "Silvicultura/gestión forestal",
+      "Investigación científica",
+      "Servicios fitosanitarios",
+      "Industria agroalimentaria",
+      "Conservación de la biodiversidad",
+      "Políticas agrícolas y ambientales"
+    ],
+    "activities": [
+      "Investigación sobre biología y mecanismos de propagación de plagas",
+      "Desarrollo de herramientas de **detección temprana** (ej.: sensores, modelos predictivos)",
+      "Metodologías de **vigilancia y monitoreo** sostenibles",
+      "Técnicas de **control biológico/agroecológico** (ej.: enemigos naturales, prácticas culturales)",
+      "Tratamientos curativos no químicos o de bajo impacto",
+      "Evaluación de impactos socioeconómicos y ambientales",
+      "Identificación de rasgos de resistencia/tolerancia en plantas",
+      "Estrategias de mitigación para agricultores/propietarios forestales",
+      "Financiación a terceros (FSTP) para demostración de herramientas",
+      "Colaboración con el **JRC** (Centro Común de Investigación de la UE) en análisis de impacto",
+      "Enfoques multiactor (redes con investigadores, sectores productivos, asesores)",
+      "Cooperación transnacional con países afectados por las mismas plagas"
+    ],
+    "target_entities": [
+      "Consorcios de investigación (universidades, centros tecnológicos, institutos públicos)",
+      "Empresas (startups, pymes agroalimentarias/forestales, biotecnológicas)",
+      "Organizaciones de agricultores/cooperativas",
+      "Entidades forestales (asociaciones, propietarios, gestores)",
+      "Servicios fitosanitarios públicos/privados",
+      "ONGs y organizaciones de conservación",
+      "Gobiernos regionales/locales (para implementación de políticas)",
+      "Instituciones de I+D+i (ej.: CSIC, INIA, EFI)",
+      "Centros de innovación agropecuaria",
+      "Agencias de desarrollo rural"
+    ],
+    "geographic_scope": [
+      "UE y países asociados a Horizon Europe",
+      "Países con riesgos similares de plagas (cooperación internacional)",
+      "Sistemas agrícolas diversos (convencional, orgánico, mixtos)"
+    ],
+    "participation_mode": "both",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Financiación para proyectos de **I+D+i** que fortalezcan la salud vegetal en la UE y países asociados, enfocados en **plagas emergentes** (reguladas o no) que amenazan agricultura y silvicultura, considerando factores como cambio climático, pérdida de biodiversidad y globalización. Incluye desarrollo de herramientas preventivas/curativas, evaluación de impactos socioeconómicos y enfoques multiactor y sostenible. Dos etapas de presentación (preliminar y completa).\",\n  \"topics\": [\n    \"Salud vegetal\",\n    \"Plagas emergentes en agricultura y silvicultura\",\n    \"Cambio climático e impacto en plagas\",\n    \"Prevención y control de plagas (biológico, agroecológico, tecnológico)\",\n    \"Gestión integrada de plagas (MIP)\",\n    \"Resistencia/tolerancia en cultivos\",\n    \"Evaluación de riesgos y modelos predictivos\",\n    \"Cooperación internacional en gestión de plagas\",\n    \"Inclusión de actores locales (agricultores, propietarios forestales, servicios fitosanitarios)\",\n    \"Enfoque de género y vulnerabilidad social\"\n  ],\n  \"sectors\": [\n    \"Agricultura\",\n    \"Silvicultura/gestión forestal\",\n    \"Investigación científica\",\n    \"Servicios fitosanitarios\",\n    \"Industria agroalimentaria\",\n    \"Conservación de la biodiversidad\",\n    \"Políticas agrícolas y ambientales\"\n  ],\n  \"activities\": [\n    \"Investigación sobre biología y mecanismos de propagación de plagas\",\n    \"Desarrollo de herramientas de **detección temprana** (ej.: sensores, modelos predictivos)\",\n    \"Metodologías de **vigilancia y monitoreo** sostenibles\",\n    \"Técnicas de **control biológico/agroecológico** (ej.: enemigos naturales, prácticas culturales)\",\n    \"Tratamientos curativos no químicos o de bajo impacto\",\n    \"Evaluación de impactos socioeconómicos y ambientales\",\n    \"Identificación de rasgos de resistencia/tolerancia en plantas\",\n    \"Estrategias de mitigación para agricultores/propietarios forestales\",\n    \"Financiación a terceros (FSTP) para demostración de herramientas\",\n    \"Colaboración con el **JRC** (Centro Común de Investigación de la UE) en análisis de impacto\",\n    \"Enfoques multiactor (redes con investigadores, sectores productivos, asesores)\",\n    \"Cooperación transnacional con países afectados por las mismas plagas\"\n  ],\n  \"target_entities\": [\n    \"Consorcios de investigación (universidades, centros tecnológicos, institutos públicos)\",\n    \"Empresas (startups, pymes agroalimentarias/forestales, biotecnológicas)\",\n    \"Organizaciones de agricultores/cooperativas\",\n    \"Entidades forestales (asociaciones, propietarios, gestores)\",\n    \"Servicios fitosanitarios públicos/privados\",\n    \"ONGs y organizaciones de conservación\",\n    \"Gobiernos regionales/locales (para implementación de políticas)\",\n    \"Instituciones de I+D+i (ej.: CSIC, INIA, EFI)\",\n    \"Centros de innovación agropecuaria\",\n    \"Agencias de desarrollo rural\"\n  ],\n  \"geographic_scope\": [\n    \"UE y países asociados a Horizon Europe\",\n    \"Países con riesgos similares de plagas (cooperación internacional)\",\n    \"Sistemas agrícolas diversos (convencional, orgánico, mixtos)\"\n  ],\n  \"participation_mode\": \"both\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 16373.449541999435,
+  "input_tokens": 2173,
+  "output_tokens": 818,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "ministral-3:8b",
+  "effective_model": {
+    "name": "ministral-3:8b",
+    "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+    "family": "mistral3",
+    "families": [
+      "mistral3"
+    ],
+    "parameter_size": "8.9B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 6356048280,
+      "size_vram": 6356048280,
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "name": "ministral-3:8b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 2014,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 512,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"113074\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-02-FARM2FORK-02-two-stage - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-04-08\",\n            \"2027-09-14\"\n          ],\n          \"deadlineModel\": \"two-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-02-04\"\n        }\n      ],\n      \"113075\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-02-CLIMATE-01-two-stage - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"11000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-04-08\",\n            \"2027-09-14\"\n          ],\n          \"deadlineModel\": \"two-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 5500000,\n          \"minContribution\": 5500000,\n          \"plannedOpeningDate\": \"2027-02-04\"\n        }\n      ],\n      \"113076\": [\n        {\n          \"action\": \"HORIZON-CL6-2027-02-FARM2FORK-01-two-stage - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"12000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-04-08\",\n            \"2027-09-14\"\n          ],\n          \"deadlineModel\": \"two-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2027-02-04\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2027\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"50138343\",\n      \"50138473\"\n    ],\n    \"identifier\": \"HORIZON-CL6-2027-02-FARM2FORK-01-two-stage\",\n    \"parent_call_id\": \"HORIZON-CL6-2027-02-two-stage\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Strengthening plant health: addressing emerging plant pest risks\",\n    \"topic_id\": \"HORIZON-CL6-2027-02-FARM2FORK-01-two-stage\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2027-04-08T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: improved understanding of key drivers of plant pest emergence, including the influence of climate change, ecosystem degradation and globalisation; cost-effective and environmentally friendly preventive and/or curative measures for managing the targeted plant pest(s) are identified, validated, and made available to farmers and forest owners for effective pest management; robust scientific support is delivered to strengthen decision-making processes. Scope: Effective plant health measures are essential for protecting agriculture and forestry, ensuring food security, preserving ecosystems and biodiversity, and enabling safe and sustainable trade. This action aims to strengthen plan health by addressing emerging plant pests [1] , whether regulated or unregulated, introduced or native, that currently pose, or are likely to pose, significant socio-economic and/or environmental threats to agriculture and forestry within the EU and Associated Countries. Proposals should target one or more emerging plant pests [2] , taking into account the increasing risks driven by climate change, biodiversity loss, land use changes, globalisation and other contributing factors, with the exception of plant pests targeted in Horizon Europe [3] . Proposals should: enhance understanding of pest(s) biology, introduction pathways, mechanisms of spread, thereby reducing uncertainties and lack of data in pest risk assessments; develop rapid, safe, and cost-effective tools and methods for preventing introduction and spread of the pest(s); this includes early detection, surveillance, treatment, and (bio)control measures (including innovative agro-ecological or forestry management practices), in line with sustainable and integrated pest management; assess the social, economic, and environmental impacts of plant pest(s) establishment and spread on farmers and/or forest owners and develop strategies to mitigate these impacts effectively; contribute to the identification of resistant and/or tolerant traits. Proposals may provide financial support to third parties (FSTP) to, for instance, develop, test and demonstrate tools and methods for early detection, surveillance, treatment, and (bio)control measures. Proposals must implement the multi-actor approach including a range of actors to ensure that knowledge and needs from various sectors such as research, plant health services, farming/forestry sectors, advisory services, and industry are brought together. International cooperation with countries affected or threatened by the same pest(s) is strongly encouraged. Results should address diverse farming systems/approaches, including conventional and organic farming. When relevant, consider a gender sensitive and inclusive approach and the specific needs of groups in vulnerable situations. Proposals should contribute to the objectives of the common agricultural policy, the Sustainable Use of Pesticides Directive [4] , the policies related to the EU’s Vision for Agriculture and Food, the EU Action Plan for the Development of Organic Production [5] and support Regulation 2016/2031 [6] on protective measures against pests of plants. The Joint Research Centre (JRC) may participate as member of the consortium selected for funding. In particular, the JRC would consider potential collaboration related to the update of potential impacts of the selected pests using the impact indicator for priority pests and acceptability of control measures by farmers and foresters. [1] A pest is defined here as any species, strain or biotype of plant, animal or pathogenic agent injurious to plants or plant products (EU Regulation 2016/2031). [2] Applicants are expected to explain and justify the choice of pest(s) in alignment with the proposal’s objectives and the topic’s expected outcomes. [3] Pest of the topics: HORIZON-CL6-2022-FARM2FORK-02-02-two-stage: Emerging and future risks to plant health and HORIZON-CL6-2025-02-FARM2FORK-01-two-stage: Emerging and future risks to plant health. [4] DIRECTIVE 2009/128/EC OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 21 October 2009 establishing a framework for Community action to achieve the sustainable use of pesticides - https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02009L0128-20091125 [5] https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52021DC0141R%2801%29 [6] https://eur-lex.europa.eu/eli/reg/2016/2031/oj\",\n  \"identifier\": \"HORIZON-CL6-2027-02-FARM2FORK-01-two-stage\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2027-02-04T00:00:00.000+0000\",\n  \"programme\": \"Call 02 - two-stage (2027)\",\n  \"source\": \"sedia\",\n  \"status\": \"Forthcoming\",\n  \"title\": \"Strengthening plant health: addressing emerging plant pest risks\",\n  \"topics\": [\n    \"HORIZON-CL6-2027-02-FARM2FORK-01-two-stage\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-01-two-stage\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage"
+  },
+  "model": "ministral",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "815f56a6bd2371dd87bf9e9bd7f31e3791da40e13cf7ccc4d80ad67ddd5564e8",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-f63fd0a65dbb-815f56a6bd2371dd.json"
+}

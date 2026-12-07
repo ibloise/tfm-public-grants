@@ -1,0 +1,312 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "113196": [
+          {
+            "action": "HORIZON-CL3-2027-01-SSRI-01 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "4500000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 1500000,
+            "minContribution": 1500000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113197": [
+          {
+            "action": "HORIZON-CL3-2027-01-BM-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "14000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 4,
+            "maxContribution": 3500000,
+            "minContribution": 3500000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113198": [
+          {
+            "action": "HORIZON-CL3-2027-01-BM-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "8000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 4000000,
+            "minContribution": 4000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113199": [
+          {
+            "action": "HORIZON-CL3-2027-01-SSRI-03 - HORIZON-PCP HORIZON Pre-commercial Procurement",
+            "budgetYearMap": {
+              "2027": "5830000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 5830000,
+            "minContribution": 5830000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113200": [
+          {
+            "action": "HORIZON-CL3-2027-01-DRS-01 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "7670000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 3835000,
+            "minContribution": 3835000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113201": [
+          {
+            "action": "HORIZON-CL3-2027-01-INFRA-01 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 6000000,
+            "minContribution": 6000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113202": [
+          {
+            "action": "HORIZON-CL3-2027-01-SSRI-02 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "budgetYearMap": {
+              "2027": "2000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 1000000,
+            "minContribution": 1000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113203": [
+          {
+            "action": "HORIZON-CL3-2027-01-FCT-05 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "8000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 4000000,
+            "minContribution": 4000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113204": [
+          {
+            "action": "HORIZON-CL3-2027-01-FCT-04 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "9000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 4500000,
+            "minContribution": 4500000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113205": [
+          {
+            "action": "HORIZON-CL3-2027-01-BM-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "8000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 4000000,
+            "minContribution": 4000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113206": [
+          {
+            "action": "HORIZON-CL3-2027-01-DRS-03 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "9000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 3,
+            "maxContribution": 3000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113207": [
+          {
+            "action": "HORIZON-CL3-2027-01-DRS-04 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "8000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 4000000,
+            "minContribution": 4000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113208": [
+          {
+            "action": "HORIZON-CL3-2027-01-FCT-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "6000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 3000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113209": [
+          {
+            "action": "HORIZON-CL3-2027-01-DRS-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "budgetYearMap": {
+              "2027": "6000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 3000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113210": [
+          {
+            "action": "HORIZON-CL3-2027-01-FCT-02 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "6000000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 3000000,
+            "minContribution": 3000000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113211": [
+          {
+            "action": "HORIZON-CL3-2027-01-FCT-01 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "7833000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 7833000,
+            "minContribution": 7833000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ],
+        "113212": [
+          {
+            "action": "HORIZON-CL3-2027-01-INFRA-02 - HORIZON-IA HORIZON Innovation Actions",
+            "budgetYearMap": {
+              "2027": "7670000"
+            },
+            "deadlineDates": [
+              "2027-11-04"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 2,
+            "maxContribution": 3835000,
+            "minContribution": 3835000,
+            "plannedOpeningDate": "2027-05-05"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2027"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "50147893",
+        "50147919"
+      ],
+      "identifier": "HORIZON-CL3-2027-01-SSRI-03",
+      "parent_call_id": "HORIZON-CL3-2027-01",
+      "programme": null,
+      "source": "sedia",
+      "title": "Demand-led innovation in security",
+      "topic_id": "HORIZON-CL3-2027-01-SSRI-03",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2027-11-04T00:00:00.000+0000",
+    "description": "Expected Outcome: Project results are expected to contribute to some or all of the following expected outcomes: A community of EU civil security practitioners with common user/functional needs for innovative technology solutions is identified, supported by an industrial base, in particular SMEs and Startups, to access the public procurement market and scale up their business; Procurers facilitate the commercialisation of the innovative solutions developed by their successful suppliers by providing them with first customer references for the validation and first pilot deployment; Tested and validated capacity of EU technology and industrial base to develop and produce technology prototypes that are accessible and meet the diverse needs of the EU user community, regardless of their gender, age and ability; Improved delineation of the EU market (including demand and supply) for innovative civil security systems that can articulate alternative options for uptake in function of different industrialisation needs, commercialisation needs, acquisition needs, deployment needs and additional funding needs (beyond R&I funding). Scope: As past experience shows that pre-commercial procurement opens up the procurement market for startups and enables the public sector to address societal challenges more effectively, public procurers should make more strategic use of PCP. Applicants are invited to submit proposals for PCP action to acquire Research and Development (R&D) services and innovative civil security technology solutions. Proposals should demonstrate interest from a broader community of potential buyers, beyond the direct beneficiaries, who share similar needs and are open to jointly adopting the solutions developed, provided they are proven mature and operationally viable. The proposals are expected to include an analysis of the state of the art and market landscape, aligning research activities with identified needs and presenting a range of technical alternatives to address the challenge. Furthermore, to stimulate dialogue with the supply side, public procurers are required to organise proposals that should demonstrate sustainability of the action beyond the life of the project. The proposals should build on the outcomes of CSA projects funded under previous Horizon Europe work programmes aimed at creating Stronger grounds for pre-commercial procurement of innovative security technologies . The proposals should provide clear evidence to justify and de-risk the PCP action, demonstrating that the identified challenge is significant and necessitates a PCP action to mature certain technologies and compare alternatives. It should be shown that a consolidated group of practitioners and procurers with shared needs and requirements is committed to the PCP process, enabling informed decisions on future joint procurement of innovative solutions. Activities covered should include cooperation with policymakers to reinforce the national policy frameworks and mobilise substa",
+    "identifier": "HORIZON-CL3-2027-01-SSRI-03",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2027-05-05T00:00:00.000+0000",
+    "programme": "Civil Security for Society 2027",
+    "source": "sedia",
+    "status": "31094501",
+    "supplementary_fragments": [],
+    "title": "Demand-led innovation in security",
+    "topics": [
+      "HORIZON-CL3-2027-01-SSRI-03"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-01-SSRI-03"
+  },
+  "fingerprint": "11371fa14618caf66bd92cdc5fbbb345687751ea875e9480a65a5c06cc595421",
+  "references": []
+}

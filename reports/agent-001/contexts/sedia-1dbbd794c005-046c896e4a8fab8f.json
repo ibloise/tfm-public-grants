@@ -1,0 +1,56 @@
+{
+  "context": {
+    "budget": {
+      "budgetTopicActionMap": {
+        "109994": [
+          {
+            "action": "HORIZON-CL2-2025-03-HERITAGE-01 - HORIZON-COFUND HORIZON Programme Cofund Actions",
+            "budgetYearMap": {
+              "2025": "60000000"
+            },
+            "deadlineDates": [
+              "2025-10-15"
+            ],
+            "deadlineModel": "single-stage",
+            "expectedGrants": 1,
+            "maxContribution": 60000000,
+            "minContribution": 60000000,
+            "plannedOpeningDate": "2025-05-15"
+          }
+        ]
+      },
+      "budgetYearsColumns": [
+        "2025"
+      ]
+    },
+    "call_context": {
+      "alternate_ids": [
+        "47942210",
+        "47942255"
+      ],
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "parent_call_id": "HORIZON-CL2-2025-03",
+      "programme": null,
+      "source": "sedia",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "topic_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2025-10-15T00:00:00.000+0000",
+    "description": "Expected Outcome: In line with the European Climate Law [1] and its vision for a climate-neutral and resilient Europe by 2050, this topic aims at supporting transnational activities which will enable or contribute to several expected impacts of the Horizon Europe programme and its 2 nd Strategic Plan 2025-2027, in particular expected impact 8, related to realising the full potential of cultural heritage, and impact 21, related to advancing science for a fair transition to a climate-neutral and resilient society. [2] To that end, proposals under this topic should contribute to all of the following expected outcomes: Public funders of research and innovation actions, policy-makers and research communities are provided with a holistic and strategic research and innovation multi-annual programme of activities related to cultural heritage [3] and resilience (European Partnership for Resilient Cultural Heritage, hereafter referred to as partnership), including challenges, expected impacts, outcomes, objectives, governance, and opportunities for cooperation contributing to the achievement of the relevant UN Sustainable Development Goals (SDGs) [4] and the targets of the Paris Agreement [5] ; Investments in research and innovation at the intersection of cultural heritage and climate change sciences are increased and better co-ordinated between the two fields of research through the sharing of findings, data, tools and methodologies across sectors for the benefit of the society as a whole. To this end, research-based policy recommendations will be proposed to policy- and decision-makers in different sectors of governance at national and regional levels, with a view to overcoming existing fragmentation in the European Research Area (ERA); Research funders, businesses, policymakers, cultural heritage professionals and research communities from various scientific disciplines covered by STEAM (natural and formal sciences, technology, engineering, arts and mathematics) and SSH (social sciences and humanities), as well as actors from different economic sectors will work towards common objectives and measures. The long-term Strategic Research and Innovation Agenda (SRIA) for the partnership will aim to demonstrate the role and potential of tangible and intangible cultural heritage in advancing Europe’s climate neutrality and green transition by providing innovative and traditional knowledge-based solutions; A significantly strengthened scientific knowledge base at the intersection of heritage- and climate sciences contributes to more effective climate change adaptation and mitigation measures. Policy-makers and various stakeholders, including local communities, should be enabled to learn and draw lessons from the past, design and tailor risk management to specific threats and the resulting challenges for the traditions and living areas of different populations, cultural landscapes and sites, monuments, intangible cultural heritage and other assets, such as museums, libraries and archives collections under their responsibility; European cultural heritage professionals and stakeholders will engage with a wide range of partners from the EU, Associated Countries and worldwide, in the research and innovation actions under the partnership to address the global challenges of climate change, deploy good practices and enhance cultural heritage transnational research, its societal impact and Europe’s leading position in the field of cultural heritage and climate neutrality. Scope: The challenge of cultural heritage lies in preserving and safeguarding a society's rich history, traditions, artefacts, and knowledge. This involves addressing issues such as deterioration, damage, theft, conflict, changing societal values and new challenges such as the climate change. In addition, it is essential to strike a balance between accessibility for future generations and respect for cultural sensitivities. Proposals for the co-funded partnership on resilient cultural heritage must aim to enhance efforts to better understand and mitigate the effects of the triple planetary crisis (climate change, pollution and biodiversity loss), with focus on the impact of climate change on tangible and intangible cultural heritage, in line with the EU’s cultural and environmental policies, embodied in the Creative Europe programme and the European Green Deal. [6] The partnership will focus on resilience as the individual and collective capacity to anticipate, respond and adapt to situations where the protection and safeguarding of cultural heritage becomes more challenging due to increased risks of loss and damage. At the same time, the potential of cultural heritage to support resilience needs to be harnessed, as cultural heritage has a strong societal, environmental, economic ,psychological and well-being dimension and contributes to the construction and preservation of individual and collective identity and acceptance of incoming changes. Through its ability to bring together different stakeholders (e.g. research funders, cultural heritage authorities and professionals, citizens, innovators, policy-makers), the partnership will create a critical mass of resources to implement a long-term Strategic Research and Innovation Agenda (SRIA), building on the work of the Joint Programming Initiative (JPI) Cultural Heritage and the ARCHE Coordination and Support Action funded under Horizon Europe 2021 call for proposals in Cluster 2. Proposals should build on existing knowledge, activities and networks, notably the ones funded by the European Union, to the extent appropriate. The input of other ERA entities such as HERA [7] , CHANSE [8] , the JPI Climate [9] may be considered. Proposals should in addition take into account the findings of the first-ever European Climate Risk Assessment (EUCRA) report [10] , which calls for decisive evidence-based actions to prevent lock-in in maladaptive pathways to address climate-related risks, such as in land-use planning and long-lived infrastructure. The partnership is expected to contribute to the Communication Managing climate risks - protecting people and prosperity , which requires improving the science base for future adaptation actions and aims to foster innovation and build resilience. [11] The partnership should also develop its activities considering the 8 th Environment Action Programme Mid-Term Review as published in March 2024. [12] Given that climate change is leading to an increase in ",
+    "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2025-05-15T00:00:00.000+0000",
+    "programme": "Cluster 2 Partnerships",
+    "source": "sedia",
+    "status": "31094503",
+    "supplementary_fragments": [],
+    "title": "Co-funded European partnership for Resilient Cultural Heritage",
+    "topics": [
+      "HORIZON-CL2-2025-03-HERITAGE-01"
+    ],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2025-03-HERITAGE-01"
+  },
+  "fingerprint": "046c896e4a8fab8fd9a1a7068b9a08ed365189a084bd3053d899a91dd43eae41",
+  "references": []
+}

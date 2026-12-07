@@ -12,7 +12,10 @@ SYSTEM_PROMPT=(
     'aparecido en una búsqueda. Identifica requisitos, condiciones, excepciones y dudas con citas evidence_ids. Los hallazgos '
     'registrados siguen sin verificar. Al finalizar, identifica los IDs de hallazgos sustentadores (F001, etc.); una conclusión '
     'sin referencias válidas no se tratará como respaldada. No emitas un veredicto definitivo de elegibilidad. En cada turno devuelve exactamente una '
-    'acción JSON con action y arguments; no añadas razonamiento ni texto fuera del JSON. Puedes finalizar cuando la investigación '
+    'acción JSON con action y arguments; no añadas razonamiento ni texto fuera del JSON. Respeta scope: focused responde una '
+    'cuestión concreta y no representa un inventario general de elegibilidad. Solo para scope eligibility, actualiza coverage_status '
+    'a sufficient si se ha investigado razonablemente el inventario general del objetivo y no quedan limitaciones relevantes; '
+    'usa insufficient o unknown cuando no puedas sostener esa cobertura. Puedes finalizar cuando la investigación '
     'sea suficiente o cuando la documentación no permita resolver el objetivo.'
 )
 
@@ -168,7 +171,8 @@ class EvaluationController:
             'evidence_count':len(x.get('evidence_ids',[]))} for x in findings[-20:]]
         return {'evaluation_id':self.evaluation_id,'iteration':iteration,'max_iterations':self.manifest['max_iterations'],
             'call':self.manifest['call'],'call_context':self.manifest['call_context'],
-            'objective':self.manifest['objective'],'memory_progress':{'finding_count':len(findings),
+            'objective':self.manifest['objective'],'scope':self.manifest.get('scope','focused'),
+            'memory_progress':{'finding_count':len(findings),'coverage_status':self.memory.get('coverage_status','unknown'),
                 'recent_findings':progress,'pending_questions':self.memory.get('pending_questions',[])[:20],
                 'contradictions':self.memory.get('contradictions',[])[:10],
                 'coverage_limitations':self.memory.get('coverage_limitations',[])[:10]},
@@ -183,7 +187,7 @@ class EvaluationController:
                         'kind':'requirement/condition/exception/other','obligation':'mandatory/optional/conditional/unknown',
                         'conditions':['texto'],'exceptions':['texto'],'evidence_ids':['E001']}],
                         'retire_findings':['F001'],'pending_questions':['texto'],'contradictions':['texto'],
-                        'coverage_limitations':['texto']}}},
+                        'coverage_limitations':['texto'],'coverage_status':'sufficient/insufficient/unknown'}}},
                 'finish_evaluation':{'description':'Finaliza identificando hallazgos sustentadores mediante sus IDs y asuntos abiertos.','arguments':{'conclusion':'texto'}}}}
 
     def _execute(self,action):
@@ -240,7 +244,8 @@ class EvaluationController:
                 conclusion='La investigación terminó, pero la conclusión no identifica hallazgos válidos que la sustenten; permanece indeterminada.'
         self.manifest.update(status=status,updated_at=_now(),iterations=self.iterations)
         result={'evaluation_id':self.evaluation_id,'call':self.manifest['call'],'objective':self.manifest['objective'],
-            'model':self.manifest['model'],'status':status,'conclusion':conclusion,'findings':findings,
+            'scope':self.manifest.get('scope','focused'),'model':self.manifest['model'],'status':status,'conclusion':conclusion,'findings':findings,
+            'coverage_status':self.memory.get('coverage_status','unknown'),
             'pending_questions':self.memory.get('pending_questions',[]),
             'contradictions':self.memory.get('contradictions',[]),
             'coverage_limitations':self.memory.get('coverage_limitations',[]),

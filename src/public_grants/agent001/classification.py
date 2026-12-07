@@ -10,7 +10,7 @@ from typing import Any
 from ..call_context import CallContext, resolve_call_context
 from ..llm import GenerationRequest, generation_preflight
 
-CLASSIFIER_VERSION='agent-001-v1'
+CLASSIFIER_VERSION='agent-001-v2'
 FIELDS=('summary','topics','sectors','activities','target_entities','geographic_scope','participation_mode','funding_type')
 CATEGORIES={
     'participation_mode':('individual','consortium','both','unknown'),
@@ -231,7 +231,11 @@ def classification_prompt(context):
     user=('Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. '
         'summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; '
         'target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; '
-        'participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\n'
+        'participation_mode: individual solo si la documentación establece la participación individual como única modalidad; '
+        'consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; '
+        'unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; '
+        'la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente '
+        'con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\n'
         'CONTEXTO:\n'+json.dumps(context,ensure_ascii=False,indent=2))
     return system,user
 

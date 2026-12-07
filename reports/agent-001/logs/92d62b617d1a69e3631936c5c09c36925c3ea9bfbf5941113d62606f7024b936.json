@@ -1,0 +1,177 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Financiamiento para actividades adicionales de la **European Partnership of Agriculture of Data**, enfocado en continuar y ampliar iniciativas ya implementadas (2024-2027) bajo el programa Horizon Europe. Prioriza herramientas prácticas, adopción por agricultores, políticas basadas en ciencia y sinergias transnacionales. Incluye cofinanciación de proyectos a terceros y colaboración con infraestructuras de investigación europeas (ESFRI). Presupuesto total: **€60M** (€23M/2026 + €37M/2027). **Plazo único**: 26/11/2026. **Coordinación obligatoria** por el consorcio original (HORIZON-CL6-2024-GOVERNANCE-02-01).",
+    "topics": [
+      "Alianzas estratégicas en agricultura digital",
+      "Gobernanza de datos agrícolas en Europa",
+      "Innovación y adopción de soluciones para agricultores",
+      "Sinergias entre programas nacionales de I+D",
+      "Cooperación internacional en datos agroalimentarios",
+      "Infraestructuras de investigación (ESFRI) para agricultura"
+    ],
+    "sectors": [
+      "Agricultura",
+      "Tecnologías digitales aplicadas a la agricultura",
+      "Políticas agroalimentarias",
+      "Investigación en datos agropecuarios",
+      "Innovación rural"
+    ],
+    "activities": [
+      "Desarrollo y difusión de herramientas/innovaciones listas para usar",
+      "Co-financiación de proyectos transnacionales (llamos conjuntos)",
+      "Actividades de asesoría científica para políticas públicas",
+      "Integración y evaluación de iniciativas nacionales de I+D en agricultura",
+      "Creación de sinergias entre datos y proyectos europeos",
+      "Colaboraciones internacionales (ej. con países asociados a UE)",
+      "Uptake de resultados por agricultores, asesores y administraciones",
+      "Gestión de infraestructuras de datos agroalimentarios",
+      "Ampliación del consorcio con nuevos socios (especialmente de MS/Asociados no incluidos en 2024)"
+    ],
+    "target_entities": [
+      "Consorcios de investigación (obligatoriamente liderados por el coordinador de HORIZON-CL6-2024-GOVERNANCE-02-01)",
+      "Organizaciones de investigación agrícola (públicas/privadas)",
+      "Instituciones de políticas agroalimentarias",
+      "Plataformas de datos agropecuarios",
+      "Infraestructuras de investigación (ESFRI) en ámbitos ambiental/alimentario/digital",
+      "Asociaciones de agricultores y productores",
+      "Administraciones públicas nacionales/regionales (para cofinanciación)"
+    ],
+    "geographic_scope": [
+      "Europa (UE + Países Asociados)",
+      "Nacional/regional (para integración de programas de I+D locales)",
+      "Internacional (colaboraciones fuera de UE, no especificado)"
+    ],
+    "participation_mode": "both",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Financiamiento para actividades adicionales de la **European Partnership of Agriculture of Data**, enfocado en continuar y ampliar iniciativas ya implementadas (2024-2027) bajo el programa Horizon Europe. Prioriza herramientas prácticas, adopción por agricultores, políticas basadas en ciencia y sinergias transnacionales. Incluye cofinanciación de proyectos a terceros y colaboración con infraestructuras de investigación europeas (ESFRI). Presupuesto total: **€60M** (€23M/2026 + €37M/2027). **Plazo único**: 26/11/2026. **Coordinación obligatoria** por el consorcio original (HORIZON-CL6-2024-GOVERNANCE-02-01).\",\n\n  \"topics\": [\n    \"Alianzas estratégicas en agricultura digital\",\n    \"Gobernanza de datos agrícolas en Europa\",\n    \"Innovación y adopción de soluciones para agricultores\",\n    \"Sinergias entre programas nacionales de I+D\",\n    \"Cooperación internacional en datos agroalimentarios\",\n    \"Infraestructuras de investigación (ESFRI) para agricultura\"\n  ],\n\n  \"sectors\": [\n    \"Agricultura\",\n    \"Tecnologías digitales aplicadas a la agricultura\",\n    \"Políticas agroalimentarias\",\n    \"Investigación en datos agropecuarios\",\n    \"Innovación rural\"\n  ],\n\n  \"activities\": [\n    \"Desarrollo y difusión de herramientas/innovaciones listas para usar\",\n    \"Co-financiación de proyectos transnacionales (llamos conjuntos)\",\n    \"Actividades de asesoría científica para políticas públicas\",\n    \"Integración y evaluación de iniciativas nacionales de I+D en agricultura\",\n    \"Creación de sinergias entre datos y proyectos europeos\",\n    \"Colaboraciones internacionales (ej. con países asociados a UE)\",\n    \"Uptake de resultados por agricultores, asesores y administraciones\",\n    \"Gestión de infraestructuras de datos agroalimentarios\",\n    \"Ampliación del consorcio con nuevos socios (especialmente de MS/Asociados no incluidos en 2024)\"\n  ],\n\n  \"target_entities\": [\n    \"Consorcios de investigación (obligatoriamente liderados por el coordinador de HORIZON-CL6-2024-GOVERNANCE-02-01)\",\n    \"Organizaciones de investigación agrícola (públicas/privadas)\",\n    \"Instituciones de políticas agroalimentarias\",\n    \"Plataformas de datos agropecuarios\",\n    \"Infraestructuras de investigación (ESFRI) en ámbitos ambiental/alimentario/digital\",\n    \"Asociaciones de agricultores y productores\",\n    \"Administraciones públicas nacionales/regionales (para cofinanciación)\"\n  ],\n\n  \"geographic_scope\": [\n    \"Europa (UE + Países Asociados)\",\n    \"Nacional/regional (para integración de programas de I+D locales)\",\n    \"Internacional (colaboraciones fuera de UE, no especificado)\"\n  ],\n\n  \"participation_mode\": \"both\",\n\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 14532.514708000235,
+  "input_tokens": 1832,
+  "output_tokens": 730,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "ministral-3:8b",
+  "effective_model": {
+    "name": "ministral-3:8b",
+    "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+    "family": "mistral3",
+    "families": [
+      "mistral3"
+    ],
+    "parameter_size": "8.9B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 6356048280,
+      "size_vram": 6356048280,
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "name": "ministral-3:8b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 1834,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 512,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"112856\": [\n        {\n          \"action\": \"HORIZON-CL6-2026-04-GOVERNANCE-01 - HORIZON-COFUND HORIZON Programme Cofund Actions\",\n          \"budgetYearMap\": {\n            \"2026\": \"23000000\",\n            \"2027\": \"37000000\"\n          },\n          \"deadlineDates\": [\n            \"2026-11-26\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 60000000,\n          \"minContribution\": 60000000,\n          \"plannedOpeningDate\": \"2026-08-25\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2027\",\n      \"2026\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"50127691\",\n      \"50127747\"\n    ],\n    \"identifier\": \"HORIZON-CL6-2026-04-GOVERNANCE-01\",\n    \"parent_call_id\": \"HORIZON-CL6-2026-04\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Additional activities for the European Partnership of Agriculture of Data\",\n    \"topic_id\": \"HORIZON-CL6-2026-04-GOVERNANCE-01\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2026-11-26T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: The successful proposal is expected to further contribute to the expected outcomes specified in topic HORIZON-CL6-2024-GOVERNANCE-02-01: European Partnership of Agriculture of Data, for continuation of the activities in line with already agreed outcomes. Scope: The objective of this action is to continue to provide support to the European partnership of Agriculture of Data identified in the Horizon Europe Strategic Plan 2021-2024 and first implemented under the topic HORIZON-CL6-2024-GOVERNANCE-02-01: European Partnership of Agriculture of Data, and in particular to fund additional activities (which may also be undertaken by additional partners) in view of its intended scope and duration, and in accordance with Article 24(2) of the Horizon Europe Regulation. The consortium which applied to and received funding under HORIZON-CL6-2024-GOVERNANCE-02-01: European Partnership of Agriculture of Data is uniquely placed to submit a proposal to continue the envisioned partnership. Not only did this consortium submit the proposal leading to the identification of the partnership in the Horizon Europe strategic planning 2021-2024, it has also been implementing the partnership through a co-funded call launched in year 2024 and a number of internal activities, including research projects, based on this planning and further to topic HORIZON-CL6-2024-GOVERNANCE-02-01. In this context, the current consortium has unique expertise in relation to the objectives of the partnership, the activities to be implemented in particular through financial support to third parties and internal activities clearly required/envisioned pursuant to the initial proposal/partnership. In practice, another consortium could not continue the activities of the partnership underway without significant disruption to the ongoing activities, if at all. The partnership should seek to include additional partners, in particular from Member States and Associated countries not yet in the consortium funded under HORIZON-CL6-2024-GOVERNANCE-02-01. While the award of a grant to continue the Partnership in accordance with this call should be based on a proposal submitted by the coordinator of the consortium funded under HORIZON-CL6-2024-GOVERNANCE-02-01 and the additional activities (which may include additional partners) to be funded by the grant should be subject to an evaluation, this evaluation should take into account the existing context and the scope of the initial evaluation as relevant, and related obligations enshrined in the grant agreement. Taking into account that the present action is a continuation of the existing topic and foresees an amendment to an existing grant agreement, the proposal should present additional activities (including additional partners) to be covered by the award primarily in terms of grant agreement revisions. The proposal submitted to this call should align with the partnership’s co-created strategic research and innovation agenda. Through its activities, the partnership should deliver and give rise to ready-to-use tools, solutions and innovations, seek uptake of results by farmers/agricultural producers, advisors, policy-makers, public administrations and all relevant stakeholders, and provide science-based policy advisory activities. The proposal should focus on additional priority activities and when duly justified, on continuation of on-going activities. The partnership should create an “umbrella effect” through taking stock, linking and, assessing Research and Innovation (R&I) initiatives and use cases. It should leverage on nationally funded research activities to create critical mass and synergies across borders and also support defragmentation of the European data landscape. It should also pool the necessary financial resources from the participating national (or regional) research programmes with a view to organising and implementing joint calls for transnational proposals resulting in grants to third parties, for which it should factor ample time to run and report on the co-funded projects. Proposals are encouraged to consider, where relevant, the data, expertise and services offered by European research infrastructures [1] in the environment, food and digital domains. Specific additional activities to enhance the partnership’s collaborations at international level, should also be described. null The total indicative budget for the topic is EUR 60 million committed in annual instalments over years 2026-2027 (EUR 23 million from the 2026 budget and EUR 37 million from the 2027 budget). The total indicative budget for the duration of the partnership is EUR 90 million. [1] The catalogue of European Strategy Forum on Research Infrastructures (ESFRI) research infrastructures portfolio can be browsed from ESFRI website https://ri-portfolio.esfri.eu/ .\",\n  \"identifier\": \"HORIZON-CL6-2026-04-GOVERNANCE-01\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2026-08-25T00:00:00.000+0000\",\n  \"programme\": \"Call 04 - single stage (2026)\",\n  \"source\": \"sedia\",\n  \"status\": \"Open\",\n  \"title\": \"Additional activities for the European Partnership of Agriculture of Data\",\n  \"topics\": [\n    \"HORIZON-CL6-2026-04-GOVERNANCE-01\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2026-04-GOVERNANCE-01\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL6-2026-04-GOVERNANCE-01"
+  },
+  "model": "ministral",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "bae2fc42d2ec588bd63444fa82749e5a0b9cc98bed4c0279d99d09d3b25176ad",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-bec3f00136d0-bae2fc42d2ec588b.json"
+}

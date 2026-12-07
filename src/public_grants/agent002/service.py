@@ -68,6 +68,7 @@ def _make_retriever(corpus):
 
 
 def _initialize_model(model,provider):
+    provider.unload_other_models(model)
     scripts=ROOT/'scripts'
     if str(scripts) not in sys.path:sys.path.insert(0,str(scripts))
     import exp_002_lite
@@ -81,9 +82,10 @@ def _new_id(call_id):
 
 def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|None=None,
                   max_iterations:int=12,evaluation_id:str|None=None,corpus=DEFAULT_CORPUS,
-                  output=DEFAULT_OUTPUT):
+                  output=DEFAULT_OUTPUT,scope='focused'):
     """Investiga una convocatoria con evidencia RAG; no determina elegibilidad final."""
     if not isinstance(objective,str) or not objective.strip():raise ValueError('objective no puede estar vacío.')
+    if scope not in {'focused','eligibility'}:raise ValueError('scope debe ser focused o eligibility.')
     if not isinstance(max_iterations,int) or isinstance(max_iterations,bool) or not 1<=max_iterations<=100:raise ValueError('max_iterations debe estar entre 1 y 100.')
     corpus=Path(corpus).resolve();store=EvaluationStore(output)
     existing=None
@@ -91,6 +93,7 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
         existing=store.manifest(evaluation_id)
         if existing.get('objective')!=objective.strip() or str(existing.get('call',{}).get('identifier'))!=str(call_id):
             raise ValueError('evaluation_id ya pertenece a otro objetivo o convocatoria.')
+        if existing.get('scope','focused')!=scope:raise ValueError('evaluation_id tiene otro alcance documental.')
         if source and existing.get('call',{}).get('source')!=source:raise ValueError('La fuente no coincide con la evaluación existente.')
         if existing.get('status') in {'completed','failed'}:
             return store.result(evaluation_id)
@@ -108,11 +111,11 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
         manifest={'schema_version':'agent-002-evaluation-v1','evaluator_version':EVALUATOR_VERSION,
             'evaluation_id':evaluation_id,
             'call':{'source':call['source'],'identifier':str(call_id),'title':call.get('title')},
-            'call_context':context.to_dict(),'objective':objective.strip(),'model':model_key,
+            'call_context':context.to_dict(),'objective':objective.strip(),'scope':scope,'model':model_key,
             'status':'initializing','max_iterations':max_iterations,'iterations':0,
             'document_identity':doc_identity,'created_at':_now(),'updated_at':_now()}
         memory={'evaluation_id':evaluation_id,'call_id':str(call_id),'objective':objective.strip(),
-            'findings':[],'pending_questions':[],'contradictions':[],'coverage_limitations':[],
+            'findings':[],'pending_questions':[],'contradictions':[],'coverage_limitations':[],'coverage_status':'unknown',
             'updated_at':_now()}
         store.create(evaluation_id,manifest,memory)
     else:
@@ -126,7 +129,8 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
         if prior_result:return prior_result
         manifest.update(status='partial',iterations=len(prior_actions),updated_at=_now())
         result={'evaluation_id':evaluation_id,'call':manifest['call'],'objective':manifest['objective'],
-            'model':manifest['model'],'status':'partial','conclusion':f'Se alcanzó el límite de {limit} iteraciones.',
+            'scope':manifest.get('scope','focused'),'model':manifest['model'],'status':'partial','conclusion':f'Se alcanzó el límite de {limit} iteraciones.',
+            'coverage_status':memory.get('coverage_status','unknown'),
             'findings':memory.get('findings',[]),'pending_questions':memory.get('pending_questions',[]),
             'contradictions':memory.get('contradictions',[]),'coverage_limitations':memory.get('coverage_limitations',[]),
             'evidence_ids':[x.get('evidence_id') for x in store.evidences(evaluation_id)],
@@ -142,7 +146,8 @@ def evaluate_call(call_id:str,objective:str,*,source:str|None=None,model:str|Non
     except Exception as exc:
         manifest.update(status='interrupted',updated_at=_now(),operational_error={'type':type(exc).__name__,'message':str(exc)})
         result={'evaluation_id':evaluation_id,'call':manifest['call'],'objective':manifest['objective'],
-            'model':model_key,'status':'interrupted','conclusion':f'No se pudo inicializar el evaluador: {type(exc).__name__}: {exc}',
+            'scope':manifest.get('scope','focused'),'model':model_key,'status':'interrupted','conclusion':f'No se pudo inicializar el evaluador: {type(exc).__name__}: {exc}',
+            'coverage_status':memory.get('coverage_status','unknown'),
             'findings':memory.get('findings',[]),'pending_questions':memory.get('pending_questions',[]),
             'contradictions':memory.get('contradictions',[]),'coverage_limitations':memory.get('coverage_limitations',[]),
             'evidence_ids':[x.get('evidence_id') for x in store.evidences(evaluation_id)],
@@ -164,4 +169,4 @@ def resume_evaluation(evaluation_id,*,max_iterations=None,corpus=DEFAULT_CORPUS,
     return evaluate_call(manifest['call']['identifier'],manifest['objective'],
         source=manifest['call']['source'],model=manifest.get('model'),
         max_iterations=max_iterations or manifest.get('max_iterations',12),
-        evaluation_id=evaluation_id,corpus=corpus,output=output)
+        evaluation_id=evaluation_id,corpus=corpus,output=output,scope=manifest.get('scope','focused'))

@@ -1,0 +1,29 @@
+{
+  "context": {
+    "budget": "1000000",
+    "call_context": {
+      "alternate_ids": [],
+      "identifier": "EuropeAid/187805/ID/ACT/MA",
+      "parent_call_id": "187805",
+      "programme": null,
+      "source": "sedia",
+      "title": "Strengthening Bank Al Maghrib capacities  in payment systems security, operational resilience and prevention of fraud in payment systems and instruments.",
+      "topic_id": "EuropeAid/187805/ID/ACT/MA",
+      "version": "call-context-v1"
+    },
+    "closing_date": "2027-01-20T13:00:00.000+0000",
+    "description": "Strengthening Bank Al Maghrib capacities in payment systems security, operational resilience and prevention of fraud in payment systems and instruments.",
+    "identifier": "EuropeAid/187805/ID/ACT/MA",
+    "official_source": "metadatos originales de la convocatoria",
+    "opening_date": "2026-11-04T13:00:22.000+0000",
+    "programme": "111111",
+    "source": "sedia",
+    "status": "31094502",
+    "supplementary_fragments": [],
+    "title": "Strengthening Bank Al Maghrib capacities  in payment systems security, operational resilience and prevention of fraud in payment systems and instruments.",
+    "topics": [],
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/187805PROSPECTSEN"
+  },
+  "fingerprint": "5ffd3301835cca3b96a3e2dd18b68652ab014b436bb51debc27b3fa9ea2da136",
+  "references": []
+}

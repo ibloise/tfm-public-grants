@@ -1,0 +1,11 @@
+{
+  "classifier_version": "agent-001-v1",
+  "experiment": "AGENT-001",
+  "models": {
+    "ministral": "ministral-3:8b",
+    "qwen": "qwen3.5:9b"
+  },
+  "query_file": "evaluation-queries-v1.json",
+  "sample_count": 20,
+  "seed": 1701
+}

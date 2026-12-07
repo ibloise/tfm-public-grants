@@ -1,0 +1,42 @@
+{
+  "status": "failed",
+  "characterization": null,
+  "error": {
+    "type": "gpu_not_confirmed",
+    "message": "Se exige GPU íntegra; estado observado=None, datos=None. La inferencia no se ha enviado."
+  },
+  "raw_response": "",
+  "latency_ms": 38.52630199980922,
+  "input_tokens": null,
+  "output_tokens": null,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "gpu_check": {}
+  },
+  "effective_parameters": {},
+  "effective_schema": null,
+  "finish_reason": null,
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 515,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 512,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": \"1000000\",\n  \"call_context\": {\n    \"alternate_ids\": [],\n    \"identifier\": \"EuropeAid/187805/ID/ACT/MA\",\n    \"parent_call_id\": \"187805\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Strengthening Bank Al Maghrib capacities  in payment systems security, operational resilience and prevention of fraud in payment systems and instruments.\",\n    \"topic_id\": \"EuropeAid/187805/ID/ACT/MA\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2027-01-20T13:00:00.000+0000\",\n  \"description\": \"Strengthening Bank Al Maghrib capacities in payment systems security, operational resilience and prevention of fraud in payment systems and instruments.\",\n  \"identifier\": \"EuropeAid/187805/ID/ACT/MA\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2026-11-04T13:00:22.000+0000\",\n  \"programme\": \"111111\",\n  \"source\": \"sedia\",\n  \"status\": \"31094502\",\n  \"supplementary_fragments\": [],\n  \"title\": \"Strengthening Bank Al Maghrib capacities  in payment systems security, operational resilience and prevention of fraud in payment systems and instruments.\",\n  \"topics\": [],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/187805PROSPECTSEN\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "EuropeAid/187805/ID/ACT/MA"
+  },
+  "model": "qwen",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "5ffd3301835cca3b96a3e2dd18b68652ab014b436bb51debc27b3fa9ea2da136",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-97ff538fe85e-5ffd3301835cca3b.json"
+}

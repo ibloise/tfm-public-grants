@@ -1,0 +1,176 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Financiación para proyectos de optimización térmica y recuperación de calor residual en salas de IT de alta demanda energética o pequeños centros de datos *edge*, promoviendo soluciones holísticas, sostenibles y replicables en entornos climáticos diversos. Incluye demostradores, casos de negocio y sinergias con proyectos de eficiencia energética en IA y centros de datos.",
+    "topics": [
+      "Optimización térmica en infraestructura IT",
+      "Recuperación de calor residual",
+      "Eficiencia energética en edificios y *edge data centres*",
+      "Soluciones circulares en TIC",
+      "Integración con sistemas de gestión energética (*BMS*)",
+      "Demostradores climáticamente adaptados",
+      "Casos de negocio para reutilización de calor"
+    ],
+    "sectors": [
+      "Tecnologías de la Información y Comunicación (TIC)",
+      "Energía y sostenibilidad",
+      "Construcción y eficiencia energética en edificios",
+      "Automatización industrial y control de sistemas"
+    ],
+    "activities": [
+      "Diseño y validación de soluciones térmicas integradas en salas IT o *edge data centres* (100–500 kW)",
+      "Recuperación y reutilización de calor residual (almacenamiento térmico, mejora de calor, redes de calefacción/distribución local)",
+      "Simulación o gemelos digitales (*digital twins*) para optimización térmica y envolvente del edificio",
+      "Integración con sistemas de automatización y gestión energética (*BMS*)",
+      "Desarrollo de funcionalidades de autoevaluación y autooptimización energética",
+      "Desarrollo de demostradores en climas fríos y cálidos (UE/países asociados)",
+      "Elaboración de modelos de negocio para soluciones de recuperación de calor",
+      "Sinergias con proyectos de eficiencia energética en procesamiento de datos por IA (*Cluster 4-DATA-09*)",
+      "Evaluación de TRL 6–7 al finalizar el proyecto"
+    ],
+    "target_entities": [
+      "Consorcios multidisciplinares (investigación, industria, operadores de infraestructura IT, proveedores de energía, autoridades locales)",
+      "Centros de I+D públicos/privados",
+      "Empresas de tecnología y automatización",
+      "Constructores y gestores de edificios con demanda energética alta",
+      "Operadores de *edge data centres* o salas IT",
+      "Organizaciones de innovación y clusters tecnológicos",
+      "Entidades de gestión energética y redes de distrito (*district heating/cooling*)"
+    ],
+    "geographic_scope": [
+      "Estados miembros de la UE",
+      "Países asociados al programa *Horizon Europe*"
+    ],
+    "participation_mode": "both",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Financiación para proyectos de optimización térmica y recuperación de calor residual en salas de IT de alta demanda energética o pequeños centros de datos *edge*, promoviendo soluciones holísticas, sostenibles y replicables en entornos climáticos diversos. Incluye demostradores, casos de negocio y sinergias con proyectos de eficiencia energética en IA y centros de datos.\",\n  \"topics\": [\n    \"Optimización térmica en infraestructura IT\",\n    \"Recuperación de calor residual\",\n    \"Eficiencia energética en edificios y *edge data centres*\",\n    \"Soluciones circulares en TIC\",\n    \"Integración con sistemas de gestión energética (*BMS*)\",\n    \"Demostradores climáticamente adaptados\",\n    \"Casos de negocio para reutilización de calor\"\n  ],\n  \"sectors\": [\n    \"Tecnologías de la Información y Comunicación (TIC)\",\n    \"Energía y sostenibilidad\",\n    \"Construcción y eficiencia energética en edificios\",\n    \"Automatización industrial y control de sistemas\"\n  ],\n  \"activities\": [\n    \"Diseño y validación de soluciones térmicas integradas en salas IT o *edge data centres* (100–500 kW)\",\n    \"Recuperación y reutilización de calor residual (almacenamiento térmico, mejora de calor, redes de calefacción/distribución local)\",\n    \"Simulación o gemelos digitales (*digital twins*) para optimización térmica y envolvente del edificio\",\n    \"Integración con sistemas de automatización y gestión energética (*BMS*)\",\n    \"Desarrollo de funcionalidades de autoevaluación y autooptimización energética\",\n    \"Desarrollo de demostradores en climas fríos y cálidos (UE/países asociados)\",\n    \"Elaboración de modelos de negocio para soluciones de recuperación de calor\",\n    \"Sinergias con proyectos de eficiencia energética en procesamiento de datos por IA (*Cluster 4-DATA-09*)\",\n    \"Evaluación de TRL 6–7 al finalizar el proyecto\"\n  ],\n  \"target_entities\": [\n    \"Consorcios multidisciplinares (investigación, industria, operadores de infraestructura IT, proveedores de energía, autoridades locales)\",\n    \"Centros de I+D públicos/privados\",\n    \"Empresas de tecnología y automatización\",\n    \"Constructores y gestores de edificios con demanda energética alta\",\n    \"Operadores de *edge data centres* o salas IT\",\n    \"Organizaciones de innovación y clusters tecnológicos\",\n    \"Entidades de gestión energética y redes de distrito (*district heating/cooling*)\"\n  ],\n  \"geographic_scope\": [\n    \"Estados miembros de la UE\",\n    \"Países asociados al programa *Horizon Europe*\"\n  ],\n  \"participation_mode\": \"both\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 13184.518419002416,
+  "input_tokens": 2362,
+  "output_tokens": 646,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "ministral-3:8b",
+  "effective_model": {
+    "name": "ministral-3:8b",
+    "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+    "family": "mistral3",
+    "families": [
+      "mistral3"
+    ],
+    "parameter_size": "8.9B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 6356048280,
+      "size_vram": 6356048280,
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "name": "ministral-3:8b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 2095,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 512,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"113213\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-05-D4-07 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"27000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-15\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 4,\n          \"maxContribution\": 6750000,\n          \"minContribution\": 6750000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113214\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-05-D4-05 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"20250000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-15\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 6750000,\n          \"minContribution\": 6750000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113215\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-05-D4-06 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"15750000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-15\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 5250000,\n          \"minContribution\": 5250000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113216\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-05-D2-08 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"18800000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-15\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 9400000,\n          \"minContribution\": 9400000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"113217\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-05-D4-09 - HORIZON-IA HORIZON Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"13500000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-15\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 6750000,\n          \"minContribution\": 6750000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ],\n      \"116002\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-05-D3-31 - HORIZON-CSA HORIZON Coordination and Support Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"5000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-09-15\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 5000000,\n          \"plannedOpeningDate\": \"2027-05-05\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2027\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"50130209\",\n      \"50148138\"\n    ],\n    \"identifier\": \"HORIZON-CL5-2027-05-D4-06\",\n    \"parent_call_id\": \"HORIZON-CL5-2027-05\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres\",\n    \"topic_id\": \"HORIZON-CL5-2027-05-D4-06\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2027-09-15T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: Improved open access to performance data, sharing of best-practices and useful knowledge and information for owners and operators of IT infrastructure, as well as the IT and building sectors; New designs of IT rooms in buildings or small edge data centres valorise waste heat through thermal management techniques, processes and tools. Scope: The growing energy needs of the ICT sector must be met while aligning with climate neutrality and sustainability goals. Small IT rooms or small data centres are an essential part of the twin green and digital transition. It is important to address the energy and resources consumption over the full ICT value chain. Solutions already exist, such as re-using waste heat from data centres, or moving towards circular models (longer lifetimes, reparability, reuse and recyclability). Most recent analysis suggests that the energy consumption of consumer devices in 2020 accounted for roughly 50% of the overall energy consumption of ICT technologies, with the two next largest contributors being respectively the production of ICT devices (~20%) and the operation of data centres (~15%) [1] . Moreover, this is expected to change dramatically by 2030, as the overall energy consumption of ICT technologies is expected to increase by 50% over this decade. The Commission has set the strategic goal of ensuring that data centres are climate-neutral, energy- and resource efficient by 2030. However, most efforts are directed towards data centres in scope of the Energy Efficiency Directive recast. Proposals should address all of the following: Demonstrate state-of-the-art holistic and cost-effective approaches to thermal management and excess heat recovery (optionally including heat storage and/or upgrade of heat) and re-use in local or nearby site creating effective added value in existing IT rooms in buildings or small edge data centres (in the range of 100-500kW, not covered by Energy Efficiency Directive recast), taking into account thermal envelope/building (by means of simulation or digital twins, among others), integration with building automation and control systems and potential to improve the self-assessment and self-optimisation functionalities at all levels, and integration into existing BMS allowing for further development of energy services. Demonstrators should be located in both cold and warm climate Member State or Associated Country to tackle climate specific challenges of thermal management of waste heat. Develop business cases for state-of-the-art solutions for excess heat recovery & re-use (optionally including heat storage and/or upgrade), for example by re-using excess heat in an existing system in the building (such as heating or water production purposes), or in a local district heating and cooling network, or in any other local or nearby site creating effective added value to the recovered heat. Projects funded under this topic are encouraged to build synergies and leverage their outcomes with funded projects from Cluster 4 HORIZON-CL4-2027-04-DATA-09: Energy efficiency and sustainability of AI data processing in Data Centres (IA) demonstration pilots. Technology Readiness Level - Technology readiness level expected from completed projects Activities are expected to achieve TRL 6-7 by the end of the project – see General Annex B. Activities may start at any TRL. [1] eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:52022SC0341\",\n  \"identifier\": \"HORIZON-CL5-2027-05-D4-06\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2027-05-05T00:00:00.000+0000\",\n  \"programme\": \"BATTERIES and ENERGY\",\n  \"source\": \"sedia\",\n  \"status\": \"Forthcoming\",\n  \"title\": \"Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres\",\n  \"topics\": [\n    \"HORIZON-CL5-2027-05-D4-06\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-05-D4-06\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL5-2027-05-D4-06"
+  },
+  "model": "ministral",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "39c938814fb6f3dfdee60eee0d4a301be3ab0cb60337f4560e5a431a984161d1",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-be8ac726db0c-39c938814fb6f3df.json"
+}

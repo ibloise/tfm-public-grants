@@ -199,10 +199,14 @@ class EvaluationTools:
         pending=_strings(changes['pending_questions']) if 'pending_questions' in changes else self.memory.get('pending_questions',[])
         contradictions=_strings(changes['contradictions']) if 'contradictions' in changes else self.memory.get('contradictions',[])
         limitations=_strings(changes['coverage_limitations']) if 'coverage_limitations' in changes else self.memory.get('coverage_limitations',[])
+        coverage_status=changes.get('coverage_status',self.memory.get('coverage_status','unknown'))
+        if coverage_status not in {'sufficient','insufficient','unknown'}:
+            raise ValueError('coverage_status debe ser sufficient, insufficient o unknown.')
         for finding in validated:findings[finding['id']]=finding;added.append(finding['id'])
         self.memory['pending_questions']=pending
         self.memory['contradictions']=contradictions
         self.memory['coverage_limitations']=limitations
+        self.memory['coverage_status']=coverage_status
         self.memory['findings']=sorted(findings.values(),key=lambda x:x['id'])
         self.memory['retired_finding_ids']=list(dict.fromkeys(self.memory.get('retired_finding_ids',[])+retired_ids))
         self.memory['finding_sequence']=max(int(self.memory.get('finding_sequence',0)),current_max,next_number-1)

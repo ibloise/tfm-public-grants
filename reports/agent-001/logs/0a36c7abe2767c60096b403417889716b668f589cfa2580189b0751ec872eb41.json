@@ -1,0 +1,172 @@
+{
+  "status": "completed",
+  "characterization": {
+    "summary": "Convocatoria para desarrollar escenarios climáticos de próxima generación que informen la transición hacia la sostenibilidad, enfocándose en integrar impactos físicos y adaptación, mejorar marcos de escenarios más allá del siglo XXI y representar políticas con mayor granularidad.",
+    "topics": [
+      "Escenarios climáticos",
+      "Transición sostenible",
+      "Modelos de evaluación integrada",
+      "Políticas climáticas"
+    ],
+    "sectors": [
+      "Clima",
+      "Sostenibilidad",
+      "Energía",
+      "Biodiversidad",
+      "Desarrollo global"
+    ],
+    "activities": [
+      "Desarrollo de modelos de evaluación integrada (IAMs)",
+      "Integración de impactos climáticos y adaptación",
+      "Expansión de narrativas de escenarios socioeconómicos",
+      "Representación detallada de políticas de mitigación y adaptación",
+      "Cooperación internacional con países de ingresos bajos y medios"
+    ],
+    "target_entities": [
+      "Organismos de investigación",
+      "Centros de modelización climática",
+      "Instituciones académicas",
+      "Organizaciones civiles",
+      "Entidades públicas internacionales"
+    ],
+    "geographic_scope": [
+      "Europa",
+      "China",
+      "India",
+      "Brasil",
+      "Indonesia",
+      "Países de ingresos bajos y medios-altos"
+    ],
+    "participation_mode": "consortium",
+    "funding_type": "grant"
+  },
+  "error": null,
+  "raw_response": "{\n  \"summary\": \"Convocatoria para desarrollar escenarios climáticos de próxima generación que informen la transición hacia la sostenibilidad, enfocándose en integrar impactos físicos y adaptación, mejorar marcos de escenarios más allá del siglo XXI y representar políticas con mayor granularidad.\",\n  \"topics\": [\n    \"Escenarios climáticos\",\n    \"Transición sostenible\",\n    \"Modelos de evaluación integrada\",\n    \"Políticas climáticas\"\n  ],\n  \"sectors\": [\n    \"Clima\",\n    \"Sostenibilidad\",\n    \"Energía\",\n    \"Biodiversidad\",\n    \"Desarrollo global\"\n  ],\n  \"activities\": [\n    \"Desarrollo de modelos de evaluación integrada (IAMs)\",\n    \"Integración de impactos climáticos y adaptación\",\n    \"Expansión de narrativas de escenarios socioeconómicos\",\n    \"Representación detallada de políticas de mitigación y adaptación\",\n    \"Cooperación internacional con países de ingresos bajos y medios\"\n  ],\n  \"target_entities\": [\n    \"Organismos de investigación\",\n    \"Centros de modelización climática\",\n    \"Instituciones académicas\",\n    \"Organizaciones civiles\",\n    \"Entidades públicas internacionales\"\n  ],\n  \"geographic_scope\": [\n    \"Europa\",\n    \"China\",\n    \"India\",\n    \"Brasil\",\n    \"Indonesia\",\n    \"Países de ingresos bajos y medios-altos\"\n  ],\n  \"participation_mode\": \"consortium\",\n  \"funding_type\": \"grant\"\n}",
+  "latency_ms": 8990.28699000337,
+  "input_tokens": 2952,
+  "output_tokens": 357,
+  "reasoning_tokens": null,
+  "provider": "ollama",
+  "requested_model": "qwen3.5:9b",
+  "effective_model": {
+    "name": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.0B",
+    "quantization": "Q4_K_M",
+    "context_length": null,
+    "provider_version": "0.40.17",
+    "gpu_execution": {
+      "processor": "100% GPU",
+      "method": "ollama_api_ps_size_vram_over_size",
+      "size": 5862210928,
+      "size_vram": 5862210928,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "name": "qwen3.5:9b",
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  },
+  "effective_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 1200,
+    "num_ctx": 8192,
+    "think": false,
+    "format": "json_schema",
+    "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+  },
+  "effective_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "sectors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "target_entities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "geographic_scope": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "participation_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "consortium",
+          "both",
+          "unknown"
+        ]
+      },
+      "funding_type": {
+        "type": "string",
+        "enum": [
+          "grant",
+          "loan",
+          "mixed",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "required": [
+      "summary",
+      "topics",
+      "sectors",
+      "activities",
+      "target_entities",
+      "geographic_scope",
+      "participation_mode",
+      "funding_type"
+    ]
+  },
+  "finish_reason": "stop",
+  "preflight": {
+    "fits": true,
+    "context_requested": 8192,
+    "context_effective": null,
+    "message_tokens_estimated": 2805,
+    "schema_tokens_estimated_separately": 185,
+    "safety_margin_tokens": 561,
+    "generation_reserved_tokens": 1200,
+    "estimator": "utf8-bytes-div-4-v1",
+    "exact_tokenization": false
+  },
+  "system_prompt": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+  "user_prompt": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual, consortium, both o unknown; funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"budget\": {\n    \"budgetTopicActionMap\": {\n      \"112920\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-01-D1-08 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"14000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-03-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 2,\n          \"maxContribution\": 7000000,\n          \"minContribution\": 7000000,\n          \"plannedOpeningDate\": \"2026-11-17\"\n        }\n      ],\n      \"112921\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-01-D1-11 - HORIZON-COFUND HORIZON Programme Cofund Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"15000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-03-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 1,\n          \"maxContribution\": 15000000,\n          \"minContribution\": 15000000,\n          \"plannedOpeningDate\": \"2026-11-17\"\n        }\n      ],\n      \"112922\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-01-D1-12 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"25000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-03-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 5,\n          \"maxContribution\": 5000000,\n          \"minContribution\": 5000000,\n          \"plannedOpeningDate\": \"2026-11-17\"\n        }\n      ],\n      \"112923\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-01-D1-13 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"24000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-03-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 6,\n          \"maxContribution\": 4000000,\n          \"minContribution\": 4000000,\n          \"plannedOpeningDate\": \"2026-11-17\"\n        }\n      ],\n      \"112924\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-01-D1-09 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"9000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-03-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 3000000,\n          \"minContribution\": 3000000,\n          \"plannedOpeningDate\": \"2026-11-17\"\n        }\n      ],\n      \"112925\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-01-D1-10 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"18000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-03-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 5000000,\n          \"plannedOpeningDate\": \"2026-11-17\"\n        }\n      ],\n      \"112926\": [\n        {\n          \"action\": \"HORIZON-CL5-2027-01-D1-07 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\n          \"budgetYearMap\": {\n            \"2027\": \"18000000\"\n          },\n          \"deadlineDates\": [\n            \"2027-03-04\"\n          ],\n          \"deadlineModel\": \"single-stage\",\n          \"expectedGrants\": 3,\n          \"maxContribution\": 6000000,\n          \"minContribution\": 6000000,\n          \"plannedOpeningDate\": \"2026-11-17\"\n        }\n      ]\n    },\n    \"budgetYearsColumns\": [\n      \"2027\"\n    ]\n  },\n  \"call_context\": {\n    \"alternate_ids\": [\n      \"50129018\",\n      \"50132216\"\n    ],\n    \"identifier\": \"HORIZON-CL5-2027-01-D1-13\",\n    \"parent_call_id\": \"HORIZON-CL5-2027-01\",\n    \"programme\": null,\n    \"source\": \"sedia\",\n    \"title\": \"Next generation scenarios for informing climate and sustainability transitions\",\n    \"topic_id\": \"HORIZON-CL5-2027-01-D1-13\",\n    \"version\": \"call-context-v1\"\n  },\n  \"closing_date\": \"2027-03-04T00:00:00.000+0000\",\n  \"description\": \"Expected Outcome: Project results are expected to contribute to some of the following expected outcomes: Strengthened collaboration and integration across research communities, better capturing interactions and trade-offs between various climate domains as well as between climate and non-climate objectives, such as biodiversity or pollution related. This will support more comprehensive and consistent evaluations, benefiting key global assessments (IPCC, IPBES) and improving their impact on European and global policies (European Green Deal, UNFCCC, CBD); More relevant, robust and actionable scenarios that inform optimal policy interventions, serving the needs and supporting decision-making of diverse end-users at various spatial scales, from policymakers and planning authorities to businesses and civil society; More globally representative, diverse, inclusive, transparent, widely accepted and better communicated scenarios that support climate-resilient development pathways and foster global consensus on climate action. Scope: Climate scenarios have been instrumental in shaping global, national, and increasingly local responses to climate change by helping stakeholders make informed decisions. Against the backdrop of rapid environmental shifts, social upheavals, high uncertainties and complexity, scenarios must be advanced to inform low-emission climate-resilient pathways, while also accounting for other critical policy priorities, such as environmental protection. Actions should improve Integrated Assessment Models (IAMs) or propose alternative approaches to address key challenges and gaps in current climate scenario frameworks. They should extend the scope of scenarios beyond the 21st century, enlarge the future possibility space with more diverse narratives and drivers (e.g. post-growth), more explicit consideration of equity, justice, geopolitics and attention to inclusivity. Proposals are expected to address only one of the following priority areas, which should be clearly indicated: Area A: Integration of climate impacts and adaptation dimension Develop approaches to better integrate physical climate impacts, adaptation, its costs and limits into mitigation pathways. This includes exploring how climate impacts including extremes and biophysical feedbacks affect mitigation strategies, testing the resilience of low-emission pathways to climate impacts, and how adaptation interacts with mitigation. Area B: Improved scenario frameworks Update baseline scenarios and expand scenario narratives to better address multi-scale, cross-sectoral issues and the needs of downstream assessments. Scenarios should capture a wider range of plausible futures to reflect changing socio-economic and environmental conditions (including a broader range of economic growth assumptions), technological advancements, evolving policy landscape and disruptive events. This includes extension of Shared Socioeconomic Pathways (SSP) and Representative Concentration Pathways (RCP) scenario framework, or development of alternatives, to enhance regional and local applicability, to support adaptation pathway development, and to improve relevance beyond the climate research community - notably for biodiversity and SDGs. Area C: Improved policy representation Enhance the granularity and diversity of policy (both mitigation and adaptation) representation in scenarios with more focus on implementation aspects to bridge the gap between modelled pathways and real-world action. Address social, geopolitical, economic and technological factors, considering interactions between industrial, trade, climate and other environmental policies (e.g. air pollution). Examine implications for competitiveness, employment, investment flows, energy security, supply chain resilience, technological innovation, international spillovers, as well as well-being. Investigate implementation and impact of recent commitments and initiatives (e.g. fossil fuel phase-out, Global Methane Pledge) and the impact of rising geopolitical tensions on their implementation, and mitigation action overall. Actions should promote transdisciplinary collaboration and co-design with stakeholders to integrate diverse perspectives and needs They should develop and test new approaches, including communication, to improve uptake of results by various audiences. The topic therefore requires inclusion of relevant SSH expertise, to produce meaningful and significant effects to enhance the societal impact of related research activities. All projects funded from this topic are strongly encouraged to collaborate and envisage clustering activities together and with other relevant projects in and outside of Horizon Europe. They should contribute to the organisation of the European Climate and Energy Modelling Platform [1] conferences to foster dialogue between scientists, policymakers and other stakeholders. They should also support inclusive and transparent model intercomparison exercises, aligning with the efforts of the European Climate and Energy Modelling Forum [2] . International cooperation is generally encouraged and specifically required with low, and lower/upper-middle-income countries [3] – particularly major GHG emitters [4] such as China (contributing to the EU-China Climate Change and Biodiversity (CCB) flagship initiative [5] ), India, Brazil and Indonesia. It should ensure diverse, globally representative scenario space and, where appropriate, foster capacity development. [1] https://www.ecemf.eu/ecemp/european-climate-and-energy-modelling-platform/ [2] https://www.ecemf.eu/ [3] https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lendinggroups ; standard Horizon Europe funding rules apply - only participants from some of these countries are automatically eligible for funding [4] https://edgar.jrc.ec.europa.eu/report_2024?vis=gh\",\n  \"identifier\": \"HORIZON-CL5-2027-01-D1-13\",\n  \"official_source\": \"metadatos originales de la convocatoria\",\n  \"opening_date\": \"2026-11-17T00:00:00.000+0000\",\n  \"programme\": \"CLIMATE\",\n  \"source\": \"sedia\",\n  \"status\": \"Open\",\n  \"supplementary_fragments\": [],\n  \"title\": \"Next generation scenarios for informing climate and sustainability transitions\",\n  \"topics\": [\n    \"HORIZON-CL5-2027-01-D1-13\"\n  ],\n  \"url\": \"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-01-D1-13\"\n}",
+  "call": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL5-2027-01-D1-13"
+  },
+  "model": "qwen",
+  "classifier_version": "agent-001-v1",
+  "context_fingerprint": "04a79c70a21a9ddd18fc3d8aa77db3d581b37f97eb53511db54811d34211cb90",
+  "context_path": "/home/ibloise/Programming/TFM/tfm-public-grants/reports/agent-001/contexts/sedia-0f7aa70eb052-04a79c70a21a9ddd.json"
+}

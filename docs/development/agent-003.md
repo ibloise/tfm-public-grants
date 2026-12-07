@@ -13,9 +13,9 @@ Instalar el extra local si aún no está instalado: `.venv/bin/pip install -e '.
 1. Investigación documental con Qwen, para cada caso, ajustando el objetivo:
 
 ```bash
-.venv/bin/python scripts/agent_002.py evaluate --source sedia --call-id HORIZON-CL5-2027-01-D1-13 --objective 'Investigar requisitos específicos y composición del consorcio' --model qwen --max-iterations 12
-.venv/bin/python scripts/agent_002.py evaluate --source sedia --call-id HORIZON-HLTH-2027-03-TOOL-08 --objective 'Investigar condiciones de participación' --model qwen --max-iterations 12
-.venv/bin/python scripts/agent_002.py evaluate --source sedia --call-id DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION --objective 'Investigar restricciones relativas a los destinatarios' --model qwen --max-iterations 12
+.venv/bin/python scripts/agent_002.py evaluate --source sedia --call-id HORIZON-CL5-2027-01-D1-13 --objective 'Investigar los requisitos generales y específicos de elegibilidad, incluida la composición del consorcio' --model qwen --max-iterations 12 --scope eligibility
+.venv/bin/python scripts/agent_002.py evaluate --source sedia --call-id HORIZON-HLTH-2027-03-TOOL-08 --objective 'Investigar los requisitos generales y específicos de elegibilidad y las condiciones de participación' --model qwen --max-iterations 12 --scope eligibility
+.venv/bin/python scripts/agent_002.py evaluate --source sedia --call-id DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION --objective 'Investigar los requisitos generales y específicos de elegibilidad y las restricciones relativas a destinatarios' --model qwen --max-iterations 12 --scope eligibility
 ```
 
 2. Verificar los hallazgos con Luna (Codex CLI), por ID mostrado por `scripts/agent_002.py status`:
