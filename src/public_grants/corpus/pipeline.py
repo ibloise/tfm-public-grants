@@ -320,13 +320,13 @@ class CorpusPipeline:
         emit_progress(progress,'reclassify','started',total=len(objects)+sum(not r.object_id for r in refs))
         processed=0
         for obj in objects:
-            path=self.storage.root/obj.original_path
+            path=self.storage.resolve_path(obj.original_path)
             names=[r.url for r in by_object.get(obj.id,[]) if r.url]
             names.extend(_mapping(r.metadata_json).get('name') for r in by_object.get(obj.id,[]))
             content_type=next((_mapping(r.metadata_json).get('downloaded_content_type') or _mapping(r.metadata_json).get('format')
                 for r in by_object.get(obj.id,[]) if _mapping(r.metadata_json).get('downloaded_content_type') or _mapping(r.metadata_json).get('format')),None)
             try:
-                if not self.storage.verify_path(path,obj.sha256,obj.size_bytes):raise ValueError('original_ausente_o_hash_invalido')
+                if not self.storage.verify_path(obj.original_path,obj.sha256,obj.size_bytes):raise ValueError('original_ausente_o_hash_invalido')
                 detection=identify_format(path,content_type=content_type,original_name=next((x for x in names if x),None))
             except Exception as exc:
                 with self.sessions.begin() as s:
@@ -449,6 +449,13 @@ class CorpusPipeline:
             raise
 
     def process(self, *, grant_ids=None, progress=None):
+        try:
+            return self._process_documents(grant_ids=grant_ids,progress=progress)
+        finally:
+            close=getattr(self.processor,'close',None)
+            if callable(close):close()
+
+    def _process_documents(self, *, grant_ids=None, progress=None):
         created=0
         failed=0;excluded=0;reused=0;processed=0;errors=[];docling_validated=False
         if not self.storage.root.is_dir() or not os.access(self.storage.root,os.R_OK):
@@ -468,9 +475,9 @@ class CorpusPipeline:
             document_started=time.monotonic()
             cfg={**self.config.processing.options,'processor':self.config.processing.processor,'version':self.config.processing.version}
             config_hash=self._active_processing_hash()
-            source=self.storage.root/obj.original_path
+            source=self.storage.resolve_path(obj.original_path)
             try:
-                if not self.storage.verify_path(source,obj.sha256,obj.size_bytes):raise ValueError('original_ausente_o_hash_invalido')
+                if not self.storage.verify_path(obj.original_path,obj.sha256,obj.size_bytes):raise ValueError('original_ausente_o_hash_invalido')
                 hints=reference_hints.get(obj.id,[])
                 content_type=next((_mapping(ref.metadata_json).get('downloaded_content_type') or _mapping(ref.metadata_json).get('format')
                     for ref in hints if _mapping(ref.metadata_json).get('downloaded_content_type') or _mapping(ref.metadata_json).get('format')),None)

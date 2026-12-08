@@ -17,6 +17,7 @@ from .persistence.models import (ActionExecution, AcquisitionError, ApplicantPro
     RequirementAssessment, SearchResult, SearchRun, ToolExecution, Turn, Verification)
 from .corpus.pipeline import CorpusPipeline
 from .documents.storage import DocumentStorage
+from .documents.docling import DoclingProcessor
 
 
 class ApplicationService:
@@ -270,24 +271,7 @@ class ApplicationService:
             processor=embedding_provider=classifier=None
             requested=set(stages or ['process','chunk','lexical','embed','classify','grant-index'])
             if not dry_run and 'process' in requested:
-                config=self.config
-                class DoclingProcessor:
-                    def validate(self):
-                        from docling.datamodel.base_models import InputFormat
-                        from docling.datamodel.pipeline_options import PdfPipelineOptions
-                        from docling.document_converter import DocumentConverter,PdfFormatOption,WordFormatOption
-                        return InputFormat, PdfPipelineOptions, DocumentConverter, PdfFormatOption, WordFormatOption
-                    def process(self,path):
-                        from docling.datamodel.base_models import InputFormat
-                        from docling.datamodel.pipeline_options import PdfPipelineOptions
-                        from docling.document_converter import DocumentConverter,PdfFormatOption,WordFormatOption
-                        pdf=PdfPipelineOptions();pdf.do_ocr=bool(config.processing.options.get('pdf',{}).get('do_ocr',False))
-                        converter=DocumentConverter(allowed_formats=[InputFormat.PDF,InputFormat.DOCX],format_options={
-                            InputFormat.PDF:PdfFormatOption(pipeline_options=pdf),InputFormat.DOCX:WordFormatOption()})
-                        document=converter.convert(str(path)).document
-                        return {'document_json':document.export_to_dict(),'markdown':document.export_to_markdown(),
-                            'language':None,'version':config.processing.version}
-                processor=DoclingProcessor()
+                processor=DoclingProcessor(self.config,progress=progress)
             if not dry_run and ({'embed','grant-index'}&requested):embedding_provider=self.ensure_embedding_provider()
             if not dry_run and 'classify' in requested:
                 from .classification.service import classify_context

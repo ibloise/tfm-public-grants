@@ -4,6 +4,7 @@ from pathlib import Path
 from sqlalchemy import select
 
 from public_grants.persistence.models import DocumentObject, DocumentReference, DocumentRepresentation, Grant, GrantCapture
+from public_grants.documents.storage import DocumentStorage
 from test_corpus_pipeline import SEDIA, build
 
 
@@ -81,4 +82,42 @@ def test_sedia_link_outside_existing_allowlist_is_policy_exclusion(tmp_path):
         assert ref.metadata_json['acquisition_status']=='excluded_by_policy'
         assert ref.metadata_json['reference_classification']=='excluded_by_policy'
         assert ref.metadata_json['error'] is None
+    engine.dispose()
+
+
+def test_relative_storage_root_reclassifies_and_reuses_representations(tmp_path,monkeypatch):
+    pipe,engine=build(tmp_path);pipe.acquire(source='bdns')
+    pipe.process()
+    with pipe.sessions() as session:
+        objects=list(session.scalars(select(DocumentObject)))
+        representation_ids=set(session.scalars(select(DocumentRepresentation.id)))
+        original_state={obj.id:(obj.sha256,obj.original_path,obj.size_bytes) for obj in objects}
+        for obj in objects:
+            row=session.get(DocumentObject,obj.id)
+            row.processing_status='failed';row.processing_detail='format_detection: original_ausente_o_hash_invalido'
+        session.commit()
+    previous_storage=pipe.storage
+    monkeypatch.chdir(tmp_path)
+    relative_storage=DocumentStorage('data/storage');relative_storage.initialize()
+    assert previous_storage.root.resolve()==relative_storage.root.resolve()
+    pipe.storage=relative_storage
+
+    for object_id,(digest,stored_path,size) in original_state.items():
+        assert relative_storage.verify_path(stored_path,digest,size)
+        assert relative_storage.verify_path(relative_storage.resolve_path(stored_path),digest,size)
+        assert DocumentStorage(tmp_path/'data/storage').verify_path(stored_path,digest,size)
+    result=pipe.reclassify_objects()
+    assert result['errors']==[]
+    processed=pipe.process()
+    assert processed['failed']==0 and processed['reused']==len(objects)
+    with pipe.sessions() as session:
+        after_objects={obj.id:(obj.sha256,obj.original_path,obj.size_bytes) for obj in session.scalars(select(DocumentObject))}
+        after_representations=set(session.scalars(select(DocumentRepresentation.id)))
+        assert after_objects==original_state
+        assert after_representations==representation_ids
+        assert all(obj.processing_status=='processed' for obj in session.scalars(select(DocumentObject)))
+    status=pipe.status(source='bdns')[0]
+    assert status['processed_documents']==len(objects)
+    assert status['processing']=='ready'
+    assert not any('original_ausente' in error for error in status['errors'])
     engine.dispose()
