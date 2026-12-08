@@ -141,3 +141,9 @@ class EUClient(HTTPClient):
                                  expected_size=expected_size,
                                  expected_content_type=expected_content_type,
                                  expected_crc32=expected_crc32)
+
+    def download_document_with_metadata(self,url,*,max_bytes=None,expected_size=None,
+                                        expected_content_type=None,expected_crc32=None):
+        """Devuelve bytes intactos y Content-Type observado en la respuesta."""
+        return download_document(self,url,max_bytes=max_bytes,expected_size=expected_size,
+            expected_content_type=expected_content_type,expected_crc32=expected_crc32,include_metadata=True)

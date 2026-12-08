@@ -248,6 +248,8 @@ def _corpus_page(app):
     st.json({'fragmentos':overview['counts']['chunks'],'representaciones':overview['counts']['representations'],
         'caracterizaciones':overview['counts']['characterizations'],'referencias':overview['counts']['references'],
         'investigaciones':overview['counts']['investigations'],'errores registrados':len(overview['errors'])})
+    st.json({key:overview['coverage'].get(key,0) for key in ('processable_documents','processed_documents','pending_documents',
+        'failed_conversions','unsupported_documents','excluded_web_pages','excluded_policy_references')})
     st.dataframe([{'fuente':source,**values} for source,values in overview['by_source'].items()],use_container_width=True,hide_index=True)
     st.json(overview['coverage'])
     st.subheader('Preparación por convocatoria')
@@ -266,7 +268,11 @@ def _corpus_page(app):
             with st.spinner('Adquiriendo convocatorias seleccionadas…'):
                 try:
                     status=st.status('Adquisición en curso…',expanded=True)
-                    result=app.acquire(progress=lambda event:status.write(event));status.update(label='Adquisición finalizada',state='complete');st.json(result)
+                    result=app.acquire(progress=lambda event:_show_pipeline_progress(status,event))
+                    final_state='complete' if result.get('status')=='complete' else 'error'
+                    status.update(label=f"Adquisición {result.get('status','finalizada')}",state=final_state);st.json(result)
+                except KeyboardInterrupt:
+                    status.update(label='Adquisición interrumpida',state='error');st.warning('Adquisición interrumpida. El estado registrado se puede consultar con check.')
                 except Exception as exc:st.error(str(exc))
             st.rerun()
     with st.expander('Sincronizar etapas locales; no consulta APIs'):
@@ -280,8 +286,11 @@ def _corpus_page(app):
             try:
                 status=st.status('Sincronización local en curso…',expanded=True)
                 result=app.sync(source=None if source=='Todas' else source,identifier=identifier or None,stages=stages,
-                    progress=lambda event:status.write(event))
-                status.update(label='Sincronización finalizada',state='complete');st.json(result)
+                    progress=lambda event:_show_pipeline_progress(status,event))
+                final_state=result.get('status_summary',{}).get('final_status','complete')
+                status.update(label=f'Sincronización {final_state}',state='complete' if final_state=='complete' else 'error');st.json(result)
+            except KeyboardInterrupt:
+                status.update(label='Sincronización interrumpida',state='error');st.warning('Sincronización interrumpida. El último progreso conocido quedó registrado.')
             except Exception as exc:st.error(f'La sincronización terminó con error: {exc}')
             st.rerun()
     if st.button('Comprobar integridad y cobertura'):
@@ -289,6 +298,18 @@ def _corpus_page(app):
         except Exception as exc:st.error(str(exc))
     if overview['errors']:
         st.subheader('Errores y tareas pendientes');st.dataframe(overview['errors'],use_container_width=True,hide_index=True)
+
+
+def _show_pipeline_progress(status,event):
+    """Presenta el contrato común de eventos del pipeline en Streamlit."""
+    label=f"{event.get('stage','')} · {event.get('status','')}"
+    focus=event.get('identifier') or event.get('object_id') or event.get('indexed_document_id')
+    if focus:label+=f" · {focus}"
+    counts=' · '.join(f"{key}: {event[key]}" for key in ('processed','total','reused','pending','failed') if key in event)
+    status.write(f"{label}{' · '+counts if counts else ''}")
+    total=event.get('total');processed=event.get('processed')
+    if isinstance(total,int) and total>0 and isinstance(processed,int):
+        status.progress(min(1.0,processed/total),text=f"{processed}/{total}")
 
 
 def _activity_page(app):

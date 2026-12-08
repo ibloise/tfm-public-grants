@@ -146,7 +146,7 @@ def _document_target(url):
 
 
 def download_document(client, url, *, max_bytes=None, expected_size=None,
-                      expected_content_type=None, expected_crc32=None):
+                      expected_content_type=None, expected_crc32=None, include_metadata=False):
     limit = client.max_download_bytes if max_bytes is None else max_bytes
     if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
         raise ValueError('max_bytes debe ser entero positivo')
@@ -190,7 +190,8 @@ def download_document(client, url, *, max_bytes=None, expected_size=None,
                 raise ValueError('El tamaño no coincide con el declarado')
             if expected_crc32 is not None and crc != expected_crc32:
                 raise ValueError('El CRC32 no coincide con el declarado')
-            return b''.join(data)
+            payload=b''.join(data)
+            return (payload,actual_type) if include_metadata else payload
         except httpx.RequestError as exc:
             raise NetworkError('Fallo durante la descarga documental') from exc
         finally:

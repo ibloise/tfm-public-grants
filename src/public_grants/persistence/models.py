@@ -51,6 +51,9 @@ class DocumentObject(Base):
     __tablename__='document_objects'
     id: Mapped[str]=idcol(); sha256: Mapped[str]=mapped_column(String(64), unique=True, nullable=False); size_bytes: Mapped[int]=mapped_column(Integer, nullable=False)
     mime_type: Mapped[str|None]=mapped_column(String(160)); original_path: Mapped[str]=mapped_column(Text, nullable=False); created_at: Mapped[datetime]=stamp()
+    detected_format: Mapped[str|None]=mapped_column(String(40)); format_detection_source: Mapped[str|None]=mapped_column(String(40))
+    processing_status: Mapped[str]=mapped_column(String(32),default='pending',nullable=False)
+    processing_detail: Mapped[str|None]=mapped_column(Text)
 class DocumentReference(Base):
     __tablename__='document_references'
     id: Mapped[str]=idcol(); grant_id: Mapped[str]=mapped_column(ForeignKey('grants.id', ondelete='CASCADE'), nullable=False)

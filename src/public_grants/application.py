@@ -109,7 +109,9 @@ class ApplicationService:
         grants=self.knowledge.list_grants();statuses=self.pipeline.status()
         counts=Counter(x.get('acquisition') for x in statuses)
         coverage={key:sum(int(x.get(key,0) or 0) for x in statuses) for key in
-            ('known_references','downloaded_documents','pending_external_references','processed_documents','chunks','lexical_chunks','vector_chunks')}
+            ('known_references','downloaded_documents','pending_external_references','excluded_policy_references',
+             'processable_documents','pending_documents','failed_conversions','unsupported_documents','excluded_web_pages',
+             'processed_documents','chunks','lexical_chunks','vector_chunks')}
         coverage['characterized_grants']=sum(x.get('characterization')=='ready' for x in statuses)
         coverage['prepared_for_discovery']=sum(x.get('discovery')=='ready' for x in statuses)
         coverage['prepared_for_investigation']=sum(x.get('documentary_investigation')=='ready' for x in statuses)
@@ -119,7 +121,9 @@ class ApplicationService:
             'by_source':{source:{'grants':sum(x['source_id']==source for x in grants),
                 'recoverable':sum(x.get('source_id')==source and x.get('discovery')=='ready' for x in statuses),
                 **{key:sum(int(x.get(key,0) or 0) for x in statuses if x.get('source_id')==source) for key in
-                    ('known_references','downloaded_documents','pending_external_references','processed_documents','chunks','lexical_chunks','vector_chunks')},
+                    ('known_references','downloaded_documents','pending_external_references','excluded_policy_references',
+                     'processable_documents','pending_documents','failed_conversions','unsupported_documents','excluded_web_pages',
+                     'processed_documents','chunks','lexical_chunks','vector_chunks')},
                 'characterized_grants':sum(x.get('source_id')==source and x.get('characterization')=='ready' for x in statuses),
                 'investigation_ready':sum(x.get('source_id')==source and x.get('documentary_investigation')=='ready' for x in statuses)}
                 for source in sorted({g['source_id'] for g in grants})},
@@ -268,6 +272,11 @@ class ApplicationService:
             if not dry_run and 'process' in requested:
                 config=self.config
                 class DoclingProcessor:
+                    def validate(self):
+                        from docling.datamodel.base_models import InputFormat
+                        from docling.datamodel.pipeline_options import PdfPipelineOptions
+                        from docling.document_converter import DocumentConverter,PdfFormatOption,WordFormatOption
+                        return InputFormat, PdfPipelineOptions, DocumentConverter, PdfFormatOption, WordFormatOption
                     def process(self,path):
                         from docling.datamodel.base_models import InputFormat
                         from docling.datamodel.pipeline_options import PdfPipelineOptions
@@ -304,6 +313,11 @@ class ApplicationService:
         finally:self._pipeline_lock.release()
 
     def check(self,*,source=None,identifier=None):return self.pipeline.check(source=source,identifier=identifier)
+
+    def reclassify_objects(self,*,source=None,identifier=None,progress=None):
+        if not self._pipeline_lock.acquire(blocking=False):raise RuntimeError('Ya hay una operación incompatible del corpus en curso.')
+        try:return self.pipeline.reclassify_objects(source=source,identifier=identifier,progress=progress)
+        finally:self._pipeline_lock.release()
 
     def export_conversation(self,conversation_id):
         from .persistence.exports import export_conversation_bundle

@@ -21,6 +21,10 @@
 
 `persistence.models` es el esquema compartido. `corpus.pipeline.CorpusPipeline` coordina las etapas del corpus y delega en los adaptadores y componentes de dominio. `catalog.temporal`, `catalog.normalization` y `documents.readiness` contienen reglas de negocio asociadas a sus dominios. Los dominios pueden usar modelos y
 sesiones a través de servicios, pero no importan vistas de Streamlit ni la CLI.
+`documents.formats` identifica originales por firma y estructura, conserva MIME y
+procedencia, y `classify-objects` permite reclasificarlos localmente. La etapa de
+procesamiento excluye páginas HTML genéricas y formatos no compatibles sin borrar
+originales ni referencias.
 `assistant`, `investigation` y `eligibility` consumen la misma interfaz
 `KnowledgeService`; no mantienen recuperadores ni almacenes paralelos. La UI y CLI
 llaman a `ApplicationService` y al pipeline existente. Los clientes externos

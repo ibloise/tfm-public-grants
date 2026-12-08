@@ -8,7 +8,7 @@ from public_grants.persistence.config import ApplicationConfig, CorpusManifest
 from public_grants.persistence.database import initialize_application, make_engine, session_factory
 from public_grants.persistence.models import (Chunk, ChunkOccurrence, DocumentObject,
     DocumentReference, Grant, GrantCapture, GrantEmbedding, GrantLexicalIndex, ChunkLexicalIndex,
-    GrantSearchRepresentation)
+    GrantSearchRepresentation, PipelineRun)
 from public_grants.corpus.pipeline import CorpusPipeline
 from public_grants.retrieval.embeddings import DeterministicEmbeddingProvider, EmbeddingModelInfo
 
@@ -27,7 +27,7 @@ class SEDIA:
         return {'results':[{'identifier':identifier,'callIdentifier':identifier,'language':'es','metadata':{
             'title':f'Ayuda energía {identifier}','description':'Descripción SEDIA','frameworkProgramme':'HORIZON',
             'status':'open','startDate':'2026-01-01','deadlineDate':'2027-01-01'}}]}
-    def get_document_references(self,variant):return [{'url':'https://example.invalid/shared.pdf','title':'Bases comunes','language':'es'}]
+    def get_document_references(self,variant):return [{'url':'https://ec.europa.eu/shared.pdf','title':'Bases comunes','language':'es'}]
     def download_document(self,url):return b'Contenido normativo compartido con requisitos verificables.'
 
 
@@ -139,6 +139,34 @@ def test_manifest_is_acquisition_scope_not_catalog_filter(tmp_path):
     pipe.acquire(source='bdns')
     assert len(pipe.status())==1
     assert pipe.acquire(source='bdns',identifier='not-selected')['acquired']==0
+    engine.dispose()
+
+
+def test_pipeline_progress_is_incremental_and_precedes_expensive_calls(tmp_path):
+    pipe,engine=build(tmp_path); events=[]
+    pipe.acquire(source='bdns',progress=events.append)
+    statuses=[(event['stage'],event['status']) for event in events]
+    assert statuses.index(('acquire','api_started')) < statuses.index(('acquire','metadata_retrieved'))
+    assert ('acquire','document_download_started') in statuses
+    assert ('acquire','document_downloaded') in statuses
+    assert ('acquire','progress') in statuses
+    events.clear();pipe.sync(source='bdns',stages=['process','chunk','embed'],progress=events.append)
+    statuses=[(event['stage'],event['status']) for event in events]
+    assert statuses.index(('process','object_started')) < statuses.index(('process','object_complete'))
+    assert statuses.index(('embed','model_loading')) < statuses.index(('embed','vectorization_started'))
+    assert ('embed','batch_complete') in statuses
+    engine.dispose()
+
+
+def test_sync_marks_interruption_without_leaving_running_pipeline(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire(source='bdns')
+    def interrupt(event):
+        if event['stage']=='process' and event['status']=='object_started':raise KeyboardInterrupt
+    try:pipe.sync(source='bdns',stages=['process'],progress=interrupt)
+    except KeyboardInterrupt:pass
+    else:raise AssertionError('Se esperaba interrupción')
+    with pipe.sessions() as session:
+        assert session.scalar(select(PipelineRun.status).order_by(PipelineRun.started_at.desc()))=='interrupted'
     engine.dispose()
 
 

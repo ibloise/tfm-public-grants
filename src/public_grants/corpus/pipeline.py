@@ -7,7 +7,10 @@ from __future__ import annotations
 
 from datetime import date, datetime, timezone
 from hashlib import sha256
-import json, math, mimetypes, re, uuid
+import json, math, re, uuid
+import time
+import shutil, tempfile
+import os
 from pathlib import Path
 
 import numpy as np
@@ -24,11 +27,15 @@ from ..catalog.temporal import officially_cancelled, temporal_status
 from ..classification.compatibility import resolve_characterization
 from ..catalog.normalization import _date, _mapping, _records, _safe_num, normalize_bdns, normalize_sedia
 from ..documents.storage import DocumentStorage
+from .progress import emit_progress
 from ..documents.chunking import (DocumentBlock, StructuralChunker, ChunkingConfig as StructuralConfig,
                             estimate_tokens)
 
 SOURCES={'bdns':'BDNS / SNPSAP','sedia':'EU Funding & Tenders (SEDIA)'}
 CLASSIFIER_FIELDS=('summary','topics','sectors','activities','target_entities','geographic_scope','participation_mode','funding_type')
+
+class _RecoverableDocumentError(Exception):
+    """Error de lectura o conversión aislado a un único objeto."""
 
 def _json(value): return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),default=str)
 def _hash(value): return sha256(_json(value).encode()).hexdigest()
@@ -84,6 +91,9 @@ class CorpusPipeline:
         selection=self._selection(source,identifier,identifiers)
         if dry_run:return {'selection':selection,'dry_run':True,'count':sum(map(len,selection.values()))}
         result={'selection':selection,'acquired':0,'errors':[]}
+        partial_count=0
+        total=sum(map(len,selection.values())); processed=0; started=datetime.now(timezone.utc); any_incomplete=False
+        emit_progress(progress,'acquire','started',total=total,selection=selection)
         for name,ids in selection.items():
             if not ids:continue
             client=self.clients.get(name)
@@ -98,8 +108,10 @@ class CorpusPipeline:
                 else:
                     run_id=str(uuid.uuid4());s.add(AcquisitionRun(id=run_id,source_id=name,status='running',selection_json={'identifiers':ids}))
             source_incomplete=False
-            for official_id in ids:
-                if progress:progress({'stage':'acquire','status':'started','source':name,'identifier':official_id})
+            for position,official_id in enumerate(ids,1):
+                item_started=datetime.now(timezone.utc)
+                emit_progress(progress,'acquire','item_started',source=name,identifier=official_id,
+                    position=position,total=len(ids),processed=processed)
                 grant_id=None
                 try:
                     if client is None: raise RuntimeError(f'No hay cliente configurado para {name}.')
@@ -110,14 +122,18 @@ class CorpusPipeline:
                         resume_incomplete=bool(previous_capture and any(ref.object_id is None for ref in prior_refs))
                         previous_payload=previous_capture.raw_payload if resume_incomplete else None
                     if resume_incomplete:raw=previous_payload
-                    elif name=='bdns': raw=client.get_call(official_id)
-                    else: raw=client.search_topic_by_identifier_all_pages(official_id)
+                    else:
+                        emit_progress(progress,'acquire','api_started',source=name,identifier=official_id)
+                        if name=='bdns': raw=client.get_call(official_id)
+                        else: raw=client.search_topic_by_identifier_all_pages(official_id)
                     if name=='bdns':
                         normalized=normalize_bdns(raw); variants=[]
                         refs=self._bdns_references(raw)
                     else:
                         variants=_records(raw); normalized=normalize_sedia(official_id,variants)
                         refs=self._sedia_references(client,variants)
+                    emit_progress(progress,'acquire','metadata_retrieved',source=name,identifier=official_id,
+                        variants=len(variants) if name=='sedia' else 1,reference_count=len(refs))
                     if not normalized['official_id']:normalized['official_id']=str(official_id)
                     with self.sessions.begin() as s:
                         grant=s.scalar(select(Grant).where(Grant.source_id==name,Grant.official_id==normalized['official_id']))
@@ -137,23 +153,47 @@ class CorpusPipeline:
                               version=version,technical_status='acquired',document_coverage='pending',
                               regulatory_coverage='unknown',raw_payload=raw)
                             s.add(capture); capture_id=capture.id
-                    self._persist_reference_payload(name,official_id,raw,refs,grant_id,capture_id)
+                    self._persist_reference_payload(name,official_id,raw,refs,grant_id,capture_id,progress=progress)
                     with self.sessions.begin() as s:
                         cap=s.get(GrantCapture,capture_id)
                         if cap.document_coverage=='partial':
                             source_incomplete=True
+                            partial_count+=1
                             s.add(AcquisitionError(id=str(uuid.uuid4()),run_id=run_id,grant_id=grant_id,
                                 code='document_coverage_partial',detail='La captura conserva referencias documentales pendientes o fallidas.'))
                     result['acquired']+=1
-                    if progress:progress({'stage':'acquire','status':'complete','source':name,'identifier':official_id})
+                    processed+=1
+                    emit_progress(progress,'acquire','item_complete',source=name,identifier=official_id,
+                        position=position,total=len(ids),processed=processed,coverage=cap.document_coverage,
+                        duration_seconds=(datetime.now(timezone.utc)-item_started).total_seconds())
+                except KeyboardInterrupt:
+                    with self.sessions.begin() as s:
+                        run=s.get(AcquisitionRun,run_id);run.status='interrupted';run.finished_at=datetime.now(timezone.utc)
+                    emit_progress(progress,'acquire','interrupted',source=name,identifier=official_id,total=total,
+                        processed=processed,pending=total-processed,acquired=result['acquired'],failed=len(result['errors']),
+                        elapsed_seconds=(datetime.now(timezone.utc)-started).total_seconds())
+                    raise
                 except Exception as exc:
                     result['errors'].append({'source':name,'identifier':official_id,'error':str(exc)})
+                    processed+=1
                     with self.sessions.begin() as s:
                         s.add(AcquisitionError(id=str(uuid.uuid4()),run_id=run_id,grant_id=grant_id,
                             code=type(exc).__name__,detail=str(exc)))
-                    if progress:progress({'stage':'acquire','status':'failed','source':name,'identifier':official_id,'error':str(exc)})
+                    emit_progress(progress,'acquire','item_failed',source=name,identifier=official_id,
+                        position=position,total=len(ids),processed=processed,error=str(exc),
+                        duration_seconds=(datetime.now(timezone.utc)-item_started).total_seconds())
+                emit_progress(progress,'acquire','progress',source=name,total=total,processed=processed,
+                    pending=total-processed,acquired=result['acquired'],partial=partial_count,failed=len(result['errors']),
+                    elapsed_seconds=(datetime.now(timezone.utc)-started).total_seconds())
             with self.sessions.begin() as s:
                 run=s.get(AcquisitionRun,run_id); run.status='partial' if source_incomplete or any(e['source']==name for e in result['errors']) else 'complete'; run.finished_at=datetime.now(timezone.utc)
+            any_incomplete=any_incomplete or source_incomplete
+        result['status']='partial' if result['errors'] or any_incomplete else 'complete'
+        result['partial']=partial_count;result['failed']=len(result['errors']);result['pending']=total-processed
+        result['duration_seconds']=(datetime.now(timezone.utc)-started).total_seconds()
+        emit_progress(progress,'acquire','complete',**{k:v for k,v in result.items() if k not in {'selection','status','errors'}},
+            final_status=result['status'],
+            total=total,processed=processed,elapsed_seconds=result['duration_seconds'])
         return result
 
     @staticmethod
@@ -189,47 +229,149 @@ class CorpusPipeline:
                       'callIdentifier':variant.get('callIdentifier'),'language':variant.get('language'),**item}})
         return output
 
-    def _persist_reference_payload(self,source,official_id,raw,refs,grant_id,capture_id):
+    def _persist_reference_payload(self,source,official_id,raw,refs,grant_id,capture_id,progress=None):
+        from urllib.parse import urlsplit
+        from ..acquisition.documents import DOCUMENT_HOSTS
         candidates=list(refs)
         if source=='bdns':
             description=_mapping(raw).get('descripcion')
             if isinstance(description,str) and description.strip():
                 candidates.append({'key':'api-description','bytes':description.encode(),'label':'Descripción oficial (respuesta API)',
                     'role':'api_description','metadata':{'field':'descripcion','format':'html-or-text'}})
-        for ref in candidates:
+        for index,ref in enumerate(candidates,1):
             with self.sessions() as s:
                 prior_refs=list(s.scalars(select(DocumentReference).where(DocumentReference.capture_id==capture_id)))
                 prior=next((x for x in prior_refs if x.role==ref.get('role') and x.metadata_json.get('reference_key')==ref.get('key')),None)
-                if prior is not None and prior.object_id is not None:continue
-            content=ref.get('bytes'); error=None
+                if prior is not None and prior.object_id is not None:
+                    emit_progress(progress,'acquire','document_reused',source=source,identifier=official_id,
+                        document=ref.get('label') or ref.get('key'),position=index,total=len(candidates))
+                    continue
+            content=ref.get('bytes'); error=None;downloaded=False;excluded_policy=False;downloaded_content_type=None
             try:
-                if content is None and ref.get('url') and source=='sedia':content=self.clients[source].download_document(ref['url'])
-                elif content is None and source=='bdns' and ref.get('key'):
-                    content=self.clients[source].download_document(ref['key'])
+                if source=='sedia' and ref.get('url') and urlsplit(ref['url']).hostname not in DOCUMENT_HOSTS:
+                    excluded_policy=True
+                elif content is None and ((ref.get('url') and source=='sedia') or (source=='bdns' and ref.get('key'))):
+                    emit_progress(progress,'acquire','document_download_started',source=source,identifier=official_id,
+                        document=ref.get('label') or ref.get('key'),position=index,total=len(candidates))
+                    if source=='sedia':
+                        metadata_downloader=getattr(self.clients[source],'download_document_with_metadata',None)
+                        if metadata_downloader:
+                            content,downloaded_content_type=metadata_downloader(ref['url'])
+                        else:content=self.clients[source].download_document(ref['url'])
+                    else:content=self.clients[source].download_document(ref['key'])
+                    downloaded=content is not None
             except Exception as exc:error=f'{type(exc).__name__}: {exc}'
             object_id=None
             if content is not None:
                 if isinstance(content,str):content=content.encode()
                 path,digest=self.storage.put(content,suffix=Path(ref.get('url') or '').suffix[:12])
-                mime=mimetypes.guess_type(ref.get('url') or '')[0] or ('text/html' if ref.get('role')=='api_description' else None)
+                from ..documents.formats import identify_format
+                detection=identify_format(path,content_type=downloaded_content_type or ref.get('metadata',{}).get('format'),
+                    original_name=Path(ref.get('url') or ref.get('label') or '').name)
                 with self.sessions.begin() as s:
                     obj=s.scalar(select(DocumentObject).where(DocumentObject.sha256==digest))
                     if obj is None:
-                        obj=DocumentObject(id=str(uuid.uuid4()),sha256=digest,size_bytes=len(content),mime_type=mime,
-                          original_path=path.relative_to(self.storage.root).as_posix());s.add(obj)
+                        obj=DocumentObject(id=str(uuid.uuid4()),sha256=digest,size_bytes=len(content),mime_type=detection.mime_type,
+                          original_path=path.relative_to(self.storage.root).as_posix(),detected_format=detection.format,
+                          format_detection_source=detection.source);s.add(obj)
+                    else:
+                        obj.mime_type=detection.mime_type;obj.detected_format=detection.format;obj.format_detection_source=detection.source
                     object_id=obj.id
+            else:
+                emit_progress(progress,'acquire','reference_excluded_by_policy' if excluded_policy else 'document_failed' if error else 'document_pending',source=source,
+                    identifier=official_id,document=ref.get('label') or ref.get('key'),position=index,
+                    total=len(candidates),error=error,reason='host_not_allowed' if excluded_policy else None)
             with self.sessions.begin() as s:
-                metadata={**_mapping(ref.get('metadata')),'acquisition_status':'downloaded' if object_id else ('failed' if error else 'pending_external'),
-                    'error':error,'reference_key':ref.get('key')}
+                ref_class=('excluded_by_policy' if excluded_policy else 'official_description' if object_id and ref.get('role')=='api_description' else
+                    'web_page' if object_id and detection.format=='html' else 'downloadable' if object_id else 'external')
+                acquisition_status='excluded_by_policy' if excluded_policy else 'downloaded' if object_id else ('failed' if error else 'pending_external')
+                metadata={**_mapping(ref.get('metadata')),'acquisition_status':acquisition_status,
+                    'reference_classification':ref_class,'exclusion_reason':'host_not_allowed' if excluded_policy else None,
+                    'downloaded_content_type':downloaded_content_type,'error':error,'reference_key':ref.get('key')}
                 if prior is None:s.add(DocumentReference(id=str(uuid.uuid4()),grant_id=grant_id,capture_id=capture_id,
                     object_id=object_id,url=ref.get('url'),label=ref.get('label'),role=ref.get('role'),metadata_json=metadata))
                 else:
                     existing=s.get(DocumentReference,prior.id);existing.object_id=object_id;existing.metadata_json=metadata
+            if object_id:
+                emit_progress(progress,'acquire','document_downloaded' if downloaded else 'document_persisted',
+                    source=source,identifier=official_id,document=ref.get('label') or ref.get('key'),
+                    position=index,total=len(candidates),size_bytes=len(content))
         with self.sessions.begin() as s:
             cap=s.get(GrantCapture,capture_id)
             document_refs=list(s.scalars(select(DocumentReference).where(DocumentReference.capture_id==capture_id)))
             cap.document_coverage='complete' if document_refs and all(r.object_id for r in document_refs) else ('partial' if document_refs else 'unknown')
             cap.regulatory_coverage='unknown' if not document_refs else ('partial' if any(not r.object_id for r in document_refs) else 'documented')
+
+    def reclassify_objects(self, *, source=None, identifier=None, progress=None):
+        """Revisa formatos y referencias ya persistidos sin acceder a la red."""
+        from urllib.parse import urlsplit
+        from ..acquisition.documents import DOCUMENT_HOSTS
+        from ..documents.formats import identify_format
+        with self.sessions() as s:
+            refs=list(s.scalars(select(DocumentReference).join(Grant,Grant.id==DocumentReference.grant_id)
+                .where(*([Grant.source_id==source] if source else []),
+                    *([Grant.official_id==str(identifier)] if identifier is not None else []))))
+            object_ids=list(dict.fromkeys(ref.object_id for ref in refs if ref.object_id))
+            objects=list(s.scalars(select(DocumentObject).where(DocumentObject.id.in_(object_ids or {'__none__'}))))
+        by_object={}
+        for ref in refs:
+            if ref.object_id:by_object.setdefault(ref.object_id,[]).append(ref)
+        counts={'pdf':0,'docx':0,'html':0,'text':0,'zip':0,'unknown':0,'excluded_references':0,'errors':[]}
+        emit_progress(progress,'reclassify','started',total=len(objects)+sum(not r.object_id for r in refs))
+        processed=0
+        for obj in objects:
+            path=self.storage.root/obj.original_path
+            names=[r.url for r in by_object.get(obj.id,[]) if r.url]
+            names.extend(_mapping(r.metadata_json).get('name') for r in by_object.get(obj.id,[]))
+            content_type=next((_mapping(r.metadata_json).get('downloaded_content_type') or _mapping(r.metadata_json).get('format')
+                for r in by_object.get(obj.id,[]) if _mapping(r.metadata_json).get('downloaded_content_type') or _mapping(r.metadata_json).get('format')),None)
+            try:
+                if not self.storage.verify_path(path,obj.sha256,obj.size_bytes):raise ValueError('original_ausente_o_hash_invalido')
+                detection=identify_format(path,content_type=content_type,original_name=next((x for x in names if x),None))
+            except Exception as exc:
+                with self.sessions.begin() as s:
+                    row=s.get(DocumentObject,obj.id);row.processing_status='failed';row.processing_detail=f'format_detection: {exc}'
+                counts['errors'].append({'object_id':obj.id,'sha256':obj.sha256,'error':str(exc)})
+                emit_progress(progress,'reclassify','object_failed',object_id=obj.id,sha256=obj.sha256,error=str(exc))
+                processed+=1;continue
+            with self.sessions.begin() as s:
+                row=s.get(DocumentObject,obj.id);row.detected_format=detection.format;row.mime_type=detection.mime_type
+                row.format_detection_source=detection.source
+                official_description=any(r.role=='api_description' for r in by_object.get(obj.id,[]))
+                if detection.format=='html' and not official_description:
+                    row.processing_status='excluded';row.processing_detail='web_page_reference_not_indexed'
+                elif row.processing_status=='excluded' and row.processing_detail=='web_page_reference_not_indexed':
+                    row.processing_status='pending';row.processing_detail=None
+                elif row.processing_status=='failed' and str(row.processing_detail or '').startswith('format_detection:'):
+                    row.processing_status='pending';row.processing_detail=None
+                for ref in s.scalars(select(DocumentReference).where(DocumentReference.object_id==obj.id)):
+                    meta=dict(ref.metadata_json or {})
+                    meta['reference_classification']=('official_description' if ref.role=='api_description' else
+                        'web_page' if detection.format=='html' else 'downloadable')
+                    ref.metadata_json=meta
+            counts[detection.format]+=1
+            processed+=1
+            emit_progress(progress,'reclassify','object_classified',object_id=obj.id,sha256=obj.sha256,
+                format=detection.format,mime_type=detection.mime_type,detection_source=detection.source,
+                size_bytes=obj.size_bytes,processed=processed,total=len(objects)+sum(not r.object_id for r in refs))
+        for ref in refs:
+            if ref.object_id:continue
+            metadata=dict(ref.metadata_json or {});host=urlsplit(ref.url or '').hostname
+            if ref.url and host not in DOCUMENT_HOSTS:
+                metadata.update(reference_classification='excluded_by_policy',acquisition_status='excluded_by_policy',
+                    exclusion_reason='host_not_allowed',error=None)
+                counts['excluded_references']+=1
+            else:
+                metadata.setdefault('reference_classification','external')
+            with self.sessions.begin() as s:
+                row=s.get(DocumentReference,ref.id);row.metadata_json=metadata
+            processed+=1
+            emit_progress(progress,'reclassify','reference_classified',reference_id=ref.id,classification=metadata.get('reference_classification'),
+                processed=processed,total=len(objects)+sum(not r.object_id for r in refs))
+        counts.update(total_objects=len(objects),processed=processed,status='partial' if counts['errors'] else 'complete')
+        emit_progress(progress,'reclassify','complete',**{k:v for k,v in counts.items() if k not in {'errors','status'}},
+            final_status=counts['status'],errors=len(counts['errors']))
+        return counts
 
     def sync(self, *, source=None, identifier=None, stages=None, dry_run=False, progress=None):
         selected=self._db_grants(source,identifier)
@@ -239,23 +381,39 @@ class CorpusPipeline:
         run_id=str(uuid.uuid4())
         with self.sessions.begin() as s:s.add(PipelineRun(id=run_id,kind='sync',status='running',selection={'source':source,'identifier':identifier,'stages':stages}))
         outcomes={}
+        sync_started=datetime.now(timezone.utc)
+        final_status='complete'
         funcs={'process':self.process,'chunk':self.chunk,'lexical':self.index_lexical,'embed':self.embed_documents,
           'classify':self.classify,'grant-index':self.index_grants}
         try:
             for stage in stages:
                 if stage not in funcs:raise ValueError(f'Etapa desconocida: {stage}')
-                if progress:progress({'stage':stage,'status':'started','grant_count':len(selected)})
+                emit_progress(progress,stage,'started',grant_count=len(selected))
                 task_id=str(uuid.uuid4())
                 with self.sessions.begin() as s:s.add(PipelineTask(id=task_id,run_id=run_id,stage=stage,target_id='selection',status='running',details={'grant_count':len(selected)}))
-                try:outcomes[stage]=funcs[stage](grant_ids=selected)
+                try:outcomes[stage]=funcs[stage](grant_ids=selected,progress=progress)
                 except Exception as exc:
                     with self.sessions.begin() as s:t=s.get(PipelineTask,task_id);t.status='failed';t.error=str(exc);t.updated_at=datetime.now(timezone.utc)
-                    if progress:progress({'stage':stage,'status':'failed','error':str(exc)})
+                    emit_progress(progress,stage,'failed',error=str(exc))
                     raise
+                if isinstance(outcomes[stage],dict) and outcomes[stage].get('failed',0):final_status='partial'
                 with self.sessions.begin() as s:t=s.get(PipelineTask,task_id);t.status='complete';t.details={**t.details,'result':outcomes[stage]};t.updated_at=datetime.now(timezone.utc)
-                if progress:progress({'stage':stage,'status':'complete','result':outcomes[stage]})
+                emit_progress(progress,stage,'complete',result=outcomes[stage])
             outcomes['status']=[self.status_one(gid) for gid in selected]
-            with self.sessions.begin() as s:r=s.get(PipelineRun,run_id);r.status='complete';r.finished_at=datetime.now(timezone.utc);r.selection={**r.selection,'result':outcomes}
+            outcomes['status_summary']={'final_status':final_status,'duration_seconds':(datetime.now(timezone.utc)-sync_started).total_seconds(),
+                'candidates':len(selected),'completed':len(selected) if final_status=='complete' else None,
+                'failed':sum(value.get('failed',0) for value in outcomes.values() if isinstance(value,dict))}
+            emit_progress(progress,'sync',final_status,**outcomes['status_summary'])
+            with self.sessions.begin() as s:r=s.get(PipelineRun,run_id);r.status=final_status;r.finished_at=datetime.now(timezone.utc);r.selection={**r.selection,'result':outcomes}
+        except KeyboardInterrupt:
+            with self.sessions.begin() as s:
+                r=s.get(PipelineRun,run_id);r.status='interrupted';r.finished_at=datetime.now(timezone.utc);r.error='Operación interrumpida por el usuario.'
+                for task in s.scalars(select(PipelineTask).where(PipelineTask.run_id==run_id,PipelineTask.status=='running')):
+                    task.status='interrupted';task.error=r.error;task.updated_at=datetime.now(timezone.utc)
+            emit_progress(progress,'sync','interrupted',candidates=len(selected),completed=sum(
+                int(value.get('processed',0)) for value in outcomes.values() if isinstance(value,dict)),
+                elapsed_seconds=(datetime.now(timezone.utc)-sync_started).total_seconds())
+            raise
         except Exception as exc:
             with self.sessions.begin() as s:
                 r=s.get(PipelineRun,run_id);r.status='failed';r.finished_at=datetime.now(timezone.utc);r.error=str(exc)
@@ -290,8 +448,11 @@ class CorpusPipeline:
             with self.sessions.begin() as s:t=s.get(PipelineTask,task_id);t.status='failed';t.error=str(exc);t.updated_at=datetime.now(timezone.utc)
             raise
 
-    def process(self, *, grant_ids=None):
+    def process(self, *, grant_ids=None, progress=None):
         created=0
+        failed=0;excluded=0;reused=0;processed=0;errors=[];docling_validated=False
+        if not self.storage.root.is_dir() or not os.access(self.storage.root,os.R_OK):
+            raise RuntimeError(f'El almacén documental no está disponible: {self.storage.root}')
         with self.sessions() as s:
             refs=list(s.execute(select(DocumentObject,DocumentReference).join(DocumentReference,DocumentReference.object_id==DocumentObject.id)
                 .where(DocumentReference.grant_id.in_(grant_ids) if grant_ids else True)))
@@ -300,44 +461,111 @@ class CorpusPipeline:
             refs=[(obj,ref) for obj,ref in refs if ref.capture_id==latest.get(ref.grant_id)]
             work={obj.id:obj for obj,ref in refs}
             api_description_ids={obj.id for obj,ref in refs if ref.role=='api_description'}
+            reference_hints={obj.id:[ref for candidate,ref in refs if candidate.id==obj.id] for obj in work.values()}
+        total=len(work); done=0
+        emit_progress(progress,'process','candidates',total=total)
         for obj in work.values():
+            document_started=time.monotonic()
             cfg={**self.config.processing.options,'processor':self.config.processing.processor,'version':self.config.processing.version}
             config_hash=self._active_processing_hash()
+            source=self.storage.root/obj.original_path
+            try:
+                if not self.storage.verify_path(source,obj.sha256,obj.size_bytes):raise ValueError('original_ausente_o_hash_invalido')
+                hints=reference_hints.get(obj.id,[])
+                content_type=next((_mapping(ref.metadata_json).get('downloaded_content_type') or _mapping(ref.metadata_json).get('format')
+                    for ref in hints if _mapping(ref.metadata_json).get('downloaded_content_type') or _mapping(ref.metadata_json).get('format')),None)
+                original_name=next((ref.url for ref in hints if ref.url),source.name)
+                from ..documents.formats import identify_format
+                detection=identify_format(source,content_type=content_type,original_name=original_name)
+            except Exception as exc:
+                failed+=1;done+=1;errors.append({'object_id':obj.id,'sha256':obj.sha256,'error':str(exc)})
+                with self.sessions.begin() as s:
+                    row=s.get(DocumentObject,obj.id);row.processing_status='failed';row.processing_detail=f'format_detection: {exc}'
+                emit_progress(progress,'process','object_failed',object_id=obj.id,sha256=obj.sha256,error=str(exc),total=total,
+                    processed=done,failed=failed,size_bytes=obj.size_bytes,duration_seconds=time.monotonic()-document_started)
+                continue
+            official_description=obj.id in api_description_ids
+            if detection.format not in {'pdf','docx','html','text'} or (detection.format=='html' and not official_description):
+                reason='web_page_reference_not_indexed' if detection.format=='html' else f'unsupported_format:{detection.format}'
+                with self.sessions.begin() as s:
+                    row=s.get(DocumentObject,obj.id);row.mime_type=detection.mime_type;row.detected_format=detection.format
+                    row.format_detection_source=detection.source;row.processing_status='excluded';row.processing_detail=reason
+                excluded+=1;done+=1
+                emit_progress(progress,'process','object_excluded',object_id=obj.id,sha256=obj.sha256,format=detection.format,
+                    processor=None,size_bytes=obj.size_bytes,reason=reason,total=total,processed=done,excluded=excluded,
+                    duration_seconds=time.monotonic()-document_started)
+                continue
+            selected_processor='docling' if detection.format in {'pdf','docx'} else 'official-description' if official_description else 'plain-text'
+            with self.sessions.begin() as s:
+                row=s.get(DocumentObject,obj.id);row.mime_type=detection.mime_type;row.detected_format=detection.format
+                row.format_detection_source=detection.source;row.processing_status='pending';row.processing_detail=None
+            emit_progress(progress,'process','object_started',object_id=obj.id,sha256=obj.sha256,format=detection.format,
+                detection_source=detection.source,processor=selected_processor,size_bytes=obj.size_bytes,total=total,processed=done)
             with self.sessions() as s:existing=s.scalar(select(DocumentRepresentation.id).where(DocumentRepresentation.object_id==obj.id,
               DocumentRepresentation.processor==self.config.processing.processor,DocumentRepresentation.version==self.config.processing.version,DocumentRepresentation.config_hash==config_hash))
-            if existing:continue
-            source=self.storage.root/obj.original_path
+            if existing:
+                with self.sessions.begin() as s:
+                    row=s.get(DocumentObject,obj.id);row.processing_status='processed';row.processing_detail=None
+                done+=1;reused+=1
+                processed+=1
+                emit_progress(progress,'process','object_reused',object_id=obj.id,sha256=obj.sha256,format=detection.format,
+                    processor=selected_processor,size_bytes=obj.size_bytes,total=total,processed=done,reused=reused,
+                    duration_seconds=time.monotonic()-document_started)
+                continue
+            if detection.format in {'pdf','docx'}:
+                if self.processor is None:raise RuntimeError('No hay procesador Docling configurado para PDF/DOCX.')
+                if not docling_validated and hasattr(self.processor,'validate'):
+                    self.processor.validate();docling_validated=True
             task_id=str(uuid.uuid4())
             with self.sessions.begin() as s:s.add(ProcessingTask(id=task_id,object_id=obj.id,processor=self.config.processing.processor,
               version=self.config.processing.version,config=cfg,status='running'))
             try:
-                if obj.id in api_description_ids:
+                if official_description or detection.format=='text':
                     from ..documents.text import strip_html
-                    original=source.read_text(encoding='utf-8',errors='replace')
-                    markdown=strip_html(original) if re.search(r'</?[A-Za-z][^>]*>',original) else original
-                    output={'document_json':{'text':markdown},'markdown':markdown,'language':None,'api_description':True}
+                    try:
+                        original=source.read_text(encoding='utf-8',errors='replace')
+                        markdown=strip_html(original) if detection.format=='html' else original
+                    except Exception as exc:raise _RecoverableDocumentError(str(exc)) from exc
+                    output={'document_json':{'text':markdown},'markdown':markdown,'language':None,'api_description':official_description}
                 else:
-                    if self.processor is None:raise RuntimeError('No hay procesador documental configurado; inyecte Docling o un procesador simulado.')
-                    output=self.processor.process(source)
+                    suffix='.pdf' if detection.format=='pdf' else '.docx'
+                    with tempfile.TemporaryDirectory(prefix='public-grants-doc-') as temp:
+                        compatible_input=Path(temp)/('source'+suffix);shutil.copyfile(source,compatible_input)
+                        try:output=self.processor.process(compatible_input)
+                        except Exception as exc:raise _RecoverableDocumentError(str(exc)) from exc
                 files=[]
-                kinds=[('normalized_json','document_json','.json'),('markdown','markdown','.md')] if output.get('api_description') else [('docling_json','document_json','.json'),('markdown','markdown','.md')]
+                kinds=[('normalized_json','document_json','.json'),('markdown','markdown','.md')] if output.get('api_description') or detection.format=='text' else [('docling_json','document_json','.json'),('markdown','markdown','.md')]
                 for kind,key,suffix in kinds:
                     if key not in output or output[key] is None:continue
                     content=output[key] if isinstance(output[key],bytes) else (_json(output[key]).encode() if kind=='docling_json' else str(output[key]).encode())
                     path,digest=self.storage.put(content,derived=True,suffix=suffix)
                     files.append((kind,path.relative_to(self.storage.root).as_posix(),digest))
                 with self.sessions.begin() as s:
+                    if not files:raise _RecoverableDocumentError(f'No se generaron representaciones para {obj.sha256}.')
                     for kind,path,digest in files:s.add(DocumentRepresentation(id=str(uuid.uuid4()),object_id=obj.id,task_id=task_id,
                       processor=self.config.processing.processor,version=self.config.processing.version,config_hash=config_hash,
                       kind=kind,path=path,content_sha256=digest,language=output.get('language')))
                     task=s.get(ProcessingTask,task_id);task.status='complete';task.finished_at=datetime.now(timezone.utc)
+                    row=s.get(DocumentObject,obj.id);row.processing_status='processed';row.processing_detail=None
                 created+=len(files)
+                processed+=1
+                done+=1
+                emit_progress(progress,'process','object_complete',object_id=obj.id,sha256=obj.sha256,format=detection.format,
+                    processor=selected_processor,size_bytes=obj.size_bytes,representations=len(files),total=total,processed=done,reused=reused,
+                    duration_seconds=time.monotonic()-document_started)
             except Exception as exc:
-                with self.sessions.begin() as s:t=s.get(ProcessingTask,task_id);t.status='failed';t.error=str(exc);t.finished_at=datetime.now(timezone.utc)
-                raise
-        return {'representations_created':created,'objects_seen':len(work)}
+                with self.sessions.begin() as s:
+                    t=s.get(ProcessingTask,task_id);t.status='failed';t.error=str(exc);t.finished_at=datetime.now(timezone.utc)
+                    row=s.get(DocumentObject,obj.id);row.processing_status='failed';row.processing_detail=f'{type(exc).__name__}: {exc}'
+                emit_progress(progress,'process','object_failed',object_id=obj.id,sha256=obj.sha256,format=detection.format,
+                    processor=selected_processor,size_bytes=obj.size_bytes,error=str(exc),total=total,processed=done,failed=failed+1,
+                    duration_seconds=time.monotonic()-document_started)
+                if not isinstance(exc,_RecoverableDocumentError):raise
+                failed+=1;errors.append({'object_id':obj.id,'sha256':obj.sha256,'error':str(exc)});done+=1
+        return {'representations_created':created,'objects_seen':len(work),'processed':processed,'reused':reused,
+            'excluded':excluded,'failed':failed,'pending':total-done,'errors':errors,'status':'partial' if failed else 'complete'}
 
-    def chunk(self, *, grant_ids=None):
+    def chunk(self, *, grant_ids=None, progress=None):
         chunk_count=0; occurrence_count=0
         with self.sessions() as s:
             q=select(DocumentRepresentation,DocumentObject).join(DocumentObject,DocumentObject.id==DocumentRepresentation.object_id)
@@ -346,7 +574,8 @@ class CorpusPipeline:
             latest={g:s.scalar(select(GrantCapture.id).where(GrantCapture.grant_id==g).order_by(GrantCapture.version.desc()).limit(1))
                     for g in {ref.grant_id for ref in s.scalars(select(DocumentReference))}}
             active_refs=list(s.scalars(select(DocumentReference).where(DocumentReference.object_id.is_not(None),DocumentReference.grant_id.in_(grant_ids) if grant_ids else True)))
-            active_object_ids={ref.object_id for ref in active_refs if ref.capture_id==latest.get(ref.grant_id)}
+            excluded_object_ids=set(s.scalars(select(DocumentObject.id).where(DocumentObject.processing_status=='excluded')))
+            active_object_ids={ref.object_id for ref in active_refs if ref.capture_id==latest.get(ref.grant_id) and ref.object_id not in excluded_object_ids}
             active_config=self._active_processing_hash()
             representations=[(rep,obj) for rep,obj in representations if obj.id in active_object_ids and rep.config_hash==active_config
                 and rep.processor==self.config.processing.processor and rep.version==str(self.config.processing.version)]
@@ -354,18 +583,27 @@ class CorpusPipeline:
         config=StructuralConfig(target_tokens=self.config.chunking.target_tokens,max_tokens=self.config.chunking.max_tokens,
           overlap_tokens=self.config.chunking.overlap_tokens)
         chunker=StructuralChunker(config)
+        total=len(representations);done=0
+        emit_progress(progress,'chunk','candidates',total=total)
         for rep,obj in representations:
-            if rep.kind=='markdown' and rep.object_id in has_structured:continue
+            if rep.kind=='markdown' and rep.object_id in has_structured:
+                done+=1;emit_progress(progress,'chunk','document_reused',object_id=obj.id,total=total,processed=done);continue
             indexed_id=_id('indexed',rep.id)
+            document_started=time.monotonic()
+            emit_progress(progress,'chunk','document_started',object_id=obj.id,kind=rep.kind,total=total,processed=done)
             with self.sessions.begin() as s:
                 indexed=s.get(IndexedDocument,indexed_id)
                 if indexed is None:s.add(IndexedDocument(id=indexed_id,representation_id=rep.id))
             path=self.storage.root/rep.path
             try:
                 data=json.loads(path.read_text(encoding='utf-8')) if rep.kind=='docling_json' else {'text':path.read_text(encoding='utf-8')}
-            except Exception:continue
+            except Exception as exc:
+                emit_progress(progress,'chunk','document_failed',object_id=obj.id,error=str(exc),total=total,processed=done,
+                    duration_seconds=time.monotonic()-document_started)
+                continue
             blocks=self._blocks(data,rep.kind)
             chunk_rows,limits=chunker.chunk(indexed_id,rep.kind,rep.content_sha256,blocks)
+            before_chunks,before_occurrences=chunk_count,occurrence_count
             with self.sessions.begin() as s:
                 for item in chunk_rows:
                     row=s.get(Chunk,item.chunk_id)
@@ -384,6 +622,10 @@ class CorpusPipeline:
                         if s.get(ChunkOccurrence,occ_id) is None:
                             s.add(ChunkOccurrence(id=occ_id,chunk_id=item.chunk_id,capture_id=cap.id,reference_id=ref.id,
                               relation=ref.role,provenance={'grant_id':ref.grant_id,'object_sha256':obj.sha256,'limitations':limits}));occurrence_count+=1
+            done+=1
+            emit_progress(progress,'chunk','document_complete',object_id=obj.id,total=total,processed=done,
+                chunks=chunk_count-before_chunks,occurrences=occurrence_count-before_occurrences,
+                duration_seconds=time.monotonic()-document_started)
         return {'chunks_created':chunk_count,'occurrences_created':occurrence_count,'representations_seen':len(representations)}
 
     @staticmethod
@@ -399,11 +641,12 @@ class CorpusPipeline:
             if para:output.append(DocumentBlock(block_type='paragraph',text=para,position=i,source_path=f'text/{i}',group_key='text'))
         return output
 
-    def index_lexical(self, *, grant_ids=None):
+    def index_lexical(self, *, grant_ids=None, progress=None):
         indexed=self._indexed_for(grant_ids);count=0
         chunking_version=self._active_chunking_version()
+        emit_progress(progress,'lexical','started',total=len(indexed))
         with self.sessions.begin() as s:
-            for idx in indexed:
+            for position,idx in enumerate(indexed,1):
                 chunks=list(s.scalars(select(Chunk).where(Chunk.indexed_document_id==idx,Chunk.chunking_version==chunking_version).order_by(Chunk.position)))
                 if not chunks:continue
                 text_body='\n\n'.join(c.text for c in chunks);context='\n'.join(str(c.locator.get('context_text','')) for c in chunks)
@@ -417,6 +660,7 @@ class CorpusPipeline:
                         s.add(ChunkLexicalIndex(id=_id('chunk-lexical',chunk.id),chunk_id=chunk.id,text=chunk.text,context=chunk_context));count+=1
                     elif chunk_row.text!=chunk.text or chunk_row.context!=chunk_context:
                         chunk_row.text=chunk.text;chunk_row.context=chunk_context;count+=1
+                emit_progress(progress,'lexical','document_complete',indexed_document_id=idx,total=len(indexed),processed=position,entries_updated=count)
         return {'lexical_documents_and_chunks_updated':count}
 
     def _indexed_for(self,grant_ids=None):
@@ -470,42 +714,70 @@ class CorpusPipeline:
         if not np.isfinite(arr).all():return False
         return not normalized or abs(float(np.linalg.norm(arr))-1)<=1e-4
 
-    def embed_documents(self, *, grant_ids=None):
-        profile_id,profile=self._profile();indexed=self._indexed_for(grant_ids);inputs=[];records=[]
+    def embed_documents(self, *, grant_ids=None, progress=None):
+        embed_started=time.monotonic()
+        emit_progress(progress,'embed','model_loading',model=self.config.embedding.model,revision=self.config.embedding.revision,
+            configured_device=self.config.embedding.device)
+        try:profile_id,profile=self._profile()
+        except Exception as exc:
+            emit_progress(progress,'embed','model_failed',error=str(exc));raise
+        indexed=self._indexed_for(grant_ids);inputs=[];records=[];reused=0;candidate_chunks=0
         with self.sessions() as s:
             for idx in indexed:
                 for chunk in s.scalars(select(Chunk).where(Chunk.indexed_document_id==idx,Chunk.chunking_version==self._active_chunking_version()).order_by(Chunk.position)):
+                    candidate_chunks+=1
                     input_hash=_hash([profile_id,chunk.text,chunk.locator.get('context_text','')])
                     prior=s.scalar(select(ChunkEmbedding).where(ChunkEmbedding.profile_id==profile_id,ChunkEmbedding.chunk_id==chunk.id))
-                    if prior and prior.input_hash==input_hash and prior.representation_hash==chunk.content_hash and self._valid_blob(prior.vector_blob,profile['dimensions'],profile['normalization'].startswith('l2')):continue
+                    if prior and prior.input_hash==input_hash and prior.representation_hash==chunk.content_hash and self._valid_blob(prior.vector_blob,profile['dimensions'],profile['normalization'].startswith('l2')):reused+=1;continue
                     text_value=chunk.text
                     if profile['document_prefix']:text_value=profile['document_prefix']+text_value
                     inputs.append(text_value);records.append((chunk.id,input_hash,chunk.content_hash))
-        vectors=self.embedding_provider.embed_documents(inputs) if inputs else []
-        if len(vectors)!=len(records):raise ValueError('El proveedor devolvió un número incorrecto de embeddings.')
+        emit_progress(progress,'embed','vectorization_started',model=profile['model'],revision=profile['revision'],dimensions=profile['dimensions'],
+            device=str(getattr(getattr(self.embedding_provider,'model',None),'device',None) or
+                self.embedding_provider.describe().operational_configuration.get('device') or self.config.embedding.device),
+            total=candidate_chunks,pending=len(inputs),reused=reused)
         count=0
-        with self.sessions.begin() as s:
-            for (chunk_id,input_hash,rep_hash),vector in zip(records,vectors):
-                blob=self._vector_blob(vector,profile['dimensions'],profile['normalization'].startswith('l2'))
-                row=s.scalar(select(ChunkEmbedding).where(ChunkEmbedding.profile_id==profile_id,ChunkEmbedding.chunk_id==chunk_id))
-                values=dict(vector_blob=blob,input_hash=input_hash,dimensions=profile['dimensions'],dtype='float32',normalized=profile['normalization'].startswith('l2'),representation_hash=rep_hash)
-                if row is None:s.add(ChunkEmbedding(id=str(uuid.uuid4()),profile_id=profile_id,chunk_id=chunk_id,**values))
-                else:
-                    for k,v in values.items():setattr(row,k,v)
-                count+=1
-        return {'profile_id':profile_id,'embeddings_created_or_repaired':count}
+        try:
+            batch_size=32
+            for offset in range(0,len(records),batch_size):
+                batch_records=records[offset:offset+batch_size]
+                vectors=self.embedding_provider.embed_documents(inputs[offset:offset+batch_size])
+                if len(vectors)!=len(batch_records):raise ValueError('El proveedor devolvió un número incorrecto de embeddings.')
+                with self.sessions.begin() as s:
+                    for (chunk_id,input_hash,rep_hash),vector in zip(batch_records,vectors):
+                        blob=self._vector_blob(vector,profile['dimensions'],profile['normalization'].startswith('l2'))
+                        row=s.scalar(select(ChunkEmbedding).where(ChunkEmbedding.profile_id==profile_id,ChunkEmbedding.chunk_id==chunk_id))
+                        values=dict(vector_blob=blob,input_hash=input_hash,dimensions=profile['dimensions'],dtype='float32',normalized=profile['normalization'].startswith('l2'),representation_hash=rep_hash)
+                        if row is None:s.add(ChunkEmbedding(id=str(uuid.uuid4()),profile_id=profile_id,chunk_id=chunk_id,**values))
+                        else:
+                            for k,v in values.items():setattr(row,k,v)
+                        count+=1
+                elapsed=time.monotonic()-embed_started
+                emit_progress(progress,'embed','batch_complete',processed=count,total=len(records),reused=reused,pending=len(records)-count,
+                    batch_size=len(batch_records),elapsed_seconds=elapsed,
+                    fragments_per_second=(count/elapsed if elapsed>0 else None))
+        except Exception as exc:
+            emit_progress(progress,'embed','failed',error=str(exc),processed=count,total=len(records),reused=reused)
+            raise
+        emit_progress(progress,'embed','complete',processed=count,total=len(records),reused=reused,
+            elapsed_seconds=time.monotonic()-embed_started,fragments_per_second=(count/(time.monotonic()-embed_started) if time.monotonic()>embed_started else None))
+        return {'profile_id':profile_id,'embeddings_created_or_repaired':count,'reused':reused,'failed':0}
 
-    def classify(self, *, grant_ids=None):
+    def classify(self, *, grant_ids=None, progress=None):
         if self.classifier is None:return {'classified':0,'pending':len(grant_ids or self._db_grants()),'reason':'provider_not_configured'}
         count=0
         with self.sessions() as s: grants=list(s.scalars(select(Grant).where(Grant.id.in_(grant_ids) if grant_ids else True)))
-        for grant in grants:
+        reused=0;failed=0
+        emit_progress(progress,'classify','runtime_ready',model=self.config.models.classification,total=len(grants))
+        for position,grant in enumerate(grants,1):
             context=self._classification_context(grant);fingerprint=_hash(context)
             with self.sessions() as s:
                 current=self.current_characterization(s,grant)
-            if current:continue
+            if current:
+                reused+=1;emit_progress(progress,'classify','grant_reused',identifier=grant.official_id,total=len(grants),processed=position,reused=reused);continue
             started=datetime.now(timezone.utc)
             try:
+                emit_progress(progress,'classify','inference_started',identifier=grant.official_id,total=len(grants),processed=position-1,model=self.config.models.classification)
                 output=self.classifier.classify(context,model=self.config.models.classification)
                 result=output.get('result',output) if isinstance(output,dict) else output
                 from ..classification.service import validate_characterization
@@ -513,6 +785,8 @@ class CorpusPipeline:
             except Exception as exc:
                 with self.sessions.begin() as s:s.add(ModelInference(id=str(uuid.uuid4()),requested_model=self.config.models.classification,
                     status='failed',error=f'{type(exc).__name__}: {exc}',attempts=[{'prompt_version':'classification-v2','started_at':started.isoformat()}]))
+                failed+=1
+                emit_progress(progress,'classify','inference_failed',identifier=grant.official_id,error=str(exc),total=len(grants),processed=position,failed=failed)
                 continue
             effective_identity=output.get('effective_model') if isinstance(output,dict) else None
             effective_name=effective_identity.get('name') if isinstance(effective_identity,dict) else None
@@ -538,12 +812,19 @@ class CorpusPipeline:
                 s.flush()
                 s.add(classification)
             count+=1
-        return {'classified':count,'pending':0}
+            emit_progress(progress,'classify','inference_complete',identifier=grant.official_id,total=len(grants),processed=position,
+                reused=reused,failed=failed,input_tokens=output.get('input_tokens') if isinstance(output,dict) else None,
+                output_tokens=output.get('output_tokens') if isinstance(output,dict) else None,
+                latency_ms=output.get('latency_ms') if isinstance(output,dict) else None,
+                effective_model=output.get('effective_model') if isinstance(output,dict) else None,
+                runtime_checks=output.get('preflight') if isinstance(output,dict) else None)
+        return {'classified':count,'reused':reused,'failed':failed,'pending':0}
 
-    def index_grants(self, *, grant_ids=None):
+    def index_grants(self, *, grant_ids=None, progress=None):
         profile_id,profile=self._profile();count=0
         with self.sessions() as s:grants=list(s.scalars(select(Grant).where(Grant.id.in_(grant_ids) if grant_ids else True)))
-        for grant in grants:
+        reused=0;emit_progress(progress,'grant-index','candidates',total=len(grants),model=profile['model'],revision=profile['revision'],dimensions=profile['dimensions'])
+        for position,grant in enumerate(grants,1):
             context=self._classification_context(grant);context_fingerprint=_hash(context)
             with self.sessions() as s:
                 cls=self.current_characterization(s,grant)
@@ -560,7 +841,9 @@ class CorpusPipeline:
             input_text=profile['document_prefix']+text_body if profile['document_prefix'] else text_body
             input_hash=_hash([profile_id,fingerprint]);
             with self.sessions() as s:existing=s.scalar(select(GrantEmbedding).where(GrantEmbedding.profile_id==profile_id,GrantEmbedding.grant_id==grant.id,GrantEmbedding.representation_id==representation_id))
-            if existing and existing.representation_hash==fingerprint and self._valid_blob(existing.vector_blob,profile['dimensions'],profile['normalization'].startswith('l2')):continue
+            if existing and existing.representation_hash==fingerprint and self._valid_blob(existing.vector_blob,profile['dimensions'],profile['normalization'].startswith('l2')):
+                reused+=1;emit_progress(progress,'grant-index','grant_reused',identifier=grant.official_id,total=len(grants),processed=position,reused=reused);continue
+            emit_progress(progress,'grant-index','embedding_started',identifier=grant.official_id,total=len(grants),processed=position-1)
             vector=self.embedding_provider.embed_documents([input_text])[0];blob=self._vector_blob(vector,profile['dimensions'],profile['normalization'].startswith('l2'))
             with self.sessions.begin() as s:
                 row=s.scalar(select(GrantEmbedding).where(GrantEmbedding.profile_id==profile_id,GrantEmbedding.grant_id==grant.id,GrantEmbedding.representation_id==representation_id))
@@ -569,7 +852,8 @@ class CorpusPipeline:
                 else:
                     for k,v in vals.items():setattr(row,k,v)
             count+=1
-        return {'grant_vectors_created_or_repaired':count}
+            emit_progress(progress,'grant-index','grant_complete',identifier=grant.official_id,total=len(grants),processed=position,reused=reused,completed=count)
+        return {'grant_vectors_created_or_repaired':count,'reused':reused,'failed':0}
 
     @staticmethod
     def _classification_context(grant):

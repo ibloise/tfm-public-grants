@@ -47,6 +47,38 @@ la adquisición únicamente; no filtra el catálogo ni las búsquedas.
 .venv/bin/python -m streamlit run src/public_grants/ui/streamlit_app.py
 ```
 
+### Progreso de adquisición y preparación
+
+`acquire`, `sync` y `check` muestran progreso operativo por `stderr`; el resultado JSON de `acquire` y `sync` permanece en `stdout` y puede redirigirse sin mezclar mensajes:
+
+```bash
+public-grants acquire --source sedia > adquisicion.json
+public-grants sync --stage process --stage chunk --stage embed > sincronizacion.json
+public-grants check --quiet
+public-grants sync --stage embed --verbose
+```
+
+`--quiet` suprime los eventos ordinarios y `--verbose` incluye sus campos de diagnóstico. Los eventos compartidos llevan etapa, estado, instante UTC y contadores cuando corresponden; Streamlit consume el mismo callback. Una adquisición con errores o cobertura documental incompleta informa estado `partial`.
+
+Para reclasificar localmente los originales ya guardados y después reanudar únicamente su conversión documental (sin volver a consultar SEDIA):
+
+```bash
+public-grants classify-objects
+public-grants sync --stage process
+```
+
+La primera operación actualiza MIME, formato detectado y procedencia de detección. Las páginas HTML genéricas y los formatos no compatibles permanecen en el almacén, se registran como excluidos y no entran en la fragmentación.
+
+Ejemplo de flujo en terminal:
+
+```text
+[2026-12-08 10:11:12] acquire: api_started · CONVOCATORIA-123
+[2026-12-08 10:11:13] acquire: metadata_retrieved · CONVOCATORIA-123
+[2026-12-08 10:11:13] acquire: document_download_started · CONVOCATORIA-123
+[2026-12-08 10:11:14] acquire: document_downloaded · CONVOCATORIA-123 · size_bytes=2457600
+[2026-12-08 10:11:14] acquire: progress · processed=1 · total=1 · pending=0
+```
+
 `acquire` consulta las fuentes solo para la selección explícita. `sync` procesa
 localmente lo ya adquirido. No se adquiere ni procesa corpus al abrir Streamlit.
 
