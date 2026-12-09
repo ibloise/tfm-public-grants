@@ -3,7 +3,7 @@ import json
 
 from sqlalchemy import func, select
 
-from test_corpus_pipeline import build
+from corpus_fixture import build
 from public_grants.investigation.service import InvestigationStore, _same_objective, investigate
 from public_grants.eligibility.service import EligibilityService
 from public_grants.assistant.service import run_turn
@@ -80,7 +80,7 @@ class ChatProvider:
 
 def test_investigation_reuses_controller_and_persists_research(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
-    knowledge=KnowledgeService(pipeline=pipe)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Inventariar requisitos',
         provider=ScriptedProvider(),model='synthetic-agent',scope='eligibility',max_iterations=4)
     assert result['status']=='completed',result
@@ -137,7 +137,7 @@ def _search_action(query):
 
 def test_investigator_restricts_repeated_reads_and_identical_memory_updates(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
-    knowledge=KnowledgeService(pipeline=pipe)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     grant=knowledge.get_grant('bdns','B-1')
     rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
     assert rows
@@ -172,7 +172,7 @@ def test_investigator_restricts_repeated_reads_and_identical_memory_updates(tmp_
 
 
 def test_investigator_completes_multiple_productive_research_cycles(tmp_path):
-    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     grant=knowledge.get_grant('bdns','B-1');rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
     knowledge.search_chunks=lambda query,**filters: rows
     findings=[{'statement':'Se solicita una memoria técnica.','kind':'requirement','obligation':'mandatory',
@@ -200,7 +200,7 @@ def test_investigator_completes_multiple_productive_research_cycles(tmp_path):
 
 
 def test_investigation_iteration_budget_is_shared_by_the_conversational_turn(tmp_path):
-    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     with knowledge.sessions.begin() as s:
         conversation=Conversation(id='budget-conversation',state={});s.add(conversation);s.flush()
         s.add_all([Turn(id='budget-turn',conversation_id=conversation.id,sequence=1,status='running',
@@ -246,7 +246,7 @@ def test_investigation_iteration_budget_is_shared_by_the_conversational_turn(tmp
 
 
 def test_failed_investigation_can_resume_from_a_later_conversation(tmp_path):
-    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     with knowledge.sessions.begin() as s:
         first_conversation=Conversation(id='conversation-before-retry',state={})
         second_conversation=Conversation(id='conversation-after-retry',state={})
@@ -277,7 +277,7 @@ def test_failed_investigation_can_resume_from_a_later_conversation(tmp_path):
 
 
 def test_investigator_records_supported_partial_findings_and_rejects_unsupported_conclusion(tmp_path):
-    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     grant=knowledge.get_grant('bdns','B-1');rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
     knowledge.search_chunks=lambda query,**filters: rows
     provider=ActionSequenceProvider([
@@ -309,7 +309,7 @@ def test_investigator_records_supported_partial_findings_and_rejects_unsupported
 
 
 def test_investigator_final_iteration_schema_only_allows_finishing(tmp_path):
-    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     provider=ActionSequenceProvider([{'action':'read_memory','arguments':{}} for _ in range(12)])
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Resolver condiciones',
         provider=provider,model='synthetic-agent',max_iterations=12)

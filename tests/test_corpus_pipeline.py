@@ -2,6 +2,7 @@
 import json
 
 import numpy as np
+import pytest
 from sqlalchemy import func, select
 
 from public_grants.persistence.config import ApplicationConfig, CorpusManifest
@@ -14,104 +15,7 @@ from public_grants.corpus.pipeline import CorpusPipeline
 from public_grants.retrieval.embeddings import DeterministicEmbeddingProvider, EmbeddingModelInfo
 
 
-class BDNS:
-    description_suffix=''
-    def get_call(self, identifier):
-        return {'numeroConvocatoria':identifier,'descripcion':f'<p>Ayuda para energía {identifier}{self.description_suffix}</p>',
-            'organo':'Ministerio sintético','presupuestoTotal':1000,'fechaInicioSolicitud':'2026-01-01',
-            'fechaFinSolicitud':'2027-01-01','abierto':False,'documentos':[{'idDocumento':'shared'}]}
-    def download_document(self, identifier): return b'Contenido normativo compartido con requisitos verificables.'
-
-
-class SEDIA:
-    def search_topic_by_identifier_all_pages(self,identifier):
-        return {'results':[{'identifier':identifier,'callIdentifier':identifier,'language':'es','metadata':{
-            'title':f'Ayuda energía {identifier}','description':'Descripción SEDIA','frameworkProgramme':'HORIZON',
-            'status':'open','startDate':'2026-01-01','deadlineDate':'2027-01-01'}}]}
-    def get_document_references(self,variant):return [{'url':'https://ec.europa.eu/shared.pdf','title':'Bases comunes','language':'es'}]
-    def download_document(self,url):return b'Contenido normativo compartido con requisitos verificables.'
-
-
-class Processor:
-    def process(self,path):
-        return {'markdown':'## Requisitos\n\nContenido normativo compartido. Presentar memoria técnica y presupuesto.',
-                'language':'es'}
-
-
-class Embeddings:
-    device='cuda'  # Dobles: sin runtime/inferencia GPU.
-    def __init__(self,dimensions=8):self.delegate=DeterministicEmbeddingProvider(dimensions)
-    def describe(self):return EmbeddingModelInfo('synthetic','synthetic','fixture','fixture',self.delegate.dimensions,512,{'normalization':'l2-float32'},{'device':'cuda'})
-    def embed_documents(self,texts):return self.delegate.embed_documents(texts)
-    def embed_queries(self,texts):return self.delegate.embed_queries(texts)
-
-
-class Classifier:
-    def classify(self,context,model):return {'result':{'summary':'Ayuda energía','topics':['energía'],
-        'sectors':['público'],'activities':['inversión'],'target_entities':['entidades'],
-        'geographic_scope':['España'],'participation_mode':'individual','funding_type':'grant'},
-        'model':model,'prompt_version':'fixture-v1','input_tokens':12,'output_tokens':9,'latency_ms':1.2}
-
-
-def build(tmp_path,dimensions=8):
-    config=ApplicationConfig.model_validate({'version':1,'database':str(tmp_path/'data/public_grants.sqlite3'),
-      'storage':str(tmp_path/'data/storage'),'embedding':{'model':'synthetic','dimensions':dimensions,'device':'cuda'},
-      'models':{k:'synthetic' for k in ('classification','orchestration','investigation','verification','compliance')},
-      'processing':{'processor':'synthetic','version':'1','options':{'format':'markdown'}},
-      'chunking':{'target_tokens':40,'max_tokens':80,'overlap_tokens':5}})
-    manifest=CorpusManifest.model_validate({'version':1,'sources':{
-      'bdns':{'enabled':True,'selection':{'mode':'explicit','identifiers':['B-1']}},
-      'sedia':{'enabled':True,'selection':{'mode':'explicit','identifiers':['S-1']}}}})
-    initialize_application(config.database,config.storage)
-    engine=make_engine(config.database)
-    pipe=CorpusPipeline(config,manifest,session_factory(engine),clients={'bdns':BDNS(),'sedia':SEDIA()},
-      processor=Processor(),embedding_provider=Embeddings(dimensions),classifier=Classifier())
-    return pipe,engine
-
-
-def seed_search_scale(pipe,*,chunks=31705,occurrences=367957):
-    """Añade filas sintéticas realistas para medir la recuperación sin inferencia externa."""
-    import hashlib,uuid
-    from public_grants.persistence.models import ChunkEmbedding
-    with pipe.sessions() as session:
-        exemplar=session.execute(select(Chunk.id,Chunk.indexed_document_id).limit(1)).one()
-        initial_ids=list(session.scalars(select(Chunk.id)))
-        capture_id=session.scalar(select(GrantCapture.id).order_by(GrantCapture.captured_at).limit(1))
-        reference_id=session.scalar(select(DocumentReference.id).where(DocumentReference.capture_id==capture_id).limit(1))
-        profile_id,_=pipe._profile()
-        existing=session.scalar(select(func.count()).select_from(Chunk))
-    vector=np.zeros(pipe.config.embedding.dimensions,dtype=np.float32);vector[0]=1
-    blob=vector.tobytes();batch=1000
-    chunk_ids=initial_ids
-    for offset in range(max(0,chunks-existing)):
-        chunk_ids.append(str(uuid.uuid4()))
-    with pipe.sessions() as session:
-        for start in range(existing,len(chunk_ids),batch):
-            rows=[]
-            for position,cid in enumerate(chunk_ids[start:start+batch],start):
-                rows.append({'id':cid,'indexed_document_id':exemplar.indexed_document_id,'content_hash':hashlib.sha256(cid.encode()).hexdigest(),
-                    'text':'requisitos presupuesto investigación convocatoria','position':position,'locator':{},'section_hierarchy':[],
-                    'chunking_version':pipe._active_chunking_version()})
-            session.execute(Chunk.__table__.insert(),rows)
-            session.execute(ChunkLexicalIndex.__table__.insert(),[
-                {'id':str(uuid.uuid4()),'chunk_id':row['id'],'text':'requisitos presupuesto investigación convocatoria','context':''} for row in rows])
-            session.execute(ChunkEmbedding.__table__.insert(),[
-                {'id':str(uuid.uuid4()),'profile_id':profile_id,'chunk_id':row['id'],'vector_blob':blob,
-                 'input_hash':hashlib.sha256(row['id'].encode()).hexdigest(),'dimensions':pipe.config.embedding.dimensions,
-                 'dtype':'float32','normalized':True,'representation_hash':''} for row in rows])
-        session.commit()
-    per_chunk,remainder=divmod(occurrences,len(chunk_ids))
-    occurrence_rows=[]
-    with pipe.sessions() as session:
-        for idx,cid in enumerate(chunk_ids):
-            count=per_chunk+(1 if idx<remainder else 0)
-            for _ in range(count):
-                occurrence_rows.append({'id':str(uuid.uuid4()),'chunk_id':cid,'capture_id':capture_id,'reference_id':reference_id,
-                    'relation':'official_document','provenance':{'source':'synthetic','page':1}})
-                if len(occurrence_rows)>=batch:
-                    session.execute(ChunkOccurrence.__table__.insert(),occurrence_rows);occurrence_rows.clear()
-        if occurrence_rows:session.execute(ChunkOccurrence.__table__.insert(),occurrence_rows)
-        session.commit()
+from corpus_fixture import BDNS, build, seed_search_scale
 
 
 def test_synthetic_multisource_build_is_incremental_and_searchable(tmp_path):
@@ -143,7 +47,7 @@ def test_synthetic_multisource_build_is_incremental_and_searchable(tmp_path):
     assert again['process']['representations_created']==0
     assert again['embed']['embeddings_created_or_repaired']==0
     assert pipe.embedding_provider.delegate.document_calls==before
-    assert len(pipe.search_grants('energía'))==2
+    assert len(pipe.retrieval.search_grants('energía'))==2
 
 
 def test_classification_context_is_compact_and_bounded_for_large_source_metadata(tmp_path):
@@ -166,7 +70,8 @@ def test_classification_context_is_compact_and_bounded_for_large_source_metadata
     assert '[recortado]' in context['description']
 
 
-def test_document_search_scales_to_operational_occurrence_count_without_loading_orm_graph(tmp_path):
+@pytest.mark.parametrize("scoped", [False, True])
+def test_document_search_scales_to_operational_occurrence_count_without_loading_orm_graph(tmp_path, scoped):
     from sqlalchemy import event
     from public_grants.observability import rss_snapshot
     pipe,engine=build(tmp_path,dimensions=384);pipe.acquire();pipe.sync()
@@ -174,15 +79,25 @@ def test_document_search_scales_to_operational_occurrence_count_without_loading_
     with pipe.sessions() as session:
         assert session.scalar(select(func.count()).select_from(Chunk))==31705
         assert session.scalar(select(func.count()).select_from(ChunkOccurrence))>=367957
+    filters = {}
+    if scoped:
+        with pipe.sessions() as session:
+            filters["grant_id"] = session.scalar(
+                select(GrantCapture.grant_id)
+                .join(ChunkOccurrence, ChunkOccurrence.capture_id == GrantCapture.id)
+                .group_by(GrantCapture.grant_id)
+                .order_by(func.count().desc())
+                .limit(1)
+            )
     statements=[]
     def count_query(connection,cursor,statement,parameters,context,executemany):
         statements.append(statement)
     event.listen(engine,'before_cursor_execute',count_query)
     before=rss_snapshot()['vmrss_bytes']
-    first=pipe.search_documents('requisitos presupuesto',limit=10)
+    first=pipe.retrieval.search_documents('requisitos presupuesto',limit=10, **filters)
     after_first=rss_snapshot()['vmrss_bytes']
     count_first=len(statements);statements.clear()
-    second=pipe.search_documents('requisitos presupuesto',limit=10)
+    second=pipe.retrieval.search_documents('requisitos presupuesto',limit=10, **filters)
     after_second=rss_snapshot()['vmrss_bytes']
     event.remove(engine,'before_cursor_execute',count_query)
     assert [x['chunk_id'] for x in first]==[x['chunk_id'] for x in second]
@@ -233,7 +148,7 @@ def test_document_search_preserves_legacy_rrf_ranking(tmp_path):
     for rows,weight in ((lex_order,pipe.config.retrieval.lexical_weight),(vec_order,pipe.config.retrieval.vector_weight)):
         for rank,row in enumerate(rows,1):scores[row[0]]=scores.get(row[0],0)+weight/(pipe.config.retrieval.rrf_k+rank)
     expected=sorted(scores,key=lambda cid:(-scores[cid],cid))[:pipe.config.retrieval.final_top_k]
-    actual=pipe.search_documents(query)
+    actual=pipe.retrieval.search_documents(query)
     assert [row['chunk_id'] for row in actual]==expected
     assert [row['score'] for row in actual]==[scores[cid] for cid in expected]
     engine.dispose()
@@ -291,7 +206,7 @@ def test_document_search_and_expansion_filter_shared_document_applicability(tmp_
         session.commit()
 
     by_name = dict(created)
-    results = pipe.search_documents('requisitos convocatoria sharedmarker', grant_id=target.id, limit=20)
+    results = pipe.retrieval.search_documents('requisitos convocatoria sharedmarker', grant_id=target.id, limit=20)
     result_ids = {row['chunk_id'] for row in results}
     assert by_name['target'] in result_ids
     assert by_name['general'] in result_ids and by_name['table_general'] in result_ids
@@ -307,12 +222,17 @@ def test_document_search_and_expansion_filter_shared_document_applicability(tmp_
         assert applicability['excluded_other_call_count'] >= 3
         assert applicability['unknown_count'] >= 1
 
-    knowledge = KnowledgeService(pipeline=pipe)
+    knowledge = KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     expanded = knowledge.expand_chunk(by_name['target'], grant_id=target.id, radius=10)
     expanded_ids = {item['chunk_id'] for item in expanded}
     assert by_name['general'] in expanded_ids and by_name['table_general'] in expanded_ids
     assert by_name['farm02'] not in expanded_ids and by_name['governance'] not in expanded_ids
     assert knowledge.expand_chunk(by_name['farm02'], grant_id=target.id, radius=2) == []
+    # Todas las ocurrencias siguen vigentes, pero ningún fragmento resulta aplicable.
+    with pipe.sessions.begin() as session:
+        for chunk in session.scalars(select(Chunk)):
+            chunk.section_hierarchy = ["HORIZON-CL6-2027-02-FARM2FORK-02-two-stage"]
+    assert pipe.retrieval.search_documents("requisitos", grant_id=target.id) == []
     engine.dispose()
 
 
@@ -329,12 +249,12 @@ def test_all_classification_inferences_failed_marks_pipeline_task_failed(tmp_pat
         assert task.status=='failed'
     # Prepara el índice documental con dobles para comprobar su independencia.
     pipe.sync(stages=['process','chunk','lexical','embed','grant-index'])
-    assert len(pipe.search_grants('energía',temporal='open'))==2
-    assert pipe.search_documents('requisitos')
+    assert len(pipe.retrieval.search_grants('energía',temporal='open'))==2
+    assert pipe.retrieval.search_documents('requisitos')
     # BM25 se calcula por fragmento en FTS5; la procedencia procede de las ocurrencias vigentes.
-    result=pipe.search_documents('presupuesto técnico',grant_id=None)
+    result=pipe.retrieval.search_documents('presupuesto técnico',grant_id=None)
     assert all(item['capture_id'] and item['reference_id'] and item['representation_id'] for item in result)
-    assert pipe.search_grants('energía',temporal_states={'closed'},include_historical=True,reference_date='2028-01-01')
+    assert pipe.retrieval.search_grants('energía',temporal_states={'closed'},include_historical=True,reference_date='2028-01-01')
     assert pipe.check()['ok']
     statuses=pipe.status()
     assert len(statuses)==2 and all(x['discovery']=='ready' for x in statuses)
@@ -345,7 +265,7 @@ def test_metadata_recovery_without_classification_and_selective_change(tmp_path)
     pipe,engine=build(tmp_path)
     pipe.acquire()
     pipe.sync(stages=['process','chunk','lexical','embed','grant-index'])
-    assert len(pipe.search_grants('energía'))==2
+    assert len(pipe.retrieval.search_grants('energía'))==2
     with pipe.sessions() as s:
         original={g.official_id:g.id for g in s.scalars(select(Grant))}
         versions={g.official_id:s.scalar(select(func.max(GrantCapture.version)).where(GrantCapture.grant_id==g.id)) for g in s.scalars(select(Grant))}
@@ -418,4 +338,16 @@ def test_incomplete_acquisition_resumes_capture_without_refetching_metadata(tmp_
         assert s.scalar(select(func.count()).select_from(GrantCapture))==1
         assert s.scalar(select(func.count()).select_from(DocumentReference).where(DocumentReference.object_id.is_(None)))==0
         assert s.scalar(select(func.count()).select_from(GrantCapture).where(GrantCapture.technical_status=='acquired'))==1
+    engine.dispose()
+
+
+def test_exact_catalog_lookup_never_substitutes_a_similar_identifier(tmp_path):
+    pipe, engine = build(tmp_path)
+    pipe.acquire(source="sedia")
+    with pipe.sessions.begin() as session:
+        grant = session.scalar(select(Grant).where(Grant.source_id == "sedia"))
+        grant.official_id = "HORIZON-CL6-2027-02-FARM2FORK-02-two-stage"
+    assert pipe.retrieval.catalog_grants(
+        source="sedia", identifier="HORIZON-CL6-2027-02-FARM2FORK-03"
+    ) == []
     engine.dispose()

@@ -6,7 +6,7 @@ import yaml
 from sqlalchemy import func,select
 from streamlit.testing.v1 import AppTest
 
-from test_corpus_pipeline import build
+from corpus_fixture import build
 from test_domain_services import ActionSequenceProvider,ChatProvider,ScriptedProvider,StructuredProvider
 from public_grants.investigation.service import investigation_fingerprint
 from public_grants.assistant.service import run_turn
@@ -51,7 +51,7 @@ def _providers():
 
 def test_retry_keeps_user_message_and_conversation_bundle_is_complete(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
-    knowledge=KnowledgeService(pipeline=pipe)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     initial=run_turn(knowledge=knowledge,conversation_id=None,message='Busca ayudas de energía',
         provider=FailedOnceProvider(),**_providers())
     assert initial['status']=='failed'
@@ -218,7 +218,7 @@ def test_evidence_reference_resolves_chunk_and_original_from_single_registry_id(
 def test_investigation_evidence_references_are_valid_for_new_and_reused_results(tmp_path):
     from public_grants.investigation.service import InvestigationStore
     from public_grants.persistence.models import Chunk,ChunkOccurrence
-    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     store=ConversationStore(pipe.sessions);state=store.create();cid=state['conversation_id']
     grant=knowledge.get_grant('bdns','B-1')
     rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
@@ -288,11 +288,11 @@ def test_investigation_evidence_references_are_valid_for_new_and_reused_results(
 
 
 def test_contextual_actions_keep_call_identity_in_selected_conversation(tmp_path):
-    from public_grants.ui.streamlit_app import _contextual_prompt,_select_call_context
+    from public_grants.ui.chat import _contextual_prompt
     pipe,engine=build(tmp_path)
     store=ConversationStore(pipe.sessions);state=store.create();cid=state['conversation_id']
-    _select_call_context(store,cid,'bdns','B-1','Ayuda energía')
-    _select_call_context(store,cid,'bdns','B-1','Ayuda energía')
+    store.select_call(cid,'bdns','B-1','Ayuda energía')
+    store.select_call(cid,'bdns','B-1','Ayuda energía')
     saved=store.load(cid)
     assert saved['selected_calls']==[{'source':'bdns','call_id':'B-1','title':'Ayuda energía'}]
     assert 'bdns/B-1' in _contextual_prompt('bdns','B-1','Investiga documentalmente')
@@ -314,7 +314,7 @@ def test_two_turn_discovery_then_investigation_compacts_large_official_metadata(
         grant.source_metadata={**grant.source_metadata,'api_response':{'debug_payload':'technical-marker '+('x '*18000)},
             'variants':[{'language':'es','description':'spanish-variant '+('detalle '*5000)},
                 {'language':'en','description':'english-variant '+('detail '*5000)}]}
-    knowledge=KnowledgeService(pipeline=pipe)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     first=run_turn(knowledge=knowledge,conversation_id=None,message='Busca convocatorias de energía',
         provider=RecordingChatProvider(None),model='synthetic-chat',investigator_provider=ScriptedProvider(),
         verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
@@ -346,7 +346,7 @@ def test_two_turn_discovery_then_investigation_compacts_large_official_metadata(
 
 def test_chat_orchestrator_receives_terminal_partial_investigation_status(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
-    knowledge=KnowledgeService(pipeline=pipe)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     grant=knowledge.get_grant('bdns','B-1')
     rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
     assert rows
@@ -419,7 +419,7 @@ def _assert_profile_provenance(store,cid,turn_id,field,expected_certainty):
 
 def test_profile_update_uses_active_message_for_new_and_continued_turns(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
-    knowledge=KnowledgeService(pipeline=pipe)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     providers={'model':'synthetic-chat','investigator_provider':ScriptedProvider(),
         'verifier_provider':StructuredProvider({}),'compliance_provider':StructuredProvider({})}
     first_actions=_profile_update_actions()
@@ -449,7 +449,7 @@ def test_profile_update_uses_active_message_for_new_and_continued_turns(tmp_path
 
 def test_profile_update_retry_uses_original_user_message_and_continues(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
-    knowledge=KnowledgeService(pipeline=pipe)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     providers={'investigator_provider':ScriptedProvider(),'verifier_provider':StructuredProvider({}),
         'compliance_provider':StructuredProvider({})}
     failed=run_turn(knowledge=knowledge,conversation_id=None,message='Somos una pyme española; busca ayudas.',
@@ -485,7 +485,7 @@ def test_exact_horizon_identifier_deduplicates_actions_and_reaches_investigation
         {'action':'respond','arguments':{'answer':f'He investigado {target} y conservado sus referencias.','references':['C001'],
             'pending_questions':[],'recommended_refs':[]}},
     ])
-    result=run_turn(knowledge=KnowledgeService(pipeline=pipe),conversation_id=None,
+    result=run_turn(knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage),conversation_id=None,
         message=f'Investiga documentalmente la convocatoria {target}',provider=chat,model='synthetic-chat',
         investigator_provider=ScriptedProvider(),verifier_provider=StructuredProvider({}),
         compliance_provider=StructuredProvider({}),max_iterations=8)

@@ -1,9 +1,91 @@
-"""Primitivas compartidas de memoria de investigación."""
+"""Herramientas del dominio y sus operaciones sobre el estado de ejecución."""
 from __future__ import annotations
-import hashlib,json,re
-from datetime import datetime,timezone
+from datetime import datetime, timezone
+import json
+import re
+from sqlalchemy import select
+from ..persistence.models import Grant
+from ..documents.tokens import TokenEstimator
+import hashlib, json, re
 
-class InvestigationToolSupport:
+class InvestigationTools:
+    """Conecta memoria de investigación con el recuperador documental común."""
+    def __init__(self,*,knowledge,store,evaluation_id,source,call_id,call_context,memory,objective='',context_window=8192,max_generation_tokens=1200):
+        self.knowledge=knowledge;self.store=store;self.evaluation_id=evaluation_id;self.source=source;self.call_id=str(call_id)
+        self.call_context=call_context;self.memory=memory;self.objective=objective;self.context_window=context_window
+        self.max_generation_tokens=max_generation_tokens;self.token_estimator=TokenEstimator();self.evidence_read_budget=3000
+        self.evidence_by_id={x['evidence_id']:x for x in store.evidences(evaluation_id)}
+        self.evidence_keys={x.get('identity_key'):x['evidence_id'] for x in self.evidence_by_id.values() if x.get('identity_key')}
+        self.searches={};self.search_history=[];self.seen_search_evidence=set(self.evidence_by_id)
+        self.searched_evidence_since_update=set();self.research_actions_since_update=0;self.read_evidence_sets=[]
+    def search_evidence(self,query,top_k=5):
+        key=self._query_key(query)
+        if key in self.searches:
+            ids=self.searches[key];self._record_research_action(ids)
+            self.search_history.append({'query':query,'evidence_ids':ids,'new_evidence_count':0,
+                'overlap_ratio':1.0 if ids else 0.0})
+            return {'repeated':True,'evidence_ids':ids,'new_evidence_ids':[],
+                'overlap_ratio':1.0 if ids else 0.0,
+                'instruction':'La búsqueda ya se ejecutó; interpreta y registra evidencia antes de continuar.'}
+        status=self.knowledge.preparation(self._grant_id())
+        limits=list(status.get('limitations',[]))
+        if status.get('documentary_investigation')!='ready':
+            self.memory['coverage_limitations']=list(dict.fromkeys(self.memory.get('coverage_limitations',[])+limits+['La cobertura documental no está preparada; los resultados vacíos no descartan requisitos.']))
+        budget=max(0,self._available_evidence_budget(query))
+        if budget<128:
+            self._record_research_action()
+            return {'query':query,'evidence':[],'evidence_ids':[],'limitations':limits,'empty_reason':'context_budget_exhausted'}
+        found=self.knowledge.search_chunks(query,grant_id=self._grant_id(),limit=top_k);items=[]
+        unknown_scope=sum((item.get('applicability') or {}).get('classification')=='unknown' for item in found)
+        if unknown_scope:
+            limitation=f'No se pudo determinar el ámbito de aplicación de {unknown_scope} fragmento(s) recuperado(s); se mantienen como ámbito desconocido.'
+            limits.append(limitation)
+            self.memory['coverage_limitations']=list(dict.fromkeys(self.memory.get('coverage_limitations',[])+[limitation]))
+        for result in found:
+            full=self.knowledge.get_chunk(result['chunk_id'],grant_id=self._grant_id());p=(full.get('provenance') or [{}])[0]
+            item={'chunk_ids':[result['chunk_id']],'representation_id':result['representation_id'],
+                'text':result['text'],'context_text':result['locator'].get('context_text',''),'locator':result['locator'],
+                'section_hierarchy':full['section_hierarchy'],'page_start':full['page_start'],'page_end':full['page_end'],
+                'applicability':result.get('applicability'),
+                'representation_sha256':p.get('representation_sha256'),'text_fingerprint':__import__('hashlib').sha256(result['text'].encode()).hexdigest(),
+                'occurrences':result.get('occurrences',[]),'document_references':[{'capture_id':p.get('capture_id'),'reference_id':p.get('reference_id'),'provenance':p.get('provenance',{})}]}
+            registered=self._register(item,origin='search');items.append(self._for_model(registered))
+        ids=[x['evidence_id'] for x in items];new_ids=sorted(set(ids)-self.seen_search_evidence)
+        overlap=_overlap(ids,self.seen_search_evidence)
+        repeated=bool(ids) and (not new_ids or overlap>=0.8)
+        self.searches[key]=ids;self._record_research_action(ids);self.seen_search_evidence.update(ids)
+        self.search_history.append({'query':query,'evidence_ids':ids,'new_evidence_count':len(new_ids),'overlap_ratio':overlap})
+        return {'query':query,'evidence':items,'evidence_ids':ids,'new_evidence_ids':new_ids,
+            'overlap_ratio':overlap,'repeated':repeated,'candidate_count':len(found),'limitations':limits,
+            'empty_reason':None if found else ('incomplete_index' if status.get('documentary_investigation')!='ready' else 'no_matches')}
+    def expand_evidence(self,evidence_id):
+        if evidence_id not in self.evidence_by_id:raise KeyError(f'Evidencia desconocida: {evidence_id}')
+        self._record_research_action()
+        center=self.evidence_by_id[evidence_id]['chunk_ids'][0];rows=self.knowledge.expand_chunk(center,grant_id=self._grant_id())
+        expanded=[];unknown_scope=sum((row.get('applicability') or {}).get('classification')=='unknown' for row in rows)
+        limitations=[]
+        if unknown_scope:
+            limitation=f'No se pudo determinar el ámbito de aplicación de {unknown_scope} fragmento(s) ampliado(s); se mantienen como ámbito desconocido.'
+            limitations.append(limitation)
+            self.memory['coverage_limitations']=list(dict.fromkeys(self.memory.get('coverage_limitations',[])+[limitation]))
+        for row in rows:
+            if row['chunk_id']==center:continue
+            p=(row.get('provenance') or [{}])[0];chunk=self.knowledge.get_chunk(row['chunk_id'],grant_id=self._grant_id())
+            item={'chunk_ids':[row['chunk_id']],'representation_id':p.get('representation_id'),'text':row['text'],
+                'context_text':row['locator'].get('context_text',''),'locator':row['locator'],'section_hierarchy':row['section_hierarchy'],
+                'applicability':row.get('applicability'),
+                'page_start':row['page_start'],'page_end':row['page_end'],'representation_sha256':p.get('representation_sha256'),
+                'text_fingerprint':__import__('hashlib').sha256(row['text'].encode()).hexdigest(),
+                'occurrences':chunk.get('provenance',[]),'document_references':[{'capture_id':p.get('capture_id'),'reference_id':p.get('reference_id'),'provenance':p.get('provenance',{})}]}
+            expanded.append(self._for_model(self._register(item,origin='expand',expanded_from=evidence_id)))
+        return {'evidence_id':evidence_id,'expanded_evidence':expanded,'omitted_evidence_ids':[],'message':None,
+            'limitations':limitations}
+    def _grant_id(self):
+        with self.store.sessions() as s:
+            grant=s.scalar(select(Grant).where(Grant.source_id==self.source,Grant.official_id==self.call_id))
+            if grant is None:raise KeyError(f'No existe {self.source}/{self.call_id}.')
+            return grant.id
+
     def restore_actions(self, actions):
         for row in actions:
             name=row.get('action');result=row.get('result') or {}
@@ -203,6 +285,7 @@ class InvestigationToolSupport:
     def _record_research_action(self,evidence_ids=()):
             self.research_actions_since_update+=1
             self.searched_evidence_since_update.update(evidence_ids)
+
 
 
 def _strings(value):

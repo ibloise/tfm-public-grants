@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 
 from public_grants.documents.docling import DoclingProcessor
-from test_corpus_pipeline import Processor, build
+from corpus_fixture import Processor, build
 
 
 class FakeInputFormat:

@@ -51,8 +51,8 @@ class EligibilityService:
             evidence_rows=InvestigationStore(self.sessions,self.knowledge).evidences(investigation_id)
             evidence={x['evidence_id']:x for x in evidence_rows}
             doc_fp=investigation.document_fingerprint
-        model_cfg=self.knowledge.pipeline.config.models
-        inference=self.knowledge.pipeline.config.inference
+        model_cfg=self.knowledge.config.models
+        inference=self.knowledge.config.inference
         verifier_limits=inference.per_role.get('verification',{})
         compliance_limits=inference.per_role.get('compliance',{})
         self._verification_context=verifier_limits.get('context_tokens',inference.context_tokens)
@@ -82,47 +82,11 @@ class EligibilityService:
                     return {**saved,'reused':True}
         verifications={};assessment_items=[]
         for requirement in requirements:
-            ids=requirement.get('evidence_ids',[]);fp=_req_fp(requirement)
-            if any(eid not in evidence for eid in ids):raise ValueError(f'Evidencia no persistida para {requirement.get("id")}.')
-            with self.sessions() as s:
-                previous=[x for x in s.scalars(select(Verification).where(Verification.investigation_id==investigation_id,
-                    Verification.finding_id.is_not(None))) if x.result.get('requirement_fingerprint')==fp and
-                    x.result.get('document_identity')==doc_fp and x.verifier_model==verifier_model and
-                    x.result.get('contract_version')==VERIFY_VERSION and x.status=='completed' and
-                    x.result.get('model_identity')==verifier_identity and x.result.get('configuration_fingerprint')==verifier_config_fp]
-            if previous:verification=previous[-1].result
-            else:
-                payload={'call_context':manifest.get('call_context'),'requirement':requirement,
-                    'evidence':[{'evidence_id':eid,'text':evidence[eid]['text'],'context_text':evidence[eid].get('context_text'),
-                        'locator':evidence[eid].get('locator'),'section_hierarchy':evidence[eid].get('section_hierarchy')} for eid in ids]}
-                try:
-                    answer,metrics=_generate(self.verifier_provider,verifier_model,payload,VERIFY_SCHEMA,
-                        context_window=self._verification_context,max_tokens=self._verification_output,
-                        system='Verifica solo el requisito frente a las evidencias suministradas. No uses conocimiento externo. Distingue grounding, interpretation y applicability.')
-                    if any(answer.get(k) not in RATING for k in ('grounding','interpretation','applicability')):raise ValueError('Categoría de verificación inválida.')
-                    global_status=_global(answer)
-                    verification={'requirement_id':requirement['id'],'requirement_fingerprint':fp,'document_identity':doc_fp,
-                        'evidence_ids':ids,'model':verifier_model,'model_identity':verifier_identity,'contract_version':VERIFY_VERSION,
-                        'configuration_fingerprint':verifier_config_fp,
-                        'technical_status':'completed',**answer,'global_status':global_status,'policy_accepted':global_status=='supported','metrics':metrics}
-                    status='completed';error=None
-                except Exception as exc:
-                    verification={'requirement_id':requirement['id'],'requirement_fingerprint':fp,'document_identity':doc_fp,
-                        'evidence_ids':ids,'model':verifier_model,'model_identity':verifier_identity,'contract_version':VERIFY_VERSION,
-                        'configuration_fingerprint':verifier_config_fp,
-                        'technical_status':'error','error':{'type':type(exc).__name__,'message':str(exc)}}
-                    status='error';error=str(exc)
-                with self.sessions.begin() as s:
-                    finding=s.scalar(select(Finding).where(Finding.investigation_id==investigation_id,
-                        Finding.attributes['external_id'].as_string()==requirement['id']))
-                    row=Verification(id=str(uuid.uuid4()),investigation_id=investigation_id,finding_id=finding.id if finding else None,
-                        verifier_model=verifier_model,status=status,result=verification);s.add(row)
-                    if not getattr(self.verifier_provider,'model_service_traced',False):
-                        s.add(ModelInference(id=str(uuid.uuid4()),conversation_id=conversation_id,turn_id=turn_id,
-                            requested_model=verifier_model,effective_model=verifier_model,
-                            tokens_input=(verification.get('metrics') or {}).get('input_tokens'),tokens_output=(verification.get('metrics') or {}).get('output_tokens'),
-                            latency_ms=(verification.get('metrics') or {}).get('latency_ms'),status=status,error=error,attempts=[{'domain':'eligibility-verification','contract_version':VERIFY_VERSION,
-                                'requirement_fingerprint':fp,'model_identity':verifier_identity,'metrics':verification.get('metrics')}]))
+            verification = self._verify_requirement(
+                requirement, evidence, manifest, investigation_id, doc_fp,
+                verifier_model, verifier_identity, verifier_config_fp,
+                conversation_id=conversation_id, turn_id=turn_id,
+            )
             verifications[requirement['id']]=verification
             item=self._assess_one(requirement,verification,profile,evidence,doc_fp,compliance_model,compliance_identity,
                 conversation_id=conversation_id,turn_id=turn_id)
@@ -158,6 +122,54 @@ class EligibilityService:
                 s.add(RequirementAssessment(id=str(uuid.uuid4()),evaluation_id=evaluation_id,
                     finding_id=item.get('finding_id'),status=item['outcome']['status'],detail=item))
         return output
+
+    def _verify_requirement(
+        self, requirement, evidence, manifest, investigation_id, doc_fp,
+        verifier_model, verifier_identity, verifier_config_fp, *,
+        conversation_id=None, turn_id=None,
+    ):
+        ids=requirement.get('evidence_ids',[]);fp=_req_fp(requirement)
+        if any(eid not in evidence for eid in ids):raise ValueError(f'Evidencia no persistida para {requirement.get("id")}.')
+        with self.sessions() as s:
+            previous=[x for x in s.scalars(select(Verification).where(Verification.investigation_id==investigation_id,
+                Verification.finding_id.is_not(None))) if x.result.get('requirement_fingerprint')==fp and
+                x.result.get('document_identity')==doc_fp and x.verifier_model==verifier_model and
+                x.result.get('contract_version')==VERIFY_VERSION and x.status=='completed' and
+                x.result.get('model_identity')==verifier_identity and x.result.get('configuration_fingerprint')==verifier_config_fp]
+        if previous:verification=previous[-1].result
+        else:
+            payload={'call_context':manifest.get('call_context'),'requirement':requirement,
+                'evidence':[{'evidence_id':eid,'text':evidence[eid]['text'],'context_text':evidence[eid].get('context_text'),
+                    'locator':evidence[eid].get('locator'),'section_hierarchy':evidence[eid].get('section_hierarchy')} for eid in ids]}
+            try:
+                answer,metrics=_generate(self.verifier_provider,verifier_model,payload,VERIFY_SCHEMA,
+                    context_window=self._verification_context,max_tokens=self._verification_output,
+                    system='Verifica solo el requisito frente a las evidencias suministradas. No uses conocimiento externo. Distingue grounding, interpretation y applicability.')
+                if any(answer.get(k) not in RATING for k in ('grounding','interpretation','applicability')):raise ValueError('Categoría de verificación inválida.')
+                global_status=_global(answer)
+                verification={'requirement_id':requirement['id'],'requirement_fingerprint':fp,'document_identity':doc_fp,
+                    'evidence_ids':ids,'model':verifier_model,'model_identity':verifier_identity,'contract_version':VERIFY_VERSION,
+                    'configuration_fingerprint':verifier_config_fp,
+                    'technical_status':'completed',**answer,'global_status':global_status,'policy_accepted':global_status=='supported','metrics':metrics}
+                status='completed';error=None
+            except Exception as exc:
+                verification={'requirement_id':requirement['id'],'requirement_fingerprint':fp,'document_identity':doc_fp,
+                    'evidence_ids':ids,'model':verifier_model,'model_identity':verifier_identity,'contract_version':VERIFY_VERSION,
+                    'configuration_fingerprint':verifier_config_fp,
+                    'technical_status':'error','error':{'type':type(exc).__name__,'message':str(exc)}}
+                status='error';error=str(exc)
+            with self.sessions.begin() as s:
+                finding=s.scalar(select(Finding).where(Finding.investigation_id==investigation_id,
+                    Finding.attributes['external_id'].as_string()==requirement['id']))
+                row=Verification(id=str(uuid.uuid4()),investigation_id=investigation_id,finding_id=finding.id if finding else None,
+                    verifier_model=verifier_model,status=status,result=verification);s.add(row)
+                if not getattr(self.verifier_provider,'model_service_traced',False):
+                    s.add(ModelInference(id=str(uuid.uuid4()),conversation_id=conversation_id,turn_id=turn_id,
+                        requested_model=verifier_model,effective_model=verifier_model,
+                        tokens_input=(verification.get('metrics') or {}).get('input_tokens'),tokens_output=(verification.get('metrics') or {}).get('output_tokens'),
+                        latency_ms=(verification.get('metrics') or {}).get('latency_ms'),status=status,error=error,attempts=[{'domain':'eligibility-verification','contract_version':VERIFY_VERSION,
+                            'requirement_fingerprint':fp,'model_identity':verifier_identity,'metrics':verification.get('metrics')}]))
+        return verification
 
     def _assess_one(self,requirement,verification,profile,evidence,doc_fp,model,identity,*,conversation_id=None,turn_id=None):
         metrics={};error=None

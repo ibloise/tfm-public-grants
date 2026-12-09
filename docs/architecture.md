@@ -25,27 +25,37 @@ sesiones a través de servicios, pero no importan vistas de Streamlit ni la CLI.
 procedencia, y `classify-objects` permite reclasificarlos localmente. La etapa de
 procesamiento excluye páginas HTML genéricas y formatos no compatibles sin borrar
 originales ni referencias.
-`assistant`, `investigation` y `eligibility` consumen la misma interfaz
-`KnowledgeService`; no mantienen recuperadores ni almacenes paralelos. La UI y CLI
-llaman a `ApplicationService` y al pipeline existente. Los clientes externos
-solo se invocan desde operaciones explícitas de adquisición, nunca desde un turno
-conversacional.
+La CLI y Streamlit llaman a `ApplicationService`, que compone las sesiones,
+el proveedor de embeddings y el runtime de modelos. El módulo `ui/chat.py`
+renderiza cada turno y usa los casos de uso públicos para selección contextual,
+edición de perfil y reintentos.
 
-## Flujo
+`KnowledgeService` recibe un `CorpusRetrieval` y el almacén documental. El
+recuperador consulta los índices vigentes con configuración, sesiones y
+embeddings. El manifiesto de adquisición, los clientes HTTP y Docling se usan
+en las operaciones explícitas de preparación del corpus.
 
-```text
-config/corpus.yaml -> acquisition -> catalog / persistence
-                                      |
-                 documents -> retrieval -> classification
-                                      |
-                          KnowledgeService
-                         /       |       \
-                 assistant investigation eligibility
-                         \       |       /
-                      ApplicationService
-                        /           \
-                      CLI          Streamlit
-```
+## Flujos
+
+- **Escritura.** `CorpusPipeline` coordina `acquisition/service.py`,
+  `documents/processing.py`, caracterización e `retrieval/indexing.py`.
+  Estas operaciones conservan el orden de etapas, los puntos de persistencia
+  y las reglas de identidad que también utiliza la lectura.
+- **Lectura.** `retrieval/service.py` consulta catálogo e índices. En búsqueda
+  documental filtra por captura vigente y aplicabilidad antes de combinar
+  BM25 y similitud vectorial mediante RRF. KnowledgeService carga detalle,
+  procedencia y originales cuando el consumidor los solicita.
+- **Turno.** `assistant/service.py` compone controlador, herramientas y almacén.
+  Las herramientas registran las referencias de convocatoria y de evidencia
+  en la conversación, y delegan investigación y elegibilidad. El perfil
+  vincula los hechos conversacionales al mensaje de usuario activo.
+- **Investigación.** `investigation/controller.py` decide qué acciones permite
+  el presupuesto. `tools.py` mantiene el progreso efímero y prepara las
+  proyecciones para el modelo. `store.py` conserva la memoria y las trazas
+  en SQLite. El servicio decide vigencia, reutilización y reanudación.
+- **Elegibilidad.** El servicio verifica cada requisito con sus evidencias,
+  evalúa los requisitos respaldados frente al perfil y consolida la cobertura,
+  dudas y resultados mediante `eligibility/decision.py`.
 
 ## Persistencia
 

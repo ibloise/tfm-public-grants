@@ -11,9 +11,14 @@ from .documents.readiness import preparation_status
 class KnowledgeService:
     """Expone catálogo y recuperación sin leer el manifiesto de adquisición."""
 
-    def __init__(self, *, pipeline):
-        self.pipeline = pipeline
-        self.sessions = pipeline.sessions
+    def __init__(self, *, retrieval, storage):
+        self.retrieval = retrieval
+        self.storage = storage
+        self.sessions = retrieval.sessions
+
+    @property
+    def config(self):
+        return self.retrieval.config
 
     def list_grants(self, *, source=None, limit=None, offset=0):
         with self.sessions() as session:
@@ -28,7 +33,7 @@ class KnowledgeService:
             grant=session.scalar(select(Grant).where(Grant.source_id==source,Grant.official_id==str(identifier)))
             if grant is None: raise KeyError(f'No existe la convocatoria {source}/{identifier}.')
             result=self._grant_dict(grant)
-            current=self.pipeline.current_characterization(session,grant) if hasattr(self.pipeline,'current_characterization') else None
+            current=self.retrieval.current_characterization(session,grant)
             result['characterization']={'id':current.id,'model_id':current.model_id,'prompt_version':current.prompt_version,
                 'result':current.result} if current else None
             return result
@@ -38,7 +43,7 @@ class KnowledgeService:
             grant=session.get(Grant,grant_id)
             if grant is None:raise KeyError(grant_id)
             result=self._grant_dict(grant)
-            current=self.pipeline.current_characterization(session,grant) if hasattr(self.pipeline,'current_characterization') else None
+            current=self.retrieval.current_characterization(session,grant)
             result['characterization']={'id':current.id,'model_id':current.model_id,'prompt_version':current.prompt_version,
                 'result':current.result} if current else None
             return result
@@ -66,11 +71,11 @@ class KnowledgeService:
             return output
 
     def preparation(self, grant_id):
-        with self.sessions() as session:return preparation_status(session,grant_id,application=self.pipeline.config,storage=self.pipeline.storage)
+        with self.sessions() as session:return preparation_status(session,grant_id,application=self.retrieval.config,storage=self.storage)
 
-    def search_grants(self, query, **filters): return self.pipeline.search_grants(query,**filters)
-    def catalog_grants(self, **filters): return self.pipeline.catalog_grants(**filters)
-    def search_chunks(self, query, **filters): return self.pipeline.search_documents(query,**filters)
+    def search_grants(self, query, **filters): return self.retrieval.search_grants(query,**filters)
+    def catalog_grants(self, **filters): return self.retrieval.catalog_grants(**filters)
+    def search_chunks(self, query, **filters): return self.retrieval.search_documents(query,**filters)
 
     @staticmethod
     def _capture(session, grant_id):
@@ -87,8 +92,12 @@ class KnowledgeService:
                 DocumentRepresentation,DocumentRepresentation.id==IndexedDocument.representation_id).where(ChunkOccurrence.chunk_id==chunk_id)
             if grant_id:query=query.where(GrantCapture.grant_id==grant_id)
             provenance=[]
+            current_capture_ids = {}
             for occ,cap,ref,obj,idx,rep in session.execute(query):
-                if self._capture(session,cap.grant_id) and self._capture(session,cap.grant_id).id!=cap.id:continue
+                if cap.grant_id not in current_capture_ids:
+                    current_capture_ids[cap.grant_id] = self._capture(session, cap.grant_id).id
+                if current_capture_ids[cap.grant_id] != cap.id:
+                    continue
                 provenance.append({'grant_id':cap.grant_id,'capture_id':cap.id,'reference_id':ref.id,
                     'object_id':obj.id,'original_path':obj.original_path,'representation_id':rep.id,
                 'representation_path':rep.path,'representation_sha256':rep.content_sha256,

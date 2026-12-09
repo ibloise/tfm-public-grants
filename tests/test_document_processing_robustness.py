@@ -5,7 +5,7 @@ from sqlalchemy import select
 
 from public_grants.persistence.models import DocumentObject, DocumentReference, DocumentRepresentation, Grant, GrantCapture
 from public_grants.documents.storage import DocumentStorage
-from test_corpus_pipeline import SEDIA, build
+from corpus_fixture import SEDIA, build
 
 
 def _docx_bytes():

@@ -52,7 +52,7 @@ def main(argv=None):
         elif args.command=='acquire':result=app.acquire(source=args.source,identifier=args.id,dry_run=args.dry_run,progress=progress)
         elif args.command=='sync':result=app.sync(source=args.source,identifier=args.id,stages=args.stage,dry_run=args.dry_run,progress=progress)
         elif args.command=='classify-objects':result=app.reclassify_objects(source=args.source,identifier=args.id,progress=progress)
-        elif args.command=='status':result=app.pipeline.status(source=args.source,identifier=args.id)
+        elif args.command=='status':result=app.status(source=args.source,identifier=args.id)
         else:
             progress({'stage':'check','status':'started'})
             result=app.check(source=args.source,identifier=args.id)

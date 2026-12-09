@@ -27,6 +27,19 @@ SYSTEM_PROMPT=(
 )
 
 
+RESEARCH_ACTIONS_BEFORE_CONSOLIDATION = 2
+RESERVED_FINISH_ITERATIONS = 3
+
+
+def _available_actions(*, last_iteration: bool, finish_required: bool,
+                       consolidation_required: bool) -> list[str]:
+    if last_iteration or finish_required:
+        return ['finish_evaluation']
+    if consolidation_required:
+        return ['update_memory', 'finish_evaluation']
+    return list(ACTION_NAMES)
+
+
 class InvestigationController:
     def __init__(self,*,store,evaluation_id,manifest,memory,tools,provider,model,model_identity,
                  context_window=8192,max_tokens=1200,on_event=None,turn_iteration_budget=12,
@@ -36,37 +49,22 @@ class InvestigationController:
         self.context_window=context_window;self.max_tokens=max_tokens
         self.on_event=on_event
         self.turn_iteration_budget=turn_iteration_budget;self.turn_iterations_used=turn_iterations_used
-        self.iterations=len(store.actions(evaluation_id));self.total_tokens_in=0;self.total_tokens_out=0
+        self.total_tokens_in=0;self.total_tokens_out=0
         self.total_latency_ms=0.0;self.invalid_actions=0;self.repeated_searches=0
         self.consolidation_required=False;self.force_finish=False
-        logs=store.path(evaluation_id)/'logs' if store.path(evaluation_id) is not None else None
-        records=store.logs(evaluation_id) if hasattr(store,'logs') else []
-        if logs is not None and logs.is_dir():
-            for path in logs.glob('iteration-*.json'):
-                try:records.append(json.loads(path.read_text(encoding='utf-8')))
-                except (OSError,ValueError):continue
+        records = store.logs(evaluation_id)
         for record in records:
             self.total_tokens_in+=record.get('input_tokens') or 0
             self.total_tokens_out+=record.get('output_tokens') or 0
             self.total_latency_ms+=record.get('latency_ms') or 0
-        actions=store.actions(evaluation_id);action_iterations={x.get('iteration') for x in actions}
-        if logs is not None and logs.is_dir():
-            for path in sorted(logs.glob('iteration-*.json')):
-                record=store._read(path,{})
-                iteration=record.get('iteration')
-                if iteration is not None and iteration not in action_iterations:
-                    store.append_action(evaluation_id,{'iteration':iteration,'action':'checkpoint_recovered',
-                        'arguments':{},'status':'incomplete','error':{'type':'CheckpointRecovery',
-                            'message':'Había un log de inferencia sin acción confirmada; se conserva y no se repite.'},'at':_now()})
-                    action_iterations.add(iteration)
-            actions=store.actions(evaluation_id)
+        actions = store.actions(evaluation_id)
         self.iterations=len(actions)
         self.tools.restore_actions(actions)
         last_update=max((x.get('iteration',0) for x in actions if x.get('action')=='update_memory'
             and x.get('status')=='completed'),default=0)
         self.repeated_searches=sum(x.get('action')=='search_evidence' and x.get('status')=='repeated'
             for x in actions if x.get('iteration',0)>last_update)
-        self.consolidation_required=(self.tools.research_actions_since_update>=2 or self.repeated_searches>=2)
+        self.consolidation_required=(self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION or self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION)
 
     def run(self,max_iterations=12):
         if not isinstance(max_iterations,int) or isinstance(max_iterations,bool) or not 1<=max_iterations<=100:
@@ -76,17 +74,16 @@ class InvestigationController:
         self.store.save_manifest(self.evaluation_id,self.manifest)
         recent_result=None;tool_errors=0
         turn_limit=self.turn_iteration_budget
-        reserve_start=max(1,turn_limit-min(3,turn_limit-1)+1-self.turn_iterations_used)
+        reserve_start=max(1,turn_limit-min(RESERVED_FINISH_ITERATIONS,turn_limit-1)+1-self.turn_iterations_used)
         self.manifest['max_iterations']=turn_limit
         for run_iteration in range(1,max_iterations+1):
             iteration=self.iterations+1
             reserve_phase=run_iteration>=reserve_start
-            if run_iteration==max_iterations or self.force_finish:
-                allowed_actions=['finish_evaluation']
-            elif self.consolidation_required or reserve_phase:
-                allowed_actions=['update_memory','finish_evaluation']
-            else:
-                allowed_actions=list(ACTION_NAMES)
+            allowed_actions = _available_actions(
+                last_iteration=run_iteration == max_iterations,
+                finish_required=self.force_finish,
+                consolidation_required=self.consolidation_required or reserve_phase,
+            )
             action_schema={**ACTION_SCHEMA,'properties':{**ACTION_SCHEMA['properties'],
                 'action':{**ACTION_SCHEMA['properties']['action'],'enum':allowed_actions}}}
             context=self._context(iteration,recent_result,consolidation_required=(self.consolidation_required or reserve_phase),
@@ -219,7 +216,7 @@ class InvestigationController:
             if action['action']=='search_evidence':
                 if status=='repeated':self.repeated_searches+=1
                 else:self.repeated_searches=0
-                if self.repeated_searches>=2:self.consolidation_required=True
+                if self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:self.consolidation_required=True
             if action['action']=='read_evidence' and status=='repeated':
                 self.consolidation_required=True
             if action['action']=='update_memory':
@@ -229,7 +226,7 @@ class InvestigationController:
                     self.consolidation_required=False
                 else:
                     self.force_finish=True
-            if self.tools.research_actions_since_update>=2:self.consolidation_required=True
+            if self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:self.consolidation_required=True
             if status=='error':
                 self._record_terminal('interrupted',f"La herramienta {action['action']} falló: {tool_result['error']}")
                 return self.store.result(self.evaluation_id)

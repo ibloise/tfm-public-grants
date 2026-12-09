@@ -17,6 +17,8 @@ from .persistence.models import (ActionExecution, AcquisitionError, ApplicantPro
     IndexedDocument, Investigation, Message, ModelConfiguration, ModelInference, PipelineTask,
     RequirementAssessment, SearchResult, SearchRun, ToolExecution, Turn, Verification)
 from .corpus.pipeline import CorpusPipeline
+from .assistant.store import ConversationStore
+from .llm.runtime import ModelRuntime
 from .documents.storage import DocumentStorage
 from .documents.docling import DoclingProcessor
 
@@ -27,7 +29,7 @@ class ApplicationService:
     def __init__(self,config,manifest,sessions,*,pipeline=None):
         self.config=config;self.manifest=manifest;self.sessions=sessions
         self.pipeline=pipeline or CorpusPipeline(config,manifest,sessions)
-        self.knowledge=KnowledgeService(pipeline=self.pipeline)
+        self.knowledge=KnowledgeService(retrieval=self.pipeline.retrieval, storage=self.pipeline.storage)
         self.storage=self.pipeline.storage
         self._embedding_provider=None
 
@@ -44,7 +46,7 @@ class ApplicationService:
             if program:grants=[x for x in grants if (x.get('program') or '').casefold()==program.casefold()]
             return grants[offset:offset+limit]
         if filters:
-            rows=[self.knowledge._grant_dict(x) for x in self.pipeline.catalog_grants(source=source,identifier=identifier,**filters)]
+            rows=[self.knowledge._grant_dict(x) for x in self.knowledge.catalog_grants(source=source,identifier=identifier,**filters)]
         elif identifier is not None:
             with self.sessions() as s:
                 rows=[self.knowledge._grant_dict(x) for x in s.scalars(select(Grant).where(Grant.official_id==str(identifier),
@@ -150,8 +152,45 @@ class ApplicationService:
         return [{'kind':'acquisition','id':x.id,'code':x.code,'detail':x.detail,'grant_id':x.grant_id} for x in acquisition]+[
             {'kind':'pipeline','id':x.id,'stage':x.stage,'detail':x.error,'grant_id':x.grant_id} for x in pipeline]
 
+    def create_conversation(self):
+        return ConversationStore(self.sessions).create()
+
+    def conversation_state(self, conversation_id):
+        return ConversationStore(self.sessions).load(conversation_id)
+
+    def select_call_context(self, conversation_id, source, call_id, title=None):
+        ConversationStore(self.sessions).select_call(conversation_id, source, call_id, title)
+
+    def edit_profile(self, conversation_id, field, value, certainty, *, remove=False):
+        store = ConversationStore(self.sessions)
+        state = store.load(conversation_id)
+        old = state.get('profile', {'version': 0, 'facts': {}})
+        state.setdefault('profile_history', []).append(old)
+        facts = dict(old.get('facts', {}))
+        if remove:
+            facts.pop(field, None)
+        else:
+            facts[field] = {'value': value, 'certainty': certainty}
+        state['profile'] = {'version': old.get('version', 0) + 1, 'facts': facts}
+        store.save(conversation_id, state)
+
+    def run_assistant_turn(self, *, conversation_id, message, retry_turn_id=None, on_event=None):
+        from .assistant.service import run_turn
+
+        self.ensure_embedding_provider()
+        return run_turn(
+            knowledge=self.knowledge, conversation_id=conversation_id, message=message,
+            model_service=ModelRuntime(self.config, self.sessions),
+            retry_turn_id=retry_turn_id, on_event=on_event,
+        )
+
+    def get_chunk(self, chunk_id, *, grant_id=None):
+        return self.knowledge.get_chunk(chunk_id, grant_id=grant_id)
+
+    def status(self, *, source=None, identifier=None):
+        return self.pipeline.status(source=source, identifier=identifier)
+
     def conversation_data(self,conversation_id,*,debug_turn_id=None,include_artifacts=False):
-        from .assistant.service import ConversationStore
         from sqlalchemy.orm import load_only
         store=ConversationStore(self.sessions);state=store.load(conversation_id)
         with self.sessions() as s:
@@ -248,7 +287,6 @@ class ApplicationService:
                 select(Conversation.id,Conversation.updated_at,Conversation.status).order_by(Conversation.updated_at.desc()))]
 
     def reference_detail(self,conversation_id,label):
-        from .assistant.service import ConversationStore
         store=ConversationStore(self.sessions);ref=store.reference(conversation_id,label)
         if ref['kind']=='call':
             return {'kind':'call','reference':label,'results':[store.result(conversation_id,x)[1] for x in ref.get('result_ids',[])]}
