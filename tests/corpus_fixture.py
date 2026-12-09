@@ -17,10 +17,16 @@ from public_grants.retrieval.embeddings import DeterministicEmbeddingProvider, E
 class BDNS:
     description_suffix=''
     def get_call(self, identifier):
-        return {'numeroConvocatoria':identifier,'descripcion':f'<p>Ayuda para energía {identifier}{self.description_suffix}</p>',
-            'organo':'Ministerio sintético','presupuestoTotal':1000,'fechaInicioSolicitud':'2026-01-01',
-            'fechaFinSolicitud':'2027-01-01','abierto':False,'documentos':[{'idDocumento':'shared'}]}
-    def download_document(self, identifier): return b'Contenido normativo compartido con requisitos verificables.'
+        return {'id':int(identifier.removeprefix('B-')),'codigoBDNS':identifier,
+            'descripcion':f'<p>Ayuda para energía {identifier}{self.description_suffix}</p>',
+            'organo':{'nivel1':'Estado','nivel2':'Ministerio sintético','nivel3':None},
+            'presupuestoTotal':1000,'fechaInicioSolicitud':'2026-01-01',
+            'fechaFinSolicitud':'2027-01-01','abierto':False,
+            'documentos':[{'id':1,'nombreFic':'convocatoria.txt','descripcion':'Texto convocatoria',
+                'long':59,'datMod':'2026-01-01','datPublicacion':'2026-01-01'}]}
+    def download_document(self, identifier):
+        assert type(identifier) is int
+        return b'Contenido normativo compartido con requisitos verificables.'
 
 
 class SEDIA:

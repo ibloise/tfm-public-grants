@@ -7,6 +7,7 @@ import json
 import sys
 
 from .application import ApplicationService
+from .acquisition.repair import repair_bdns_identifiers
 
 
 def _progress_writer(*, quiet=False, verbose=False):
@@ -58,7 +59,15 @@ def _progress_writer(*, quiet=False, verbose=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="public-grants")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("init", "acquire", "sync", "status", "check", "classify-objects"):
+    for name in (
+        "init",
+        "acquire",
+        "sync",
+        "status",
+        "check",
+        "classify-objects",
+        "repair-bdns-identifiers",
+    ):
         command = commands.add_parser(name)
         command.add_argument("--config", default="config/application.yaml")
         command.add_argument("--corpus-manifest", default="config/corpus.yaml")
@@ -120,6 +129,8 @@ def main(argv=None):
             result = app.reclassify_objects(
                 source=args.source, identifier=args.id, progress=progress
             )
+        elif args.command == "repair-bdns-identifiers":
+            result = repair_bdns_identifiers(app.sessions)
         elif args.command == "status":
             result = app.status(source=args.source, identifier=args.id)
         else:

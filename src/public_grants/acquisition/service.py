@@ -145,21 +145,10 @@ class CorpusAcquisition:
                             if grant_before
                             else None
                         )
-                        prior_refs = (
-                            list(
-                                s.scalars(
-                                    select(DocumentReference).where(
-                                        DocumentReference.capture_id
-                                        == previous_capture.id
-                                    )
-                                )
-                            )
-                            if previous_capture
-                            else []
-                        )
                         resume_incomplete = bool(
                             previous_capture
-                            and any(ref.object_id is None for ref in prior_refs)
+                            and previous_capture.document_coverage
+                            in {"pending", "partial"}
                         )
                         previous_payload = (
                             previous_capture.raw_payload if resume_incomplete else None
@@ -182,6 +171,10 @@ class CorpusAcquisition:
                             )
                     if name == "bdns":
                         normalized = normalize_bdns(raw)
+                        if normalized["official_id"] != str(official_id):
+                            raise ValueError(
+                                "El codigoBDNS recibido no coincide con el identificador solicitado"
+                            )
                         variants = []
                         refs = self._bdns_references(raw)
                     else:
@@ -252,7 +245,9 @@ class CorpusAcquisition:
                     )
                     with self.sessions.begin() as s:
                         cap = s.get(GrantCapture, capture_id)
-                        if cap.document_coverage == "partial":
+                        if cap.document_coverage == "partial" or (
+                            cap.regulatory_coverage == "partial"
+                        ):
                             source_incomplete = True
                             partial_count += 1
                             s.add(
@@ -390,35 +385,71 @@ class CorpusAcquisition:
 
     @staticmethod
     def _bdns_references(raw):
-        rows = []
+        from ..documents.text import strip_html
 
-        def walk(v):
-            if isinstance(v, dict):
-                if any(
-                    k in v
-                    for k in ("idDocumento", "documentoId", "idDocumentoConvocatoria")
-                ):
-                    rows.append(v)
-                for child in v.values():
-                    walk(child)
-            elif isinstance(v, list):
-                for child in v:
-                    walk(child)
-
-        walk(raw)
+        payload = _mapping(raw)
         output = []
-        for row in rows:
-            docid = row.get(
-                "idDocumento",
-                row.get("documentoId", row.get("idDocumentoConvocatoria")),
-            )
+        for document in payload.get("documentos") or []:
+            if not isinstance(document, dict):
+                continue
             output.append(
                 {
-                    "key": str(docid),
-                    "url": row.get("url"),
-                    "label": row.get("nombre") or row.get("descripcion"),
-                    "role": row.get("tipoDocumento") or "official_document",
-                    "metadata": row,
+                    "key": document.get("id"),
+                    "url": None,
+                    "label": document.get("nombreFic") or document.get("descripcion"),
+                    "role": "official_document",
+                    "metadata": {
+                        **document,
+                        "document_kind": "bdns_attachment",
+                        "declared_size_bytes": document.get("long"),
+                        "publication_date": document.get("datPublicacion"),
+                        "modification_date": document.get("datMod"),
+                    },
+                }
+            )
+
+        for index, announcement in enumerate(payload.get("anuncios") or []):
+            if not isinstance(announcement, dict):
+                continue
+            for field, language in (("texto", "es"), ("textoLeng", "lengua_cooficial")):
+                original_text = announcement.get(field)
+                if not isinstance(original_text, str) or not original_text.strip():
+                    continue
+                text = strip_html(original_text)
+                if not text:
+                    continue
+                number = announcement.get("numAnuncio")
+                output.append(
+                    {
+                        "key": f"announcement:{number}:{index}:{field}",
+                        "url": announcement.get("url"),
+                        "bytes": text.encode("utf-8"),
+                        "label": f"Extracto {number} ({language})",
+                        "role": "official_announcement",
+                        "metadata": {
+                            **announcement,
+                            "source_field": field,
+                            "language": language,
+                            "original_text": original_text,
+                            "announcement_index": index,
+                        },
+                    }
+                )
+
+        bases_title = payload.get("descripcionBasesReguladoras")
+        bases_url = payload.get("urlBasesReguladoras")
+        if bases_title or bases_url:
+            output.append(
+                {
+                    "key": f"regulatory-bases:{bases_url or bases_title}",
+                    "url": bases_url if isinstance(bases_url, str) else None,
+                    "label": bases_title or "Bases reguladoras",
+                    "role": "regulatory_reference",
+                    "metadata": {
+                        "description": bases_title,
+                        "url": bases_url,
+                        "download_policy": "existing_document_host_allowlist",
+                    },
                 }
             )
         return output
@@ -489,7 +520,7 @@ class CorpusAcquisition:
                         x
                         for x in prior_refs
                         if x.role == ref.get("role")
-                        and x.metadata_json.get("reference_key") == ref.get("key")
+                        and x.metadata_json.get("reference_key") == str(ref.get("key"))
                     ),
                     None,
                 )
@@ -510,6 +541,7 @@ class CorpusAcquisition:
             downloaded = False
             excluded_policy = False
             downloaded_content_type = None
+            discrepancy = None
             try:
                 if (
                     source == "sedia"
@@ -519,7 +551,7 @@ class CorpusAcquisition:
                     excluded_policy = True
                 elif content is None and (
                     (ref.get("url") and source == "sedia")
-                    or (source == "bdns" and ref.get("key"))
+                    or (source == "bdns" and type(ref.get("key")) is int)
                 ):
                     emit_progress(
                         progress,
@@ -546,10 +578,105 @@ class CorpusAcquisition:
                     else:
                         content = self.clients[source].download_document(ref["key"])
                     downloaded = content is not None
+                    if content is not None and source == "bdns":
+                        content = bytes(content)
+                        metadata = _mapping(ref.get("metadata"))
+                        expected_size = metadata.get("long")
+                        if expected_size is not None and len(content) != expected_size:
+                            discrepancy = (
+                                f"size_mismatch: declared={expected_size}; "
+                                f"actual={len(content)}"
+                            )
+                        if not content:
+                            discrepancy = "empty_document"
+                        if (
+                            _mapping(ref.get("metadata")).get("document_kind")
+                            == "bdns_attachment"
+                        ):
+                            from tempfile import NamedTemporaryFile
+
+                            from ..documents.formats import identify_format
+
+                            filename = metadata.get("nombreFic") or ""
+                            with NamedTemporaryFile(
+                                suffix=Path(filename).suffix, delete=True
+                            ) as temporary:
+                                temporary.write(content)
+                                temporary.flush()
+                                detected = identify_format(
+                                    temporary.name, original_name=filename
+                                )
+                            ref["metadata"]["detected_format"] = detected.format
+                            ref["metadata"]["format_detection_source"] = detected.source
+                            declared_suffix = Path(filename).suffix.casefold()
+                            expected_formats = {
+                                ".pdf": "pdf",
+                                ".docx": "docx",
+                                ".txt": "text",
+                            }
+                            expected_format = expected_formats.get(declared_suffix)
+                            if expected_format and detected.format != expected_format:
+                                format_discrepancy = (
+                                    "format_mismatch: "
+                                    f"declared={expected_format}; detected={detected.format}"
+                                )
+                                discrepancy = "; ".join(
+                                    value
+                                    for value in (discrepancy, format_discrepancy)
+                                    if value
+                                )
+                            if detected.format not in {"pdf", "docx", "text"}:
+                                format_discrepancy = (
+                                    f"unsupported_or_invalid_format:{detected.format}"
+                                )
+                                discrepancy = "; ".join(
+                                    value
+                                    for value in (discrepancy, format_discrepancy)
+                                    if value
+                                )
+                elif source == "bdns" and ref.get("role") == "regulatory_reference":
+                    host = urlsplit(ref.get("url") or "").hostname
+                    if host in DOCUMENT_HOSTS:
+                        from ..acquisition.documents import (
+                            download_document as download_official_url,
+                        )
+
+                        content, downloaded_content_type = download_official_url(
+                            self.clients[source], ref["url"], include_metadata=True
+                        )
+                        downloaded = content is not None
+                        if content:
+                            from tempfile import NamedTemporaryFile
+
+                            from ..documents.formats import identify_format
+
+                            with NamedTemporaryFile(delete=True) as temporary:
+                                temporary.write(content)
+                                temporary.flush()
+                                detected = identify_format(
+                                    temporary.name,
+                                    content_type=downloaded_content_type,
+                                    original_name=Path(ref["url"]).name,
+                                )
+                            ref["metadata"]["detected_format"] = detected.format
+                            ref["metadata"]["format_detection_source"] = detected.source
+                            if detected.format not in {"pdf", "docx", "text"}:
+                                discrepancy = (
+                                    "unsupported_or_invalid_regulatory_format:"
+                                    f"{detected.format}"
+                                )
+                    else:
+                        excluded_policy = True
+                elif (
+                    source == "bdns"
+                    and ref.get("role") == "official_document"
+                    and type(ref.get("key")) is not int
+                ):
+                    error = "invalid_document_id: documentos[].id debe ser entero"
             except Exception as exc:
                 error = f"{type(exc).__name__}: {exc}"
             object_id = None
-            if content is not None:
+            if content is not None and discrepancy is None:
                 if isinstance(content, str):
                     content = content.encode()
                 path, digest = self.storage.put(
@@ -586,11 +713,15 @@ class CorpusAcquisition:
                         obj.format_detection_source = detection.source
                     object_id = obj.id
             else:
+                if discrepancy:
+                    error = discrepancy
                 emit_progress(
                     progress,
                     "acquire",
                     "reference_excluded_by_policy"
                     if excluded_policy
+                    else "document_inconsistent"
+                    if discrepancy
                     else "document_failed"
                     if error
                     else "document_pending",
@@ -617,6 +748,8 @@ class CorpusAcquisition:
                 acquisition_status = (
                     "excluded_by_policy"
                     if excluded_policy
+                    else "inconsistent"
+                    if discrepancy
                     else "downloaded"
                     if object_id
                     else ("failed" if error else "pending_external")
@@ -625,10 +758,17 @@ class CorpusAcquisition:
                     **_mapping(ref.get("metadata")),
                     "acquisition_status": acquisition_status,
                     "reference_classification": ref_class,
-                    "exclusion_reason": "host_not_allowed" if excluded_policy else None,
+                    "exclusion_reason": (
+                        "external_bdns_base_url_not_downloaded_by_security_policy"
+                        if excluded_policy and ref.get("role") == "regulatory_reference"
+                        else "host_not_allowed"
+                        if excluded_policy
+                        else None
+                    ),
                     "downloaded_content_type": downloaded_content_type,
                     "error": error,
-                    "reference_key": ref.get("key"),
+                    "discrepancy": discrepancy,
+                    "reference_key": str(ref.get("key")),
                 }
                 if prior is None:
                     s.add(
@@ -668,17 +808,41 @@ class CorpusAcquisition:
                     )
                 )
             )
-            cap.document_coverage = (
-                "complete"
-                if document_refs and all(r.object_id for r in document_refs)
-                else ("partial" if document_refs else "unknown")
-            )
-            cap.regulatory_coverage = (
-                "unknown"
-                if not document_refs
-                else (
-                    "partial"
-                    if any(not r.object_id for r in document_refs)
+            if source == "bdns":
+                attachments = [
+                    r
+                    for r in document_refs
+                    if r.metadata_json.get("document_kind") == "bdns_attachment"
+                ]
+                regulations = [
+                    r for r in document_refs if r.role == "regulatory_reference"
+                ]
+                cap.document_coverage = (
+                    "complete"
+                    if attachments and all(r.object_id for r in attachments)
+                    else "partial"
+                    if attachments
+                    else "unknown"
+                )
+                cap.regulatory_coverage = (
+                    "unknown"
+                    if not regulations
+                    else "partial"
+                    if any(not r.object_id for r in regulations)
                     else "documented"
                 )
-            )
+            else:
+                cap.document_coverage = (
+                    "complete"
+                    if document_refs and all(r.object_id for r in document_refs)
+                    else ("partial" if document_refs else "unknown")
+                )
+                cap.regulatory_coverage = (
+                    "unknown"
+                    if not document_refs
+                    else (
+                        "partial"
+                        if any(not r.object_id for r in document_refs)
+                        else "documented"
+                    )
+                )

@@ -43,6 +43,35 @@ La respuesta de búsqueda conserva content, pageable, totalPages, totalElements,
 number, size, first, last, empty y advertencia, además de cualquier otro campo.
 No hay recorrido automático ni eliminación de avisos legales.
 
+En la adquisición del detalle, `codigoBDNS` es la identidad pública; `id` es
+interno y nunca se usa como sustituto. La respuesta se conserva íntegra en la
+captura y en `source_metadata`, y se rechaza si el código no coincide con el
+solicitado. `organo.nivel1/2/3` conserva la jerarquía original; el campo escalar
+del catálogo usa el nivel más específico disponible. `abierto` queda en el
+payload y en el detalle temporal, pero no se transforma por sí solo en una
+fecha límite indefinida.
+
+Los adjuntos se identifican únicamente mediante `documentos[].id` (entero) y
+se descargan mediante `download_document`. Nombre, descripción, tamaño y fechas
+declaradas se conservan como metadatos de procedencia. Una discrepancia de
+tamaño o formato deja el adjunto sin publicar como objeto validado y marca la
+cobertura como parcial. Los extractos de `anuncios[].texto` y `textoLeng` se
+conservan separadamente con el registro del anuncio y se convierten a texto
+indexable mediante el saneador HTML existente. Las referencias a bases
+reguladoras se registran explícitamente. Las URL BDNS externas fuera de la
+política de descarga vigente se conservan como referencias, sin descargarlas;
+las URL admitidas se descargan mediante el descargador seguro existente y solo
+se conservan como documentos indexables los formatos permitidos. Las referencias
+no recuperadas dejan la cobertura normativa parcial. La descripción de la API es
+metadato oficial auxiliar y no acredita que se haya recuperado el texto íntegro
+de la convocatoria.
+
+Para reparar explícitamente los tres identificadores internos históricos,
+ejecutar `public-grants repair-bdns-identifiers`. La operación valida el
+`source_metadata.codigoBDNS`, comprueba colisiones y modifica los identificadores
+en una transacción, sin recrear convocatorias ni alterar capturas o relaciones.
+Repetir el comando es seguro.
+
 ## Detalle y documentos
 
 `get_call`: numConv obligatorio (cadena), vpd opcional; devuelve ConvocatoriaDetalle.

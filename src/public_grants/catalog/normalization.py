@@ -49,7 +49,7 @@ def _records(value):
 
 
 def normalize_bdns(raw):
-    """Mapea campos oficiales conocidos; fechaRecepcion nunca es un plazo."""
+    """Mapea el detalle BDNS conservando el payload recibido íntegro."""
     raw = _mapping(raw)
     organo = _mapping(raw.get("organo"))
     awarding_body = raw.get("organo")
@@ -88,16 +88,16 @@ def normalize_bdns(raw):
             programa = "; ".join(descriptions) or None
 
     return {
-        "official_id": str(raw.get("numeroConvocatoria") or raw.get("id") or ""),
+        "official_id": str(raw.get("codigoBDNS") or ""),
         "title": raw.get("descripcion"),
         "description": raw.get("descripcion"),
         "program": programa if isinstance(programa, str) else None,
         "awarding_body": awarding_body if isinstance(awarding_body, str) else None,
         "opening_at": _date(raw.get("fechaInicioSolicitud")),
         "closing_at": _date(raw.get("fechaFinSolicitud")),
-        "indefinite_deadline": raw.get("abierto")
-        if isinstance(raw.get("abierto"), bool)
-        else None,
+        # ``abierto`` describe disponibilidad continuada, no necesariamente
+        # la semántica del plazo para la evaluación del sistema.
+        "indefinite_deadline": None,
         "deadline_original": {
             "textInicio": raw.get("textInicio"),
             "textFin": raw.get("textFin"),
