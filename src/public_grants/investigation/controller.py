@@ -1,29 +1,37 @@
 """Controlador del ciclo iterativo de investigación documental."""
+
 from __future__ import annotations
-from datetime import datetime,timezone
-import json,time
 
-from ..llm import GenerationRequest,generation_preflight
-from .contracts import ACTION_NAMES,ACTION_SCHEMA,ActionValidationError,validate_action
+import json
+import time
+from datetime import datetime, timezone
 
-SYSTEM_PROMPT=(
-    'Eres un evaluador documental de una única convocatoria. Investiga el objetivo usando solo las herramientas disponibles y '
-    'la documentación devuelta por ellas. No uses conocimiento externo ni concluyas que una condición no existe porque no haya '
-    'aparecido en una búsqueda. Identifica requisitos, condiciones, excepciones y dudas con citas evidence_ids. Los hallazgos '
-    'registrados siguen sin verificar. Al finalizar, identifica los IDs de hallazgos sustentadores (F001, etc.); una conclusión '
-    'sin referencias válidas no se tratará como respaldada. No emitas un veredicto definitivo de elegibilidad. En cada turno devuelve exactamente una '
-    'acción JSON con action y arguments; no añadas razonamiento ni texto fuera del JSON. Respeta scope: focused responde una '
-    'cuestión concreta y no representa un inventario general de elegibilidad. Solo para scope eligibility, actualiza coverage_status '
-    'a sufficient si se ha investigado razonablemente el inventario general del objetivo y no quedan limitaciones relevantes; '
-    'usa insufficient o unknown cuando no puedas sostener esa cobertura. Puedes finalizar cuando la investigación '
-    'sea suficiente o cuando la documentación no permita resolver el objetivo. Sigue siempre este ciclo: busca evidencia, '
-    'interpreta lo recuperado, registra en update_memory cada hallazgo que puedas sustentar y termina con finish_evaluation. '
-    'No realices más de dos acciones de búsqueda/lectura seguidas sin actualizar la memoria. Revisa las búsquedas recientes y '
-    'sus evidence_ids: si una consulta nueva recupera evidencia ya vista, no reformules búsquedas para repetirla; registra lo '
-    'sustentado y termina. Reserva las últimas tres iteraciones para consolidar hallazgos y finalizar. Si quedan dudas o faltan '
-    'documentos, finaliza con status partial y limita la conclusión a hallazgos sustentados; no conviertas la falta de evidencia '
-    'en una conclusión normativa negativa. Cada frase factual de la conclusión debe citar un hallazgo F... cuya evidencia E... '
-    'esté registrada.'
+from ..llm import GenerationRequest, generation_preflight
+from .contracts import (
+    ACTION_NAMES,
+    ACTION_SCHEMA,
+    ActionValidationError,
+    validate_action,
+)
+
+SYSTEM_PROMPT = (
+    "Eres un evaluador documental de una única convocatoria. Investiga el objetivo usando solo las herramientas disponibles y "
+    "la documentación devuelta por ellas. No uses conocimiento externo ni concluyas que una condición no existe porque no haya "
+    "aparecido en una búsqueda. Identifica requisitos, condiciones, excepciones y dudas con citas evidence_ids. Los hallazgos "
+    "registrados siguen sin verificar. Al finalizar, identifica los IDs de hallazgos sustentadores (F001, etc.); una conclusión "
+    "sin referencias válidas no se tratará como respaldada. No emitas un veredicto definitivo de elegibilidad. En cada turno devuelve exactamente una "
+    "acción JSON con action y arguments; no añadas razonamiento ni texto fuera del JSON. Respeta scope: focused responde una "
+    "cuestión concreta y no representa un inventario general de elegibilidad. Solo para scope eligibility, actualiza coverage_status "
+    "a sufficient si se ha investigado razonablemente el inventario general del objetivo y no quedan limitaciones relevantes; "
+    "usa insufficient o unknown cuando no puedas sostener esa cobertura. Puedes finalizar cuando la investigación "
+    "sea suficiente o cuando la documentación no permita resolver el objetivo. Sigue siempre este ciclo: busca evidencia, "
+    "interpreta lo recuperado, registra en update_memory cada hallazgo que puedas sustentar y termina con finish_evaluation. "
+    "No realices más de dos acciones de búsqueda/lectura seguidas sin actualizar la memoria. Revisa las búsquedas recientes y "
+    "sus evidence_ids: si una consulta nueva recupera evidencia ya vista, no reformules búsquedas para repetirla; registra lo "
+    "sustentado y termina. Reserva las últimas tres iteraciones para consolidar hallazgos y finalizar. Si quedan dudas o faltan "
+    "documentos, finaliza con status partial y limita la conclusión a hallazgos sustentados; no conviertas la falta de evidencia "
+    "en una conclusión normativa negativa. Cada frase factual de la conclusión debe citar un hallazgo F... cuya evidencia E... "
+    "esté registrada."
 )
 
 
@@ -31,389 +39,966 @@ RESEARCH_ACTIONS_BEFORE_CONSOLIDATION = 2
 RESERVED_FINISH_ITERATIONS = 3
 
 
-def _available_actions(*, last_iteration: bool, finish_required: bool,
-                       consolidation_required: bool) -> list[str]:
+def _available_actions(
+    *, last_iteration: bool, finish_required: bool, consolidation_required: bool
+) -> list[str]:
     if last_iteration or finish_required:
-        return ['finish_evaluation']
+        return ["finish_evaluation"]
     if consolidation_required:
-        return ['update_memory', 'finish_evaluation']
+        return ["update_memory", "finish_evaluation"]
     return list(ACTION_NAMES)
 
 
 class InvestigationController:
-    def __init__(self,*,store,evaluation_id,manifest,memory,tools,provider,model,model_identity,
-                 context_window=8192,max_tokens=1200,on_event=None,turn_iteration_budget=12,
-                 turn_iterations_used=0):
-        self.store=store;self.evaluation_id=evaluation_id;self.manifest=manifest;self.memory=memory
-        self.tools=tools;self.provider=provider;self.model=model;self.model_identity=model_identity
-        self.context_window=context_window;self.max_tokens=max_tokens
-        self.on_event=on_event
-        self.turn_iteration_budget=turn_iteration_budget;self.turn_iterations_used=turn_iterations_used
-        self.total_tokens_in=0;self.total_tokens_out=0
-        self.total_latency_ms=0.0;self.invalid_actions=0;self.repeated_searches=0
-        self.consolidation_required=False;self.force_finish=False
+    def __init__(
+        self,
+        *,
+        store,
+        evaluation_id,
+        manifest,
+        memory,
+        tools,
+        provider,
+        model,
+        model_identity,
+        context_window=8192,
+        max_tokens=1200,
+        on_event=None,
+        turn_iteration_budget=12,
+        turn_iterations_used=0,
+    ):
+        self.store = store
+        self.evaluation_id = evaluation_id
+        self.manifest = manifest
+        self.memory = memory
+        self.tools = tools
+        self.provider = provider
+        self.model = model
+        self.model_identity = model_identity
+        self.context_window = context_window
+        self.max_tokens = max_tokens
+        self.on_event = on_event
+        self.turn_iteration_budget = turn_iteration_budget
+        self.turn_iterations_used = turn_iterations_used
+        self.total_tokens_in = 0
+        self.total_tokens_out = 0
+        self.total_latency_ms = 0.0
+        self.invalid_actions = 0
+        self.repeated_searches = 0
+        self.consolidation_required = False
+        self.force_finish = False
         records = store.logs(evaluation_id)
         for record in records:
-            self.total_tokens_in+=record.get('input_tokens') or 0
-            self.total_tokens_out+=record.get('output_tokens') or 0
-            self.total_latency_ms+=record.get('latency_ms') or 0
+            self.total_tokens_in += record.get("input_tokens") or 0
+            self.total_tokens_out += record.get("output_tokens") or 0
+            self.total_latency_ms += record.get("latency_ms") or 0
         actions = store.actions(evaluation_id)
-        self.iterations=len(actions)
+        self.iterations = len(actions)
         self.tools.restore_actions(actions)
-        last_update=max((x.get('iteration',0) for x in actions if x.get('action')=='update_memory'
-            and x.get('status')=='completed'),default=0)
-        self.repeated_searches=sum(x.get('action')=='search_evidence' and x.get('status')=='repeated'
-            for x in actions if x.get('iteration',0)>last_update)
-        self.consolidation_required=(self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION or self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION)
+        last_update = max(
+            (
+                x.get("iteration", 0)
+                for x in actions
+                if x.get("action") == "update_memory" and x.get("status") == "completed"
+            ),
+            default=0,
+        )
+        self.repeated_searches = sum(
+            x.get("action") == "search_evidence" and x.get("status") == "repeated"
+            for x in actions
+            if x.get("iteration", 0) > last_update
+        )
+        self.consolidation_required = (
+            self.tools.research_actions_since_update
+            >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION
+            or self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION
+        )
 
-    def run(self,max_iterations=12):
-        if not isinstance(max_iterations,int) or isinstance(max_iterations,bool) or not 1<=max_iterations<=100:
-            raise ValueError('max_iterations debe estar entre 1 y 100.')
-        self.manifest['status']='running';self.manifest['updated_at']=_now()
-        self.manifest['model_identity']=self.model_identity
-        self.store.save_manifest(self.evaluation_id,self.manifest)
-        recent_result=None;tool_errors=0
-        turn_limit=self.turn_iteration_budget
-        reserve_start=max(1,turn_limit-min(RESERVED_FINISH_ITERATIONS,turn_limit-1)+1-self.turn_iterations_used)
-        self.manifest['max_iterations']=turn_limit
-        for run_iteration in range(1,max_iterations+1):
-            iteration=self.iterations+1
-            reserve_phase=run_iteration>=reserve_start
+    def run(self, max_iterations=12):
+        if (
+            not isinstance(max_iterations, int)
+            or isinstance(max_iterations, bool)
+            or not 1 <= max_iterations <= 100
+        ):
+            raise ValueError("max_iterations debe estar entre 1 y 100.")
+        self.manifest["status"] = "running"
+        self.manifest["updated_at"] = _now()
+        self.manifest["model_identity"] = self.model_identity
+        self.store.save_manifest(self.evaluation_id, self.manifest)
+        recent_result = None
+        tool_errors = 0
+        turn_limit = self.turn_iteration_budget
+        reserve_start = max(
+            1,
+            turn_limit
+            - min(RESERVED_FINISH_ITERATIONS, turn_limit - 1)
+            + 1
+            - self.turn_iterations_used,
+        )
+        self.manifest["max_iterations"] = turn_limit
+        for run_iteration in range(1, max_iterations + 1):
+            iteration = self.iterations + 1
+            reserve_phase = run_iteration >= reserve_start
             allowed_actions = _available_actions(
                 last_iteration=run_iteration == max_iterations,
                 finish_required=self.force_finish,
                 consolidation_required=self.consolidation_required or reserve_phase,
             )
-            action_schema={**ACTION_SCHEMA,'properties':{**ACTION_SCHEMA['properties'],
-                'action':{**ACTION_SCHEMA['properties']['action'],'enum':allowed_actions}}}
-            context=self._context(iteration,recent_result,consolidation_required=(self.consolidation_required or reserve_phase),
-                force_finish=self.force_finish,available_actions=allowed_actions)
+            action_schema = {
+                **ACTION_SCHEMA,
+                "properties": {
+                    **ACTION_SCHEMA["properties"],
+                    "action": {
+                        **ACTION_SCHEMA["properties"]["action"],
+                        "enum": allowed_actions,
+                    },
+                },
+            }
+            context = self._context(
+                iteration,
+                recent_result,
+                consolidation_required=(self.consolidation_required or reserve_phase),
+                force_finish=self.force_finish,
+                available_actions=allowed_actions,
+            )
+
             def request_for_context():
-                return GenerationRequest(model=self.model,messages=[
-                    {'role':'system','content':SYSTEM_PROMPT},
-                    {'role':'user','content':json.dumps(context,ensure_ascii=False,indent=2)}],
-                    json_schema=action_schema,parameters={'temperature':0,'seed':42,'think':False},
-                    prompt_id='investigation-action-v1',context_window=self.context_window,max_tokens=self.max_tokens)
+                return GenerationRequest(
+                    model=self.model,
+                    messages=[
+                        {"role": "system", "content": SYSTEM_PROMPT},
+                        {
+                            "role": "user",
+                            "content": json.dumps(
+                                context, ensure_ascii=False, indent=2
+                            ),
+                        },
+                    ],
+                    json_schema=action_schema,
+                    parameters={"temperature": 0, "seed": 42, "think": False},
+                    prompt_id="investigation-action-v1",
+                    context_window=self.context_window,
+                    max_tokens=self.max_tokens,
+                )
+
             def refresh_budget():
                 from ..documents.tokens import TokenEstimator
-                estimator=TokenEstimator()
-                context['context_budget']['component_estimates']={key:estimator.count(json.dumps(value,ensure_ascii=False))
-                    for key,value in context.items() if key!='context_budget'}
-                context['context_budget']['component_estimates'].update(system_prompt=estimator.count(SYSTEM_PROMPT),
-                    output_schema=estimator.count(json.dumps(action_schema,ensure_ascii=False)))
-                request=request_for_context();check=generation_preflight(request)
-                context['context_budget']['system_prompt_tokens']=estimator.count(SYSTEM_PROMPT)
-                context['context_budget']['schema_tokens']=check['schema_tokens_estimated_separately']
-                context['context_budget']['estimated_context_tokens']=check['effective_input_tokens_estimated']
-                context['context_budget']['safety_margin_tokens']=check['safety_margin_tokens']
-                context['context_budget']['estimated_required_tokens']=check['effective_input_tokens_estimated']+check['safety_margin_tokens']+check['generation_reserved_tokens']
-                request=request_for_context();check=generation_preflight(request)
-                context['context_budget']['estimated_context_tokens']=check['effective_input_tokens_estimated']
-                context['context_budget']['safety_margin_tokens']=check['safety_margin_tokens']
-                context['context_budget']['estimated_required_tokens']=check['effective_input_tokens_estimated']+check['safety_margin_tokens']+check['generation_reserved_tokens']
-                request=request_for_context();check=generation_preflight(request)
-                return request,check
-            request,preflight=refresh_budget()
-            while not preflight['fits'] and _shrink_recent_result(context.get('recent_tool_result')):
-                context['context_budget']['omitted_recent_result_details']=context['context_budget'].get('omitted_recent_result_details',0)+1
-                request,preflight=refresh_budget()
-            if not preflight['fits']:
-                reason=_preflight_reason(preflight,context['context_budget']['component_estimates'])
-                message=f"El contexto reconstruido excede la ventana efectiva. {reason}"
-                self.memory['coverage_limitations']=_unique(self.memory.get('coverage_limitations',[])+[message])
-                self.store.save_memory(self.evaluation_id,self.memory)
-                detail={'type':'ContextBudgetExceeded','message':reason,'preflight':preflight,
-                    'component_estimates':context['context_budget']['component_estimates']}
-                self.store.append_log(self.evaluation_id,iteration,{'iteration':iteration,'model':self.model,
-                    'error':detail,'preflight':preflight,'component_estimates':context['context_budget']['component_estimates'],
-                    'request':{'system_prompt':SYSTEM_PROMPT,'user_prompt':context,'schema':action_schema}})
-                self.store.append_action(self.evaluation_id,{'iteration':iteration,'action':'context_preflight_rejected',
-                    'arguments':{},'status':'error','error':detail,'at':_now()})
-                self._record_terminal('partial',message)
-                print(f'[{iteration}/{max_iterations}] contexto · límite · {reason}')
+
+                estimator = TokenEstimator()
+                context["context_budget"]["component_estimates"] = {
+                    key: estimator.count(json.dumps(value, ensure_ascii=False))
+                    for key, value in context.items()
+                    if key != "context_budget"
+                }
+                context["context_budget"]["component_estimates"].update(
+                    system_prompt=estimator.count(SYSTEM_PROMPT),
+                    output_schema=estimator.count(
+                        json.dumps(action_schema, ensure_ascii=False)
+                    ),
+                )
+                request = request_for_context()
+                check = generation_preflight(request)
+                context["context_budget"]["system_prompt_tokens"] = estimator.count(
+                    SYSTEM_PROMPT
+                )
+                context["context_budget"]["schema_tokens"] = check[
+                    "schema_tokens_estimated_separately"
+                ]
+                context["context_budget"]["estimated_context_tokens"] = check[
+                    "effective_input_tokens_estimated"
+                ]
+                context["context_budget"]["safety_margin_tokens"] = check[
+                    "safety_margin_tokens"
+                ]
+                context["context_budget"]["estimated_required_tokens"] = (
+                    check["effective_input_tokens_estimated"]
+                    + check["safety_margin_tokens"]
+                    + check["generation_reserved_tokens"]
+                )
+                request = request_for_context()
+                check = generation_preflight(request)
+                context["context_budget"]["estimated_context_tokens"] = check[
+                    "effective_input_tokens_estimated"
+                ]
+                context["context_budget"]["safety_margin_tokens"] = check[
+                    "safety_margin_tokens"
+                ]
+                context["context_budget"]["estimated_required_tokens"] = (
+                    check["effective_input_tokens_estimated"]
+                    + check["safety_margin_tokens"]
+                    + check["generation_reserved_tokens"]
+                )
+                request = request_for_context()
+                check = generation_preflight(request)
+                return request, check
+
+            request, preflight = refresh_budget()
+            while not preflight["fits"] and _shrink_recent_result(
+                context.get("recent_tool_result")
+            ):
+                context["context_budget"]["omitted_recent_result_details"] = (
+                    context["context_budget"].get("omitted_recent_result_details", 0)
+                    + 1
+                )
+                request, preflight = refresh_budget()
+            if not preflight["fits"]:
+                reason = _preflight_reason(
+                    preflight, context["context_budget"]["component_estimates"]
+                )
+                message = (
+                    f"El contexto reconstruido excede la ventana efectiva. {reason}"
+                )
+                self.memory["coverage_limitations"] = _unique(
+                    self.memory.get("coverage_limitations", []) + [message]
+                )
+                self.store.save_memory(self.evaluation_id, self.memory)
+                detail = {
+                    "type": "ContextBudgetExceeded",
+                    "message": reason,
+                    "preflight": preflight,
+                    "component_estimates": context["context_budget"][
+                        "component_estimates"
+                    ],
+                }
+                self.store.append_log(
+                    self.evaluation_id,
+                    iteration,
+                    {
+                        "iteration": iteration,
+                        "model": self.model,
+                        "error": detail,
+                        "preflight": preflight,
+                        "component_estimates": context["context_budget"][
+                            "component_estimates"
+                        ],
+                        "request": {
+                            "system_prompt": SYSTEM_PROMPT,
+                            "user_prompt": context,
+                            "schema": action_schema,
+                        },
+                    },
+                )
+                self.store.append_action(
+                    self.evaluation_id,
+                    {
+                        "iteration": iteration,
+                        "action": "context_preflight_rejected",
+                        "arguments": {},
+                        "status": "error",
+                        "error": detail,
+                        "at": _now(),
+                    },
+                )
+                self._record_terminal("partial", message)
+                print(f"[{iteration}/{max_iterations}] contexto · límite · {reason}")
                 return self.store.result(self.evaluation_id)
-            started=time.perf_counter()
+            started = time.perf_counter()
             try:
-                if hasattr(self.provider,'set_trace_context'):
-                    self.provider.set_trace_context(agent='investigation',investigation_id=self.evaluation_id,iteration=iteration)
-                result=self.provider.generate(request)
+                if hasattr(self.provider, "set_trace_context"):
+                    self.provider.set_trace_context(
+                        agent="investigation",
+                        investigation_id=self.evaluation_id,
+                        iteration=iteration,
+                    )
+                result = self.provider.generate(request)
             except Exception as exc:
-                self._record_inference_error(iteration,request,preflight,started,exc)
+                self._record_inference_error(
+                    iteration, request, preflight, started, exc
+                )
                 return self.store.result(self.evaluation_id)
-            self.iterations+=1
-            latency=result.total_ms or (time.perf_counter()-started)*1000
-            self.total_latency_ms+=latency
-            self.total_tokens_in+=result.input_tokens or 0;self.total_tokens_out+=result.output_tokens or 0
-            self.store.append_log(self.evaluation_id,iteration,{
-                'iteration':iteration,'model':self.model,'model_identity':self.model_identity,
-                'request':{'system_prompt':SYSTEM_PROMPT,'user_prompt':context,
-                    'schema':action_schema,'parameters':request.parameters,
-                    'context_window':request.context_window,'max_tokens':request.max_tokens},
-                'response':result.response,'error':result.error,'effective_model':result.effective_model,
-                'effective_parameters':result.effective_parameters,'finish_reason':result.finish_reason,
-                'input_tokens':result.input_tokens,'output_tokens':result.output_tokens,
-                'latency_ms':latency,'preflight':preflight})
+            self.iterations += 1
+            latency = result.total_ms or (time.perf_counter() - started) * 1000
+            self.total_latency_ms += latency
+            self.total_tokens_in += result.input_tokens or 0
+            self.total_tokens_out += result.output_tokens or 0
+            self.store.append_log(
+                self.evaluation_id,
+                iteration,
+                {
+                    "iteration": iteration,
+                    "model": self.model,
+                    "model_identity": self.model_identity,
+                    "request": {
+                        "system_prompt": SYSTEM_PROMPT,
+                        "user_prompt": context,
+                        "schema": action_schema,
+                        "parameters": request.parameters,
+                        "context_window": request.context_window,
+                        "max_tokens": request.max_tokens,
+                    },
+                    "response": result.response,
+                    "error": result.error,
+                    "effective_model": result.effective_model,
+                    "effective_parameters": result.effective_parameters,
+                    "finish_reason": result.finish_reason,
+                    "input_tokens": result.input_tokens,
+                    "output_tokens": result.output_tokens,
+                    "latency_ms": latency,
+                    "preflight": preflight,
+                },
+            )
             if result.error:
-                action={'action':'model_error','arguments':{},'status':'error','error':result.error}
-                self.store.append_action(self.evaluation_id,{'iteration':iteration,**action,'at':_now()})
-                self._record_terminal('interrupted',f"Error operativo del proveedor: {result.error.get('type')}: {result.error.get('message')}")
-                print(f"[{iteration}/{max_iterations}] proveedor · error · {result.error.get('type')}")
+                action = {
+                    "action": "model_error",
+                    "arguments": {},
+                    "status": "error",
+                    "error": result.error,
+                }
+                self.store.append_action(
+                    self.evaluation_id, {"iteration": iteration, **action, "at": _now()}
+                )
+                self._record_terminal(
+                    "interrupted",
+                    f"Error operativo del proveedor: {result.error.get('type')}: {result.error.get('message')}",
+                )
+                print(
+                    f"[{iteration}/{max_iterations}] proveedor · error · {result.error.get('type')}"
+                )
                 return self.store.result(self.evaluation_id)
             try:
-                payload=json.loads(result.response)
-                action=validate_action(payload,allowed_actions=allowed_actions)
-            except (ValueError,TypeError,ActionValidationError) as exc:
-                self.invalid_actions+=1
-                message=f'{type(exc).__name__}: {exc}'
-                self.store.append_action(self.evaluation_id,{'iteration':iteration,'action':'invalid_action',
-                    'arguments':{},'status':'invalid','error':message,'at':_now()})
-                self.manifest.update(status='running',updated_at=_now(),iterations=self.iterations)
-                self.store.save_manifest(self.evaluation_id,self.manifest)
-                recent_result={'error':'Acción inválida. Devuelve una acción que cumpla el contrato.',
-                    'message':message}
-                print(f'[{iteration}/{max_iterations}] acción inválida · {message}')
-                if self.invalid_actions>=3:
-                    self._record_terminal('failed','Tres acciones inválidas consecutivas impidieron continuar.')
+                payload = json.loads(result.response)
+                action = validate_action(payload, allowed_actions=allowed_actions)
+            except (ValueError, TypeError, ActionValidationError) as exc:
+                self.invalid_actions += 1
+                message = f"{type(exc).__name__}: {exc}"
+                self.store.append_action(
+                    self.evaluation_id,
+                    {
+                        "iteration": iteration,
+                        "action": "invalid_action",
+                        "arguments": {},
+                        "status": "invalid",
+                        "error": message,
+                        "at": _now(),
+                    },
+                )
+                self.manifest.update(
+                    status="running", updated_at=_now(), iterations=self.iterations
+                )
+                self.store.save_manifest(self.evaluation_id, self.manifest)
+                recent_result = {
+                    "error": "Acción inválida. Devuelve una acción que cumpla el contrato.",
+                    "message": message,
+                }
+                print(f"[{iteration}/{max_iterations}] acción inválida · {message}")
+                if self.invalid_actions >= 3:
+                    self._record_terminal(
+                        "failed",
+                        "Tres acciones inválidas consecutivas impidieron continuar.",
+                    )
                     return self.store.result(self.evaluation_id)
                 continue
-            self.invalid_actions=0
-            if action['action']=='finish_evaluation':
-                self.store.append_action(self.evaluation_id,{'iteration':iteration,**action,
-                    'status':'completed','at':_now()})
-                terminal_status=action['arguments'].get('status','completed')
-                self._record_terminal(terminal_status,action['arguments']['conclusion'],'finish_evaluation')
-                print(f"[{iteration}/{max_iterations}] finish_evaluation · investigación {self.manifest.get('status')}")
+            self.invalid_actions = 0
+            if action["action"] == "finish_evaluation":
+                self.store.append_action(
+                    self.evaluation_id,
+                    {
+                        "iteration": iteration,
+                        **action,
+                        "status": "completed",
+                        "at": _now(),
+                    },
+                )
+                terminal_status = action["arguments"].get("status", "completed")
+                self._record_terminal(
+                    terminal_status,
+                    action["arguments"]["conclusion"],
+                    "finish_evaluation",
+                )
+                print(
+                    f"[{iteration}/{max_iterations}] finish_evaluation · investigación {self.manifest.get('status')}"
+                )
                 return self.store.result(self.evaluation_id)
-            started_tool=time.perf_counter()
-            tool_recoverable=False
+            started_tool = time.perf_counter()
+            tool_recoverable = False
             try:
-                tool_result=self._execute(action)
-                status='repeated' if tool_result.get('repeated') else 'completed'
-                tool_error=None
+                tool_result = self._execute(action)
+                status = "repeated" if tool_result.get("repeated") else "completed"
+                tool_error = None
             except Exception as exc:
-                tool_result={'error':f'{type(exc).__name__}: {exc}'};status='error'
-                tool_error={'type':type(exc).__name__,'message':str(exc)}
-                tool_recoverable=isinstance(exc,(KeyError,ValueError,TypeError))
-            action_record={'iteration':iteration,'action':action['action'],'arguments':action['arguments'],
-                'status':status,'result':self._action_summary(tool_result),'error':tool_error,
-                'elapsed_ms':(time.perf_counter()-started_tool)*1000,'at':_now()}
-            self.store.append_action(self.evaluation_id,action_record)
-            if self.on_event:self.on_event({'event':action['action'],'status':status,
-                'details':{'evaluation_id':self.evaluation_id,'iteration':iteration,
-                    'action':action['action'],'result':self._action_summary(tool_result)}})
-            self.store.save_memory(self.evaluation_id,self.memory)
-            self.manifest.update(status='running',updated_at=_now(),iterations=self.iterations)
-            self.store.save_manifest(self.evaluation_id,self.manifest)
-            recent_result=tool_result
-            print(f"[{iteration}/{max_iterations}] {action['action']} · {self._progress(action['action'],tool_result)}")
-            if status=='error' and tool_recoverable:
-                tool_errors+=1;recent_result={'tool_error':tool_error,'instruction':'Corrige argumentos o IDs y vuelve a intentarlo.'}
-                if tool_errors>=3:
-                    self._record_terminal('partial','Tres errores corregibles consecutivos impidieron avanzar.')
+                tool_result = {"error": f"{type(exc).__name__}: {exc}"}
+                status = "error"
+                tool_error = {"type": type(exc).__name__, "message": str(exc)}
+                tool_recoverable = isinstance(exc, (KeyError, ValueError, TypeError))
+            action_record = {
+                "iteration": iteration,
+                "action": action["action"],
+                "arguments": action["arguments"],
+                "status": status,
+                "result": self._action_summary(tool_result),
+                "error": tool_error,
+                "elapsed_ms": (time.perf_counter() - started_tool) * 1000,
+                "at": _now(),
+            }
+            self.store.append_action(self.evaluation_id, action_record)
+            if self.on_event:
+                self.on_event(
+                    {
+                        "event": action["action"],
+                        "status": status,
+                        "details": {
+                            "evaluation_id": self.evaluation_id,
+                            "iteration": iteration,
+                            "action": action["action"],
+                            "result": self._action_summary(tool_result),
+                        },
+                    }
+                )
+            self.store.save_memory(self.evaluation_id, self.memory)
+            self.manifest.update(
+                status="running", updated_at=_now(), iterations=self.iterations
+            )
+            self.store.save_manifest(self.evaluation_id, self.manifest)
+            recent_result = tool_result
+            print(
+                f"[{iteration}/{max_iterations}] {action['action']} · {self._progress(action['action'], tool_result)}"
+            )
+            if status == "error" and tool_recoverable:
+                tool_errors += 1
+                recent_result = {
+                    "tool_error": tool_error,
+                    "instruction": "Corrige argumentos o IDs y vuelve a intentarlo.",
+                }
+                if tool_errors >= 3:
+                    self._record_terminal(
+                        "partial",
+                        "Tres errores corregibles consecutivos impidieron avanzar.",
+                    )
                     return self.store.result(self.evaluation_id)
                 continue
-            else:tool_errors=0
-            if action['action']=='search_evidence':
-                if status=='repeated':self.repeated_searches+=1
-                else:self.repeated_searches=0
-                if self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:self.consolidation_required=True
-            if action['action']=='read_evidence' and status=='repeated':
-                self.consolidation_required=True
-            if action['action']=='update_memory':
-                if tool_result.get('material_change'):
-                    self.repeated_searches=0
-                    self.force_finish=reserve_phase
-                    self.consolidation_required=False
-                else:
-                    self.force_finish=True
-            if self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:self.consolidation_required=True
-            if status=='error':
-                self._record_terminal('interrupted',f"La herramienta {action['action']} falló: {tool_result['error']}")
+            else:
+                tool_errors = 0
+            self._update_phase(
+                action["action"], status, tool_result, reserve_phase=reserve_phase
+            )
+            if status == "error":
+                self._record_terminal(
+                    "interrupted",
+                    f"La herramienta {action['action']} falló: {tool_result['error']}",
+                )
                 return self.store.result(self.evaluation_id)
-        if self.manifest.get('status') not in {'completed','interrupted','failed','partial'}:
-            self._record_terminal('partial',f'Se alcanzó el límite de {max_iterations} iteraciones; la investigación puede estar incompleta.',
-                'iteration_budget_exhausted')
+        if self.manifest.get("status") not in {
+            "completed",
+            "interrupted",
+            "failed",
+            "partial",
+        }:
+            self._record_terminal(
+                "partial",
+                f"Se alcanzó el límite de {max_iterations} iteraciones; la investigación puede estar incompleta.",
+                "iteration_budget_exhausted",
+            )
         return self.store.result(self.evaluation_id)
 
-    def _context(self,iteration,recent_result,*,consolidation_required=False,force_finish=False,available_actions=None):
-        findings=self.memory.get('findings',[])
-        progress=[{'id':x.get('id'),'statement':_short(x.get('statement'),500),'kind':x.get('kind'),
-            'obligation':x.get('obligation'),'verification_status':x.get('verification_status'),
-            'evidence_count':len(x.get('evidence_ids',[]))} for x in findings[-20:]]
-        context={'evaluation_id':self.evaluation_id,'iteration':iteration,'max_iterations':self.manifest['max_iterations'],
-            'call':{key:self.manifest['call'].get(key) for key in ('source','identifier','title')},
-            'call_context':{key:self.manifest['call_context'].get(key) for key in
-                ('source','identifier','topic_id','parent_call_id','title','programme','alternate_ids','version')
-                if self.manifest['call_context'].get(key) is not None},
-            'objective':self.manifest['objective'],'scope':self.manifest.get('scope','focused'),
-            'memory_progress':{'finding_count':len(findings),'coverage_status':self.memory.get('coverage_status','unknown'),
-                'recent_findings':progress,'pending_questions':[_short(x,300) for x in self.memory.get('pending_questions',[])[:12]],
-                'contradictions':[_short(x,300) for x in self.memory.get('contradictions',[])[:8]],
-                'coverage_limitations':[_short(x,300) for x in self.memory.get('coverage_limitations',[])[:8]]},
-            'research_progress':{**self.tools.progress_summary(),'consolidation_required':consolidation_required,
-                'finish_required_after_memory_update':force_finish,
-                'available_actions':available_actions or list(ACTION_NAMES),
-                'turn_iteration_budget':{'limit':self.turn_iteration_budget,'used_before_call':self.turn_iterations_used,
-                    'remaining_at_call':max(0,self.turn_iteration_budget-self.turn_iterations_used)},
-                'instruction':('Registra ahora los hallazgos sustentados con update_memory y luego finaliza.'
-                    if consolidation_required else 'Interpreta las evidencias antes de realizar otra búsqueda.')},
-            'recent_tool_result':_compact_recent_result(recent_result),
-            'context_budget':{'window_tokens':self.context_window,'generation_reserved_tokens':self.max_tokens,
-                'estimated_context_tokens':None,'estimated_required_tokens':None,'safety_margin_tokens':None,
-                'system_prompt_tokens':None,'schema_tokens':None,
-                'component_estimates':{},'policy':'Preflight sobre mensajes, esquema, margen de seguridad y generación reservada; memoria persistida íntegra.'},
-            'available_tools':{
-                'search_evidence':{'description':'Busca evidencia en el RAG dentro de la convocatoria fijada. Tras buscar, interpreta y registra hallazgos con update_memory; evita resultados solapados.','arguments':{'query':'texto','top_k':'1..8'}},
-                'read_evidence':{'description':'Lee evidencia ya recuperada para interpretarla; no encadenes lecturas sin registrar hallazgos.','arguments':{'evidence_ids':['E001']}},
-                'expand_evidence':{'description':'Amplía una evidencia solo si hace falta contexto para sustentar un hallazgo.','arguments':{'evidence_id':'E001'}},
-                'read_memory':{'description':'Consulta hallazgos seleccionados o una página de la memoria.','arguments':{'finding_ids':['F001'],'offset':0,'limit':20}},
-                'update_memory':{'description':'Añade o modifica hallazgos y reemplaza listas de dudas, contradicciones o limitaciones.',
-                    'arguments':{'changes':{'findings':[{'id':'F001 opcional para actualizar','statement':'texto',
-                        'kind':'requirement/condition/exception/other','obligation':'mandatory/optional/conditional/unknown',
-                        'conditions':['texto'],'exceptions':['texto'],'evidence_ids':['E001']}],
-                        'retire_findings':['F001'],'pending_questions':['texto'],'contradictions':['texto'],
-                        'coverage_limitations':['texto'],'coverage_status':'sufficient/insufficient/unknown'}}},
-                'finish_evaluation':{'description':'Finaliza citando hallazgos F... respaldados por evidencias E.... Usa status partial si el objetivo queda sin resolver y enumera solo lo sustentado.','arguments':{'conclusion':'cada frase factual cita F001','status':'completed/partial'}}}}
+    def _update_phase(
+        self, name: str, status: str, tool_result: dict, *, reserve_phase: bool
+    ) -> None:
+        if name == "search_evidence":
+            if status == "repeated":
+                self.repeated_searches += 1
+            else:
+                self.repeated_searches = 0
+            if self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:
+                self.consolidation_required = True
+        if name == "read_evidence" and status == "repeated":
+            self.consolidation_required = True
+        if name == "update_memory":
+            if tool_result.get("material_change"):
+                self.repeated_searches = 0
+                self.force_finish = reserve_phase
+                self.consolidation_required = False
+            else:
+                self.force_finish = True
+        if (
+            self.tools.research_actions_since_update
+            >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION
+        ):
+            self.consolidation_required = True
+
+    def _context(
+        self,
+        iteration,
+        recent_result,
+        *,
+        consolidation_required=False,
+        force_finish=False,
+        available_actions=None,
+    ):
+        findings = self.memory.get("findings", [])
+        progress = [
+            {
+                "id": x.get("id"),
+                "statement": _short(x.get("statement"), 500),
+                "kind": x.get("kind"),
+                "obligation": x.get("obligation"),
+                "verification_status": x.get("verification_status"),
+                "evidence_count": len(x.get("evidence_ids", [])),
+            }
+            for x in findings[-20:]
+        ]
+        context = {
+            "evaluation_id": self.evaluation_id,
+            "iteration": iteration,
+            "max_iterations": self.manifest["max_iterations"],
+            "call": {
+                key: self.manifest["call"].get(key)
+                for key in ("source", "identifier", "title")
+            },
+            "call_context": {
+                key: self.manifest["call_context"].get(key)
+                for key in (
+                    "source",
+                    "identifier",
+                    "topic_id",
+                    "parent_call_id",
+                    "title",
+                    "programme",
+                    "alternate_ids",
+                    "version",
+                )
+                if self.manifest["call_context"].get(key) is not None
+            },
+            "objective": self.manifest["objective"],
+            "scope": self.manifest.get("scope", "focused"),
+            "memory_progress": {
+                "finding_count": len(findings),
+                "coverage_status": self.memory.get("coverage_status", "unknown"),
+                "recent_findings": progress,
+                "pending_questions": [
+                    _short(x, 300)
+                    for x in self.memory.get("pending_questions", [])[:12]
+                ],
+                "contradictions": [
+                    _short(x, 300) for x in self.memory.get("contradictions", [])[:8]
+                ],
+                "coverage_limitations": [
+                    _short(x, 300)
+                    for x in self.memory.get("coverage_limitations", [])[:8]
+                ],
+            },
+            "research_progress": {
+                **self.tools.progress_summary(),
+                "consolidation_required": consolidation_required,
+                "finish_required_after_memory_update": force_finish,
+                "available_actions": available_actions or list(ACTION_NAMES),
+                "turn_iteration_budget": {
+                    "limit": self.turn_iteration_budget,
+                    "used_before_call": self.turn_iterations_used,
+                    "remaining_at_call": max(
+                        0, self.turn_iteration_budget - self.turn_iterations_used
+                    ),
+                },
+                "instruction": (
+                    "Registra ahora los hallazgos sustentados con update_memory y luego finaliza."
+                    if consolidation_required
+                    else "Interpreta las evidencias antes de realizar otra búsqueda."
+                ),
+            },
+            "recent_tool_result": _compact_recent_result(recent_result),
+            "context_budget": {
+                "window_tokens": self.context_window,
+                "generation_reserved_tokens": self.max_tokens,
+                "estimated_context_tokens": None,
+                "estimated_required_tokens": None,
+                "safety_margin_tokens": None,
+                "system_prompt_tokens": None,
+                "schema_tokens": None,
+                "component_estimates": {},
+                "policy": "Preflight sobre mensajes, esquema, margen de seguridad y generación reservada; memoria persistida íntegra.",
+            },
+            "available_tools": {
+                "search_evidence": {
+                    "description": "Busca evidencia en el RAG dentro de la convocatoria fijada. Tras buscar, interpreta y registra hallazgos con update_memory; evita resultados solapados.",
+                    "arguments": {"query": "texto", "top_k": "1..8"},
+                },
+                "read_evidence": {
+                    "description": "Lee evidencia ya recuperada para interpretarla; no encadenes lecturas sin registrar hallazgos.",
+                    "arguments": {"evidence_ids": ["E001"]},
+                },
+                "expand_evidence": {
+                    "description": "Amplía una evidencia solo si hace falta contexto para sustentar un hallazgo.",
+                    "arguments": {"evidence_id": "E001"},
+                },
+                "read_memory": {
+                    "description": "Consulta hallazgos seleccionados o una página de la memoria.",
+                    "arguments": {"finding_ids": ["F001"], "offset": 0, "limit": 20},
+                },
+                "update_memory": {
+                    "description": "Añade o modifica hallazgos y reemplaza listas de dudas, contradicciones o limitaciones.",
+                    "arguments": {
+                        "changes": {
+                            "findings": [
+                                {
+                                    "id": "F001 opcional para actualizar",
+                                    "statement": "texto",
+                                    "kind": "requirement/condition/exception/other",
+                                    "obligation": "mandatory/optional/conditional/unknown",
+                                    "conditions": ["texto"],
+                                    "exceptions": ["texto"],
+                                    "evidence_ids": ["E001"],
+                                }
+                            ],
+                            "retire_findings": ["F001"],
+                            "pending_questions": ["texto"],
+                            "contradictions": ["texto"],
+                            "coverage_limitations": ["texto"],
+                            "coverage_status": "sufficient/insufficient/unknown",
+                        }
+                    },
+                },
+                "finish_evaluation": {
+                    "description": "Finaliza citando hallazgos F... respaldados por evidencias E.... Usa status partial si el objetivo queda sin resolver y enumera solo lo sustentado.",
+                    "arguments": {
+                        "conclusion": "cada frase factual cita F001",
+                        "status": "completed/partial",
+                    },
+                },
+            },
+        }
         if available_actions is not None:
-            context['available_tools']={name:tool for name,tool in context['available_tools'].items()
-                if name in available_actions}
+            context["available_tools"] = {
+                name: tool
+                for name, tool in context["available_tools"].items()
+                if name in available_actions
+            }
         return context
 
-    def _execute(self,action):
-        name=action['action'];args=action['arguments']
-        if name=='search_evidence':return self.tools.search_evidence(**args)
-        if name=='read_evidence':return self.tools.read_evidence(**args)
-        if name=='expand_evidence':return self.tools.expand_evidence(**args)
-        if name=='read_memory':return self.tools.read_memory(**args)
-        if name=='update_memory':
-            result=self.tools.update_memory(**args);self.store.save_memory(self.evaluation_id,self.memory);return result
-        raise ValueError(f'Herramienta no ejecutable: {name}')
+    def _execute(self, action):
+        name = action["action"]
+        args = action["arguments"]
+        if name == "search_evidence":
+            return self.tools.search_evidence(**args)
+        if name == "read_evidence":
+            return self.tools.read_evidence(**args)
+        if name == "expand_evidence":
+            return self.tools.expand_evidence(**args)
+        if name == "read_memory":
+            return self.tools.read_memory(**args)
+        if name == "update_memory":
+            result = self.tools.update_memory(**args)
+            self.store.save_memory(self.evaluation_id, self.memory)
+            return result
+        raise ValueError(f"Herramienta no ejecutable: {name}")
 
     @staticmethod
     def _action_summary(result):
-        if 'evidence' in result:return {k:result[k] for k in
-            ('evidence_ids','new_evidence_ids','overlap_ratio','repeated','candidate_count','empty_reason','limitations','instruction','message') if k in result}
-        if 'expanded_evidence' in result:return {'evidence_id':result.get('evidence_id'),
-            'expanded_evidence_ids':[x['evidence_id'] for x in result['expanded_evidence']]}
-        return {k:v for k,v in result.items() if k not in {'memory'}}
+        if "evidence" in result:
+            return {
+                k: result[k]
+                for k in (
+                    "evidence_ids",
+                    "new_evidence_ids",
+                    "overlap_ratio",
+                    "repeated",
+                    "candidate_count",
+                    "empty_reason",
+                    "limitations",
+                    "instruction",
+                    "message",
+                )
+                if k in result
+            }
+        if "expanded_evidence" in result:
+            return {
+                "evidence_id": result.get("evidence_id"),
+                "expanded_evidence_ids": [
+                    x["evidence_id"] for x in result["expanded_evidence"]
+                ],
+            }
+        return {k: v for k, v in result.items() if k not in {"memory"}}
 
     @staticmethod
-    def _progress(name,result):
-        if name=='search_evidence':return f"{len(result.get('evidence_ids',[]))} evidencias"
-        if name=='update_memory':return f"{result.get('finding_count',0)} hallazgos registrados"
-        if name=='expand_evidence':return f"{len(result.get('expanded_evidence',[]))} fragmentos ampliados"
-        if name=='read_evidence':return 'evidencias ya leídas' if result.get('repeated') else f"{len(result.get('evidence',[]))} evidencias leídas"
-        return 'memoria consultada' if name=='read_memory' else 'acción registrada'
+    def _progress(name, result):
+        if name == "search_evidence":
+            return f"{len(result.get('evidence_ids', []))} evidencias"
+        if name == "update_memory":
+            return f"{result.get('finding_count', 0)} hallazgos registrados"
+        if name == "expand_evidence":
+            return f"{len(result.get('expanded_evidence', []))} fragmentos ampliados"
+        if name == "read_evidence":
+            return (
+                "evidencias ya leídas"
+                if result.get("repeated")
+                else f"{len(result.get('evidence', []))} evidencias leídas"
+            )
+        return "memoria consultada" if name == "read_memory" else "acción registrada"
 
-    def _record_inference_error(self,iteration,request,preflight,started,exc):
-        self.iterations+=1;elapsed=(time.perf_counter()-started)*1000
-        self.total_latency_ms+=elapsed;message={'type':type(exc).__name__,'message':str(exc)}
-        self.store.append_log(self.evaluation_id,iteration,{'iteration':iteration,'model':self.model,
-            'model_identity':self.model_identity,'request':{'system_prompt':SYSTEM_PROMPT,
-                'messages':request.messages,'schema':request.json_schema,'parameters':request.parameters},
-            'error':message,'latency_ms':elapsed,'preflight':preflight})
-        self.store.append_action(self.evaluation_id,{'iteration':iteration,'action':'model_error',
-            'status':'error','error':message,'at':_now()})
-        self._record_terminal('interrupted',f"Error operativo del proveedor: {message['type']}: {message['message']}")
-        print(f"[{iteration}/{self.manifest['max_iterations']}] proveedor · error · {message['type']}")
+    def _record_inference_error(self, iteration, request, preflight, started, exc):
+        self.iterations += 1
+        elapsed = (time.perf_counter() - started) * 1000
+        self.total_latency_ms += elapsed
+        message = {"type": type(exc).__name__, "message": str(exc)}
+        self.store.append_log(
+            self.evaluation_id,
+            iteration,
+            {
+                "iteration": iteration,
+                "model": self.model,
+                "model_identity": self.model_identity,
+                "request": {
+                    "system_prompt": SYSTEM_PROMPT,
+                    "messages": request.messages,
+                    "schema": request.json_schema,
+                    "parameters": request.parameters,
+                },
+                "error": message,
+                "latency_ms": elapsed,
+                "preflight": preflight,
+            },
+        )
+        self.store.append_action(
+            self.evaluation_id,
+            {
+                "iteration": iteration,
+                "action": "model_error",
+                "status": "error",
+                "error": message,
+                "at": _now(),
+            },
+        )
+        self._record_terminal(
+            "interrupted",
+            f"Error operativo del proveedor: {message['type']}: {message['message']}",
+        )
+        print(
+            f"[{iteration}/{self.manifest['max_iterations']}] proveedor · error · {message['type']}"
+        )
 
-    def _record_terminal(self,status,conclusion,reason=None):
-        evidence={item['evidence_id']:item for item in self.store.evidences(self.evaluation_id)}
-        findings=[]
-        for item in self.memory.get('findings',[]):
-            if not item.get('evidence_ids') or any(eid not in evidence for eid in item.get('evidence_ids',[])):
+    def _record_terminal(self, status, conclusion, reason=None):
+        evidence = {
+            item["evidence_id"]: item
+            for item in self.store.evidences(self.evaluation_id)
+        }
+        findings = []
+        for item in self.memory.get("findings", []):
+            if not item.get("evidence_ids") or any(
+                eid not in evidence for eid in item.get("evidence_ids", [])
+            ):
                 continue
-            refs=[{'evidence_id':eid,'document_references':evidence.get(eid,{}).get('document_references',[]),
-                   'locator':evidence.get(eid,{}).get('locator',{}),'page_start':evidence.get(eid,{}).get('page_start'),
-                   'page_end':evidence.get(eid,{}).get('page_end')} for eid in item.get('evidence_ids',[])]
-            findings.append({**item,'references':refs})
+            refs = [
+                {
+                    "evidence_id": eid,
+                    "document_references": evidence.get(eid, {}).get(
+                        "document_references", []
+                    ),
+                    "locator": evidence.get(eid, {}).get("locator", {}),
+                    "page_start": evidence.get(eid, {}).get("page_start"),
+                    "page_end": evidence.get(eid, {}).get("page_end"),
+                }
+                for eid in item.get("evidence_ids", [])
+            ]
+            findings.append({**item, "references": refs})
         import re
-        cited=set(re.findall(r'\bF\d{3,}\b',conclusion))
-        valid={item['id'] for item in findings}
-        sentences=[sentence.strip() for sentence in re.split(r'(?<=[.!?])\s+|\n+',conclusion) if sentence.strip()]
-        supported=bool(cited) and cited.issubset(valid) and all(re.search(r'\bF\d{3,}\b',sentence) for sentence in sentences)
-        if status in {'completed','partial'}:
+
+        cited = set(re.findall(r"\bF\d{3,}\b", conclusion))
+        valid = {item["id"] for item in findings}
+        sentences = [
+            sentence.strip()
+            for sentence in re.split(r"(?<=[.!?])\s+|\n+", conclusion)
+            if sentence.strip()
+        ]
+        supported = (
+            bool(cited)
+            and cited.issubset(valid)
+            and all(re.search(r"\bF\d{3,}\b", sentence) for sentence in sentences)
+        )
+        if status in {"completed", "partial"}:
             if not supported:
-                status='partial'
-                conclusion='No se pudo formular una conclusión documental sustentada; los hallazgos disponibles se conservan para revisión.'
-            elif status=='completed' and (self.memory.get('pending_questions') or self.memory.get('contradictions')
-                or (self.manifest.get('scope')=='eligibility' and self.memory.get('coverage_status')!='sufficient')):
-                status='partial'
-                conclusion='La investigación queda parcial: los hallazgos citados están documentados, pero persisten cuestiones abiertas.'
-        reason=reason or conclusion
-        self.manifest.update(status=status,updated_at=_now(),iterations=self.iterations,termination_reason=reason)
-        result={'evaluation_id':self.evaluation_id,'call':self.manifest['call'],'objective':self.manifest['objective'],
-            'scope':self.manifest.get('scope','focused'),'model':self.manifest['model'],'status':status,'conclusion':conclusion,'findings':findings,
-            'coverage_status':self.memory.get('coverage_status','unknown'),
-            'pending_questions':self.memory.get('pending_questions',[]),
-            'contradictions':self.memory.get('contradictions',[]),
-            'coverage_limitations':self.memory.get('coverage_limitations',[]),'termination_reason':reason,
-            'evidence_ids':list(evidence),
-            'metrics':{'iterations':self.iterations,'searches':sum(x.get('action')=='search_evidence' and x.get('status')=='completed' for x in self.store.actions(self.evaluation_id)),
-                'repeated_searches':sum(x.get('action')=='search_evidence' and x.get('status')=='repeated' for x in self.store.actions(self.evaluation_id)),
-                'input_tokens':self.total_tokens_in,'output_tokens':self.total_tokens_out,
-                'latency_ms':round(self.total_latency_ms,2)},'updated_at':_now()}
-        self.store.save_result(self.evaluation_id,result)
-        self.store.save_manifest(self.evaluation_id,self.manifest)
+                status = "partial"
+                conclusion = "No se pudo formular una conclusión documental sustentada; los hallazgos disponibles se conservan para revisión."
+            elif status == "completed" and (
+                self.memory.get("pending_questions")
+                or self.memory.get("contradictions")
+                or (
+                    self.manifest.get("scope") == "eligibility"
+                    and self.memory.get("coverage_status") != "sufficient"
+                )
+            ):
+                status = "partial"
+                conclusion = "La investigación queda parcial: los hallazgos citados están documentados, pero persisten cuestiones abiertas."
+        reason = reason or conclusion
+        self.manifest.update(
+            status=status,
+            updated_at=_now(),
+            iterations=self.iterations,
+            termination_reason=reason,
+        )
+        result = {
+            "evaluation_id": self.evaluation_id,
+            "call": self.manifest["call"],
+            "objective": self.manifest["objective"],
+            "scope": self.manifest.get("scope", "focused"),
+            "model": self.manifest["model"],
+            "status": status,
+            "conclusion": conclusion,
+            "findings": findings,
+            "coverage_status": self.memory.get("coverage_status", "unknown"),
+            "pending_questions": self.memory.get("pending_questions", []),
+            "contradictions": self.memory.get("contradictions", []),
+            "coverage_limitations": self.memory.get("coverage_limitations", []),
+            "termination_reason": reason,
+            "evidence_ids": list(evidence),
+            "metrics": {
+                "iterations": self.iterations,
+                "searches": sum(
+                    x.get("action") == "search_evidence"
+                    and x.get("status") == "completed"
+                    for x in self.store.actions(self.evaluation_id)
+                ),
+                "repeated_searches": sum(
+                    x.get("action") == "search_evidence"
+                    and x.get("status") == "repeated"
+                    for x in self.store.actions(self.evaluation_id)
+                ),
+                "input_tokens": self.total_tokens_in,
+                "output_tokens": self.total_tokens_out,
+                "latency_ms": round(self.total_latency_ms, 2),
+            },
+            "updated_at": _now(),
+        }
+        self.store.save_result(self.evaluation_id, result)
+        self.store.save_manifest(self.evaluation_id, self.manifest)
         return result
 
 
-def _now():return datetime.now(timezone.utc).isoformat()
-def _unique(values):return list(dict.fromkeys(x for x in values if isinstance(x,str) and x.strip()))
+def _now():
+    return datetime.now(timezone.utc).isoformat()
 
 
-def _short(value,limit):
-    text=str(value or '')
-    return text if len(text)<=limit else text[:limit].rsplit(' ',1)[0]+' [recortado]'
+def _unique(values):
+    return list(dict.fromkeys(x for x in values if isinstance(x, str) and x.strip()))
+
+
+def _short(value, limit):
+    text = str(value or "")
+    return (
+        text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + " [recortado]"
+    )
 
 
 def _compact_recent_result(value):
     """Proyecta resultados de herramientas a datos útiles para el siguiente paso LLM."""
-    if not isinstance(value,dict):return value
-    result={key:value[key] for key in ('query','evidence_ids','new_evidence_ids','overlap_ratio','repeated',
-        'candidate_count','empty_reason','limitations','instruction',
-        'evidence_id','finding_count','error','message','tool_error','instruction') if key in value}
-    for collection in ('evidence','expanded_evidence'):
-        rows=value.get(collection)
-        if not isinstance(rows,list):continue
-        compact=[]
+    if not isinstance(value, dict):
+        return value
+    result = {
+        key: value[key]
+        for key in (
+            "query",
+            "evidence_ids",
+            "new_evidence_ids",
+            "overlap_ratio",
+            "repeated",
+            "candidate_count",
+            "empty_reason",
+            "limitations",
+            "instruction",
+            "evidence_id",
+            "finding_count",
+            "error",
+            "message",
+            "tool_error",
+            "instruction",
+        )
+        if key in value
+    }
+    for collection in ("evidence", "expanded_evidence"):
+        rows = value.get(collection)
+        if not isinstance(rows, list):
+            continue
+        compact = []
         for item in rows[:6]:
-            if not isinstance(item,dict):continue
-            row={key:item[key] for key in ('evidence_id','page_start','page_end') if item.get(key) is not None}
-            row['text']=_short(item.get('text') or item.get('context_text') or '',900)
-            locator=item.get('locator')
-            if isinstance(locator,dict):row['locator']={key:locator[key] for key in ('page_start','page_end','section','label') if locator.get(key) is not None}
-            docs=item.get('document_references') or []
-            row['document_references']=[{key:doc[key] for key in ('source','source_id','reference','file_name','document_label') if doc.get(key)}
-                for doc in docs[:2] if isinstance(doc,dict)] if isinstance(docs,list) else []
+            if not isinstance(item, dict):
+                continue
+            row = {
+                key: item[key]
+                for key in ("evidence_id", "page_start", "page_end")
+                if item.get(key) is not None
+            }
+            row["text"] = _short(
+                item.get("text") or item.get("context_text") or "", 900
+            )
+            locator = item.get("locator")
+            if isinstance(locator, dict):
+                row["locator"] = {
+                    key: locator[key]
+                    for key in ("page_start", "page_end", "section", "label")
+                    if locator.get(key) is not None
+                }
+            docs = item.get("document_references") or []
+            row["document_references"] = (
+                [
+                    {
+                        key: doc[key]
+                        for key in (
+                            "source",
+                            "source_id",
+                            "reference",
+                            "file_name",
+                            "document_label",
+                        )
+                        if doc.get(key)
+                    }
+                    for doc in docs[:2]
+                    if isinstance(doc, dict)
+                ]
+                if isinstance(docs, list)
+                else []
+            )
             compact.append(row)
-        result[collection]=compact
-        if len(rows)>len(compact):result['omitted_'+collection]=len(rows)-len(compact)
-    if 'evidence_ids' in result:result['evidence_ids']=result['evidence_ids'][:30]
+        result[collection] = compact
+        if len(rows) > len(compact):
+            result["omitted_" + collection] = len(rows) - len(compact)
+    if "evidence_ids" in result:
+        result["evidence_ids"] = result["evidence_ids"][:30]
     return result
 
 
 def _shrink_recent_result(value):
-    if not isinstance(value,dict):return False
-    for key in ('text','query','empty_reason','limitations','error','message','instruction'):
-        text=value.get(key)
-        if isinstance(text,str) and len(text)>120:
-            value[key]=_short(text,max(80,len(text)//2));return True
-    for collection in ('evidence','expanded_evidence'):
-        rows=value.get(collection)
-        if isinstance(rows,list) and rows:
-            rows.pop();value['omitted_'+collection]=value.get('omitted_'+collection,0)+1;return True
+    if not isinstance(value, dict):
+        return False
+    for key in (
+        "text",
+        "query",
+        "empty_reason",
+        "limitations",
+        "error",
+        "message",
+        "instruction",
+    ):
+        text = value.get(key)
+        if isinstance(text, str) and len(text) > 120:
+            value[key] = _short(text, max(80, len(text) // 2))
+            return True
+    for collection in ("evidence", "expanded_evidence"):
+        rows = value.get(collection)
+        if isinstance(rows, list) and rows:
+            rows.pop()
+            value["omitted_" + collection] = value.get("omitted_" + collection, 0) + 1
+            return True
     for item in value.values():
-        if isinstance(item,dict) and _shrink_recent_result(item):return True
-        if isinstance(item,list):
+        if isinstance(item, dict) and _shrink_recent_result(item):
+            return True
+        if isinstance(item, list):
             for child in item:
-                if isinstance(child,dict) and _shrink_recent_result(child):return True
+                if isinstance(child, dict) and _shrink_recent_result(child):
+                    return True
     return False
 
 
-def _preflight_reason(check,components):
-    used=check['effective_input_tokens_estimated']+check['safety_margin_tokens']+check['generation_reserved_tokens']
-    largest=', '.join(f'{key}={value}' for key,value in sorted(components.items(),key=lambda item:item[1],reverse=True)[:4])
-    return (f"Preflight rechazado: entrada {check['effective_input_tokens_estimated']} + margen "
+def _preflight_reason(check, components):
+    used = (
+        check["effective_input_tokens_estimated"]
+        + check["safety_margin_tokens"]
+        + check["generation_reserved_tokens"]
+    )
+    largest = ", ".join(
+        f"{key}={value}"
+        for key, value in sorted(
+            components.items(), key=lambda item: item[1], reverse=True
+        )[:4]
+    )
+    return (
+        f"Preflight rechazado: entrada {check['effective_input_tokens_estimated']} + margen "
         f"{check['safety_margin_tokens']} + generación reservada {check['generation_reserved_tokens']} "
-        f"= {used} tokens, ventana {check['context_requested']}. Componentes mayores: {largest}.")
+        f"= {used} tokens, ventana {check['context_requested']}. Componentes mayores: {largest}."
+    )

@@ -70,3 +70,19 @@ Una búsqueda con candidatos vigentes que pertenecen todos a otra convocatoria i
 - La comparación de aplicabilidad entre códigos completos de distintos años que comparten familia y número sigue siendo una limitación. Resolverla cambiaría la recuperación experimental y requiere casos de corpus que fijen cuál es el ámbito inequívoco.
 - Los tests cubren reintentos conversacionales e interrupción de sincronización. Falta una caracterización específica del corte entre la persistencia de una inferencia de investigación y la escritura de su acción en SQLite.
 - Las pruebas live y las inferencias reales quedaron fuera de la validación. Los resultados acreditan contratos, trazabilidad y comportamiento simulado. La calidad documental con los modelos reales sigue sujeta a evaluación experimental.
+
+## 9. Revisión final de legibilidad y contratos
+
+- Ruff 0.13.3 uniformó el formato de `src/` y `alembic/`. Se revisaron imports, símbolos sin definir y variables sin uso. La comparación del AST de las migraciones confirmó que sus operaciones conservan la misma estructura.
+- ChatController delega la validación y el cierre de una respuesta en un método con un contrato explícito. Sus contadores de intentos viven en una dataclass. InvestigationController separa las transiciones de fase del registro y la ejecución de cada acción. Los límites conservan sus valores y los esquemas de salida se mantienen.
+- Las etapas de CorpusPipeline y la búsqueda documental exponen parámetros explícitos. Los filtros de convocatoria se comparten mediante TypedDict. Las herramientas de conversación e investigación declaran los argumentos principales de consulta y evidencia.
+- DocumentPreparation depende de la configuración, las sesiones, el almacén y el procesador. La preparación y la recuperación comparten el cálculo de la huella de procesamiento, con los mismos datos y la misma serialización.
+- Se eliminaron parámetros, contadores y un acceso al bloqueo que carecían de consumidores. Los campos que alimentan las trazas se conservan.
+
+### Corrección documental comprobada
+
+Las pruebas reprodujeron que un tema de 2026 con la misma familia y número que el de 2027 se marcaba como aplicable. La corrección considera el año cuando aparece en ambos identificadores Horizon. Las menciones abreviadas siguen siendo válidas cuando el año no figura en el encabezado. La prueba cubre encabezados, contexto de tabla y el caso abreviado. La versión de la política cambia para que las investigaciones previas puedan seguir consultándose y las nuevas se evalúen con el criterio corregido. El cambio no toca embeddings, fragmentos ni índices.
+
+### Verificación
+
+`ruff format --check src alembic` y `ruff check src --select F401,F841,F821,I` pasaron. Se verificaron también los AST de los prompts declarados como constantes. La suite final se ejecutó con `.venv/bin/pytest -q`. Resultado final de pytest: 146 aprobadas y 7 omitidas en 55,47 s.

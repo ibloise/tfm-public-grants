@@ -1,18 +1,45 @@
 """Preparación y fragmentación de representaciones documentales."""
+
 from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import tempfile
+import time
+import uuid
 from datetime import datetime, timezone
 from hashlib import sha256
-import json, re, uuid
-import time
-import shutil, tempfile
-import os
 from pathlib import Path
+
 from sqlalchemy import select
-from ..persistence.models import Chunk, ChunkOccurrence, DocumentObject, DocumentReference, DocumentRepresentation, Grant, GrantCapture, IndexedDocument, ProcessingTask
+from sqlalchemy.orm import sessionmaker
+
 from ..catalog.normalization import _mapping
 from ..corpus.progress import emit_progress
-from ..persistence.identity import _id, _json
-from ..documents.chunking import DocumentBlock, StructuralChunker, ChunkingConfig as StructuralConfig
+from ..documents.chunking import (
+    ChunkingConfig as StructuralConfig,
+)
+from ..documents.chunking import (
+    DocumentBlock,
+    StructuralChunker,
+)
+from ..persistence.config import ApplicationConfig
+from ..persistence.identity import _id, _json, processing_fingerprint
+from ..persistence.models import (
+    Chunk,
+    ChunkOccurrence,
+    DocumentObject,
+    DocumentReference,
+    DocumentRepresentation,
+    Grant,
+    GrantCapture,
+    IndexedDocument,
+    ProcessingTask,
+)
+from .storage import DocumentStorage
+
 
 class _RecoverableDocumentError(Exception):
     """Error de lectura o conversión aislado a un único objeto."""
@@ -21,16 +48,22 @@ class _RecoverableDocumentError(Exception):
 class DocumentPreparation:
     """Preparación y fragmentación de representaciones documentales."""
 
-    def __init__(self, retrieval, storage, processor):
-        self.retrieval = retrieval
+    def __init__(
+        self,
+        config: ApplicationConfig,
+        sessions: sessionmaker,
+        storage: DocumentStorage,
+        processor,
+    ):
         self.storage = storage
         self.processor = processor
-        self.sessions = retrieval.sessions
-        self.config = retrieval.config
+        self.sessions = sessions
+        self.config = config
 
     def reclassify_objects(self, *, source=None, identifier=None, progress=None):
         """Revisa formatos y referencias ya persistidos sin acceder a la red."""
         from urllib.parse import urlsplit
+
         from ..acquisition.documents import DOCUMENT_HOSTS
         from ..documents.formats import identify_format
 
@@ -283,7 +316,7 @@ class DocumentPreparation:
                 "processor": self.config.processing.processor,
                 "version": self.config.processing.version,
             }
-            config_hash = self.retrieval._active_processing_hash()
+            config_hash = processing_fingerprint(self.config.processing)
             source = self.storage.resolve_path(obj.original_path)
             try:
                 if not self.storage.verify_path(
@@ -637,7 +670,7 @@ class DocumentPreparation:
                 if ref.capture_id == latest.get(ref.grant_id)
                 and ref.object_id not in excluded_object_ids
             }
-            active_config = self.retrieval._active_processing_hash()
+            active_config = processing_fingerprint(self.config.processing)
             representations = [
                 (rep, obj)
                 for rep, obj in representations

@@ -1,13 +1,25 @@
 """Adquisición de capturas y conservación de documentos originales."""
+
 from __future__ import annotations
-from datetime import datetime, timezone
+
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
+
 from sqlalchemy import select
-from ..persistence.models import AcquisitionError, AcquisitionRun, DocumentObject, DocumentReference, Grant, GrantCapture, Source
+
 from ..catalog.normalization import _mapping, _records, normalize_bdns, normalize_sedia
 from ..corpus.progress import emit_progress
 from ..persistence.identity import _hash
+from ..persistence.models import (
+    AcquisitionError,
+    AcquisitionRun,
+    DocumentObject,
+    DocumentReference,
+    Grant,
+    GrantCapture,
+    Source,
+)
 
 SOURCES = {"bdns": "BDNS / SNPSAP", "sedia": "EU Funding & Tenders (SEDIA)"}
 
@@ -439,6 +451,7 @@ class CorpusAcquisition:
         self, source, official_id, raw, refs, grant_id, capture_id, progress=None
     ):
         from urllib.parse import urlsplit
+
         from ..acquisition.documents import DOCUMENT_HOSTS
 
         candidates = list(refs)

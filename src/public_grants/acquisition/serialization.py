@@ -1,4 +1,5 @@
 """Serialización JSON sin transformar los campos originales."""
+
 import json
 
 

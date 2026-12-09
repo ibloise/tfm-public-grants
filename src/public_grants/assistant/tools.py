@@ -1,15 +1,25 @@
 """Herramientas del dominio y sus operaciones sobre el estado de ejecución."""
+
 from __future__ import annotations
+
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import re
+
 from sqlalchemy import select
-from ..persistence.models import Investigation
-from ..investigation.service import investigate
-from ..eligibility.service import EligibilityService
+
 from ..catalog.temporal import temporal_status
-from .artifacts import _artifact_evaluation_ids, _artifact_evidence_ids, _bounded_value, _compact
+from ..eligibility.service import EligibilityService
+from ..investigation.service import investigate
+from ..persistence.models import Investigation
+from .artifacts import (
+    _artifact_evaluation_ids,
+    _artifact_evidence_ids,
+    _bounded_value,
+    _compact,
+)
 from .store import _jsonable
+
 
 @dataclass(frozen=True)
 class TurnContext:
@@ -19,408 +29,1015 @@ class TurnContext:
 
 class ConversationTools:
     """Implementa las herramientas conversacionales sobre servicios comunes."""
-    def __init__(self,*,knowledge,store,conversation_id,orchestrator_provider,investigator_provider,
-                 verifier_provider,compliance_provider,on_event=None):
-        self.knowledge=knowledge;self.investigator_provider=investigator_provider
-        self.verifier_provider=verifier_provider;self.compliance_provider=compliance_provider
+
+    def __init__(
+        self,
+        *,
+        knowledge,
+        store,
+        conversation_id,
+        investigator_provider,
+        verifier_provider,
+        compliance_provider,
+        on_event=None,
+    ):
+        self.knowledge = knowledge
+        self.investigator_provider = investigator_provider
+        self.verifier_provider = verifier_provider
+        self.compliance_provider = compliance_provider
         self.store = store
         self.conversation_id = conversation_id
-        self.deep_evaluations = 0
-        self.investigations = 0
-        self.max_investigations_per_turn = 3
         self.turn = TurnContext()
-        self.on_event=on_event;self.corpus='unified-corpus'
-        self.evaluator_model=knowledge.config.models.investigation
-        self.verifier_model=knowledge.config.models.verification
-        self.assessment_model=knowledge.config.models.compliance
-        self.search_profiles={'catalog-search-v1'};self.default_search_profile='catalog-search-v1'
-        self.requested_search_profile='catalog-search-v1';self.lock_search_profile=True
-    def _search(self,query,filters,limit,profile):
-        mapped={}
-        if filters.get('source'):mapped['source']=filters['source']
-        if filters.get('identifier') is not None:mapped['identifier']=filters['identifier']
-        for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical','reference_date'):
-            if key in filters:mapped[key]=filters[key]
-        for source_key,target in (('application_period_start','overlaps_from'),('application_period_end','overlaps_to')):
-            if source_key in filters:mapped[target]=filters[source_key]
-        temporal=filters.get('temporal')
-        explicit=any(key in filters for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to',
-            'overlaps_from','overlaps_to','application_period_start','application_period_end','include_historical'))
-        if temporal=='any':mapped['include_historical']=True
-        elif temporal in {'active','open'} and not explicit:mapped['temporal_states']={'open','upcoming','unknown'}
-        elif temporal in {'closed','upcoming','unknown'}:mapped['temporal_states']={temporal}
-        elif not explicit:mapped['temporal_states']={'open','upcoming','unknown'}
-        found=self.knowledge.search_grants(query,limit=limit,**mapped);out=[]
-        for row in found:
-            g=row['grant'];tags=row.get('characterization') or {}
-            out.append({'source':g.source_id,'identifier':g.official_id,'title':g.title,'description':g.description,
-                'programme':g.program,'status':g.official_status,'opening_date':g.opening_at,'closing_date':g.closing_at,
-                'budget':g.budget_amount,'url':g.official_url,'score':row['score'],'position':row['position'],
-                'representation_id':row.get('representation_id'),
-                'temporal_state':row['temporal_state'],'characterization':tags,'summary':tags.get('summary'),
-                'topics':tags.get('topics',[]),'sectors':tags.get('sectors',[]),'activities':tags.get('activities',[]),
-                'target_entities':tags.get('target_entities',[]),'geographic_scope':tags.get('geographic_scope',[]),
-                'participation_mode':tags.get('participation_mode'),'funding_type':tags.get('funding_type')})
-        return out
-    def search_calls(self,query,filters=None,top_k=10,index_profile=None):
-        filters=dict(filters or {});filters.setdefault('reference_date',datetime.now(timezone.utc).date().isoformat())
-        identifier=filters.get('identifier') or _official_identifier(query)
-        if identifier is not None:filters['identifier']=str(identifier)
-        explicit=any(key in filters for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to',
-            'overlaps_from','overlaps_to','application_period_start','application_period_end','include_historical'))
-        if not identifier and not explicit and 'temporal' not in filters:filters['temporal']='active'
-        rows=self._catalog_search_exact(identifier,filters,top_k) if identifier else self._search(query,filters,top_k,'catalog-search-v1')
-        artifact={'kind':'search','query':query,'requested_filters':dict(filters),'effective_filters':self._effective_filters(filters),
-            'index_profile':'catalog-search-v1','candidates':rows,'recommended_call_ids':[]}
-        ref=self.store.save_result(self.conversation_id,'search',artifact,f'{len(rows)} convocatorias recuperadas.',turn_id=self.turn.turn_id)
-        compact=[]
-        for idx,row in enumerate(rows,1):
-            call_ref=self.store.call_reference(self.conversation_id,row['source'],row['identifier']);self.store.link_call_reference_result(self.conversation_id,call_ref,ref['result_id'])
-            compact.append({'source':row['source'],'call_id':row['identifier'],'title':row['title'],'summary':(row.get('summary') or row['description'] or '')[:500],
-                'full_result_available':True,'closing_date':_jsonable(row['closing_date']),'status':row['status'],'url':row['url'],
-                'position':idx,'score':row['score'],'temporal_state':row['temporal_state'],'call_ref':call_ref})
-        data=self.store.load(self.conversation_id)
-        for row in compact:
-            if not any(x.get('call_ref')==row['call_ref'] for x in data['recovered_calls']):data['recovered_calls'].append(row)
-        self.store.save(self.conversation_id,data)
-        return {'kind':'search','result_id':ref['result_id'],'candidate_count':len(compact),'candidates':compact,'recommendations':[],'recommendation_count':0}
+        self.on_event = on_event
+        self.corpus = "unified-corpus"
+        self.verifier_model = knowledge.config.models.verification
+        self.assessment_model = knowledge.config.models.compliance
+        self.evaluator_model = knowledge.config.models.investigation
+        self.search_profiles = {"catalog-search-v1"}
+        self.default_search_profile = "catalog-search-v1"
+        self.requested_search_profile = "catalog-search-v1"
+        self.lock_search_profile = True
 
-    def _catalog_search_exact(self,identifier,filters,limit):
+    def _search(self, query, filters, limit, profile):
+        mapped = {}
+        if filters.get("source"):
+            mapped["source"] = filters["source"]
+        if filters.get("identifier") is not None:
+            mapped["identifier"] = filters["identifier"]
+        for key in (
+            "temporal_states",
+            "opening_from",
+            "opening_to",
+            "closing_from",
+            "closing_to",
+            "overlaps_from",
+            "overlaps_to",
+            "include_historical",
+            "reference_date",
+        ):
+            if key in filters:
+                mapped[key] = filters[key]
+        for source_key, target in (
+            ("application_period_start", "overlaps_from"),
+            ("application_period_end", "overlaps_to"),
+        ):
+            if source_key in filters:
+                mapped[target] = filters[source_key]
+        temporal = filters.get("temporal")
+        explicit = any(
+            key in filters
+            for key in (
+                "temporal_states",
+                "opening_from",
+                "opening_to",
+                "closing_from",
+                "closing_to",
+                "overlaps_from",
+                "overlaps_to",
+                "application_period_start",
+                "application_period_end",
+                "include_historical",
+            )
+        )
+        if temporal == "any":
+            mapped["include_historical"] = True
+        elif temporal in {"active", "open"} and not explicit:
+            mapped["temporal_states"] = {"open", "upcoming", "unknown"}
+        elif temporal in {"closed", "upcoming", "unknown"}:
+            mapped["temporal_states"] = {temporal}
+        elif not explicit:
+            mapped["temporal_states"] = {"open", "upcoming", "unknown"}
+        found = self.knowledge.search_grants(query, limit=limit, **mapped)
+        out = []
+        for row in found:
+            g = row["grant"]
+            tags = row.get("characterization") or {}
+            out.append(
+                {
+                    "source": g.source_id,
+                    "identifier": g.official_id,
+                    "title": g.title,
+                    "description": g.description,
+                    "programme": g.program,
+                    "status": g.official_status,
+                    "opening_date": g.opening_at,
+                    "closing_date": g.closing_at,
+                    "budget": g.budget_amount,
+                    "url": g.official_url,
+                    "score": row["score"],
+                    "position": row["position"],
+                    "representation_id": row.get("representation_id"),
+                    "temporal_state": row["temporal_state"],
+                    "characterization": tags,
+                    "summary": tags.get("summary"),
+                    "topics": tags.get("topics", []),
+                    "sectors": tags.get("sectors", []),
+                    "activities": tags.get("activities", []),
+                    "target_entities": tags.get("target_entities", []),
+                    "geographic_scope": tags.get("geographic_scope", []),
+                    "participation_mode": tags.get("participation_mode"),
+                    "funding_type": tags.get("funding_type"),
+                }
+            )
+        return out
+
+    def search_calls(self, query, filters=None, top_k=10, index_profile=None):
+        filters = dict(filters or {})
+        filters.setdefault(
+            "reference_date", datetime.now(timezone.utc).date().isoformat()
+        )
+        identifier = filters.get("identifier") or _official_identifier(query)
+        if identifier is not None:
+            filters["identifier"] = str(identifier)
+        explicit = any(
+            key in filters
+            for key in (
+                "temporal_states",
+                "opening_from",
+                "opening_to",
+                "closing_from",
+                "closing_to",
+                "overlaps_from",
+                "overlaps_to",
+                "application_period_start",
+                "application_period_end",
+                "include_historical",
+            )
+        )
+        if not identifier and not explicit and "temporal" not in filters:
+            filters["temporal"] = "active"
+        rows = (
+            self._catalog_search_exact(identifier, filters, top_k)
+            if identifier
+            else self._search(query, filters, top_k, "catalog-search-v1")
+        )
+        artifact = {
+            "kind": "search",
+            "query": query,
+            "requested_filters": dict(filters),
+            "effective_filters": self._effective_filters(filters),
+            "index_profile": "catalog-search-v1",
+            "candidates": rows,
+            "recommended_call_ids": [],
+        }
+        ref = self.store.save_result(
+            self.conversation_id,
+            "search",
+            artifact,
+            f"{len(rows)} convocatorias recuperadas.",
+            turn_id=self.turn.turn_id,
+        )
+        compact = []
+        for idx, row in enumerate(rows, 1):
+            call_ref = self.store.call_reference(
+                self.conversation_id, row["source"], row["identifier"]
+            )
+            self.store.link_call_reference_result(
+                self.conversation_id, call_ref, ref["result_id"]
+            )
+            compact.append(
+                {
+                    "source": row["source"],
+                    "call_id": row["identifier"],
+                    "title": row["title"],
+                    "summary": (row.get("summary") or row["description"] or "")[:500],
+                    "full_result_available": True,
+                    "closing_date": _jsonable(row["closing_date"]),
+                    "status": row["status"],
+                    "url": row["url"],
+                    "position": idx,
+                    "score": row["score"],
+                    "temporal_state": row["temporal_state"],
+                    "call_ref": call_ref,
+                }
+            )
+        data = self.store.load(self.conversation_id)
+        for row in compact:
+            if not any(
+                x.get("call_ref") == row["call_ref"] for x in data["recovered_calls"]
+            ):
+                data["recovered_calls"].append(row)
+        self.store.save(self.conversation_id, data)
+        return {
+            "kind": "search",
+            "result_id": ref["result_id"],
+            "candidate_count": len(compact),
+            "candidates": compact,
+            "recommendations": [],
+            "recommendation_count": 0,
+        }
+
+    def _catalog_search_exact(self, identifier, filters, limit):
         """Resuelve IDs oficiales en el catálogo, sin ranking híbrido ni sustitutos similares."""
-        temporal_states=filters.get('temporal_states')
-        temporal=filters.get('temporal')
-        if not temporal_states and temporal in {'open','upcoming','closed','unknown'}:
-            temporal_states=[temporal]
-        elif not temporal_states and temporal in {'active','open'}:
-            temporal_states=['open','upcoming','unknown']
-        options={key:filters[key] for key in ('opening_from','opening_to','closing_from','closing_to',
-            'overlaps_from','overlaps_to','reference_date') if filters.get(key) is not None}
-        if filters.get('application_period_start') is not None:
-            options['overlaps_from']=filters['application_period_start']
-        if filters.get('application_period_end') is not None:
-            options['overlaps_to']=filters['application_period_end']
-        if temporal_states:options['temporal_states']=temporal_states
-        options['include_historical']=bool(filters.get('include_historical',temporal not in {'active','open','closed','upcoming','unknown'}))
-        grants=self.knowledge.catalog_grants(source=filters.get('source'),identifier=identifier,**options)
-        rows=[]
-        for position,grant in enumerate(grants[:limit],1):
+        temporal_states = filters.get("temporal_states")
+        temporal = filters.get("temporal")
+        if not temporal_states and temporal in {
+            "open",
+            "upcoming",
+            "closed",
+            "unknown",
+        }:
+            temporal_states = [temporal]
+        elif not temporal_states and temporal in {"active", "open"}:
+            temporal_states = ["open", "upcoming", "unknown"]
+        options = {
+            key: filters[key]
+            for key in (
+                "opening_from",
+                "opening_to",
+                "closing_from",
+                "closing_to",
+                "overlaps_from",
+                "overlaps_to",
+                "reference_date",
+            )
+            if filters.get(key) is not None
+        }
+        if filters.get("application_period_start") is not None:
+            options["overlaps_from"] = filters["application_period_start"]
+        if filters.get("application_period_end") is not None:
+            options["overlaps_to"] = filters["application_period_end"]
+        if temporal_states:
+            options["temporal_states"] = temporal_states
+        options["include_historical"] = bool(
+            filters.get(
+                "include_historical",
+                temporal not in {"active", "open", "closed", "upcoming", "unknown"},
+            )
+        )
+        grants = self.knowledge.catalog_grants(
+            source=filters.get("source"), identifier=identifier, **options
+        )
+        rows = []
+        for position, grant in enumerate(grants[:limit], 1):
             with self.knowledge.sessions() as session:
-                characterization=self.knowledge.retrieval.current_characterization(session,grant)
-            tags=(characterization.result if characterization else {}) or {}
-            rows.append({'source':grant.source_id,'identifier':grant.official_id,'title':grant.title,
-                'description':grant.description,'programme':grant.program,'status':grant.official_status,
-                'opening_date':grant.opening_at,'closing_date':grant.closing_at,'budget':grant.budget_amount,
-                'url':grant.official_url,'score':1.0,'position':position,'representation_id':None,
-                'temporal_state':temporal_status(grant),'summary':tags.get('summary'),'topics':tags.get('topics',[]),
-                'sectors':tags.get('sectors',[]),'activities':tags.get('activities',[]),
-                'target_entities':tags.get('target_entities',[]),'geographic_scope':tags.get('geographic_scope',[]),
-                'participation_mode':tags.get('participation_mode'),'funding_type':tags.get('funding_type')})
+                characterization = self.knowledge.retrieval.current_characterization(
+                    session, grant
+                )
+            tags = (characterization.result if characterization else {}) or {}
+            rows.append(
+                {
+                    "source": grant.source_id,
+                    "identifier": grant.official_id,
+                    "title": grant.title,
+                    "description": grant.description,
+                    "programme": grant.program,
+                    "status": grant.official_status,
+                    "opening_date": grant.opening_at,
+                    "closing_date": grant.closing_at,
+                    "budget": grant.budget_amount,
+                    "url": grant.official_url,
+                    "score": 1.0,
+                    "position": position,
+                    "representation_id": None,
+                    "temporal_state": temporal_status(grant),
+                    "summary": tags.get("summary"),
+                    "topics": tags.get("topics", []),
+                    "sectors": tags.get("sectors", []),
+                    "activities": tags.get("activities", []),
+                    "target_entities": tags.get("target_entities", []),
+                    "geographic_scope": tags.get("geographic_scope", []),
+                    "participation_mode": tags.get("participation_mode"),
+                    "funding_type": tags.get("funding_type"),
+                }
+            )
         return rows
+
     @staticmethod
     def _effective_filters(filters):
-        mapped={k:v for k,v in filters.items() if k!='temporal'}
-        if 'application_period_start' in mapped:mapped['overlaps_from']=mapped.pop('application_period_start')
-        if 'application_period_end' in mapped:mapped['overlaps_to']=mapped.pop('application_period_end')
-        if filters.get('temporal')=='any':mapped['include_historical']=True
-        elif filters.get('temporal') in {'active','open'}:mapped['temporal_states']=['open','upcoming','unknown']
-        elif filters.get('temporal') in {'closed','upcoming','unknown'}:mapped['temporal_states']=[filters['temporal']]
-        elif filters.get('identifier') is not None and not any(k in mapped for k in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical')):
-            mapped['include_historical']=True
-        elif not any(k in mapped for k in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical')):
-            mapped['temporal_states']=['open','upcoming','unknown']
+        mapped = {k: v for k, v in filters.items() if k != "temporal"}
+        if "application_period_start" in mapped:
+            mapped["overlaps_from"] = mapped.pop("application_period_start")
+        if "application_period_end" in mapped:
+            mapped["overlaps_to"] = mapped.pop("application_period_end")
+        if filters.get("temporal") == "any":
+            mapped["include_historical"] = True
+        elif filters.get("temporal") in {"active", "open"}:
+            mapped["temporal_states"] = ["open", "upcoming", "unknown"]
+        elif filters.get("temporal") in {"closed", "upcoming", "unknown"}:
+            mapped["temporal_states"] = [filters["temporal"]]
+        elif filters.get("identifier") is not None and not any(
+            k in mapped
+            for k in (
+                "temporal_states",
+                "opening_from",
+                "opening_to",
+                "closing_from",
+                "closing_to",
+                "overlaps_from",
+                "overlaps_to",
+                "include_historical",
+            )
+        ):
+            mapped["include_historical"] = True
+        elif not any(
+            k in mapped
+            for k in (
+                "temporal_states",
+                "opening_from",
+                "opening_to",
+                "closing_from",
+                "closing_to",
+                "overlaps_from",
+                "overlaps_to",
+                "include_historical",
+            )
+        ):
+            mapped["temporal_states"] = ["open", "upcoming", "unknown"]
         return mapped
-    def get_call(self,source,call_id):
-        grant=_jsonable(self.knowledge.get_grant(source,call_id));grant.update(source=source,identifier=str(call_id))
-        artifact={'kind':'call','official':grant,
-            'characterization':(grant.get('characterization') or {}).get('result'),
-            'preparation':self.knowledge.preparation(grant['id']),'documents':self.knowledge.references(grant['id'])}
-        ref=self.store.save_result(self.conversation_id,'call',artifact,f"Ficha oficial de {grant.get('title')}.",turn_id=self.turn.turn_id)
-        call_ref=self.store.call_reference(self.conversation_id,source,str(call_id));self.store.link_call_reference_result(self.conversation_id,call_ref,ref['result_id'])
-        return {'kind':'call','result_id':ref['result_id'],'call_ref':call_ref,'official':grant,'preparation':artifact['preparation']}
-    def investigate_call(self,source,call_id,objective):
-        limits=self.knowledge.config.inference.per_role.get('investigation',{})
-        result=investigate(knowledge=self.knowledge,source=source,identifier=call_id,objective=objective,
-            provider=self.investigator_provider,model=self.evaluator_model,scope='focused',on_event=lambda x:self._emit(x['event'],x['status'],x.get('details')),
-            context_window=limits.get('context_tokens',self.knowledge.config.inference.context_tokens),
-            max_tokens=limits.get('max_output_tokens',self.knowledge.config.inference.max_output_tokens),
-            conversation_id=self.conversation_id,turn_id=self.turn.turn_id)
-        ref=self.store.save_result(self.conversation_id,'investigation',result,f"Investigación {result['status']}.",turn_id=self.turn.turn_id)
-        call_ref=self.store.call_reference(self.conversation_id,source,str(call_id))
-        self.store.link_call_reference_result(self.conversation_id,call_ref,ref['result_id'])
-        evidence_refs={evidence_id:self.store.evidence_reference(self.conversation_id,result['evaluation_id'],
-            evidence_id,ref['result_id'],call_ref=call_ref) for evidence_id in result.get('evidence_ids',[])}
-        findings=[]
-        for item in result.get('findings',[])[:12]:
-            local_ids=item.get('evidence_ids',[])
-            references=[]
-            for source_ref in item.get('references',[]):
-                evidence_id=source_ref.get('evidence_id')
-                conversation_ref=evidence_refs.get(evidence_id)
-                if not conversation_ref:continue
-                locator=source_ref.get('locator') or {}
-                references.append({'evidence_ref':conversation_ref,
-                    **{key:source_ref[key] for key in ('page_start','page_end') if source_ref.get(key) is not None},
-                    'locator':{key:locator[key] for key in ('label','section') if locator.get(key) is not None}})
-            findings.append({'id':item.get('id'),'statement':str(item.get('statement') or '')[:1000],
-                'kind':item.get('kind'),'obligation':item.get('obligation'),
-                'conditions':(item.get('conditions') or [])[:8],'exceptions':(item.get('exceptions') or [])[:8],
-                'evidence_ids':list(dict.fromkeys(evidence_refs[eid] for eid in local_ids if eid in evidence_refs)),
-                'references':references})
-        return {'kind':'investigation','result_id':ref['result_id'],'evaluation_id':result['evaluation_id'],
-            'status':result['status'],'conclusion':result['conclusion'],'findings':findings,
-            'evidence_ids':list(evidence_refs.values()),'evidence_references':list(evidence_refs.values()),
-            'additional_findings_available':max(0,len(result.get('findings',[]))-len(findings)),
-            'coverage_limitations':result['coverage_limitations'],'reused':bool(result.get('reused')),
-            'instruction':'Resultado terminal. No reinicies un objetivo equivalente; usa estos hallazgos sustentados y comunica las limitaciones.',
-            'call_ref':call_ref}
-    def assess_call(self,source,call_id):
-        profile=self.read_profile();state=self.store.load(self.conversation_id)
-        if not any(x.get('source')==source and str(x.get('call_id'))==str(call_id) for x in state.get('selected_calls',[])):
-            raise ValueError('Selecciona explícitamente la convocatoria antes de evaluar elegibilidad.')
-        objective='Investigar requisitos de elegibilidad';fingerprint=None
-        from ..investigation.service import investigation_fingerprint,investigation_configuration_fingerprint
-        gid=self.knowledge.get_grant(source,call_id)['id'];fingerprint=investigation_fingerprint(self.knowledge,gid)
-        inventory_model=getattr(self.investigator_provider,'model',None) or self.knowledge.config.models.investigation
-        inventory_config,inventory_identity=investigation_configuration_fingerprint(self.knowledge,model=inventory_model,
-            scope='eligibility',provider=self.investigator_provider)
-        with self.knowledge.sessions() as s:
-            rows=list(s.scalars(select(Investigation).where(Investigation.grant_id==gid,
-                Investigation.document_fingerprint==fingerprint,Investigation.objective==objective,
-                Investigation.configuration_fingerprint==inventory_config)))
-        inventory=next((x for x in rows if (x.scope or {}).get('manifest',{}).get('scope')=='eligibility'
-            and (x.scope or {}).get('manifest',{}).get('model_identity')==inventory_identity
-            and (x.scope or {}).get('manifest',{}).get('contract_version')=='investigation-action-v1'
-            and x.status=='completed' and (x.memory or {}).get('coverage_status')=='sufficient'),None)
-        if inventory is None:
-            limits=self.knowledge.config.inference.per_role.get('investigation',{})
-            inventory_result=investigate(knowledge=self.knowledge,source=source,identifier=call_id,
-                objective=objective,provider=self.investigator_provider,model=self.evaluator_model,
-                scope='eligibility',on_event=lambda x:self._emit(x['event'],x['status'],x.get('details')),
-                context_window=limits.get('context_tokens',self.knowledge.config.inference.context_tokens),
-                max_tokens=limits.get('max_output_tokens',self.knowledge.config.inference.max_output_tokens),
-                conversation_id=self.conversation_id,turn_id=self.turn.turn_id)
-            if inventory_result.get('status')!='completed':
-                return {'status':'unknown','inventory_status':inventory_result.get('status'),
-                    'coverage_limitations':inventory_result.get('coverage_limitations',[]),
-                    'message':'El inventario documental no pudo completarse; no se concluye elegibilidad.'}
-            with self.knowledge.sessions() as s:inventory=s.get(Investigation,inventory_result['evaluation_id'])
-            if inventory is None:raise RuntimeError('No se pudo persistir el inventario documental.')
-        result=EligibilityService(self.knowledge,verifier_provider=self.verifier_provider,
-            compliance_provider=self.compliance_provider).assess(inventory.id,profile,conversation_id=self.conversation_id,
-                turn_id=self.turn.turn_id)
-        ref=self.store.save_result(self.conversation_id,'assessment',result,f"Evaluación {result['status']}.",
-            profile_version=profile.get('version'),turn_id=self.turn.turn_id)
-        return {'kind':'assessment','result_id':ref['result_id'],'status':result['status'],'conclusion':result['conclusion']}
 
-    def read_previous_result(self,result_id,requirement_id=None,evidence_id=None,evaluation_id=None):
-        record,artifact=self.store.result(self.conversation_id,result_id)
-        value={'kind':record['kind'],'summary':record['summary'],'artifact':_compact(record['kind'],artifact)}
+    def get_call(self, source: str, call_id: str) -> dict:
+        grant = _jsonable(self.knowledge.get_grant(source, call_id))
+        grant.update(source=source, identifier=str(call_id))
+        artifact = {
+            "kind": "call",
+            "official": grant,
+            "characterization": (grant.get("characterization") or {}).get("result"),
+            "preparation": self.knowledge.preparation(grant["id"]),
+            "documents": self.knowledge.references(grant["id"]),
+        }
+        ref = self.store.save_result(
+            self.conversation_id,
+            "call",
+            artifact,
+            f"Ficha oficial de {grant.get('title')}.",
+            turn_id=self.turn.turn_id,
+        )
+        call_ref = self.store.call_reference(self.conversation_id, source, str(call_id))
+        self.store.link_call_reference_result(
+            self.conversation_id, call_ref, ref["result_id"]
+        )
+        return {
+            "kind": "call",
+            "result_id": ref["result_id"],
+            "call_ref": call_ref,
+            "official": grant,
+            "preparation": artifact["preparation"],
+        }
+
+    def investigate_call(self, source: str, call_id: str, objective: str) -> dict:
+        limits = self.knowledge.config.inference.per_role.get("investigation", {})
+        result = investigate(
+            knowledge=self.knowledge,
+            source=source,
+            identifier=call_id,
+            objective=objective,
+            provider=self.investigator_provider,
+            model=self.evaluator_model,
+            scope="focused",
+            on_event=lambda x: self._emit(x["event"], x["status"], x.get("details")),
+            context_window=limits.get(
+                "context_tokens", self.knowledge.config.inference.context_tokens
+            ),
+            max_tokens=limits.get(
+                "max_output_tokens", self.knowledge.config.inference.max_output_tokens
+            ),
+            conversation_id=self.conversation_id,
+            turn_id=self.turn.turn_id,
+        )
+        ref = self.store.save_result(
+            self.conversation_id,
+            "investigation",
+            result,
+            f"Investigación {result['status']}.",
+            turn_id=self.turn.turn_id,
+        )
+        call_ref = self.store.call_reference(self.conversation_id, source, str(call_id))
+        self.store.link_call_reference_result(
+            self.conversation_id, call_ref, ref["result_id"]
+        )
+        evidence_refs = {
+            evidence_id: self.store.evidence_reference(
+                self.conversation_id,
+                result["evaluation_id"],
+                evidence_id,
+                ref["result_id"],
+                call_ref=call_ref,
+            )
+            for evidence_id in result.get("evidence_ids", [])
+        }
+        findings = []
+        for item in result.get("findings", [])[:12]:
+            local_ids = item.get("evidence_ids", [])
+            references = []
+            for source_ref in item.get("references", []):
+                evidence_id = source_ref.get("evidence_id")
+                conversation_ref = evidence_refs.get(evidence_id)
+                if not conversation_ref:
+                    continue
+                locator = source_ref.get("locator") or {}
+                references.append(
+                    {
+                        "evidence_ref": conversation_ref,
+                        **{
+                            key: source_ref[key]
+                            for key in ("page_start", "page_end")
+                            if source_ref.get(key) is not None
+                        },
+                        "locator": {
+                            key: locator[key]
+                            for key in ("label", "section")
+                            if locator.get(key) is not None
+                        },
+                    }
+                )
+            findings.append(
+                {
+                    "id": item.get("id"),
+                    "statement": str(item.get("statement") or "")[:1000],
+                    "kind": item.get("kind"),
+                    "obligation": item.get("obligation"),
+                    "conditions": (item.get("conditions") or [])[:8],
+                    "exceptions": (item.get("exceptions") or [])[:8],
+                    "evidence_ids": list(
+                        dict.fromkeys(
+                            evidence_refs[eid]
+                            for eid in local_ids
+                            if eid in evidence_refs
+                        )
+                    ),
+                    "references": references,
+                }
+            )
+        return {
+            "kind": "investigation",
+            "result_id": ref["result_id"],
+            "evaluation_id": result["evaluation_id"],
+            "status": result["status"],
+            "conclusion": result["conclusion"],
+            "findings": findings,
+            "evidence_ids": list(evidence_refs.values()),
+            "evidence_references": list(evidence_refs.values()),
+            "additional_findings_available": max(
+                0, len(result.get("findings", [])) - len(findings)
+            ),
+            "coverage_limitations": result["coverage_limitations"],
+            "reused": bool(result.get("reused")),
+            "instruction": "Resultado terminal. No reinicies un objetivo equivalente; usa estos hallazgos sustentados y comunica las limitaciones.",
+            "call_ref": call_ref,
+        }
+
+    def assess_call(self, source: str, call_id: str) -> dict:
+        profile = self.read_profile()
+        state = self.store.load(self.conversation_id)
+        if not any(
+            x.get("source") == source and str(x.get("call_id")) == str(call_id)
+            for x in state.get("selected_calls", [])
+        ):
+            raise ValueError(
+                "Selecciona explícitamente la convocatoria antes de evaluar elegibilidad."
+            )
+        objective = "Investigar requisitos de elegibilidad"
+        fingerprint = None
+        from ..investigation.service import (
+            investigation_configuration_fingerprint,
+            investigation_fingerprint,
+        )
+
+        gid = self.knowledge.get_grant(source, call_id)["id"]
+        fingerprint = investigation_fingerprint(self.knowledge, gid)
+        inventory_model = (
+            getattr(self.investigator_provider, "model", None)
+            or self.knowledge.config.models.investigation
+        )
+        inventory_config, inventory_identity = investigation_configuration_fingerprint(
+            self.knowledge,
+            model=inventory_model,
+            scope="eligibility",
+            provider=self.investigator_provider,
+        )
+        with self.knowledge.sessions() as s:
+            rows = list(
+                s.scalars(
+                    select(Investigation).where(
+                        Investigation.grant_id == gid,
+                        Investigation.document_fingerprint == fingerprint,
+                        Investigation.objective == objective,
+                        Investigation.configuration_fingerprint == inventory_config,
+                    )
+                )
+            )
+        inventory = next(
+            (
+                x
+                for x in rows
+                if (x.scope or {}).get("manifest", {}).get("scope") == "eligibility"
+                and (x.scope or {}).get("manifest", {}).get("model_identity")
+                == inventory_identity
+                and (x.scope or {}).get("manifest", {}).get("contract_version")
+                == "investigation-action-v1"
+                and x.status == "completed"
+                and (x.memory or {}).get("coverage_status") == "sufficient"
+            ),
+            None,
+        )
+        if inventory is None:
+            limits = self.knowledge.config.inference.per_role.get("investigation", {})
+            inventory_result = investigate(
+                knowledge=self.knowledge,
+                source=source,
+                identifier=call_id,
+                objective=objective,
+                provider=self.investigator_provider,
+                model=self.evaluator_model,
+                scope="eligibility",
+                on_event=lambda x: self._emit(
+                    x["event"], x["status"], x.get("details")
+                ),
+                context_window=limits.get(
+                    "context_tokens", self.knowledge.config.inference.context_tokens
+                ),
+                max_tokens=limits.get(
+                    "max_output_tokens",
+                    self.knowledge.config.inference.max_output_tokens,
+                ),
+                conversation_id=self.conversation_id,
+                turn_id=self.turn.turn_id,
+            )
+            if inventory_result.get("status") != "completed":
+                return {
+                    "status": "unknown",
+                    "inventory_status": inventory_result.get("status"),
+                    "coverage_limitations": inventory_result.get(
+                        "coverage_limitations", []
+                    ),
+                    "message": "El inventario documental no pudo completarse; no se concluye elegibilidad.",
+                }
+            with self.knowledge.sessions() as s:
+                inventory = s.get(Investigation, inventory_result["evaluation_id"])
+            if inventory is None:
+                raise RuntimeError("No se pudo persistir el inventario documental.")
+        result = EligibilityService(
+            self.knowledge,
+            verifier_provider=self.verifier_provider,
+            compliance_provider=self.compliance_provider,
+        ).assess(
+            inventory.id,
+            profile,
+            conversation_id=self.conversation_id,
+            turn_id=self.turn.turn_id,
+        )
+        ref = self.store.save_result(
+            self.conversation_id,
+            "assessment",
+            result,
+            f"Evaluación {result['status']}.",
+            profile_version=profile.get("version"),
+            turn_id=self.turn.turn_id,
+        )
+        return {
+            "kind": "assessment",
+            "result_id": ref["result_id"],
+            "status": result["status"],
+            "conclusion": result["conclusion"],
+        }
+
+    def read_previous_result(
+        self, result_id, requirement_id=None, evidence_id=None, evaluation_id=None
+    ):
+        record, artifact = self.store.result(self.conversation_id, result_id)
+        value = {
+            "kind": record["kind"],
+            "summary": record["summary"],
+            "artifact": _compact(record["kind"], artifact),
+        }
         if requirement_id:
-            rows=artifact.get('requirements',[]) if record['kind']=='assessment' else artifact.get('findings',[])
-            item=next((x for x in rows if (x.get('requirement') or x).get('id')==requirement_id),None)
-            if item is None:raise KeyError(requirement_id)
-            value['requirement']=_bounded_value(item)
+            rows = (
+                artifact.get("requirements", [])
+                if record["kind"] == "assessment"
+                else artifact.get("findings", [])
+            )
+            item = next(
+                (
+                    x
+                    for x in rows
+                    if (x.get("requirement") or x).get("id") == requirement_id
+                ),
+                None,
+            )
+            if item is None:
+                raise KeyError(requirement_id)
+            value["requirement"] = _bounded_value(item)
         if evidence_id:
-            inv_id=evaluation_id or artifact.get('evaluation_id') or artifact.get('investigation_id')
-            if not inv_id:raise ValueError('El resultado no identifica la investigación de origen.')
-            available=_artifact_evidence_ids(record['kind'],artifact)
-            if evidence_id not in available:raise ValueError('La evidencia no pertenece al resultado solicitado.')
+            inv_id = (
+                evaluation_id
+                or artifact.get("evaluation_id")
+                or artifact.get("investigation_id")
+            )
+            if not inv_id:
+                raise ValueError(
+                    "El resultado no identifica la investigación de origen."
+                )
+            available = _artifact_evidence_ids(record["kind"], artifact)
+            if evidence_id not in available:
+                raise ValueError("La evidencia no pertenece al resultado solicitado.")
             from ..investigation.service import InvestigationStore
-            rows=InvestigationStore(self.knowledge.sessions,self.knowledge).evidences(inv_id)
-            item=next((x for x in rows if x['evidence_id']==evidence_id),None)
-            if item is None:raise KeyError(evidence_id)
-            value['evidence']=_bounded_value(item)
+
+            rows = InvestigationStore(
+                self.knowledge.sessions, self.knowledge
+            ).evidences(inv_id)
+            item = next((x for x in rows if x["evidence_id"] == evidence_id), None)
+            if item is None:
+                raise KeyError(evidence_id)
+            value["evidence"] = _bounded_value(item)
         return value
 
     def begin_turn(self, message_id: str, turn_id: str | None = None):
         self.turn = TurnContext(message_id, turn_id)
-        self.deep_evaluations = 0
-        self.investigations = 0
 
+    def read_profile(self):
+        return self.store.load(self.conversation_id)["profile"]
 
-    def read_profile(self):return self.store.load(self.conversation_id)['profile']
-
-
-    def resolve_call_ref(self,call_ref):
-            item=self.store.reference(self.conversation_id,call_ref)
-            if item['kind']!='call':raise ValueError(f'{call_ref} no es una referencia de convocatoria.')
-            return {'source':item['source'],'call_id':item['call_id']}
-
+    def resolve_call_ref(self, call_ref):
+        item = self.store.reference(self.conversation_id, call_ref)
+        if item["kind"] != "call":
+            raise ValueError(f"{call_ref} no es una referencia de convocatoria.")
+        return {"source": item["source"], "call_id": item["call_id"]}
 
     def available_references(self):
-            registry=self.store.load(self.conversation_id).get('reference_registry',{})
-            return ({key:'convocatoria recuperada' for key in registry.get('calls',{})} |
-                {key:'evidencia documental validada' for key in registry.get('evidence',{})})
+        registry = self.store.load(self.conversation_id).get("reference_registry", {})
+        return {key: "convocatoria recuperada" for key in registry.get("calls", {})} | {
+            key: "evidencia documental validada" for key in registry.get("evidence", {})
+        }
 
+    def record_recommendations(self, call_refs):
+        data = self.store.load(self.conversation_id)
+        added = []
+        for call_ref in call_refs:
+            call = self.resolve_call_ref(call_ref)
+            ref_obj = self.store.reference(self.conversation_id, call_ref)
+            if not ref_obj.get("result_ids"):
+                raise ValueError(
+                    f"{call_ref} no se ha recuperado en esta conversación."
+                )
+            if not any(
+                x.get("source") == call["source"]
+                and str(x.get("call_id")) == call["call_id"]
+                for x in data.get("recommended_calls", [])
+            ):
+                data.setdefault("recommended_calls", []).append(
+                    {
+                        **call,
+                        "call_ref": call_ref,
+                        "recommendation_source": "orchestrator",
+                    }
+                )
+                added.append(call_ref)
+        self.store.save(self.conversation_id, data)
+        return added
 
-    def record_recommendations(self,call_refs):
-            data=self.store.load(self.conversation_id);added=[]
-            for call_ref in call_refs:
-                call=self.resolve_call_ref(call_ref)
-                ref_obj=self.store.reference(self.conversation_id,call_ref)
-                if not ref_obj.get('result_ids'):
-                    raise ValueError(f'{call_ref} no se ha recuperado en esta conversación.')
-                if not any(x.get('source')==call['source'] and str(x.get('call_id'))==call['call_id']
-                    for x in data.get('recommended_calls',[])):
-                    data.setdefault('recommended_calls',[]).append({**call,'call_ref':call_ref,
-                        'recommendation_source':'orchestrator'});added.append(call_ref)
-            self.store.save(self.conversation_id,data)
-            return added
+    def update_profile(self, changes):
+        if not isinstance(changes, list) or not changes:
+            raise ValueError("changes debe ser una lista no vacía.")
+        data = self.store.load(self.conversation_id)
+        profile = data["profile"]
+        facts = dict(profile.get("facts", {}))
+        validated = []
+        user_messages = {
+            m["message_id"] for m in data["messages"] if m.get("role") == "user"
+        }
+        for item in changes:
+            if not isinstance(item, dict):
+                raise ValueError("Cada cambio de perfil debe ser un objeto.")
+            field = item.get("field")
+            operation = item.get("operation", "set")
+            certainty = item.get("certainty", "explicit")
+            source_id = self.turn.user_message_id
+            if not isinstance(field, str) or not field.strip():
+                raise ValueError("Cada dato requiere field.")
+            if operation not in {"set", "remove"}:
+                raise ValueError("operation debe ser set o remove.")
+            if certainty not in {"explicit", "inferred", "unknown", "hypothetical"}:
+                raise ValueError("certainty no admitida.")
+            if source_id not in user_messages:
+                raise ValueError(
+                    "El dato debe referenciar un mensaje de usuario existente."
+                )
+            value = item.get("value")
+            if (
+                operation == "set"
+                and certainty != "unknown"
+                and value in (None, "", [], {})
+            ):
+                raise ValueError("Un dato establecido requiere value.")
+            if certainty == "unknown" or operation == "remove":
+                value = None
+                certainty = "unknown"
+            validated.append(
+                {
+                    "field": field.strip(),
+                    "operation": operation,
+                    "certainty": certainty,
+                    "source_message_id": source_id,
+                    "value": value,
+                }
+            )
+        before = profile_fingerprint(profile)
+        for item in validated:
+            previous = facts.get(item["field"], {})
+            source_ids = list(
+                dict.fromkeys(
+                    (
+                        previous.get("source_message_ids")
+                        or (
+                            [previous["source_message_id"]]
+                            if previous.get("source_message_id")
+                            else []
+                        )
+                    )
+                    + [item["source_message_id"]]
+                )
+            )
+            facts[item["field"]] = {
+                "value": item["value"],
+                "certainty": item["certainty"],
+                "source_message_id": item["source_message_id"],
+                "source_message_ids": source_ids,
+                "updated_at": __import__("datetime")
+                .datetime.now()
+                .astimezone()
+                .isoformat(),
+            }
+        semantic_changed = profile_fingerprint({"facts": facts}) != before
+        if facts != profile.get("facts", {}):
+            snapshot = {
+                "version": profile.get("version", 0) + (1 if semantic_changed else 0),
+                "facts": facts,
+            }
+            if semantic_changed:
+                data["profile_history"].append(
+                    {
+                        "version": profile.get("version", 0),
+                        "profile_fingerprint": profile_fingerprint(profile),
+                        "facts": profile.get("facts", {}),
+                    }
+                )
+            data["profile"] = snapshot
+            self.store.save(self.conversation_id, data)
+        result = {
+            "profile": self.read_profile(),
+            "profile_fingerprint": profile_fingerprint({"facts": facts}),
+            "updated_fields": [x["field"] for x in validated],
+        }
+        self.store.append_event(
+            self.conversation_id,
+            {
+                "event": "profile_update",
+                "status": "completed",
+                "details": {
+                    "fields": result["updated_fields"],
+                    "certainty": {x["field"]: x["certainty"] for x in validated},
+                    "source_message_id": self.turn.user_message_id,
+                },
+            },
+        )
+        return result
 
+    def select_call(self, source, call_id):
+        data = self.store.load(self.conversation_id)
+        found = False
+        for result in data.get("results", []):
+            _, artifact = self.store.result(self.conversation_id, result["result_id"])
+            if result.get("kind") == "search" and any(
+                row.get("source") == source
+                and str(row.get("identifier")) == str(call_id)
+                for row in artifact.get("candidates", [])
+            ):
+                found = True
+                break
+            official = artifact.get("official") or {}
+            if (
+                result.get("kind") == "call"
+                and official.get("source") == source
+                and str(official.get("identifier")) == str(call_id)
+            ):
+                found = True
+                break
+        if not found:
+            raise ValueError(
+                "La convocatoria debe haberse recuperado en una búsqueda o ficha de esta conversación antes de seleccionarla."
+            )
+        item = {"source": source, "call_id": str(call_id)}
+        if not any(
+            x.get("source") == source and str(x.get("call_id")) == str(call_id)
+            for x in data["selected_calls"]
+        ):
+            data["selected_calls"].append(item)
+            self.store.save(self.conversation_id, data)
+        return {"selected": item}
 
-    def update_profile(self,changes):
-            if not isinstance(changes,list) or not changes:raise ValueError('changes debe ser una lista no vacía.')
-            data=self.store.load(self.conversation_id);profile=data['profile'];facts=dict(profile.get('facts',{}));validated=[]
-            user_messages={m['message_id'] for m in data['messages'] if m.get('role')=='user'}
-            for item in changes:
-                if not isinstance(item,dict):raise ValueError('Cada cambio de perfil debe ser un objeto.')
-                field=item.get('field');operation=item.get('operation','set');certainty=item.get('certainty','explicit')
-                source_id=self.turn.user_message_id
-                if not isinstance(field,str) or not field.strip():raise ValueError('Cada dato requiere field.')
-                if operation not in {'set','remove'}:raise ValueError('operation debe ser set o remove.')
-                if certainty not in {'explicit','inferred','unknown','hypothetical'}:raise ValueError('certainty no admitida.')
-                if source_id not in user_messages:raise ValueError('El dato debe referenciar un mensaje de usuario existente.')
-                value=item.get('value')
-                if operation=='set' and certainty!='unknown' and value in (None,'',[],{}):raise ValueError('Un dato establecido requiere value.')
-                if certainty=='unknown' or operation=='remove':value=None;certainty='unknown'
-                validated.append({'field':field.strip(),'operation':operation,'certainty':certainty,
-                    'source_message_id':source_id,'value':value})
-            before=profile_fingerprint(profile)
-            for item in validated:
-                previous=facts.get(item['field'],{})
-                source_ids=list(dict.fromkeys((previous.get('source_message_ids') or
-                    ([previous['source_message_id']] if previous.get('source_message_id') else []))+[item['source_message_id']]))
-                facts[item['field']]={'value':item['value'],'certainty':item['certainty'],
-                    'source_message_id':item['source_message_id'],'source_message_ids':source_ids,
-                    'updated_at':__import__('datetime').datetime.now().astimezone().isoformat()}
-            semantic_changed=profile_fingerprint({'facts':facts})!=before
-            if facts!=profile.get('facts',{}):
-                snapshot={'version':profile.get('version',0)+(1 if semantic_changed else 0),'facts':facts}
-                if semantic_changed:
-                    data['profile_history'].append({'version':profile.get('version',0),
-                        'profile_fingerprint':profile_fingerprint(profile),'facts':profile.get('facts',{})})
-                data['profile']=snapshot;self.store.save(self.conversation_id,data)
-            result={'profile':self.read_profile(),'profile_fingerprint':profile_fingerprint({'facts':facts}),
-                'updated_fields':[x['field'] for x in validated]}
-            self.store.append_event(self.conversation_id,{'event':'profile_update','status':'completed',
-                'details':{'fields':result['updated_fields'],'certainty':{x['field']:x['certainty'] for x in validated},
-                    'source_message_id':self.turn.user_message_id}})
-            return result
-
-
-    def select_call(self,source,call_id):
-            data=self.store.load(self.conversation_id);found=False
-            for result in data.get('results',[]):
-                _,artifact=self.store.result(self.conversation_id,result['result_id'])
-                if result.get('kind')=='search' and any(row.get('source')==source and str(row.get('identifier'))==str(call_id)
-                       for row in artifact.get('candidates',[])):found=True;break
-                official=artifact.get('official') or {}
-                if result.get('kind')=='call' and official.get('source')==source and str(official.get('identifier'))==str(call_id):found=True;break
-            if not found:raise ValueError('La convocatoria debe haberse recuperado en una búsqueda o ficha de esta conversación antes de seleccionarla.')
-            item={'source':source,'call_id':str(call_id)}
-            if not any(x.get('source')==source and str(x.get('call_id'))==str(call_id) for x in data['selected_calls']):
-                data['selected_calls'].append(item);self.store.save(self.conversation_id,data)
-            return {'selected':item}
-
-
-    def validate_references(self,references):
-            validated=[]
-            for ref in references:
-                if isinstance(ref,str):
-                    obj=self.store.reference(self.conversation_id,ref)
-                    if obj['kind']=='call':
-                        result_ids=list(reversed(obj.get('result_ids',[])))
-                        resolved=None
-                        for result_id in result_ids:
-                            try:record,artifact=self.store.result(self.conversation_id,result_id)
-                            except (OSError,KeyError,ValueError):continue
-                            if record.get('kind')=='search' and any(x.get('source')==obj['source'] and
-                                str(x.get('identifier'))==obj['call_id'] for x in artifact.get('candidates',[])):
-                                resolved={'result_id':result_id,'kind':'search','source':obj['source'],
-                                    'call_id':obj['call_id'],'evaluation_id':None,'evidence_ids':[],
-                                    'conversation_ref':ref};break
-                            official=artifact.get('official') or {}
-                            if record.get('kind')=='call' and official.get('source')==obj['source'] and str(official.get('identifier'))==obj['call_id']:
-                                resolved={'result_id':result_id,'kind':'call','source':obj['source'],
-                                    'call_id':obj['call_id'],'evaluation_id':None,'evidence_ids':[],
-                                    'conversation_ref':ref};break
-                        if not resolved:raise ValueError(f'{ref} no tiene una búsqueda de origen válida.')
-                        validated.append(resolved);continue
-                    result_ids=list(reversed(obj.get('result_ids',[])));resolved=None
+    def validate_references(self, references):
+        validated = []
+        for ref in references:
+            if isinstance(ref, str):
+                obj = self.store.reference(self.conversation_id, ref)
+                if obj["kind"] == "call":
+                    result_ids = list(reversed(obj.get("result_ids", [])))
+                    resolved = None
                     for result_id in result_ids:
-                        try:record,artifact=self.store.result(self.conversation_id,result_id)
-                        except (OSError,KeyError,ValueError):continue
-                        if record.get('kind') not in {'investigation','assessment'}:continue
-                        available=_artifact_evidence_ids(record['kind'],artifact)
-                        if obj['evidence_id'] not in available and f"{obj['evaluation_id']}::{obj['evidence_id']}" not in available:continue
-                        if obj['evaluation_id'] not in _artifact_evaluation_ids(artifact):continue
-                        call_ref=obj.get('call_ref');call=None
-                        if call_ref:
-                            try:call=self.store.reference(self.conversation_id,call_ref)
-                            except KeyError:continue
-                            if call.get('kind')!='call':continue
-                        resolved={'result_id':result_id,'kind':record['kind'],
-                            'source':call.get('source') if call else None,
-                            'call_id':call.get('call_id') if call else None,
-                            'evaluation_id':obj['evaluation_id'],'evidence_ids':[obj['evidence_id']],
-                            'conversation_ref':ref};break
-                    if not resolved:raise ValueError(f'{ref} no está vinculado a una evidencia persistida válida.')
-                    validated.append(resolved);continue
-                if not isinstance(ref,dict):raise ValueError('La referencia debe ser un ID conversacional.')
-                result_id=ref.get('result_id');evidence_ids=ref.get('evidence_ids',[])
-                if not isinstance(result_id,str):raise ValueError('Cada referencia requiere result_id.')
-                ref_record,artifact=self.store.result(self.conversation_id,result_id)
-                if not isinstance(evidence_ids,list) or any(not isinstance(x,str) for x in evidence_ids):raise ValueError('evidence_ids debe ser una lista de texto.')
-                available=_artifact_evidence_ids(ref_record['kind'],artifact)
-                if any(eid not in available for eid in evidence_ids):raise ValueError(f'La referencia contiene evidencias ajenas al resultado {result_id}.')
-                if available and not evidence_ids:
-                    raise ValueError(f'La referencia {result_id} contiene evidencias documentales; indica los IDs citados.')
-                evaluation_ids=_artifact_evaluation_ids(artifact)
-                cited_evaluation=ref.get('evaluation_id')
-                if cited_evaluation and cited_evaluation not in evaluation_ids:
-                    raise ValueError('La evaluación citada no pertenece al resultado referenciado.')
-                if evidence_ids and ref_record['kind'] in {'investigation','assessment'}:
-                    if not cited_evaluation:raise ValueError('Una referencia documental requiere evaluation_id de origen.')
-                    if cited_evaluation not in evaluation_ids:raise ValueError('La evaluación citada no pertenece al resultado referenciado.')
-                call=artifact.get('call') or artifact.get('official') or {}
-                source=call.get('source');call_id=call.get('identifier') or call.get('call_id')
-                if ref_record['kind']=='search':
-                    candidates=artifact.get('candidates',[])
-                    source=ref.get('source');call_id=ref.get('call_id')
-                    if candidates and not (source and call_id):
-                        raise ValueError('Una referencia de búsqueda debe identificar source y call_id.')
-                    if candidates and not any(x.get('source')==source and str(x.get('identifier'))==str(call_id) for x in candidates):
-                        raise ValueError('La convocatoria citada no pertenece a los resultados de esa búsqueda.')
-                elif ref.get('source') is not None and ref.get('source')!=source:
-                    raise ValueError('La fuente citada no coincide con el resultado referenciado.')
-                if ref_record['kind']!='search' and ref.get('call_id') is not None and str(ref.get('call_id'))!=str(call_id):
-                    raise ValueError('El identificador de convocatoria no coincide con el resultado referenciado.')
-                validated.append({'result_id':result_id,'kind':ref_record['kind'],'source':source,
-                    'call_id':str(call_id) if call_id is not None else None,
-                    'evaluation_id':cited_evaluation or artifact.get('evaluation_id') or artifact.get('assessment_id'),
-                    'evidence_ids':evidence_ids})
-            return validated
+                        try:
+                            record, artifact = self.store.result(
+                                self.conversation_id, result_id
+                            )
+                        except (OSError, KeyError, ValueError):
+                            continue
+                        if record.get("kind") == "search" and any(
+                            x.get("source") == obj["source"]
+                            and str(x.get("identifier")) == obj["call_id"]
+                            for x in artifact.get("candidates", [])
+                        ):
+                            resolved = {
+                                "result_id": result_id,
+                                "kind": "search",
+                                "source": obj["source"],
+                                "call_id": obj["call_id"],
+                                "evaluation_id": None,
+                                "evidence_ids": [],
+                                "conversation_ref": ref,
+                            }
+                            break
+                        official = artifact.get("official") or {}
+                        if (
+                            record.get("kind") == "call"
+                            and official.get("source") == obj["source"]
+                            and str(official.get("identifier")) == obj["call_id"]
+                        ):
+                            resolved = {
+                                "result_id": result_id,
+                                "kind": "call",
+                                "source": obj["source"],
+                                "call_id": obj["call_id"],
+                                "evaluation_id": None,
+                                "evidence_ids": [],
+                                "conversation_ref": ref,
+                            }
+                            break
+                    if not resolved:
+                        raise ValueError(
+                            f"{ref} no tiene una búsqueda de origen válida."
+                        )
+                    validated.append(resolved)
+                    continue
+                result_ids = list(reversed(obj.get("result_ids", [])))
+                resolved = None
+                for result_id in result_ids:
+                    try:
+                        record, artifact = self.store.result(
+                            self.conversation_id, result_id
+                        )
+                    except (OSError, KeyError, ValueError):
+                        continue
+                    if record.get("kind") not in {"investigation", "assessment"}:
+                        continue
+                    available = _artifact_evidence_ids(record["kind"], artifact)
+                    if (
+                        obj["evidence_id"] not in available
+                        and f"{obj['evaluation_id']}::{obj['evidence_id']}"
+                        not in available
+                    ):
+                        continue
+                    if obj["evaluation_id"] not in _artifact_evaluation_ids(artifact):
+                        continue
+                    call_ref = obj.get("call_ref")
+                    call = None
+                    if call_ref:
+                        try:
+                            call = self.store.reference(self.conversation_id, call_ref)
+                        except KeyError:
+                            continue
+                        if call.get("kind") != "call":
+                            continue
+                    resolved = {
+                        "result_id": result_id,
+                        "kind": record["kind"],
+                        "source": call.get("source") if call else None,
+                        "call_id": call.get("call_id") if call else None,
+                        "evaluation_id": obj["evaluation_id"],
+                        "evidence_ids": [obj["evidence_id"]],
+                        "conversation_ref": ref,
+                    }
+                    break
+                if not resolved:
+                    raise ValueError(
+                        f"{ref} no está vinculado a una evidencia persistida válida."
+                    )
+                validated.append(resolved)
+                continue
+            if not isinstance(ref, dict):
+                raise ValueError("La referencia debe ser un ID conversacional.")
+            result_id = ref.get("result_id")
+            evidence_ids = ref.get("evidence_ids", [])
+            if not isinstance(result_id, str):
+                raise ValueError("Cada referencia requiere result_id.")
+            ref_record, artifact = self.store.result(self.conversation_id, result_id)
+            if not isinstance(evidence_ids, list) or any(
+                not isinstance(x, str) for x in evidence_ids
+            ):
+                raise ValueError("evidence_ids debe ser una lista de texto.")
+            available = _artifact_evidence_ids(ref_record["kind"], artifact)
+            if any(eid not in available for eid in evidence_ids):
+                raise ValueError(
+                    f"La referencia contiene evidencias ajenas al resultado {result_id}."
+                )
+            if available and not evidence_ids:
+                raise ValueError(
+                    f"La referencia {result_id} contiene evidencias documentales; indica los IDs citados."
+                )
+            evaluation_ids = _artifact_evaluation_ids(artifact)
+            cited_evaluation = ref.get("evaluation_id")
+            if cited_evaluation and cited_evaluation not in evaluation_ids:
+                raise ValueError(
+                    "La evaluación citada no pertenece al resultado referenciado."
+                )
+            if evidence_ids and ref_record["kind"] in {"investigation", "assessment"}:
+                if not cited_evaluation:
+                    raise ValueError(
+                        "Una referencia documental requiere evaluation_id de origen."
+                    )
+                if cited_evaluation not in evaluation_ids:
+                    raise ValueError(
+                        "La evaluación citada no pertenece al resultado referenciado."
+                    )
+            call = artifact.get("call") or artifact.get("official") or {}
+            source = call.get("source")
+            call_id = call.get("identifier") or call.get("call_id")
+            if ref_record["kind"] == "search":
+                candidates = artifact.get("candidates", [])
+                source = ref.get("source")
+                call_id = ref.get("call_id")
+                if candidates and not (source and call_id):
+                    raise ValueError(
+                        "Una referencia de búsqueda debe identificar source y call_id."
+                    )
+                if candidates and not any(
+                    x.get("source") == source
+                    and str(x.get("identifier")) == str(call_id)
+                    for x in candidates
+                ):
+                    raise ValueError(
+                        "La convocatoria citada no pertenece a los resultados de esa búsqueda."
+                    )
+            elif ref.get("source") is not None and ref.get("source") != source:
+                raise ValueError(
+                    "La fuente citada no coincide con el resultado referenciado."
+                )
+            if (
+                ref_record["kind"] != "search"
+                and ref.get("call_id") is not None
+                and str(ref.get("call_id")) != str(call_id)
+            ):
+                raise ValueError(
+                    "El identificador de convocatoria no coincide con el resultado referenciado."
+                )
+            validated.append(
+                {
+                    "result_id": result_id,
+                    "kind": ref_record["kind"],
+                    "source": source,
+                    "call_id": str(call_id) if call_id is not None else None,
+                    "evaluation_id": cited_evaluation
+                    or artifact.get("evaluation_id")
+                    or artifact.get("assessment_id"),
+                    "evidence_ids": evidence_ids,
+                }
+            )
+        return validated
 
-
-    def _emit(self,event,status,details=None):
-            value={'event':event,'status':status,'details':details or {}}
-            self.store.append_event(self.conversation_id,value)
-            if self.on_event:self.on_event(value)
-
+    def _emit(self, event, status, details=None):
+        value = {"event": event, "status": status, "details": details or {}}
+        self.store.append_event(self.conversation_id, value)
+        if self.on_event:
+            self.on_event(value)
 
 
 def profile_fingerprint(value):
-    import hashlib,json
-    facts=value.get('facts',{}) if isinstance(value,dict) else {}
-    semantic={key:{'value':item.get('value'),'certainty':item.get('certainty','explicit')}
-        for key,item in sorted(facts.items()) if isinstance(item,dict) and item.get('certainty','explicit')=='explicit'}
-    return hashlib.sha256(json.dumps(semantic,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    import hashlib
+    import json
 
+    facts = value.get("facts", {}) if isinstance(value, dict) else {}
+    semantic = {
+        key: {
+            "value": item.get("value"),
+            "certainty": item.get("certainty", "explicit"),
+        }
+        for key, item in sorted(facts.items())
+        if isinstance(item, dict) and item.get("certainty", "explicit") == "explicit"
+    }
+    return hashlib.sha256(
+        json.dumps(
+            semantic, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode()
+    ).hexdigest()
 
 
 def _official_identifier(query):
-    text=str(query or '')
-    match=re.search(r'(?<![A-Z0-9])HORIZON-[A-Z0-9]+(?:-[A-Z0-9]+)+(?![A-Z0-9])',text,re.IGNORECASE)
-    if match:return match.group(0)
-    match=re.search(r'(?<!\d)\d{5,}(?!\d)',text)
+    text = str(query or "")
+    match = re.search(
+        r"(?<![A-Z0-9])HORIZON-[A-Z0-9]+(?:-[A-Z0-9]+)+(?![A-Z0-9])",
+        text,
+        re.IGNORECASE,
+    )
+    if match:
+        return match.group(0)
+    match = re.search(r"(?<!\d)\d{5,}(?!\d)", text)
     return match.group(0) if match else None

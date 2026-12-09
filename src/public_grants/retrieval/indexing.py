@@ -1,11 +1,30 @@
 """Escritura incremental de índices léxicos y vectoriales."""
+
 from __future__ import annotations
-import uuid
+
 import time
+import uuid
+
 from sqlalchemy import select
-from ..persistence.models import Chunk, ChunkEmbedding, DocumentObject, DocumentReference, DocumentRepresentation, Grant, GrantCapture, GrantEmbedding, GrantLexicalIndex, GrantSearchRepresentation, IndexedDocument, LexicalDocument, ChunkLexicalIndex
+
 from ..corpus.progress import emit_progress
 from ..persistence.identity import _hash, _id
+from ..persistence.models import (
+    Chunk,
+    ChunkEmbedding,
+    ChunkLexicalIndex,
+    DocumentObject,
+    DocumentReference,
+    DocumentRepresentation,
+    Grant,
+    GrantCapture,
+    GrantEmbedding,
+    GrantLexicalIndex,
+    GrantSearchRepresentation,
+    IndexedDocument,
+    LexicalDocument,
+)
+
 
 class CorpusIndexing:
     """Escritura incremental de índices léxicos y vectoriales."""
@@ -170,7 +189,8 @@ class CorpusIndexing:
                     select(Chunk)
                     .where(
                         Chunk.indexed_document_id == idx,
-                        Chunk.chunking_version == self.retrieval._active_chunking_version(),
+                        Chunk.chunking_version
+                        == self.retrieval._active_chunking_version(),
                     )
                     .order_by(Chunk.position)
                 ):
@@ -209,7 +229,11 @@ class CorpusIndexing:
             revision=profile["revision"],
             dimensions=profile["dimensions"],
             device=str(
-                getattr(getattr(self.retrieval.embedding_provider, "model", None), "device", None)
+                getattr(
+                    getattr(self.retrieval.embedding_provider, "model", None),
+                    "device",
+                    None,
+                )
                 or self.retrieval.embedding_provider.describe().operational_configuration.get(
                     "device"
                 )
@@ -336,6 +360,7 @@ class CorpusIndexing:
             with self.sessions() as s:
                 cls = self.retrieval.current_characterization(s, grant)
             from ..classification.context import grant_representation
+
             text_body, fingerprint = grant_representation(grant, cls, context=context)
             representation_id = _id("grant-representation", grant.id, fingerprint)
             with self.sessions.begin() as s:
@@ -371,7 +396,6 @@ class CorpusIndexing:
                 if profile["document_prefix"]
                 else text_body
             )
-            input_hash = _hash([profile_id, fingerprint])
             with self.sessions() as s:
                 existing = s.scalar(
                     select(GrantEmbedding).where(

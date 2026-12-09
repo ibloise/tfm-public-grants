@@ -6,21 +6,43 @@ las pruebas usan dobles y la importación del módulo no activa red ni modelos.
 
 from __future__ import annotations
 
+import uuid
+from collections.abc import Callable, Collection
 from datetime import datetime, timezone
 from hashlib import sha256
-import uuid
 
 from sqlalchemy import select, text
+from sqlalchemy.orm import Session
 
-from ..persistence.models import Chunk, ChunkEmbedding, ChunkOccurrence, DocumentObject, DocumentReference, DocumentRepresentation, EmbeddingProfile, Grant, GrantCapture, GrantClassification, GrantEmbedding, GrantLexicalIndex, GrantSearchRepresentation, IndexedDocument, ChunkLexicalIndex, ModelInference, PipelineRun, PipelineTask
-from ..documents.readiness import preparation_status
-from ..documents.storage import DocumentStorage
-from .progress import emit_progress
 from ..acquisition.service import CorpusAcquisition
 from ..documents.processing import DocumentPreparation
+from ..documents.readiness import preparation_status
+from ..documents.storage import DocumentStorage
+from ..persistence.config import ApplicationConfig, CorpusManifest
+from ..persistence.identity import _hash
+from ..persistence.models import (
+    Chunk,
+    ChunkEmbedding,
+    ChunkLexicalIndex,
+    ChunkOccurrence,
+    DocumentObject,
+    DocumentReference,
+    DocumentRepresentation,
+    EmbeddingProfile,
+    Grant,
+    GrantCapture,
+    GrantClassification,
+    GrantEmbedding,
+    GrantLexicalIndex,
+    GrantSearchRepresentation,
+    IndexedDocument,
+    ModelInference,
+    PipelineRun,
+    PipelineTask,
+)
 from ..retrieval.indexing import CorpusIndexing
 from ..retrieval.service import CorpusRetrieval
-from ..persistence.identity import _hash
+from .progress import emit_progress
 
 CLASSIFIER_FIELDS = (
     "summary",
@@ -71,15 +93,39 @@ class CorpusPipeline:
     def embedding_provider(self, value):
         self.retrieval.embedding_provider = value
 
+    def acquire(
+        self,
+        *,
+        source: str | None = None,
+        identifier: str | None = None,
+        identifiers: Collection[str] | None = None,
+        dry_run: bool = False,
+        progress: Callable[[dict], None] | None = None,
+    ) -> dict:
+        operation = CorpusAcquisition(
+            self.manifest, self.sessions, self.clients, self.storage
+        )
+        return operation.acquire(
+            source=source,
+            identifier=identifier,
+            identifiers=identifiers,
+            dry_run=dry_run,
+            progress=progress,
+        )
 
-    def acquire(self, *args, **kwargs):
-        operation = CorpusAcquisition(self.manifest, self.sessions, self.clients, self.storage)
-        return operation.acquire(*args, **kwargs)
-
-
-    def reclassify_objects(self, *args, **kwargs):
-        operation = DocumentPreparation(self.retrieval, self.storage, self.processor)
-        return operation.reclassify_objects(*args, **kwargs)
+    def reclassify_objects(
+        self,
+        *,
+        source: str | None = None,
+        identifier: str | None = None,
+        progress: Callable[[dict], None] | None = None,
+    ) -> dict:
+        operation = DocumentPreparation(
+            self.config, self.sessions, self.storage, self.processor
+        )
+        return operation.reclassify_objects(
+            source=source, identifier=identifier, progress=progress
+        )
 
     def sync(
         self, *, source=None, identifier=None, stages=None, dry_run=False, progress=None
@@ -164,19 +210,31 @@ class CorpusPipeline:
                     "failed", 0
                 ):
                     final_status = "partial"
-                all_failed = (stage == "classify" and len(selected) > 0
+                all_failed = (
+                    stage == "classify"
+                    and len(selected) > 0
                     and outcomes[stage].get("failed", 0) >= len(selected)
                     and outcomes[stage].get("classified", 0) == 0
-                    and outcomes[stage].get("reused", 0) == 0)
+                    and outcomes[stage].get("reused", 0) == 0
+                )
                 with self.sessions.begin() as s:
                     t = s.get(PipelineTask, task_id)
                     t.status = "failed" if all_failed else "complete"
-                    t.error = "Todas las inferencias de caracterización fallaron." if all_failed else None
+                    t.error = (
+                        "Todas las inferencias de caracterización fallaron."
+                        if all_failed
+                        else None
+                    )
                     t.details = {**t.details, "result": outcomes[stage]}
                     t.updated_at = datetime.now(timezone.utc)
                 if all_failed:
-                    emit_progress(progress, stage, "failed", result=outcomes[stage],
-                        error="Todas las inferencias de caracterización fallaron.")
+                    emit_progress(
+                        progress,
+                        stage,
+                        "failed",
+                        result=outcomes[stage],
+                        error="Todas las inferencias de caracterización fallaron.",
+                    )
                 else:
                     emit_progress(progress, stage, "complete", result=outcomes[stage])
             outcomes["status"] = [self.status_one(gid) for gid in selected]
@@ -254,37 +312,58 @@ class CorpusPipeline:
                 q = q.where(Grant.official_id == str(identifier))
             return list(s.scalars(q.order_by(Grant.source_id, Grant.official_id)))
 
-    def _active_processing_hash(self, *args, **kwargs):
-        return self.retrieval._active_processing_hash(*args, **kwargs)
+    def _active_processing_hash(self):
+        return self.retrieval._active_processing_hash()
 
-    def _active_chunking_version(self, *args, **kwargs):
-        return self.retrieval._active_chunking_version(*args, **kwargs)
+    def _active_chunking_version(self):
+        return self.retrieval._active_chunking_version()
 
-    def process(self, *args, **kwargs):
-        operation = DocumentPreparation(self.retrieval, self.storage, self.processor)
-        return operation.process(*args, **kwargs)
+    def process(
+        self,
+        *,
+        grant_ids: Collection[str] | None = None,
+        progress: Callable[[dict], None] | None = None,
+    ) -> dict:
+        operation = DocumentPreparation(
+            self.config, self.sessions, self.storage, self.processor
+        )
+        return operation.process(grant_ids=grant_ids, progress=progress)
 
+    def chunk(
+        self,
+        *,
+        grant_ids: Collection[str] | None = None,
+        progress: Callable[[dict], None] | None = None,
+    ) -> dict:
+        operation = DocumentPreparation(
+            self.config, self.sessions, self.storage, self.processor
+        )
+        return operation.chunk(grant_ids=grant_ids, progress=progress)
 
-    def chunk(self, *args, **kwargs):
-        operation = DocumentPreparation(self.retrieval, self.storage, self.processor)
-        return operation.chunk(*args, **kwargs)
-
-
-    def index_lexical(self, *args, **kwargs):
+    def index_lexical(
+        self,
+        *,
+        grant_ids: Collection[str] | None = None,
+        progress: Callable[[dict], None] | None = None,
+    ) -> dict:
         operation = CorpusIndexing(self.retrieval)
-        return operation.index_lexical(*args, **kwargs)
+        return operation.index_lexical(grant_ids=grant_ids, progress=progress)
 
-
-    def _profile(self, *args, **kwargs):
-        return self.retrieval._profile(*args, **kwargs)
+    def _profile(self):
+        return self.retrieval._profile()
 
     _vector_blob = staticmethod(CorpusRetrieval._vector_blob)
 
     _valid_blob = staticmethod(CorpusRetrieval._valid_blob)
 
-    def embed_documents(self, *args, **kwargs):
+    def embed_documents(
+        self,
+        *,
+        grant_ids: Collection[str] | None = None,
+        progress: Callable[[dict], None] | None = None,
+    ) -> dict:
         operation = CorpusIndexing(self.retrieval)
-        return operation.embed_documents(*args, **kwargs)
+        return operation.embed_documents(grant_ids=grant_ids, progress=progress)
 
     def classify(self, *, grant_ids=None, progress=None):
         if self.classifier is None:
@@ -490,15 +569,20 @@ class CorpusPipeline:
             )
         return {"classified": count, "reused": reused, "failed": failed, "pending": 0}
 
-    def index_grants(self, *args, **kwargs):
+    def index_grants(
+        self,
+        *,
+        grant_ids: Collection[str] | None = None,
+        progress: Callable[[dict], None] | None = None,
+    ) -> dict:
         operation = CorpusIndexing(self.retrieval)
-        return operation.index_grants(*args, **kwargs)
+        return operation.index_grants(grant_ids=grant_ids, progress=progress)
 
-    def _classification_context(self, *args, **kwargs):
-        return self.retrieval._classification_context(*args, **kwargs)
+    def _classification_context(self, grant: Grant):
+        return self.retrieval._classification_context(grant)
 
-    def current_characterization(self, *args, **kwargs):
-        return self.retrieval.current_characterization(*args, **kwargs)
+    def current_characterization(self, session: Session, grant: Grant):
+        return self.retrieval.current_characterization(session, grant)
 
     def status_one(self, grant_id):
         with self.sessions() as s:

@@ -2,23 +2,24 @@
 
 from __future__ import annotations
 
+import json
+import os
 from pathlib import Path
-from datetime import date
-import json, os
 
 import streamlit as st
 
 from public_grants.application import ApplicationService
 from public_grants.ui.chat import _assistant_page, _contextual_action
-from public_grants.observability import log_rss
 
 
 @st.cache_resource(show_spinner=False)
 def _service(config_path=None, manifest_path=None):
     # La inicialización crea únicamente el esquema y los directorios vacíos.
     return ApplicationService.open(
-        config_path or os.environ.get("PUBLIC_GRANTS_CONFIG_PATH", "config/application.yaml"),
-        manifest_path or os.environ.get("PUBLIC_GRANTS_MANIFEST_PATH", "config/corpus.yaml"),
+        config_path
+        or os.environ.get("PUBLIC_GRANTS_CONFIG_PATH", "config/application.yaml"),
+        manifest_path
+        or os.environ.get("PUBLIC_GRANTS_MANIFEST_PATH", "config/corpus.yaml"),
         initialize=True,
     )
 
@@ -154,7 +155,11 @@ def _catalog_page(app):
             if grant.get("description"):
                 st.write(grant["description"])
             if grant.get("official_url"):
-                st.link_button("Fuente oficial", grant["official_url"], key=f"catalog-source:{grant['id']}")
+                st.link_button(
+                    "Fuente oficial",
+                    grant["official_url"],
+                    key=f"catalog-source:{grant['id']}",
+                )
             x, y, z, w = st.columns(4)
             if x.button(
                 "Abrir ficha", key=f"grant:{grant['source_id']}:{grant['official_id']}"
@@ -167,14 +172,20 @@ def _catalog_page(app):
                 cid = st.session_state.get("conversation_id")
                 if not cid:
                     cid = app.create_conversation()["conversation_id"]
-                app.select_call_context(cid, grant["source_id"], grant["official_id"], grant.get("title"))
+                app.select_call_context(
+                    cid, grant["source_id"], grant["official_id"], grant.get("title")
+                )
                 st.session_state["conversation_id"] = cid
                 st.session_state["section"] = "Asistente"
                 st.success("Convocatoria seleccionada para la conversación.")
             if z.button("Investigar", key=f"investigate-grant:{grant['id']}"):
-                _contextual_action(app, grant["source_id"], grant["official_id"], "investigate")
+                _contextual_action(
+                    app, grant["source_id"], grant["official_id"], "investigate"
+                )
             if w.button("Evaluar", key=f"assess-grant:{grant['id']}"):
-                _contextual_action(app, grant["source_id"], grant["official_id"], "assess")
+                _contextual_action(
+                    app, grant["source_id"], grant["official_id"], "assess"
+                )
     opened = st.session_state.get("grant_open")
     if opened:
         st.divider()
@@ -523,12 +534,27 @@ def _activity_page(app):
         hide_index=True,
     )
     st.dataframe(data["turn_metrics"], use_container_width=True, hide_index=True)
-    selected_turn=st.selectbox("Detalle de ejecución",[x.id for x in data["turns"]],
-        format_func=lambda value: next((f"{x.sequence} · {x.status} · intento {x.attempt}" for x in data["turns"] if x.id==value),value))
-    if selected_turn and st.button("Cargar trazas y artefactos de este turno",key=f"activity-load:{cid}:{selected_turn}"):
-        st.session_state[f"activity-loaded:{cid}"]=selected_turn
-    if st.session_state.get(f"activity-loaded:{cid}")==selected_turn:
-        data=app.conversation_data(cid,debug_turn_id=selected_turn,include_artifacts=True)
+    selected_turn = st.selectbox(
+        "Detalle de ejecución",
+        [x.id for x in data["turns"]],
+        format_func=lambda value: next(
+            (
+                f"{x.sequence} · {x.status} · intento {x.attempt}"
+                for x in data["turns"]
+                if x.id == value
+            ),
+            value,
+        ),
+    )
+    if selected_turn and st.button(
+        "Cargar trazas y artefactos de este turno",
+        key=f"activity-load:{cid}:{selected_turn}",
+    ):
+        st.session_state[f"activity-loaded:{cid}"] = selected_turn
+    if st.session_state.get(f"activity-loaded:{cid}") == selected_turn:
+        data = app.conversation_data(
+            cid, debug_turn_id=selected_turn, include_artifacts=True
+        )
     st.subheader("Acciones")
     st.dataframe(
         [
@@ -574,8 +600,13 @@ def _activity_page(app):
     if st.button("Preparar exportación de resultados", key=f"export-review:{cid}"):
         try:
             payload = app.export_conversation(cid)
-            st.download_button("Descargar revisión ZIP", payload,
-                file_name=f"conversation-{cid}.zip", mime="application/zip", key=f"download-review:{cid}")
+            st.download_button(
+                "Descargar revisión ZIP",
+                payload,
+                file_name=f"conversation-{cid}.zip",
+                mime="application/zip",
+                key=f"download-review:{cid}",
+            )
         except Exception as exc:
             st.error(f"No se pudo exportar la conversación: {exc}")
 
@@ -622,8 +653,10 @@ def main():
     st.set_page_config(page_title="Public Grants", page_icon="📑", layout="wide")
     st.title("Public Grants")
     try:
-        app = _service(os.environ.get("PUBLIC_GRANTS_CONFIG_PATH", "config/application.yaml"),
-            os.environ.get("PUBLIC_GRANTS_MANIFEST_PATH", "config/corpus.yaml"))
+        app = _service(
+            os.environ.get("PUBLIC_GRANTS_CONFIG_PATH", "config/application.yaml"),
+            os.environ.get("PUBLIC_GRANTS_MANIFEST_PATH", "config/corpus.yaml"),
+        )
     except Exception as exc:
         st.error(f"No se pudo abrir la aplicación operativa: {exc}")
         st.stop()
@@ -635,10 +668,14 @@ def main():
             "Gestión del corpus",
             "Actividad y evaluación",
             "Configuración",
-        ], key="section",
+        ],
+        key="section",
     )
     st.session_state["debug_mode"] = st.sidebar.checkbox(
-        "Modo debugging", value=st.session_state.get("debug_mode", False), key="debug-toggle")
+        "Modo debugging",
+        value=st.session_state.get("debug_mode", False),
+        key="debug-toggle",
+    )
     if page == "Asistente":
         conversations = app.list_conversations()
         ids = [row["id"] for row in conversations]
@@ -650,8 +687,12 @@ def main():
             st.session_state["conversation-picker"] = current
             st.rerun()
         if ids:
-            selected = st.sidebar.selectbox("Conversación", ids,
-                index=ids.index(current) if current in ids else 0, key="conversation-picker")
+            selected = st.sidebar.selectbox(
+                "Conversación",
+                ids,
+                index=ids.index(current) if current in ids else 0,
+                key="conversation-picker",
+            )
             st.session_state["conversation_id"] = selected
         else:
             st.session_state["conversation_id"] = None
