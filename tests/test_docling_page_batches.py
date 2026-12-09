@@ -11,6 +11,8 @@ from public_grants.documents.chunking import StructuredDocumentReader
 from public_grants.documents.docling import DoclingProcessor
 from public_grants.persistence.identity import processing_fingerprint
 from public_grants.persistence.models import (
+    Chunk,
+    ChunkOccurrence,
     DocumentObject,
     DocumentReference,
     DocumentRepresentation,
@@ -325,6 +327,43 @@ def test_long_pdf_resumes_completed_ranges_and_publishes_only_after_success(tmp_
     reused = pipe.process(grant_ids=[grant_id])
     assert reused["reused"] == 1
     assert processor.calls == calls_before_reuse
+    engine.dispose()
+
+
+def test_chunk_reads_batched_artifacts_from_storage_root_outside_working_directory(
+    tmp_path, monkeypatch
+):
+    pipe, engine = build(tmp_path)
+    grant_id, _ = _seed_pdf(pipe, tmp_path)
+    pipe.processor = BatchedProcessor(total_pages=101)
+    assert pipe.process(grant_ids=[grant_id])["status"] == "complete"
+
+    unrelated_working_directory = tmp_path / "unrelated"
+    unrelated_working_directory.mkdir()
+    monkeypatch.chdir(unrelated_working_directory)
+
+    result = pipe.chunk(grant_ids=[grant_id])
+
+    assert result["chunks_created"] > 0
+    assert result["occurrences_created"] > 0
+    with pipe.sessions() as session:
+        chunks = list(session.scalars(select(Chunk).order_by(Chunk.page_start)))
+        chunk_ids = [chunk.id for chunk in chunks]
+        occurrences = list(
+            session.scalars(
+                select(ChunkOccurrence).where(ChunkOccurrence.chunk_id.in_(chunk_ids))
+            )
+        )
+    assert {chunk.page_start for chunk in chunks} == {1, 51, 101}
+    assert all(chunk.page_end == chunk.page_start for chunk in chunks)
+    assert all(
+        any(
+            reference.startswith("page-batch[")
+            for reference in chunk.locator["source_refs"]
+        )
+        for chunk in chunks
+    )
+    assert occurrences
     engine.dispose()
 
 

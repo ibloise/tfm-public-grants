@@ -1210,12 +1210,11 @@ class DocumentPreparation:
             "representations_seen": len(representations),
         }
 
-    @staticmethod
-    def _blocks(data, kind):
+    def _blocks(self, data, kind):
         if kind == "docling_json":
             from ..documents.chunking import StructuredDocumentReader
 
-            reader = StructuredDocumentReader(".")
+            reader = StructuredDocumentReader(self.storage.root)
             return reader._docling_blocks(data)
         text_value = data.get("text") if isinstance(data, dict) else str(data)
         output = []
