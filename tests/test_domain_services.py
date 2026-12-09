@@ -4,7 +4,7 @@ import json
 from sqlalchemy import func, select
 
 from test_corpus_pipeline import build
-from public_grants.investigation.service import investigate
+from public_grants.investigation.service import InvestigationStore, _same_objective, investigate
 from public_grants.eligibility.service import EligibilityService
 from public_grants.assistant.service import run_turn
 from public_grants.llm import GenerationResult
@@ -28,6 +28,15 @@ class ScriptedProvider:
             effective_model={'name':'synthetic-agent'},input_tokens=20,output_tokens=10,total_ms=2,finish_reason='stop')
 
 
+class ActionSequenceProvider:
+    model_identity={'model':'synthetic-agent'}
+    def __init__(self,actions):self.actions=iter(actions);self.calls=0;self.requests=[]
+    def generate(self,request):
+        self.calls+=1;self.requests.append(request)
+        return GenerationResult(response=json.dumps(next(self.actions)),provider='fixture',requested_model=request.model,
+            effective_model={'name':'synthetic-agent'},input_tokens=20,output_tokens=10,total_ms=2,finish_reason='stop')
+
+
 class StructuredProvider:
     model_identity={'model':'synthetic-reviewer'}
     def __init__(self,response):self.response=response
@@ -47,6 +56,13 @@ def test_model_runtime_selects_configured_role_and_persists_effective_configurat
         assert len(rows)==1 and rows[0].configuration_id
         assert rows[0].requested_model=='synthetic'
     engine.dispose()
+
+
+def test_equivalent_investigation_objectives_are_reused_but_distinct_questions_are_not():
+    assert _same_objective('Investigar los requisitos documentales de los beneficiarios',
+        'Investiga requisitos de documentación para beneficiarios')
+    assert not _same_objective('Requisitos documentales para beneficiarios',
+        'Excepciones y límites de presupuesto')
 
 
 class ChatProvider:
@@ -112,4 +128,85 @@ def test_investigation_reuses_controller_and_persists_research(tmp_path):
         assert session.scalar(select(func.count()).select_from(ConversationGrant))>=1
         from public_grants.persistence.models import ConversationResult
         assert session.scalar(select(func.count()).select_from(ConversationResult))>=2
+    engine.dispose()
+
+
+def _search_action(query):
+    return {'action':'search_evidence','arguments':{'query':query,'top_k':5}}
+
+
+def test_investigator_stops_overlapping_search_loops_and_reuses_partial(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
+    knowledge=KnowledgeService(pipeline=pipe)
+    grant=knowledge.get_grant('bdns','B-1')
+    rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
+    assert rows
+    # El segundo término de búsqueda conserva el mismo conjunto de evidencias.
+    knowledge.search_chunks=lambda query,**filters: rows
+    provider=ActionSequenceProvider([
+        _search_action('requisitos memoria'),_search_action('memoria requisitos actualizados'),
+        {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
+        {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
+        *[_search_action(f'requisitos documentación {index}') for index in range(8)]])
+    result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',
+        objective='Investigar requisitos de la memoria técnica',provider=provider,
+        model='synthetic-agent',max_iterations=12)
+    assert result['status']=='partial'
+    assert provider.calls==4
+    actions=InvestigationStore(knowledge.sessions,knowledge).actions(result['evaluation_id'])
+    assert actions[0]['result']['evidence_ids']==actions[1]['result']['evidence_ids']
+    assert actions[1]['status']=='repeated'
+    assert actions[2]['status']=='deferred' and actions[3]['status']=='deferred'
+    assert 'ciclo' in provider.requests[0].messages[0]['content'].casefold()
+    progress=json.loads(provider.requests[2].messages[1]['content'])['research_progress']
+    assert progress['consolidation_required'] and 'E001' in progress['available_evidence_ids']
+    assert progress['recent_searches'][-1]['overlap_ratio']==1.0
+    reused=investigate(knowledge=knowledge,source='bdns',identifier='B-1',
+        objective='investigar requisitos memoria técnica',provider=provider,
+        model='synthetic-agent',max_iterations=12)
+    assert reused['status']=='partial' and reused['reused'] is True
+    assert provider.calls==4
+    engine.dispose()
+
+
+def test_investigator_records_supported_partial_findings_and_rejects_unsupported_conclusion(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    grant=knowledge.get_grant('bdns','B-1');rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
+    knowledge.search_chunks=lambda query,**filters: rows
+    provider=ActionSequenceProvider([
+        _search_action('requisitos memoria'),
+        {'action':'update_memory','arguments':{'changes':{'findings':[{'statement':'Se solicita una memoria técnica.',
+            'kind':'requirement','obligation':'mandatory','evidence_ids':['E001']}],
+            'pending_questions':['¿Qué formato debe tener?'],'coverage_status':'insufficient'}}},
+        {'action':'finish_evaluation','arguments':{'status':'partial',
+            'conclusion':'La documentación solicita una memoria técnica según F001.'}}])
+    result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
+        provider=provider,model='synthetic-agent',max_iterations=5)
+    assert result['status']=='partial'
+    assert result['findings'][0]['references'][0]['evidence_id']=='E001'
+    assert result['pending_questions']==['¿Qué formato debe tener?']
+    assert 'F001' in result['conclusion']
+
+    unsupported=ActionSequenceProvider([
+        _search_action('requisitos memoria'),
+        {'action':'update_memory','arguments':{'changes':{'findings':[{'statement':'Se solicita una memoria técnica.',
+            'kind':'requirement','obligation':'mandatory','evidence_ids':['E001']}],
+            'coverage_status':'sufficient'}}},
+        {'action':'finish_evaluation','arguments':{'conclusion':'La convocatoria prohíbe entidades extranjeras.'}}])
+    rejected=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='¿Se prohíben entidades extranjeras?',
+        provider=unsupported,model='synthetic-agent',max_iterations=5)
+    assert rejected['status']=='partial'
+    assert 'prohíbe entidades extranjeras' not in rejected['conclusion']
+    assert rejected['findings']
+    engine.dispose()
+
+
+def test_investigator_iteration_exhaustion_finishes_partial_not_complete(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    provider=ActionSequenceProvider([{'action':'read_memory','arguments':{}} for _ in range(12)])
+    result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Resolver condiciones',
+        provider=provider,model='synthetic-agent',max_iterations=12)
+    assert provider.calls==12 and result['metrics']['iterations']==12
+    assert result['status']=='partial' and not result['findings']
+    assert 'sustentada' in result['conclusion']
     engine.dispose()

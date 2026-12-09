@@ -7,14 +7,14 @@ from sqlalchemy import func,select
 from streamlit.testing.v1 import AppTest
 
 from test_corpus_pipeline import build
-from test_domain_services import ChatProvider,ScriptedProvider,StructuredProvider
+from test_domain_services import ActionSequenceProvider,ChatProvider,ScriptedProvider,StructuredProvider
 from public_grants.investigation.service import investigation_fingerprint
 from public_grants.assistant.service import run_turn
 from public_grants.assistant.service import ConversationStore
 from public_grants.llm import GenerationResult
 from public_grants.application import ApplicationService
 from public_grants.knowledge import KnowledgeService
-from public_grants.persistence.models import (Conversation,ConversationResult,Message,Turn,SearchRun)
+from public_grants.persistence.models import (ActionExecution,Conversation,ConversationResult,Message,Turn,SearchRun)
 
 
 class FailedOnceProvider:
@@ -269,6 +269,40 @@ def test_two_turn_discovery_then_investigation_compacts_large_official_metadata(
         persisted=session.scalar(select(ConversationResult).where(ConversationResult.conversation_id==first['conversation_id'],
             ConversationResult.kind=='call'))
         assert persisted.artifact['official']['source_metadata']['api_response']['debug_payload'].startswith('technical-marker')
+    engine.dispose()
+
+
+def test_chat_orchestrator_receives_terminal_partial_investigation_status(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
+    knowledge=KnowledgeService(pipeline=pipe)
+    grant=knowledge.get_grant('bdns','B-1')
+    rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
+    assert rows
+    knowledge.search_chunks=lambda query,**filters: rows
+    chat=ChatProvider([
+        {'action':'search_calls','arguments':{'query':'energía','top_k':5,'filters':{'source':'bdns'}}},
+        {'action':'investigate_call','arguments':{'call_ref':'C001','objective':'Investiga requisitos documentales'}},
+        {'action':'respond','arguments':{'answer':'La investigación quedó parcial; consulta C001 para los hallazgos sustentados.',
+            'references':['C001'],'pending_questions':[],'recommended_refs':[]}},
+    ])
+    investigator=ActionSequenceProvider([
+        {'action':'search_evidence','arguments':{'query':'requisitos memoria'}},
+        {'action':'search_evidence','arguments':{'query':'memoria requisitos ampliados'}},
+        {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
+        {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
+    ])
+    result=run_turn(knowledge=knowledge,conversation_id=None,message='Investiga los requisitos de una convocatoria',
+        provider=chat,model='synthetic-chat',investigator_provider=investigator,
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
+    assert result['status']=='completed',result
+    with pipe.sessions() as session:
+        investigation=session.scalar(select(ConversationResult).where(
+            ConversationResult.conversation_id==result['conversation_id'],ConversationResult.kind=='investigation'))
+        assert investigation.artifact['status']=='partial'
+        action=session.scalar(select(ActionExecution).where(ActionExecution.conversation_id==result['conversation_id'],
+            ActionExecution.name=='investigate_call'))
+        assert action.output['status']=='partial'
+        assert 'No reinicies' in action.output['instruction']
     engine.dispose()
 
 

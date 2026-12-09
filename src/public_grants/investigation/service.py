@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 import json, uuid
+import re, unicodedata
 
 from sqlalchemy import select
 
@@ -12,7 +14,7 @@ from ..persistence.models import (ActionExecution, Chunk, DocumentRepresentation
     ModelInference, PendingQuestion, IndexedDocument)
 from ..documents.tokens import TokenEstimator
 from .controller import InvestigationController
-from .tools import InvestigationToolSupport
+from .tools import InvestigationToolSupport, _overlap
 
 
 def _now(): return datetime.now(timezone.utc).isoformat()
@@ -160,16 +162,26 @@ class InvestigationTools(InvestigationToolSupport):
         self.call_context=call_context;self.memory=memory;self.objective=objective;self.context_window=context_window
         self.max_generation_tokens=max_generation_tokens;self.token_estimator=TokenEstimator();self.evidence_read_budget=3000
         self.evidence_by_id={x['evidence_id']:x for x in store.evidences(evaluation_id)}
-        self.evidence_keys={x.get('identity_key'):x['evidence_id'] for x in self.evidence_by_id.values() if x.get('identity_key')};self.searches={}
+        self.evidence_keys={x.get('identity_key'):x['evidence_id'] for x in self.evidence_by_id.values() if x.get('identity_key')}
+        self.searches={};self.search_history=[];self.seen_search_evidence=set(self.evidence_by_id)
+        self.searched_evidence_since_update=set();self.research_actions_since_update=0
     def search_evidence(self,query,top_k=5):
         key=self._query_key(query)
-        if key in self.searches:return {'repeated':True,'evidence_ids':self.searches[key]}
+        if key in self.searches:
+            ids=self.searches[key];self._record_research_action(ids)
+            self.search_history.append({'query':query,'evidence_ids':ids,'new_evidence_count':0,
+                'overlap_ratio':1.0 if ids else 0.0})
+            return {'repeated':True,'evidence_ids':ids,'new_evidence_ids':[],
+                'overlap_ratio':1.0 if ids else 0.0,
+                'instruction':'La búsqueda ya se ejecutó; interpreta y registra evidencia antes de continuar.'}
         status=self.knowledge.preparation(self._grant_id())
         limits=status.get('limitations',[])
         if status.get('documentary_investigation')!='ready':
             self.memory['coverage_limitations']=list(dict.fromkeys(self.memory.get('coverage_limitations',[])+limits+['La cobertura documental no está preparada; los resultados vacíos no descartan requisitos.']))
         budget=max(0,self._available_evidence_budget(query))
-        if budget<128:return {'query':query,'evidence':[],'evidence_ids':[],'limitations':limits,'empty_reason':'context_budget_exhausted'}
+        if budget<128:
+            self._record_research_action()
+            return {'query':query,'evidence':[],'evidence_ids':[],'limitations':limits,'empty_reason':'context_budget_exhausted'}
         found=self.knowledge.search_chunks(query,grant_id=self._grant_id(),limit=top_k);items=[]
         for result in found:
             full=self.knowledge.get_chunk(result['chunk_id'],grant_id=self._grant_id());p=(full.get('provenance') or [{}])[0]
@@ -179,11 +191,17 @@ class InvestigationTools(InvestigationToolSupport):
                 'representation_sha256':p.get('representation_sha256'),'text_fingerprint':__import__('hashlib').sha256(result['text'].encode()).hexdigest(),
                 'occurrences':result.get('occurrences',[]),'document_references':[{'capture_id':p.get('capture_id'),'reference_id':p.get('reference_id'),'provenance':p.get('provenance',{})}]}
             registered=self._register(item,origin='search');items.append(self._for_model(registered))
-        ids=[x['evidence_id'] for x in items];self.searches[key]=ids
-        return {'query':query,'evidence':items,'evidence_ids':ids,'candidate_count':len(found),'limitations':limits,
+        ids=[x['evidence_id'] for x in items];new_ids=sorted(set(ids)-self.seen_search_evidence)
+        overlap=_overlap(ids,self.seen_search_evidence)
+        repeated=bool(ids) and (not new_ids or overlap>=0.8)
+        self.searches[key]=ids;self._record_research_action(ids);self.seen_search_evidence.update(ids)
+        self.search_history.append({'query':query,'evidence_ids':ids,'new_evidence_count':len(new_ids),'overlap_ratio':overlap})
+        return {'query':query,'evidence':items,'evidence_ids':ids,'new_evidence_ids':new_ids,
+            'overlap_ratio':overlap,'repeated':repeated,'candidate_count':len(found),'limitations':limits,
             'empty_reason':None if found else ('incomplete_index' if status.get('documentary_investigation')!='ready' else 'no_matches')}
     def expand_evidence(self,evidence_id):
         if evidence_id not in self.evidence_by_id:raise KeyError(f'Evidencia desconocida: {evidence_id}')
+        self._record_research_action()
         center=self.evidence_by_id[evidence_id]['chunk_ids'][0];rows=self.knowledge.expand_chunk(center,grant_id=self._grant_id())
         expanded=[]
         for row in rows:
@@ -280,12 +298,13 @@ def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_
     store=InvestigationStore(knowledge.sessions,knowledge,conversation_id=conversation_id,turn_id=turn_id,model_service_traced=traced)
     if evaluation_id is None:
         with knowledge.sessions() as s:
-            prior=s.scalar(select(Investigation).where(Investigation.grant_id==grant_id,
-                Investigation.document_fingerprint==fingerprint,Investigation.objective==objective.strip(),
-                Investigation.configuration_fingerprint==config_fingerprint).order_by(Investigation.created_at.desc()))
-        if prior and prior.status=='completed':
+            candidates=list(s.scalars(select(Investigation).where(Investigation.grant_id==grant_id,
+                Investigation.document_fingerprint==fingerprint,
+                Investigation.configuration_fingerprint==config_fingerprint).order_by(Investigation.created_at.desc())))
+        prior=next((item for item in candidates if _same_objective(item.objective,objective)),None)
+        if prior and prior.status in {'completed','partial','failed','interrupted'}:
             cached=store.result(prior.id)
-            if cached:return {**cached,'reused':True}
+            if cached:return {**cached,'reused':True,'reused_for_objective':objective.strip()}
         if prior:
             evaluation_id=prior.id
             manifest=store.manifest(evaluation_id);memory=store.memory(evaluation_id)
@@ -315,3 +334,27 @@ def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_
         status=result.get('status') if isinstance(result,dict) else 'unknown',
         findings=len(result.get('findings',[])) if isinstance(result,dict) else 0)
     return result
+
+
+def _same_objective(left,right):
+    def tokens(value):
+        normalized=unicodedata.normalize('NFKD',str(value or '').casefold())
+        normalized=''.join(char for char in normalized if not unicodedata.combining(char))
+        ignored={'de','del','la','el','los','las','un','una','y','o','sobre','para','por','en','a','the','of','and','for','to',
+            'investiga','investigar','investigue','revisar','analiza','analizar','consulta','consultar'}
+        suffixes=('aciones','acion','encias','encia','imientos','imiento','ales','ario','aria','arios','arias',
+            'icos','icas','ico','ica','es','s')
+        result=set()
+        for word in re.findall(r'[a-z0-9]+',normalized):
+            if word in ignored:continue
+            for suffix in suffixes:
+                if word.endswith(suffix) and len(word)-len(suffix)>=4:
+                    word=word[:-len(suffix)];break
+            result.add(word)
+        return result
+    first,second=tokens(left),tokens(right)
+    if not first or not second:return False
+    shared=len(first&second);overlap=shared/len(first|second)
+    similarity=SequenceMatcher(None,' '.join(sorted(first)),' '.join(sorted(second))).ratio()
+    containment=shared/min(len(first),len(second))
+    return overlap>=0.8 or (shared>=3 and containment>=0.75) or (min(len(first),len(second))>=2 and similarity>=0.86)

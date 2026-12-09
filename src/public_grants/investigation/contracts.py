@@ -42,7 +42,10 @@ def validate_action(value):
     elif action=='finish_evaluation':
         conclusion=arguments.get('conclusion')
         if not isinstance(conclusion,str) or not conclusion.strip():raise ActionValidationError('finish_evaluation requiere conclusion.')
-        arguments={'conclusion':conclusion.strip()}
+        status=arguments.get('status','completed')
+        if status not in {'completed','partial'}:raise ActionValidationError('status debe ser completed o partial.')
+        if set(arguments)-{'conclusion','status'}:raise ActionValidationError('finish_evaluation solo acepta conclusion y status.')
+        arguments={'conclusion':conclusion.strip(),'status':status}
     elif action=='read_memory':
         ids=arguments.get('finding_ids')
         offset=arguments.get('offset',0);limit=arguments.get('limit',20)

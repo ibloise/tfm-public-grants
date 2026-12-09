@@ -302,7 +302,9 @@ class ConversationTools(ConversationToolSupport):
         ref=self.store.save_result(self.conversation_id,'investigation',result,f"Investigación {result['status']}.",turn_id=self.turn_id)
         return {'kind':'investigation','result_id':ref['result_id'],'evaluation_id':result['evaluation_id'],
             'status':result['status'],'conclusion':result['conclusion'],'findings':result['findings'],
-            'coverage_limitations':result['coverage_limitations'],'call_ref':self.store.call_reference(self.conversation_id,source,str(call_id))}
+            'coverage_limitations':result['coverage_limitations'],'reused':bool(result.get('reused')),
+            'instruction':'Resultado terminal. No reinicies un objetivo equivalente; usa estos hallazgos sustentados y comunica las limitaciones.',
+            'call_ref':self.store.call_reference(self.conversation_id,source,str(call_id))}
     def assess_call(self,source,call_id):
         profile=self.read_profile();state=self.store.load(self.conversation_id)
         if not any(x.get('source')==source and str(x.get('call_id'))==str(call_id) for x in state.get('selected_calls',[])):

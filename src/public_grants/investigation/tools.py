@@ -6,10 +6,18 @@ from datetime import datetime,timezone
 class InvestigationToolSupport:
     def restore_actions(self, actions):
         for row in actions:
-            if row.get('action') == 'search_evidence' and row.get('status') == 'completed':
-                query = row.get('arguments', {}).get('query')
-                if query:
-                    self.searches[self._query_key(query)] = list(row.get('result', {}).get('evidence_ids', []))
+            name=row.get('action');result=row.get('result') or {}
+            if name in {'search_evidence','read_evidence','expand_evidence'} and row.get('status') in {'completed','repeated'}:
+                self.research_actions_since_update+=1
+            if name=='update_memory' and row.get('status')=='completed':
+                self.research_actions_since_update=0;self.searched_evidence_since_update.clear()
+            if name=='search_evidence' and row.get('status') in {'completed','repeated'}:
+                query=row.get('arguments',{}).get('query');ids=list(result.get('evidence_ids',[]))
+                if query:self.searches[self._query_key(query)]=ids
+                self.search_history.append({'query':query or '', 'evidence_ids':ids,
+                    'new_evidence_count':len(set(ids)-self.seen_search_evidence),
+                    'overlap_ratio':_overlap(ids,self.seen_search_evidence)})
+                self.seen_search_evidence.update(ids)
 
     @staticmethod
     def _query_key(query):return hashlib.sha256(" ".join(query.casefold().split()).encode()).hexdigest()
@@ -30,6 +38,7 @@ class InvestigationToolSupport:
     def read_evidence(self,evidence_ids):
             missing=[item for item in evidence_ids if item not in self.evidence_by_id]
             if missing:raise KeyError(f'Evidencias no disponibles en esta evaluación: {missing}')
+            self._record_research_action(evidence_ids)
             budget=max(0,self._available_evidence_budget('read_evidence'))
             selected=[];omitted=[];used=0
             for eid in evidence_ids:
@@ -122,6 +131,7 @@ class InvestigationToolSupport:
             self.memory['findings']=sorted(findings.values(),key=lambda x:x['id'])
             self.memory['retired_finding_ids']=list(dict.fromkeys(self.memory.get('retired_finding_ids',[])+retired_ids))
             self.memory['finding_sequence']=max(int(self.memory.get('finding_sequence',0)),current_max,next_number-1)
+            self.research_actions_since_update=0;self.searched_evidence_since_update.clear()
             return {'findings_registered':added,'findings_retired':retired_ids,
                 'finding_count':len(self.memory['findings']),
                 'pending_question_count':len(self.memory.get('pending_questions',[]))}
@@ -141,6 +151,7 @@ class InvestigationToolSupport:
             return saved
 
 
+    @staticmethod
     def _for_model(item):
             refs=[]
             for ref in item.get('document_references',[]):
@@ -160,6 +171,18 @@ class InvestigationToolSupport:
                 result['applicability']={k:applicability.get(k) for k in ('classification','basis','directly_applicable')}
             return result
 
+    def progress_summary(self):
+            return {'research_actions_since_memory_update':self.research_actions_since_update,
+                'available_evidence_ids':list(self.evidence_by_id)[-24:],
+                'new_evidence_ids_since_memory_update':sorted(self.searched_evidence_since_update)[-12:],
+                'recent_searches':[{'query':row['query'][:120],'new_evidence_count':row['new_evidence_count'],
+                    'overlap_ratio':round(row['overlap_ratio'],2),'evidence_ids':row['evidence_ids'][:8]}
+                    for row in self.search_history[-6:]]}
+
+    def _record_research_action(self,evidence_ids=()):
+            self.research_actions_since_update+=1
+            self.searched_evidence_since_update.update(evidence_ids)
+
 
 def _strings(value):
     if not isinstance(value,list):raise ValueError('El valor debe ser una lista de textos.')
@@ -168,3 +191,8 @@ def _strings(value):
 
 
 def _now():return datetime.now(timezone.utc).isoformat()
+
+def _overlap(evidence_ids,prior_ids):
+    current=set(evidence_ids)
+    if not current:return 0.0
+    return len(current & set(prior_ids))/len(current)

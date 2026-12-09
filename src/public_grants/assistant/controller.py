@@ -26,6 +26,9 @@ SYSTEM_PROMPT=(
     'search_calls.filters.identifier: el catálogo busca esa identidad directamente y no la sustituye por otra similar. '
     'Tras localizar una convocatoria solicitada para investigación, llama a investigate_call; para evaluar elegibilidad, '
     'selecciónala y llama a assess_call. get_call solo consulta la ficha y no satisface una solicitud de investigación. '
+    'Una investigación parcial, fallida o interrumpida devuelve su estado y los hallazgos sustentados: presenta ese resultado '
+    'y no reinicies la misma investigación con objetivo equivalente. Solo inicia otra si el usuario plantea una cuestión distinta '
+    'o aporta una razón concreta para ampliar el alcance; no repitas por no haber obtenido un resultado completo. '
     'No repitas una operación ya completada con argumentos equivalentes; usa su resultado y avanza. '
     'No repitas get_call sin una finalidad concreta. Si una referencia falla, corrígela con las referencias válidas proporcionadas. Si falta información, '
     'formula preguntas concretas. En cada iteración devuelve una única acción JSON, sin razonamiento ni texto adicional.'
@@ -467,7 +470,7 @@ def _context_tool_result(value):
     if kind in {'investigation','assessment'}:
         keys=('kind','result_id','evaluation_id','assessment_id','call_ref','source','call_id','status',
             'conclusion','summary','objective','evidence_ids','evidence_references','findings','requirements',
-            'coverage_status','coverage_limitations','pending_questions','already_completed','instruction')
+            'coverage_status','coverage_limitations','pending_questions','already_completed','reused','instruction')
         return _safe_context_value({key:value[key] for key in keys if key in value})
     return _safe_context_value(value)
 
