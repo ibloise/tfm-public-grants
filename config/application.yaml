@@ -22,6 +22,7 @@ models:
 processing:
   processor: docling
   version: '2'
+  page_batch_size: 50
   options:
     allowed_formats: [pdf, docx]
     pdf:

@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import shutil
 import tempfile
 from hashlib import sha256
 from pathlib import Path
@@ -52,6 +53,34 @@ class DocumentStorage:
             finally:
                 if os.path.exists(tmp):
                     os.unlink(tmp)
+        return target, digest
+
+    def put_file(self, source, *, derived=False, suffix=""):
+        """Persiste un archivo sin cargar todo su contenido en memoria."""
+        source = Path(source)
+        digest_builder = hashlib.sha256()
+        with source.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest_builder.update(block)
+        digest = digest_builder.hexdigest()
+        base = self.derived if derived else self.originals
+        directory = base / digest[:2]
+        directory.mkdir(parents=True, exist_ok=True)
+        target = directory / (digest + suffix)
+        if not target.exists():
+            fd, temporary = tempfile.mkstemp(dir=target.parent, prefix=".pending-")
+            try:
+                with os.fdopen(fd, "wb") as destination, source.open("rb") as stream:
+                    shutil.copyfileobj(stream, destination, length=1024 * 1024)
+                    destination.flush()
+                    os.fsync(destination.fileno())
+                try:
+                    os.link(temporary, target)
+                except FileExistsError:
+                    pass
+            finally:
+                if os.path.exists(temporary):
+                    os.unlink(temporary)
         return target, digest
 
     def verify_path(self, path, digest, size_bytes):

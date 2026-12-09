@@ -25,6 +25,12 @@ sesiones a través de servicios, pero no importan vistas de Streamlit ni la CLI.
 procedencia, y `classify-objects` permite reclasificarlos localmente. La etapa de
 procesamiento excluye páginas HTML genéricas y formatos no compatibles sin borrar
 originales ni referencias.
+Los PDF de más de `processing.page_batch_size` páginas (50 por defecto) usan el
+`page_range` nativo de Docling. Cada rango completado se conserva bajo su tarea
+para poder reanudar; la representación consolidada solo se registra al terminar
+todos los lotes. La estrategia, el SHA-256 original y los rangos quedan en la
+representación índice. Este límite operativo no cambia la huella de las
+representaciones existentes.
 La CLI y Streamlit llaman a `ApplicationService`, que compone las sesiones,
 el proveedor de embeddings y el runtime de modelos. El módulo `ui/chat.py`
 renderiza cada turno y usa los casos de uso públicos para selección contextual,

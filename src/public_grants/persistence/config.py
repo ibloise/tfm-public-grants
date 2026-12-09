@@ -47,7 +47,14 @@ class ModelsConfig(StrictModel):
 class ProcessingConfig(StrictModel):
     processor: str
     version: str
+    page_batch_size: int = 50
     options: dict = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def valid_page_batch_size(self):
+        if self.page_batch_size < 1:
+            raise ValueError("page_batch_size debe ser positivo")
+        return self
 
 
 class ChunkingConfig(StrictModel):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import inspect
 import time
 
 from ..corpus.progress import emit_progress
@@ -136,13 +137,78 @@ class DoclingProcessor:
 
     def process(self, path):
         self.validate()
-        document = self._converter.convert(str(path)).document
-        return {
+        result = self._converter.convert(str(path))
+        document = result.document
+        output = {
             "document_json": document.export_to_dict(),
             "markdown": document.export_to_markdown(),
             "language": None,
             "version": self.config.processing.version,
         }
+        del document, result
+        gc.collect()
+        return output
+
+    def page_count(self, path):
+        """Cuenta páginas con el mismo backend PDF que emplea Docling."""
+        import pypdfium2
+
+        document = pypdfium2.PdfDocument(str(path))
+        try:
+            return len(document)
+        finally:
+            document.close()
+
+    def process_pages(
+        self,
+        path,
+        *,
+        page_start,
+        page_end,
+        batch_number,
+        total_batches,
+        total_pages,
+    ):
+        """Procesa un rango inclusivo con el filtro nativo de Docling."""
+        self.validate()
+        if "page_range" not in inspect.signature(self._converter.convert).parameters:
+            raise RuntimeError(
+                "La versión instalada de Docling no admite convert(page_range=...)."
+            )
+        from ..observability import log_rss
+
+        started = time.monotonic()
+        fields = {
+            "batch_number": batch_number,
+            "total_batches": total_batches,
+            "page_start": page_start,
+            "page_end": page_end,
+            "total_pages": total_pages,
+        }
+        log_rss("docling_batch_started", **fields)
+        result = self._converter.convert(str(path), page_range=(page_start, page_end))
+        document = result.document
+        output = {
+            "document_json": document.export_to_dict(),
+            "markdown": document.export_to_markdown(),
+            "language": None,
+            "version": self.config.processing.version,
+            "page_start": page_start,
+            "page_end": page_end,
+        }
+        log_rss(
+            "docling_batch_exported",
+            **fields,
+            duration_seconds=time.monotonic() - started,
+        )
+        del document, result
+        gc.collect()
+        log_rss(
+            "docling_batch_released",
+            **fields,
+            duration_seconds=time.monotonic() - started,
+        )
+        return output
 
     def close(self):
         """Libera las tuberías y modelos retenidos por el conversor de esta etapa."""

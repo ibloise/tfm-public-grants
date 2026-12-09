@@ -517,6 +517,61 @@ class StructuredDocumentReader:
                 )
 
     def _docling_blocks(self, data):
+        if data.get("schema_name") == "DoclingBatchedDocument":
+            blocks = []
+            for batch in data.get("batches", []):
+                artifact = self._read_artifact(
+                    batch["document_path"], batch["document_sha256"]
+                )
+                if artifact is None:
+                    raise ValueError(
+                        f"Representación ausente o corrupta del lote {batch['number']}"
+                    )
+                batch_data, _ = artifact
+                boundary = (
+                    f"Discontinuidad estructural: páginas {batch['page_start']}–"
+                    f"{batch['page_end']} (lote {batch['number']}/"
+                    f"{data['total_batches']})"
+                )
+                for block in self._docling_document_blocks(batch_data):
+                    batch_prefix = f"page-batch[{batch['number']}]"
+                    source_path = f"{batch_prefix}:{block.source_path}"
+                    source_refs = tuple(
+                        f"{batch_prefix}:{reference}" for reference in block.source_refs
+                    )
+                    blocks.append(
+                        DocumentBlock(
+                            block.block_type,
+                            block.text,
+                            len(blocks),
+                            (boundary, *block.section_hierarchy),
+                            source_path,
+                            source_refs,
+                            block.page_start,
+                            block.page_end,
+                            f"{batch_prefix}:{block.group_key}",
+                            {
+                                **block.metadata,
+                                **(
+                                    {
+                                        "table_ref": (
+                                            f"{batch_prefix}:{block.metadata['table_ref']}"
+                                        )
+                                    }
+                                    if block.metadata.get("table_ref")
+                                    else {}
+                                ),
+                                "processing_batch": batch["number"],
+                                "processing_batch_total": data["total_batches"],
+                            },
+                            block.occurrence_contexts,
+                        )
+                    )
+            return blocks
+
+        return self._docling_document_blocks(data)
+
+    def _docling_document_blocks(self, data):
         # Docling's public model restores reference resolution and ordered body traversal.
         from docling_core.types.doc import ContentLayer, DoclingDocument
 

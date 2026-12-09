@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import gc
 import os
 import re
 import shutil
@@ -38,6 +39,7 @@ from ..persistence.models import (
     IndexedDocument,
     ProcessingTask,
 )
+from ..observability import log_rss, rss_snapshot
 from .storage import DocumentStorage
 
 
@@ -459,6 +461,54 @@ class DocumentPreparation:
                     duration_seconds=time.monotonic() - document_started,
                 )
                 continue
+            total_pages = None
+            use_page_batches = False
+            page_batch_size = self.config.processing.page_batch_size
+            if detection.format == "pdf" and callable(
+                getattr(self.processor, "page_count", None)
+            ):
+                try:
+                    total_pages = self.processor.page_count(source)
+                except Exception as exc:
+                    failed += 1
+                    done += 1
+                    errors.append(
+                        {"object_id": obj.id, "sha256": obj.sha256, "error": str(exc)}
+                    )
+                    with self.sessions.begin() as s:
+                        row = s.get(DocumentObject, obj.id)
+                        row.processing_status = "failed"
+                        row.processing_detail = (
+                            f"page_count: {type(exc).__name__}: {exc}"
+                        )
+                    emit_progress(
+                        progress,
+                        "process",
+                        "page_count_failed",
+                        object_id=obj.id,
+                        sha256=obj.sha256,
+                        error=str(exc),
+                        processed=done,
+                        failed=failed,
+                        **rss_snapshot(),
+                    )
+                    continue
+                use_page_batches = total_pages > page_batch_size
+                emit_progress(
+                    progress,
+                    "process",
+                    "page_counted",
+                    object_id=obj.id,
+                    total_pages=total_pages,
+                    page_batch_size=page_batch_size,
+                    batched=use_page_batches,
+                )
+                if use_page_batches and not callable(
+                    getattr(self.processor, "process_pages", None)
+                ):
+                    raise _RecoverableDocumentError(
+                        "El procesador no admite procesamiento PDF por rangos de páginas."
+                    )
             if detection.format in {"pdf", "docx"}:
                 if self.processor is None:
                     raise RuntimeError(
@@ -467,20 +517,42 @@ class DocumentPreparation:
                 if not docling_validated and hasattr(self.processor, "validate"):
                     self.processor.validate()
                     docling_validated = True
-            task_id = str(uuid.uuid4())
-            with self.sessions.begin() as s:
-                s.add(
-                    ProcessingTask(
-                        id=task_id,
-                        object_id=obj.id,
-                        processor=self.config.processing.processor,
-                        version=self.config.processing.version,
-                        config=cfg,
-                        status="running",
-                    )
+            if use_page_batches:
+                task_id, batch_state = self._start_page_batch_task(
+                    obj.id,
+                    config_hash=config_hash,
+                    config=cfg,
+                    total_pages=total_pages,
+                    batch_size=page_batch_size,
+                    source_sha256=obj.sha256,
                 )
+            else:
+                task_id = str(uuid.uuid4())
+                batch_state = None
+                with self.sessions.begin() as s:
+                    s.add(
+                        ProcessingTask(
+                            id=task_id,
+                            object_id=obj.id,
+                            processor=self.config.processing.processor,
+                            version=self.config.processing.version,
+                            config=cfg,
+                            status="running",
+                        )
+                    )
             try:
-                if official_description or detection.format == "text":
+                if use_page_batches:
+                    output = self._process_pdf_batches(
+                        source,
+                        object_id=obj.id,
+                        task_id=task_id,
+                        state=batch_state,
+                        total_pages=total_pages,
+                        batch_size=page_batch_size,
+                        source_sha256=obj.sha256,
+                        progress=progress,
+                    )
+                elif official_description or detection.format == "text":
                     from ..documents.text import strip_html
 
                     try:
@@ -509,35 +581,14 @@ class DocumentPreparation:
                             output = self.processor.process(compatible_input)
                         except Exception as exc:
                             raise _RecoverableDocumentError(str(exc)) from exc
-                files = []
-                kinds = (
-                    [
-                        ("normalized_json", "document_json", ".json"),
-                        ("markdown", "markdown", ".md"),
-                    ]
-                    if output.get("api_description") or detection.format == "text"
-                    else [
-                        ("docling_json", "document_json", ".json"),
-                        ("markdown", "markdown", ".md"),
-                    ]
-                )
-                for kind, key, suffix in kinds:
-                    if key not in output or output[key] is None:
-                        continue
-                    content = (
-                        output[key]
-                        if isinstance(output[key], bytes)
-                        else (
-                            _json(output[key]).encode()
-                            if kind == "docling_json"
-                            else str(output[key]).encode()
-                        )
-                    )
-                    path, digest = self.storage.put(
-                        content, derived=True, suffix=suffix
-                    )
-                    files.append(
-                        (kind, path.relative_to(self.storage.root).as_posix(), digest)
+                files = output.pop("_stored_files", None)
+                if files is None:
+                    files = self._store_output_representations(
+                        output,
+                        docling=(
+                            not output.get("api_description")
+                            and detection.format in {"pdf", "docx"}
+                        ),
                     )
                 with self.sessions.begin() as s:
                     if not files:
@@ -625,6 +676,342 @@ class DocumentPreparation:
             "errors": errors,
             "status": "partial" if failed else "complete",
         }
+
+    def _store_output_representations(self, output, *, docling):
+        files = []
+        kinds = (
+            [
+                ("docling_json", "document_json", ".json"),
+                ("markdown", "markdown", ".md"),
+            ]
+            if docling
+            else [
+                ("normalized_json", "document_json", ".json"),
+                ("markdown", "markdown", ".md"),
+            ]
+        )
+        for kind, key, suffix in kinds:
+            if key not in output or output[key] is None:
+                continue
+            content = (
+                output[key]
+                if isinstance(output[key], bytes)
+                else (
+                    _json(output[key]).encode()
+                    if kind.endswith("json")
+                    else str(output[key]).encode()
+                )
+            )
+            path, digest = self.storage.put(content, derived=True, suffix=suffix)
+            files.append((kind, path.relative_to(self.storage.root).as_posix(), digest))
+        return files
+
+    def _start_page_batch_task(
+        self,
+        object_id,
+        *,
+        config_hash,
+        config,
+        total_pages,
+        batch_size,
+        source_sha256,
+    ):
+        strategy = "docling_pdf_page_ranges_v1"
+        with self.sessions.begin() as session:
+            previous_tasks = list(
+                session.scalars(
+                    select(ProcessingTask)
+                    .where(
+                        ProcessingTask.object_id == object_id,
+                        ProcessingTask.processor == self.config.processing.processor,
+                        ProcessingTask.version == self.config.processing.version,
+                        ProcessingTask.status.in_(["running", "failed"]),
+                    )
+                    .order_by(ProcessingTask.created_at.desc())
+                )
+            )
+            task = next(
+                (
+                    item
+                    for item in previous_tasks
+                    if item.config.get("strategy") == strategy
+                    and item.config.get("processing_fingerprint") == config_hash
+                    and item.config.get("page_batch_size") == batch_size
+                    and item.config.get("total_pages") == total_pages
+                ),
+                None,
+            )
+            if task is None:
+                task_config = {
+                    **config,
+                    "strategy": strategy,
+                    "processing_fingerprint": config_hash,
+                    "page_batch_size": batch_size,
+                    "total_pages": total_pages,
+                    "source_object_id": object_id,
+                    "source_sha256": source_sha256,
+                    "batches": [],
+                }
+                task = ProcessingTask(
+                    id=str(uuid.uuid4()),
+                    object_id=object_id,
+                    processor=self.config.processing.processor,
+                    version=self.config.processing.version,
+                    config=task_config,
+                    status="running",
+                )
+                session.add(task)
+            else:
+                task.status = "running"
+                task.error = None
+                task.finished_at = None
+            return task.id, dict(task.config)
+
+    def _process_pdf_batches(
+        self,
+        source,
+        *,
+        object_id,
+        task_id,
+        state,
+        total_pages,
+        batch_size,
+        source_sha256,
+        progress,
+    ):
+        from math import ceil
+
+        total_batches = ceil(total_pages / batch_size)
+        completed = {item["number"]: item for item in state.get("batches", [])}
+        batch_artifacts = []
+        reused_count = 0
+        for number in range(1, total_batches + 1):
+            page_start = (number - 1) * batch_size + 1
+            page_end = min(number * batch_size, total_pages)
+            previous = completed.get(number)
+            if (
+                previous
+                and previous.get("status") == "complete"
+                and self._batch_artifacts_valid(previous)
+                and previous.get("page_start") == page_start
+                and previous.get("page_end") == page_end
+            ):
+                batch_artifacts.append(previous)
+                reused_count += 1
+                emit_progress(
+                    progress,
+                    "process",
+                    "page_batch_reused",
+                    object_id=object_id,
+                    batch_number=number,
+                    total_batches=total_batches,
+                    page_start=page_start,
+                    page_end=page_end,
+                    total_pages=total_pages,
+                    reused_batches=reused_count,
+                    **rss_snapshot(),
+                )
+                continue
+
+            started = time.monotonic()
+            before = log_rss(
+                "docling_page_batch_started",
+                object_id=object_id,
+                batch_number=number,
+                total_batches=total_batches,
+                page_start=page_start,
+                page_end=page_end,
+                total_pages=total_pages,
+            )
+            emit_progress(
+                progress,
+                "process",
+                "page_batch_started",
+                object_id=object_id,
+                batch_number=number,
+                total_batches=total_batches,
+                page_start=page_start,
+                page_end=page_end,
+                total_pages=total_pages,
+                **before,
+            )
+            try:
+                output = self.processor.process_pages(
+                    source,
+                    page_start=page_start,
+                    page_end=page_end,
+                    batch_number=number,
+                    total_batches=total_batches,
+                    total_pages=total_pages,
+                )
+                json_bytes = _json(output["document_json"]).encode("utf-8")
+                markdown_bytes = str(output["markdown"]).encode("utf-8")
+                json_path, json_hash = self.storage.put(
+                    json_bytes, derived=True, suffix=".json"
+                )
+                markdown_path, markdown_hash = self.storage.put(
+                    markdown_bytes, derived=True, suffix=".md"
+                )
+                batch = {
+                    "number": number,
+                    "page_start": page_start,
+                    "page_end": page_end,
+                    "document_path": json_path.relative_to(
+                        self.storage.root
+                    ).as_posix(),
+                    "document_sha256": json_hash,
+                    "document_size_bytes": len(json_bytes),
+                    "markdown_path": markdown_path.relative_to(
+                        self.storage.root
+                    ).as_posix(),
+                    "markdown_sha256": markdown_hash,
+                    "markdown_size_bytes": len(markdown_bytes),
+                    "status": "complete",
+                    "duration_seconds": time.monotonic() - started,
+                    **rss_snapshot(),
+                }
+                completed[number] = batch
+                batch_artifacts.append(batch)
+                state["batches"] = [completed[key] for key in sorted(completed)]
+                state.pop("failed_batch", None)
+                with self.sessions.begin() as session:
+                    task = session.get(ProcessingTask, task_id)
+                    task.config = dict(state)
+                del output, json_bytes, markdown_bytes
+                gc.collect()
+                after = log_rss(
+                    "docling_page_batch_complete",
+                    object_id=object_id,
+                    batch_number=number,
+                    total_batches=total_batches,
+                    page_start=page_start,
+                    page_end=page_end,
+                    total_pages=total_pages,
+                    duration_seconds=batch["duration_seconds"],
+                )
+                emit_progress(
+                    progress,
+                    "process",
+                    "page_batch_complete",
+                    object_id=object_id,
+                    batch_number=number,
+                    total_batches=total_batches,
+                    page_start=page_start,
+                    page_end=page_end,
+                    total_pages=total_pages,
+                    reused_batches=reused_count,
+                    duration_seconds=batch["duration_seconds"],
+                    **after,
+                )
+            except Exception as exc:
+                batch_failure = {
+                    "number": number,
+                    "page_start": page_start,
+                    "page_end": page_end,
+                    "batch_status": "failed",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "duration_seconds": time.monotonic() - started,
+                    **rss_snapshot(),
+                }
+                state["failed_batch"] = batch_failure
+                with self.sessions.begin() as session:
+                    task = session.get(ProcessingTask, task_id)
+                    task.config = dict(state)
+                log_rss(
+                    "docling_page_batch_failed",
+                    object_id=object_id,
+                    **batch_failure,
+                )
+                emit_progress(
+                    progress,
+                    "process",
+                    "page_batch_failed",
+                    object_id=object_id,
+                    batch_number=number,
+                    total_batches=total_batches,
+                    total_pages=total_pages,
+                    **batch_failure,
+                )
+                raise _RecoverableDocumentError(
+                    f"Fallo en páginas {page_start}–{page_end}: {exc}"
+                ) from exc
+
+        manifest = {
+            "schema_name": "DoclingBatchedDocument",
+            "schema_version": 1,
+            "processing_strategy": "docling_pdf_page_ranges_v1",
+            "page_count": total_pages,
+            "page_batch_size": batch_size,
+            "total_batches": total_batches,
+            "source_object_id": object_id,
+            "source_sha256": source_sha256,
+            "batches": [
+                {
+                    key: batch[key]
+                    for key in (
+                        "number",
+                        "page_start",
+                        "page_end",
+                        "document_path",
+                        "document_sha256",
+                    )
+                }
+                for batch in batch_artifacts
+            ],
+        }
+        manifest_path, manifest_hash = self.storage.put(
+            _json(manifest).encode("utf-8"), derived=True, suffix=".json"
+        )
+        with tempfile.NamedTemporaryFile(mode="w+b", delete=True) as markdown_file:
+            for index, batch in enumerate(batch_artifacts):
+                if index:
+                    markdown_file.write(
+                        (
+                            "\n\n<!-- Discontinuidad estructural: páginas "
+                            f"{batch['page_start']}–{batch['page_end']} -->\n\n"
+                        ).encode("utf-8")
+                    )
+                markdown_path = self.storage.resolve_path(batch["markdown_path"])
+                if not self.storage.verify_path(
+                    batch["markdown_path"],
+                    batch["markdown_sha256"],
+                    batch["markdown_size_bytes"],
+                ):
+                    raise _RecoverableDocumentError(
+                        f"Markdown de lote ausente o corrupto: {batch['number']}"
+                    )
+                with markdown_path.open("rb") as source_file:
+                    shutil.copyfileobj(source_file, markdown_file, length=1024 * 1024)
+            markdown_file.flush()
+            markdown_path, markdown_hash = self.storage.put_file(
+                markdown_file.name, derived=True, suffix=".md"
+            )
+        return {
+            "_stored_files": [
+                (
+                    "docling_json",
+                    manifest_path.relative_to(self.storage.root).as_posix(),
+                    manifest_hash,
+                ),
+                (
+                    "markdown",
+                    markdown_path.relative_to(self.storage.root).as_posix(),
+                    markdown_hash,
+                ),
+            ],
+            "language": None,
+        }
+
+    def _batch_artifacts_valid(self, batch):
+        return self.storage.verify_path(
+            batch["document_path"],
+            batch["document_sha256"],
+            batch["document_size_bytes"],
+        ) and self.storage.verify_path(
+            batch["markdown_path"],
+            batch["markdown_sha256"],
+            batch["markdown_size_bytes"],
+        )
 
     def chunk(self, *, grant_ids=None, progress=None):
         chunk_count = 0
