@@ -2817,12 +2817,21 @@ class CorpusPipeline:
         profile_id, _ = self._profile()
         limit = limit or self.config.retrieval.final_top_k
         from ..retrieval.query import lexical_terms
+        from ..retrieval.applicability import POLICY_VERSION,classify_call_applicability
         from ..observability import log_rss
 
         log_rss('document_retrieval_started',grant_id=grant_id or '',capture_id=capture_id or '',limit=limit)
         words = lexical_terms(query)
         match_query = " OR ".join('"' + x.replace('"', "") + '"' for x in words)
         with self.sessions() as s:
+            connection=s.connection()
+            connection.exec_driver_sql('DROP TABLE IF EXISTS _grant_applicable_chunks')
+            target_identifier=None
+            if grant_id:
+                target_identifier=s.scalar(select(Grant.official_id).where(Grant.id==grant_id))
+            elif capture_id:
+                target_identifier=s.scalar(select(Grant.official_id).join(GrantCapture,GrantCapture.grant_id==Grant.id)
+                    .where(GrantCapture.id==capture_id))
             latest_versions=(select(GrantCapture.grant_id.label('grant_id'),
                 func.max(GrantCapture.version).label('version')).group_by(GrantCapture.grant_id).subquery())
             current_captures=(select(GrantCapture.id.label('capture_id'),GrantCapture.grant_id.label('grant_id'))
@@ -2850,6 +2859,35 @@ class CorpusPipeline:
                 .where(*conditions).distinct())
             candidate_subquery=base.subquery('candidate_chunks')
             candidate_ids=list(s.scalars(select(candidate_subquery.c.chunk_id)))
+            applicability_by_chunk={}
+            applicability_metrics={'policy_version':POLICY_VERSION,'target_identifier':target_identifier,
+                'candidate_count':len(candidate_ids),'included_count':len(candidate_ids),'excluded_other_call_count':0,
+                'unknown_count':0,'included_by_classification':{}}
+            if target_identifier:
+                if candidate_ids:
+                    scoped_rows=s.execute(select(Chunk.id,Chunk.section_hierarchy,Chunk.locator)
+                        .join(candidate_subquery,candidate_subquery.c.chunk_id==Chunk.id))
+                    for cid,hierarchy,locator in scoped_rows:
+                        applicability_by_chunk[cid]=classify_call_applicability(target_identifier,hierarchy,locator)
+                excluded_ids=[cid for cid,scope in applicability_by_chunk.items()
+                    if scope['classification']=='other_call']
+                excluded_set=set(excluded_ids)
+                included_ids=[cid for cid in candidate_ids if cid not in excluded_set]
+                counts={}
+                for cid in included_ids:
+                    classification=applicability_by_chunk[cid]['classification']
+                    counts[classification]=counts.get(classification,0)+1
+                applicability_metrics.update(included_count=len(included_ids),
+                    excluded_other_call_count=len(excluded_ids),unknown_count=counts.get('unknown',0),
+                    included_by_classification=counts)
+                if candidate_ids:
+                    connection.exec_driver_sql('CREATE TEMP TABLE _grant_applicable_chunks (chunk_id TEXT PRIMARY KEY)')
+                    connection.exec_driver_sql('INSERT INTO _grant_applicable_chunks (chunk_id) VALUES (?)',
+                        [(cid,) for cid in included_ids])
+                    scope_ids=table('_grant_applicable_chunks',column('chunk_id'))
+                    base=base.join(scope_ids,scope_ids.c.chunk_id==Chunk.id)
+                candidate_ids=included_ids
+                log_rss('document_applicability_filtered',**applicability_metrics)
             log_rss('document_candidates_selected',candidate_chunks=len(candidate_ids))
             lexical = []
             vector = []
@@ -2884,6 +2922,7 @@ class CorpusPipeline:
                         score=float(np.dot(qvec,np.frombuffer(blob,dtype=np.float32)))
                         vector.append((cid,score))
             log_rss('document_vector_ranked',candidate_chunks=len(candidate_ids),vectors_scored=len(vector))
+            connection.exec_driver_sql('DROP TABLE IF EXISTS _grant_applicable_chunks')
         lex_order = sorted(lexical, key=lambda x: (x[1], x[0]))[
             : self.config.retrieval.lexical_top_k
         ]
@@ -2938,6 +2977,7 @@ class CorpusPipeline:
         for pos, cid in enumerate(ordered, 1):
             item=selected.get(cid)
             if item is None:continue
+            if cid in applicability_by_chunk:item['applicability']=applicability_by_chunk[cid]
             results.append(
                 {
                     **item,
@@ -2961,6 +3001,7 @@ class CorpusPipeline:
                     "representation_ids": list(representation_ids)
                     if representation_ids is not None
                     else None,
+                    'applicability':applicability_metrics,
                 },
                 profile_id=profile_id,
             )

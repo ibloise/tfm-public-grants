@@ -239,6 +239,83 @@ def test_document_search_preserves_legacy_rrf_ranking(tmp_path):
     engine.dispose()
 
 
+def test_document_search_and_expansion_filter_shared_document_applicability(tmp_path):
+    import hashlib
+    import uuid
+    from public_grants.persistence.models import SearchRun
+    from public_grants.knowledge import KnowledgeService
+
+    pipe, engine = build(tmp_path)
+    pipe.acquire()
+    pipe.sync()
+    target_identifier = 'HORIZON-CL6-2027-02-FARM2FORK-03'
+    scopes = [
+        ('target', ['HORIZON-CL6-2027-02-FARM2FORK-03', 'Topic conditions'], {}, 'Requisitos convocatoria sharedmarker'),
+        ('farm02', ['HORIZON-CL6-2027-02-FARM2FORK-02-two-stage', 'Topic conditions'], {}, 'Requisitos convocatoria sharedmarker'),
+        ('governance', ['HORIZON-CL6-2027-02-GOVERNANCE-01', 'Topic conditions'], {}, 'Requisitos convocatoria sharedmarker'),
+        ('general', ['General conditions', 'Eligibility conditions applicable to all calls'], {}, 'Requisitos convocatoria sharedmarker'),
+        ('table_other', ['Tables'], {'context_text': 'Table 7 — HORIZON-CL6-2027-02-FARM2FORK-02-two-stage specific eligibility'}, 'Requisitos convocatoria sharedmarker'),
+        ('table_general', ['General conditions', 'Tables'], {'context_text': 'Common requirements applicable to all calls'}, 'Requisitos convocatoria sharedmarker'),
+        ('unknown', [], {'context_text': 'Heading unavailable'}, 'Requisitos convocatoria sharedmarker'),
+    ]
+    with pipe.sessions() as session:
+        target = session.scalar(select(Grant).where(Grant.source_id == 'sedia'))
+        target.official_id = target_identifier
+        target_capture = session.scalar(select(GrantCapture).where(GrantCapture.grant_id == target.id))
+        target_ref = session.scalar(select(DocumentReference).where(DocumentReference.grant_id == target.id))
+        other_capture = session.scalar(select(GrantCapture).where(GrantCapture.grant_id != target.id))
+        other_ref = session.scalar(select(DocumentReference).where(DocumentReference.grant_id != target.id))
+        # Ambas convocatorias apuntan al mismo objeto y, por tanto, a la misma representación.
+        object_id = target_ref.object_id
+        indexed_id = session.scalar(select(IndexedDocument.id).join(DocumentRepresentation,
+            DocumentRepresentation.id == IndexedDocument.representation_id).where(DocumentRepresentation.object_id == object_id))
+        profile_id, _ = pipe._profile()
+        position = session.scalar(select(func.max(Chunk.position)).where(Chunk.indexed_document_id == indexed_id)) + 1
+        created = []
+        for offset, (name, hierarchy, locator, text_value) in enumerate(scopes):
+            chunk_id = str(uuid.uuid4())
+            created.append((name, chunk_id))
+            session.add(Chunk(id=chunk_id, indexed_document_id=indexed_id,
+                content_hash=hashlib.sha256(chunk_id.encode()).hexdigest(), text=text_value,
+                position=position + offset, locator=locator, section_hierarchy=hierarchy,
+                chunking_version=pipe._active_chunking_version()))
+            session.flush()
+            session.add(ChunkLexicalIndex(id=str(uuid.uuid4()), chunk_id=chunk_id, text=text_value, context=''))
+            vector = np.asarray(pipe.embedding_provider.embed_documents([text_value])[0], dtype=np.float32)
+            session.add(ChunkEmbedding(id=str(uuid.uuid4()), profile_id=profile_id, chunk_id=chunk_id,
+                vector_blob=vector.tobytes(), input_hash=hashlib.sha256(text_value.encode()).hexdigest(),
+                dimensions=pipe.config.embedding.dimensions, dtype='float32', normalized=True, representation_hash=''))
+            for capture, reference in ((target_capture, target_ref), (other_capture, other_ref)):
+                session.add(ChunkOccurrence(id=str(uuid.uuid4()), chunk_id=chunk_id, capture_id=capture.id,
+                    reference_id=reference.id, relation='official_document', provenance={'page': position + offset}))
+        session.commit()
+
+    by_name = dict(created)
+    results = pipe.search_documents('requisitos convocatoria sharedmarker', grant_id=target.id, limit=20)
+    result_ids = {row['chunk_id'] for row in results}
+    assert by_name['target'] in result_ids
+    assert by_name['general'] in result_ids and by_name['table_general'] in result_ids
+    assert by_name['unknown'] in result_ids
+    assert by_name['farm02'] not in result_ids
+    assert by_name['governance'] not in result_ids
+    assert by_name['table_other'] not in result_ids
+    assert next(row for row in results if row['chunk_id'] == by_name['target'])['applicability']['classification'] == 'target_call'
+    with pipe.sessions() as session:
+        run = session.scalar(select(SearchRun).where(SearchRun.kind == 'document').order_by(SearchRun.created_at.desc()))
+        applicability = run.filters['applicability']
+        assert applicability['candidate_count'] >= len(scopes)
+        assert applicability['excluded_other_call_count'] >= 3
+        assert applicability['unknown_count'] >= 1
+
+    knowledge = KnowledgeService(pipeline=pipe)
+    expanded = knowledge.expand_chunk(by_name['target'], grant_id=target.id, radius=10)
+    expanded_ids = {item['chunk_id'] for item in expanded}
+    assert by_name['general'] in expanded_ids and by_name['table_general'] in expanded_ids
+    assert by_name['farm02'] not in expanded_ids and by_name['governance'] not in expanded_ids
+    assert knowledge.expand_chunk(by_name['farm02'], grant_id=target.id, radius=2) == []
+    engine.dispose()
+
+
 def test_all_classification_inferences_failed_marks_pipeline_task_failed(tmp_path):
     pipe,engine=build(tmp_path)
     pipe.acquire()

@@ -99,13 +99,43 @@ class KnowledgeService:
 
     def expand_chunk(self, chunk_id, *, grant_id=None, radius=2):
         if not isinstance(radius,int) or radius<0 or radius>10:raise ValueError('radius debe estar entre 0 y 10.')
+        from .retrieval.applicability import POLICY_VERSION,classify_call_applicability
+        from .observability import log_rss
         center=self.get_chunk(chunk_id,grant_id=grant_id)
         indexed_id=None;position=center['position']
         with self.sessions() as session:
+            target_identifier=session.scalar(select(Grant.official_id).where(Grant.id==grant_id)) if grant_id else None
             indexed_id=session.scalar(select(Chunk.indexed_document_id).where(Chunk.id==chunk_id))
-            query=select(Chunk.id).where(Chunk.indexed_document_id==indexed_id,Chunk.position.between(max(0,position-radius),position+radius)).order_by(Chunk.position)
-            ids=list(session.scalars(query))
-        return [self.get_chunk(identifier,grant_id=grant_id) for identifier in ids]
+            query=select(Chunk.id,Chunk.section_hierarchy,Chunk.locator).where(Chunk.indexed_document_id==indexed_id,
+                Chunk.position.between(max(0,position-radius),position+radius)).order_by(Chunk.position)
+            rows=list(session.execute(query))
+        scopes={}
+        if target_identifier:
+            scopes={identifier:classify_call_applicability(target_identifier,hierarchy,locator)
+                for identifier,hierarchy,locator in rows}
+            center_scope=scopes.get(chunk_id)
+            other_ids=[identifier for identifier,scope in scopes.items() if scope['classification']=='other_call']
+            if center_scope and center_scope['classification']=='other_call':
+                log_rss('document_expansion_applicability_filtered',policy_version=POLICY_VERSION,
+                    candidate_count=len(rows),included_count=0,excluded_other_call_count=len(other_ids),unknown_count=0,
+                    center_scope_rejected=True)
+                return []
+            excluded_set=set(other_ids)
+            rows=[row for row in rows if row[0] not in excluded_set]
+            included_by_classification={}
+            for identifier,_,_ in rows:
+                classification=scopes[identifier]['classification']
+                included_by_classification[classification]=included_by_classification.get(classification,0)+1
+            log_rss('document_expansion_applicability_filtered',policy_version=POLICY_VERSION,
+                candidate_count=len(scopes),included_count=len(rows),excluded_other_call_count=len(other_ids),
+                unknown_count=included_by_classification.get('unknown',0),
+                included_by_classification=included_by_classification)
+        output=[]
+        for identifier,_,_ in rows:
+            item=self.get_chunk(identifier,grant_id=grant_id)
+            if identifier in scopes:item['applicability']=scopes[identifier]
+            output.append(item)
+        return output
 
     def grant_documents(self,grant_id):
         """Capturas, representaciones e índices vigentes con preparación derivada."""
