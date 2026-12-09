@@ -69,6 +69,7 @@ class KnowledgeService:
         with self.sessions() as session:return preparation_status(session,grant_id,application=self.pipeline.config,storage=self.pipeline.storage)
 
     def search_grants(self, query, **filters): return self.pipeline.search_grants(query,**filters)
+    def catalog_grants(self, **filters): return self.pipeline.catalog_grants(**filters)
     def search_chunks(self, query, **filters): return self.pipeline.search_documents(query,**filters)
 
     @staticmethod

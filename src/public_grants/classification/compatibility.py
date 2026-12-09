@@ -7,8 +7,11 @@ from ..persistence.models import GrantClassification, ModelInference
 def _fingerprint(value):return sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),default=str).encode()).hexdigest()
 def resolve_characterization(session, grant, application=None):
     """Devuelve solo el resultado de clasificación vigente y compatible."""
-    context={k:getattr(grant,k) for k in ('title','description','program','awarding_body','official_status','budget_amount','official_url')}
-    context.update(grant.source_metadata or {})
+    from .context import bounded_classification_context
+    limits=application.inference.per_role.get('classification',{}) if application else {}
+    context=bounded_classification_context(grant,
+        context_window=limits.get('context_tokens', application.inference.context_tokens if application else 8192),
+        max_tokens=limits.get('max_output_tokens', application.inference.max_output_tokens if application else 1200))
     config_fp=''
     if application:
         limits=application.inference.per_role.get('classification',{})

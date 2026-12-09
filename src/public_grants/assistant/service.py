@@ -4,6 +4,7 @@ from __future__ import annotations
 from contextlib import nullcontext
 from datetime import date, datetime, timezone
 import json, threading, uuid
+import re
 
 from sqlalchemy import select
 
@@ -14,6 +15,7 @@ from ..knowledge import KnowledgeService
 from ..investigation.service import investigate
 from ..eligibility.service import EligibilityService
 from ..retrieval.query import lexical_terms
+from ..catalog.temporal import temporal_status
 from .controller import ChatController
 from .tools import (ConversationToolSupport, _artifact_evaluation_ids, _artifact_evidence_ids,
     _bounded_value, _compact, profile_fingerprint)
@@ -24,6 +26,14 @@ def _jsonable(value):
     if isinstance(value,dict):return {str(k):_jsonable(v) for k,v in value.items()}
     if isinstance(value,(list,tuple)):return [_jsonable(v) for v in value]
     return value
+
+
+def _official_identifier(query):
+    text=str(query or '')
+    match=re.search(r'(?<![A-Z0-9])HORIZON-[A-Z0-9]+(?:-[A-Z0-9]+)+(?![A-Z0-9])',text,re.IGNORECASE)
+    if match:return match.group(0)
+    match=re.search(r'(?<!\d)\d{5,}(?!\d)',text)
+    return match.group(0) if match else None
 
 
 class ConversationStore:
@@ -145,10 +155,15 @@ class ConversationStore:
     def append_log(self,cid,turn_id,iteration,value):
         action=value.get('action')
         with self.sessions.begin() as s:
-            if action:s.add(ActionExecution(id=str(uuid.uuid4()),conversation_id=cid,turn_id=turn_id,name=action,
-                input=value.get('arguments',{}),output=value.get('result'),status=value.get('status','completed'),
-                error=json.dumps(value.get('error'),ensure_ascii=False) if value.get('error') else None,
-                latency_ms=value.get('elapsed_ms'),attempts=[{'iteration':iteration,**value}]))
+            if action:
+                action_input=value.get('arguments',{})
+                if value.get('effective_arguments') is not None:
+                    action_input={'arguments':action_input,'effective_arguments':value['effective_arguments']}
+                s.add(ActionExecution(
+                    id=str(uuid.uuid4()),conversation_id=cid,turn_id=turn_id,name=action,
+                    input=action_input,output=value.get('result'),status=value.get('status','completed'),
+                    error=json.dumps(value.get('error'),ensure_ascii=False) if value.get('error') else None,
+                    latency_ms=value.get('elapsed_ms'),attempts=[{'iteration':iteration,**value}]))
             elif not self.model_service_traced:s.add(ModelInference(id=str(uuid.uuid4()),conversation_id=cid,turn_id=turn_id,
                 requested_model=value.get('model','unknown'),effective_model=(value.get('effective_model') or {}).get('name') if isinstance(value.get('effective_model'),dict) else (str(value.get('effective_model') or '') or None),
                 tokens_input=value.get('input_tokens'),tokens_output=value.get('output_tokens'),latency_ms=value.get('latency_ms'),
@@ -192,8 +207,7 @@ class ConversationTools(ConversationToolSupport):
         elif not explicit:mapped['temporal_states']={'open','upcoming','unknown'}
         found=self.knowledge.search_grants(query,limit=limit,**mapped);out=[]
         for row in found:
-            g=row['grant'];characterization=self.knowledge.get_grant(g.source_id,g.official_id).get('characterization')
-            tags=characterization.get('result',{}) if characterization else {}
+            g=row['grant'];tags=row.get('characterization') or {}
             out.append({'source':g.source_id,'identifier':g.official_id,'title':g.title,'description':g.description,
                 'programme':g.program,'status':g.official_status,'opening_date':g.opening_at,'closing_date':g.closing_at,
                 'budget':g.budget_amount,'url':g.official_url,'score':row['score'],'position':row['position'],
@@ -205,10 +219,12 @@ class ConversationTools(ConversationToolSupport):
         return out
     def search_calls(self,query,filters=None,top_k=10,index_profile=None):
         filters=dict(filters or {});filters.setdefault('reference_date',datetime.now(timezone.utc).date().isoformat())
+        identifier=filters.get('identifier') or _official_identifier(query)
+        if identifier is not None:filters['identifier']=str(identifier)
         explicit=any(key in filters for key in ('temporal_states','opening_from','opening_to','closing_from','closing_to',
             'overlaps_from','overlaps_to','application_period_start','application_period_end','include_historical'))
-        if not explicit and 'temporal' not in filters:filters['temporal']='active'
-        rows=self._search(query,filters,top_k,'catalog-search-v1')
+        if not identifier and not explicit and 'temporal' not in filters:filters['temporal']='active'
+        rows=self._catalog_search_exact(identifier,filters,top_k) if identifier else self._search(query,filters,top_k,'catalog-search-v1')
         artifact={'kind':'search','query':query,'requested_filters':dict(filters),'effective_filters':self._effective_filters(filters),
             'index_profile':'catalog-search-v1','candidates':rows,'recommended_call_ids':[]}
         ref=self.store.save_result(self.conversation_id,'search',artifact,f'{len(rows)} convocatorias recuperadas.',turn_id=self.turn_id)
@@ -223,6 +239,38 @@ class ConversationTools(ConversationToolSupport):
             if not any(x.get('call_ref')==row['call_ref'] for x in data['recovered_calls']):data['recovered_calls'].append(row)
         self.store.save(self.conversation_id,data)
         return {'kind':'search','result_id':ref['result_id'],'candidate_count':len(compact),'candidates':compact,'recommendations':[],'recommendation_count':0}
+
+    def _catalog_search_exact(self,identifier,filters,limit):
+        """Resuelve IDs oficiales en el catálogo, sin ranking híbrido ni sustitutos similares."""
+        temporal_states=filters.get('temporal_states')
+        temporal=filters.get('temporal')
+        if not temporal_states and temporal in {'open','upcoming','closed','unknown'}:
+            temporal_states=[temporal]
+        elif not temporal_states and temporal in {'active','open'}:
+            temporal_states=['open','upcoming','unknown']
+        options={key:filters[key] for key in ('opening_from','opening_to','closing_from','closing_to',
+            'overlaps_from','overlaps_to','reference_date') if filters.get(key) is not None}
+        if filters.get('application_period_start') is not None:
+            options['overlaps_from']=filters['application_period_start']
+        if filters.get('application_period_end') is not None:
+            options['overlaps_to']=filters['application_period_end']
+        if temporal_states:options['temporal_states']=temporal_states
+        options['include_historical']=bool(filters.get('include_historical',temporal not in {'active','open','closed','upcoming','unknown'}))
+        grants=self.knowledge.catalog_grants(source=filters.get('source'),identifier=identifier,**options)
+        rows=[]
+        for position,grant in enumerate(grants[:limit],1):
+            with self.knowledge.sessions() as session:
+                characterization=self.knowledge.pipeline.current_characterization(session,grant)
+            tags=(characterization.result if characterization else {}) or {}
+            rows.append({'source':grant.source_id,'identifier':grant.official_id,'title':grant.title,
+                'description':grant.description,'programme':grant.program,'status':grant.official_status,
+                'opening_date':grant.opening_at,'closing_date':grant.closing_at,'budget':grant.budget_amount,
+                'url':grant.official_url,'score':1.0,'position':position,'representation_id':None,
+                'temporal_state':temporal_status(grant),'summary':tags.get('summary'),'topics':tags.get('topics',[]),
+                'sectors':tags.get('sectors',[]),'activities':tags.get('activities',[]),
+                'target_entities':tags.get('target_entities',[]),'geographic_scope':tags.get('geographic_scope',[]),
+                'participation_mode':tags.get('participation_mode'),'funding_type':tags.get('funding_type')})
+        return rows
     @staticmethod
     def _effective_filters(filters):
         mapped={k:v for k,v in filters.items() if k!='temporal'}
@@ -231,6 +279,8 @@ class ConversationTools(ConversationToolSupport):
         if filters.get('temporal')=='any':mapped['include_historical']=True
         elif filters.get('temporal') in {'active','open'}:mapped['temporal_states']=['open','upcoming','unknown']
         elif filters.get('temporal') in {'closed','upcoming','unknown'}:mapped['temporal_states']=[filters['temporal']]
+        elif filters.get('identifier') is not None and not any(k in mapped for k in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical')):
+            mapped['include_historical']=True
         elif not any(k in mapped for k in ('temporal_states','opening_from','opening_to','closing_from','closing_to','overlaps_from','overlaps_to','include_historical')):
             mapped['temporal_states']=['open','upcoming','unknown']
         return mapped

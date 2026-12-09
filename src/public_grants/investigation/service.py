@@ -304,4 +304,14 @@ def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_
     controller=InvestigationController(store=store,evaluation_id=manifest['evaluation_id'],manifest=manifest,memory=memory,
         tools=tools,provider=provider,model=manifest['model'],model_identity=getattr(provider,'model_identity',{'model':manifest['model']}),
         context_window=context_window,max_tokens=max_tokens,on_event=on_event)
-    return controller.run(max_iterations)
+    from ..observability import log_rss
+    log_rss('investigation_started',grant_id=grant_id,scope=scope,evaluation_id=manifest['evaluation_id'])
+    try:
+        result=controller.run(max_iterations)
+    except Exception:
+        log_rss('investigation_failed',grant_id=grant_id,evaluation_id=manifest['evaluation_id'])
+        raise
+    log_rss('investigation_finished',grant_id=grant_id,evaluation_id=manifest['evaluation_id'],
+        status=result.get('status') if isinstance(result,dict) else 'unknown',
+        findings=len(result.get('findings',[])) if isinstance(result,dict) else 0)
+    return result

@@ -20,6 +20,11 @@ def validate_action(value):
         if not isinstance(query,str) or not query.strip():raise ActionValidationError('search_calls requiere query.')
         if not isinstance(top,int) or isinstance(top,bool) or not 1<=top<=10:raise ActionValidationError('top_k debe estar entre 1 y 10.')
         if not isinstance(filters,dict):raise ActionValidationError('filters debe ser un objeto.')
+        filters=dict(filters)
+        identifier=filters.get('identifier')
+        if identifier is not None:
+            if not isinstance(identifier,str) or not identifier.strip():raise ActionValidationError('filters.identifier debe ser un identificador oficial no vacío.')
+            filters['identifier']=identifier.strip()
         if profile is not None and (not isinstance(profile,str) or not profile.strip()):raise ActionValidationError('index_profile debe ser texto.')
         args={'query':query.strip(),'top_k':top,'filters':filters}
         if profile is not None:args['index_profile']=profile.strip()
@@ -44,7 +49,10 @@ def validate_action(value):
     elif action=='update_profile':
         changes=args.get('changes')
         if not isinstance(changes,list) or not changes:raise ActionValidationError('update_profile requiere changes como lista no vacía.')
-        args={'changes':changes}
+        # La procedencia se fija en ejecución; no se acepta un ID producido por el modelo.
+        fields=('field','value','certainty','operation')
+        args={'changes':[{key:item[key] for key in fields if key in item} if isinstance(item,dict) else item
+            for item in changes]}
     elif action=='read_previous_result':
         ref_id=args.get('reference') or args.get('ref_id');result_id=args.get('result_id')
         if isinstance(ref_id,str) and ref_id:args={'reference':ref_id}

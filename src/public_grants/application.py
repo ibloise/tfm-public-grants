@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 import json, threading
+from types import SimpleNamespace
 
 from sqlalchemy import select, func
 
@@ -57,9 +58,11 @@ class ApplicationService:
         return {**row,'characterization':characterization,'preparation':self.knowledge.preparation(row['id'])}
 
     def ensure_embedding_provider(self):
+        from .observability import log_rss
         if self.pipeline.embedding_provider is not None:return self.pipeline.embedding_provider
         from .retrieval.embeddings import SentenceTransformerProvider
         cfg=self.config.embedding
+        log_rss('embedding_initialization_started',model=cfg.model,device=cfg.device)
         provider=SentenceTransformerProvider(cfg.model,revision=cfg.revision,device=cfg.device,allow_download=False,
             max_sequence_length=cfg.max_sequence_length,length_policy=cfg.length_policy,
             document_prefix=cfg.document_prefix,query_prefix=cfg.query_prefix)
@@ -67,6 +70,7 @@ class ApplicationService:
         if cfg.device=='cuda' and not actual.startswith('cuda'):
             raise RuntimeError(f'El modelo de embeddings se cargó en {actual}; la configuración requiere CUDA.')
         self._embedding_provider=provider;self.pipeline.embedding_provider=provider
+        log_rss('embedding_initialized',model=cfg.model,device=actual)
         return provider
 
     def search_grants(self,query,**filters):
@@ -146,30 +150,74 @@ class ApplicationService:
         return [{'kind':'acquisition','id':x.id,'code':x.code,'detail':x.detail,'grant_id':x.grant_id} for x in acquisition]+[
             {'kind':'pipeline','id':x.id,'stage':x.stage,'detail':x.error,'grant_id':x.grant_id} for x in pipeline]
 
-    def conversation_data(self,conversation_id):
+    def conversation_data(self,conversation_id,*,debug_turn_id=None,include_artifacts=False):
         from .assistant.service import ConversationStore
+        from sqlalchemy.orm import load_only
         store=ConversationStore(self.sessions);state=store.load(conversation_id)
         with self.sessions() as s:
             turns=list(s.scalars(select(Turn).where(Turn.conversation_id==conversation_id).order_by(Turn.sequence)))
             messages=list(s.scalars(select(Message).where(Message.conversation_id==conversation_id).order_by(Message.created_at)))
             profiles=list(s.scalars(select(ApplicantProfile).where(ApplicantProfile.conversation_id==conversation_id).order_by(ApplicantProfile.version)))
-            results=list(s.scalars(select(ConversationResult).where(ConversationResult.conversation_id==conversation_id).order_by(ConversationResult.created_at)))
-            actions=list(s.scalars(select(ActionExecution).where(ActionExecution.conversation_id==conversation_id).order_by(ActionExecution.created_at)))
-            events=list(s.scalars(select(ToolExecution).where(ToolExecution.conversation_id==conversation_id).order_by(ToolExecution.created_at)))
-            inferences=list(s.scalars(select(ModelInference).where(ModelInference.conversation_id==conversation_id).order_by(ModelInference.created_at)))
-            investigations=list(s.scalars(select(Investigation).join(Grant,Investigation.grant_id==Grant.id)
-                .join(EligibilityEvaluation,EligibilityEvaluation.grant_id==Grant.id)
-                .where(EligibilityEvaluation.conversation_id==conversation_id).distinct()))
+            result_columns=[ConversationResult.id,ConversationResult.kind,ConversationResult.summary,
+                ConversationResult.profile_version,ConversationResult.profile_fingerprint,ConversationResult.turn_id,
+                ConversationResult.created_at]
+            if include_artifacts:result_columns.append(ConversationResult.artifact)
+            result_query=select(*result_columns).where(ConversationResult.conversation_id==conversation_id)
+            if include_artifacts and debug_turn_id:result_query=result_query.where(ConversationResult.turn_id==debug_turn_id)
+            rows=s.execute(result_query
+                .order_by(ConversationResult.created_at)).all()
+            results=[]
+            for row in rows:
+                result_data=dict(row._mapping)
+                artifact=result_data.pop('artifact',None)
+                results.append(SimpleNamespace(**result_data,artifact=artifact))
+            actions=list(s.scalars(select(ActionExecution).options(load_only(ActionExecution.id,ActionExecution.turn_id,
+                ActionExecution.name,ActionExecution.output,ActionExecution.status,ActionExecution.input,
+                ActionExecution.error,ActionExecution.latency_ms,ActionExecution.created_at)).where(
+                    ActionExecution.conversation_id==conversation_id,ActionExecution.name=='respond').order_by(ActionExecution.created_at)))
+            events=[];inferences=[]
+            investigations=[]
+            if debug_turn_id:
+                actions=list(s.scalars(select(ActionExecution).where(ActionExecution.conversation_id==conversation_id,
+                    ActionExecution.turn_id==debug_turn_id).order_by(ActionExecution.created_at)))
+                events=list(s.scalars(select(ToolExecution).where(ToolExecution.conversation_id==conversation_id,
+                    ToolExecution.turn_id==debug_turn_id).order_by(ToolExecution.created_at)))
+                inferences=list(s.scalars(select(ModelInference).where(ModelInference.conversation_id==conversation_id,
+                    ModelInference.turn_id==debug_turn_id).order_by(ModelInference.created_at)))
+                investigations=list(s.scalars(select(Investigation).join(Grant,Investigation.grant_id==Grant.id)
+                    .join(EligibilityEvaluation,EligibilityEvaluation.grant_id==Grant.id)
+                    .where(EligibilityEvaluation.conversation_id==conversation_id).distinct()))
+            action_by_turn={row.turn_id:row for row in s.execute(select(ActionExecution.turn_id,
+                func.count(ActionExecution.id).label('count'),
+                func.sum(ActionExecution.status.in_(['recovered','retried'])).label('recoveries'),
+                func.sum(ActionExecution.status.in_(['failed','error'])).label('failures'))
+                .where(ActionExecution.conversation_id==conversation_id).group_by(ActionExecution.turn_id))}
+            inference_by_turn={row.turn_id:row for row in s.execute(select(ModelInference.turn_id,
+                func.count(ModelInference.id).label('count'),
+                func.coalesce(func.sum(ModelInference.tokens_input),0).label('tokens_input'),
+                func.coalesce(func.sum(ModelInference.tokens_output),0).label('tokens_output'),
+                func.coalesce(func.sum(ModelInference.latency_ms),0).label('latency_ms'))
+                .where(ModelInference.conversation_id==conversation_id).group_by(ModelInference.turn_id))}
             summaries=[]
             for turn in turns:
-                turn_actions=[x for x in actions if x.turn_id==turn.id]
-                turn_inferences=[x for x in inferences if x.turn_id==turn.id]
-                summaries.append({'turn_id':turn.id,'status':turn.status,'actions':len(turn_actions),
-                    'recoveries':sum(x.status in {'recovered','retried'} for x in turn_actions),
-                    'terminal_failures':sum(x.status in {'failed','error'} for x in turn_actions),
-                    'inferences':len(turn_inferences),'tokens_input':sum(x.tokens_input or 0 for x in turn_inferences),
-                    'tokens_output':sum(x.tokens_output or 0 for x in turn_inferences),
-                    'latency_ms':sum(x.latency_ms or 0 for x in turn_inferences)})
+                action_metrics=action_by_turn.get(turn.id)
+                inference_metrics=inference_by_turn.get(turn.id)
+                summaries.append({'turn_id':turn.id,'status':turn.status,'actions':action_metrics.count if action_metrics else 0,
+                    'recoveries':(action_metrics.recoveries or 0) if action_metrics else 0,
+                    'terminal_failures':(action_metrics.failures or 0) if action_metrics else 0,
+                    'inferences':inference_metrics.count if inference_metrics else 0,
+                    'tokens_input':inference_metrics.tokens_input if inference_metrics else 0,
+                    'tokens_output':inference_metrics.tokens_output if inference_metrics else 0,
+                    'latency_ms':inference_metrics.latency_ms if inference_metrics else 0})
+            counts=s.execute(select(func.count(ModelInference.id),func.coalesce(func.sum(ModelInference.tokens_input),0),
+                func.coalesce(func.sum(ModelInference.tokens_output),0),func.coalesce(func.sum(ModelInference.latency_ms),0))
+                .where(ModelInference.conversation_id==conversation_id)).one()
+            action_counts=s.execute(select(func.count(ActionExecution.id),func.sum(ActionExecution.status.in_(['recovered','retried'])),
+                func.sum(ActionExecution.status.in_(['failed','error'])))
+                .where(ActionExecution.conversation_id==conversation_id)).one()
+            conversation_metrics={'turns':len(turns),'actions':action_counts[0],'inferences':counts[0],
+                'tokens_input':counts[1],'tokens_output':counts[2],'latency_ms':counts[3],
+                'recoveries':action_counts[1] or 0,'terminal_failures':(action_counts[2] or 0)}
             investigation_metrics=[]
             for investigation in {x.id:x for x in investigations}.values():
                 inv_actions=[x for x in actions if (x.input or {}).get('investigation_id')==investigation.id]
@@ -181,18 +229,23 @@ class ApplicationService:
                     'tokens_output':sum(x.tokens_output or 0 for x in inv_inferences),
                     'latency_ms':sum(x.latency_ms or 0 for x in inv_inferences),
                     'errors':sum(x.status in {'failed','error'} for x in inv_actions)+sum(x.status in {'failed','error'} for x in inv_inferences)})
-            conversation_metrics={'turns':len(turns),'actions':len(actions),'inferences':len(inferences),
-                'tokens_input':sum(x.tokens_input or 0 for x in inferences),'tokens_output':sum(x.tokens_output or 0 for x in inferences),
-                'latency_ms':sum(x.latency_ms or 0 for x in inferences),
-                'recoveries':sum(x.status in {'recovered','retried'} for x in actions),
-                'terminal_failures':sum(x.status in {'failed','error'} for x in actions)+sum(x.status in {'failed','error'} for x in inferences)}
         return {'state':state,'turns':turns,'messages':messages,'profiles':profiles,'results':results,'actions':actions,
             'events':events,'inferences':inferences,'conversation_metrics':conversation_metrics,
             'turn_metrics':summaries,'investigation_metrics':investigation_metrics}
 
+    def conversation_results(self,conversation_id,turn_id):
+        from .observability import log_rss
+        log_rss('conversation_artifacts_loading',turn_id=turn_id)
+        with self.sessions() as s:
+            results=list(s.scalars(select(ConversationResult).where(ConversationResult.conversation_id==conversation_id,
+                ConversationResult.turn_id==turn_id).order_by(ConversationResult.created_at)))
+        log_rss('conversation_artifacts_loaded',turn_id=turn_id,artifacts=len(results))
+        return results
+
     def list_conversations(self):
         with self.sessions() as s:
-            return [{'id':x.id,'updated_at':x.updated_at,'status':x.status,'state':x.state} for x in s.scalars(select(Conversation).order_by(Conversation.updated_at.desc()))]
+            return [{'id':x.id,'updated_at':x.updated_at,'status':x.status} for x in s.execute(
+                select(Conversation.id,Conversation.updated_at,Conversation.status).order_by(Conversation.updated_at.desc()))]
 
     def reference_detail(self,conversation_id,label):
         from .assistant.service import ConversationStore
@@ -204,7 +257,7 @@ class ApplicationService:
             _,artifact=store.result(conversation_id,result_id)
             for finding in artifact.get('findings',[]):
                 if label in finding.get('evidence_references',[]):details.append(finding)
-            evidence_ids=ref.get('evidence_ids') or []
+            evidence_ids=ref.get('evidence_ids') or ([ref['evidence_id']] if ref.get('evidence_id') else [])
             evaluation_id=ref.get('evaluation_id')
             if evaluation_id and evidence_ids:
                 from .investigation.service import InvestigationStore
@@ -218,10 +271,34 @@ class ApplicationService:
                             cap=s.get(GrantCapture,db_evidence.capture_id) if db_evidence and db_evidence.capture_id else None
                             rep=s.get(DocumentRepresentation,db_evidence.representation_id) if db_evidence else None
                         evidence={**evidence,'original_path':obj.original_path if obj else None,
-                            'document_label':docref.label if docref else None,'capture_version':cap.version if cap else None,
+                            'document_label':(docref.label if docref and docref.label else f"Documento {obj.sha256[:12]}" if obj else None),
+                            'document_url':docref.url if docref else None,'capture_version':cap.version if cap else None,
                             'representation_path':rep.path if rep else None}
                         details.append({'evidence':evidence,'expanded':self.knowledge.get_chunk(evidence['chunk_ids'][0])})
         return {'kind':'evidence','reference':label,'details':details}
+
+    def evidence_detail(self,evaluation_id,evidence_id):
+        """Resuelve una evidencia persistida sin depender del artefacto que la citó."""
+        from .investigation.service import InvestigationStore
+        rows=InvestigationStore(self.sessions,self.knowledge).evidences(evaluation_id)
+        item=next((x for x in rows if x.get('evidence_id')==evidence_id),None)
+        if item is None:raise KeyError(f'No existe la evidencia {evidence_id} en {evaluation_id}.')
+        with self.sessions() as session:
+            investigation=session.get(Investigation,evaluation_id)
+            db_id=(investigation.scope or {}).get('evidence_ids',{}).get(evidence_id) if investigation else None
+            evidence=session.get(Evidence,db_id) if db_id else None
+            reference=session.get(DocumentReference,evidence.reference_id) if evidence and evidence.reference_id else None
+            obj=session.get(DocumentObject,reference.object_id) if reference and reference.object_id else None
+            capture=session.get(GrantCapture,evidence.capture_id) if evidence and evidence.capture_id else None
+            representation=session.get(DocumentRepresentation,evidence.representation_id) if evidence else None
+            grant=session.get(Grant,investigation.grant_id) if investigation else None
+            official_url=grant.official_url if grant else None
+        return {**item,'original_path':obj.original_path if obj else None,
+            'document_label':(reference.label if reference and reference.label else f"Documento {obj.sha256[:12]}" if obj else None),
+            'document_url':reference.url if reference else None,
+            'capture_version':capture.version if capture else None,
+            'representation_path':representation.path if representation else None,
+            'official_url':official_url}
 
     def open_original(self,relative_path):
         path=Path(relative_path);path=path if path.is_absolute() else self.storage.root/path

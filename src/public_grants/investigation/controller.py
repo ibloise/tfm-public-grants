@@ -64,18 +64,49 @@ class InvestigationController:
         for _ in range(remaining):
             iteration=self.iterations+1
             context=self._context(iteration,recent_result)
-            request=GenerationRequest(model=self.model,messages=[
-                {'role':'system','content':SYSTEM_PROMPT},
-                {'role':'user','content':json.dumps(context,ensure_ascii=False,indent=2)}],
-                json_schema=ACTION_SCHEMA,parameters={'temperature':0,'seed':42,'think':False},
-                prompt_id='investigation-action-v1',context_window=self.context_window,max_tokens=self.max_tokens)
-            preflight=generation_preflight(request)
+            def request_for_context():
+                return GenerationRequest(model=self.model,messages=[
+                    {'role':'system','content':SYSTEM_PROMPT},
+                    {'role':'user','content':json.dumps(context,ensure_ascii=False,indent=2)}],
+                    json_schema=ACTION_SCHEMA,parameters={'temperature':0,'seed':42,'think':False},
+                    prompt_id='investigation-action-v1',context_window=self.context_window,max_tokens=self.max_tokens)
+            def refresh_budget():
+                from ..documents.tokens import TokenEstimator
+                estimator=TokenEstimator()
+                context['context_budget']['component_estimates']={key:estimator.count(json.dumps(value,ensure_ascii=False))
+                    for key,value in context.items() if key!='context_budget'}
+                context['context_budget']['component_estimates'].update(system_prompt=estimator.count(SYSTEM_PROMPT),
+                    output_schema=estimator.count(json.dumps(ACTION_SCHEMA,ensure_ascii=False)))
+                request=request_for_context();check=generation_preflight(request)
+                context['context_budget']['system_prompt_tokens']=estimator.count(SYSTEM_PROMPT)
+                context['context_budget']['schema_tokens']=check['schema_tokens_estimated_separately']
+                context['context_budget']['estimated_context_tokens']=check['effective_input_tokens_estimated']
+                context['context_budget']['safety_margin_tokens']=check['safety_margin_tokens']
+                context['context_budget']['estimated_required_tokens']=check['effective_input_tokens_estimated']+check['safety_margin_tokens']+check['generation_reserved_tokens']
+                request=request_for_context();check=generation_preflight(request)
+                context['context_budget']['estimated_context_tokens']=check['effective_input_tokens_estimated']
+                context['context_budget']['safety_margin_tokens']=check['safety_margin_tokens']
+                context['context_budget']['estimated_required_tokens']=check['effective_input_tokens_estimated']+check['safety_margin_tokens']+check['generation_reserved_tokens']
+                request=request_for_context();check=generation_preflight(request)
+                return request,check
+            request,preflight=refresh_budget()
+            while not preflight['fits'] and _shrink_recent_result(context.get('recent_tool_result')):
+                context['context_budget']['omitted_recent_result_details']=context['context_budget'].get('omitted_recent_result_details',0)+1
+                request,preflight=refresh_budget()
             if not preflight['fits']:
-                message=f"El contexto reconstruido excede la ventana efectiva: {preflight['message_tokens_estimated']} tokens estimados."
+                reason=_preflight_reason(preflight,context['context_budget']['component_estimates'])
+                message=f"El contexto reconstruido excede la ventana efectiva. {reason}"
                 self.memory['coverage_limitations']=_unique(self.memory.get('coverage_limitations',[])+[message])
                 self.store.save_memory(self.evaluation_id,self.memory)
+                detail={'type':'ContextBudgetExceeded','message':reason,'preflight':preflight,
+                    'component_estimates':context['context_budget']['component_estimates']}
+                self.store.append_log(self.evaluation_id,iteration,{'iteration':iteration,'model':self.model,
+                    'error':detail,'preflight':preflight,'component_estimates':context['context_budget']['component_estimates'],
+                    'request':{'system_prompt':SYSTEM_PROMPT,'user_prompt':context,'schema':ACTION_SCHEMA}})
+                self.store.append_action(self.evaluation_id,{'iteration':iteration,'action':'context_preflight_rejected',
+                    'arguments':{},'status':'error','error':detail,'at':_now()})
                 self._record_terminal('partial',message)
-                print(f'[{iteration}/{max_iterations}] contexto · límite; evaluación parcial')
+                print(f'[{iteration}/{max_iterations}] contexto · límite · {reason}')
                 return self.store.result(self.evaluation_id)
             started=time.perf_counter()
             try:
@@ -175,17 +206,24 @@ class InvestigationController:
 
     def _context(self,iteration,recent_result):
         findings=self.memory.get('findings',[])
-        progress=[{'id':x.get('id'),'statement':x.get('statement'),'kind':x.get('kind'),
+        progress=[{'id':x.get('id'),'statement':_short(x.get('statement'),500),'kind':x.get('kind'),
             'obligation':x.get('obligation'),'verification_status':x.get('verification_status'),
             'evidence_count':len(x.get('evidence_ids',[]))} for x in findings[-20:]]
-        return {'evaluation_id':self.evaluation_id,'iteration':iteration,'max_iterations':self.manifest['max_iterations'],
-            'call':self.manifest['call'],'call_context':self.manifest['call_context'],
+        context={'evaluation_id':self.evaluation_id,'iteration':iteration,'max_iterations':self.manifest['max_iterations'],
+            'call':{key:self.manifest['call'].get(key) for key in ('source','identifier','title')},
+            'call_context':{key:self.manifest['call_context'].get(key) for key in
+                ('source','identifier','topic_id','parent_call_id','title','programme','alternate_ids','version')
+                if self.manifest['call_context'].get(key) is not None},
             'objective':self.manifest['objective'],'scope':self.manifest.get('scope','focused'),
             'memory_progress':{'finding_count':len(findings),'coverage_status':self.memory.get('coverage_status','unknown'),
-                'recent_findings':progress,'pending_questions':self.memory.get('pending_questions',[])[:20],
-                'contradictions':self.memory.get('contradictions',[])[:10],
-                'coverage_limitations':self.memory.get('coverage_limitations',[])[:10]},
-            'recent_tool_result':recent_result,
+                'recent_findings':progress,'pending_questions':[_short(x,300) for x in self.memory.get('pending_questions',[])[:12]],
+                'contradictions':[_short(x,300) for x in self.memory.get('contradictions',[])[:8]],
+                'coverage_limitations':[_short(x,300) for x in self.memory.get('coverage_limitations',[])[:8]]},
+            'recent_tool_result':_compact_recent_result(recent_result),
+            'context_budget':{'window_tokens':self.context_window,'generation_reserved_tokens':self.max_tokens,
+                'estimated_context_tokens':None,'estimated_required_tokens':None,'safety_margin_tokens':None,
+                'system_prompt_tokens':None,'schema_tokens':None,
+                'component_estimates':{},'policy':'Preflight sobre mensajes, esquema, margen de seguridad y generación reservada; memoria persistida íntegra.'},
             'available_tools':{
                 'search_evidence':{'description':'Busca evidencia en el RAG dentro de la convocatoria fijada.','arguments':{'query':'texto','top_k':'1..8'}},
                 'read_evidence':{'description':'Lee evidencias guardadas anteriormente.','arguments':{'evidence_ids':['E001']}},
@@ -198,6 +236,7 @@ class InvestigationController:
                         'retire_findings':['F001'],'pending_questions':['texto'],'contradictions':['texto'],
                         'coverage_limitations':['texto'],'coverage_status':'sufficient/insufficient/unknown'}}},
                 'finish_evaluation':{'description':'Finaliza identificando hallazgos sustentadores mediante sus IDs y asuntos abiertos.','arguments':{'conclusion':'texto'}}}}
+        return context
 
     def _execute(self,action):
         name=action['action'];args=action['arguments']
@@ -270,3 +309,59 @@ class InvestigationController:
 
 def _now():return datetime.now(timezone.utc).isoformat()
 def _unique(values):return list(dict.fromkeys(x for x in values if isinstance(x,str) and x.strip()))
+
+
+def _short(value,limit):
+    text=str(value or '')
+    return text if len(text)<=limit else text[:limit].rsplit(' ',1)[0]+' [recortado]'
+
+
+def _compact_recent_result(value):
+    """Proyecta resultados de herramientas a datos útiles para el siguiente paso LLM."""
+    if not isinstance(value,dict):return value
+    result={key:value[key] for key in ('query','evidence_ids','candidate_count','empty_reason','limitations',
+        'evidence_id','finding_count','error','message','tool_error','instruction') if key in value}
+    for collection in ('evidence','expanded_evidence'):
+        rows=value.get(collection)
+        if not isinstance(rows,list):continue
+        compact=[]
+        for item in rows[:6]:
+            if not isinstance(item,dict):continue
+            row={key:item[key] for key in ('evidence_id','page_start','page_end') if item.get(key) is not None}
+            row['text']=_short(item.get('text') or item.get('context_text') or '',900)
+            locator=item.get('locator')
+            if isinstance(locator,dict):row['locator']={key:locator[key] for key in ('page_start','page_end','section','label') if locator.get(key) is not None}
+            docs=item.get('document_references') or []
+            row['document_references']=[{key:doc[key] for key in ('source','source_id','reference','file_name','document_label') if doc.get(key)}
+                for doc in docs[:2] if isinstance(doc,dict)] if isinstance(docs,list) else []
+            compact.append(row)
+        result[collection]=compact
+        if len(rows)>len(compact):result['omitted_'+collection]=len(rows)-len(compact)
+    if 'evidence_ids' in result:result['evidence_ids']=result['evidence_ids'][:30]
+    return result
+
+
+def _shrink_recent_result(value):
+    if not isinstance(value,dict):return False
+    for key in ('text','query','empty_reason','limitations','error','message','instruction'):
+        text=value.get(key)
+        if isinstance(text,str) and len(text)>120:
+            value[key]=_short(text,max(80,len(text)//2));return True
+    for collection in ('evidence','expanded_evidence'):
+        rows=value.get(collection)
+        if isinstance(rows,list) and rows:
+            rows.pop();value['omitted_'+collection]=value.get('omitted_'+collection,0)+1;return True
+    for item in value.values():
+        if isinstance(item,dict) and _shrink_recent_result(item):return True
+        if isinstance(item,list):
+            for child in item:
+                if isinstance(child,dict) and _shrink_recent_result(child):return True
+    return False
+
+
+def _preflight_reason(check,components):
+    used=check['effective_input_tokens_estimated']+check['safety_margin_tokens']+check['generation_reserved_tokens']
+    largest=', '.join(f'{key}={value}' for key,value in sorted(components.items(),key=lambda item:item[1],reverse=True)[:4])
+    return (f"Preflight rechazado: entrada {check['effective_input_tokens_estimated']} + margen "
+        f"{check['safety_margin_tokens']} + generación reservada {check['generation_reserved_tokens']} "
+        f"= {used} tokens, ventana {check['context_requested']}. Componentes mayores: {largest}.")

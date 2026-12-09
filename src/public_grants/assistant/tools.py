@@ -46,11 +46,11 @@ class ConversationToolSupport:
             for item in changes:
                 if not isinstance(item,dict):raise ValueError('Cada cambio de perfil debe ser un objeto.')
                 field=item.get('field');operation=item.get('operation','set');certainty=item.get('certainty','explicit')
-                source_id=item.get('source_message_id') or self.current_user_message_id
+                source_id=self.current_user_message_id
                 if not isinstance(field,str) or not field.strip():raise ValueError('Cada dato requiere field.')
                 if operation not in {'set','remove'}:raise ValueError('operation debe ser set o remove.')
                 if certainty not in {'explicit','inferred','unknown','hypothetical'}:raise ValueError('certainty no admitida.')
-                if certainty!='unknown' and source_id not in user_messages:raise ValueError('El dato debe referenciar un mensaje de usuario existente.')
+                if source_id not in user_messages:raise ValueError('El dato debe referenciar un mensaje de usuario existente.')
                 value=item.get('value')
                 if operation=='set' and certainty!='unknown' and value in (None,'',[],{}):raise ValueError('Un dato establecido requiere value.')
                 if certainty=='unknown' or operation=='remove':value=None;certainty='unknown'
