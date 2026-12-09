@@ -302,9 +302,17 @@ def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_
                 Investigation.document_fingerprint==fingerprint,
                 Investigation.configuration_fingerprint==config_fingerprint).order_by(Investigation.created_at.desc())))
         prior=next((item for item in candidates if _same_objective(item.objective,objective)),None)
-        if prior and prior.status in {'completed','partial','failed','interrupted'}:
+        if prior and prior.status=='completed':
             cached=store.result(prior.id)
             if cached:return {**cached,'reused':True,'reused_for_objective':objective.strip()}
+        if prior and prior.status in {'partial','failed','interrupted'} and conversation_id and turn_id:
+            with knowledge.sessions() as s:
+                same_turn=any((row.input or {}).get('investigation_id')==prior.id for row in s.scalars(
+                    select(ActionExecution).where(ActionExecution.name.like('investigation:%'),
+                        ActionExecution.conversation_id==conversation_id,ActionExecution.turn_id==turn_id)))
+            if same_turn:
+                cached=store.result(prior.id)
+                if cached:return {**cached,'reused':True,'reused_for_objective':objective.strip()}
         if prior:
             evaluation_id=prior.id
             manifest=store.manifest(evaluation_id);memory=store.memory(evaluation_id)

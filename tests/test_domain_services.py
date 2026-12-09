@@ -10,8 +10,8 @@ from public_grants.assistant.service import run_turn
 from public_grants.llm import GenerationResult
 from public_grants.knowledge import KnowledgeService
 from public_grants.llm.runtime import ModelRuntime
-from public_grants.persistence.models import (ActionExecution, EligibilityEvaluation, Evidence, Finding,
-    Investigation, ModelInference, Verification)
+from public_grants.persistence.models import (ActionExecution, Conversation, EligibilityEvaluation, Evidence, Finding,
+    Investigation, ModelInference, Turn, Verification)
 from public_grants.llm import GenerationRequest
 
 
@@ -135,7 +135,7 @@ def _search_action(query):
     return {'action':'search_evidence','arguments':{'query':query,'top_k':5}}
 
 
-def test_investigator_stops_overlapping_search_loops_and_reuses_partial(tmp_path):
+def test_investigator_stops_overlapping_search_loops_and_retries_partial_outside_turn(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
     knowledge=KnowledgeService(pipeline=pipe)
     grant=knowledge.get_grant('bdns','B-1')
@@ -161,11 +161,67 @@ def test_investigator_stops_overlapping_search_loops_and_reuses_partial(tmp_path
     progress=json.loads(provider.requests[2].messages[1]['content'])['research_progress']
     assert progress['consolidation_required'] and 'E001' in progress['available_evidence_ids']
     assert progress['recent_searches'][-1]['overlap_ratio']==1.0
-    reused=investigate(knowledge=knowledge,source='bdns',identifier='B-1',
+    retried=investigate(knowledge=knowledge,source='bdns',identifier='B-1',
         objective='investigar requisitos memoria técnica',provider=provider,
         model='synthetic-agent',max_iterations=12)
-    assert reused['status']=='partial' and reused['reused'] is True
-    assert provider.calls==4
+    assert retried['status']=='partial' and retried.get('reused') is not True
+    assert provider.calls==5
+    engine.dispose()
+
+
+def test_investigator_allows_search_consolidation_cycles_before_finishing(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    grant=knowledge.get_grant('bdns','B-1');rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
+    knowledge.search_chunks=lambda query,**filters: rows
+    finding={'statement':'Se solicita una memoria técnica.','kind':'requirement','obligation':'mandatory',
+        'evidence_ids':['E001']}
+    provider=ActionSequenceProvider([
+        _search_action('requisitos memoria'),{'action':'update_memory','arguments':{'changes':{'findings':[finding]} }},
+        _search_action('presupuesto y memoria'),{'action':'update_memory','arguments':{'changes':{'findings':[finding]} }},
+        _search_action('documentación técnica'),{'action':'update_memory','arguments':{'changes':{'findings':[finding]} }},
+        {'action':'finish_evaluation','arguments':{'status':'partial','conclusion':'Se solicita memoria técnica según F001.'}},
+    ])
+    result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
+        provider=provider,model='synthetic-agent',max_iterations=12)
+    assert result['status']=='partial'
+    actions=InvestigationStore(knowledge.sessions,knowledge).actions(result['evaluation_id'])
+    assert [row['action'] for row in actions] == [
+        'search_evidence','update_memory','search_evidence','update_memory','search_evidence','update_memory','finish_evaluation']
+    assert provider.calls==7
+    contexts=[json.loads(request.messages[1]['content']) for request in provider.requests]
+    assert not contexts[2]['research_progress']['finish_required_after_memory_update']
+    assert not contexts[4]['research_progress']['finish_required_after_memory_update']
+    engine.dispose()
+
+
+def test_failed_investigation_can_resume_from_a_later_conversation(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    with knowledge.sessions.begin() as s:
+        first_conversation=Conversation(id='conversation-before-retry',state={})
+        second_conversation=Conversation(id='conversation-after-retry',state={})
+        s.add_all([first_conversation,second_conversation]);s.flush()
+        s.add_all([Turn(id='turn-before-retry',conversation_id=first_conversation.id,sequence=1,status='running'),
+            Turn(id='turn-after-retry',conversation_id=second_conversation.id,sequence=1,status='running')])
+    failed=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
+        provider=ActionSequenceProvider([{'action':'unknown','arguments':{}} for _ in range(3)]),
+        model='synthetic-agent',max_iterations=5,conversation_id='conversation-before-retry',turn_id='turn-before-retry')
+    assert failed['status']=='failed'
+    same_turn_provider=ActionSequenceProvider([])
+    same_turn=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
+        provider=same_turn_provider,model='synthetic-agent',max_iterations=5,
+        conversation_id='conversation-before-retry',turn_id='turn-before-retry')
+    assert same_turn.get('reused') is True and same_turn_provider.calls==0
+    finding={'statement':'Se solicita una memoria técnica.','kind':'requirement','obligation':'mandatory',
+        'evidence_ids':['E001']}
+    provider=ActionSequenceProvider([_search_action('requisitos memoria'),
+        {'action':'update_memory','arguments':{'changes':{'findings':[finding]}}},
+        {'action':'finish_evaluation','arguments':{'status':'partial','conclusion':'Se solicita memoria técnica según F001.'}}])
+    retried=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
+        provider=provider,model='synthetic-agent',max_iterations=5,
+        conversation_id='conversation-after-retry',turn_id='turn-after-retry')
+    assert retried['status']=='partial' and retried.get('reused') is not True
+    assert provider.calls==3
+    assert retried['evaluation_id']==failed['evaluation_id']
     engine.dispose()
 
 

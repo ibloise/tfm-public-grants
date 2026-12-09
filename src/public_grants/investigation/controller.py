@@ -74,11 +74,11 @@ class InvestigationController:
         self.manifest['model_identity']=self.model_identity
         self.store.save_manifest(self.evaluation_id,self.manifest)
         recent_result=None;tool_errors=0
-        remaining=max(0,max_iterations-self.iterations)
         reserve_start=1 if max_iterations==1 else max_iterations-min(3,max_iterations-1)+1
-        for _ in range(remaining):
+        self.manifest['max_iterations']=max_iterations
+        for run_iteration in range(1,max_iterations+1):
             iteration=self.iterations+1
-            reserve_phase=iteration>=reserve_start
+            reserve_phase=run_iteration>=reserve_start
             context=self._context(iteration,recent_result,consolidation_required=(self.consolidation_required or reserve_phase),
                 force_finish=self.force_finish)
             def request_for_context():
@@ -225,7 +225,7 @@ class InvestigationController:
                 if self.repeated_searches>=2:self.consolidation_required=True
             if action['action']=='update_memory':
                 self.repeated_searches=0
-                self.force_finish=self.consolidation_required or reserve_phase
+                self.force_finish=reserve_phase
                 self.consolidation_required=False;self.deferred_research_actions=0
             if self.tools.research_actions_since_update>=2:self.consolidation_required=True
             if status=='error':
