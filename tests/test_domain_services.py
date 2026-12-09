@@ -135,7 +135,7 @@ def _search_action(query):
     return {'action':'search_evidence','arguments':{'query':query,'top_k':5}}
 
 
-def test_investigator_stops_overlapping_search_loops_and_retries_partial_outside_turn(tmp_path):
+def test_investigator_restricts_repeated_reads_and_identical_memory_updates(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
     knowledge=KnowledgeService(pipeline=pipe)
     grant=knowledge.get_grant('bdns','B-1')
@@ -143,47 +143,52 @@ def test_investigator_stops_overlapping_search_loops_and_retries_partial_outside
     assert rows
     # El segundo término de búsqueda conserva el mismo conjunto de evidencias.
     knowledge.search_chunks=lambda query,**filters: rows
+    finding={'statement':'Se solicita una memoria técnica.','kind':'requirement','obligation':'mandatory',
+        'evidence_ids':['E001']}
     provider=ActionSequenceProvider([
         _search_action('requisitos memoria'),_search_action('memoria requisitos actualizados'),
+        {'action':'update_memory','arguments':{'changes':{'findings':[finding]}}},
         {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
         {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
-        *[_search_action(f'requisitos documentación {index}') for index in range(8)]])
+        {'action':'update_memory','arguments':{'changes':{'findings':[finding]}}},
+        {'action':'finish_evaluation','arguments':{'status':'partial','conclusion':'Se solicita memoria técnica según F001.'}},
+    ])
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',
         objective='Investigar requisitos de la memoria técnica',provider=provider,
         model='synthetic-agent',max_iterations=12)
     assert result['status']=='partial'
-    assert provider.calls==4
     actions=InvestigationStore(knowledge.sessions,knowledge).actions(result['evaluation_id'])
     assert actions[0]['result']['evidence_ids']==actions[1]['result']['evidence_ids']
     assert actions[1]['status']=='repeated'
-    assert actions[2]['status']=='deferred' and actions[3]['status']=='deferred'
-    assert 'ciclo' in provider.requests[0].messages[0]['content'].casefold()
-    progress=json.loads(provider.requests[2].messages[1]['content'])['research_progress']
-    assert progress['consolidation_required'] and 'E001' in progress['available_evidence_ids']
-    assert progress['recent_searches'][-1]['overlap_ratio']==1.0
-    retried=investigate(knowledge=knowledge,source='bdns',identifier='B-1',
-        objective='investigar requisitos memoria técnica',provider=provider,
-        model='synthetic-agent',max_iterations=12)
-    assert retried['status']=='partial' and retried.get('reused') is not True
-    assert provider.calls==5
+    assert actions[4]['status']=='repeated'
+    assert actions[5]['status']=='repeated'
+    assert actions[5]['result']['material_change'] is False
+    schemas=[request.json_schema['properties']['action']['enum'] for request in provider.requests]
+    assert schemas[2]==['update_memory','finish_evaluation']
+    assert schemas[5]==['update_memory','finish_evaluation']
+    assert schemas[6]==['finish_evaluation']
+    assert result['termination_reason']=='finish_evaluation'
     engine.dispose()
 
 
-def test_investigator_allows_search_consolidation_cycles_before_finishing(tmp_path):
+def test_investigator_completes_multiple_productive_research_cycles(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
     grant=knowledge.get_grant('bdns','B-1');rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
     knowledge.search_chunks=lambda query,**filters: rows
-    finding={'statement':'Se solicita una memoria técnica.','kind':'requirement','obligation':'mandatory',
-        'evidence_ids':['E001']}
+    findings=[{'statement':'Se solicita una memoria técnica.','kind':'requirement','obligation':'mandatory',
+        'evidence_ids':['E001']},{'statement':'Debe presentarse un presupuesto detallado.','kind':'requirement',
+        'obligation':'mandatory','evidence_ids':['E002']},{'statement':'La solicitud incluye documentación técnica.','kind':'requirement',
+        'obligation':'mandatory','evidence_ids':['E001','E002']}]
     provider=ActionSequenceProvider([
-        _search_action('requisitos memoria'),{'action':'update_memory','arguments':{'changes':{'findings':[finding]} }},
-        _search_action('presupuesto y memoria'),{'action':'update_memory','arguments':{'changes':{'findings':[finding]} }},
-        _search_action('documentación técnica'),{'action':'update_memory','arguments':{'changes':{'findings':[finding]} }},
-        {'action':'finish_evaluation','arguments':{'status':'partial','conclusion':'Se solicita memoria técnica según F001.'}},
+        _search_action('requisitos memoria'),{'action':'update_memory','arguments':{'changes':{'findings':[findings[0]]}}},
+        _search_action('presupuesto y memoria'),{'action':'update_memory','arguments':{'changes':{'findings':[findings[1]]}}},
+        _search_action('documentación técnica'),{'action':'update_memory','arguments':{'changes':{'findings':[findings[2]]}}},
+        {'action':'finish_evaluation','arguments':{'status':'completed','conclusion':
+            'La memoria técnica se solicita según F001. El presupuesto debe detallarse según F002. La solicitud requiere documentación técnica según F003.'}},
     ])
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
         provider=provider,model='synthetic-agent',max_iterations=12)
-    assert result['status']=='partial'
+    assert result['status']=='completed'
     actions=InvestigationStore(knowledge.sessions,knowledge).actions(result['evaluation_id'])
     assert [row['action'] for row in actions] == [
         'search_evidence','update_memory','search_evidence','update_memory','search_evidence','update_memory','finish_evaluation']
@@ -191,6 +196,52 @@ def test_investigator_allows_search_consolidation_cycles_before_finishing(tmp_pa
     contexts=[json.loads(request.messages[1]['content']) for request in provider.requests]
     assert not contexts[2]['research_progress']['finish_required_after_memory_update']
     assert not contexts[4]['research_progress']['finish_required_after_memory_update']
+    engine.dispose()
+
+
+def test_investigation_iteration_budget_is_shared_by_the_conversational_turn(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    with knowledge.sessions.begin() as s:
+        conversation=Conversation(id='budget-conversation',state={});s.add(conversation);s.flush()
+        s.add_all([Turn(id='budget-turn',conversation_id=conversation.id,sequence=1,status='running',
+                logical_turn_id='budget-logical-turn'),
+            Turn(id='budget-retry-turn',conversation_id=conversation.id,sequence=2,status='running',
+                retry_of_turn_id='budget-turn',logical_turn_id='budget-logical-turn')])
+    grant=knowledge.get_grant('bdns','B-1');rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
+    knowledge.search_chunks=lambda query,**filters: rows
+    findings=[{'statement':statement,'kind':'requirement','obligation':'mandatory','evidence_ids':evidence_ids}
+        for statement,evidence_ids in [('Se solicita memoria técnica.',['E001']),
+            ('Se requiere presupuesto detallado.',['E002']),('Se exige documentación técnica.',['E001','E002'])]]
+    first_provider=ActionSequenceProvider([
+        _search_action('memoria técnica'),{'action':'update_memory','arguments':{'changes':{'findings':[findings[0]]}}},
+        _search_action('presupuesto'),{'action':'update_memory','arguments':{'changes':{'findings':[findings[1]]}}},
+        _search_action('documentación'),{'action':'update_memory','arguments':{'changes':{'findings':[findings[2]]}}},
+        {'action':'finish_evaluation','arguments':{'status':'completed','conclusion':
+            'La memoria se solicita según F001. El presupuesto se requiere según F002. La documentación se exige según F003.'}},
+    ])
+    first=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Auditar requisitos de participación',
+        provider=first_provider,model='synthetic-agent',max_iterations=12,
+        conversation_id='budget-conversation',turn_id='budget-turn')
+    assert first['status']=='completed' and first_provider.calls==7
+
+    second_provider=ActionSequenceProvider([_search_action('costes energéticos'),
+        {'action':'update_memory','arguments':{'changes':{'findings':[{'statement':'Se justifican los costes energéticos.',
+            'kind':'requirement','obligation':'mandatory','evidence_ids':['E001']}]}}},
+        *[{'action':'read_evidence','arguments':{'evidence_ids':['E001']}} for _ in range(3)]])
+    second=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Revisar costes energéticos',
+        provider=second_provider,model='synthetic-agent',max_iterations=12,
+        conversation_id='budget-conversation',turn_id='budget-retry-turn')
+    assert second_provider.calls==5
+    assert second['metrics']['iterations']==5
+    assert second_provider.requests[2].json_schema['properties']['action']['enum']==['update_memory','finish_evaluation']
+    assert second_provider.requests[-1].json_schema['properties']['action']['enum']==['finish_evaluation']
+
+    exhausted_provider=ActionSequenceProvider([])
+    exhausted=investigate(knowledge=knowledge,source='bdns',identifier='B-1',
+        objective='Investigar alternativas de transición energética',provider=exhausted_provider,
+        model='synthetic-agent',max_iterations=12,conversation_id='budget-conversation',turn_id='budget-retry-turn')
+    assert exhausted_provider.calls==0
+    assert exhausted['termination_reason']=='turn_iteration_budget_exhausted'
     engine.dispose()
 
 
@@ -257,12 +308,13 @@ def test_investigator_records_supported_partial_findings_and_rejects_unsupported
     engine.dispose()
 
 
-def test_investigator_iteration_exhaustion_finishes_partial_not_complete(tmp_path):
+def test_investigator_final_iteration_schema_only_allows_finishing(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
     provider=ActionSequenceProvider([{'action':'read_memory','arguments':{}} for _ in range(12)])
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Resolver condiciones',
         provider=provider,model='synthetic-agent',max_iterations=12)
     assert provider.calls==12 and result['metrics']['iterations']==12
-    assert result['status']=='partial' and not result['findings']
-    assert 'sustentada' in result['conclusion']
+    assert result['status']=='failed' and not result['findings']
+    assert provider.requests[-1].json_schema['properties']['action']['enum']==['finish_evaluation']
+    assert provider.requests[-3].json_schema['properties']['action']['enum']==['update_memory','finish_evaluation']
     engine.dispose()

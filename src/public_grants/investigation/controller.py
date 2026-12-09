@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import json,time
 
 from ..llm import GenerationRequest,generation_preflight
-from .contracts import ACTION_SCHEMA,ActionValidationError,validate_action
+from .contracts import ACTION_NAMES,ACTION_SCHEMA,ActionValidationError,validate_action
 
 SYSTEM_PROMPT=(
     'Eres un evaluador documental de una única convocatoria. Investiga el objetivo usando solo las herramientas disponibles y '
@@ -29,14 +29,16 @@ SYSTEM_PROMPT=(
 
 class InvestigationController:
     def __init__(self,*,store,evaluation_id,manifest,memory,tools,provider,model,model_identity,
-                 context_window=8192,max_tokens=1200,on_event=None):
+                 context_window=8192,max_tokens=1200,on_event=None,turn_iteration_budget=12,
+                 turn_iterations_used=0):
         self.store=store;self.evaluation_id=evaluation_id;self.manifest=manifest;self.memory=memory
         self.tools=tools;self.provider=provider;self.model=model;self.model_identity=model_identity
         self.context_window=context_window;self.max_tokens=max_tokens
         self.on_event=on_event
+        self.turn_iteration_budget=turn_iteration_budget;self.turn_iterations_used=turn_iterations_used
         self.iterations=len(store.actions(evaluation_id));self.total_tokens_in=0;self.total_tokens_out=0
         self.total_latency_ms=0.0;self.invalid_actions=0;self.repeated_searches=0
-        self.consolidation_required=False;self.force_finish=False;self.deferred_research_actions=0
+        self.consolidation_required=False;self.force_finish=False
         logs=store.path(evaluation_id)/'logs' if store.path(evaluation_id) is not None else None
         records=store.logs(evaluation_id) if hasattr(store,'logs') else []
         if logs is not None and logs.is_dir():
@@ -64,7 +66,6 @@ class InvestigationController:
             and x.get('status')=='completed'),default=0)
         self.repeated_searches=sum(x.get('action')=='search_evidence' and x.get('status')=='repeated'
             for x in actions if x.get('iteration',0)>last_update)
-        self.deferred_research_actions=sum(x.get('status')=='deferred' for x in actions if x.get('iteration',0)>last_update)
         self.consolidation_required=(self.tools.research_actions_since_update>=2 or self.repeated_searches>=2)
 
     def run(self,max_iterations=12):
@@ -74,18 +75,27 @@ class InvestigationController:
         self.manifest['model_identity']=self.model_identity
         self.store.save_manifest(self.evaluation_id,self.manifest)
         recent_result=None;tool_errors=0
-        reserve_start=1 if max_iterations==1 else max_iterations-min(3,max_iterations-1)+1
-        self.manifest['max_iterations']=max_iterations
+        turn_limit=self.turn_iteration_budget
+        reserve_start=max(1,turn_limit-min(3,turn_limit-1)+1-self.turn_iterations_used)
+        self.manifest['max_iterations']=turn_limit
         for run_iteration in range(1,max_iterations+1):
             iteration=self.iterations+1
             reserve_phase=run_iteration>=reserve_start
+            if run_iteration==max_iterations or self.force_finish:
+                allowed_actions=['finish_evaluation']
+            elif self.consolidation_required or reserve_phase:
+                allowed_actions=['update_memory','finish_evaluation']
+            else:
+                allowed_actions=list(ACTION_NAMES)
+            action_schema={**ACTION_SCHEMA,'properties':{**ACTION_SCHEMA['properties'],
+                'action':{**ACTION_SCHEMA['properties']['action'],'enum':allowed_actions}}}
             context=self._context(iteration,recent_result,consolidation_required=(self.consolidation_required or reserve_phase),
-                force_finish=self.force_finish)
+                force_finish=self.force_finish,available_actions=allowed_actions)
             def request_for_context():
                 return GenerationRequest(model=self.model,messages=[
                     {'role':'system','content':SYSTEM_PROMPT},
                     {'role':'user','content':json.dumps(context,ensure_ascii=False,indent=2)}],
-                    json_schema=ACTION_SCHEMA,parameters={'temperature':0,'seed':42,'think':False},
+                    json_schema=action_schema,parameters={'temperature':0,'seed':42,'think':False},
                     prompt_id='investigation-action-v1',context_window=self.context_window,max_tokens=self.max_tokens)
             def refresh_budget():
                 from ..documents.tokens import TokenEstimator
@@ -93,7 +103,7 @@ class InvestigationController:
                 context['context_budget']['component_estimates']={key:estimator.count(json.dumps(value,ensure_ascii=False))
                     for key,value in context.items() if key!='context_budget'}
                 context['context_budget']['component_estimates'].update(system_prompt=estimator.count(SYSTEM_PROMPT),
-                    output_schema=estimator.count(json.dumps(ACTION_SCHEMA,ensure_ascii=False)))
+                    output_schema=estimator.count(json.dumps(action_schema,ensure_ascii=False)))
                 request=request_for_context();check=generation_preflight(request)
                 context['context_budget']['system_prompt_tokens']=estimator.count(SYSTEM_PROMPT)
                 context['context_budget']['schema_tokens']=check['schema_tokens_estimated_separately']
@@ -119,7 +129,7 @@ class InvestigationController:
                     'component_estimates':context['context_budget']['component_estimates']}
                 self.store.append_log(self.evaluation_id,iteration,{'iteration':iteration,'model':self.model,
                     'error':detail,'preflight':preflight,'component_estimates':context['context_budget']['component_estimates'],
-                    'request':{'system_prompt':SYSTEM_PROMPT,'user_prompt':context,'schema':ACTION_SCHEMA}})
+                    'request':{'system_prompt':SYSTEM_PROMPT,'user_prompt':context,'schema':action_schema}})
                 self.store.append_action(self.evaluation_id,{'iteration':iteration,'action':'context_preflight_rejected',
                     'arguments':{},'status':'error','error':detail,'at':_now()})
                 self._record_terminal('partial',message)
@@ -140,7 +150,7 @@ class InvestigationController:
             self.store.append_log(self.evaluation_id,iteration,{
                 'iteration':iteration,'model':self.model,'model_identity':self.model_identity,
                 'request':{'system_prompt':SYSTEM_PROMPT,'user_prompt':context,
-                    'schema':ACTION_SCHEMA,'parameters':request.parameters,
+                    'schema':action_schema,'parameters':request.parameters,
                     'context_window':request.context_window,'max_tokens':request.max_tokens},
                 'response':result.response,'error':result.error,'effective_model':result.effective_model,
                 'effective_parameters':result.effective_parameters,'finish_reason':result.finish_reason,
@@ -154,7 +164,7 @@ class InvestigationController:
                 return self.store.result(self.evaluation_id)
             try:
                 payload=json.loads(result.response)
-                action=validate_action(payload)
+                action=validate_action(payload,allowed_actions=allowed_actions)
             except (ValueError,TypeError,ActionValidationError) as exc:
                 self.invalid_actions+=1
                 message=f'{type(exc).__name__}: {exc}'
@@ -174,22 +184,9 @@ class InvestigationController:
                 self.store.append_action(self.evaluation_id,{'iteration':iteration,**action,
                     'status':'completed','at':_now()})
                 terminal_status=action['arguments'].get('status','completed')
-                self._record_terminal(terminal_status,action['arguments']['conclusion'])
+                self._record_terminal(terminal_status,action['arguments']['conclusion'],'finish_evaluation')
                 print(f"[{iteration}/{max_iterations}] finish_evaluation · investigación {self.manifest.get('status')}")
                 return self.store.result(self.evaluation_id)
-            research_action=action['action'] in {'search_evidence','read_evidence','expand_evidence'}
-            if research_action and (self.consolidation_required or reserve_phase or self.force_finish):
-                self.deferred_research_actions+=1
-                reason=('Debes registrar los hallazgos sustentados en update_memory y finalizar; '
-                    'no ejecutes más búsquedas ni lecturas en este turno.')
-                self.store.append_action(self.evaluation_id,{'iteration':iteration,'action':action['action'],
-                    'arguments':action['arguments'],'status':'deferred','result':{'instruction':reason},'at':_now()})
-                recent_result={'deferred_research':True,'instruction':reason,
-                    'available_evidence_ids':self.tools.progress_summary()['available_evidence_ids']}
-                if self.deferred_research_actions>=2 or iteration>=max_iterations:
-                    self._record_terminal('partial','La investigación se detuvo para evitar búsquedas sin progreso; se conservan los hallazgos sustentados.')
-                    return self.store.result(self.evaluation_id)
-                continue
             started_tool=time.perf_counter()
             tool_recoverable=False
             try:
@@ -223,19 +220,25 @@ class InvestigationController:
                 if status=='repeated':self.repeated_searches+=1
                 else:self.repeated_searches=0
                 if self.repeated_searches>=2:self.consolidation_required=True
+            if action['action']=='read_evidence' and status=='repeated':
+                self.consolidation_required=True
             if action['action']=='update_memory':
-                self.repeated_searches=0
-                self.force_finish=reserve_phase
-                self.consolidation_required=False;self.deferred_research_actions=0
+                if tool_result.get('material_change'):
+                    self.repeated_searches=0
+                    self.force_finish=reserve_phase
+                    self.consolidation_required=False
+                else:
+                    self.force_finish=True
             if self.tools.research_actions_since_update>=2:self.consolidation_required=True
             if status=='error':
                 self._record_terminal('interrupted',f"La herramienta {action['action']} falló: {tool_result['error']}")
                 return self.store.result(self.evaluation_id)
         if self.manifest.get('status') not in {'completed','interrupted','failed','partial'}:
-            self._record_terminal('partial',f'Se alcanzó el límite de {max_iterations} iteraciones; la investigación puede estar incompleta.')
+            self._record_terminal('partial',f'Se alcanzó el límite de {max_iterations} iteraciones; la investigación puede estar incompleta.',
+                'iteration_budget_exhausted')
         return self.store.result(self.evaluation_id)
 
-    def _context(self,iteration,recent_result,*,consolidation_required=False,force_finish=False):
+    def _context(self,iteration,recent_result,*,consolidation_required=False,force_finish=False,available_actions=None):
         findings=self.memory.get('findings',[])
         progress=[{'id':x.get('id'),'statement':_short(x.get('statement'),500),'kind':x.get('kind'),
             'obligation':x.get('obligation'),'verification_status':x.get('verification_status'),
@@ -252,6 +255,9 @@ class InvestigationController:
                 'coverage_limitations':[_short(x,300) for x in self.memory.get('coverage_limitations',[])[:8]]},
             'research_progress':{**self.tools.progress_summary(),'consolidation_required':consolidation_required,
                 'finish_required_after_memory_update':force_finish,
+                'available_actions':available_actions or list(ACTION_NAMES),
+                'turn_iteration_budget':{'limit':self.turn_iteration_budget,'used_before_call':self.turn_iterations_used,
+                    'remaining_at_call':max(0,self.turn_iteration_budget-self.turn_iterations_used)},
                 'instruction':('Registra ahora los hallazgos sustentados con update_memory y luego finaliza.'
                     if consolidation_required else 'Interpreta las evidencias antes de realizar otra búsqueda.')},
             'recent_tool_result':_compact_recent_result(recent_result),
@@ -271,6 +277,9 @@ class InvestigationController:
                         'retire_findings':['F001'],'pending_questions':['texto'],'contradictions':['texto'],
                         'coverage_limitations':['texto'],'coverage_status':'sufficient/insufficient/unknown'}}},
                 'finish_evaluation':{'description':'Finaliza citando hallazgos F... respaldados por evidencias E.... Usa status partial si el objetivo queda sin resolver y enumera solo lo sustentado.','arguments':{'conclusion':'cada frase factual cita F001','status':'completed/partial'}}}}
+        if available_actions is not None:
+            context['available_tools']={name:tool for name,tool in context['available_tools'].items()
+                if name in available_actions}
         return context
 
     def _execute(self,action):
@@ -286,7 +295,7 @@ class InvestigationController:
     @staticmethod
     def _action_summary(result):
         if 'evidence' in result:return {k:result[k] for k in
-            ('evidence_ids','new_evidence_ids','overlap_ratio','repeated','candidate_count','empty_reason','limitations','instruction') if k in result}
+            ('evidence_ids','new_evidence_ids','overlap_ratio','repeated','candidate_count','empty_reason','limitations','instruction','message') if k in result}
         if 'expanded_evidence' in result:return {'evidence_id':result.get('evidence_id'),
             'expanded_evidence_ids':[x['evidence_id'] for x in result['expanded_evidence']]}
         return {k:v for k,v in result.items() if k not in {'memory'}}
@@ -296,7 +305,7 @@ class InvestigationController:
         if name=='search_evidence':return f"{len(result.get('evidence_ids',[]))} evidencias"
         if name=='update_memory':return f"{result.get('finding_count',0)} hallazgos registrados"
         if name=='expand_evidence':return f"{len(result.get('expanded_evidence',[]))} fragmentos ampliados"
-        if name=='read_evidence':return f"{len(result.get('evidence',[]))} evidencias leídas"
+        if name=='read_evidence':return 'evidencias ya leídas' if result.get('repeated') else f"{len(result.get('evidence',[]))} evidencias leídas"
         return 'memoria consultada' if name=='read_memory' else 'acción registrada'
 
     def _record_inference_error(self,iteration,request,preflight,started,exc):
@@ -304,14 +313,14 @@ class InvestigationController:
         self.total_latency_ms+=elapsed;message={'type':type(exc).__name__,'message':str(exc)}
         self.store.append_log(self.evaluation_id,iteration,{'iteration':iteration,'model':self.model,
             'model_identity':self.model_identity,'request':{'system_prompt':SYSTEM_PROMPT,
-                'messages':request.messages,'schema':ACTION_SCHEMA,'parameters':request.parameters},
+                'messages':request.messages,'schema':request.json_schema,'parameters':request.parameters},
             'error':message,'latency_ms':elapsed,'preflight':preflight})
         self.store.append_action(self.evaluation_id,{'iteration':iteration,'action':'model_error',
             'status':'error','error':message,'at':_now()})
         self._record_terminal('interrupted',f"Error operativo del proveedor: {message['type']}: {message['message']}")
         print(f"[{iteration}/{self.manifest['max_iterations']}] proveedor · error · {message['type']}")
 
-    def _record_terminal(self,status,conclusion):
+    def _record_terminal(self,status,conclusion,reason=None):
         evidence={item['evidence_id']:item for item in self.store.evidences(self.evaluation_id)}
         findings=[]
         for item in self.memory.get('findings',[]):
@@ -334,13 +343,14 @@ class InvestigationController:
                 or (self.manifest.get('scope')=='eligibility' and self.memory.get('coverage_status')!='sufficient')):
                 status='partial'
                 conclusion='La investigación queda parcial: los hallazgos citados están documentados, pero persisten cuestiones abiertas.'
-        self.manifest.update(status=status,updated_at=_now(),iterations=self.iterations)
+        reason=reason or conclusion
+        self.manifest.update(status=status,updated_at=_now(),iterations=self.iterations,termination_reason=reason)
         result={'evaluation_id':self.evaluation_id,'call':self.manifest['call'],'objective':self.manifest['objective'],
             'scope':self.manifest.get('scope','focused'),'model':self.manifest['model'],'status':status,'conclusion':conclusion,'findings':findings,
             'coverage_status':self.memory.get('coverage_status','unknown'),
             'pending_questions':self.memory.get('pending_questions',[]),
             'contradictions':self.memory.get('contradictions',[]),
-            'coverage_limitations':self.memory.get('coverage_limitations',[]),
+            'coverage_limitations':self.memory.get('coverage_limitations',[]),'termination_reason':reason,
             'evidence_ids':list(evidence),
             'metrics':{'iterations':self.iterations,'searches':sum(x.get('action')=='search_evidence' and x.get('status')=='completed' for x in self.store.actions(self.evaluation_id)),
                 'repeated_searches':sum(x.get('action')=='search_evidence' and x.get('status')=='repeated' for x in self.store.actions(self.evaluation_id)),

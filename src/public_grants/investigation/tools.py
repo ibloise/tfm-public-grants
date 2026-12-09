@@ -18,6 +18,9 @@ class InvestigationToolSupport:
                     'new_evidence_count':len(set(ids)-self.seen_search_evidence),
                     'overlap_ratio':_overlap(ids,self.seen_search_evidence)})
                 self.seen_search_evidence.update(ids)
+            if name=='read_evidence' and row.get('status') in {'completed','repeated'}:
+                ids=row.get('arguments',{}).get('evidence_ids',[])
+                if ids:self.read_evidence_sets.append(set(ids))
 
     @staticmethod
     def _query_key(query):return hashlib.sha256(" ".join(query.casefold().split()).encode()).hexdigest()
@@ -38,14 +41,21 @@ class InvestigationToolSupport:
     def read_evidence(self,evidence_ids):
             missing=[item for item in evidence_ids if item not in self.evidence_by_id]
             if missing:raise KeyError(f'Evidencias no disponibles en esta evaluación: {missing}')
-            self._record_research_action(evidence_ids)
+            ids=list(dict.fromkeys(evidence_ids));requested=set(ids)
+            if requested and any(_overlap(requested,prior)>=0.8 for prior in self.read_evidence_sets):
+                self._record_research_action(ids)
+                return {'repeated':True,'evidence_ids':ids,'evidence':[],
+                    'message':'Estas evidencias ya se leyeron; registra hallazgos o finaliza.'}
+            self.read_evidence_sets.append(requested)
+            self._record_research_action(ids)
             budget=max(0,self._available_evidence_budget('read_evidence'))
             selected=[];omitted=[];used=0
             for eid in evidence_ids:
                 item=self._for_model(self.evidence_by_id[eid]);tokens=self.token_estimator.count(json.dumps(item,ensure_ascii=False))
                 if len(selected)<4 and used+tokens<=budget:selected.append(eid);used+=tokens
                 else:omitted.append(eid)
-            return {'evidence':[self._for_model(self.evidence_by_id[item]) for item in selected],
+            return {'repeated':False,'evidence_ids':ids,
+                'evidence':[self._for_model(self.evidence_by_id[item]) for item in selected],
                 'omitted_evidence_ids':omitted,'token_estimate':used,
                 'message':'Resultados paginados por presupuesto; solicita los IDs omitidos en otra llamada.' if omitted else None}
 
@@ -69,6 +79,7 @@ class InvestigationToolSupport:
 
     def update_memory(self,changes):
             if not isinstance(changes,dict):raise ValueError('changes debe ser un objeto.')
+            before=_memory_projection(self.memory)
             findings={item['id']:item for item in self.memory.get('findings',[])}
             retired=changes.get('retire_findings',[])
             if not isinstance(retired,list) or any(not isinstance(x,str) for x in retired):
@@ -98,7 +109,12 @@ class InvestigationToolSupport:
                     raise ValueError(f'Categoría de hallazgo no admitida: {kind}')
                 finding_id=item.get('id')
                 if finding_id is None:
-                    finding_id=f'F{next_number:03d}';next_number+=1
+                    signature=_finding_signature({'statement':item['statement'].strip(),'kind':kind,
+                        'obligation':obligation,'conditions':_strings(item.get('conditions',[])),
+                        'exceptions':_strings(item.get('exceptions',[])),'evidence_ids':list(dict.fromkeys(evidence_ids))})
+                    finding_id=next((prior['id'] for prior in findings.values()
+                        if _finding_signature(prior)==signature),None)
+                    if finding_id is None:finding_id=f'F{next_number:03d}';next_number+=1
                 if not isinstance(finding_id,str) or not re.fullmatch(r'F\d{3,}',finding_id):
                     raise ValueError('El ID del hallazgo debe seguir el formato F001.')
                 if finding_id in used_ids and finding_id not in findings:
@@ -131,10 +147,15 @@ class InvestigationToolSupport:
             self.memory['findings']=sorted(findings.values(),key=lambda x:x['id'])
             self.memory['retired_finding_ids']=list(dict.fromkeys(self.memory.get('retired_finding_ids',[])+retired_ids))
             self.memory['finding_sequence']=max(int(self.memory.get('finding_sequence',0)),current_max,next_number-1)
-            self.research_actions_since_update=0;self.searched_evidence_since_update.clear()
+            after=_memory_projection(self.memory)
+            changed_fields=[key for key in before if before[key]!=after[key]]
+            material_change=bool(changed_fields)
+            if material_change:
+                self.research_actions_since_update=0;self.searched_evidence_since_update.clear()
             return {'findings_registered':added,'findings_retired':retired_ids,
                 'finding_count':len(self.memory['findings']),
-                'pending_question_count':len(self.memory.get('pending_questions',[]))}
+                'pending_question_count':len(self.memory.get('pending_questions',[])),
+                'material_change':material_change,'changed_fields':changed_fields,'repeated':not material_change}
 
 
     def _register(self,item,*,origin,expanded_from=None):
@@ -188,6 +209,27 @@ def _strings(value):
     if not isinstance(value,list):raise ValueError('El valor debe ser una lista de textos.')
     if any(not isinstance(item,str) for item in value):raise ValueError('La lista solo puede contener textos.')
     return list(dict.fromkeys(item.strip() for item in value if item.strip()))
+
+
+def _finding_signature(item):
+    return (" ".join(str(item.get('statement') or '').casefold().split()),item.get('kind','requirement'),
+        item.get('obligation','unknown'),tuple(sorted(_strings(item.get('conditions',[])))),
+        tuple(sorted(_strings(item.get('exceptions',[])))),tuple(sorted(set(item.get('evidence_ids',[])))))
+
+
+def _memory_projection(memory):
+    findings=[]
+    for item in memory.get('findings',[]):
+        findings.append({key:item.get(key) for key in ('id','statement','kind','obligation','verification_status')})
+        findings[-1].update(conditions=sorted(_strings(item.get('conditions',[]))),
+            exceptions=sorted(_strings(item.get('exceptions',[]))),
+            evidence_ids=sorted(set(item.get('evidence_ids',[]))))
+    return {'findings':sorted(findings,key=lambda item:item.get('id') or ''),
+        'retired_finding_ids':sorted(set(memory.get('retired_finding_ids',[]))),
+        'pending_questions':sorted(_strings(memory.get('pending_questions',[]))),
+        'contradictions':sorted(_strings(memory.get('contradictions',[]))),
+        'coverage_limitations':sorted(_strings(memory.get('coverage_limitations',[]))),
+        'coverage_status':memory.get('coverage_status','unknown')}
 
 
 def _now():return datetime.now(timezone.utc).isoformat()

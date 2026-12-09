@@ -13,12 +13,14 @@ class ActionValidationError(ValueError):
     pass
 
 
-def validate_action(value):
+def validate_action(value,allowed_actions=None):
     if not isinstance(value,dict):raise ActionValidationError('La acción debe ser un objeto JSON.')
     if value.get('action') not in ACTION_NAMES:raise ActionValidationError('Acción desconocida.')
     arguments=value.get('arguments',{})
     if not isinstance(arguments,dict):raise ActionValidationError('arguments debe ser un objeto.')
     action=value['action']
+    if allowed_actions is not None and action not in allowed_actions:
+        raise ActionValidationError(f'{action} no está disponible en la fase actual.')
     if action=='search_evidence':
         query=arguments.get('query')
         if not isinstance(query,str) or not query.strip():raise ActionValidationError('search_evidence requiere query.')

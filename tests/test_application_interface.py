@@ -288,8 +288,14 @@ def test_chat_orchestrator_receives_terminal_partial_investigation_status(tmp_pa
     investigator=ActionSequenceProvider([
         {'action':'search_evidence','arguments':{'query':'requisitos memoria'}},
         {'action':'search_evidence','arguments':{'query':'memoria requisitos ampliados'}},
+        {'action':'update_memory','arguments':{'changes':{'findings':[{'statement':'Se solicita una memoria técnica.',
+            'kind':'requirement','obligation':'mandatory','evidence_ids':['E001']}]}}},
         {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
         {'action':'read_evidence','arguments':{'evidence_ids':['E001']}},
+        {'action':'update_memory','arguments':{'changes':{'findings':[{'statement':'Se solicita una memoria técnica.',
+            'kind':'requirement','obligation':'mandatory','evidence_ids':['E001']}]}}},
+        {'action':'finish_evaluation','arguments':{'status':'partial',
+            'conclusion':'Se solicita una memoria técnica según F001.'}},
     ])
     result=run_turn(knowledge=knowledge,conversation_id=None,message='Investiga los requisitos de una convocatoria',
         provider=chat,model='synthetic-chat',investigator_provider=investigator,

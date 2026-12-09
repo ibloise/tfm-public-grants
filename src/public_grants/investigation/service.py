@@ -6,12 +6,12 @@ from difflib import SequenceMatcher
 import json, uuid
 import re, unicodedata
 
-from sqlalchemy import select
+from sqlalchemy import func,or_,select
 
 from ..knowledge import KnowledgeService
 from ..persistence.models import (ActionExecution, Chunk, DocumentRepresentation, Evidence, Finding,
     FindingEvidence, Grant, GrantCapture, DocumentReference, DocumentObject, Investigation,
-    ModelInference, PendingQuestion, IndexedDocument)
+    ModelInference, PendingQuestion, IndexedDocument, Turn)
 from ..documents.tokens import TokenEstimator
 from .controller import InvestigationController
 from .tools import InvestigationToolSupport, _overlap
@@ -164,7 +164,7 @@ class InvestigationTools(InvestigationToolSupport):
         self.evidence_by_id={x['evidence_id']:x for x in store.evidences(evaluation_id)}
         self.evidence_keys={x.get('identity_key'):x['evidence_id'] for x in self.evidence_by_id.values() if x.get('identity_key')}
         self.searches={};self.search_history=[];self.seen_search_evidence=set(self.evidence_by_id)
-        self.searched_evidence_since_update=set();self.research_actions_since_update=0
+        self.searched_evidence_since_update=set();self.research_actions_since_update=0;self.read_evidence_sets=[]
     def search_evidence(self,query,top_k=5):
         key=self._query_key(query)
         if key in self.searches:
@@ -330,11 +330,18 @@ def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_
         call_id=identifier,call_context=context,memory=memory,objective=objective,context_window=context_window,max_generation_tokens=max_tokens)
     controller=InvestigationController(store=store,evaluation_id=manifest['evaluation_id'],manifest=manifest,memory=memory,
         tools=tools,provider=provider,model=manifest['model'],model_identity=getattr(provider,'model_identity',{'model':manifest['model']}),
-        context_window=context_window,max_tokens=max_tokens,on_event=on_event)
+        context_window=context_window,max_tokens=max_tokens,on_event=on_event,turn_iteration_budget=max_iterations,
+        turn_iterations_used=_turn_investigation_iterations(knowledge,conversation_id,turn_id))
     from ..observability import log_rss
     log_rss('investigation_started',grant_id=grant_id,scope=scope,evaluation_id=manifest['evaluation_id'])
     try:
-        result=controller.run(max_iterations)
+        remaining=max(0,max_iterations-controller.turn_iterations_used)
+        if remaining:
+            result=controller.run(remaining)
+        else:
+            result=controller._record_terminal('partial',
+                f'Se agotó el presupuesto de {max_iterations} iteraciones de investigación de este turno.',
+                'turn_iteration_budget_exhausted')
     except Exception:
         log_rss('investigation_failed',grant_id=grant_id,evaluation_id=manifest['evaluation_id'])
         raise
@@ -342,6 +349,17 @@ def investigate(*,knowledge,source,identifier,objective,provider,model=None,max_
         status=result.get('status') if isinstance(result,dict) else 'unknown',
         findings=len(result.get('findings',[])) if isinstance(result,dict) else 0)
     return result
+
+
+def _turn_investigation_iterations(knowledge,conversation_id,turn_id):
+    if not conversation_id or not turn_id:return 0
+    with knowledge.sessions() as s:
+        turn=s.get(Turn,turn_id);logical_id=(turn.logical_turn_id or turn.id) if turn else turn_id
+        turns=select(Turn.id).where(Turn.conversation_id==conversation_id,
+            or_(Turn.logical_turn_id==logical_id,Turn.id==turn_id))
+        return s.scalar(select(func.count()).select_from(ActionExecution).where(
+            ActionExecution.conversation_id==conversation_id,ActionExecution.turn_id.in_(turns),
+            ActionExecution.name.like('investigation:%'))) or 0
 
 
 def _same_objective(left,right):
