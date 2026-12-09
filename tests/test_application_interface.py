@@ -215,6 +215,78 @@ def test_evidence_reference_resolves_chunk_and_original_from_single_registry_id(
     engine.dispose()
 
 
+def test_investigation_evidence_references_are_valid_for_new_and_reused_results(tmp_path):
+    from public_grants.investigation.service import InvestigationStore
+    from public_grants.persistence.models import Chunk,ChunkOccurrence
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(pipeline=pipe)
+    store=ConversationStore(pipe.sessions);state=store.create();cid=state['conversation_id']
+    grant=knowledge.get_grant('bdns','B-1')
+    rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
+    assert rows
+    knowledge.search_chunks=lambda query,**filters: rows
+    with pipe.sessions() as session:
+        chunk=session.get(Chunk,rows[0]['chunk_id'])
+        occurrence=session.scalar(select(ChunkOccurrence).where(ChunkOccurrence.chunk_id==chunk.id))
+    prior_id='prior-conversation-evidence'
+    investigation_store=InvestigationStore(pipe.sessions,knowledge)
+    investigation_store.create(prior_id,{'call':{'source':'bdns','identifier':'B-1'},
+        'objective':'evidencia previa','scope':'focused','document_identity':{'fingerprint':'a'*64}}, {})
+    investigation_store.append_evidence(prior_id,{'evidence_id':'prior-E001','chunk_ids':[chunk.id],
+        'text':chunk.text,'locator':chunk.locator,'representation_id':None,
+        'occurrences':[{'capture_id':occurrence.capture_id,'reference_id':occurrence.reference_id}]})
+    prior=store.save_result(cid,'investigation',{'evaluation_id':prior_id,
+        'evidence_ids':['prior-E001'],'findings':[]},'Evidencia anterior')
+    assert store.evidence_reference(cid,prior_id,'prior-E001',prior['result_id'])=='E001'
+
+    finding={'statement':'Se solicita una memoria técnica.','kind':'requirement','obligation':'mandatory',
+        'evidence_ids':['E001']}
+    investigator=ActionSequenceProvider([
+        {'action':'search_evidence','arguments':{'query':'requisitos memoria'}},
+        {'action':'update_memory','arguments':{'changes':{'findings':[finding]}}},
+        {'action':'finish_evaluation','arguments':{'status':'completed',
+            'conclusion':'Se solicita una memoria técnica según F001.'}},
+    ])
+    first=run_turn(knowledge=knowledge,conversation_id=cid,message='Investiga los requisitos de FARM2FORK',
+        provider=ChatProvider([
+            {'action':'search_calls','arguments':{'query':'energía','top_k':5,'filters':{'source':'bdns'}}},
+            {'action':'investigate_call','arguments':{'call_ref':'C001','objective':'Investigar requisitos de la memoria técnica'}},
+            {'action':'respond','arguments':{'answer':'Se requiere memoria técnica según E002.',
+                'references':['C001','E002'],'pending_questions':[],'recommended_refs':[]}},
+        ]),model='synthetic-chat',investigator_provider=investigator,
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
+    assert first['status']=='completed',first
+    assert any(item.get('conversation_ref')=='E002' for item in first['references'])
+    evidence_ref=store.reference(cid,'E002')
+    assert evidence_ref['evidence_id']=='E001'
+    assert evidence_ref['call_ref']=='C001'
+    assert store.reference(cid,'C001')['result_ids'][-1] in evidence_ref['result_ids']
+    with pipe.sessions() as session:
+        new_action=session.scalar(select(ActionExecution).where(ActionExecution.conversation_id==cid,
+            ActionExecution.name=='investigate_call').order_by(ActionExecution.created_at))
+        new_findings=new_action.output['findings']
+        assert new_findings[0]['evidence_ids']==['E002']
+        assert new_findings[0]['references'][0]['evidence_ref']=='E002'
+        assert 'source_metadata' not in json.dumps(new_findings)
+
+    reused_provider=ActionSequenceProvider([])
+    second=run_turn(knowledge=knowledge,conversation_id=cid,message='Amplía la investigación anterior',
+        provider=ChatProvider([
+            {'action':'investigate_call','arguments':{'call_ref':'C001','objective':'Investigar requisitos de la memoria técnica'}},
+            {'action':'respond','arguments':{'answer':'La evidencia E002 sustenta el requisito.',
+                'references':['C001','E002'],'pending_questions':[],'recommended_refs':[]}},
+        ]),model='synthetic-chat',investigator_provider=reused_provider,
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=2)
+    assert second['status']=='completed',second
+    assert reused_provider.calls==0
+    with pipe.sessions() as session:
+        actions=list(session.scalars(select(ActionExecution).where(ActionExecution.conversation_id==cid,
+            ActionExecution.name=='investigate_call').order_by(ActionExecution.created_at)))
+        assert actions[-1].output['reused'] is True
+    assert len(evidence_ref['result_ids'])==1
+    assert len(store.reference(cid,'E002')['result_ids'])==2
+    engine.dispose()
+
+
 def test_contextual_actions_keep_call_identity_in_selected_conversation(tmp_path):
     from public_grants.ui.streamlit_app import _contextual_prompt,_select_call_context
     pipe,engine=build(tmp_path)

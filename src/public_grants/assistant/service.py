@@ -125,20 +125,33 @@ class ConversationStore:
             grant=s.scalar(select(Grant).where(Grant.source_id==source,Grant.official_id==str(call_id)))
             s.add(ConversationReference(id=str(uuid.uuid4()),conversation_id=cid,grant_id=grant.id if grant else None,label=ref))
         return ref
-    def evidence_reference(self,cid,evaluation_id,evidence_id,result_id):
+    def evidence_reference(self,cid,evaluation_id,evidence_id,result_id,*,call_ref=None):
+        record,artifact=self.result(cid,result_id)
+        if record.get('kind') not in {'investigation','assessment'} \
+                or evaluation_id not in _artifact_evaluation_ids(artifact) \
+                or evidence_id not in _artifact_evidence_ids(record['kind'],artifact):
+            raise ValueError('La evidencia no pertenece al resultado conversacional indicado.')
+        if call_ref:
+            call=self.reference(cid,call_ref);origin=artifact.get('call') or artifact.get('official') or {}
+            if call.get('kind')!='call' or call.get('source')!=origin.get('source') \
+                    or str(call.get('call_id'))!=str(origin.get('identifier') or origin.get('call_id')):
+                raise ValueError('La convocatoria no coincide con la investigación de la evidencia.')
         data=self.load(cid);refs=data.setdefault('reference_registry',{'calls':{},'evidence':{}}).setdefault('evidence',{});key=f'{evaluation_id}\0{evidence_id}'
         for ref,item in refs.items():
             if item.get('key')==key:
                 if result_id not in item['result_ids']:item['result_ids'].append(result_id);self.save(cid,data)
+                if call_ref:item['call_ref']=call_ref;self.save(cid,data)
                 return ref
         ref=f'E{len(refs)+1:03d}';refs[ref]={'key':key,'evaluation_id':evaluation_id,'evidence_id':evidence_id,'result_ids':[result_id]}
+        if call_ref:refs[ref]['call_ref']=call_ref
         self.save(cid,data)
         with self.sessions.begin() as s:
             from ..persistence.models import Investigation
             investigation=s.get(Investigation,evaluation_id)
             dbid=(investigation.scope or {}).get('evidence_ids',{}).get(evidence_id) if investigation else None
             evidence=s.get(Evidence,dbid) if dbid else None
-            s.add(ConversationReference(id=str(uuid.uuid4()),conversation_id=cid,evidence_id=evidence.id if evidence else None,label=ref))
+            if evidence is None:raise ValueError('La evidencia no está persistida en la investigación de origen.')
+            s.add(ConversationReference(id=str(uuid.uuid4()),conversation_id=cid,evidence_id=evidence.id,label=ref))
         return ref
     def link_call_reference_result(self,cid,ref_id,result_id):
         data=self.load(cid);item=data.get('reference_registry',{}).get('calls',{}).get(ref_id)
@@ -300,11 +313,34 @@ class ConversationTools(ConversationToolSupport):
             max_tokens=limits.get('max_output_tokens',self.knowledge.pipeline.config.inference.max_output_tokens),
             conversation_id=self.conversation_id,turn_id=self.turn_id)
         ref=self.store.save_result(self.conversation_id,'investigation',result,f"Investigación {result['status']}.",turn_id=self.turn_id)
+        call_ref=self.store.call_reference(self.conversation_id,source,str(call_id))
+        self.store.link_call_reference_result(self.conversation_id,call_ref,ref['result_id'])
+        evidence_refs={evidence_id:self.store.evidence_reference(self.conversation_id,result['evaluation_id'],
+            evidence_id,ref['result_id'],call_ref=call_ref) for evidence_id in result.get('evidence_ids',[])}
+        findings=[]
+        for item in result.get('findings',[])[:12]:
+            local_ids=item.get('evidence_ids',[])
+            references=[]
+            for source_ref in item.get('references',[]):
+                evidence_id=source_ref.get('evidence_id')
+                conversation_ref=evidence_refs.get(evidence_id)
+                if not conversation_ref:continue
+                locator=source_ref.get('locator') or {}
+                references.append({'evidence_ref':conversation_ref,
+                    **{key:source_ref[key] for key in ('page_start','page_end') if source_ref.get(key) is not None},
+                    'locator':{key:locator[key] for key in ('label','section') if locator.get(key) is not None}})
+            findings.append({'id':item.get('id'),'statement':str(item.get('statement') or '')[:1000],
+                'kind':item.get('kind'),'obligation':item.get('obligation'),
+                'conditions':(item.get('conditions') or [])[:8],'exceptions':(item.get('exceptions') or [])[:8],
+                'evidence_ids':list(dict.fromkeys(evidence_refs[eid] for eid in local_ids if eid in evidence_refs)),
+                'references':references})
         return {'kind':'investigation','result_id':ref['result_id'],'evaluation_id':result['evaluation_id'],
-            'status':result['status'],'conclusion':result['conclusion'],'findings':result['findings'],
+            'status':result['status'],'conclusion':result['conclusion'],'findings':findings,
+            'evidence_ids':list(evidence_refs.values()),'evidence_references':list(evidence_refs.values()),
+            'additional_findings_available':max(0,len(result.get('findings',[]))-len(findings)),
             'coverage_limitations':result['coverage_limitations'],'reused':bool(result.get('reused')),
             'instruction':'Resultado terminal. No reinicies un objetivo equivalente; usa estos hallazgos sustentados y comunica las limitaciones.',
-            'call_ref':self.store.call_reference(self.conversation_id,source,str(call_id))}
+            'call_ref':call_ref}
     def assess_call(self,source,call_id):
         profile=self.read_profile();state=self.store.load(self.conversation_id)
         if not any(x.get('source')==source and str(x.get('call_id'))==str(call_id) for x in state.get('selected_calls',[])):

@@ -125,7 +125,14 @@ class ConversationToolSupport:
                         available=_artifact_evidence_ids(record['kind'],artifact)
                         if obj['evidence_id'] not in available and f"{obj['evaluation_id']}::{obj['evidence_id']}" not in available:continue
                         if obj['evaluation_id'] not in _artifact_evaluation_ids(artifact):continue
-                        resolved={'result_id':result_id,'kind':record['kind'],'source':None,'call_id':None,
+                        call_ref=obj.get('call_ref');call=None
+                        if call_ref:
+                            try:call=self.store.reference(self.conversation_id,call_ref)
+                            except KeyError:continue
+                            if call.get('kind')!='call':continue
+                        resolved={'result_id':result_id,'kind':record['kind'],
+                            'source':call.get('source') if call else None,
+                            'call_id':call.get('call_id') if call else None,
                             'evaluation_id':obj['evaluation_id'],'evidence_ids':[obj['evidence_id']],
                             'conversation_ref':ref};break
                     if not resolved:raise ValueError(f'{ref} no está vinculado a una evidencia persistida válida.')
