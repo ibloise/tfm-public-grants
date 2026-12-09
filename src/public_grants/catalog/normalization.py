@@ -51,12 +51,48 @@ def _records(value):
 def normalize_bdns(raw):
     """Mapea campos oficiales conocidos; fechaRecepcion nunca es un plazo."""
     raw = _mapping(raw)
+    organo = _mapping(raw.get("organo"))
+    awarding_body = raw.get("organo")
+    if isinstance(awarding_body, dict):
+        awarding_body = next(
+            (
+                organo[key]
+                for key in ("nivel3", "nivel2", "nivel1")
+                if isinstance(organo.get(key), str) and organo[key].strip()
+            ),
+            None,
+        )
+
+    programa = raw.get("programa")
+    if isinstance(programa, dict):
+        programa = programa.get("descripcion")
+    if isinstance(programa, list):
+        descriptions = [
+            item["descripcion"].strip()
+            for item in programa
+            if isinstance(item, dict)
+            and isinstance(item.get("descripcion"), str)
+            and item["descripcion"].strip()
+        ]
+        programa = "; ".join(descriptions) or None
+    if not isinstance(programa, str):
+        instrumentos = raw.get("instrumentos")
+        if isinstance(instrumentos, list):
+            descriptions = [
+                item["descripcion"].strip()
+                for item in instrumentos
+                if isinstance(item, dict)
+                and isinstance(item.get("descripcion"), str)
+                and item["descripcion"].strip()
+            ]
+            programa = "; ".join(descriptions) or None
+
     return {
         "official_id": str(raw.get("numeroConvocatoria") or raw.get("id") or ""),
         "title": raw.get("descripcion"),
         "description": raw.get("descripcion"),
-        "program": raw.get("programa"),
-        "awarding_body": raw.get("organo"),
+        "program": programa if isinstance(programa, str) else None,
+        "awarding_body": awarding_body if isinstance(awarding_body, str) else None,
         "opening_at": _date(raw.get("fechaInicioSolicitud")),
         "closing_at": _date(raw.get("fechaFinSolicitud")),
         "indefinite_deadline": raw.get("abierto")

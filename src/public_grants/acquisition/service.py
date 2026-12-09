@@ -307,13 +307,21 @@ class CorpusAcquisition:
                     )
                     processed += 1
                     with self.sessions.begin() as s:
+                        persisted_grant_id = s.scalar(
+                            select(Grant.id).where(
+                                Grant.source_id == name,
+                                Grant.official_id == str(official_id),
+                            )
+                        )
                         s.add(
                             AcquisitionError(
                                 id=str(uuid.uuid4()),
                                 run_id=run_id,
-                                grant_id=grant_id,
+                                grant_id=persisted_grant_id,
                                 code=type(exc).__name__,
-                                detail=str(exc),
+                                detail=(
+                                    f"source={name}; official_id={official_id}; {exc}"
+                                ),
                             )
                         )
                     emit_progress(
