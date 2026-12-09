@@ -1,0 +1,99 @@
+# Consolidación del asistente de convocatorias
+
+## 1. Resumen ejecutivo
+
+Base auditada `7a354d5`. El corte de mayor valor está entre **preparar el conocimiento** y **consultarlo**. Hoy una búsqueda depende del mismo objeto que descarga documentos, ejecuta Docling y construye índices. El segundo corte está entre decidir la siguiente acción de un agente y reconstruir, compactar y persistir su estado. Se propone una intervención en cuatro bloques sobre los dominios existentes, con SQLite como fuente de verdad. El cambio puede realizarse sin migrar datos ni instalar paquetes.
+
+## 2. Diagnóstico de la arquitectura actual
+
+El árbol versionado comprende 57 archivos en src, 18 en tests, 11 en alembic, cuatro herramientas, un benchmark y 233 archivos en reports. Los contratos de las fuentes están en docs/api, las decisiones históricas en docs/development y la arquitectura vigente en docs/architecture.md. Se auditó el software y sus consumidores. Los informes, archivos comprimidos, corpus locales y objetos binarios son datos del usuario y no se consideran código eliminable.
+
+* **Entrada y composición.** El entry point de pyproject.toml ejecuta cli.main. Sus seis comandos pasan por ApplicationService.open, aunque status usa app.pipeline directamente. Streamlit (962 líneas) abre ConversationStore con app.sessions para crear y cargar conversaciones, construye ModelRuntime y llama directamente a pipeline para anticipar operaciones. Por ello una reorganización de persistencia hoy obliga a editar la vista.
+* **Preparación y lectura.** CorpusPipeline (3377 líneas) selecciona fuentes, descarga, escribe objetos, lleva tareas y progreso, procesa, fragmenta, caracteriza, construye índices, consulta y calcula preparación. KnowledgeService usa ese pipeline y accede también al ORM. get_chunk consulta dos veces la captura actual dentro del bucle de ocurrencias. grant_documents materializa fragmentos y localizadores para construir un árbol completo. La búsqueda documental ya limita FTS en SQL y lee vectores por lotes. La selección de capturas y sus filtros se escriben de nuevo al cargar los resultados.
+* **Agentes.** run_turn y investigate ensamblan almacenes, herramientas, proveedores y controladores. ChatController.run combina inferencia, presupuesto, despacho, deduplicación, recuperación de errores y trazas. InvestigationController restaura acciones y calcula la fase y los límites durante el bucle. ConversationTools e InvestigationTools heredan de clases Support que leen atributos inicializados por la subclase. El contrato efectivo incluye esos atributos además de las firmas.
+* **Modelos y datos.** llm/runtime.py selecciona por rol y persiste la configuración efectiva. llm/providers.py implementa generación y preflight. Los esquemas de acción viven en cada dominio. La memoria persistida, las vistas para el modelo y los resultados de herramientas comparten diccionarios con formas distintas. En eligibility/service.py se decide cuándo verificar, evaluar, reutilizar y registrar errores. eligibility/decision.py consolida los resultados. Estas dos responsabilidades sí tienen una frontera funcional.
+* **Dependencias.** Python 3.13, SQLAlchemy y Alembic para SQLite, httpx para red, NumPy para vectores, Pydantic y YAML para configuración, Streamlit para presentación. Docling y sentence-transformers son extras costosos. Mantener carga diferida y proveedores simulados. Las validaciones live de tools y tests/integration tienen consumidores independientes de la aplicación.
+
+## 3. Inventario de deuda y reminiscencias
+
+| Decisión | Evidencia y actuación |
+|---|---|
+| Conservar | acquisition/{bdns,sedia,http,documents}, contratos docs/api y tools/validate* soportan consultas externas explícitas, políticas HTTP y preservación de bytes. documents/{formats,docling,chunking,storage} conservan identidad, estructura y procedencia. No compartir lógica de descarga con el chat. |
+| Reorganizar | Extraer de CorpusPipeline las búsquedas y consultas de catálogo con sus filtros. Mover después cuerpos de etapas al módulo que posee sus entradas y salidas. sync conserva selección, orden, transacciones existentes y notificaciones. |
+| Consolidar | Reutilizar la relación SQL de captura vigente en selección y carga de evidencias. Separar carga de detalle y resumen en KnowledgeService. Conservar todas las ocurrencias seleccionadas y el desempate por id. |
+| Simplificar | ApplicationService conserva composición y operaciones públicas. Encapsular allí acceso a conversación y ejecución del turno que hoy hacen las vistas. Retirar acceso a app.pipeline desde CLI/UI al migrar ambos consumidores. |
+| Sustituir | Unir cada pareja Tools/ToolSupport en una implementación del dominio. Extraer únicamente operaciones puras como normalizar argumentos o comparar memoria. Sustituir acceso implícito al mensaje activo por parámetro de ejecución tipado. |
+| Eliminar tras caracterizar | InvestigationStore.path devuelve None y _read devuelve el valor por defecto. El constructor del investigador aún busca archivos iteration-*.json para sumar tokens y reconstruir acciones. ConversationStore.path devuelve None y ChatController._completed_action_for_retry contiene una alternativa actions.jsonl para almacenes sin action_logs. Conservar la consulta SQLite, el reintento y el diagnóstico de inferencia sin acción. Comprobar dobles, constructores directos, hasattr, registros de herramientas y entry points antes de borrar conjuntamente ramas y métodos. |
+| Conservar y aclarar nombre | classification/compatibility.resolve_characterization determina vigencia real y tiene consumidores en pipeline y documents/readiness. Un nombre como classification/current.py expresa esta responsabilidad. Comparar hashes con registros previos antes de moverlo. |
+| Conservar como históricos | Las menciones de agents001 aparecen en documentación de desarrollo. No hay un paquete productivo de ese nombre en src. Preservar informes, contratos versionados y revisiones Alembic, incluso las que mencionan hitos. |
+| Desacoplar pruebas y benchmark | scripts/benchmark_document_search.py modifica sys.path para importar build y seed_search_scale desde un test. Extraer esas dos fixtures a soporte sintético compartido con el benchmark, fuera del paquete operativo. Mantener idénticos población, distribución y semilla cuando exista. |
+| Revisar antes de suprimir | Configuración por rol, timeout, dimensiones y pesos tienen efectos observables. Auditar cada clave YAML desde lectura hasta petición, consulta o hash mediante pruebas con valores distintos al valor por defecto. No hay evidencia suficiente para declarar inerte una clave solo porque se lea con getattr. |
+
+## 4. Invariantes y cobertura
+
+Cada fila vincula la implementación actual a una comprobación existente. Las últimas columnas delimitan el alcance de la evidencia y el trabajo previo al traslado.
+
+| Propiedad | Implementación y prueba de referencia | Cobertura pendiente |
+|---|---|---|
+| Originales, deduplicación, captura, representación, referencia y chunk | acquisition/documents, documents/storage, persistence/models. test_persistence comprueba identidad, FK, blobs y migración. test_eu_documents, test_document_formats y test_document_processing_robustness cubren descarga y fallos. | Comparar en una copia los hashes, relaciones e IDs antes y después de abrir la aplicación. |
+| Incrementalidad y caracterización | CorpusPipeline.sync y classification/context. test_synthetic_multisource_build_is_incremental_and_searchable, test_all_classification_inferences_failed_marks_pipeline_task_failed. | Guardar referencia de huellas y contadores de reutilización. |
+| Identificador oficial y conversación | ConversationTools y catálogo. test_exact_horizon_identifier_deduplicates_actions_and_reaches_investigation. | Añadir ausencia del identificador exacto entre vecinos similares. |
+| BM25, vector y RRF, tiempos y memoria | search_documents, test_document_search_preserves_legacy_rrf_ranking y test_document_search_scales_to_operational_occurrence_count_without_loading_orm_graph. | La prueba de escala consulta sin grant_id. Medir también búsqueda acotada, repetida, con múltiples ocurrencias. |
+| Aplicabilidad y generales | retrieval/applicability, search_documents y expand_chunk. test_document_search_and_expansion_filter_shared_document_applicability incluye tablas y desconocidos. | _call_keys reduce a familia y dos cifras. Dos identificadores completos de distintos años pueden colisionar. Caracterizar también tablas con varias convocatorias, un encabezado ajeno dentro de uno general y todos los candidatos excluidos. Separar los defectos reproducidos de los cambios estructurales. |
+| Ventana y memoria persistida | preflight de providers, ChatController._context, proyecciones de investigación y caracterización. Pruebas de dos turnos con metadatos voluminosos y clasificación con descripción extensa. | Comprobar el total con esquema y generación reservada en verificación y cumplimiento, y que un rechazo deje causa y estimación sin llamar al proveedor. |
+| Progreso y estados de investigación | InvestigationController, InvestigationToolSupport.restore_actions, investigate. test_domain_services comprueba búsquedas solapadas, lecturas reiteradas, cambios inmateriales, varios ciclos productivos, esquema de última iteración, hallazgos sustentados y presupuesto compartido. | Probar interrupción entre inferencia y acción persistida y reanudación sin cobrar dos veces. Conservar parciales y errores, reutilizar completadas compatibles y permitir otro intento en turno posterior. |
+| Evidencias, hallazgos y referencias | Almacenes de investigación y conversación. test_investigation_evidence_references_are_valid_for_new_and_reused_results y test_evidence_reference_resolves_chunk_and_original_from_single_registry_id. | Comparar traducción E local a E conversacional cuando ya existe E001 para otro documento. Rechazar referencias ausentes. |
+| Perfil y elegibilidad | update_profile liga el hecho al mensaje activo. test_application_interface cubre inicio, continuación y reintento. test_domain_services ejecuta assess con verificación sustentada, cumplimiento desconocido y perfil explícito. | Tabla de casos para excepciones, evidencia contradictoria, certeza hipotética y cambio de versión del perfil. Conservar las dos inferencias y consolidación posterior. |
+| Observabilidad y presentación | ModelRuntime y persistencia de inferencias, acciones y resultados. test_model_runtime_selects_configured_role_and_persists_effective_configuration, pruebas de debug diferido y exportación. | Comprobar totales de tokens y latencia, argumentos originales y efectivos y error en cada salida terminal. Mantener chat por turno, nueva conversación, selección contextual y reintento. |
+
+## 5. Arquitectura objetivo
+
+CLI y Streamlit → ApplicationService → servicios de dominio. El chat llama a catálogo, investigación y elegibilidad mediante herramientas explícitas. Investigación consulta KnowledgeService. Elegibilidad consume un inventario de hallazgos con sus evidencias y el perfil versionado. Los tres usan las mismas sesiones y runtime configurados en la composición. El recuperador recibe configuración, sesiones y proveedor de embeddings. No necesita manifiesto, clientes HTTP de adquisición ni procesador.
+
+SQLite mantiene mensajes, acciones, investigaciones, evidencias, perfiles y métricas. El almacén conserva bytes y derivados referenciados. Cada controlador posee solo el estado efímero de la ejecución y reconstruye su progreso desde las filas persistidas. El contexto LLM es una proyección acotada. Las vistas reciben resultados de aplicación y mantienen en sesión solamente selección y controles de presentación.
+
+## 6. Estructura propuesta
+
+Rutas relativas a src/public_grants. Mantener los módulos actuales que no se indican como traslados.
+
+| Destino | Contenido que recibe |
+|---|---|
+| application.py, cli.py, ui/streamlit_app.py | Composición, comandos y navegación respectivamente. Extraer ui/chat.py con renderizado por turno y callbacks. |
+| corpus/pipeline.py, corpus/progress.py | Coordinación incremental, cancelación, estado y progreso. |
+| acquisition/service.py, documents/processing.py | Importación de convocatorias y capturas, ejecución de tareas de representación y fragmentación respectivamente. Mantener los adaptadores actuales. |
+| retrieval/documents.py, retrieval/grants.py, retrieval/indexing.py | Consultas y rankings documentales, búsqueda de convocatorias y escritura incremental de índices. Compartir funciones existentes de términos, aplicabilidad, perfiles y validación de vectores. |
+| catalog, classification, knowledge.py | Identidad, filtros temporales, texto descriptivo y caracterización compatible. KnowledgeService sigue siendo la entrada común de lectura. |
+| assistant y investigation | En cada paquete, service ensambla el caso de uso, store contiene el almacén actual, tools ejecuta acciones, contracts define sus entradas y controller conduce el bucle. Alojar la construcción del contexto junto a los contratos si estorba la lectura del bucle. |
+| eligibility, llm, persistence | Mantener verificación y cumplimiento en su dominio, transporte y presupuestos en llm, esquema SQL y exportaciones en persistence. |
+
+## 7. Decisiones de diseño
+
+1. Mantener un solo objeto de composición. Pasar sesiones, servicios y proveedores por constructor donde se usan. Evitar referencias de vuelta desde recuperación a ApplicationService o a CorpusPipeline.
+2. Tipar primero fronteras de uso repetido. Una acción contiene nombre y argumentos originales validados, la ejecución aporta argumentos resueltos, resultado y estado. Una evidencia lleva identidad de chunk, captura, representación, referencia y localizador. Usar TypedDict para proyecciones JSON existentes y dataclass para estado interno con comportamiento. Serializar explícitamente en persistencia y ante el proveedor. Conservar las claves históricas.
+3. Definir valores estables compartidos para fases y estados persistidos. Los nombres de herramienta deben coincidir entre esquema, despacho y traza. Conservar valores serializados y límites efectivos. No introducir un motor genérico de agentes: la investigación tiene consolidación y reserva de última iteración, el chat tiene reintentos y un presupuesto por turno.
+4. Mantener prompts, esquemas, orden de mensajes, parámetros, normalización, prefijos de embeddings y fórmulas de fingerprints durante los traslados. Las diferencias entre hashes de perfil, documento y configuración tienen significado. Unificar una función de serialización solo si produce bytes idénticos para casos históricos.
+5. Conservar manejo amplio de excepciones en fronteras donde se registra un fallo terminal. Dentro de cada operación distinguir argumentos inválidos, preflight, transporte, integridad y cancelación. Conservar rollback y trazas del error original. Expandir las instrucciones múltiples por línea al editar cada función.
+
+## 8. Plan de ejecución por dependencias
+
+| Bloque | Trabajo y orden | Aceptación y riesgo |
+|---|---|---|
+| 1. Fijar comportamiento | Desde la base indicada, inventariar imports, consumidores por nombre de acción y comandos. Ejecutar pytest, guardar ejemplos de respuestas, solicitudes simuladas, trazas, rankings, hashes y perfil de memoria. Añadir las caracterizaciones pendientes de la sección 4 en fixtures temporales. | Capturas reproducibles con proveedores simulados. Registrar por separado cada contraejemplo previo con entrada, esperado y observado. Riesgo de oráculo circular: calcular ranking de referencia independientemente. |
+| 2. Separar corpus y lectura | Extraer primero búsquedas con sus consultas SQL intactas, después reunir selección de versión y procedencia y medir. Mover etapas de escritura una por una. Conectar KnowledgeService y pipeline desde ApplicationService. | Igualdad de IDs, posiciones, scores, filtros y contadores. Dos sync sintéticos deben reutilizar artefactos. Benchmark dentro de los límites existentes. Riesgos de N+1, invalidación de huellas, cambio de duración de sesiones y de propiedad del modelo. |
+| 3. Clarificar ejecución agéntica | Tras estabilizar lectura, mover almacenes sin alterar transacciones. Eliminar fallbacks de archivos tras prueba de reanudación. Reunir herramientas, tipar contratos, extraer proyecciones y dejar en los bucles la secuencia fase → preflight → generación → validación → ejecución → registro → cierre. Separar verificación, cumplimiento y consolidación dentro de assess. | Reproducir acciones, referencias, perfiles, tokens, estados terminales, errores y reutilización con proveedores guionizados. Riesgos de repetir acciones con efectos y de contabilizar coste histórico. |
+| 4. Migrar consumidores y limpiar | Pasar UI y CLI a los casos de uso públicos, mantener debug bajo demanda, retirar imports y adaptadores sin consumidores. Revisar dependencias dinámicas y comparaciones con fixtures del bloque 1. Actualizar README y docs/architecture.md a lo efectivamente implementado. | Misma CLI, pantalla inicial, acciones, progreso y exportación. Suite completa y validación final de solo lectura. Riesgo de romper tareas auxiliares y automatizaciones que llaman comandos por nombre. |
+
+Los bloques pueden contener commits internos revertibles. Completar la revisión integral al final de la intervención.
+
+## 9. Estrategia de validación
+ Las pruebas de referencia ejecutadas sobre 7a354d5 dieron 141 aprobadas, 7 omitidas y 0 fallidas en 41,05 segundos. No se validaron servicios externos ni inferencia real.
+
+Ejecutar desde la raíz con el entorno del proyecto. Usar bases temporales, clientes y GPU simulados en pytest. Ejecutar `.venv/bin/pytest -q` al iniciar y cerrar cada bloque. Durante los traslados usar test_corpus_pipeline.py y test_persistence.py para lectura y escritura, test_domain_services.py y test_application_interface.py para agentes, test_cli_progress.py para salida y cancelación. Ejecutar `.venv/bin/python scripts/benchmark_document_search.py` antes y después en el mismo equipo. Registrar RSS, latencia, consultas y distribución de ocurrencias, además del resultado ordenado. El test de escala actual exige como máximo 20 consultas, incremento inicial inferior a 256 MiB y segundo incremento inferior a 64 MiB.
+
+Conservar las expectativas y escenarios. En tests/test_corpus_pipeline.py, build, _profile y _active_chunking_version son mecanismos internos de preparación que podrán cambiar de import o constructor. La identidad efectiva del perfil, la idempotencia, los bytes vectoriales, el presupuesto, las claves de salida y el orden del ranking sí son contratos funcionales. Las comprobaciones del esquema enviado al modelo y de la carga diferida de JSON también deben mantenerse.
+
+## 10. Riesgos y aceptación global
+
+Antes y después, comparar sobre una instantánea coherente abierta para lectura las revisiones Alembic, claves foráneas, recuentos por convocatoria y captura, hashes de objetos, representaciones e índices y resolución de referencias históricas. Verificar los resultados con consultas de lectura directa. Evitar abrir la copia mediante comandos con initialize=True para este control. Impedir que el ejecutor invoque adquisición, sync o inferencia real sobre el corpus operativo.
+
+Aceptar cuando la suite conserve sus expectativas, sean explicables las pruebas opcionales omitidas, los casos de caracterización no retrocedan, las medidas de escala respeten los umbrales y cada acción pública tenga un consumidor y una ruta de ejecución identificables. Revertir el bloque aislado si altera hashes o referencias persistidas. Una divergencia previa, como dos códigos que colisionan en el clasificador, requiere una decisión funcional explícita y prueba propia antes de cambiar la semántica. Las pruebas simuladas no acreditan calidad de interpretación con un LLM real.
