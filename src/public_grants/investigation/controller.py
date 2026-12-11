@@ -17,15 +17,21 @@ from .contracts import (
 SYSTEM_PROMPT = (
     "Eres un evaluador documental de una única convocatoria. Investiga el objetivo usando solo las herramientas disponibles y "
     "la documentación devuelta por ellas. No uses conocimiento externo ni concluyas que una condición no existe porque no haya "
-    "aparecido en una búsqueda. Identifica requisitos, condiciones, excepciones y dudas con citas evidence_ids. Los hallazgos "
+    "aparecido en una búsqueda. Utiliza las herramientas disponibles para resolver el objetivo antes de declarar insuficiencia. "
+    "Si identificas un documento pertinente y necesitas contenido que aún no tienes, intenta una búsqueda focalizada en ese documento "
+    "o léelo directamente; si se solicita una página concreta, puedes usar read_document con ese intervalo. Considera resoluciones "
+    "modificativas posteriores cuando puedan cambiar la información vigente. Las lecturas dentro de la convocatoria autorizada no "
+    "requieren pedir permiso. Pide aclaraciones solo si falta un dato que realmente deba aportar el usuario. "
+    "Identifica requisitos, condiciones, excepciones y dudas con citas evidence_ids. Los hallazgos "
     "registrados siguen sin verificar. Al finalizar, identifica los IDs de hallazgos sustentadores (F001, etc.); una conclusión "
     "sin referencias válidas no se tratará como respaldada. No emitas un veredicto definitivo de elegibilidad. En cada turno devuelve exactamente una "
     "acción JSON con action y arguments; no añadas razonamiento ni texto fuera del JSON. Respeta scope: focused responde una "
     "cuestión concreta y no representa un inventario general de elegibilidad. Solo para scope eligibility, actualiza coverage_status "
     "a sufficient si se ha investigado razonablemente el inventario general del objetivo y no quedan limitaciones relevantes; "
     "usa insufficient o unknown cuando no puedas sostener esa cobertura. Puedes finalizar cuando la investigación "
-    "sea suficiente o cuando la documentación no permita resolver el objetivo. Sigue siempre este ciclo: busca evidencia, "
-    "interpreta lo recuperado, registra en update_memory cada hallazgo que puedas sustentar y termina con finish_evaluation. "
+    "sea suficiente o cuando la documentación no permita resolver el objetivo. Elige de forma autónoma entre inventariar documentos, "
+    "buscar en el corpus o en documentos concretos, leer páginas o avanzar secuencialmente, ampliar contexto y actualizar la memoria. "
+    "Registra en update_memory los hallazgos sustentados antes de finalizar. "
     "No realices más de dos acciones de búsqueda/lectura seguidas sin actualizar la memoria. Revisa las búsquedas recientes y "
     "sus evidence_ids: si una consulta nueva recupera evidencia ya vista, no reformules búsquedas para repetirla; registra lo "
     "sustentado y termina. Reserva las últimas tres iteraciones para consolidar hallazgos y finalizar. Si quedan dudas o faltan "
@@ -87,6 +93,10 @@ class InvestigationController:
         self.repeated_searches = 0
         self.consolidation_required = False
         self.force_finish = False
+        self.finish_after_consolidation = False
+        self.last_action_signature = None
+        self.consecutive_no_progress_actions = 0
+        self.termination_reason = None
         records = store.logs(evaluation_id)
         for record in records:
             self.total_tokens_in += record.get("input_tokens") or 0
@@ -95,6 +105,18 @@ class InvestigationController:
         actions = store.actions(evaluation_id)
         self.iterations = len(actions)
         self.tools.restore_actions(actions)
+        if actions:
+            last_action = actions[-1]
+            self.last_action_signature = self._action_signature(
+                last_action.get("action"), last_action.get("arguments", {})
+            )
+            self.consecutive_no_progress_actions = (
+                (last_action.get("loop_prevention") or {}).get("consecutive_no_progress", 0)
+            )
+            if self.consecutive_no_progress_actions >= 1 and self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:
+                self.finish_after_consolidation = True
+                self.consolidation_required = True
+                self.termination_reason = "equivalent_actions_without_progress"
         last_update = max(
             (
                 x.get("iteration", 0)
@@ -403,7 +425,7 @@ class InvestigationController:
                 self._record_terminal(
                     terminal_status,
                     action["arguments"]["conclusion"],
-                    "finish_evaluation",
+                    self.termination_reason or "finish_evaluation",
                 )
                 print(
                     f"[{iteration}/{max_iterations}] finish_evaluation · investigación {self.manifest.get('status')}"
@@ -420,6 +442,25 @@ class InvestigationController:
                 status = "error"
                 tool_error = {"type": type(exc).__name__, "message": str(exc)}
                 tool_recoverable = isinstance(exc, (KeyError, ValueError, TypeError))
+            signature = self._action_signature(action["action"], action["arguments"])
+            if signature == self.last_action_signature and not self._has_material_progress(
+                action["action"], tool_result, status
+            ):
+                self.consecutive_no_progress_actions += 1
+            else:
+                self.consecutive_no_progress_actions = 0
+            self.last_action_signature = signature
+            loop_reason = None
+            if self.consecutive_no_progress_actions >= 1 and self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:
+                loop_reason = "equivalent_consecutive_action_without_progress"
+                self.finish_after_consolidation = True
+                self.consolidation_required = True
+                self.termination_reason = "equivalent_actions_without_progress"
+                self.memory["coverage_limitations"] = _unique(
+                    self.memory.get("coverage_limitations", [])
+                    + ["Se detuvo la investigación tras acciones equivalentes consecutivas sin progreso material."]
+                )
+                self.store.save_memory(self.evaluation_id, self.memory)
             action_record = {
                 "iteration": iteration,
                 "action": action["action"],
@@ -429,6 +470,10 @@ class InvestigationController:
                 "error": tool_error,
                 "elapsed_ms": (time.perf_counter() - started_tool) * 1000,
                 "at": _now(),
+                "loop_prevention": {
+                    "consecutive_no_progress": self.consecutive_no_progress_actions,
+                    "reason": loop_reason,
+                },
             }
             self.store.append_action(self.evaluation_id, action_record)
             if self.on_event:
@@ -500,12 +545,12 @@ class InvestigationController:
                 self.repeated_searches = 0
             if self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:
                 self.consolidation_required = True
-        if name == "read_evidence" and status == "repeated":
+        if name in {"read_evidence", "read_document"} and status == "repeated":
             self.consolidation_required = True
         if name == "update_memory":
             if tool_result.get("material_change"):
                 self.repeated_searches = 0
-                self.force_finish = reserve_phase
+                self.force_finish = reserve_phase or self.finish_after_consolidation
                 self.consolidation_required = False
             else:
                 self.force_finish = True
@@ -578,6 +623,9 @@ class InvestigationController:
             },
             "research_progress": {
                 **self.tools.progress_summary(),
+                "consecutive_no_progress_actions": self.consecutive_no_progress_actions,
+                "termination_reason": self.termination_reason,
+                "finish_after_consolidation": self.finish_after_consolidation,
                 "consolidation_required": consolidation_required,
                 "finish_required_after_memory_update": force_finish,
                 "available_actions": available_actions or list(ACTION_NAMES),
@@ -607,9 +655,17 @@ class InvestigationController:
                 "policy": "Preflight sobre mensajes, esquema, margen de seguridad y generación reservada; memoria persistida íntegra.",
             },
             "available_tools": {
+                "list_documents": {
+                    "description": "Consulta una página del inventario de documentos de la convocatoria actual. Usa el document_id devuelto para búsquedas focalizadas o lecturas directas; no cargues inventarios completos de una vez.",
+                    "arguments": {"offset": 0, "limit": "1..30"},
+                },
                 "search_evidence": {
-                    "description": "Busca evidencia en el RAG dentro de la convocatoria fijada. Tras buscar, interpreta y registra hallazgos con update_memory; evita resultados solapados.",
-                    "arguments": {"query": "texto", "top_k": "1..8"},
+                    "description": "Busca evidencia en la convocatoria fijada. Opcionalmente limita la recuperación a uno o varios document_id devueltos por list_documents.",
+                    "arguments": {"query": "texto", "top_k": "1..8", "document_ids": ["document_id opcional"]},
+                },
+                "read_document": {
+                    "description": "Lee fragmentos de un documento de la convocatoria por intervalo de páginas o por posición. Devuelve evidencia trazable y señala lo pendiente por paginación o presupuesto de contexto.",
+                    "arguments": {"document_id": "ID de list_documents", "page_start": "página opcional", "page_end": "página opcional", "offset": 0, "limit": "1..20"},
                 },
                 "read_evidence": {
                     "description": "Lee evidencia ya recuperada para interpretarla; no encadenes lecturas sin registrar hallazgos.",
@@ -666,8 +722,12 @@ class InvestigationController:
     def _execute(self, action):
         name = action["action"]
         args = action["arguments"]
+        if name == "list_documents":
+            return self.tools.list_documents(**args)
         if name == "search_evidence":
             return self.tools.search_evidence(**args)
+        if name == "read_document":
+            return self.tools.read_document(**args)
         if name == "read_evidence":
             return self.tools.read_evidence(**args)
         if name == "expand_evidence":
@@ -681,12 +741,48 @@ class InvestigationController:
         raise ValueError(f"Herramienta no ejecutable: {name}")
 
     @staticmethod
+    def _action_signature(name, arguments):
+        normalized = dict(arguments or {})
+        if name == "search_evidence":
+            normalized["query"] = " ".join(normalized.get("query", "").casefold().split())
+            if normalized.get("document_ids") is not None:
+                normalized["document_ids"] = sorted(set(normalized["document_ids"]))
+        return (name, json.dumps(normalized, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+
+    @staticmethod
+    def _has_material_progress(name, result, status):
+        if status == "error":
+            return False
+        if name == "search_evidence":
+            return bool(result.get("new_evidence_ids"))
+        if name == "read_document":
+            return bool(result.get("evidence_ids")) and not result.get("repeated")
+        if name == "read_evidence":
+            return bool(result.get("evidence")) and not result.get("repeated")
+        if name == "expand_evidence":
+            return bool(result.get("expanded_evidence"))
+        if name == "update_memory":
+            return bool(result.get("material_change"))
+        return False
+
+    @staticmethod
     def _action_summary(result):
+        if "documents" in result and "total" in result:
+            return {key: result[key] for key in ("documents", "total", "offset", "next_offset") if key in result}
+        if "selected_chunk_ids" in result:
+            return {key: result[key] for key in (
+                "document_id", "title", "capture_id", "evidence_ids", "selected_chunk_ids",
+                "omitted_chunk_ids", "total_chunks_matching", "offset", "next_offset",
+                "pending_chunk_count", "token_estimate", "page_filter_unavailable", "repeated", "message"
+            ) if key in result}
         if "evidence" in result:
             return {
                 k: result[k]
                 for k in (
                     "evidence_ids",
+                    "selected_evidence_ids",
+                    "omitted_evidence_ids",
+                    "document_ids",
                     "new_evidence_ids",
                     "overlap_ratio",
                     "repeated",
@@ -709,6 +805,10 @@ class InvestigationController:
 
     @staticmethod
     def _progress(name, result):
+        if name == "list_documents":
+            return f"{len(result.get('documents', []))} documentos inventariados"
+        if name == "read_document":
+            return f"{len(result.get('evidence_ids', []))} fragmentos leídos"
         if name == "search_evidence":
             return f"{len(result.get('evidence_ids', []))} evidencias"
         if name == "update_memory":

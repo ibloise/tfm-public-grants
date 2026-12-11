@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 ACTION_NAMES = (
+    "list_documents",
     "search_evidence",
+    "read_document",
     "read_evidence",
     "expand_evidence",
     "read_memory",
@@ -37,14 +39,52 @@ def validate_action(value, allowed_actions=None):
     action = value["action"]
     if allowed_actions is not None and action not in allowed_actions:
         raise ActionValidationError(f"{action} no está disponible en la fase actual.")
-    if action == "search_evidence":
+    if action == "list_documents":
+        offset = arguments.get("offset", 0)
+        limit = arguments.get("limit", 10)
+        if (not isinstance(offset, int) or isinstance(offset, bool) or offset < 0
+                or not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 30):
+            raise ActionValidationError("Paginación inválida para list_documents.")
+        arguments = {"offset": offset, "limit": limit}
+    elif action == "search_evidence":
         query = arguments.get("query")
         if not isinstance(query, str) or not query.strip():
             raise ActionValidationError("search_evidence requiere query.")
         top_k = arguments.get("top_k", 5)
         if not isinstance(top_k, int) or isinstance(top_k, bool) or not 1 <= top_k <= 8:
             raise ActionValidationError("top_k debe estar entre 1 y 8.")
+        document_ids = arguments.get("document_ids")
+        if document_ids is not None and (
+            not isinstance(document_ids, list)
+            or not document_ids
+            or len(document_ids) > 20
+            or any(not isinstance(item, str) or not item.strip() for item in document_ids)
+        ):
+            raise ActionValidationError("document_ids debe ser una lista de IDs documentales no vacía.")
         arguments = {"query": query.strip(), "top_k": top_k}
+        if document_ids is not None:
+            arguments["document_ids"] = list(dict.fromkeys(item.strip() for item in document_ids))
+    elif action == "read_document":
+        document_id = arguments.get("document_id")
+        offset = arguments.get("offset", 0)
+        limit = arguments.get("limit", 5)
+        page_start = arguments.get("page_start")
+        page_end = arguments.get("page_end")
+        if not isinstance(document_id, str) or not document_id.strip():
+            raise ActionValidationError("read_document requiere document_id.")
+        if (not isinstance(offset, int) or isinstance(offset, bool) or offset < 0
+                or not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 20):
+            raise ActionValidationError("Paginación inválida para read_document.")
+        for field, page in (("page_start", page_start), ("page_end", page_end)):
+            if page is not None and (not isinstance(page, int) or isinstance(page, bool) or page < 1):
+                raise ActionValidationError(f"{field} debe ser un entero positivo.")
+        if page_start is not None and page_end is not None and page_end < page_start:
+            raise ActionValidationError("page_end no puede ser anterior a page_start.")
+        arguments = {"document_id": document_id.strip(), "offset": offset, "limit": limit}
+        if page_start is not None:
+            arguments["page_start"] = page_start
+        if page_end is not None:
+            arguments["page_end"] = page_end
     elif action == "read_evidence":
         ids = arguments.get("evidence_ids")
         if (

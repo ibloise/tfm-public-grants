@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Collection
 from typing import Unpack
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from .documents.readiness import preparation_status
 from .persistence.models import (
@@ -143,6 +143,208 @@ class KnowledgeService:
                     }
                 )
             return output
+
+    def list_documents(self, grant_id, *, limit=20, offset=0):
+        """Inventario paginado de referencias documentales de la captura vigente."""
+        _validate_page(limit, offset, maximum=100)
+        with self.sessions() as session:
+            capture = self._capture(session, grant_id)
+            if capture is None:
+                return {"documents": [], "total": 0, "offset": offset, "next_offset": None}
+            base = select(DocumentReference).where(
+                DocumentReference.grant_id == grant_id,
+                DocumentReference.capture_id == capture.id,
+            )
+            total = session.scalar(select(func.count()).select_from(base.subquery())) or 0
+            refs = list(
+                session.scalars(
+                    base.order_by(DocumentReference.id).offset(offset).limit(limit)
+                )
+            )
+            documents = self._document_inventory(session, refs, capture.id)
+        next_offset = offset + len(documents) if offset + len(documents) < total else None
+        return {"documents": documents, "total": total, "offset": offset, "next_offset": next_offset}
+
+    def document(self, grant_id, document_id):
+        """Obtiene una referencia estable solo si pertenece a la convocatoria y captura vigentes."""
+        with self.sessions() as session:
+            capture = self._capture(session, grant_id)
+            if capture is None:
+                raise KeyError(f"No hay captura documental vigente para {grant_id}.")
+            ref = session.scalar(
+                select(DocumentReference).where(
+                    DocumentReference.id == document_id,
+                    DocumentReference.grant_id == grant_id,
+                    DocumentReference.capture_id == capture.id,
+                )
+            )
+            if ref is None:
+                raise KeyError("El documento no pertenece a la convocatoria o captura investigadas.")
+            return self._document_inventory(session, [ref], capture.id)[0]
+
+    def document_chunks(
+        self, grant_id, document_id, *, page_start=None, page_end=None, offset=0, limit=5
+    ):
+        """Lee chunks por posición de una referencia documental vigente."""
+        _validate_page(limit, offset, maximum=50)
+        if page_start is not None and (not isinstance(page_start, int) or page_start < 1):
+            raise ValueError("page_start debe ser un entero positivo.")
+        if page_end is not None and (not isinstance(page_end, int) or page_end < 1):
+            raise ValueError("page_end debe ser un entero positivo.")
+        if page_start is not None and page_end is not None and page_end < page_start:
+            raise ValueError("page_end no puede ser anterior a page_start.")
+        document = self.document(grant_id, document_id)
+        representation_ids = document["representation_ids"]
+        if not representation_ids:
+            return {"chunks": [], "total": 0, "offset": offset, "next_offset": None,
+                    "document": document, "page_filter_unavailable": page_start is not None or page_end is not None}
+        preferred = representation_ids[0]
+        page_filter_unavailable = (
+            (page_start is not None or page_end is not None)
+            and document["page_start"] is None
+            and document["page_end"] is None
+        )
+
+        with self.sessions() as session:
+            capture_id = document["capture_id"]
+            query = (
+                select(Chunk)
+                .join(IndexedDocument, IndexedDocument.id == Chunk.indexed_document_id)
+                .join(ChunkOccurrence, ChunkOccurrence.chunk_id == Chunk.id)
+                .where(
+                    IndexedDocument.representation_id == preferred,
+                    ChunkOccurrence.capture_id == capture_id,
+                    ChunkOccurrence.reference_id == document_id,
+                    Chunk.chunking_version == self.retrieval._active_chunking_version(),
+                )
+                .distinct()
+            )
+            if page_start is not None and not page_filter_unavailable:
+                query = query.where(Chunk.page_end.is_not(None), Chunk.page_end >= page_start)
+            if page_end is not None and not page_filter_unavailable:
+                query = query.where(Chunk.page_start.is_not(None), Chunk.page_start <= page_end)
+            total = session.scalar(select(func.count()).select_from(query.subquery())) or 0
+            rows = list(session.scalars(query.order_by(Chunk.position, Chunk.id).offset(offset).limit(limit)))
+            chunks = []
+            seen = set()
+            for chunk in rows:
+                key = (chunk.position, chunk.content_hash, chunk.page_start, chunk.page_end)
+                if key in seen:
+                    continue
+                seen.add(key)
+                full = self.get_chunk(chunk.id, grant_id=grant_id)
+                provenance = next(
+                    (item for item in full["provenance"]
+                     if item["reference_id"] == document_id and item["capture_id"] == capture_id
+                     and item["representation_id"] == preferred),
+                    None,
+                )
+                if provenance is None:
+                    continue
+                chunks.append({
+                    "chunk_id": chunk.id,
+                    "position": chunk.position,
+                    "text": chunk.text,
+                    "locator": chunk.locator,
+                    "section_hierarchy": chunk.section_hierarchy,
+                    "page_start": chunk.page_start,
+                    "page_end": chunk.page_end,
+                    "representation_id": preferred,
+                    "representation_sha256": provenance["representation_sha256"],
+                    "reference_id": document_id,
+                    "capture_id": capture_id,
+                    "occurrences": [provenance],
+                })
+        next_offset = offset + len(rows) if offset + len(rows) < total else None
+        return {"chunks": chunks, "total": total, "offset": offset, "next_offset": next_offset,
+                "document": document, "page_filter_unavailable": page_filter_unavailable}
+
+    def _document_inventory(self, session, refs, capture_id):
+        if not refs:
+            return []
+        ids = [ref.id for ref in refs]
+        objects = {
+            obj.id: obj for obj in session.scalars(
+                select(DocumentObject).where(DocumentObject.id.in_({ref.object_id for ref in refs if ref.object_id}))
+            )
+        }
+        active = self.retrieval
+        representation_rows = session.execute(
+            select(DocumentReference.id, DocumentRepresentation.id, DocumentRepresentation.kind)
+            .join(DocumentRepresentation, DocumentRepresentation.object_id == DocumentReference.object_id)
+            .where(
+                DocumentReference.id.in_(ids),
+                DocumentReference.capture_id == capture_id,
+                DocumentRepresentation.processor == active.config.processing.processor,
+                DocumentRepresentation.version == str(active.config.processing.version),
+                DocumentRepresentation.config_hash == active._active_processing_hash(),
+            )
+        ).all()
+        grouped = {}
+        for ref_id, rep_id, kind in representation_rows:
+            grouped.setdefault(ref_id, {})[rep_id] = {"kind": kind, "chunks": []}
+        rows = session.execute(
+            select(
+                DocumentReference.id,
+                DocumentRepresentation.id,
+                DocumentRepresentation.kind,
+                Chunk.id,
+                Chunk.position,
+                Chunk.page_start,
+                Chunk.page_end,
+            )
+            .select_from(DocumentReference)
+            .join(DocumentRepresentation, DocumentRepresentation.object_id == DocumentReference.object_id)
+            .join(IndexedDocument, IndexedDocument.representation_id == DocumentRepresentation.id)
+            .join(Chunk, Chunk.indexed_document_id == IndexedDocument.id)
+            .join(ChunkOccurrence, ChunkOccurrence.chunk_id == Chunk.id)
+            .where(
+                DocumentReference.id.in_(ids),
+                DocumentReference.capture_id == capture_id,
+                ChunkOccurrence.capture_id == capture_id,
+                ChunkOccurrence.reference_id == DocumentReference.id,
+                DocumentRepresentation.processor == active.config.processing.processor,
+                DocumentRepresentation.version == str(active.config.processing.version),
+                DocumentRepresentation.config_hash == active._active_processing_hash(),
+                Chunk.chunking_version == active._active_chunking_version(),
+            )
+            .order_by(DocumentReference.id, DocumentRepresentation.kind, DocumentRepresentation.id, Chunk.position)
+        ).all()
+        for ref_id, rep_id, kind, chunk_id, position, page_start, page_end in rows:
+            entry = grouped.setdefault(ref_id, {}).setdefault(rep_id, {"kind": kind, "chunks": []})
+            entry["chunks"].append((chunk_id, position, page_start, page_end))
+        result = []
+        for ref in refs:
+            obj = objects.get(ref.object_id)
+            alternatives = grouped.get(ref.id, {})
+            ordered_reps = sorted(
+                alternatives,
+                key=lambda rep_id: (
+                    0 if alternatives[rep_id]["chunks"] else 1,
+                    0 if alternatives[rep_id]["kind"] == "docling_json" else 1,
+                    -len(alternatives[rep_id]["chunks"]),
+                    rep_id,
+                ),
+            )
+            selected = alternatives[ordered_reps[0]]["chunks"] if ordered_reps else []
+            pages = [page for _, _, start, end in selected for page in (start, end) if page is not None]
+            result.append({
+                "document_id": ref.id,
+                "title": ref.label or (obj.original_path.rsplit("/", 1)[-1] if obj else None) or ref.url,
+                "label": ref.label,
+                "type": (ref.metadata_json or {}).get("type") or (obj.mime_type if obj else None),
+                "role": ref.role,
+                "publication_metadata": ref.metadata_json or {},
+                "capture_id": ref.capture_id,
+                "object_id": ref.object_id,
+                "representation_ids": ordered_reps,
+                "representations_available": bool(ordered_reps),
+                "chunk_count": len(selected),
+                "page_start": min(pages) if pages else None,
+                "page_end": max(pages) if pages else None,
+                "processing_status": obj.processing_status if obj else "unavailable",
+            })
+        return result
 
     def preparation(self, grant_id):
         with self.sessions() as session:
@@ -438,3 +640,10 @@ class KnowledgeService:
     def search_grant_chunks(self, source, identifier, query, *, limit=10):
         grant = self.get_grant(source, identifier)
         return self.search_chunks(query, grant_id=grant["id"], limit=limit)
+
+
+def _validate_page(limit, offset, *, maximum):
+    if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= maximum:
+        raise ValueError(f"limit debe estar entre 1 y {maximum}.")
+    if not isinstance(offset, int) or isinstance(offset, bool) or offset < 0:
+        raise ValueError("offset debe ser un entero no negativo.")

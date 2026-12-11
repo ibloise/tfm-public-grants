@@ -56,9 +56,33 @@ class InvestigationTools:
         self.searched_evidence_since_update = set()
         self.research_actions_since_update = 0
         self.read_evidence_sets = []
+        self.direct_read_chunks = set()
 
-    def search_evidence(self, query: str, top_k: int = 5) -> dict:
-        key = self._query_key(query)
+    def list_documents(self, offset: int = 0, limit: int = 10) -> dict:
+        self._record_research_action()
+        result = self.knowledge.list_documents(
+            self._grant_id(), offset=offset, limit=limit
+        )
+        return {
+            **result,
+            "documents": [
+                {
+                    key: document.get(key)
+                    for key in (
+                        "document_id", "title", "type", "role", "publication_metadata",
+                        "representations_available", "chunk_count", "page_start", "page_end",
+                        "processing_status",
+                    )
+                }
+                for document in result["documents"]
+            ],
+        }
+
+    def search_evidence(
+        self, query: str, top_k: int = 5, document_ids: list[str] | None = None
+    ) -> dict:
+        document_ids = list(dict.fromkeys(document_ids or []))
+        key = self._query_key(query, document_ids)
         if key in self.searches:
             ids = self.searches[key]
             self._record_research_action(ids)
@@ -99,8 +123,35 @@ class InvestigationTools:
                 "limitations": limits,
                 "empty_reason": "context_budget_exhausted",
             }
+        representation_ids = None
+        if document_ids:
+            documents = [
+                self.knowledge.document(self._grant_id(), document_id)
+                for document_id in document_ids
+            ]
+            representation_ids = list(
+                dict.fromkeys(
+                    document["representation_ids"][0]
+                    for document in documents
+                    if document["representation_ids"]
+                )
+            )
+            if not representation_ids:
+                self._record_research_action()
+                return {
+                    "query": query,
+                    "document_ids": document_ids,
+                    "evidence": [],
+                    "evidence_ids": [],
+                    "new_evidence_ids": [],
+                    "candidate_count": 0,
+                    "empty_reason": "selected_documents_not_processed",
+                }
         found = self.knowledge.search_chunks(
-            query, grant_id=self._grant_id(), limit=top_k
+            query,
+            grant_id=self._grant_id(),
+            representation_ids=representation_ids,
+            limit=top_k,
         )
         items = []
         unknown_scope = sum(
@@ -162,6 +213,7 @@ class InvestigationTools:
         )
         return {
             "query": query,
+            "document_ids": document_ids,
             "evidence": items,
             "evidence_ids": ids,
             "new_evidence_ids": new_ids,
@@ -176,6 +228,149 @@ class InvestigationTools:
                 if status.get("documentary_investigation") != "ready"
                 else "no_matches"
             ),
+        }
+
+    def read_document(
+        self,
+        document_id: str,
+        page_start: int | None = None,
+        page_end: int | None = None,
+        offset: int = 0,
+        limit: int = 5,
+    ) -> dict:
+        grant_id = self._grant_id()
+        page = self.knowledge.document_chunks(
+            grant_id,
+            document_id,
+            page_start=page_start,
+            page_end=page_end,
+            offset=offset,
+            limit=limit,
+        )
+        document = page["document"]
+        budget = max(0, self._available_evidence_budget(document["title"]))
+        selected = []
+        omitted = []
+        used = 0
+        already_read_items = [
+            item for item in page["chunks"]
+            if item["chunk_id"] in self.direct_read_chunks
+        ]
+        pending_items = [
+            item for item in page["chunks"]
+            if item["chunk_id"] not in self.direct_read_chunks
+        ]
+        for item in pending_items + already_read_items:
+            was_read = item["chunk_id"] in self.direct_read_chunks
+            evidence = next(
+                (saved for saved in self.evidence_by_id.values()
+                 if item["chunk_id"] in saved.get("chunk_ids", [])),
+                None,
+            ) if was_read else None
+            evidence = evidence or self._document_evidence(item, document, grant_id)
+            tokens = self.token_estimator.count(
+                json.dumps(self._for_model({"evidence_id": "E000", **evidence}), ensure_ascii=False)
+            )
+            if tokens <= budget - used:
+                selected.append((item, evidence, tokens, was_read))
+                used += tokens
+            elif not was_read:
+                omitted.append(item)
+        registered = []
+        for item, evidence, _, was_read in selected:
+            registered_item = (
+                evidence
+                if was_read
+                else self._register(evidence, origin="document_read")
+            )
+            self.direct_read_chunks.add(item["chunk_id"])
+            registered.append(self._for_model(registered_item))
+        self._record_research_action([x["evidence_id"] for x in registered])
+        selected_ids = [x["evidence_id"] for x in registered]
+        first_omitted = next(
+            (i for i, item in enumerate(page["chunks"]) if item in omitted), None
+        )
+        next_offset = (
+            offset + first_omitted
+            if first_omitted is not None
+            else page["next_offset"]
+        )
+        pending_count = max(0, page["total"] - (offset + len(page["chunks"])))
+        pending_count += len(omitted)
+        repeated = bool(page["chunks"]) and not any(not row[3] for row in selected) and not omitted and all(
+            item["chunk_id"] in self.direct_read_chunks for item in page["chunks"]
+        )
+        return {
+            "repeated": repeated,
+            "document_id": document_id,
+            "title": document["title"],
+            "capture_id": document["capture_id"],
+            "chunks": registered,
+            "evidence_ids": selected_ids,
+            "selected_chunk_ids": [x[0]["chunk_id"] for x in selected],
+            "omitted_chunk_ids": [x["chunk_id"] for x in omitted],
+            "total_chunks_matching": page["total"],
+            "offset": offset,
+            "limit": limit,
+            "next_offset": next_offset,
+            "pending_chunk_count": pending_count,
+            "token_estimate": used,
+            "page_filter_unavailable": page["page_filter_unavailable"],
+            "message": (
+                "Estos fragmentos ya se leyeron; consulta sus evidence_ids, amplía contexto o continúa la lectura."
+                if repeated
+                else
+                "Algunos fragmentos de esta página quedan pendientes por el presupuesto de contexto; "
+                "repite la lectura desde next_offset tras consolidar memoria."
+                if omitted or pending_count
+                else None
+            ),
+        }
+
+    def _document_evidence(self, item, document, grant_id):
+        from ..retrieval.applicability import classify_call_applicability
+
+        with self.store.sessions() as session:
+            grant = session.get(Grant, grant_id)
+            identifier = grant.official_id if grant else self.call_id
+        applicability = classify_call_applicability(
+            identifier, item.get("section_hierarchy"), item.get("locator")
+        )
+        ref = {
+            "capture_id": item["capture_id"],
+            "reference_id": item["reference_id"],
+            "source": self.source,
+            "source_id": self.call_id,
+            "file_name": document["title"],
+            "provenance": {
+                "reference_id": item["reference_id"],
+                "capture_id": item["capture_id"],
+                "file_name": document["title"],
+                "role": document.get("role"),
+            },
+        }
+        return {
+            "chunk_ids": [item["chunk_id"]],
+            "representation_id": item["representation_id"],
+            "representation_sha256": item["representation_sha256"],
+            "text": item["text"],
+            "context_text": (item.get("locator") or {}).get("context_text", ""),
+            "locator": item.get("locator") or {},
+            "section_hierarchy": item.get("section_hierarchy") or [],
+            "page_start": item.get("page_start"),
+            "page_end": item.get("page_end"),
+            "text_fingerprint": hashlib.sha256(item["text"].encode()).hexdigest(),
+            "applicability": applicability,
+            "occurrences": [
+                {
+                    "grant_id": grant_id,
+                    "capture_id": item["capture_id"],
+                    "reference_id": item["reference_id"],
+                    "representation_id": item["representation_id"],
+                    "provenance": ref["provenance"],
+                }
+            ],
+            "document_references": [ref],
         }
 
     def expand_evidence(self, evidence_id: str) -> dict:
@@ -255,9 +450,11 @@ class InvestigationTools:
             name = row.get("action")
             result = row.get("result") or {}
             if name in {
+                "list_documents",
                 "search_evidence",
                 "read_evidence",
                 "expand_evidence",
+                "read_document",
             } and row.get("status") in {"completed", "repeated"}:
                 self.research_actions_since_update += 1
             if name == "update_memory" and row.get("status") == "completed":
@@ -267,13 +464,16 @@ class InvestigationTools:
                 "completed",
                 "repeated",
             }:
-                query = row.get("arguments", {}).get("query")
+                args = row.get("arguments", {})
+                query = args.get("query")
+                document_ids = args.get("document_ids") or []
                 ids = list(result.get("evidence_ids", []))
                 if query:
-                    self.searches[self._query_key(query)] = ids
+                    self.searches[self._query_key(query, document_ids)] = ids
                 self.search_history.append(
                     {
                         "query": query or "",
+                        "document_ids": document_ids,
                         "evidence_ids": ids,
                         "new_evidence_count": len(set(ids) - self.seen_search_evidence),
                         "overlap_ratio": _overlap(ids, self.seen_search_evidence),
@@ -284,13 +484,26 @@ class InvestigationTools:
                 "completed",
                 "repeated",
             }:
-                ids = row.get("arguments", {}).get("evidence_ids", [])
+                ids = result.get("selected_evidence_ids")
+                if ids is None:
+                    ids = [
+                        item for item in row.get("arguments", {}).get("evidence_ids", [])
+                        if item not in result.get("omitted_evidence_ids", [])
+                    ]
                 if ids:
                     self.read_evidence_sets.append(set(ids))
+            if name == "read_document" and row.get("status") in {"completed", "repeated"}:
+                self.direct_read_chunks.update(result.get("selected_chunk_ids", []))
 
     @staticmethod
-    def _query_key(query):
-        return hashlib.sha256(" ".join(query.casefold().split()).encode()).hexdigest()
+    def _query_key(query, document_ids=None):
+        canonical = {
+            "query": " ".join(query.casefold().split()),
+            "document_ids": sorted(set(document_ids or [])),
+        }
+        return hashlib.sha256(
+            json.dumps(canonical, ensure_ascii=False, sort_keys=True).encode()
+        ).hexdigest()
 
     def _available_evidence_budget(self, extra=""):
         memory_projection = {
@@ -335,9 +548,9 @@ class InvestigationTools:
             raise KeyError(f"Evidencias no disponibles en esta evaluación: {missing}")
         ids = list(dict.fromkeys(evidence_ids))
         requested = set(ids)
-        if requested and any(
-            _overlap(requested, prior) >= 0.8 for prior in self.read_evidence_sets
-        ):
+        already_read = set().union(*self.read_evidence_sets) if self.read_evidence_sets else set()
+        pending_ids = [item for item in ids if item not in already_read]
+        if requested and not pending_ids:
             self._record_research_action(ids)
             return {
                 "repeated": True,
@@ -345,13 +558,12 @@ class InvestigationTools:
                 "evidence": [],
                 "message": "Estas evidencias ya se leyeron; registra hallazgos o finaliza.",
             }
-        self.read_evidence_sets.append(requested)
         self._record_research_action(ids)
         budget = max(0, self._available_evidence_budget("read_evidence"))
         selected = []
         omitted = []
         used = 0
-        for eid in evidence_ids:
+        for eid in pending_ids:
             item = self._for_model(self.evidence_by_id[eid])
             tokens = self.token_estimator.count(json.dumps(item, ensure_ascii=False))
             if len(selected) < 4 and used + tokens <= budget:
@@ -359,9 +571,12 @@ class InvestigationTools:
                 used += tokens
             else:
                 omitted.append(eid)
+        if selected:
+            self.read_evidence_sets.append(set(selected))
         return {
             "repeated": False,
             "evidence_ids": ids,
+            "selected_evidence_ids": selected,
             "evidence": [
                 self._for_model(self.evidence_by_id[item]) for item in selected
             ],

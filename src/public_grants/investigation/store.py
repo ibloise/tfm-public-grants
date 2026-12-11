@@ -12,6 +12,8 @@ from ..persistence.models import (
     ActionExecution,
     Chunk,
     DocumentRepresentation,
+    DocumentObject,
+    DocumentReference,
     Evidence,
     Finding,
     FindingEvidence,
@@ -256,6 +258,14 @@ class InvestigationStore:
             external = dict(extra.get("evidence_ids", {}))
             external[item["evidence_id"]] = evidence.id
             extra["evidence_ids"] = external
+            metadata = dict(extra.get("evidence_metadata", {}))
+            metadata[item["evidence_id"]] = {
+                "origin": item.get("origin"),
+                "expanded_from": item.get("expanded_from"),
+                "applicability": item.get("applicability"),
+                "document_references": item.get("document_references", []),
+            }
+            extra["evidence_metadata"] = metadata
             row.scope = extra
 
     def _evidence_by_external(self, s, eid, external):
@@ -278,6 +288,7 @@ class InvestigationStore:
         with self.sessions() as s:
             row = self._row(s, eid)
             keys = (row.scope or {}).get("evidence_ids", {})
+            metadata = (row.scope or {}).get("evidence_metadata", {})
             out = []
             for external, identity in keys.items():
                 evidence = s.get(Evidence, identity)
@@ -286,6 +297,22 @@ class InvestigationStore:
                 chunk = s.get(Chunk, evidence.chunk_id)
                 rep = s.get(DocumentRepresentation, evidence.representation_id)
                 provenance = self.knowledge.get_chunk(evidence.chunk_id)
+                reference = s.get(DocumentReference, evidence.reference_id)
+                source_grant = s.get(Grant, reference.grant_id) if reference else None
+                obj = s.get(DocumentObject, reference.object_id) if reference and reference.object_id else None
+                reference_provenance = next(
+                    (
+                        p for p in provenance.get("provenance", [])
+                        if p.get("capture_id") == evidence.capture_id
+                        and p.get("reference_id") == evidence.reference_id
+                    ),
+                    {},
+                )
+                saved_metadata = metadata.get(external, {})
+                filename = (
+                    (reference.label if reference else None)
+                    or (obj.original_path.rsplit("/", 1)[-1] if obj else None)
+                )
                 out.append(
                     {
                         "evidence_id": external,
@@ -299,21 +326,25 @@ class InvestigationStore:
                         "page_start": chunk.page_start if chunk else None,
                         "page_end": chunk.page_end if chunk else None,
                         "section_hierarchy": chunk.section_hierarchy if chunk else [],
-                        "occurrences": [
+                        "occurrences": [{
+                            "capture_id": evidence.capture_id,
+                            "reference_id": evidence.reference_id,
+                            "provenance": reference_provenance.get("provenance", {}),
+                        }],
+                        "document_references": ([
                             {
+                                "source": source_grant.source_id if source_grant else None,
+                                "source_id": source_grant.official_id if source_grant else None,
                                 "capture_id": evidence.capture_id,
                                 "reference_id": evidence.reference_id,
+                                "reference": reference.url if reference else None,
+                                "file_name": filename,
+                                "provenance": reference_provenance.get("provenance", {}),
                             }
-                        ],
-                        "document_references": [
-                            {
-                                "source": p["grant_id"],
-                                "capture_id": p["capture_id"],
-                                "provenance": p.get("provenance", {}),
-                            }
-                            for p in provenance.get("provenance", [])
-                        ],
-                        "origin": "restored",
+                        ] if reference_provenance or reference else []),
+                        "applicability": saved_metadata.get("applicability"),
+                        "origin": saved_metadata.get("origin", "restored"),
+                        "expanded_from": saved_metadata.get("expanded_from"),
                     }
                 )
             return out

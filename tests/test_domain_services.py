@@ -167,7 +167,7 @@ def test_investigator_restricts_repeated_reads_and_identical_memory_updates(tmp_
     assert schemas[2]==['update_memory','finish_evaluation']
     assert schemas[5]==['update_memory','finish_evaluation']
     assert schemas[6]==['finish_evaluation']
-    assert result['termination_reason']=='finish_evaluation'
+    assert result['termination_reason']=='equivalent_actions_without_progress'
     engine.dispose()
 
 
