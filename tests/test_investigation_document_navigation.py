@@ -8,7 +8,13 @@ import pytest
 from sqlalchemy import select
 
 from corpus_fixture import build
-from public_grants.investigation.service import InvestigationStore, investigate
+from public_grants.investigation.service import (
+    InvestigationStore,
+    investigate,
+    investigation_configuration_fingerprint,
+)
+from public_grants.investigation.contracts import ACTION_NAMES
+from public_grants.investigation import controller as controller_module
 from public_grants.investigation.tools import InvestigationTools
 from public_grants.knowledge import KnowledgeService
 from public_grants.llm import GenerationResult
@@ -21,6 +27,7 @@ from public_grants.persistence.models import (
     Grant,
     GrantCapture,
     IndexedDocument,
+    Investigation,
 )
 
 
@@ -403,24 +410,156 @@ def test_simulated_agent_reads_later_amendment_and_cites_unverified_evidence(tmp
     engine.dispose()
 
 
-def test_equivalent_document_actions_without_progress_require_consolidation(tmp_path):
+def test_persistent_equivalent_document_actions_end_at_budget_without_forcing_consolidation(tmp_path):
     pipe, engine, knowledge, grant, _, _, _ = _tools(tmp_path)
     docs = knowledge.list_documents(grant["id"])["documents"]
     document_id = docs[0]["document_id"]
     repeated = {"action": "read_document", "arguments": {"document_id": document_id, "offset": 0, "limit": 5}}
-    provider = ActionProvider([repeated, repeated, {
-        "action": "finish_evaluation",
-        "arguments": {"status": "partial", "conclusion": "No se pudo resolver el objetivo."},
-    }])
+    provider = ActionProvider([repeated, repeated, repeated, repeated])
     result = investigate(
         knowledge=knowledge, source="bdns", identifier="B-1", objective="Revisar el documento disponible.",
-        provider=provider, model="synthetic-agent", max_iterations=8,
+        provider=provider, model="synthetic-agent", max_iterations=4,
     )
     actions = InvestigationStore(knowledge.sessions, knowledge).actions(result["evaluation_id"])
     assert result["termination_reason"] == "equivalent_actions_without_progress"
     assert any((x.get("loop_prevention") or {}).get("reason") for x in actions)
-    assert len(actions) < 8
-    assert provider.requests[2].json_schema["properties"]["action"]["enum"] == [
-        "update_memory", "finish_evaluation"
+    assert len(actions) == 4
+    assert provider.requests[-1].json_schema["properties"]["action"]["enum"] == ["finish_evaluation"]
+    engine.dispose()
+
+
+def test_inventory_repetition_keeps_document_recovery_available(tmp_path):
+    pipe, engine, knowledge, grant, _, _, _ = _tools(tmp_path)
+    document_id = knowledge.list_documents(grant["id"])["documents"][0]["document_id"]
+    provider = ActionProvider([
+        {"action": "list_documents", "arguments": {}},
+        {"action": "list_documents", "arguments": {}},
+        {"action": "read_document", "arguments": {"document_id": document_id}},
+        {"action": "finish_evaluation", "arguments": {"status": "partial", "conclusion": "No se resolvió el objetivo."}},
+    ])
+    result = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Revisar el documento.",
+        provider=provider, model="synthetic-agent", max_iterations=8)
+    assert result["metrics"]["iterations"] == 4
+    assert provider.requests[2].json_schema["properties"]["action"]["enum"] == list(ACTION_NAMES)
+    actions = InvestigationStore(knowledge.sessions, knowledge).actions(result["evaluation_id"])
+    assert actions[0]["result"]["new_document_ids"]
+    assert actions[1]["result"]["new_document_ids"] == []
+    assert actions[2]["action"] == "read_document"
+    engine.dispose()
+
+
+def test_consecutive_direct_reads_can_make_progress(tmp_path):
+    pipe, engine, knowledge, grant, _, _, _ = _tools(tmp_path)
+    docs = knowledge.list_documents(grant["id"])["documents"]
+    doc = next(knowledge.document(grant["id"], x["document_id"]) for x in docs if x["chunk_count"])
+    _add_page_chunks(knowledge, grant["id"], doc)
+    provider = ActionProvider([
+        {"action": "read_document", "arguments": {"document_id": doc["document_id"], "offset": 0, "limit": 1}},
+        {"action": "read_document", "arguments": {"document_id": doc["document_id"], "offset": 1, "limit": 1}},
+        {"action": "finish_evaluation", "arguments": {"status": "partial", "conclusion": "No se resolvió el objetivo."}},
+    ])
+    result = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Leer el documento.",
+        provider=provider, model="synthetic-agent", max_iterations=8)
+    actions = InvestigationStore(knowledge.sessions, knowledge).actions(result["evaluation_id"])
+    assert len(set(actions[0]["result"]["evidence_ids"] + actions[1]["result"]["evidence_ids"])) == 2
+    assert provider.requests[1].json_schema["properties"]["action"]["enum"] == list(ACTION_NAMES)
+    engine.dispose()
+
+
+def test_empty_search_can_switch_strategy_and_recover(tmp_path, monkeypatch):
+    pipe, engine, knowledge, grant, _, _, _ = _tools(tmp_path)
+    rows = knowledge.search_chunks("memoria", grant_id=grant["id"], limit=2)
+    assert rows
+    calls = []
+    def search(query, **kwargs):
+        calls.append(query)
+        return [] if len(calls) == 1 else rows
+    monkeypatch.setattr(knowledge, "search_chunks", search)
+    provider = ActionProvider([
+        {"action": "search_evidence", "arguments": {"query": "consulta vacía"}},
+        {"action": "list_documents", "arguments": {}},
+        {"action": "search_evidence", "arguments": {"query": "memoria"}},
+        {"action": "finish_evaluation", "arguments": {"status": "partial", "conclusion": "Queda investigación pendiente."}},
+    ])
+    result = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Buscar información.",
+        provider=provider, model="synthetic-agent", max_iterations=8)
+    assert result["evidence_ids"]
+    assert calls == ["consulta vacía", "memoria"]
+    assert provider.requests[1].json_schema["properties"]["action"]["enum"] == list(ACTION_NAMES)
+    engine.dispose()
+
+
+def test_invalid_memory_reference_allows_recovery_tools(tmp_path):
+    pipe, engine, knowledge, grant, _, _, _ = _tools(tmp_path)
+    rows = knowledge.search_chunks("memoria", grant_id=grant["id"], limit=1)
+    assert rows
+    provider = ActionProvider([
+        {"action": "update_memory", "arguments": {"changes": {"findings": [{"statement": "Dato inventado.", "evidence_ids": []}]}}},
+        {"action": "search_evidence", "arguments": {"query": "memoria"}},
+        {"action": "update_memory", "arguments": {"changes": {"findings": [{"statement": "Requisito documentado.", "evidence_ids": ["E001"]}]}}},
+        {"action": "finish_evaluation", "arguments": {"status": "partial", "conclusion": "El requisito se documenta en F001."}},
+    ])
+    result = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Revisar requisitos.",
+        provider=provider, model="synthetic-agent", max_iterations=8)
+    actions = InvestigationStore(knowledge.sessions, knowledge).actions(result["evaluation_id"])
+    assert actions[0]["status"] == "error"
+    assert actions[1]["action"] == "search_evidence"
+    assert provider.requests[1].json_schema["properties"]["action"]["enum"] == list(ACTION_NAMES)
+    assert result["findings"][0]["evidence_ids"]
+    engine.dispose()
+
+
+def test_empty_memory_update_does_not_force_finish_and_sufficient_requires_evidence(tmp_path):
+    pipe, engine, knowledge, grant, _, _, tools = _tools(tmp_path)
+    with pytest.raises(ValueError, match="hallazgos sustentados"):
+        tools.update_memory({"coverage_status": "sufficient"})
+    provider = ActionProvider([
+        {"action": "update_memory", "arguments": {"changes": {"pending_questions": ["¿Qué documento contiene el dato?"]}}},
+        {"action": "list_documents", "arguments": {}},
+        {"action": "finish_evaluation", "arguments": {"status": "partial", "conclusion": "No se encontró evidencia suficiente."}},
+    ])
+    result = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Investigar un dato.",
+        provider=provider, model="synthetic-agent", max_iterations=8)
+    assert result["metrics"]["iterations"] == 3
+    assert provider.requests[1].json_schema["properties"]["action"]["enum"] == list(ACTION_NAMES)
+    engine.dispose()
+
+
+def test_fingerprint_changes_with_effective_controller_prompt_and_preserves_history(tmp_path, monkeypatch):
+    pipe, engine, knowledge, grant, store, _, _ = _tools(tmp_path)
+    rows = knowledge.search_chunks("memoria", grant_id=grant["id"], limit=1)
+    assert rows
+    actions = [
+        {"action": "search_evidence", "arguments": {"query": "memoria"}},
+        {"action": "update_memory", "arguments": {"changes": {"findings": [{"statement": "Se requiere memoria técnica.", "evidence_ids": ["E001"]}]}}},
+        {"action": "finish_evaluation", "arguments": {"status": "completed", "conclusion": "Se requiere memoria técnica según F001."}},
     ]
+    first = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Investigar memoria técnica.",
+        provider=ActionProvider(actions), model="synthetic-agent", max_iterations=8)
+    assert first["status"] == "completed"
+    provider = ActionProvider(actions)
+    before, _ = investigation_configuration_fingerprint(knowledge, model="synthetic-agent", scope="focused", provider=provider)
+    monkeypatch.setattr(controller_module, "SYSTEM_PROMPT", controller_module.SYSTEM_PROMPT + " Orientación alterada.")
+    after, _ = investigation_configuration_fingerprint(knowledge, model="synthetic-agent", scope="focused", provider=provider)
+    assert before != after
+    second = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Investigar memoria técnica.",
+        provider=provider, model="synthetic-agent", max_iterations=8)
+    assert second["evaluation_id"] != first["evaluation_id"]
+    with knowledge.sessions() as session:
+        assert session.query(Investigation).filter(Investigation.objective == "Investigar memoria técnica.").count() == 2
+    engine.dispose()
+
+
+def test_budget_exhaustion_returns_partial_with_registered_findings(tmp_path):
+    pipe, engine, knowledge, grant, _, _, _ = _tools(tmp_path)
+    provider = ActionProvider([
+        {"action": "search_evidence", "arguments": {"query": "memoria"}},
+        {"action": "update_memory", "arguments": {"changes": {"findings": [{"statement": "Se requiere memoria técnica.", "evidence_ids": ["E001"]}]}}},
+        {"action": "read_memory", "arguments": {}},
+    ])
+    result = investigate(knowledge=knowledge, source="bdns", identifier="B-1", objective="Investigar memoria técnica.",
+        provider=provider, model="synthetic-agent", max_iterations=3)
+    assert result["status"] == "partial"
+    assert result["findings"] and "F001" in result["conclusion"]
+    assert "budget" in result["termination_reason"] or "iteration" in result["termination_reason"]
     engine.dispose()

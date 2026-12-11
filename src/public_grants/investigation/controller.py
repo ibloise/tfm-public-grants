@@ -32,9 +32,12 @@ SYSTEM_PROMPT = (
     "sea suficiente o cuando la documentación no permita resolver el objetivo. Elige de forma autónoma entre inventariar documentos, "
     "buscar en el corpus o en documentos concretos, leer páginas o avanzar secuencialmente, ampliar contexto y actualizar la memoria. "
     "Registra en update_memory los hallazgos sustentados antes de finalizar. "
-    "No realices más de dos acciones de búsqueda/lectura seguidas sin actualizar la memoria. Revisa las búsquedas recientes y "
-    "sus evidence_ids: si una consulta nueva recupera evidencia ya vista, no reformules búsquedas para repetirla; registra lo "
-    "sustentado y termina. Reserva las últimas tres iteraciones para consolidar hallazgos y finalizar. Si quedan dudas o faltan "
+    "Usa la consolidación periódica como orientación cuando ya haya evidencia útil; inventariar documentos sirve para orientar la "
+    "navegación, mientras que buscar o leer recupera evidencias, y update_memory consolida solo hallazgos respaldados. Si una "
+    "búsqueda no encuentra resultados o una actualización falla por falta de referencias, cambia de estrategia de recuperación "
+    "mientras quede presupuesto. Una repetición sin progreso requiere probar otra herramienta, documento o consulta. Reserva las "
+    "últimas iteraciones para consolidar hallazgos disponibles y finalizar, sin abandonar la recuperación cuando aún no haya evidencia. "
+    "Si quedan dudas o faltan "
     "documentos, finaliza con status partial y limita la conclusión a hallazgos sustentados; no conviertas la falta de evidencia "
     "en una conclusión normativa negativa. Cada frase factual de la conclusión debe citar un hallazgo F... cuya evidencia E... "
     "esté registrada."
@@ -43,19 +46,20 @@ SYSTEM_PROMPT = (
 
 RESEARCH_ACTIONS_BEFORE_CONSOLIDATION = 2
 RESERVED_FINISH_ITERATIONS = 3
+CONTROLLER_BEHAVIOR_VERSION = "investigation-control-flow-v2"
 
 
 def _available_actions(
-    *, last_iteration: bool, finish_required: bool, consolidation_required: bool
+    *, last_iteration: bool, finish_required: bool
 ) -> list[str]:
     if last_iteration or finish_required:
         return ["finish_evaluation"]
-    if consolidation_required:
-        return ["update_memory", "finish_evaluation"]
     return list(ACTION_NAMES)
 
 
 class InvestigationController:
+    CONTROLLER_BEHAVIOR_VERSION = CONTROLLER_BEHAVIOR_VERSION
+
     def __init__(
         self,
         *,
@@ -91,9 +95,8 @@ class InvestigationController:
         self.total_latency_ms = 0.0
         self.invalid_actions = 0
         self.repeated_searches = 0
-        self.consolidation_required = False
         self.force_finish = False
-        self.finish_after_consolidation = False
+        self.recovery_required = False
         self.last_action_signature = None
         self.consecutive_no_progress_actions = 0
         self.termination_reason = None
@@ -113,10 +116,6 @@ class InvestigationController:
             self.consecutive_no_progress_actions = (
                 (last_action.get("loop_prevention") or {}).get("consecutive_no_progress", 0)
             )
-            if self.consecutive_no_progress_actions >= 1 and self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:
-                self.finish_after_consolidation = True
-                self.consolidation_required = True
-                self.termination_reason = "equivalent_actions_without_progress"
         last_update = max(
             (
                 x.get("iteration", 0)
@@ -129,11 +128,6 @@ class InvestigationController:
             x.get("action") == "search_evidence" and x.get("status") == "repeated"
             for x in actions
             if x.get("iteration", 0) > last_update
-        )
-        self.consolidation_required = (
-            self.tools.research_actions_since_update
-            >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION
-            or self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION
         )
 
     def run(self, max_iterations=12):
@@ -164,7 +158,6 @@ class InvestigationController:
             allowed_actions = _available_actions(
                 last_iteration=run_iteration == max_iterations,
                 finish_required=self.force_finish,
-                consolidation_required=self.consolidation_required or reserve_phase,
             )
             action_schema = {
                 **ACTION_SCHEMA,
@@ -179,7 +172,11 @@ class InvestigationController:
             context = self._context(
                 iteration,
                 recent_result,
-                consolidation_required=(self.consolidation_required or reserve_phase),
+                consolidation_recommended=(
+                    not self.recovery_required
+                    and bool(self.tools.evidence_by_id)
+                    and self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION
+                ),
                 force_finish=self.force_finish,
                 available_actions=allowed_actions,
             )
@@ -451,14 +448,11 @@ class InvestigationController:
                 self.consecutive_no_progress_actions = 0
             self.last_action_signature = signature
             loop_reason = None
-            if self.consecutive_no_progress_actions >= 1 and self.tools.research_actions_since_update >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:
+            if self.consecutive_no_progress_actions >= 2:
                 loop_reason = "equivalent_consecutive_action_without_progress"
-                self.finish_after_consolidation = True
-                self.consolidation_required = True
-                self.termination_reason = "equivalent_actions_without_progress"
                 self.memory["coverage_limitations"] = _unique(
                     self.memory.get("coverage_limitations", [])
-                    + ["Se detuvo la investigación tras acciones equivalentes consecutivas sin progreso material."]
+                    + ["Se detectaron acciones equivalentes consecutivas sin progreso; se requieren estrategias alternativas."]
                 )
                 self.store.save_memory(self.evaluation_id, self.memory)
             action_record = {
@@ -499,6 +493,7 @@ class InvestigationController:
                 f"[{iteration}/{max_iterations}] {action['action']} · {self._progress(action['action'], tool_result)}"
             )
             if status == "error" and tool_recoverable:
+                self.recovery_required = True
                 tool_errors += 1
                 recent_result = {
                     "tool_error": tool_error,
@@ -513,6 +508,7 @@ class InvestigationController:
                 continue
             else:
                 tool_errors = 0
+                self.recovery_required = False
             self._update_phase(
                 action["action"], status, tool_result, reserve_phase=reserve_phase
             )
@@ -528,44 +524,37 @@ class InvestigationController:
             "failed",
             "partial",
         }:
+            conclusion = _budget_conclusion(self.memory.get("findings", []))
             self._record_terminal(
                 "partial",
-                f"Se alcanzó el límite de {max_iterations} iteraciones; la investigación puede estar incompleta.",
-                "iteration_budget_exhausted",
+                conclusion or f"Se alcanzó el límite de {max_iterations} iteraciones; no se pudo resolver el objetivo con las evidencias disponibles.",
+                "equivalent_actions_without_progress"
+                if self.consecutive_no_progress_actions >= 2
+                else "iteration_budget_exhausted",
             )
         return self.store.result(self.evaluation_id)
 
     def _update_phase(
         self, name: str, status: str, tool_result: dict, *, reserve_phase: bool
     ) -> None:
-        if name == "search_evidence":
-            if status == "repeated":
-                self.repeated_searches += 1
-            else:
-                self.repeated_searches = 0
-            if self.repeated_searches >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION:
-                self.consolidation_required = True
-        if name in {"read_evidence", "read_document"} and status == "repeated":
-            self.consolidation_required = True
-        if name == "update_memory":
+        if name == "update_memory" and status != "error":
             if tool_result.get("material_change"):
                 self.repeated_searches = 0
-                self.force_finish = reserve_phase or self.finish_after_consolidation
-                self.consolidation_required = False
+                self.force_finish = reserve_phase and any(
+                    finding.get("evidence_ids") for finding in self.memory.get("findings", [])
+                )
             else:
-                self.force_finish = True
-        if (
-            self.tools.research_actions_since_update
-            >= RESEARCH_ACTIONS_BEFORE_CONSOLIDATION
-        ):
-            self.consolidation_required = True
+                self.force_finish = False
+        if name in {"search_evidence", "read_evidence", "read_document"}:
+            if tool_result.get("new_evidence_ids") or tool_result.get("evidence_ids"):
+                self.repeated_searches = 0
 
     def _context(
         self,
         iteration,
         recent_result,
         *,
-        consolidation_required=False,
+        consolidation_recommended=False,
         force_finish=False,
         available_actions=None,
     ):
@@ -625,8 +614,7 @@ class InvestigationController:
                 **self.tools.progress_summary(),
                 "consecutive_no_progress_actions": self.consecutive_no_progress_actions,
                 "termination_reason": self.termination_reason,
-                "finish_after_consolidation": self.finish_after_consolidation,
-                "consolidation_required": consolidation_required,
+                "consolidation_recommended": consolidation_recommended,
                 "finish_required_after_memory_update": force_finish,
                 "available_actions": available_actions or list(ACTION_NAMES),
                 "turn_iteration_budget": {
@@ -637,9 +625,9 @@ class InvestigationController:
                     ),
                 },
                 "instruction": (
-                    "Registra ahora los hallazgos sustentados con update_memory y luego finaliza."
-                    if consolidation_required
-                    else "Interpreta las evidencias antes de realizar otra búsqueda."
+                    "La evidencia ya recuperada permite consolidar hallazgos con update_memory; también puedes investigar si queda una cuestión abierta."
+                    if consolidation_recommended
+                    else "Elige la siguiente acción según la evidencia disponible; cambia de estrategia si no hay progreso."
                 ),
             },
             "recent_tool_result": _compact_recent_result(recent_result),
@@ -753,6 +741,8 @@ class InvestigationController:
     def _has_material_progress(name, result, status):
         if status == "error":
             return False
+        if name == "list_documents":
+            return bool(result.get("new_document_ids"))
         if name == "search_evidence":
             return bool(result.get("new_evidence_ids"))
         if name == "read_document":
@@ -768,7 +758,7 @@ class InvestigationController:
     @staticmethod
     def _action_summary(result):
         if "documents" in result and "total" in result:
-            return {key: result[key] for key in ("documents", "total", "offset", "next_offset") if key in result}
+            return {key: result[key] for key in ("documents", "total", "offset", "next_offset", "new_document_ids") if key in result}
         if "selected_chunk_ids" in result:
             return {key: result[key] for key in (
                 "document_id", "title", "capture_id", "evidence_ids", "selected_chunk_ids",
@@ -806,7 +796,7 @@ class InvestigationController:
     @staticmethod
     def _progress(name, result):
         if name == "list_documents":
-            return f"{len(result.get('documents', []))} documentos inventariados"
+            return f"{len(result.get('new_document_ids', []))} documentos nuevos inventariados"
         if name == "read_document":
             return f"{len(result.get('evidence_ids', []))} fragmentos leídos"
         if name == "search_evidence":
@@ -963,6 +953,18 @@ class InvestigationController:
 
 def _now():
     return datetime.now(timezone.utc).isoformat()
+
+
+def _budget_conclusion(findings):
+    if not findings:
+        return None
+    references = ", ".join(item["id"] for item in findings if item.get("evidence_ids"))
+    if not references:
+        return None
+    return (
+        "La investigación queda parcial por agotamiento del presupuesto; "
+        f"se conservan los hallazgos sustentados {references}."
+    )
 
 
 def _unique(values):

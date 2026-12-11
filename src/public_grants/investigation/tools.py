@@ -12,6 +12,8 @@ from sqlalchemy import select
 from ..documents.tokens import TokenEstimator
 from ..persistence.models import Grant
 
+TOOL_BEHAVIOR_VERSION = "document-navigation-v2"
+
 
 class InvestigationTools:
     """Conecta memoria de investigación con el recuperador documental común."""
@@ -57,14 +59,21 @@ class InvestigationTools:
         self.research_actions_since_update = 0
         self.read_evidence_sets = []
         self.direct_read_chunks = set()
+        self.seen_document_ids = set()
 
     def list_documents(self, offset: int = 0, limit: int = 10) -> dict:
-        self._record_research_action()
         result = self.knowledge.list_documents(
             self._grant_id(), offset=offset, limit=limit
         )
+        document_ids = [item["document_id"] for item in result["documents"]]
+        new_document_ids = [
+            document_id for document_id in document_ids
+            if document_id not in self.seen_document_ids
+        ]
+        self.seen_document_ids.update(document_ids)
         return {
             **result,
+            "new_document_ids": new_document_ids,
             "documents": [
                 {
                     key: document.get(key)
@@ -450,7 +459,6 @@ class InvestigationTools:
             name = row.get("action")
             result = row.get("result") or {}
             if name in {
-                "list_documents",
                 "search_evidence",
                 "read_evidence",
                 "expand_evidence",
@@ -460,6 +468,14 @@ class InvestigationTools:
             if name == "update_memory" and row.get("status") == "completed":
                 self.research_actions_since_update = 0
                 self.searched_evidence_since_update.clear()
+            if name == "list_documents" and row.get("status") in {"completed", "repeated"}:
+                result_ids = result.get("new_document_ids")
+                if result_ids is None:
+                    result_ids = [
+                        item.get("document_id") for item in result.get("documents", [])
+                        if item.get("document_id")
+                    ]
+                self.seen_document_ids.update(result_ids)
             if name == "search_evidence" and row.get("status") in {
                 "completed",
                 "repeated",
@@ -752,6 +768,14 @@ class InvestigationTools:
         if coverage_status not in {"sufficient", "insufficient", "unknown"}:
             raise ValueError(
                 "coverage_status debe ser sufficient, insufficient o unknown."
+            )
+        if coverage_status == "sufficient" and not any(
+            evidence_id in self.evidence_by_id
+            for finding in [*findings.values(), *validated]
+            for evidence_id in finding.get("evidence_ids", [])
+        ):
+            raise ValueError(
+                "coverage_status sufficient requiere hallazgos sustentados en evidencias registradas."
             )
         for finding in validated:
             findings[finding["id"]] = finding

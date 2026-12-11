@@ -5,6 +5,7 @@ from sqlalchemy import func, select
 
 from corpus_fixture import build
 from public_grants.investigation.service import InvestigationStore, _same_objective, investigate
+from public_grants.investigation.contracts import ACTION_NAMES
 from public_grants.eligibility.service import EligibilityService
 from public_grants.assistant.service import run_turn
 from public_grants.llm import GenerationResult
@@ -164,10 +165,10 @@ def test_investigator_restricts_repeated_reads_and_identical_memory_updates(tmp_
     assert actions[5]['status']=='repeated'
     assert actions[5]['result']['material_change'] is False
     schemas=[request.json_schema['properties']['action']['enum'] for request in provider.requests]
-    assert schemas[2]==['update_memory','finish_evaluation']
-    assert schemas[5]==['update_memory','finish_evaluation']
-    assert schemas[6]==['finish_evaluation']
-    assert result['termination_reason']=='equivalent_actions_without_progress'
+    assert schemas[2]==list(ACTION_NAMES)
+    assert schemas[5]==list(ACTION_NAMES)
+    assert schemas[6]==list(ACTION_NAMES)
+    assert result['termination_reason']=='finish_evaluation'
     engine.dispose()
 
 
@@ -233,7 +234,7 @@ def test_investigation_iteration_budget_is_shared_by_the_conversational_turn(tmp
         conversation_id='budget-conversation',turn_id='budget-retry-turn')
     assert second_provider.calls==5
     assert second['metrics']['iterations']==5
-    assert second_provider.requests[2].json_schema['properties']['action']['enum']==['update_memory','finish_evaluation']
+    assert second_provider.requests[2].json_schema['properties']['action']['enum']==list(ACTION_NAMES)
     assert second_provider.requests[-1].json_schema['properties']['action']['enum']==['finish_evaluation']
 
     exhausted_provider=ActionSequenceProvider([])
@@ -314,7 +315,7 @@ def test_investigator_final_iteration_schema_only_allows_finishing(tmp_path):
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Resolver condiciones',
         provider=provider,model='synthetic-agent',max_iterations=12)
     assert provider.calls==12 and result['metrics']['iterations']==12
-    assert result['status']=='failed' and not result['findings']
+    assert result['status']=='partial' and not result['findings']
     assert provider.requests[-1].json_schema['properties']['action']['enum']==['finish_evaluation']
-    assert provider.requests[-3].json_schema['properties']['action']['enum']==['update_memory','finish_evaluation']
+    assert provider.requests[-3].json_schema['properties']['action']['enum']==list(ACTION_NAMES)
     engine.dispose()

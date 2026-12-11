@@ -177,6 +177,8 @@ def investigation_configuration_fingerprint(knowledge, *, model, scope, provider
     from hashlib import sha256
 
     from ..retrieval.applicability import POLICY_VERSION
+    from . import controller as controller_module
+    from . import tools as tools_module
 
     identity = getattr(provider, "model_identity", None) or {"model": model}
     config_data = knowledge.config.model_dump(mode="json")
@@ -185,8 +187,10 @@ def investigation_configuration_fingerprint(knowledge, *, model, scope, provider
         "model": model,
         "effective_model_identity": identity,
         "scope": scope,
-        "prompt": "investigation-action-v1",
-        "contract": "investigation-action-v1",
+        "prompt": controller_module.SYSTEM_PROMPT,
+        "action_schema": controller_module.ACTION_SCHEMA,
+        "controller_behavior_version": controller_module.CONTROLLER_BEHAVIOR_VERSION,
+        "tool_behavior_version": tools_module.TOOL_BEHAVIOR_VERSION,
         "document_applicability_policy": POLICY_VERSION,
     }
     return sha256(
@@ -229,7 +233,7 @@ def investigate(
     )
     manifest = {
         "schema_version": "investigation-v1",
-        "controller_version": "investigation-controller-v1",
+        "controller_version": InvestigationController.CONTROLLER_BEHAVIOR_VERSION,
         "evaluation_id": evaluation_id or str(uuid.uuid4()),
         "call": context,
         "objective": objective.strip(),
