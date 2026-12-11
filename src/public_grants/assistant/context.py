@@ -22,6 +22,7 @@ def build_context(
     context_window: int,
     max_tokens: int,
     system_prompt: str,
+    allowed_actions=None,
 ):
     data = store.load(conversation_id)
     profile = data["profile"]
@@ -117,7 +118,7 @@ def build_context(
         "recent_tool_result": _context_tool_result(recent),
         "available_tools": {
             "search_calls": {
-                "description": "Recupera candidatos. La búsqueda no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para un identificador oficial exacto, inclúyelo en filters.identifier; el catálogo devuelve esa identidad exacta y no una convocatoria similar. Usa temporal=any para búsquedas históricas. La búsqueda ordinaria usa open, upcoming y unknown; excluye closed y cancelled.",
+                "description": "Recupera candidatos. La búsqueda no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para BDNS usa el número oficial (se aceptan 876727, BDNS 876727, BDNS:876727 y BDNS-876727); para SEDIA/Horizon conserva el identificador completo. Pasa el valor en filters.identifier. La búsqueda exacta respeta la fuente indicada y encuentra también convocatorias cerradas; nunca sustituye una identidad ausente por una coincidencia semántica. Los filtros temporales solo se aplican si se solicitan explícitamente. Las búsquedas temáticas ordinarias usan convocatorias abiertas, próximas o sin estado conocido.",
                 "available_profiles": sorted(tools.search_profiles or []),
                 "default_profile": tools.default_search_profile,
                 "profile_fixed": tools.lock_search_profile,
@@ -186,6 +187,11 @@ def build_context(
             },
         },
     }
+    if allowed_actions is not None:
+        context["available_tools"] = {
+            name: value for name, value in context["available_tools"].items()
+            if name in allowed_actions
+        }
 
     def request_for_context():
         return GenerationRequest(

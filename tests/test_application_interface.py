@@ -1,5 +1,6 @@
 """Validación sintética DATA-004: interfaz, reanudación, lectura y exportación."""
 import json, zipfile
+from datetime import datetime, timezone
 from io import BytesIO
 
 import yaml
@@ -14,7 +15,7 @@ from public_grants.assistant.service import ConversationStore
 from public_grants.llm import GenerationResult
 from public_grants.application import ApplicationService
 from public_grants.knowledge import KnowledgeService
-from public_grants.persistence.models import (ActionExecution,Conversation,ConversationResult,Message,Turn,SearchRun)
+from public_grants.persistence.models import (ActionExecution,Conversation,ConversationResult,Message,Turn,SearchRun,Grant)
 
 
 class FailedOnceProvider:
@@ -509,4 +510,78 @@ def test_exact_horizon_identifier_deduplicates_actions_and_reaches_investigation
         assert calls[1].input['arguments']=={'source':'sedia','call_id':target}
         assert calls[1].input['effective_arguments']==calls[0].input['effective_arguments']
         assert any(item.name=='investigate_call' and item.status=='completed' for item in actions)
+    engine.dispose()
+
+
+def test_bdns_identifier_aliases_resolve_closed_call_with_real_catalog_tools(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
+    with pipe.sessions.begin() as session:
+        grant=session.scalar(select(Grant).where(Grant.source_id=='bdns'))
+        grant.official_id='876727';grant.title='Título oficial BDNS';grant.official_status='Cerrada'
+        grant.closing_at=datetime(2020,1,1,tzinfo=timezone.utc)
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
+    aliases=('876727','BDNS 876727','BDNS:876727','BDNS-876727')
+    for alias in aliases:
+        chat=ChatProvider([
+            {'action':'search_calls','arguments':{'query':f'¿Título BDNS {alias}?','top_k':1,
+                'filters':{'identifier':alias}}},
+            {'action':'respond','arguments':{'answer':'El título es Título oficial BDNS.','references':['C001'],
+                'pending_questions':[],'recommended_refs':[]}},
+        ])
+        result=run_turn(knowledge=knowledge,conversation_id=None,message=f'¿Cuál es el título de {alias}?',
+            provider=chat,model='synthetic-chat',investigator_provider=ScriptedProvider(),
+            verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
+        assert result['status']=='completed',result
+        assert result['references']
+        actions=ConversationStore(pipe.sessions).action_logs(result['conversation_id'])
+        search=next(item for item in actions if item['action']=='search_calls')
+        assert search['arguments']['filters']['identifier']==alias
+        assert search['effective_arguments']['filters']['identifier']=='876727'
+        assert search['effective_arguments']['filters']['source']=='bdns'
+        assert search['result']['candidate_count']==1
+    engine.dispose()
+
+
+def test_equivalent_no_progress_search_forces_grounded_final_action(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
+    search={'action':'search_calls','arguments':{'query':'BDNS 999999','top_k':1,
+        'filters':{'identifier':'BDNS:999999'}}}
+    final={'action':'respond','arguments':{'answer':'No se recuperó la convocatoria solicitada.',
+        'references':[],'pending_questions':[],'recommended_refs':[]}}
+    class RecordingChat(ChatProvider):
+        def __init__(self,actions):
+            super().__init__(actions);self.requests=[]
+        def generate(self,request):
+            self.requests.append(request)
+            return super().generate(request)
+    chat=RecordingChat([search,search,search,final])
+    result=run_turn(knowledge=knowledge,conversation_id=None,message='¿Título BDNS 999999?',provider=chat,
+        model='synthetic-chat',investigator_provider=ScriptedProvider(),verifier_provider=StructuredProvider({}),
+        compliance_provider=StructuredProvider({}),max_iterations=7)
+    assert result['status']=='completed'
+    assert result['answer']=='No se recuperó la convocatoria solicitada.'
+    assert result['references']==[]
+    assert chat.requests[-1].json_schema['properties']['action']['enum']==['respond']
+    engine.dispose()
+
+
+def test_search_recovers_after_incorrect_identifier_and_keeps_citation(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
+    knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
+    chat=ChatProvider([
+        {'action':'search_calls','arguments':{'query':'BDNS 999999','top_k':1,
+            'filters':{'identifier':'BDNS 999999'}}},
+        {'action':'search_calls','arguments':{'query':'BDNS B-1','top_k':1,
+            'filters':{'identifier':'B-1','source':'bdns'}}},
+        {'action':'respond','arguments':{'answer':'He encontrado la convocatoria BDNS B-1.',
+            'references':['C001'],'pending_questions':[],'recommended_refs':[]}},
+    ])
+    result=run_turn(knowledge=knowledge,conversation_id=None,message='Busca la convocatoria BDNS B-1',
+        provider=chat,model='synthetic-chat',investigator_provider=ScriptedProvider(),
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=5)
+    assert result['status']=='completed' and result['references']
+    actions=ConversationStore(pipe.sessions).action_logs(result['conversation_id'])
+    searches=[item for item in actions if item['action']=='search_calls']
+    assert [item['result']['candidate_count'] for item in searches]==[0,1]
     engine.dispose()

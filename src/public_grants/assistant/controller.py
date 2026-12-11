@@ -27,13 +27,17 @@ SYSTEM_PROMPT = (
     "se usan como hechos de elegibilidad. Las convocatorias recuperadas no son recomendaciones automáticas: indica recommended_refs "
     "solo para las que recomiendas expresamente en la respuesta. Usa únicamente IDs conversacionales C... y E... de la lista válida; "
     "Python conoce la procedencia técnica. Si el usuario proporciona un identificador oficial exacto, inclúyelo en "
-    "search_calls.filters.identifier: el catálogo busca esa identidad directamente y no la sustituye por otra similar. "
+    "search_calls.filters.identifier. Para BDNS usa el número (por ejemplo 876727); se aceptan BDNS 876727, "
+    "BDNS:876727 y BDNS-876727. Para SEDIA/Horizon conserva el identificador oficial completo. El catálogo busca "
+    "esa identidad directamente, incluso si está cerrada, y no la sustituye por otra similar. "
     "Tras localizar una convocatoria solicitada para investigación, llama a investigate_call; para evaluar elegibilidad, "
     "selecciónala y llama a assess_call. get_call solo consulta la ficha y no satisface una solicitud de investigación. "
     "Una investigación parcial, fallida o interrumpida devuelve su estado y los hallazgos sustentados: presenta ese resultado "
     "y no reinicies la misma investigación con objetivo equivalente. Solo inicia otra si el usuario plantea una cuestión distinta "
     "o aporta una razón concreta para ampliar el alcance; no repitas por no haber obtenido un resultado completo. "
     "No repitas una operación ya completada con argumentos equivalentes; usa su resultado y avanza. "
+    "Si una acción equivalente no progresa, intenta una sola reformulación útil y luego responde con los resultados "
+    "válidos disponibles o explica explícitamente que no se recuperó información. "
     "No repitas get_call sin una finalidad concreta. Si una referencia falla, corrígela con las referencias válidas proporcionadas. Si falta información, "
     "formula preguntas concretas. En cada iteración devuelve una única acción JSON, sin razonamiento ni texto adicional."
 )
@@ -81,6 +85,9 @@ class ChatController:
         self.attempts = TurnAttempts()
         self.reused_actions = set()
         self.completed_actions = {}
+        self.last_action_signature = None
+        self.equivalent_no_progress = 0
+        self.finish_only = False
 
     def run(self, user_message, user_message_id):
         self.tools.begin_turn(user_message_id, self.turn_id)
@@ -113,6 +120,7 @@ class ChatController:
         self.store.save(self.conversation_id, data)
         recent = self._completed_action_for_retry(user_message_id)
         for iteration in range(1, self.max_iterations + 1):
+            final_only = self.finish_only or iteration == self.max_iterations
             if self.prepare_model:
                 try:
                     current_identity = self.prepare_model()
@@ -140,7 +148,11 @@ class ChatController:
                 context_window=self.context_window,
                 max_tokens=self.max_tokens,
                 system_prompt=SYSTEM_PROMPT,
+                allowed_actions=("respond",) if final_only else None,
             )
+            schema = {**ACTION_SCHEMA, "properties": {**ACTION_SCHEMA["properties"]}}
+            if final_only:
+                schema["properties"]["action"] = {"type": "string", "enum": ["respond"]}
             request = GenerationRequest(
                 model=self.model,
                 messages=[
@@ -150,7 +162,7 @@ class ChatController:
                         "content": json.dumps(context, ensure_ascii=False),
                     },
                 ],
-                json_schema=ACTION_SCHEMA,
+                json_schema=schema,
                 parameters={"temperature": 0, "seed": 42, "think": False},
                 prompt_id="assistant-action-v1",
                 context_window=self.context_window,
@@ -278,6 +290,16 @@ class ChatController:
             self.attempts.invalid_actions = 0
             name = action["action"]
             args = action["arguments"]
+            if final_only and name != "respond":
+                self._action(iteration, name, args, "blocked_during_finalization", {
+                    "reason": "finalization_schema_only_allows_respond"
+                })
+                return self._finish(
+                    "partial",
+                    self._grounded_partial_message(),
+                    [],
+                    ["No se pudieron ejecutar más acciones; puedes continuar con una consulta más concreta."],
+                )
             if name == "respond":
                 recent, response = self._respond(iteration, args)
                 if response is not None:
@@ -288,6 +310,8 @@ class ChatController:
             effective_args = args
             try:
                 effective_args = self._resolve_action_arguments(name, args)
+                if name == "search_calls":
+                    effective_args = self.tools.normalize_search_arguments(effective_args)
                 repeat_key = self._action_repeat_key(name, effective_args)
                 if repeat_key in self.completed_actions:
                     previous = self.completed_actions[repeat_key]
@@ -357,6 +381,19 @@ class ChatController:
                 error=error,
                 effective_args=effective_args,
             )
+            signature = (name, json.dumps(effective_args, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
+            if signature == self.last_action_signature and status in {"repeated", "reused"}:
+                self.equivalent_no_progress += 1
+                if self.equivalent_no_progress >= 2:
+                    self.finish_only = True
+                    self.store.append_event(self.conversation_id, {
+                        "event": "agent_loop_prevented", "status": "partial",
+                        "details": {"reason": "equivalent_consecutive_action_without_progress", "action": name,
+                                    "normalized_arguments": effective_args, "iteration": iteration},
+                    })
+            else:
+                self.equivalent_no_progress = 0
+            self.last_action_signature = signature
             recent = value
             self.attempts.tool_errors = (
                 self.attempts.tool_errors + 1 if status == "recoverable_error" else 0
@@ -390,6 +427,15 @@ class ChatController:
             "Se alcanzó el límite de acciones de este turno. Los resultados disponibles se conservaron.",
             [],
             ["Puedes continuar con una pregunta más concreta."],
+        )
+
+    def _grounded_partial_message(self):
+        refs = self.tools.available_references()
+        return (
+            "No pude recuperar información para responder con fundamento. "
+            "La búsqueda no produjo candidatos y no puedo confirmar el dato solicitado."
+            if not refs
+            else "La respuesta queda parcial. Solo puedo respaldar afirmaciones con los resultados y referencias disponibles; no se obtuvo información suficiente para confirmar el dato solicitado."
         )
 
     def _respond(self, iteration: int, args: dict) -> tuple[dict | None, dict | None]:

@@ -142,13 +142,18 @@ class ConversationTools:
         return out
 
     def search_calls(self, query, filters=None, top_k=10, index_profile=None):
-        filters = dict(filters or {})
-        filters.setdefault(
-            "reference_date", datetime.now(timezone.utc).date().isoformat()
+        normalized = self.normalize_search_arguments(
+            {"query": query, "filters": filters or {}, "top_k": top_k, "index_profile": index_profile}
         )
-        identifier = filters.get("identifier") or _official_identifier(query)
+        filters = dict(normalized["filters"])
+        identifier = filters.get("identifier")
         if identifier is not None:
-            filters["identifier"] = str(identifier)
+            filters["identifier"] = identifier
+            normalized["query"] = identifier
+        else:
+            filters.setdefault(
+                "reference_date", datetime.now(timezone.utc).date().isoformat()
+            )
         explicit = any(
             key in filters
             for key in (
@@ -226,6 +231,23 @@ class ConversationTools:
             "recommendations": [],
             "recommendation_count": 0,
         }
+
+    @staticmethod
+    def normalize_search_arguments(arguments):
+        normalized = dict(arguments)
+        filters = dict(normalized.get("filters") or {})
+        raw_identifier = filters.get("identifier")
+        identifier, inferred_source = _normalize_official_identifier(
+            raw_identifier if raw_identifier is not None else normalized.get("query")
+        )
+        if inferred_source is None:
+            _, inferred_source = _normalize_official_identifier(normalized.get("query"))
+        if identifier is not None:
+            filters["identifier"] = identifier
+            if inferred_source and not filters.get("source"):
+                filters["source"] = inferred_source
+        normalized["filters"] = filters
+        return normalized
 
     def _catalog_search_exact(self, identifier, filters, limit):
         """Resuelve IDs oficiales en el catálogo, sin ranking híbrido ni sustitutos similares."""
@@ -1031,13 +1053,24 @@ def profile_fingerprint(value):
 
 
 def _official_identifier(query):
-    text = str(query or "")
+    return _normalize_official_identifier(query)[0]
+
+
+def _normalize_official_identifier(value):
+    """Normaliza solo alias oficiales inequívocos, conservando el resto intacto."""
+    original = str(value or "").strip()
+    bdns = re.fullmatch(r"(?:BDNS\s*[:\-]?\s*)?(\d{5,})", original, re.IGNORECASE)
+    if bdns:
+        return bdns.group(1), "bdns" if re.match(r"BDNS", original, re.I) else None
+    bdns = re.search(r"(?<![A-Z0-9])BDNS\s*[:\-]?\s*(\d{5,})(?!\d)", original, re.I)
+    if bdns:
+        return bdns.group(1), "bdns"
     match = re.search(
         r"(?<![A-Z0-9])HORIZON-[A-Z0-9]+(?:-[A-Z0-9]+)+(?![A-Z0-9])",
-        text,
+        original,
         re.IGNORECASE,
     )
     if match:
-        return match.group(0)
-    match = re.search(r"(?<!\d)\d{5,}(?!\d)", text)
-    return match.group(0) if match else None
+        return match.group(0), "sedia"
+    match = re.search(r"(?<!\d)\d{5,}(?!\d)", original)
+    return (match.group(0), None) if match else (None, None)
