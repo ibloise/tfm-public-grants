@@ -1,0 +1,404 @@
+{
+  "status": "provisional_pending_human_review",
+  "selection": {
+    "convocatorias": 20,
+    "distintas": 20,
+    "anotaciones_esperadas": 160,
+    "anotaciones_exportadas": 160,
+    "issues": {
+      "missing": [],
+      "incomplete": [],
+      "ambiguous": [],
+      "errors": []
+    }
+  },
+  "by_source": {
+    "sedia": {
+      "characterizations": 10,
+      "annotations": 80,
+      "fields": {
+        "summary": {
+          "informados": 10,
+          "informados_pct": 100.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "topics": {
+          "informados": 9,
+          "informados_pct": 90.0,
+          "listas_vacias": 1,
+          "listas_vacias_pct": 10.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "sectors": {
+          "informados": 7,
+          "informados_pct": 70.0,
+          "listas_vacias": 3,
+          "listas_vacias_pct": 30.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "activities": {
+          "informados": 9,
+          "informados_pct": 90.0,
+          "listas_vacias": 1,
+          "listas_vacias_pct": 10.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "target_entities": {
+          "informados": 6,
+          "informados_pct": 60.0,
+          "listas_vacias": 4,
+          "listas_vacias_pct": 40.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "geographic_scope": {
+          "informados": 6,
+          "informados_pct": 60.0,
+          "listas_vacias": 4,
+          "listas_vacias_pct": 40.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "participation_mode": {
+          "informados": 3,
+          "informados_pct": 30.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 7,
+          "unknown_pct": 70.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "funding_type": {
+          "informados": 4,
+          "informados_pct": 40.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 6,
+          "unknown_pct": 60.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        }
+      },
+      "inference_errors": 0,
+      "estimated_input_tokens": {
+        "count": 10,
+        "mean": 4164.1,
+        "total": 41641
+      },
+      "corrected_input_tokens": {
+        "count": 10,
+        "mean": 6246.5,
+        "total": 62465
+      },
+      "actual_input_tokens": {
+        "count": 10,
+        "mean": 13433.9,
+        "total": 134339
+      },
+      "actual_output_tokens": {
+        "count": 10,
+        "mean": 298.2,
+        "total": 2982
+      },
+      "selected_chunks": {
+        "count": 10,
+        "mean": 5.4,
+        "total": 54
+      },
+      "excluded_chunks": {
+        "count": 10,
+        "mean": 6.6,
+        "total": 66
+      },
+      "retrieval_latency_ms": {
+        "count": 10,
+        "mean": 27796.452758500167,
+        "total": 277964.52758500166
+      },
+      "inference_latency_ms": {
+        "count": 10,
+        "mean": 11957.453488700048,
+        "total": 119574.53488700048
+      }
+    },
+    "bdns": {
+      "characterizations": 10,
+      "annotations": 80,
+      "fields": {
+        "summary": {
+          "informados": 10,
+          "informados_pct": 100.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "topics": {
+          "informados": 10,
+          "informados_pct": 100.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "sectors": {
+          "informados": 6,
+          "informados_pct": 60.0,
+          "listas_vacias": 4,
+          "listas_vacias_pct": 40.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "activities": {
+          "informados": 10,
+          "informados_pct": 100.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "target_entities": {
+          "informados": 10,
+          "informados_pct": 100.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "geographic_scope": {
+          "informados": 8,
+          "informados_pct": 80.0,
+          "listas_vacias": 2,
+          "listas_vacias_pct": 20.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "participation_mode": {
+          "informados": 1,
+          "informados_pct": 10.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 9,
+          "unknown_pct": 90.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        },
+        "funding_type": {
+          "informados": 10,
+          "informados_pct": 100.0,
+          "listas_vacias": 0,
+          "listas_vacias_pct": 0.0,
+          "unknown": 0,
+          "unknown_pct": 0.0,
+          "fallos_inferencia": 0,
+          "total": 10
+        }
+      },
+      "inference_errors": 0,
+      "estimated_input_tokens": {
+        "count": 10,
+        "mean": 4191.6,
+        "total": 41916
+      },
+      "corrected_input_tokens": {
+        "count": 10,
+        "mean": 6287.7,
+        "total": 62877
+      },
+      "actual_input_tokens": {
+        "count": 10,
+        "mean": 13620.4,
+        "total": 136204
+      },
+      "actual_output_tokens": {
+        "count": 10,
+        "mean": 273.8,
+        "total": 2738
+      },
+      "selected_chunks": {
+        "count": 10,
+        "mean": 5.6,
+        "total": 56
+      },
+      "excluded_chunks": {
+        "count": 10,
+        "mean": 4.5,
+        "total": 45
+      },
+      "retrieval_latency_ms": {
+        "count": 10,
+        "mean": 26808.78326190068,
+        "total": 268087.8326190068
+      },
+      "inference_latency_ms": {
+        "count": 10,
+        "mean": 9381.608849299664,
+        "total": 93816.08849299664
+      }
+    }
+  },
+  "overall": {
+    "characterizations": 20,
+    "annotations": 160,
+    "fields": {
+      "summary": {
+        "informados": 20,
+        "informados_pct": 100.0,
+        "listas_vacias": 0,
+        "listas_vacias_pct": 0.0,
+        "unknown": 0,
+        "unknown_pct": 0.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      },
+      "topics": {
+        "informados": 19,
+        "informados_pct": 95.0,
+        "listas_vacias": 1,
+        "listas_vacias_pct": 5.0,
+        "unknown": 0,
+        "unknown_pct": 0.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      },
+      "sectors": {
+        "informados": 13,
+        "informados_pct": 65.0,
+        "listas_vacias": 7,
+        "listas_vacias_pct": 35.0,
+        "unknown": 0,
+        "unknown_pct": 0.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      },
+      "activities": {
+        "informados": 19,
+        "informados_pct": 95.0,
+        "listas_vacias": 1,
+        "listas_vacias_pct": 5.0,
+        "unknown": 0,
+        "unknown_pct": 0.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      },
+      "target_entities": {
+        "informados": 16,
+        "informados_pct": 80.0,
+        "listas_vacias": 4,
+        "listas_vacias_pct": 20.0,
+        "unknown": 0,
+        "unknown_pct": 0.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      },
+      "geographic_scope": {
+        "informados": 14,
+        "informados_pct": 70.0,
+        "listas_vacias": 6,
+        "listas_vacias_pct": 30.0,
+        "unknown": 0,
+        "unknown_pct": 0.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      },
+      "participation_mode": {
+        "informados": 4,
+        "informados_pct": 20.0,
+        "listas_vacias": 0,
+        "listas_vacias_pct": 0.0,
+        "unknown": 16,
+        "unknown_pct": 80.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      },
+      "funding_type": {
+        "informados": 14,
+        "informados_pct": 70.0,
+        "listas_vacias": 0,
+        "listas_vacias_pct": 0.0,
+        "unknown": 6,
+        "unknown_pct": 30.0,
+        "fallos_inferencia": 0,
+        "total": 20
+      }
+    },
+    "inference_errors": 0,
+    "estimated_input_tokens": {
+      "count": 20,
+      "mean": 4177.85,
+      "total": 83557
+    },
+    "corrected_input_tokens": {
+      "count": 20,
+      "mean": 6267.1,
+      "total": 125342
+    },
+    "actual_input_tokens": {
+      "count": 20,
+      "mean": 13527.15,
+      "total": 270543
+    },
+    "actual_output_tokens": {
+      "count": 20,
+      "mean": 286.0,
+      "total": 5720
+    },
+    "selected_chunks": {
+      "count": 20,
+      "mean": 5.5,
+      "total": 110
+    },
+    "excluded_chunks": {
+      "count": 20,
+      "mean": 5.55,
+      "total": 111
+    },
+    "retrieval_latency_ms": {
+      "count": 20,
+      "mean": 27302.618010200422,
+      "total": 546052.3602040084
+    },
+    "inference_latency_ms": {
+      "count": 20,
+      "mean": 10669.531168999856,
+      "total": 213390.62337999712
+    }
+  },
+  "model_identity": [
+    "{\"cli_version\": \"codex-cli 0.177.3\", \"name\": \"gpt-6-astra\"}"
+  ],
+  "finish_reasons": {
+    "completed": 20
+  }
+}

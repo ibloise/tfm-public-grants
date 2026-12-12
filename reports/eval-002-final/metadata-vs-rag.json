@@ -1,0 +1,395 @@
+{
+  "status": "descriptive_only_not_accuracy",
+  "baseline": {
+    "run_id": "reference-v1",
+    "context_mode": "metadata",
+    "reference_file": "reports/eval-002/reference-v1.json",
+    "characterizations": 20
+  },
+  "rag": {
+    "run_id": "reference-v2-rag",
+    "context_mode": "rag",
+    "characterizations": 20
+  },
+  "same_20_identifiers": true,
+  "paired_field_values_different": 94,
+  "field_results": {
+    "summary": {
+      "metadata": {
+        "informados": 20,
+        "listas_vacias": 0,
+        "unknown": 0,
+        "total": 20
+      },
+      "rag": {
+        "informados": 20,
+        "listas_vacias": 0,
+        "unknown": 0,
+        "total": 20
+      },
+      "delta_informados": 0,
+      "delta_listas_vacias": 0,
+      "delta_unknown": 0,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          }
+        }
+      }
+    },
+    "topics": {
+      "metadata": {
+        "informados": 18,
+        "listas_vacias": 2,
+        "unknown": 0,
+        "total": 20
+      },
+      "rag": {
+        "informados": 19,
+        "listas_vacias": 1,
+        "unknown": 0,
+        "total": 20
+      },
+      "delta_informados": 1,
+      "delta_listas_vacias": -1,
+      "delta_unknown": 0,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 9,
+            "listas_vacias": 1,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 9,
+            "listas_vacias": 1,
+            "unknown": 0,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 9,
+            "listas_vacias": 1,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          }
+        }
+      }
+    },
+    "sectors": {
+      "metadata": {
+        "informados": 11,
+        "listas_vacias": 9,
+        "unknown": 0,
+        "total": 20
+      },
+      "rag": {
+        "informados": 13,
+        "listas_vacias": 7,
+        "unknown": 0,
+        "total": 20
+      },
+      "delta_informados": 2,
+      "delta_listas_vacias": -2,
+      "delta_unknown": 0,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 6,
+            "listas_vacias": 4,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 7,
+            "listas_vacias": 3,
+            "unknown": 0,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 5,
+            "listas_vacias": 5,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 6,
+            "listas_vacias": 4,
+            "unknown": 0,
+            "total": 10
+          }
+        }
+      }
+    },
+    "activities": {
+      "metadata": {
+        "informados": 16,
+        "listas_vacias": 4,
+        "unknown": 0,
+        "total": 20
+      },
+      "rag": {
+        "informados": 19,
+        "listas_vacias": 1,
+        "unknown": 0,
+        "total": 20
+      },
+      "delta_informados": 3,
+      "delta_listas_vacias": -3,
+      "delta_unknown": 0,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 7,
+            "listas_vacias": 3,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 9,
+            "listas_vacias": 1,
+            "unknown": 0,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 9,
+            "listas_vacias": 1,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          }
+        }
+      }
+    },
+    "target_entities": {
+      "metadata": {
+        "informados": 8,
+        "listas_vacias": 12,
+        "unknown": 0,
+        "total": 20
+      },
+      "rag": {
+        "informados": 16,
+        "listas_vacias": 4,
+        "unknown": 0,
+        "total": 20
+      },
+      "delta_informados": 8,
+      "delta_listas_vacias": -8,
+      "delta_unknown": 0,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 3,
+            "listas_vacias": 7,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 6,
+            "listas_vacias": 4,
+            "unknown": 0,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 5,
+            "listas_vacias": 5,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          }
+        }
+      }
+    },
+    "geographic_scope": {
+      "metadata": {
+        "informados": 8,
+        "listas_vacias": 12,
+        "unknown": 0,
+        "total": 20
+      },
+      "rag": {
+        "informados": 14,
+        "listas_vacias": 6,
+        "unknown": 0,
+        "total": 20
+      },
+      "delta_informados": 6,
+      "delta_listas_vacias": -6,
+      "delta_unknown": 0,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 3,
+            "listas_vacias": 7,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 6,
+            "listas_vacias": 4,
+            "unknown": 0,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 5,
+            "listas_vacias": 5,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 8,
+            "listas_vacias": 2,
+            "unknown": 0,
+            "total": 10
+          }
+        }
+      }
+    },
+    "participation_mode": {
+      "metadata": {
+        "informados": 0,
+        "listas_vacias": 0,
+        "unknown": 20,
+        "total": 20
+      },
+      "rag": {
+        "informados": 4,
+        "listas_vacias": 0,
+        "unknown": 16,
+        "total": 20
+      },
+      "delta_informados": 4,
+      "delta_listas_vacias": 0,
+      "delta_unknown": -4,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 0,
+            "listas_vacias": 0,
+            "unknown": 10,
+            "total": 10
+          },
+          "rag": {
+            "informados": 3,
+            "listas_vacias": 0,
+            "unknown": 7,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 0,
+            "listas_vacias": 0,
+            "unknown": 10,
+            "total": 10
+          },
+          "rag": {
+            "informados": 1,
+            "listas_vacias": 0,
+            "unknown": 9,
+            "total": 10
+          }
+        }
+      }
+    },
+    "funding_type": {
+      "metadata": {
+        "informados": 10,
+        "listas_vacias": 0,
+        "unknown": 10,
+        "total": 20
+      },
+      "rag": {
+        "informados": 14,
+        "listas_vacias": 0,
+        "unknown": 6,
+        "total": 20
+      },
+      "delta_informados": 4,
+      "delta_listas_vacias": 0,
+      "delta_unknown": -4,
+      "by_source": {
+        "sedia": {
+          "metadata": {
+            "informados": 0,
+            "listas_vacias": 0,
+            "unknown": 10,
+            "total": 10
+          },
+          "rag": {
+            "informados": 4,
+            "listas_vacias": 0,
+            "unknown": 6,
+            "total": 10
+          }
+        },
+        "bdns": {
+          "metadata": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          },
+          "rag": {
+            "informados": 10,
+            "listas_vacias": 0,
+            "unknown": 0,
+            "total": 10
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "La cobertura informa presencia de valores, no exactitud semántica. Los cambios requieren revisión humana."
+}
