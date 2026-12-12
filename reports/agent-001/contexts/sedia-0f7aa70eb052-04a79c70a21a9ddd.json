@@ -1,151 +1,151 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL5-2027-01-D1-13",
+    "title": "Next generation scenarios for informing climate and sustainability transitions",
+    "description": "Expected Outcome: Project results are expected to contribute to some of the following expected outcomes: Strengthened collaboration and integration across research communities, better capturing interactions and trade-offs between various climate domains as well as between climate and non-climate objectives, such as biodiversity or pollution related. This will support more comprehensive and consistent evaluations, benefiting key global assessments (IPCC, IPBES) and improving their impact on European and global policies (European Green Deal, UNFCCC, CBD); More relevant, robust and actionable scenarios that inform optimal policy interventions, serving the needs and supporting decision-making of diverse end-users at various spatial scales, from policymakers and planning authorities to businesses and civil society; More globally representative, diverse, inclusive, transparent, widely accepted and better communicated scenarios that support climate-resilient development pathways and foster global consensus on climate action. Scope: Climate scenarios have been instrumental in shaping global, national, and increasingly local responses to climate change by helping stakeholders make informed decisions. Against the backdrop of rapid environmental shifts, social upheavals, high uncertainties and complexity, scenarios must be advanced to inform low-emission climate-resilient pathways, while also accounting for other critical policy priorities, such as environmental protection. Actions should improve Integrated Assessment Models (IAMs) or propose alternative approaches to address key challenges and gaps in current climate scenario frameworks. They should extend the scope of scenarios beyond the 21st century, enlarge the future possibility space with more diverse narratives and drivers (e.g. post-growth), more explicit consideration of equity, justice, geopolitics and attention to inclusivity. Proposals are expected to address only one of the following priority areas, which should be clearly indicated: Area A: Integration of climate impacts and adaptation dimension Develop approaches to better integrate physical climate impacts, adaptation, its costs and limits into mitigation pathways. This includes exploring how climate impacts including extremes and biophysical feedbacks affect mitigation strategies, testing the resilience of low-emission pathways to climate impacts, and how adaptation interacts with mitigation. Area B: Improved scenario frameworks Update baseline scenarios and expand scenario narratives to better address multi-scale, cross-sectoral issues and the needs of downstream assessments. Scenarios should capture a wider range of plausible futures to reflect changing socio-economic and environmental conditions (including a broader range of economic growth assumptions), technological advancements, evolving policy landscape and disruptive events. This includes extension of Shared Socioeconomic Pathways (SSP) and Representative Concentration Pathways (RCP) scenario framework, or development of alternatives, to enhance regional and local applicability, to support adaptation pathway development, and to improve relevance beyond the climate research community - notably for biodiversity and SDGs. Area C: Improved policy representation Enhance the granularity and diversity of policy (both mitigation and adaptation) representation in scenarios with more focus on implementation aspects to bridge the gap between modelled pathways and real-world action. Address social, geopolitical, economic and technological factors, considering interactions between industrial, trade, climate and other environmental policies (e.g. air pollution). Examine implications for competitiveness, employment, investment flows, energy security, supply chain resilience, technological innovation, international spillovers, as well as well-being. Investigate implementation and impact of recent commitments and initiatives (e.g. fossil fuel phase-out, Global Methane Pledge) and the impact of rising geopolitical tensions on their implementation, and mitigation action overall. Actions should promote transdisciplinary collaboration and co-design with stakeholders to integrate diverse perspectives and needs They should develop and test new approaches, including communication, to improve uptake of results by various audiences. The topic therefore requires inclusion of relevant SSH expertise, to produce meaningful and significant effects to enhance the societal impact of related research activities. All projects funded from this topic are strongly encouraged to collaborate and envisage clustering activities together and with other relevant projects in and outside of Horizon Europe. They should contribute to the organisation of the European Climate and Energy Modelling Platform [1] conferences to foster dialogue between scientists, policymakers and other stakeholders. They should also support inclusive and transparent model intercomparison exercises, aligning with the efforts of the European Climate and Energy Modelling Forum [2] . International cooperation is generally encouraged and specifically required with low, and lower/upper-middle-income countries [3] – particularly major GHG emitters [4] such as China (contributing to the EU-China Climate Change and Biodiversity (CCB) flagship initiative [5] ), India, Brazil and Indonesia. It should ensure diverse, globally representative scenario space and, where appropriate, foster capacity development. [1] https://www.ecemf.eu/ecemp/european-climate-and-energy-modelling-platform/ [2] https://www.ecemf.eu/ [3] https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lendinggroups ; standard Horizon Europe funding rules apply - only participants from some of these countries are automatically eligible for funding [4] https://edgar.jrc.ec.europa.eu/report_2024?vis=gh",
+    "programme": "CLIMATE",
+    "status": "Open",
+    "opening_date": "2026-11-17T00:00:00.000+0000",
+    "closing_date": "2027-03-04T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2027"
+      ],
       "budgetTopicActionMap": {
-        "112920": [
-          {
-            "action": "HORIZON-CL5-2027-01-D1-08 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "14000000"
-            },
-            "deadlineDates": [
-              "2027-03-04"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2026-11-17"
-          }
-        ],
         "112921": [
           {
             "action": "HORIZON-CL5-2027-01-D1-11 - HORIZON-COFUND HORIZON Programme Cofund Actions",
+            "expectedGrants": 1,
+            "minContribution": 15000000,
+            "maxContribution": 15000000,
             "budgetYearMap": {
               "2027": "15000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-04"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 15000000,
-            "minContribution": 15000000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
-        "112922": [
+        "112920": [
           {
-            "action": "HORIZON-CL5-2027-01-D1-12 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL5-2027-01-D1-08 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
             "budgetYearMap": {
-              "2027": "25000000"
+              "2027": "14000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-04"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 5,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
         "112923": [
           {
             "action": "HORIZON-CL5-2027-01-D1-13 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 6,
+            "minContribution": 4000000,
+            "maxContribution": 4000000,
             "budgetYearMap": {
               "2027": "24000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-04"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 6,
-            "maxContribution": 4000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
-        "112924": [
+        "112922": [
           {
-            "action": "HORIZON-CL5-2027-01-D1-09 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL5-2027-01-D1-12 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 5,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2027": "9000000"
+              "2027": "25000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-04"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 3,
-            "maxContribution": 3000000,
-            "minContribution": 3000000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
         "112925": [
           {
             "action": "HORIZON-CL5-2027-01-D1-10 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 3,
+            "minContribution": 5000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "18000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-04"
-            ],
-            "deadlineModel": "single-stage",
+            ]
+          }
+        ],
+        "112924": [
+          {
+            "action": "HORIZON-CL5-2027-01-D1-09 - HORIZON-RIA HORIZON  Research and Innovation Actions",
             "expectedGrants": 3,
-            "maxContribution": 6000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2026-11-17"
+            "minContribution": 3000000,
+            "maxContribution": 3000000,
+            "budgetYearMap": {
+              "2027": "9000000"
+            },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-03-04"
+            ]
           }
         ],
         "112926": [
           {
             "action": "HORIZON-CL5-2027-01-D1-07 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 3,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "18000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-04"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 3,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2027"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-01-D1-13",
+    "topics": [
+      "HORIZON-CL5-2027-01-D1-13"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "HORIZON-CL5-2027-01-D1-13",
+      "topic_id": "HORIZON-CL5-2027-01-D1-13",
+      "parent_call_id": "HORIZON-CL5-2027-01",
+      "title": "Next generation scenarios for informing climate and sustainability transitions",
+      "programme": null,
       "alternate_ids": [
         "50129018",
         "50132216"
       ],
-      "identifier": "HORIZON-CL5-2027-01-D1-13",
-      "parent_call_id": "HORIZON-CL5-2027-01",
-      "programme": null,
-      "source": "sedia",
-      "title": "Next generation scenarios for informing climate and sustainability transitions",
-      "topic_id": "HORIZON-CL5-2027-01-D1-13",
       "version": "call-context-v1"
     },
-    "closing_date": "2027-03-04T00:00:00.000+0000",
-    "description": "Expected Outcome: Project results are expected to contribute to some of the following expected outcomes: Strengthened collaboration and integration across research communities, better capturing interactions and trade-offs between various climate domains as well as between climate and non-climate objectives, such as biodiversity or pollution related. This will support more comprehensive and consistent evaluations, benefiting key global assessments (IPCC, IPBES) and improving their impact on European and global policies (European Green Deal, UNFCCC, CBD); More relevant, robust and actionable scenarios that inform optimal policy interventions, serving the needs and supporting decision-making of diverse end-users at various spatial scales, from policymakers and planning authorities to businesses and civil society; More globally representative, diverse, inclusive, transparent, widely accepted and better communicated scenarios that support climate-resilient development pathways and foster global consensus on climate action. Scope: Climate scenarios have been instrumental in shaping global, national, and increasingly local responses to climate change by helping stakeholders make informed decisions. Against the backdrop of rapid environmental shifts, social upheavals, high uncertainties and complexity, scenarios must be advanced to inform low-emission climate-resilient pathways, while also accounting for other critical policy priorities, such as environmental protection. Actions should improve Integrated Assessment Models (IAMs) or propose alternative approaches to address key challenges and gaps in current climate scenario frameworks. They should extend the scope of scenarios beyond the 21st century, enlarge the future possibility space with more diverse narratives and drivers (e.g. post-growth), more explicit consideration of equity, justice, geopolitics and attention to inclusivity. Proposals are expected to address only one of the following priority areas, which should be clearly indicated: Area A: Integration of climate impacts and adaptation dimension Develop approaches to better integrate physical climate impacts, adaptation, its costs and limits into mitigation pathways. This includes exploring how climate impacts including extremes and biophysical feedbacks affect mitigation strategies, testing the resilience of low-emission pathways to climate impacts, and how adaptation interacts with mitigation. Area B: Improved scenario frameworks Update baseline scenarios and expand scenario narratives to better address multi-scale, cross-sectoral issues and the needs of downstream assessments. Scenarios should capture a wider range of plausible futures to reflect changing socio-economic and environmental conditions (including a broader range of economic growth assumptions), technological advancements, evolving policy landscape and disruptive events. This includes extension of Shared Socioeconomic Pathways (SSP) and Representative Concentration Pathways (RCP) scenario framework, or development of alternatives, to enhance regional and local applicability, to support adaptation pathway development, and to improve relevance beyond the climate research community - notably for biodiversity and SDGs. Area C: Improved policy representation Enhance the granularity and diversity of policy (both mitigation and adaptation) representation in scenarios with more focus on implementation aspects to bridge the gap between modelled pathways and real-world action. Address social, geopolitical, economic and technological factors, considering interactions between industrial, trade, climate and other environmental policies (e.g. air pollution). Examine implications for competitiveness, employment, investment flows, energy security, supply chain resilience, technological innovation, international spillovers, as well as well-being. Investigate implementation and impact of recent commitments and initiatives (e.g. fossil fuel phase-out, Global Methane Pledge) and the impact of rising geopolitical tensions on their implementation, and mitigation action overall. Actions should promote transdisciplinary collaboration and co-design with stakeholders to integrate diverse perspectives and needs They should develop and test new approaches, including communication, to improve uptake of results by various audiences. The topic therefore requires inclusion of relevant SSH expertise, to produce meaningful and significant effects to enhance the societal impact of related research activities. All projects funded from this topic are strongly encouraged to collaborate and envisage clustering activities together and with other relevant projects in and outside of Horizon Europe. They should contribute to the organisation of the European Climate and Energy Modelling Platform [1] conferences to foster dialogue between scientists, policymakers and other stakeholders. They should also support inclusive and transparent model intercomparison exercises, aligning with the efforts of the European Climate and Energy Modelling Forum [2] . International cooperation is generally encouraged and specifically required with low, and lower/upper-middle-income countries [3] – particularly major GHG emitters [4] such as China (contributing to the EU-China Climate Change and Biodiversity (CCB) flagship initiative [5] ), India, Brazil and Indonesia. It should ensure diverse, globally representative scenario space and, where appropriate, foster capacity development. [1] https://www.ecemf.eu/ecemp/european-climate-and-energy-modelling-platform/ [2] https://www.ecemf.eu/ [3] https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lendinggroups ; standard Horizon Europe funding rules apply - only participants from some of these countries are automatically eligible for funding [4] https://edgar.jrc.ec.europa.eu/report_2024?vis=gh",
-    "identifier": "HORIZON-CL5-2027-01-D1-13",
     "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2026-11-17T00:00:00.000+0000",
-    "programme": "CLIMATE",
-    "source": "sedia",
-    "status": "Open",
-    "supplementary_fragments": [],
-    "title": "Next generation scenarios for informing climate and sustainability transitions",
-    "topics": [
-      "HORIZON-CL5-2027-01-D1-13"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-01-D1-13"
+    "supplementary_fragments": []
   },
   "fingerprint": "04a79c70a21a9ddd18fc3d8aa77db3d581b37f97eb53511db54811d34211cb90",
   "references": []

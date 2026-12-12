@@ -1,55 +1,55 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+    "title": "Deploying The Network of National Coordination Centres with Member States",
+    "description": "Expected Outcome: Outcomes and deliverables • Strengthened Cybersecurity Community to support the European Cybersecurity Industrial, Technology and Research Competence Centre 50 • Uptake of cybersecurity solutions • Strengthened cybersecurity capacities of stakeholders • Synergetic activities that strengthen the role of NCCs Objective: With the creation of the European Cybersecurity Industrial, Technology and Research Competence Centre (Regulation (EU) 2021/887), the National Coordination Centres (NCCs) – working together through a network – will contribute to achieving the objectives of this regulation and to foster the Cybersecurity Competence Community in each Member State, contributing to acquire the necessary capacity. National Coordination Centres can also support priority areas such as the implementation of EU legislation (Directive (EU) 2022/2555, the proposed Cyber Resilience Act38, Cybersecurity Act39). The objective is to support the operation of the NCCs and to enable them to support the cybersecurity community, including SMEs, for the uptake and dissemination of state-of-the-art cybersecurity solutions and strengthen cybersecurity capacities. Scope: The National Coordination Centre should carry out the following tasks: • Acting as contact points at the national level for the Cybersecurity Competence Community to support the EECCC in achieving its objectives and missions; • Providing expertise and actively contributing to the strategic tasks of the ECCC, taking into account relevant national and regional challenges for cybersecurity in different sectors; • Promoting, encouraging and facilitating the participation of civil society, industry in particular start-ups and SMEs, academic and research communities and other actors at Member State level in cross-border projects and cybersecurity actions funded through all relevant Union programmes; • Providing technical assistance to stakeholders by supporting the stakeholders in their application phase for projects managed by the ECCC, and in full compliance with the rules of sound financial management, especially on conflict of interests. This should be done in close coordination with relevant NCPs set up by Member States; • Seeking to establish synergies with relevant activities at national, regional and local levels, such as addressing cybersecurity in national policies on research, development and innovation in the area of, and in particular in those policies stated in the national cybersecurity strategies; • Where relevant, implementing specific actions for which grants have been awarded by the ECCC, including through provision of financial support to third parties in line with Article 204 of Regulation (EU, Euratom) 2018/1046 under the conditions specified in the grant agreements concerned; such support should in particular aim at strengthening the uptake and dissemination of state-of-the-art cybersecurity solutions (notably by SMEs); 38 Regulation (EU) No 526/2013 (Cybersecurity Act) (OJ L 151, 7.6.2019, p. 15–69). 39 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52022PC0454 49 • Promoting and disseminating the relevant outcomes of the work of the Network and the ECCC at national, regional or local level; • Assessing requests for becoming part of the Cybersecurity Competence Community by entities established in the same Member State as the NCC; •Advocating and promoting involvement by relevant entities in the activities arising from the ECCC, the Network of National Coordination Centres, and the Cybersecurity Competence Community, and monitoring, as appropriate, the level of engagement with actions awarded for cybersecurity research, developments and deployments. The aim is also to provide essential support in the domain of cybersecurity in the form of financial support to third parties. The funding should foremost facilitate the adoption and widespread use of state-of-the-art cybersecurity solutions. This should equip organisations with the latest and most effective tools and strategies available for cybersecurity, fortifying their overall cybersecurity capabilities, and helping them to become more resilient and better prepared to face the evolving challenges posed by cyber threats in the digital age. Such support should be in synergy with other actions undertaken by NCCs, such as their role as contact point, promotion of participation in cross-border projects and actions, establishing synergies with other activities, and fostering links with the ECCC and other relevant national and European actions such as the Digital Innovation Hubs. This topic targets exclusively National Coordination Centres which have been recognised by the Commission as having the capacity to manage funds to achieve the mission and objectives laid down in the Regulation establishing the European Cybersecurity Industrial, Technology and Research Competence Centre and the Network of National Coordination Centres. Indicatively 50% of the grant will be distributed via financial support to third parties. These actions aim at the operation of National Coordination Centres, which occupy a central role in the cybersecurity landscape as foreseen in Regulation (EU) 2021/887. Due to the synergetic role, they play with regards activities at national, regional and local levels, such as addressing cybersecurity in national policies on research, development and innovation in the area of, and in particular in those policies stated in the national cybersecurity strategies, they must be able to handle sensitive information, and be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control. As previously noted, participation of non-EU entities entails the risk of highly sensitive information about security infrastructure, risks and incidents being subject to legislation or pressure that obliges those non-EU entities to disclose this information to non-EU governments, with an unpredictable security risk. Therefore, based on the outlined security reasons, the actions relating to SOCs are subject to Article 12(5) of Regulation (EU) 2021/694, in consistency with WP 2021/2022.",
+    "programme": "Deploying the Network of National coordination centers",
+    "status": "Closed",
+    "opening_date": "2024-02-29T00:00:00.000+0000",
+    "closing_date": "2024-05-29T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2024"
+      ],
       "budgetTopicActionMap": {
         "103843": [
           {
             "action": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION - DIGITAL-SIMPLE DIGITAL Simple Grants",
+            "expectedGrants": 20,
+            "minContribution": 2000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
               "2024": "65000000"
             },
+            "plannedOpeningDate": "2024-02-29",
+            "deadlineModel": "multiple cut-off",
             "deadlineDates": [
               "2024-05-29",
               "2024-11-28"
-            ],
-            "deadlineModel": "multiple cut-off",
-            "expectedGrants": 20,
-            "maxContribution": 5000000,
-            "minContribution": 2000000,
-            "plannedOpeningDate": "2024-02-29"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2024"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION.json",
+    "topics": [
+      "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "topic_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "parent_call_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "programme": null,
       "alternate_ids": [
         "46786367",
         "46786391"
       ],
-      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
-      "parent_call_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06",
-      "programme": null,
-      "source": "sedia",
-      "title": "Deploying The Network of National Coordination Centres with Member States",
-      "topic_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
       "version": "call-context-v1"
     },
-    "closing_date": "2024-05-29T00:00:00.000+0000",
-    "description": "Expected Outcome: Outcomes and deliverables • Strengthened Cybersecurity Community to support the European Cybersecurity Industrial, Technology and Research Competence Centre 50 • Uptake of cybersecurity solutions • Strengthened cybersecurity capacities of stakeholders • Synergetic activities that strengthen the role of NCCs Objective: With the creation of the European Cybersecurity Industrial, Technology and Research Competence Centre (Regulation (EU) 2021/887), the National Coordination Centres (NCCs) – working together through a network – will contribute to achieving the objectives of this regulation and to foster the Cybersecurity Competence Community in each Member State, contributing to acquire the necessary capacity. National Coordination Centres can also support priority areas such as the implementation of EU legislation (Directive (EU) 2022/2555, the proposed Cyber Resilience Act38, Cybersecurity Act39). The objective is to support the operation of the NCCs and to enable them to support the cybersecurity community, including SMEs, for the uptake and dissemination of state-of-the-art cybersecurity solutions and strengthen cybersecurity capacities. Scope: The National Coordination Centre should carry out the following tasks: • Acting as contact points at the national level for the Cybersecurity Competence Community to support the EECCC in achieving its objectives and missions; • Providing expertise and actively contributing to the strategic tasks of the ECCC, taking into account relevant national and regional challenges for cybersecurity in different sectors; • Promoting, encouraging and facilitating the participation of civil society, industry in particular start-ups and SMEs, academic and research communities and other actors at Member State level in cross-border projects and cybersecurity actions funded through all relevant Union programmes; • Providing technical assistance to stakeholders by supporting the stakeholders in their application phase for projects managed by the ECCC, and in full compliance with the rules of sound financial management, especially on conflict of interests. This should be done in close coordination with relevant NCPs set up by Member States; • Seeking to establish synergies with relevant activities at national, regional and local levels, such as addressing cybersecurity in national policies on research, development and innovation in the area of, and in particular in those policies stated in the national cybersecurity strategies; • Where relevant, implementing specific actions for which grants have been awarded by the ECCC, including through provision of financial support to third parties in line with Article 204 of Regulation (EU, Euratom) 2018/1046 under the conditions specified in the grant agreements concerned; such support should in particular aim at strengthening the uptake and dissemination of state-of-the-art cybersecurity solutions (notably by SMEs); 38 Regulation (EU) No 526/2013 (Cybersecurity Act) (OJ L 151, 7.6.2019, p. 15–69). 39 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52022PC0454 49 • Promoting and disseminating the relevant outcomes of the work of the Network and the ECCC at national, regional or local level; • Assessing requests for becoming part of the Cybersecurity Competence Community by entities established in the same Member State as the NCC; •Advocating and promoting involvement by relevant entities in the activities arising from the ECCC, the Network of National Coordination Centres, and the Cybersecurity Competence Community, and monitoring, as appropriate, the level of engagement with actions awarded for cybersecurity research, developments and deployments. The aim is also to provide essential support in the domain of cybersecurity in the form of financial support to third parties. The funding should foremost facilitate the adoption and widespread use of state-of-the-art cybersecurity solutions. This should equip organisations with the latest and most effective tools and strategies available for cybersecurity, fortifying their overall cybersecurity capabilities, and helping them to become more resilient and better prepared to face the evolving challenges posed by cyber threats in the digital age. Such support should be in synergy with other actions undertaken by NCCs, such as their role as contact point, promotion of participation in cross-border projects and actions, establishing synergies with other activities, and fostering links with the ECCC and other relevant national and European actions such as the Digital Innovation Hubs. This topic targets exclusively National Coordination Centres which have been recognised by the Commission as having the capacity to manage funds to achieve the mission and objectives laid down in the Regulation establishing the European Cybersecurity Industrial, Technology and Research Competence Centre and the Network of National Coordination Centres. Indicatively 50% of the grant will be distributed via financial support to third parties. These actions aim at the operation of National Coordination Centres, which occupy a central role in the cybersecurity landscape as foreseen in Regulation (EU) 2021/887. Due to the synergetic role, they play with regards activities at national, regional and local levels, such as addressing cybersecurity in national policies on research, development and innovation in the area of, and in particular in those policies stated in the national cybersecurity strategies, they must be able to handle sensitive information, and be protected against possible dependencies and vulnerabilities in cybersecurity to pre-empt foreign influence and control. As previously noted, participation of non-EU entities entails the risk of highly sensitive information about security infrastructure, risks and incidents being subject to legislation or pressure that obliges those non-EU entities to disclose this information to non-EU governments, with an unpredictable security risk. Therefore, based on the outlined security reasons, the actions relating to SOCs are subject to Article 12(5) of Regulation (EU) 2021/694, in consistency with WP 2021/2022.",
-    "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
-    "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2024-02-29T00:00:00.000+0000",
-    "programme": "Deploying the Network of National coordination centers",
-    "source": "sedia",
-    "status": "Closed",
-    "title": "Deploying The Network of National Coordination Centres with Member States",
-    "topics": [
-      "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION.json"
+    "official_source": "metadatos originales de la convocatoria"
   },
   "fingerprint": "e4e79ada44ab75e135347024c24774d69b0aac8a249b8fb0c07d715e8ba09495",
   "references": []

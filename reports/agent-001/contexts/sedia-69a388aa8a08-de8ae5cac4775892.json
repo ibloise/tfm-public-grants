@@ -1,87 +1,87 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "HORIZON-BRIDGING-2027-04-03",
+    "title": "Bringing innovative climate preparedness and resilience solutions closer to the market",
+    "description": "Expected Outcome: In direct support of the upcoming European Integrated Framework for Climate Resilience, the successful project is expected to address all of the following outcomes: Climate preparedness and resilience innovative solutions, including Nature-Based solutions, advance in their investment journey and get closer to the market, strengthening the competitiveness of the companies and organisations developing them. Public authorities are mobilised to stimulate demand for climate adaptation solutions, thereby contributing to the development and maturity of the European resilience market. Structural and operational bottlenecks to the deployment of climate resilience solutions are identified, along with good practices, and policy-relevant insights are derived from lessons learned. Scope: Rationale Preparedness to current and future climate change is increasingly recognised as a driver of innovation and an emerging economic opportunity. The growing impacts of climate change are accelerating demand for technologies, services, practices and solutions that enable societies and economies to anticipate and manage climate risks. Already in 2021, the EU Adaptation Strategy highlighted the importance of scaling such solutions in order to strengthen resilience across economic sectors and regions. Moreover, the 2025 Preparedness Union Strategy outlines the link between climate security and the need for stronger public-private cooperation as a critical pillar of the EU’s preparedness. As climate change and its cascading impacts intensify - through heatwaves, floods, droughts, ecosystem and supply-chain disruptions - the ability of industries, societies and economies to anticipate, adapt, and respond is becoming a decisive factor in security, strategic autonomy, productivity, investment attractiveness, and long-term growth. Climate resilience technologies are key to strengthen Europe’s strategic autonomy. By anticipating climate impacts and embedding resilience into for example industrial, agricultural, maritime and forest-based, civil security, health, mobility and urban systems, Europe has the unique opportunity to reduce exposure to external shocks and reinforce the reliability of its internal market, in increasingly uncertain geopolitical times. Nature-based solutions have notably been identified as promising but there is a need to support their scaling up. While EU research and innovation programmes have generated a substantial portfolio of climate adaptation solutions, a persistent gap remains between successful research outcomes and their wider deployment in economic sectors. Many promising solutions remain at demonstration stage and struggle to reach broader adoption due to fragmented demand, limited opportunities for real-world testing and insufficient connections between innovators and potential public and private buyers and users. The project will address the lack of a coherent, EU-level pathway for scaling climate resilience solutions across all relevant economic sectors, which currently leads to underexploited innovation potential. By taking a business-focused approach, it aims to strengthen competitiveness, enable cross-sector replication, and help embed climate resilience by design across the European economy, acting as a bridge between Horizon Europe, the future FP10 and the European Competitiveness Fund. Activities of the project The proposals should address all the following aspects: Services provided by the central consortium Proposals should develop a common framework of intervention, setting-up the blueprint for the financial support to businesses and projects provided in form of financial support to third parties. Recognising that many climate preparedness and resilience solutions address public needs, the project is expected to engage with and leverage privileged access to public authorities, including those directly involved in various EU initiatives (such as the EU Mission on Adaptation to Climate Change and other EU Missions, the Covenant of Mayors, the New European Bauhaus as well as the Union Civil Protection Knowledge Network). Such activities of buyer mapping and demand aggregation2 will be organised centrally by the consortium as coordination activities. They should also engage with operators of critical infrastructures, utilities, insurers and large industrial users exposed to systemic climate risks, where relevant. The objective is to pool demand , facilitating matchmaking activities between beneficiaries and interested buyers. Finally, leveraging the experience gained from the support provided, the project consortium is expected to identify structural and operational bottlenecks to the deployment of climate preparedness and resilience solutions, along with good practices, and produce policy-relevant insights derived from lessons learned. Direct support to businesses in the form of financial support to third parties Through the launch of competitive calls, the project should provide financial support to allow at least 25 third parties to bring their solutions closer to the market. The financial support is aimed at solutions that are already relatively close to market at TRL 7. The financial support is expected to be used for: Advisory services and direct support to businesses, with particular attention to SMEs, to help bring innovative climate adaptation solutions [1] (TRL 7) closer to the market. Particular attention should be given to solutions that have previously received funding from Horizon Europe or previous framework programmes, in order to support their investment journey progression closer to market readiness, while avoiding funding twice the same activities by the EU budget. The financial support should cover: Business development (strategic and financial planning, regulatory guidance) Innovation acceleration (support to final product development, capacity building) Market deployment preparation (market knowledge, support to commercialisation, regulatory compliance support) Market-ready pilots (pilot implementation, performance testing) While recognising that all economic sectors are exposed to climate impacts, the project should give priority to at least one solution for each of the following areas [2] : 1) water, 2) food & agriculture, 3) transport, 4) energy, 5) health, 6) civil security and 7) critical infrastructure, including buildings. Solutions can also address multiple sectors at the same time. The overall portfolio of solutions brou",
+    "programme": "Bridging actions 2027",
+    "status": "Open",
+    "opening_date": "2026-10-06T00:00:00.000+0000",
+    "closing_date": "2027-02-16T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2026"
+      ],
       "budgetTopicActionMap": {
         "115921": [
           {
             "action": "HORIZON-BRIDGING-2027-04-03 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 20000000,
+            "maxContribution": 20000000,
             "budgetYearMap": {
               "2026": "20000000"
             },
+            "plannedOpeningDate": "2026-10-06",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-02-16"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 20000000,
-            "minContribution": 20000000,
-            "plannedOpeningDate": "2026-10-06"
-          }
-        ],
-        "115922": [
-          {
-            "action": "HORIZON-BRIDGING-2027-04-11 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2026": "10000000"
-            },
-            "deadlineDates": [
-              "2027-02-16"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 10000000,
-            "minContribution": 10000000,
-            "plannedOpeningDate": "2026-10-06"
+            ]
           }
         ],
         "115923": [
           {
             "action": "HORIZON-BRIDGING-2027-04-08 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
               "2026": "5000000"
             },
+            "plannedOpeningDate": "2026-10-06",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-02-16"
-            ],
-            "deadlineModel": "single-stage",
+            ]
+          }
+        ],
+        "115922": [
+          {
+            "action": "HORIZON-BRIDGING-2027-04-11 - HORIZON-RIA HORIZON  Research and Innovation Actions",
             "expectedGrants": 1,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2026-10-06"
+            "minContribution": 10000000,
+            "maxContribution": 10000000,
+            "budgetYearMap": {
+              "2026": "10000000"
+            },
+            "plannedOpeningDate": "2026-10-06",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-02-16"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2026"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-04-03",
+    "topics": [
+      "HORIZON-BRIDGING-2027-04-03"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "HORIZON-BRIDGING-2027-04-03",
+      "topic_id": "HORIZON-BRIDGING-2027-04-03",
+      "parent_call_id": "HORIZON-BRIDGING-2027-04",
+      "title": "Bringing innovative climate preparedness and resilience solutions closer to the market",
+      "programme": null,
       "alternate_ids": [
         "52664946",
         "52665004"
       ],
-      "identifier": "HORIZON-BRIDGING-2027-04-03",
-      "parent_call_id": "HORIZON-BRIDGING-2027-04",
-      "programme": null,
-      "source": "sedia",
-      "title": "Bringing innovative climate preparedness and resilience solutions closer to the market",
-      "topic_id": "HORIZON-BRIDGING-2027-04-03",
       "version": "call-context-v1"
     },
-    "closing_date": "2027-02-16T00:00:00.000+0000",
-    "description": "Expected Outcome: In direct support of the upcoming European Integrated Framework for Climate Resilience, the successful project is expected to address all of the following outcomes: Climate preparedness and resilience innovative solutions, including Nature-Based solutions, advance in their investment journey and get closer to the market, strengthening the competitiveness of the companies and organisations developing them. Public authorities are mobilised to stimulate demand for climate adaptation solutions, thereby contributing to the development and maturity of the European resilience market. Structural and operational bottlenecks to the deployment of climate resilience solutions are identified, along with good practices, and policy-relevant insights are derived from lessons learned. Scope: Rationale Preparedness to current and future climate change is increasingly recognised as a driver of innovation and an emerging economic opportunity. The growing impacts of climate change are accelerating demand for technologies, services, practices and solutions that enable societies and economies to anticipate and manage climate risks. Already in 2021, the EU Adaptation Strategy highlighted the importance of scaling such solutions in order to strengthen resilience across economic sectors and regions. Moreover, the 2025 Preparedness Union Strategy outlines the link between climate security and the need for stronger public-private cooperation as a critical pillar of the EU’s preparedness. As climate change and its cascading impacts intensify - through heatwaves, floods, droughts, ecosystem and supply-chain disruptions - the ability of industries, societies and economies to anticipate, adapt, and respond is becoming a decisive factor in security, strategic autonomy, productivity, investment attractiveness, and long-term growth. Climate resilience technologies are key to strengthen Europe’s strategic autonomy. By anticipating climate impacts and embedding resilience into for example industrial, agricultural, maritime and forest-based, civil security, health, mobility and urban systems, Europe has the unique opportunity to reduce exposure to external shocks and reinforce the reliability of its internal market, in increasingly uncertain geopolitical times. Nature-based solutions have notably been identified as promising but there is a need to support their scaling up. While EU research and innovation programmes have generated a substantial portfolio of climate adaptation solutions, a persistent gap remains between successful research outcomes and their wider deployment in economic sectors. Many promising solutions remain at demonstration stage and struggle to reach broader adoption due to fragmented demand, limited opportunities for real-world testing and insufficient connections between innovators and potential public and private buyers and users. The project will address the lack of a coherent, EU-level pathway for scaling climate resilience solutions across all relevant economic sectors, which currently leads to underexploited innovation potential. By taking a business-focused approach, it aims to strengthen competitiveness, enable cross-sector replication, and help embed climate resilience by design across the European economy, acting as a bridge between Horizon Europe, the future FP10 and the European Competitiveness Fund. Activities of the project The proposals should address all the following aspects: Services provided by the central consortium Proposals should develop a common framework of intervention, setting-up the blueprint for the financial support to businesses and projects provided in form of financial support to third parties. Recognising that many climate preparedness and resilience solutions address public needs, the project is expected to engage with and leverage privileged access to public authorities, including those directly involved in various EU initiatives (such as the EU Mission on Adaptation to Climate Change and other EU Missions, the Covenant of Mayors, the New European Bauhaus as well as the Union Civil Protection Knowledge Network). Such activities of buyer mapping and demand aggregation2 will be organised centrally by the consortium as coordination activities. They should also engage with operators of critical infrastructures, utilities, insurers and large industrial users exposed to systemic climate risks, where relevant. The objective is to pool demand , facilitating matchmaking activities between beneficiaries and interested buyers. Finally, leveraging the experience gained from the support provided, the project consortium is expected to identify structural and operational bottlenecks to the deployment of climate preparedness and resilience solutions, along with good practices, and produce policy-relevant insights derived from lessons learned. Direct support to businesses in the form of financial support to third parties Through the launch of competitive calls, the project should provide financial support to allow at least 25 third parties to bring their solutions closer to the market. The financial support is aimed at solutions that are already relatively close to market at TRL 7. The financial support is expected to be used for: Advisory services and direct support to businesses, with particular attention to SMEs, to help bring innovative climate adaptation solutions [1] (TRL 7) closer to the market. Particular attention should be given to solutions that have previously received funding from Horizon Europe or previous framework programmes, in order to support their investment journey progression closer to market readiness, while avoiding funding twice the same activities by the EU budget. The financial support should cover: Business development (strategic and financial planning, regulatory guidance) Innovation acceleration (support to final product development, capacity building) Market deployment preparation (market knowledge, support to commercialisation, regulatory compliance support) Market-ready pilots (pilot implementation, performance testing) While recognising that all economic sectors are exposed to climate impacts, the project should give priority to at least one solution for each of the following areas [2] : 1) water, 2) food & agriculture, 3) transport, 4) energy, 5) health, 6) civil security and 7) critical infrastructure, including buildings. Solutions can also address multiple sectors at the same time. The overall portfolio of solutions brou",
-    "identifier": "HORIZON-BRIDGING-2027-04-03",
     "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2026-10-06T00:00:00.000+0000",
-    "programme": "Bridging actions 2027",
-    "source": "sedia",
-    "status": "Open",
-    "supplementary_fragments": [],
-    "title": "Bringing innovative climate preparedness and resilience solutions closer to the market",
-    "topics": [
-      "HORIZON-BRIDGING-2027-04-03"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-04-03"
+    "supplementary_fragments": []
   },
   "fingerprint": "de8ae5cac4775892a02d427ec1ef32bcce1e3740b9b6fc652b0db592c1bb91d2",
   "references": []

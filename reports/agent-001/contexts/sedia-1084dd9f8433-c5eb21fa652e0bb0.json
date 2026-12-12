@@ -1,278 +1,278 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-09",
+    "title": "African Union – European Union Partnership on Food and Nutrition Security and Sustainable Agriculture (FNSSA)",
+    "description": "Expected Outcome: Project results are expected to contribute to the following expected outcomes: the coordination of Research and Innovation Policies of AU and EU Members in the Working Group on FNSSA is improved; improved coordination of the portfolio of projects funded under the first priority on FNSSA of the African Union – European Union High-level Policy Dialogue across all funding instruments of the EU and the AU and its members, in particular the EU Research Framework Programme, Co-funding instruments, the DeSIRA programme and others. Scope: Proposals should: implement the AU-EU roadmap by strengthening the strategic functioning and capacities of the FNSSA Working Group. Develop a toolkit of measures and provide robust scientific support, as well as practical administrative help, to enable a better-structured organisation; operationalise the International Research Consortium (IRC) as a platform to implement the roadmap on food and nutrition security and sustainable agriculture (FNSSA) by improving the learning environment, including communication channels, to support multi stakeholder networks and to strengthen R&I coordination and funding also by the use of Financial Support to Third Parties as well as by the use of cascading funding; provide a platform for funders and seed funding to further develop and/or scale-up technical and social innovations created by a previous HLPD-FNSSA [1] projects. These projects must have been funded in support of the EU-AU FNSSA roadmap 2016-2026 and funded by one of the instruments of EU-AU R&I collaboration, they include African Union Research Grants, ERA-Nets (Leap-Agri, FOSC), Horizon 2020, Horizon Europe and DeSira; complement other potential scale-up instruments of the EU Global Gateway Strategy such as the AU-EU Innovation Agenda and the EU International Partnerships such as DeSIRA+; promote start-ups and other innovative SMEs by providing a space for mentoring and accelerating innovative business concepts, including social innovation and upscaling in view of African or European food business entrepreneurs with special consideration of women, young entrepreneurs and the diaspora using cascading funding opportunities. Proposals may involve financial support to third parties e.g. to academic researchers, start-ups, SMEs and other multidisciplinary actors, to, for instance, develop, test or validate approaches. Proposals are encouraged to work together with the Joint Research Centre via the European Commission’s Knowledge Centre on Global Food and Nutrition Security to leverage its knowledge base on relevant topics and to expand the reach and dissemination of FNSSA activities. [1] HLPD-FNSSA: EU-African Union High Level Policy Dialogue on Research and Innovation and its first priority on Food and Nutrition Security and Sustainable Agriculture.",
+    "programme": "Call 02 - single stage (2027)",
+    "status": "Forthcoming",
+    "opening_date": "2027-04-20T00:00:00.000+0000",
+    "closing_date": "2027-09-23T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2027"
+      ],
       "budgetTopicActionMap": {
-        "113181": [
+        "113185": [
           {
-            "action": "HORIZON-CL6-2027-02-FARM2FORK-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "12000000"
-            },
-            "deadlineDates": [
-              "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113182": [
-          {
-            "action": "HORIZON-CL6-2027-02-COMMUNITIES-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "15000000"
-            },
-            "deadlineDates": [
-              "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 3,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113183": [
-          {
-            "action": "HORIZON-CL6-2027-02-FARM2FORK-08 - HORIZON-IA HORIZON Innovation Actions",
-            "budgetYearMap": {
-              "2027": "7800000"
-            },
-            "deadlineDates": [
-              "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
+            "action": "HORIZON-CL6-2027-02-FARM2FORK-09 - HORIZON-CSA HORIZON Coordination and Support Actions",
             "expectedGrants": 1,
-            "maxContribution": 7800000,
-            "minContribution": 7800000,
-            "plannedOpeningDate": "2027-04-20"
+            "minContribution": 6750000,
+            "maxContribution": 6750000,
+            "budgetYearMap": {
+              "2027": "6750000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-23"
+            ]
           }
         ],
         "113184": [
           {
             "action": "HORIZON-CL6-2027-02-FARM2FORK-05 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113185": [
-          {
-            "action": "HORIZON-CL6-2027-02-FARM2FORK-09 - HORIZON-CSA HORIZON Coordination and Support Actions",
-            "budgetYearMap": {
-              "2027": "6750000"
-            },
-            "deadlineDates": [
-              "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 6750000,
-            "minContribution": 6750000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113186": [
-          {
-            "action": "HORIZON-CL6-2027-02-CLIMATE-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "12000000"
-            },
-            "deadlineDates": [
-              "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113187": [
           {
             "action": "HORIZON-CL6-2027-02-FARM2FORK-07 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 7000000,
+            "maxContribution": 8000000,
             "budgetYearMap": {
               "2027": "15500000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 8000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113188": [
+        "113186": [
           {
-            "action": "HORIZON-CL6-2027-02-CLIMATE-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2027-02-CLIMATE-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
-              "2027": "16000000"
+              "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 8000000,
-            "minContribution": 8000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113189": [
           {
             "action": "HORIZON-CL6-2027-02-FARM2FORK-02 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113190": [
+        "113188": [
           {
-            "action": "HORIZON-CL6-2027-02-CLIMATE-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2027-02-CLIMATE-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 8000000,
+            "maxContribution": 8000000,
             "budgetYearMap": {
-              "2027": "12000000"
+              "2027": "16000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113191": [
           {
             "action": "HORIZON-CL6-2027-02-CLIMATE-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 11000000,
+            "maxContribution": 11000000,
             "budgetYearMap": {
               "2027": "22000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 11000000,
-            "minContribution": 11000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113192": [
+        "113190": [
           {
-            "action": "HORIZON-CL6-2027-02-FARM2FORK-06 - HORIZON-IA HORIZON Innovation Actions",
+            "action": "HORIZON-CL6-2027-02-CLIMATE-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
-              "2027": "10000000"
+              "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113193": [
           {
             "action": "HORIZON-CL6-2027-02-FARM2FORK-04 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "6000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113194": [
+        "113192": [
           {
-            "action": "HORIZON-CL6-2027-02-COMMUNITIES-02 - HORIZON-IA HORIZON Innovation Actions",
+            "action": "HORIZON-CL6-2027-02-FARM2FORK-06 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2027": "12000000"
+              "2027": "10000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113195": [
           {
             "action": "HORIZON-CL6-2027-02-FARM2FORK-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "11800000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-23"
-            ],
-            "deadlineModel": "single-stage",
+            ]
+          }
+        ],
+        "113194": [
+          {
+            "action": "HORIZON-CL6-2027-02-COMMUNITIES-02 - HORIZON-IA HORIZON Innovation Actions",
             "expectedGrants": 2,
+            "minContribution": 6000000,
             "maxContribution": 6000000,
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-23"
+            ]
+          }
+        ],
+        "113181": [
+          {
+            "action": "HORIZON-CL6-2027-02-FARM2FORK-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-23"
+            ]
+          }
+        ],
+        "113183": [
+          {
+            "action": "HORIZON-CL6-2027-02-FARM2FORK-08 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 7800000,
+            "maxContribution": 7800000,
+            "budgetYearMap": {
+              "2027": "7800000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-23"
+            ]
+          }
+        ],
+        "113182": [
+          {
+            "action": "HORIZON-CL6-2027-02-COMMUNITIES-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 3,
             "minContribution": 5000000,
-            "plannedOpeningDate": "2027-04-20"
+            "maxContribution": 5000000,
+            "budgetYearMap": {
+              "2027": "15000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-23"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2027"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-09",
+    "topics": [
+      "HORIZON-CL6-2027-02-FARM2FORK-09"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-09",
+      "topic_id": "HORIZON-CL6-2027-02-FARM2FORK-09",
+      "parent_call_id": "HORIZON-CL6-2027-02",
+      "title": "African Union – European Union Partnership on Food and Nutrition Security and Sustainable Agriculture (FNSSA)",
+      "programme": null,
       "alternate_ids": [
         "50145692",
         "50147400"
       ],
-      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-09",
-      "parent_call_id": "HORIZON-CL6-2027-02",
-      "programme": null,
-      "source": "sedia",
-      "title": "African Union – European Union Partnership on Food and Nutrition Security and Sustainable Agriculture (FNSSA)",
-      "topic_id": "HORIZON-CL6-2027-02-FARM2FORK-09",
       "version": "call-context-v1"
     },
-    "closing_date": "2027-09-23T00:00:00.000+0000",
-    "description": "Expected Outcome: Project results are expected to contribute to the following expected outcomes: the coordination of Research and Innovation Policies of AU and EU Members in the Working Group on FNSSA is improved; improved coordination of the portfolio of projects funded under the first priority on FNSSA of the African Union – European Union High-level Policy Dialogue across all funding instruments of the EU and the AU and its members, in particular the EU Research Framework Programme, Co-funding instruments, the DeSIRA programme and others. Scope: Proposals should: implement the AU-EU roadmap by strengthening the strategic functioning and capacities of the FNSSA Working Group. Develop a toolkit of measures and provide robust scientific support, as well as practical administrative help, to enable a better-structured organisation; operationalise the International Research Consortium (IRC) as a platform to implement the roadmap on food and nutrition security and sustainable agriculture (FNSSA) by improving the learning environment, including communication channels, to support multi stakeholder networks and to strengthen R&I coordination and funding also by the use of Financial Support to Third Parties as well as by the use of cascading funding; provide a platform for funders and seed funding to further develop and/or scale-up technical and social innovations created by a previous HLPD-FNSSA [1] projects. These projects must have been funded in support of the EU-AU FNSSA roadmap 2016-2026 and funded by one of the instruments of EU-AU R&I collaboration, they include African Union Research Grants, ERA-Nets (Leap-Agri, FOSC), Horizon 2020, Horizon Europe and DeSira; complement other potential scale-up instruments of the EU Global Gateway Strategy such as the AU-EU Innovation Agenda and the EU International Partnerships such as DeSIRA+; promote start-ups and other innovative SMEs by providing a space for mentoring and accelerating innovative business concepts, including social innovation and upscaling in view of African or European food business entrepreneurs with special consideration of women, young entrepreneurs and the diaspora using cascading funding opportunities. Proposals may involve financial support to third parties e.g. to academic researchers, start-ups, SMEs and other multidisciplinary actors, to, for instance, develop, test or validate approaches. Proposals are encouraged to work together with the Joint Research Centre via the European Commission’s Knowledge Centre on Global Food and Nutrition Security to leverage its knowledge base on relevant topics and to expand the reach and dissemination of FNSSA activities. [1] HLPD-FNSSA: EU-African Union High Level Policy Dialogue on Research and Innovation and its first priority on Food and Nutrition Security and Sustainable Agriculture.",
-    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-09",
-    "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2027-04-20T00:00:00.000+0000",
-    "programme": "Call 02 - single stage (2027)",
-    "source": "sedia",
-    "status": "Forthcoming",
-    "title": "African Union – European Union Partnership on Food and Nutrition Security and Sustainable Agriculture (FNSSA)",
-    "topics": [
-      "HORIZON-CL6-2027-02-FARM2FORK-09"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-09"
+    "official_source": "metadatos originales de la convocatoria"
   },
   "fingerprint": "c5eb21fa652e0bb0eef33a3b87a2499164ca171cc7cd30156e5e8ee94309ba5f",
   "references": []

@@ -1,215 +1,215 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
+    "title": "Apply AI: AI-Driven Robotics for Industry: Enabling System Integration and Adoption (IA) (Partnership in AI, Data and Robotics)",
+    "description": "Expected Outcome: The Apply AI Strategy emphasises acceleration pipelines to ensure a smooth transition from research to deployment of AI-powered robotics. Projects under this topic will deliver common frameworks and reusable building blocks that can serve multiple sectors and use cases, reinforcing Europe’s ability to bring AI-driven robotics to scale. Project results are expected to contribute to all of the following expected outcomes: Wider and faster deployment of robotics, bridging the gap between technology providers and end-users. Development and implementation of modular and interoperable integration frameworks and solutions, including standardized protocols for data, training and safety testing, evaluation and validation of robotic solutions in key use cases Improved competitiveness of European industries, notably SMEs via the development of advanced robotics systems, intelligent planning and control systems, user feedback rendering techniques and cutting-edge AI innovations Scope: The project will address the current European gap in system integration capabilities for robotics solutions addressing the various needs of industries. The project will aim at disseminating a deep understanding of state-of-the-art robotics components, including both hardware and software, and expertise in addressing interoperability issues for the upskilling of system integrators. To maximise the impact and adaptability of deployed systems, the approach should consider the most appropriate tools to speed up integration processes and suitable AI design, training and inference methodologies, ensuring scalability, transferability, transparency, robustness, flexibility, and real-world applicability in diverse industrial environments, and should remain adaptable to the latest technological developments. Integration frameworks will promote the use of energy-efficient AI models and hardware ('Green AI'), alongside carbon-aware deployment and operational strategies for robotic system. Where relevant, projects should contribute to open and widely recognised standards to foster interoperability and uptake across the robotics ecosystem. To enhance safety and performance, projects may include high-fidelity simulation environments or digital twins as testbeds for training, validation and verification, with measures to ensure smooth transfer from simulation to real-world deployment. By bridging the gap between technology providers and end-users, these integrators will enable the creation of seamless, reliable and scalable robotics systems that can be easily adopted by industries, especially SMEs, thereby supporting more flexible and efficient production processes. The project is expected to deliver: A deployable, modular integration framework, validated through at least three real-world industrial pilots covering different reference scenarios to demonstrate that the approach can be adapted to varied industrial needs and company sizes, including both SMEs and larger manufacturers. This framework should provide, for example, a common software layer, standard interfaces to connect to existing workflow and legacy system, possibly also to connect various robot components, coordinate multiple robots and link them with additional AI tools and IoT environments, as well as tested configuration templates and clear guidelines to ensure safe and efficient use. An Integration Kit, building on this framework, which offers ready-to-use modules, example configurations and practical tools that help system integrators and companies to set up, test and run AI-enabled robotics solutions more quickly and with reduced technical effort. Where relevant, high-fidelity digital twin testbeds should be linked to each pilot, allowing safe and realistic testing and training before deployment, and supporting a smooth transition from virtual models to actual production lines. Reusable, datasets (compliant with relevant regulation and IP protection) and practical benchmark tasks, made available to the wider robotics and AI community, to support further development and comparison of new solutions while respecting European data protection rules. A clear Step-by-Step Adoption Guide aimed at SMEs and other end-users, providing easy-to-follow instructions, practical checklists and examples to help companies plan, budget and implement AI-driven robotics in a safe and cost-effective way, even if they have limited in-house expertise, and inc",
+    "programme": "DIGITAL",
+    "status": "Open",
+    "opening_date": "2026-11-17T00:00:00.000+0000",
+    "closing_date": "2027-03-18T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2027"
+      ],
       "budgetTopicActionMap": {
-        "112908": [
+        "112913": [
           {
-            "action": "HORIZON-CL4-2027-04-DATA-09 - HORIZON-IA HORIZON Innovation Actions",
+            "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 3,
+            "minContribution": 14000000,
+            "maxContribution": 14000000,
             "budgetYearMap": {
-              "2027": "39000000"
+              "2027": "42000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 4,
-            "maxContribution": 10000000,
-            "minContribution": 9000000,
-            "plannedOpeningDate": "2026-11-17"
-          }
-        ],
-        "112909": [
-          {
-            "action": "HORIZON-CL4-2027-04-HUMAN-02 - HORIZON-CSA HORIZON Coordination and Support Actions",
-            "budgetYearMap": {
-              "2027": "3000000"
-            },
-            "deadlineDates": [
-              "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 3000000,
-            "minContribution": 3000000,
-            "plannedOpeningDate": "2026-11-17"
-          }
-        ],
-        "112910": [
-          {
-            "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-06 - HORIZON-IA HORIZON Innovation Actions",
-            "budgetYearMap": {
-              "2027": "3000000"
-            },
-            "deadlineDates": [
-              "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 1500000,
-            "minContribution": 1500000,
-            "plannedOpeningDate": "2026-11-17"
-          }
-        ],
-        "112911": [
-          {
-            "action": "HORIZON-CL4-2027-04-HUMAN-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "39000000"
-            },
-            "deadlineDates": [
-              "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 8,
-            "maxContribution": 5600000,
-            "minContribution": 4800000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
         "112912": [
           {
             "action": "HORIZON-CL4-2027-04-HUMAN-07 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
             "budgetYearMap": {
               "2027": "7000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2026-11-17"
-          }
-        ],
-        "112913": [
-          {
-            "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "42000000"
-            },
-            "deadlineDates": [
-              "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 3,
-            "maxContribution": 14000000,
-            "minContribution": 14000000,
-            "plannedOpeningDate": "2026-11-17"
-          }
-        ],
-        "112914": [
-          {
-            "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05 - HORIZON-IA HORIZON Innovation Actions",
-            "budgetYearMap": {
-              "2027": "18000000"
-            },
-            "deadlineDates": [
-              "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 18000000,
-            "minContribution": 18000000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
         "112915": [
           {
             "action": "HORIZON-CL4-2027-04-DATA-08 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 19000000,
+            "maxContribution": 19000000,
             "budgetYearMap": {
               "2027": "38000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 19000000,
-            "minContribution": 19000000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
-        "112916": [
+        "112914": [
           {
-            "action": "HORIZON-CL4-2027-04-DATA-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 18000000,
+            "maxContribution": 18000000,
             "budgetYearMap": {
-              "2027": "35000000"
+              "2027": "18000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 17500000,
-            "minContribution": 17500000,
-            "plannedOpeningDate": "2026-11-17"
+            ]
           }
         ],
         "112917": [
           {
             "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-10 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 4000000,
+            "maxContribution": 4000000,
             "budgetYearMap": {
               "2027": "4000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-18"
-            ],
+            ]
+          }
+        ],
+        "112916": [
+          {
+            "action": "HORIZON-CL4-2027-04-DATA-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 17500000,
+            "maxContribution": 17500000,
+            "budgetYearMap": {
+              "2027": "35000000"
+            },
+            "plannedOpeningDate": "2026-11-17",
             "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 4000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2026-11-17"
+            "deadlineDates": [
+              "2027-03-18"
+            ]
           }
         ],
         "112918": [
           {
             "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-11 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 44000000,
+            "maxContribution": 44000000,
             "budgetYearMap": {
               "2027": "44000000"
             },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-03-18"
-            ],
-            "deadlineModel": "single-stage",
+            ]
+          }
+        ],
+        "112909": [
+          {
+            "action": "HORIZON-CL4-2027-04-HUMAN-02 - HORIZON-CSA HORIZON Coordination and Support Actions",
             "expectedGrants": 1,
-            "maxContribution": 44000000,
-            "minContribution": 44000000,
-            "plannedOpeningDate": "2026-11-17"
+            "minContribution": 3000000,
+            "maxContribution": 3000000,
+            "budgetYearMap": {
+              "2027": "3000000"
+            },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-03-18"
+            ]
+          }
+        ],
+        "112908": [
+          {
+            "action": "HORIZON-CL4-2027-04-DATA-09 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 4,
+            "minContribution": 9000000,
+            "maxContribution": 10000000,
+            "budgetYearMap": {
+              "2027": "39000000"
+            },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-03-18"
+            ]
+          }
+        ],
+        "112911": [
+          {
+            "action": "HORIZON-CL4-2027-04-HUMAN-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 8,
+            "minContribution": 4800000,
+            "maxContribution": 5600000,
+            "budgetYearMap": {
+              "2027": "39000000"
+            },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-03-18"
+            ]
+          }
+        ],
+        "112910": [
+          {
+            "action": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-06 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 1500000,
+            "maxContribution": 1500000,
+            "budgetYearMap": {
+              "2027": "3000000"
+            },
+            "plannedOpeningDate": "2026-11-17",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-03-18"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2027"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
+    "topics": [
+      "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
+      "topic_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
+      "parent_call_id": "HORIZON-CL4-2027-04",
+      "title": "Apply AI: AI-Driven Robotics for Industry: Enabling System Integration and Adoption (IA) (Partnership in AI, Data and Robotics)",
+      "programme": null,
       "alternate_ids": [
         "50132021",
         "50132073"
       ],
-      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
-      "parent_call_id": "HORIZON-CL4-2027-04",
-      "programme": null,
-      "source": "sedia",
-      "title": "Apply AI: AI-Driven Robotics for Industry: Enabling System Integration and Adoption (IA) (Partnership in AI, Data and Robotics)",
-      "topic_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
       "version": "call-context-v1"
     },
-    "closing_date": "2027-03-18T00:00:00.000+0000",
-    "description": "Expected Outcome: The Apply AI Strategy emphasises acceleration pipelines to ensure a smooth transition from research to deployment of AI-powered robotics. Projects under this topic will deliver common frameworks and reusable building blocks that can serve multiple sectors and use cases, reinforcing Europe’s ability to bring AI-driven robotics to scale. Project results are expected to contribute to all of the following expected outcomes: Wider and faster deployment of robotics, bridging the gap between technology providers and end-users. Development and implementation of modular and interoperable integration frameworks and solutions, including standardized protocols for data, training and safety testing, evaluation and validation of robotic solutions in key use cases Improved competitiveness of European industries, notably SMEs via the development of advanced robotics systems, intelligent planning and control systems, user feedback rendering techniques and cutting-edge AI innovations Scope: The project will address the current European gap in system integration capabilities for robotics solutions addressing the various needs of industries. The project will aim at disseminating a deep understanding of state-of-the-art robotics components, including both hardware and software, and expertise in addressing interoperability issues for the upskilling of system integrators. To maximise the impact and adaptability of deployed systems, the approach should consider the most appropriate tools to speed up integration processes and suitable AI design, training and inference methodologies, ensuring scalability, transferability, transparency, robustness, flexibility, and real-world applicability in diverse industrial environments, and should remain adaptable to the latest technological developments. Integration frameworks will promote the use of energy-efficient AI models and hardware ('Green AI'), alongside carbon-aware deployment and operational strategies for robotic system. Where relevant, projects should contribute to open and widely recognised standards to foster interoperability and uptake across the robotics ecosystem. To enhance safety and performance, projects may include high-fidelity simulation environments or digital twins as testbeds for training, validation and verification, with measures to ensure smooth transfer from simulation to real-world deployment. By bridging the gap between technology providers and end-users, these integrators will enable the creation of seamless, reliable and scalable robotics systems that can be easily adopted by industries, especially SMEs, thereby supporting more flexible and efficient production processes. The project is expected to deliver: A deployable, modular integration framework, validated through at least three real-world industrial pilots covering different reference scenarios to demonstrate that the approach can be adapted to varied industrial needs and company sizes, including both SMEs and larger manufacturers. This framework should provide, for example, a common software layer, standard interfaces to connect to existing workflow and legacy system, possibly also to connect various robot components, coordinate multiple robots and link them with additional AI tools and IoT environments, as well as tested configuration templates and clear guidelines to ensure safe and efficient use. An Integration Kit, building on this framework, which offers ready-to-use modules, example configurations and practical tools that help system integrators and companies to set up, test and run AI-enabled robotics solutions more quickly and with reduced technical effort. Where relevant, high-fidelity digital twin testbeds should be linked to each pilot, allowing safe and realistic testing and training before deployment, and supporting a smooth transition from virtual models to actual production lines. Reusable, datasets (compliant with relevant regulation and IP protection) and practical benchmark tasks, made available to the wider robotics and AI community, to support further development and comparison of new solutions while respecting European data protection rules. A clear Step-by-Step Adoption Guide aimed at SMEs and other end-users, providing easy-to-follow instructions, practical checklists and examples to help companies plan, budget and implement AI-driven robotics in a safe and cost-effective way, even if they have limited in-house expertise, and inc",
-    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05",
     "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2026-11-17T00:00:00.000+0000",
-    "programme": "DIGITAL",
-    "source": "sedia",
-    "status": "Open",
-    "supplementary_fragments": [],
-    "title": "Apply AI: AI-Driven Robotics for Industry: Enabling System Integration and Adoption (IA) (Partnership in AI, Data and Robotics)",
-    "topics": [
-      "HORIZON-CL4-2027-04-DIGITAL-EMERGING-05"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DIGITAL-EMERGING-05"
+    "supplementary_fragments": []
   },
   "fingerprint": "ce19ee2e4e2c4f5b6405bad99db19043892aa284c6bcabd1c816296067d536b4",
   "references": []

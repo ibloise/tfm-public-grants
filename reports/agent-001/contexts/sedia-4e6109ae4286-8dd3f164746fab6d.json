@@ -1,407 +1,407 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL6-2027-01-BIODIV-07",
+    "title": "Health of ecosystems and wild species, predictions and impacts on human health, in the face of existing and emerging stressors, from a One Health approach",
+    "description": "Expected Outcome: Project results are expected to contribute to all the following expected outcomes: transdisciplinary research communities work together to predict the health of ecosystems and wild species (including physiology, genetic diversity, population distribution and ecology) in the face of the existing and emerging stressors induced by the indirect and direct drivers of biodiversity loss (including but not restricted to climate change and pollution), through increased knowledge and monitoring; policymakers, public authorities, stakeholders and citizens better understand the interlinkages between wild species and ecosystems health, domestic animal and plant health and human health. The progress of public au",
+    "programme": "Call 01 - single stage (2027)",
+    "status": "Forthcoming",
+    "opening_date": "2027-04-20T00:00:00.000+0000",
+    "closing_date": "2027-09-22T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2027"
+      ],
       "budgetTopicActionMap": {
-        "113145": [
+        "113153": [
           {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-08 - HORIZON-IA HORIZON Innovation Actions",
-            "budgetYearMap": {
-              "2027": "12000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-05 - HORIZON-RIA HORIZON  Research and Innovation Actions",
             "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113146": [
-          {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-10 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "6000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113147": [
-          {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-09 - HORIZON-IA HORIZON Innovation Actions",
-            "budgetYearMap": {
-              "2027": "12000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113148": [
-          {
-            "action": "HORIZON-CL6-2027-01-BIODIV-05 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "14000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113149": [
-          {
-            "action": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "12000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113150": [
-          {
-            "action": "HORIZON-CL6-2027-01-BIODIV-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "24000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 3,
-            "maxContribution": 8000000,
-            "minContribution": 8000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113151": [
-          {
-            "action": "HORIZON-CL6-2027-01-ZEROPOLLUTION-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "12000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 3,
-            "maxContribution": 4000000,
             "minContribution": 4000000,
-            "plannedOpeningDate": "2027-04-20"
+            "maxContribution": 5000000,
+            "budgetYearMap": {
+              "2027": "9000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
           }
         ],
         "113152": [
           {
             "action": "HORIZON-CL6-2027-01-BIODIV-08 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113153": [
-          {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-05 - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "9000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2027-04-20"
-          }
-        ],
-        "113154": [
-          {
-            "action": "HORIZON-CL6-2027-01-BIODIV-02 - HORIZON-CSA HORIZON Coordination and Support Actions",
-            "budgetYearMap": {
-              "2027": "7000000"
-            },
-            "deadlineDates": [
-              "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113155": [
           {
             "action": "HORIZON-CL6-2027-01-CIRCBIO-02 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
               "2027": "10000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113156": [
+        "113154": [
           {
-            "action": "HORIZON-CL6-2027-01-BIODIV-06 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2027-01-BIODIV-02 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
             "budgetYearMap": {
-              "2027": "14000000"
+              "2027": "7000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113157": [
           {
             "action": "HORIZON-CL6-2027-01-BIODIV-09 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113158": [
+        "113156": [
           {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-01 - HORIZON-IA HORIZON Innovation Actions",
+            "action": "HORIZON-CL6-2027-01-BIODIV-06 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
             "budgetYearMap": {
-              "2027": "10000000"
+              "2027": "14000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113159": [
           {
             "action": "HORIZON-CL6-2027-01-BIODIV-07 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
             "budgetYearMap": {
               "2027": "14000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113160": [
+        "113158": [
           {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-01 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2027": "9000000"
+              "2027": "10000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113161": [
           {
             "action": "HORIZON-CL6-2027-01-ZEROPOLLUTION-02 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 4900000,
+            "maxContribution": 4900000,
             "budgetYearMap": {
               "2027": "9800000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 4900000,
-            "minContribution": 4900000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113162": [
+        "113160": [
           {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 4000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2027": "10000000"
+              "2027": "9000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113163": [
           {
             "action": "HORIZON-CL6-2027-01-ZEROPOLLUTION-04 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 3000000,
+            "maxContribution": 3000000,
             "budgetYearMap": {
               "2027": "3000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 3000000,
-            "minContribution": 3000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113164": [
+        "113162": [
           {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-06 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2027": "12000000"
+              "2027": "10000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113165": [
           {
             "action": "HORIZON-CL6-2027-01-BIODIV-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
               "2027": "10000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
-        "113166": [
+        "113164": [
           {
-            "action": "HORIZON-CL6-2027-01-CIRCBIO-07 - HORIZON-IA HORIZON Innovation Actions",
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-06 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
-              "2027": "14000000"
+              "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2027-04-20"
+            ]
           }
         ],
         "113167": [
           {
             "action": "HORIZON-CL6-2027-01-BIODIV-03 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
             "budgetYearMap": {
               "2027": "14000000"
             },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2027-09-22"
-            ],
-            "deadlineModel": "single-stage",
+            ]
+          }
+        ],
+        "113166": [
+          {
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-07 - HORIZON-IA HORIZON Innovation Actions",
             "expectedGrants": 2,
-            "maxContribution": 7000000,
             "minContribution": 7000000,
-            "plannedOpeningDate": "2027-04-20"
+            "maxContribution": 7000000,
+            "budgetYearMap": {
+              "2027": "14000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
+          }
+        ],
+        "113145": [
+          {
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-08 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
+          }
+        ],
+        "113147": [
+          {
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-09 - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
+          }
+        ],
+        "113146": [
+          {
+            "action": "HORIZON-CL6-2027-01-CIRCBIO-10 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
+            "budgetYearMap": {
+              "2027": "6000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
+          }
+        ],
+        "113149": [
+          {
+            "action": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
+          }
+        ],
+        "113148": [
+          {
+            "action": "HORIZON-CL6-2027-01-BIODIV-05 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
+            "budgetYearMap": {
+              "2027": "14000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
+          }
+        ],
+        "113151": [
+          {
+            "action": "HORIZON-CL6-2027-01-ZEROPOLLUTION-01 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 3,
+            "minContribution": 4000000,
+            "maxContribution": 4000000,
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
+          }
+        ],
+        "113150": [
+          {
+            "action": "HORIZON-CL6-2027-01-BIODIV-04 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 3,
+            "minContribution": 8000000,
+            "maxContribution": 8000000,
+            "budgetYearMap": {
+              "2027": "24000000"
+            },
+            "plannedOpeningDate": "2027-04-20",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2027-09-22"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2027"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-BIODIV-07",
+    "topics": [
+      "HORIZON-CL6-2027-01-BIODIV-07"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-BIODIV-07",
+      "topic_id": "HORIZON-CL6-2027-01-BIODIV-07",
+      "parent_call_id": "HORIZON-CL6-2027-01",
+      "title": "Health of ecosystems and wild species, predictions and impacts on human health, in the face of existing and emerging stressors, from a One Health approach",
+      "programme": null,
       "alternate_ids": [
         "50143298",
         "50144450"
       ],
-      "identifier": "HORIZON-CL6-2027-01-BIODIV-07",
-      "parent_call_id": "HORIZON-CL6-2027-01",
-      "programme": null,
-      "source": "sedia",
-      "title": "Health of ecosystems and wild species, predictions and impacts on human health, in the face of existing and emerging stressors, from a One Health approach",
-      "topic_id": "HORIZON-CL6-2027-01-BIODIV-07",
       "version": "call-context-v1"
     },
-    "closing_date": "2027-09-22T00:00:00.000+0000",
-    "description": "Expected Outcome: Project results are expected to contribute to all the following expected outcomes: transdisciplinary research communities work together to predict the health of ecosystems and wild species (including physiology, genetic diversity, population distribution and ecology) in the face of the existing and emerging stressors induced by the indirect and direct drivers of biodiversity loss (including but not restricted to climate change and pollution), through increased knowledge and monitoring; policymakers, public authorities, stakeholders and citizens better understand the interlinkages between wild species and ecosystems health, domestic animal and plant health and human health. The progress of public au",
-    "identifier": "HORIZON-CL6-2027-01-BIODIV-07",
     "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2027-04-20T00:00:00.000+0000",
-    "programme": "Call 01 - single stage (2027)",
-    "source": "sedia",
-    "status": "Forthcoming",
-    "supplementary_fragments": [],
-    "title": "Health of ecosystems and wild species, predictions and impacts on human health, in the face of existing and emerging stressors, from a One Health approach",
-    "topics": [
-      "HORIZON-CL6-2027-01-BIODIV-07"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-01-BIODIV-07"
+    "supplementary_fragments": []
   },
   "fingerprint": "8dd3f164746fab6dcf6bf2cb54f9b1c68c92efe21b4454f0106a5adfaba816bf",
   "references": []

@@ -1,393 +1,393 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL6-2023-GOVERNANCE-01-13",
+    "title": "Open source solutions for edge, cloud and mixed model applications to strengthen production and administrative capacities in agriculture",
+    "description": "Expected Outcome: In line with the farm to fork strategy, the common agricultural policy post 2022, and the headline ambition of a digital age, the European strategy for data [1] in particular, a successful proposal will contribute to transition to a fair, healthy and resilient agriculture. It will direct and/ or indirectly contribute to the enhancement of the sustainability performance of the sector and competitiveness in agriculture through supporting the further deployment of digital and data technologies as key enablers through research and innovation. Project results are expected to contribute to all of the following expected outcomes: Enhanced sustainability performance and competitiveness of the sector, and a strengthened position of producers through tailored open-source digital solutions; Increased and enhanced use of digi",
+    "programme": "Innovative governance, environmental observations and digital solutions in support of the Green Deal",
+    "status": "Closed",
+    "opening_date": "2022-12-22T00:00:00.000+0000",
+    "closing_date": "2023-03-23T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2024",
+        "2023"
+      ],
       "budgetTopicActionMap": {
+        "107488": [
+          {
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-6 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 1500000,
+            "maxContribution": 1500000,
+            "budgetYearMap": {
+              "2023": "1500000"
+            },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
+            "deadlineDates": [
+              "2023-03-23"
+            ]
+          }
+        ],
         "107467": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-1 - HORIZON-COFUND HORIZON Programme Cofund Actions",
+            "expectedGrants": 1,
+            "minContribution": 40000000,
+            "maxContribution": 40000000,
             "budgetYearMap": {
               "2023": "20000000",
               "2024": "0"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 40000000,
-            "minContribution": 40000000,
-            "plannedOpeningDate": "2022-12-22"
-          }
-        ],
-        "107468": [
-          {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-22 - HORIZON-CSA HORIZON Coordination and Support Actions",
-            "budgetYearMap": {
-              "2023": "4000000"
-            },
-            "deadlineDates": [
-              "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 4000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107469": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-3 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 3000000,
+            "maxContribution": 3000000,
             "budgetYearMap": {
               "2023": "3000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 3000000,
-            "minContribution": 3000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107470": [
+        "107468": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-14 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-22 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 4000000,
+            "maxContribution": 4000000,
             "budgetYearMap": {
-              "2023": "5000000"
+              "2023": "4000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107471": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-7 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 4000000,
+            "maxContribution": 4000000,
             "budgetYearMap": {
               "2023": "4000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 4000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107472": [
+        "107470": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-8 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-14 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2023": "3500000"
+              "2023": "5000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 3500000,
-            "minContribution": 3500000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107473": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-16 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
               "2023": "10000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107474": [
+        "107472": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-20 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-8 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 3500000,
+            "maxContribution": 3500000,
             "budgetYearMap": {
-              "2023": "5000000"
+              "2023": "3500000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107475": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-17 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 4000000,
+            "maxContribution": 4000000,
             "budgetYearMap": {
               "2023": "8000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 4000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107476": [
+        "107474": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-9 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-20 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2023": "2000000"
+              "2023": "5000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 2000000,
-            "minContribution": 2000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107477": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-13 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
               "2023": "10000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107478": [
+        "107476": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-11 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-9 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 2000000,
+            "maxContribution": 2000000,
             "budgetYearMap": {
-              "2023": "9000000"
+              "2023": "2000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 9000000,
-            "minContribution": 9000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107479": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-4 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2023": "6000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107480": [
+        "107478": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-5 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-11 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 9000000,
+            "maxContribution": 9000000,
             "budgetYearMap": {
-              "2023": "5000000"
+              "2023": "9000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107481": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-21 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 4000000,
+            "maxContribution": 4000000,
             "budgetYearMap": {
               "2023": "4000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 4000000,
-            "minContribution": 4000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107482": [
+        "107480": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-2 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-5 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2023": "6000000"
+              "2023": "5000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107483": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-10 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 1,
+            "minContribution": 2000000,
+            "maxContribution": 2000000,
             "budgetYearMap": {
               "2023": "2000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 2000000,
-            "minContribution": 2000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107484": [
+        "107482": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-18 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-2 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
-              "2023": "4000000"
+              "2023": "6000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 2000000,
-            "minContribution": 2000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107485": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-12 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 7000000,
+            "maxContribution": 7000000,
             "budgetYearMap": {
               "2023": "7000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 7000000,
-            "minContribution": 7000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107486": [
+        "107484": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-15 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-18 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 2,
+            "minContribution": 2000000,
+            "maxContribution": 2000000,
             "budgetYearMap": {
-              "2023": "5000000"
+              "2023": "4000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 5000000,
-            "minContribution": 5000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
         "107487": [
           {
             "action": "HORIZON-CL6-2023-GOVERNANCE-01-19 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "expectedGrants": 2,
+            "minContribution": 3000000,
+            "maxContribution": 3000000,
             "budgetYearMap": {
               "2023": "6000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 2,
-            "maxContribution": 3000000,
-            "minContribution": 3000000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ],
-        "107488": [
+        "107486": [
           {
-            "action": "HORIZON-CL6-2023-GOVERNANCE-01-6 - HORIZON-CSA HORIZON Coordination and Support Actions",
+            "action": "HORIZON-CL6-2023-GOVERNANCE-01-15 - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 1,
+            "minContribution": 5000000,
+            "maxContribution": 5000000,
             "budgetYearMap": {
-              "2023": "1500000"
+              "2023": "5000000"
             },
+            "plannedOpeningDate": "2022-12-22",
+            "deadlineModel": "single-stage",
             "deadlineDates": [
               "2023-03-23"
-            ],
-            "deadlineModel": "single-stage",
-            "expectedGrants": 1,
-            "maxContribution": 1500000,
-            "minContribution": 1500000,
-            "plannedOpeningDate": "2022-12-22"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2024",
-        "2023"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2023-GOVERNANCE-01-13",
+    "topics": [
+      "HORIZON-CL6-2023-GOVERNANCE-01-13"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2023-GOVERNANCE-01-13",
+      "topic_id": "HORIZON-CL6-2023-GOVERNANCE-01-13",
+      "parent_call_id": "HORIZON-CL6-2023-GOVERNANCE-01",
+      "title": "Open source solutions for edge, cloud and mixed model applications to strengthen production and administrative capacities in agriculture",
+      "programme": null,
       "alternate_ids": [
         "45657640",
         "45659001"
       ],
-      "identifier": "HORIZON-CL6-2023-GOVERNANCE-01-13",
-      "parent_call_id": "HORIZON-CL6-2023-GOVERNANCE-01",
-      "programme": null,
-      "source": "sedia",
-      "title": "Open source solutions for edge, cloud and mixed model applications to strengthen production and administrative capacities in agriculture",
-      "topic_id": "HORIZON-CL6-2023-GOVERNANCE-01-13",
       "version": "call-context-v1"
     },
-    "closing_date": "2023-03-23T00:00:00.000+0000",
-    "description": "Expected Outcome: In line with the farm to fork strategy, the common agricultural policy post 2022, and the headline ambition of a digital age, the European strategy for data [1] in particular, a successful proposal will contribute to transition to a fair, healthy and resilient agriculture. It will direct and/ or indirectly contribute to the enhancement of the sustainability performance of the sector and competitiveness in agriculture through supporting the further deployment of digital and data technologies as key enablers through research and innovation. Project results are expected to contribute to all of the following expected outcomes: Enhanced sustainability performance and competitiveness of the sector, and a strengthened position of producers through tailored open-source digital solutions; Increased and enhanced use of digi",
-    "identifier": "HORIZON-CL6-2023-GOVERNANCE-01-13",
     "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2022-12-22T00:00:00.000+0000",
-    "programme": "Innovative governance, environmental observations and digital solutions in support of the Green Deal",
-    "source": "sedia",
-    "status": "Closed",
-    "supplementary_fragments": [],
-    "title": "Open source solutions for edge, cloud and mixed model applications to strengthen production and administrative capacities in agriculture",
-    "topics": [
-      "HORIZON-CL6-2023-GOVERNANCE-01-13"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2023-GOVERNANCE-01-13"
+    "supplementary_fragments": []
   },
   "fingerprint": "fec3aa09db875d3f648b2abd7e0363262747f69fb91008a8d4860d589da44593",
   "references": []

@@ -1,89 +1,89 @@
 {
   "context": {
+    "source": "sedia",
+    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
+    "title": "Strengthening plant health: addressing emerging plant pest risks",
+    "description": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: improved understanding of key drivers of plant pest emergence, including the influence of climate change, ecosystem degradation and globalisation; cost-effective and environmentally friendly preventive and/or curative measures for managing the targeted plant pest(s) are identified, validated, and made available to farmers and forest owners for effective pest management; robust scientific support is delivered to strengthen decision-making processes. Scope: Effective plant health measures are essential for protecting agriculture and forestry, ensuring food security, preserving ecosystems and biodiversity, and enabling safe and sustainable trade. This action aims to strengthen plan health by addressing emerging plant pests [1] , whether regulated or unregulated, introduced or native, that currently pose, or are likely to pose, significant socio-economic and/or environmental threats to agriculture and forestry within the EU and Associated Countries. Proposals should target one or more emerging plant pests [2] , taking into account the increasing risks driven by climate change, biodiversity loss, land use changes, globalisation and other contributing factors, with the exception of plant pests targeted in Horizon Europe [3] . Proposals should: enhance understanding of pest(s) biology, introduction pathways, mechanisms of spread, thereby reducing uncertainties and lack of data in pest risk assessments; develop rapid, safe, and cost-effective tools and methods for preventing introduction and spread of the pest(s); this includes early detection, surveillance, treatment, and (bio)control measures (including innovative agro-ecological or forestry management practices), in line with sustainable and integrated pest management; assess the social, economic, and environmental impacts of plant pest(s) establishment and spread on farmers and/or forest owners and develop strategies to mitigate these impacts effectively; contribute to the identification of resistant and/or tolerant traits. Proposals may provide financial support to third parties (FSTP) to, for instance, develop, test and demonstrate tools and methods for early detection, surveillance, treatment, and (bio)control measures. Proposals must implement the multi-actor approach including a range of actors to ensure that knowledge and needs from various sectors such as research, plant health services, farming/forestry sectors, advisory services, and industry are brought together. International cooperation with countries affected or threatened by the same pest(s) is strongly encouraged. Results should address diverse farming systems/approaches, including conventional and organic farming. When relevant, consider a gender sensitive and inclusive approach and the specific needs of groups in vulnerable situations. Proposals should contribute to the objectives of the common agricultural policy, the Sustainable Use of Pesticides Directive [4] , the policies related to the EU’s Vision for Agriculture and Food, the EU Action Plan for the Development of Organic Production [5] and support Regulation 2016/2031 [6] on protective measures against pests of plants. The Joint Research Centre (JRC) may participate as member of the consortium selected for funding. In particular, the JRC would consider potential collaboration related to the update of potential impacts of the selected pests using the impact indicator for priority pests and acceptability of control measures by farmers and foresters. [1] A pest is defined here as any species, strain or biotype of plant, animal or pathogenic agent injurious to plants or plant products (EU Regulation 2016/2031). [2] Applicants are expected to explain and justify the choice of pest(s) in alignment with the proposal’s objectives and the topic’s expected outcomes. [3] Pest of the topics: HORIZON-CL6-2022-FARM2FORK-02-02-two-stage: Emerging and future risks to plant health and HORIZON-CL6-2025-02-FARM2FORK-01-two-stage: Emerging and future risks to plant health. [4] DIRECTIVE 2009/128/EC OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 21 October 2009 establishing a framework for Community action to achieve the sustainable use of pesticides - https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02009L0128-20091125 [5] https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52021DC0141R%2801%29 [6] https://eur-lex.europa.eu/eli/reg/2016/2031/oj",
+    "programme": "Call 02 - two-stage (2027)",
+    "status": "Forthcoming",
+    "opening_date": "2027-02-04T00:00:00.000+0000",
+    "closing_date": "2027-04-08T00:00:00.000+0000",
     "budget": {
+      "budgetYearsColumns": [
+        "2027"
+      ],
       "budgetTopicActionMap": {
-        "113074": [
-          {
-            "action": "HORIZON-CL6-2027-02-FARM2FORK-02-two-stage - HORIZON-RIA HORIZON  Research and Innovation Actions",
-            "budgetYearMap": {
-              "2027": "12000000"
-            },
-            "deadlineDates": [
-              "2027-04-08",
-              "2027-09-14"
-            ],
-            "deadlineModel": "two-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-02-04"
-          }
-        ],
         "113075": [
           {
             "action": "HORIZON-CL6-2027-02-CLIMATE-01-two-stage - HORIZON-IA HORIZON Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 5500000,
+            "maxContribution": 5500000,
             "budgetYearMap": {
               "2027": "11000000"
             },
+            "plannedOpeningDate": "2027-02-04",
+            "deadlineModel": "two-stage",
             "deadlineDates": [
               "2027-04-08",
               "2027-09-14"
-            ],
-            "deadlineModel": "two-stage",
+            ]
+          }
+        ],
+        "113074": [
+          {
+            "action": "HORIZON-CL6-2027-02-FARM2FORK-02-two-stage - HORIZON-RIA HORIZON  Research and Innovation Actions",
             "expectedGrants": 2,
-            "maxContribution": 5500000,
-            "minContribution": 5500000,
-            "plannedOpeningDate": "2027-02-04"
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
+            "budgetYearMap": {
+              "2027": "12000000"
+            },
+            "plannedOpeningDate": "2027-02-04",
+            "deadlineModel": "two-stage",
+            "deadlineDates": [
+              "2027-04-08",
+              "2027-09-14"
+            ]
           }
         ],
         "113076": [
           {
             "action": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage - HORIZON-RIA HORIZON  Research and Innovation Actions",
+            "expectedGrants": 2,
+            "minContribution": 6000000,
+            "maxContribution": 6000000,
             "budgetYearMap": {
               "2027": "12000000"
             },
+            "plannedOpeningDate": "2027-02-04",
+            "deadlineModel": "two-stage",
             "deadlineDates": [
               "2027-04-08",
               "2027-09-14"
-            ],
-            "deadlineModel": "two-stage",
-            "expectedGrants": 2,
-            "maxContribution": 6000000,
-            "minContribution": 6000000,
-            "plannedOpeningDate": "2027-02-04"
+            ]
           }
         ]
-      },
-      "budgetYearsColumns": [
-        "2027"
-      ]
+      }
     },
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
+    "topics": [
+      "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage"
+    ],
     "call_context": {
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
+      "topic_id": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
+      "parent_call_id": "HORIZON-CL6-2027-02-two-stage",
+      "title": "Strengthening plant health: addressing emerging plant pest risks",
+      "programme": null,
       "alternate_ids": [
         "50138343",
         "50138473"
       ],
-      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
-      "parent_call_id": "HORIZON-CL6-2027-02-two-stage",
-      "programme": null,
-      "source": "sedia",
-      "title": "Strengthening plant health: addressing emerging plant pest risks",
-      "topic_id": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
       "version": "call-context-v1"
     },
-    "closing_date": "2027-04-08T00:00:00.000+0000",
-    "description": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: improved understanding of key drivers of plant pest emergence, including the influence of climate change, ecosystem degradation and globalisation; cost-effective and environmentally friendly preventive and/or curative measures for managing the targeted plant pest(s) are identified, validated, and made available to farmers and forest owners for effective pest management; robust scientific support is delivered to strengthen decision-making processes. Scope: Effective plant health measures are essential for protecting agriculture and forestry, ensuring food security, preserving ecosystems and biodiversity, and enabling safe and sustainable trade. This action aims to strengthen plan health by addressing emerging plant pests [1] , whether regulated or unregulated, introduced or native, that currently pose, or are likely to pose, significant socio-economic and/or environmental threats to agriculture and forestry within the EU and Associated Countries. Proposals should target one or more emerging plant pests [2] , taking into account the increasing risks driven by climate change, biodiversity loss, land use changes, globalisation and other contributing factors, with the exception of plant pests targeted in Horizon Europe [3] . Proposals should: enhance understanding of pest(s) biology, introduction pathways, mechanisms of spread, thereby reducing uncertainties and lack of data in pest risk assessments; develop rapid, safe, and cost-effective tools and methods for preventing introduction and spread of the pest(s); this includes early detection, surveillance, treatment, and (bio)control measures (including innovative agro-ecological or forestry management practices), in line with sustainable and integrated pest management; assess the social, economic, and environmental impacts of plant pest(s) establishment and spread on farmers and/or forest owners and develop strategies to mitigate these impacts effectively; contribute to the identification of resistant and/or tolerant traits. Proposals may provide financial support to third parties (FSTP) to, for instance, develop, test and demonstrate tools and methods for early detection, surveillance, treatment, and (bio)control measures. Proposals must implement the multi-actor approach including a range of actors to ensure that knowledge and needs from various sectors such as research, plant health services, farming/forestry sectors, advisory services, and industry are brought together. International cooperation with countries affected or threatened by the same pest(s) is strongly encouraged. Results should address diverse farming systems/approaches, including conventional and organic farming. When relevant, consider a gender sensitive and inclusive approach and the specific needs of groups in vulnerable situations. Proposals should contribute to the objectives of the common agricultural policy, the Sustainable Use of Pesticides Directive [4] , the policies related to the EU’s Vision for Agriculture and Food, the EU Action Plan for the Development of Organic Production [5] and support Regulation 2016/2031 [6] on protective measures against pests of plants. The Joint Research Centre (JRC) may participate as member of the consortium selected for funding. In particular, the JRC would consider potential collaboration related to the update of potential impacts of the selected pests using the impact indicator for priority pests and acceptability of control measures by farmers and foresters. [1] A pest is defined here as any species, strain or biotype of plant, animal or pathogenic agent injurious to plants or plant products (EU Regulation 2016/2031). [2] Applicants are expected to explain and justify the choice of pest(s) in alignment with the proposal’s objectives and the topic’s expected outcomes. [3] Pest of the topics: HORIZON-CL6-2022-FARM2FORK-02-02-two-stage: Emerging and future risks to plant health and HORIZON-CL6-2025-02-FARM2FORK-01-two-stage: Emerging and future risks to plant health. [4] DIRECTIVE 2009/128/EC OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 21 October 2009 establishing a framework for Community action to achieve the sustainable use of pesticides - https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02009L0128-20091125 [5] https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52021DC0141R%2801%29 [6] https://eur-lex.europa.eu/eli/reg/2016/2031/oj",
-    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage",
-    "official_source": "metadatos originales de la convocatoria",
-    "opening_date": "2027-02-04T00:00:00.000+0000",
-    "programme": "Call 02 - two-stage (2027)",
-    "source": "sedia",
-    "status": "Forthcoming",
-    "title": "Strengthening plant health: addressing emerging plant pest risks",
-    "topics": [
-      "HORIZON-CL6-2027-02-FARM2FORK-01-two-stage"
-    ],
-    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-01-two-stage"
+    "official_source": "metadatos originales de la convocatoria"
   },
   "fingerprint": "815f56a6bd2371dd87bf9e9bd7f31e3791da40e13cf7ccc4d80ad67ddd5564e8",
   "references": []
