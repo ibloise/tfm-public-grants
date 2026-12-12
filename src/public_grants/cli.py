@@ -113,6 +113,7 @@ def main(argv=None):
     run.add_argument("--context-window", type=int)
     run.add_argument("--retry-failed", action="store_true")
     run.add_argument("--run-id", default="eval-001")
+    run.add_argument("--context-reference", help="JSON de referencia con contextos RAG congelados.")
     state = evaluation_commands.add_parser("status")
     state.add_argument("--model")
     state.add_argument("--experiment-id")
@@ -144,7 +145,7 @@ def main(argv=None):
             if args.evaluation_command == "prepare":
                 result = operation.inspect()
             elif args.evaluation_command == "run":
-                result = operation.run(model=args.model, grant_ids=args.id, reasoning_effort=args.reasoning_effort, max_tokens=args.max_tokens, context_window=args.context_window, retry_failed=args.retry_failed, run_id=args.run_id, context_mode=args.context_mode)
+                result = operation.run(model=args.model, grant_ids=args.id, reasoning_effort=args.reasoning_effort, max_tokens=args.max_tokens, context_window=args.context_window, retry_failed=args.retry_failed, run_id=args.run_id, context_mode=args.context_mode, context_reference=args.context_reference)
             elif args.evaluation_command == "status":
                 result = operation.status(
                     experiment_id=args.experiment_id,

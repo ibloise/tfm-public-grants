@@ -1,0 +1,2608 @@
+{
+  "created_at": "2026-12-12T18:07:02.465581+00:00",
+  "planned_models": 8,
+  "planned_convocations_per_model": 20,
+  "planned_inferences": 160,
+  "planned_annotations": 1280,
+  "by_model": {
+    "qwen3.5:9b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 16,
+      "reused_inferences": 4,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "stop": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 13,
+          "empty_list": 0,
+          "unknown": 7,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 10005.439162249968,
+        "median": 9787.385529498351,
+        "stdev": 1983.7198534170077,
+        "p90": 11794.402046599862,
+        "p95": 12157.144053299273,
+        "min": 6592.233199000475,
+        "max": 16133.25243700092,
+        "total": 200108.78324499936
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 5476.65,
+        "median": 5426.0,
+        "stdev": 309.4790656979292,
+        "p90": 5876.7,
+        "p95": 5893.650000000001,
+        "min": 5010,
+        "max": 6096,
+        "total": 109533
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 316.05,
+        "median": 305.0,
+        "stdev": 92.5467022927514,
+        "p90": 400.0,
+        "p95": 410.0500000000001,
+        "min": 151,
+        "max": 601,
+        "total": 6321
+      },
+      "load_ms": {
+        "count": 20,
+        "mean": 1.3391608,
+        "median": 0.772208,
+        "stdev": 1.5296145426075778,
+        "p90": 1.8980224000000026,
+        "p95": 3.7321665500000023,
+        "min": 0.6104,
+        "max": 7.176003,
+        "total": 26.783216
+      },
+      "prompt_processing_ms": {
+        "count": 20,
+        "mean": 2881.3228,
+        "median": 2869.9534999999996,
+        "stdev": 157.08211557037023,
+        "p90": 3051.1411,
+        "p95": 3069.4168499999996,
+        "min": 2635.675,
+        "max": 3175.7,
+        "total": 57626.456
+      },
+      "generation_ms": {
+        "count": 20,
+        "mean": 6904.78465,
+        "median": 6586.2065,
+        "stdev": 1974.4246108947996,
+        "p90": 8607.506,
+        "p95": 8999.817050000003,
+        "min": 3267.068,
+        "max": 12968.747,
+        "total": 138095.693
+      },
+      "gpu_vram_bytes": [
+        5862210928
+      ],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 31.080174426479683,
+        "median": 31.0941977671202,
+        "stdev": 2.997444785595836,
+        "p90": 33.587928488588815,
+        "p95": 34.7045682259945,
+        "min": 22.905743083071584,
+        "max": 37.25225290727072,
+        "total": 621.6034885295936
+      },
+      "effective_config_fingerprints": [
+        "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+        "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80"
+        ],
+        "bdns": [
+          "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4"
+        ]
+      },
+      "identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      }
+    },
+    "qwen3.5:4b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "stop": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 19,
+          "empty_list": 1,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 10,
+          "empty_list": 0,
+          "unknown": 10,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 6744.169683999644,
+        "median": 6145.12604850097,
+        "stdev": 1995.2194891703202,
+        "p90": 7817.91010260204,
+        "p95": 10196.935646751446,
+        "min": 5166.766469999857,
+        "max": 13758.239953000157,
+        "total": 134883.39367999288
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 5476.65,
+        "median": 5426.0,
+        "stdev": 309.4790656979292,
+        "p90": 5876.7,
+        "p95": 5893.650000000001,
+        "min": 5010,
+        "max": 6096,
+        "total": 109533
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 298.25,
+        "median": 272.5,
+        "stdev": 74.13492322856524,
+        "p90": 363.6,
+        "p95": 385.85000000000014,
+        "min": 204,
+        "max": 535,
+        "total": 5965
+      },
+      "load_ms": {
+        "count": 20,
+        "mean": 1.14403425,
+        "median": 0.7828365,
+        "stdev": 0.7882067104977418,
+        "p90": 2.009502700000001,
+        "p95": 2.7487520500000007,
+        "min": 0.633965,
+        "max": 3.590605,
+        "total": 22.880685
+      },
+      "prompt_processing_ms": {
+        "count": 20,
+        "mean": 2080.6255,
+        "median": 1734.6965,
+        "stdev": 1502.237876439032,
+        "p90": 1896.6307,
+        "p95": 2256.7815000000046,
+        "min": 1588.803,
+        "max": 8448.188,
+        "total": 41612.51
+      },
+      "generation_ms": {
+        "count": 20,
+        "mean": 4451.37645,
+        "median": 4219.72,
+        "stdev": 1089.4924376122399,
+        "p90": 5460.6321,
+        "p95": 5749.755600000001,
+        "min": 3133.834,
+        "max": 7940.22,
+        "total": 89027.529
+      },
+      "gpu_vram_bytes": [
+        3364911840
+      ],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 44.9113691383868,
+        "median": 46.117234592272965,
+        "stdev": 5.746212149493593,
+        "p90": 49.85432114921627,
+        "p95": 50.082155656533786,
+        "min": 24.857830737675325,
+        "max": 53.449230831182916,
+        "total": 898.2273827677361
+      },
+      "effective_config_fingerprints": [
+        "4c65033876f08175a55015d2dd98d8f36e7622870e4157c8686aa6561c166aa7",
+        "c31a16e836426aa97082de319e1b3bb87fe9976e320eb618b470955cebe47f9e"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "c31a16e836426aa97082de319e1b3bb87fe9976e320eb618b470955cebe47f9e"
+        ],
+        "bdns": [
+          "4c65033876f08175a55015d2dd98d8f36e7622870e4157c8686aa6561c166aa7"
+        ]
+      },
+      "identity": {
+        "name": "qwen3.5:4b",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 3364911840,
+          "size_vram": 3364911840,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "name": "qwen3.5:4b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      }
+    },
+    "qwen3.5:2b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "stop": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 16,
+          "empty_list": 0,
+          "unknown": 4,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 2629.8192695005127,
+        "median": 2554.2916005033476,
+        "stdev": 365.8011889756175,
+        "p90": 3168.2470296000247,
+        "p95": 3203.63466729832,
+        "min": 2088.277274000575,
+        "max": 3277.554059000977,
+        "total": 52596.385390010255
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 5476.65,
+        "median": 5426.0,
+        "stdev": 309.4790656979292,
+        "p90": 5876.7,
+        "p95": 5893.650000000001,
+        "min": 5010,
+        "max": 6096,
+        "total": 109533
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 158.25,
+        "median": 145.5,
+        "stdev": 33.98277427415868,
+        "p90": 213.10000000000002,
+        "p95": 214.45,
+        "min": 100,
+        "max": 223,
+        "total": 3165
+      },
+      "load_ms": {
+        "count": 20,
+        "mean": 1.17773335,
+        "median": 0.8430394999999999,
+        "stdev": 0.6597109674861429,
+        "p90": 2.006997500000001,
+        "p95": 2.60417745,
+        "min": 0.610969,
+        "max": 2.610988,
+        "total": 23.554667
+      },
+      "prompt_processing_ms": {
+        "count": 20,
+        "mean": 700.29,
+        "median": 695.299,
+        "stdev": 42.6236092287386,
+        "p90": 746.4822,
+        "p95": 773.8418499999999,
+        "min": 638.35,
+        "max": 782.693,
+        "total": 14005.8
+      },
+      "generation_ms": {
+        "count": 20,
+        "mean": 1769.8641499999999,
+        "median": 1652.5430000000001,
+        "stdev": 371.90168236189504,
+        "p90": 2313.2763,
+        "p95": 2352.2208499999997,
+        "min": 1169.416,
+        "max": 2388.622,
+        "total": 35397.283
+      },
+      "gpu_vram_bytes": [
+        2481937447
+      ],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 59.677025274237025,
+        "median": 58.45573004173333,
+        "stdev": 5.374023142207075,
+        "p90": 67.66179290110364,
+        "p95": 68.14294686862556,
+        "min": 47.886361282104566,
+        "max": 70.12663647753531,
+        "total": 1193.5405054847404
+      },
+      "effective_config_fingerprints": [
+        "0cc8d838a7304845dc1bd1d6148a8b9ea59afbcc37a7992d9fd7cba86dacc5cb",
+        "b1d74dead833a42846c4a0d3613c88c6ee78128ac7827b415e8cc24894533e7b"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "b1d74dead833a42846c4a0d3613c88c6ee78128ac7827b415e8cc24894533e7b"
+        ],
+        "bdns": [
+          "0cc8d838a7304845dc1bd1d6148a8b9ea59afbcc37a7992d9fd7cba86dacc5cb"
+        ]
+      },
+      "identity": {
+        "name": "qwen3.5:2b",
+        "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "1.9B",
+        "quantization": "Q8_0",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 2481937447,
+          "size_vram": 2481937447,
+          "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+          "name": "qwen3.5:2b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      }
+    },
+    "qwen3:4b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "stop": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 16,
+          "empty_list": 4,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 17,
+          "empty_list": 3,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 17,
+          "empty_list": 3,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 17,
+          "empty_list": 3,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 10,
+          "empty_list": 0,
+          "unknown": 10,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 11,
+          "empty_list": 0,
+          "unknown": 9,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 3401.935011850219,
+        "median": 3329.884618502547,
+        "stdev": 425.0103785503733,
+        "p90": 3943.2282292007585,
+        "p95": 3986.6544044474726,
+        "min": 2855.7486129939207,
+        "max": 4516.9837810026365,
+        "total": 68038.70023700438
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 5482.7,
+        "median": 5478.0,
+        "stdev": 362.0306907606475,
+        "p90": 5916.7,
+        "p95": 5994.85,
+        "min": 4868,
+        "max": 6163,
+        "total": 109654
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 87.9,
+        "median": 88.0,
+        "stdev": 7.900033311055687,
+        "p90": 89.10000000000002,
+        "p95": 99.7,
+        "min": 75,
+        "max": 113,
+        "total": 1758
+      },
+      "load_ms": {
+        "count": 20,
+        "mean": 1.6473277,
+        "median": 0.9806345000000001,
+        "stdev": 1.4787015815536884,
+        "p90": 3.6708769000000014,
+        "p95": 4.691734200000002,
+        "min": 0.674096,
+        "max": 6.209819,
+        "total": 32.946554
+      },
+      "prompt_processing_ms": {
+        "count": 20,
+        "mean": 1680.4992,
+        "median": 1700.6085,
+        "stdev": 151.98138023926344,
+        "p90": 1854.1906,
+        "p95": 1863.63175,
+        "min": 1434.132,
+        "max": 1913.464,
+        "total": 33609.984
+      },
+      "generation_ms": {
+        "count": 20,
+        "mean": 1243.32189995,
+        "median": 1234.191,
+        "stdev": 133.3114569396498,
+        "p90": 1377.9754,
+        "p95": 1410.4924,
+        "min": 1003.54,
+        "max": 1580.227,
+        "total": 24866.437999
+      },
+      "gpu_vram_bytes": [
+        3877571133
+      ],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 26.102341743940386,
+        "median": 26.043666534373983,
+        "stdev": 3.0660362007469226,
+        "p90": 29.529589300765714,
+        "p95": 29.72332304957811,
+        "min": 19.482027004415457,
+        "max": 32.23587492446779,
+        "total": 522.0468348788077
+      },
+      "effective_config_fingerprints": [
+        "33898834d1236d3c351e05b53298fec108a257041668c2b5de3d95b0c7e91b05",
+        "3caf43ed339771b1801af312fb77fb17fe12cb9c956b130b1f2812b823892687"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "3caf43ed339771b1801af312fb77fb17fe12cb9c956b130b1f2812b823892687"
+        ],
+        "bdns": [
+          "33898834d1236d3c351e05b53298fec108a257041668c2b5de3d95b0c7e91b05"
+        ]
+      },
+      "identity": {
+        "name": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 3877571133,
+          "size_vram": 3877571133,
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "name": "qwen3:4b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      }
+    },
+    "phi4-mini:latest": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "stop": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 3625.482553299298,
+        "median": 3443.1395124993287,
+        "stdev": 777.6538459365913,
+        "p90": 4512.101017501846,
+        "p95": 5000.988021053855,
+        "min": 2892.3168539986364,
+        "max": 6063.473893002083,
+        "total": 72509.65106598596
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 4420.5,
+        "median": 4418.5,
+        "stdev": 220.97499263134065,
+        "p90": 4730.0,
+        "p95": 4735.099999999999,
+        "min": 4078,
+        "max": 4832,
+        "total": 88410
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 153.3,
+        "median": 144.0,
+        "stdev": 30.864900862681512,
+        "p90": 170.60000000000002,
+        "p95": 189.05000000000004,
+        "min": 122,
+        "max": 266,
+        "total": 3066
+      },
+      "load_ms": {
+        "count": 20,
+        "mean": 6.7858891,
+        "median": 0.8846350000000001,
+        "stdev": 24.48475645126185,
+        "p90": 2.4200785000000056,
+        "p95": 11.190604500000074,
+        "min": 0.673316,
+        "max": 110.690099,
+        "total": 135.717782
+      },
+      "prompt_processing_ms": {
+        "count": 20,
+        "mean": 1163.12014995,
+        "median": 1137.8470000000002,
+        "stdev": 117.83673436761924,
+        "p90": 1293.6029,
+        "p95": 1304.6109000000004,
+        "min": 1016.133,
+        "max": 1492.747,
+        "total": 23262.402999
+      },
+      "generation_ms": {
+        "count": 20,
+        "mean": 1903.58635,
+        "median": 1879.5045,
+        "stdev": 385.42021012031375,
+        "p90": 2102.2377,
+        "p95": 2368.6374500000006,
+        "min": 1476.64,
+        "max": 3258.397,
+        "total": 38071.727
+      },
+      "gpu_vram_bytes": [
+        3725171097
+      ],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 42.77842290455859,
+        "median": 44.930668643251124,
+        "stdev": 5.323593036457224,
+        "p90": 47.15381183709482,
+        "p95": 47.242805187639355,
+        "min": 27.50215121824634,
+        "max": 47.9407796846955,
+        "total": 855.5684580911718
+      },
+      "effective_config_fingerprints": [
+        "373963c6f19691ef10e0631e63fef4accc815272f05e581b962e640e7779071b",
+        "bec02435a49ca4760ad2649327531e80e71f263acddd4ad0465a6455fcade8a3"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "bec02435a49ca4760ad2649327531e80e71f263acddd4ad0465a6455fcade8a3"
+        ],
+        "bdns": [
+          "373963c6f19691ef10e0631e63fef4accc815272f05e581b962e640e7779071b"
+        ]
+      },
+      "identity": {
+        "name": "phi4-mini:latest",
+        "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+        "family": "phi3",
+        "families": [
+          "phi3"
+        ],
+        "parameter_size": "3.8B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 3725171097,
+          "size_vram": 3725171097,
+          "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+          "name": "phi4-mini:latest",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      }
+    },
+    "gemma4:e4b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "stop": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 19,
+          "empty_list": 1,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 19,
+          "empty_list": 1,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 8,
+          "empty_list": 0,
+          "unknown": 12,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 2993.517194900778,
+        "median": 2811.050272499415,
+        "stdev": 842.3999946381128,
+        "p90": 3493.4322922003057,
+        "p95": 4121.8251877980965,
+        "min": 2326.8356639964622,
+        "max": 6129.131711997616,
+        "total": 59870.34389801556
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 5607.15,
+        "median": 5553.5,
+        "stdev": 313.0781430956344,
+        "p90": 6000.0,
+        "p95": 6063.6,
+        "min": 5113,
+        "max": 6246,
+        "total": 112143
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 207.1,
+        "median": 184.0,
+        "stdev": 66.74689032772278,
+        "p90": 304.1000000000001,
+        "p95": 351.45000000000005,
+        "min": 125,
+        "max": 379,
+        "total": 4142
+      },
+      "load_ms": {
+        "count": 20,
+        "mean": 1.0985394,
+        "median": 0.7313434999999999,
+        "stdev": 0.9557023251748809,
+        "p90": 1.7606066000000027,
+        "p95": 3.5496080500000007,
+        "min": 0.631961,
+        "max": 4.106955,
+        "total": 21.970788
+      },
+      "prompt_processing_ms": {
+        "count": 20,
+        "mean": 1337.0531,
+        "median": 1209.339,
+        "stdev": 559.577040495004,
+        "p90": 1360.5216000000003,
+        "p95": 1657.4554500000013,
+        "min": 1087.236,
+        "max": 3674.58,
+        "total": 26741.061999999998
+      },
+      "generation_ms": {
+        "count": 20,
+        "mean": 1452.188,
+        "median": 1340.3415,
+        "stdev": 424.1774667178325,
+        "p90": 1955.1999000000008,
+        "p95": 2295.7814500000004,
+        "min": 909.736,
+        "max": 2577.845,
+        "total": 29043.76
+      },
+      "gpu_vram_bytes": [
+        542900222
+      ],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 68.9071577076642,
+        "median": 67.77895075006332,
+        "stdev": 10.355623566045852,
+        "p90": 78.4671434608928,
+        "p95": 90.61639783055654,
+        "min": 51.414360861166514,
+        "max": 94.36833961273315,
+        "total": 1378.1431541532838
+      },
+      "effective_config_fingerprints": [
+        "1ef93ed3e57f5332b48491ae301e200b477a800657b4feb6623ccb397e3a8b48",
+        "2251ccfffce1419be3e56b0c598fd2efc28b6eb2d0acdd17f9a3fafa31877b52"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "1ef93ed3e57f5332b48491ae301e200b477a800657b4feb6623ccb397e3a8b48"
+        ],
+        "bdns": [
+          "2251ccfffce1419be3e56b0c598fd2efc28b6eb2d0acdd17f9a3fafa31877b52"
+        ]
+      },
+      "identity": {
+        "name": "gemma4:e4b",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "family": "gemma4",
+        "families": [
+          "gemma4"
+        ],
+        "parameter_size": "7.5B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 542900222,
+          "size_vram": 542900222,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "name": "gemma4:e4b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      }
+    },
+    "ministral-3:8b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "stop": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 19,
+          "empty_list": 1,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 17,
+          "empty_list": 3,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 11971.17986740086,
+        "median": 11797.628809501475,
+        "stdev": 2335.7670730111568,
+        "p90": 14026.713675502107,
+        "p95": 15241.729777249204,
+        "min": 7758.941337997385,
+        "max": 18469.148821997805,
+        "total": 239423.5973480172
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 5480.85,
+        "median": 5441.0,
+        "stdev": 318.18552598659863,
+        "p90": 5851.1,
+        "p95": 5934.15,
+        "min": 4970,
+        "max": 6127,
+        "total": 109617
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 419.65,
+        "median": 410.0,
+        "stdev": 112.326251794072,
+        "p90": 525.7000000000002,
+        "p95": 593.0000000000001,
+        "min": 208,
+        "max": 726,
+        "total": 8393
+      },
+      "load_ms": {
+        "count": 20,
+        "mean": 1.1380626999999999,
+        "median": 0.9792540000000001,
+        "stdev": 0.47903809745463655,
+        "p90": 1.8946143000000002,
+        "p95": 1.9939655,
+        "min": 0.64979,
+        "max": 2.098057,
+        "total": 22.761254
+      },
+      "prompt_processing_ms": {
+        "count": 20,
+        "mean": 2830.57305,
+        "median": 2830.7585,
+        "stdev": 211.80581487606318,
+        "p90": 3081.7842,
+        "p95": 3091.83625,
+        "min": 2479.248,
+        "max": 3204.131,
+        "total": 56611.461
+      },
+      "generation_ms": {
+        "count": 20,
+        "mean": 8726.17975,
+        "median": 8530.400000000001,
+        "stdev": 2362.768082130384,
+        "p90": 10794.596500000003,
+        "p95": 12356.620900000002,
+        "min": 4363.758,
+        "max": 15231.433,
+        "total": 174523.595
+      },
+      "gpu_vram_bytes": [
+        6356048280
+      ],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 34.60515430057258,
+        "median": 34.71832486420905,
+        "stdev": 2.8128037996981052,
+        "p90": 38.26226055577367,
+        "p95": 38.9018094579093,
+        "min": 26.80778097668743,
+        "max": 39.308795819290424,
+        "total": 692.1030860114516
+      },
+      "effective_config_fingerprints": [
+        "91ec1327e0c4ce83e6c20f547c10d5c4aa826d4e2428241dbcd36ef822545ded",
+        "f777f3eed25a79c32e18060387dabca0443755a7362707ecbe347db5918770e5"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "91ec1327e0c4ce83e6c20f547c10d5c4aa826d4e2428241dbcd36ef822545ded"
+        ],
+        "bdns": [
+          "f777f3eed25a79c32e18060387dabca0443755a7362707ecbe347db5918770e5"
+        ]
+      },
+      "identity": {
+        "name": "ministral-3:8b",
+        "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+        "family": "mistral3",
+        "families": [
+          "mistral3"
+        ],
+        "parameter_size": "8.9B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 6356048280,
+          "size_vram": 6356048280,
+          "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+          "name": "ministral-3:8b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      }
+    },
+    "gpt-6-luna": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "valid_json_schema": 20,
+      "finish_reasons": {
+        "completed": 20
+      },
+      "field_coverage": {
+        "summary": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "topics": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "sectors": {
+          "reported": 20,
+          "empty_list": 0,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "activities": {
+          "reported": 19,
+          "empty_list": 1,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "target_entities": {
+          "reported": 15,
+          "empty_list": 5,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "geographic_scope": {
+          "reported": 12,
+          "empty_list": 8,
+          "unknown": 0,
+          "inference_unavailable": 0
+        },
+        "participation_mode": {
+          "reported": 3,
+          "empty_list": 0,
+          "unknown": 17,
+          "inference_unavailable": 0
+        },
+        "funding_type": {
+          "reported": 19,
+          "empty_list": 0,
+          "unknown": 1,
+          "inference_unavailable": 0
+        }
+      },
+      "latency_ms": {
+        "count": 20,
+        "mean": 5487.858454750312,
+        "median": 5274.191702501412,
+        "stdev": 713.5175458926742,
+        "p90": 6683.4789351021755,
+        "p95": 6702.247201252612,
+        "min": 4623.439832997974,
+        "max": 7004.610907002643,
+        "total": 109757.16909500625
+      },
+      "input_tokens": {
+        "count": 20,
+        "mean": 12900.3,
+        "median": 12900.5,
+        "stdev": 218.133011087996,
+        "p90": 13200.800000000001,
+        "p95": 13212.7,
+        "min": 12560,
+        "max": 13302,
+        "total": 258006
+      },
+      "output_tokens": {
+        "count": 20,
+        "mean": 136,
+        "median": 130.5,
+        "stdev": 32.21147229433049,
+        "p90": 185.70000000000002,
+        "p95": 201.25,
+        "min": 89,
+        "max": 206,
+        "total": 2720
+      },
+      "load_ms": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null,
+        "p90": null,
+        "p95": null,
+        "min": null,
+        "max": null,
+        "total": 0
+      },
+      "prompt_processing_ms": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null,
+        "p90": null,
+        "p95": null,
+        "min": null,
+        "max": null,
+        "total": 0
+      },
+      "generation_ms": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null,
+        "p90": null,
+        "p95": null,
+        "min": null,
+        "max": null,
+        "total": 0
+      },
+      "gpu_vram_bytes": [],
+      "tokens_per_second": {
+        "count": 20,
+        "mean": 24.746698233115918,
+        "median": 25.485869339439677,
+        "stdev": 4.5071437747669245,
+        "p90": 29.03272110599641,
+        "p95": 31.94541347409664,
+        "min": 18.191911961388033,
+        "max": 33.51914888842225,
+        "total": 494.9339646623184
+      },
+      "effective_config_fingerprints": [
+        "5f0360ea053a0d2362e55766ee35b3b60fd3c42c7a53a44e07b617fe271afc38",
+        "64fe7d60baef866f51ef7e67311c45c16d1a739f6d14fc7a66568466f16cdb45"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "64fe7d60baef866f51ef7e67311c45c16d1a739f6d14fc7a66568466f16cdb45"
+        ],
+        "bdns": [
+          "5f0360ea053a0d2362e55766ee35b3b60fd3c42c7a53a44e07b617fe271afc38"
+        ]
+      },
+      "identity": {
+        "name": "gpt-6-luna",
+        "cli_version": "codex-cli 0.177.3"
+      }
+    }
+  },
+  "by_source": {
+    "qwen3.5:9b|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|sedia|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|sedia|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|sedia|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|sedia|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|sedia|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|sedia|participation_mode": {
+      "reported": 9,
+      "empty_list": 0,
+      "unknown": 1,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|participation_mode": {
+      "reported": 4,
+      "empty_list": 0,
+      "unknown": 6,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|sedia|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:9b|bdns|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|sectors": {
+      "reported": 9,
+      "empty_list": 1,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|participation_mode": {
+      "reported": 6,
+      "empty_list": 0,
+      "unknown": 4,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|participation_mode": {
+      "reported": 4,
+      "empty_list": 0,
+      "unknown": 6,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|sedia|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:4b|bdns|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|participation_mode": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|participation_mode": {
+      "reported": 6,
+      "empty_list": 0,
+      "unknown": 4,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|sedia|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3.5:2b|bdns|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|sectors": {
+      "reported": 6,
+      "empty_list": 4,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|activities": {
+      "reported": 7,
+      "empty_list": 3,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|target_entities": {
+      "reported": 7,
+      "empty_list": 3,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|geographic_scope": {
+      "reported": 7,
+      "empty_list": 3,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|participation_mode": {
+      "reported": 2,
+      "empty_list": 0,
+      "unknown": 8,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|participation_mode": {
+      "reported": 8,
+      "empty_list": 0,
+      "unknown": 2,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|sedia|funding_type": {
+      "reported": 3,
+      "empty_list": 0,
+      "unknown": 7,
+      "inference_unavailable": 0
+    },
+    "qwen3:4b|bdns|funding_type": {
+      "reported": 8,
+      "empty_list": 0,
+      "unknown": 2,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|participation_mode": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|participation_mode": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|sedia|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "phi4-mini:latest|bdns|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|sectors": {
+      "reported": 9,
+      "empty_list": 1,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|target_entities": {
+      "reported": 9,
+      "empty_list": 1,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|participation_mode": {
+      "reported": 6,
+      "empty_list": 0,
+      "unknown": 4,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|participation_mode": {
+      "reported": 2,
+      "empty_list": 0,
+      "unknown": 8,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|sedia|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gemma4:e4b|bdns|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|topics": {
+      "reported": 9,
+      "empty_list": 1,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|sectors": {
+      "reported": 9,
+      "empty_list": 1,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|sectors": {
+      "reported": 8,
+      "empty_list": 2,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|geographic_scope": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|participation_mode": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|participation_mode": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|sedia|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "ministral-3:8b|bdns|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|summary": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|topics": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|sectors": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|activities": {
+      "reported": 9,
+      "empty_list": 1,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|activities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|target_entities": {
+      "reported": 5,
+      "empty_list": 5,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|target_entities": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|geographic_scope": {
+      "reported": 3,
+      "empty_list": 7,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|geographic_scope": {
+      "reported": 9,
+      "empty_list": 1,
+      "unknown": 0,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|participation_mode": {
+      "reported": 2,
+      "empty_list": 0,
+      "unknown": 8,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|participation_mode": {
+      "reported": 1,
+      "empty_list": 0,
+      "unknown": 9,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|sedia|funding_type": {
+      "reported": 9,
+      "empty_list": 0,
+      "unknown": 1,
+      "inference_unavailable": 0
+    },
+    "gpt-6-luna|bdns|funding_type": {
+      "reported": 10,
+      "empty_list": 0,
+      "unknown": 0,
+      "inference_unavailable": 0
+    }
+  },
+  "by_field": {
+    "summary": {
+      "qwen3.5:9b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      }
+    },
+    "topics": {
+      "qwen3.5:9b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 19,
+        "empty_list": 1,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      }
+    },
+    "sectors": {
+      "qwen3.5:9b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 19,
+        "empty_list": 1,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 16,
+        "empty_list": 4,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 19,
+        "empty_list": 1,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 17,
+        "empty_list": 3,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      }
+    },
+    "activities": {
+      "qwen3.5:9b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 17,
+        "empty_list": 3,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 19,
+        "empty_list": 1,
+        "unknown": 0,
+        "inference_unavailable": 0
+      }
+    },
+    "target_entities": {
+      "qwen3.5:9b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 17,
+        "empty_list": 3,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 19,
+        "empty_list": 1,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 15,
+        "empty_list": 5,
+        "unknown": 0,
+        "inference_unavailable": 0
+      }
+    },
+    "geographic_scope": {
+      "qwen3.5:9b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 17,
+        "empty_list": 3,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 12,
+        "empty_list": 8,
+        "unknown": 0,
+        "inference_unavailable": 0
+      }
+    },
+    "participation_mode": {
+      "qwen3.5:9b": {
+        "reported": 13,
+        "empty_list": 0,
+        "unknown": 7,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 10,
+        "empty_list": 0,
+        "unknown": 10,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 16,
+        "empty_list": 0,
+        "unknown": 4,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 10,
+        "empty_list": 0,
+        "unknown": 10,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 8,
+        "empty_list": 0,
+        "unknown": 12,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 3,
+        "empty_list": 0,
+        "unknown": 17,
+        "inference_unavailable": 0
+      }
+    },
+    "funding_type": {
+      "qwen3.5:9b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3.5:2b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "qwen3:4b": {
+        "reported": 11,
+        "empty_list": 0,
+        "unknown": 9,
+        "inference_unavailable": 0
+      },
+      "phi4-mini:latest": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gemma4:e4b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "ministral-3:8b": {
+        "reported": 20,
+        "empty_list": 0,
+        "unknown": 0,
+        "inference_unavailable": 0
+      },
+      "gpt-6-luna": {
+        "reported": 19,
+        "empty_list": 0,
+        "unknown": 1,
+        "inference_unavailable": 0
+      }
+    }
+  },
+  "context_integrity": {
+    "qwen3.5:9b": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    },
+    "qwen3.5:4b": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    },
+    "qwen3.5:2b": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    },
+    "qwen3:4b": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    },
+    "phi4-mini:latest": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    },
+    "gemma4:e4b": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    },
+    "ministral-3:8b": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    },
+    "gpt-6-luna": {
+      "convocations": 20,
+      "exact_context_matches": 20,
+      "fingerprints_match": true
+    }
+  },
+  "notes": [
+    "Los fallos de inferencia no se cuentan como abstenciones.",
+    "Latencia de inferencia excluye recuperación documental.",
+    "Ollama informa contadores de tokens del proveedor; Codex CLI informa usage del evento."
+  ]
+}

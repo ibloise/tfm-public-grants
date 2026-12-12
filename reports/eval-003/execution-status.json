@@ -1,0 +1,158 @@
+{
+  "run_id_prefix": "eval003-v1",
+  "models": {
+    "qwen3.5:9b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 16,
+      "reused_inferences": 4,
+      "effective_config_fingerprints": [
+        "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+        "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80"
+        ],
+        "bdns": [
+          "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4"
+        ]
+      }
+    },
+    "qwen3.5:4b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "effective_config_fingerprints": [
+        "4c65033876f08175a55015d2dd98d8f36e7622870e4157c8686aa6561c166aa7",
+        "c31a16e836426aa97082de319e1b3bb87fe9976e320eb618b470955cebe47f9e"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "c31a16e836426aa97082de319e1b3bb87fe9976e320eb618b470955cebe47f9e"
+        ],
+        "bdns": [
+          "4c65033876f08175a55015d2dd98d8f36e7622870e4157c8686aa6561c166aa7"
+        ]
+      }
+    },
+    "qwen3.5:2b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "effective_config_fingerprints": [
+        "0cc8d838a7304845dc1bd1d6148a8b9ea59afbcc37a7992d9fd7cba86dacc5cb",
+        "b1d74dead833a42846c4a0d3613c88c6ee78128ac7827b415e8cc24894533e7b"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "b1d74dead833a42846c4a0d3613c88c6ee78128ac7827b415e8cc24894533e7b"
+        ],
+        "bdns": [
+          "0cc8d838a7304845dc1bd1d6148a8b9ea59afbcc37a7992d9fd7cba86dacc5cb"
+        ]
+      }
+    },
+    "qwen3:4b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "effective_config_fingerprints": [
+        "33898834d1236d3c351e05b53298fec108a257041668c2b5de3d95b0c7e91b05",
+        "3caf43ed339771b1801af312fb77fb17fe12cb9c956b130b1f2812b823892687"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "3caf43ed339771b1801af312fb77fb17fe12cb9c956b130b1f2812b823892687"
+        ],
+        "bdns": [
+          "33898834d1236d3c351e05b53298fec108a257041668c2b5de3d95b0c7e91b05"
+        ]
+      }
+    },
+    "phi4-mini:latest": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "effective_config_fingerprints": [
+        "373963c6f19691ef10e0631e63fef4accc815272f05e581b962e640e7779071b",
+        "bec02435a49ca4760ad2649327531e80e71f263acddd4ad0465a6455fcade8a3"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "bec02435a49ca4760ad2649327531e80e71f263acddd4ad0465a6455fcade8a3"
+        ],
+        "bdns": [
+          "373963c6f19691ef10e0631e63fef4accc815272f05e581b962e640e7779071b"
+        ]
+      }
+    },
+    "gemma4:e4b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "effective_config_fingerprints": [
+        "1ef93ed3e57f5332b48491ae301e200b477a800657b4feb6623ccb397e3a8b48",
+        "2251ccfffce1419be3e56b0c598fd2efc28b6eb2d0acdd17f9a3fafa31877b52"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "1ef93ed3e57f5332b48491ae301e200b477a800657b4feb6623ccb397e3a8b48"
+        ],
+        "bdns": [
+          "2251ccfffce1419be3e56b0c598fd2efc28b6eb2d0acdd17f9a3fafa31877b52"
+        ]
+      }
+    },
+    "ministral-3:8b": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "effective_config_fingerprints": [
+        "91ec1327e0c4ce83e6c20f547c10d5c4aa826d4e2428241dbcd36ef822545ded",
+        "f777f3eed25a79c32e18060387dabca0443755a7362707ecbe347db5918770e5"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "91ec1327e0c4ce83e6c20f547c10d5c4aa826d4e2428241dbcd36ef822545ded"
+        ],
+        "bdns": [
+          "f777f3eed25a79c32e18060387dabca0443755a7362707ecbe347db5918770e5"
+        ]
+      }
+    },
+    "gpt-6-luna": {
+      "planned": 20,
+      "complete": 20,
+      "failed": 0,
+      "new_inferences": 19,
+      "reused_inferences": 1,
+      "effective_config_fingerprints": [
+        "5f0360ea053a0d2362e55766ee35b3b60fd3c42c7a53a44e07b617fe271afc38",
+        "64fe7d60baef866f51ef7e67311c45c16d1a739f6d14fc7a66568466f16cdb45"
+      ],
+      "configuration_fingerprints_by_source": {
+        "sedia": [
+          "64fe7d60baef866f51ef7e67311c45c16d1a739f6d14fc7a66568466f16cdb45"
+        ],
+        "bdns": [
+          "5f0360ea053a0d2362e55766ee35b3b60fd3c42c7a53a44e07b617fe271afc38"
+        ]
+      }
+    }
+  },
+  "planned_inferences": 160
+}

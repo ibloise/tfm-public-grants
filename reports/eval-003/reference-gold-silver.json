@@ -1,0 +1,3252 @@
+{
+  "reference_status": "consolidated_provisional",
+  "source_reference": "reports/eval-002-final/reference-v2-rag.json",
+  "human_review_source": "human-review-completed.xlsx",
+  "characterizations": 20,
+  "annotations_expected": 160,
+  "annotations": [
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:summary",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "summary",
+      "original_astra_value": "Subvenciones para desplegar la red de Centros Nacionales de Coordinación con los Estados miembros, con apoyo financiero a terceros.",
+      "reference_value": "Subvenciones para desplegar la red de Centros Nacionales de Coordinación con los Estados miembros, con apoyo financiero a terceros.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:topics",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "topics",
+      "original_astra_value": [
+        "Coordinación nacional y europea",
+        "Redes de centros",
+        "Tecnologías digitales"
+      ],
+      "reference_value": [
+        "Coordinación nacional y europea",
+        "Redes de centros",
+        "Tecnologías digitales"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:sectors",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "sectors",
+      "original_astra_value": [
+        "Tecnología digital"
+      ],
+      "reference_value": [
+        "Tecnología digital"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:activities",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "activities",
+      "original_astra_value": [
+        "Despliegue de la red de Centros Nacionales de Coordinación",
+        "Apoyo financiero a terceros mediante subvenciones en cascada"
+      ],
+      "reference_value": [
+        "Despliegue de la red de Centros Nacionales de Coordinación",
+        "Apoyo financiero a terceros mediante subvenciones en cascada"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:target_entities",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Centros Nacionales de Coordinación"
+      ],
+      "reference_value": [
+        "Centros Nacionales de Coordinación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:geographic_scope",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Unión Europea",
+        "Estados miembros"
+      ],
+      "reference_value": [
+        "Unión Europea",
+        "Estados miembros"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:participation_mode",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462:funding_type",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:summary",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "summary",
+      "original_astra_value": "Convocatoria centrada en el microbioma para mejorar la sostenibilidad y la salud de la ganadería terrestre con un enfoque One Health.",
+      "reference_value": "Convocatoria centrada en el microbioma para mejorar la sostenibilidad y la salud de la ganadería terrestre con un enfoque One Health.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:topics",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "topics",
+      "original_astra_value": [
+        "Microbioma",
+        "Salud animal",
+        "Sostenibilidad ganadera",
+        "One Health"
+      ],
+      "reference_value": [
+        "Microbioma",
+        "Salud animal",
+        "Sostenibilidad ganadera",
+        "One Health"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:sectors",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "sectors",
+      "original_astra_value": [
+        "Ganadería",
+        "Sanidad animal"
+      ],
+      "reference_value": [
+        "Ganadería",
+        "Sanidad animal"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:activities",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "activities",
+      "original_astra_value": [
+        "Investigación e innovación en microbioma ganadero"
+      ],
+      "reference_value": [
+        "Investigación e innovación en microbioma ganadero"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Actividad coherente con el título y el objeto científico; evita extrapolaciones específicas.",
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:target_entities",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Organizaciones de investigación"
+      ],
+      "reference_value": [
+        "Organizaciones de investigación"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Organizaciones de investigación es una categoría orientativa coherente con el objeto científico.",
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:geographic_scope",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Unión Europea",
+        "Países asociados",
+        "Terceros países"
+      ],
+      "reference_value": [
+        "Unión Europea",
+        "Países asociados",
+        "Terceros países"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:participation_mode",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: los fragmentos no establecen la obligatoriedad del consorcio para el topic.",
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f:funding_type",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "field": "funding_type",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: el ejemplo financiero general no acredita el instrumento específico.",
+      "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:summary",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "summary",
+      "original_astra_value": "Subvenciones para proyectos de investigación orientada y no orientada que generen conocimiento y aborden desafíos sociales, junto con formación predoctoral asociada.",
+      "reference_value": "Subvenciones para proyectos de investigación orientada y no orientada que generen conocimiento y aborden desafíos sociales, junto con formación predoctoral asociada.",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Recoge ambas modalidades de investigación y la formación predoctoral asociada.",
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:topics",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "topics",
+      "original_astra_value": [
+        "Generación de conocimiento",
+        "Avance científico",
+        "Desafíos sociales",
+        "Formación predoctoral"
+      ],
+      "reference_value": [
+        "Generación de conocimiento",
+        "Avance científico",
+        "Desafíos sociales",
+        "Formación predoctoral"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Cubre generación de conocimiento, avance científico, desafíos sociales y formación predoctoral.",
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:sectors",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "sectors",
+      "original_astra_value": [
+        "Investigación e innovación",
+        "Educación superior",
+        "Salud",
+        "Agricultura",
+        "Alimentación"
+      ],
+      "reference_value": [
+        "Investigación e innovación",
+        "Educación superior",
+        "Salud",
+        "Agricultura",
+        "Alimentación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:activities",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "activities",
+      "original_astra_value": [
+        "Investigación orientada",
+        "Investigación no orientada",
+        "Tesis doctorales",
+        "Contratación predoctoral",
+        "Estancias de investigación",
+        "Campañas de muestreo",
+        "Toma de datos"
+      ],
+      "reference_value": [
+        "Investigación orientada",
+        "Investigación no orientada",
+        "Tesis doctorales",
+        "Contratación predoctoral",
+        "Estancias de investigación",
+        "Campañas de muestreo",
+        "Toma de datos"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Actuaciones sustentadas; se aceptan actividades integrantes de proyectos más amplios.",
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:target_entities",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Organismos públicos de investigación",
+        "Universidades públicas y privadas",
+        "Entidades sanitarias sin ánimo de lucro",
+        "Institutos de investigación sanitaria",
+        "Centros tecnológicos",
+        "Centros de apoyo a la innovación tecnológica",
+        "Centros de I+D+i sin ánimo de lucro",
+        "Centros públicos de investigación agraria y alimentaria"
+      ],
+      "reference_value": [
+        "Organismos públicos de investigación",
+        "Universidades públicas y privadas",
+        "Entidades sanitarias sin ánimo de lucro",
+        "Institutos de investigación sanitaria",
+        "Centros tecnológicos",
+        "Centros de apoyo a la innovación tecnológica",
+        "Centros de I+D+i sin ánimo de lucro",
+        "Centros públicos de investigación agraria y alimentaria"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Categorías representativas de las entidades destinatarias enumeradas en el extracto.",
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:geographic_scope",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "geographic_scope",
+      "original_astra_value": [],
+      "reference_value": [
+        "España"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "parcialmente_correcto",
+      "observation": "Omisión de España, inferible razonablemente del organismo convocante y referencias al sistema nacional de investigación; no es una delimitación jurídica explícita.",
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:participation_mode",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:funding_type",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:summary",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "summary",
+      "original_astra_value": "Subvenciones Neotec 2026 del CDTI para nuevos proyectos empresariales basados en tecnología y conocimiento investigador, con apoyo adicional a la contratación de doctores y la formación.",
+      "reference_value": "Subvenciones Neotec 2026 del CDTI para nuevos proyectos empresariales basados en tecnología y conocimiento investigador, con apoyo adicional a la contratación de doctores y la formación.",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Recoge el objeto de NEOTEC y los apoyos adicionales a contratación de doctores y formación.",
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:topics",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "topics",
+      "original_astra_value": [
+        "Emprendimiento tecnológico",
+        "Innovación empresarial",
+        "Desarrollo tecnológico",
+        "Talento investigador",
+        "Emprendimiento femenino"
+      ],
+      "reference_value": [
+        "Emprendimiento tecnológico",
+        "Innovación empresarial",
+        "Desarrollo tecnológico",
+        "Talento investigador",
+        "Emprendimiento femenino"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:sectors",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "sectors",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención aceptada: convocatoria tecnológica transversal sin delimitación sectorial concreta.",
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:activities",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "activities",
+      "original_astra_value": [
+        "Nuevos proyectos empresariales",
+        "Desarrollo de tecnología",
+        "Aplicación de conocimiento investigador",
+        "Contratación de doctores",
+        "Capacitación y formación"
+      ],
+      "reference_value": [
+        "Nuevos proyectos empresariales",
+        "Desarrollo de tecnología",
+        "Aplicación de conocimiento investigador",
+        "Contratación de doctores",
+        "Capacitación y formación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:target_entities",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Pequeñas empresas innovadoras",
+        "Sociedades mercantiles",
+        "Empresas de base tecnológica",
+        "Empresas lideradas por mujeres"
+      ],
+      "reference_value": [
+        "Pequeñas empresas innovadoras",
+        "Sociedades mercantiles",
+        "Empresas de base tecnológica",
+        "Empresas lideradas por mujeres"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:geographic_scope",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "España"
+      ],
+      "reference_value": [
+        "España"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:participation_mode",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3:funding_type",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Subvención explícitamente identificada en la convocatoria y los metadatos.",
+      "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:summary",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "summary",
+      "original_astra_value": "Convocatoria orientada a mejorar la capacidad de monitorizar y reducir la contaminación atmosférica procedente de la agricultura.",
+      "reference_value": "Convocatoria orientada a mejorar la capacidad de monitorizar y reducir la contaminación atmosférica procedente de la agricultura.",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Representa fielmente el objetivo de monitorizar y reducir la contaminación atmosférica agrícola.",
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:topics",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "topics",
+      "original_astra_value": [
+        "Contaminación atmosférica",
+        "Emisiones agrícolas",
+        "Monitorización ambiental"
+      ],
+      "reference_value": [
+        "Contaminación atmosférica",
+        "Emisiones agrícolas",
+        "Monitorización ambiental"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:sectors",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "sectors",
+      "original_astra_value": [
+        "Agricultura",
+        "Medio ambiente"
+      ],
+      "reference_value": [
+        "Agricultura",
+        "Medio ambiente"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Agricultura y medio ambiente se deducen directamente del objeto.",
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:activities",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "activities",
+      "original_astra_value": [
+        "Mejora de la monitorización de la contaminación agrícola",
+        "Reducción de la contaminación atmosférica agrícola"
+      ],
+      "reference_value": [
+        "Mejora de la monitorización de la contaminación agrícola",
+        "Reducción de la contaminación atmosférica agrícola"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:target_entities",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "target_entities",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:geographic_scope",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "geographic_scope",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:participation_mode",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "78ca23a9-23ea-453f-8f84-f61ce2149467:funding_type",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "field": "funding_type",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "78ca23a9-23ea-453f-8f84-f61ce2149467",
+      "inference_id": "cef3168a-5093-422c-b372-8c09dac5bced",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:summary",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "summary",
+      "original_astra_value": "Asociación europea cofinanciada para impulsar la resiliencia del patrimonio cultural mediante investigación, innovación y coordinación de iniciativas nacionales y regionales.",
+      "reference_value": "Asociación europea cofinanciada para impulsar la resiliencia del patrimonio cultural mediante investigación, innovación y coordinación de iniciativas nacionales y regionales.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:topics",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "topics",
+      "original_astra_value": [
+        "Resiliencia del patrimonio cultural",
+        "Investigación e innovación",
+        "Cooperación científica"
+      ],
+      "reference_value": [
+        "Resiliencia del patrimonio cultural",
+        "Investigación e innovación",
+        "Cooperación científica"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:sectors",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "sectors",
+      "original_astra_value": [
+        "Patrimonio cultural",
+        "Investigación"
+      ],
+      "reference_value": [
+        "Patrimonio cultural",
+        "Investigación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:activities",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "activities",
+      "original_astra_value": [
+        "Coordinación de investigación nacional y regional",
+        "Investigación interdisciplinar",
+        "Gestión e intercambio de resultados",
+        "Participación ciudadana"
+      ],
+      "reference_value": [
+        "Coordinación de investigación nacional y regional",
+        "Investigación interdisciplinar",
+        "Gestión e intercambio de resultados",
+        "Participación ciudadana"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:target_entities",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Organizaciones de investigación",
+        "Organismos europeos",
+        "Asociaciones",
+        "Infraestructuras de investigación"
+      ],
+      "reference_value": [
+        "Organizaciones de investigación",
+        "Organismos europeos",
+        "Asociaciones",
+        "Infraestructuras de investigación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:geographic_scope",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Unión Europea",
+        "Países asociados"
+      ],
+      "reference_value": [
+        "Unión Europea",
+        "Países asociados"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Caracterización orientativa coherente con la asociación europea; no implica una lista exhaustiva de países elegibles.",
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:participation_mode",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "participation_mode",
+      "original_astra_value": "consortium",
+      "reference_value": "consortium",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f:funding_type",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "6cbb93a5-83d0-453e-b266-f44a65f0b33f",
+      "inference_id": "0b78ea39-783c-4158-ac9b-481988b8d911",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:summary",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "summary",
+      "original_astra_value": "Impulso a la innovación en inteligencia artificial orientada a retos en los sectores prioritarios de Apply AI, en el marco de la asociación de IA, datos y robótica.",
+      "reference_value": "Impulso a la innovación en inteligencia artificial orientada a retos en los sectores prioritarios de Apply AI, en el marco de la asociación de IA, datos y robótica.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:topics",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "topics",
+      "original_astra_value": [
+        "Inteligencia artificial",
+        "Innovación orientada a retos"
+      ],
+      "reference_value": [
+        "Inteligencia artificial",
+        "Innovación orientada a retos"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:sectors",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "sectors",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:activities",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "activities",
+      "original_astra_value": [
+        "Investigación e innovación en IA",
+        "Soluciones de IA para retos sectoriales"
+      ],
+      "reference_value": [
+        "Investigación e innovación en IA",
+        "Soluciones de IA para retos sectoriales"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:target_entities",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "target_entities",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención defendible: el título y los documentos generales no identifican destinatarios específicos.",
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:geographic_scope",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "geographic_scope",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:participation_mode",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "89eb87df-65e6-40be-ab05-a06002a103be:funding_type",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "field": "funding_type",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "89eb87df-65e6-40be-ab05-a06002a103be",
+      "inference_id": "137a2574-c790-425a-ae30-9e971c554f30",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:summary",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "summary",
+      "original_astra_value": "Investigación sobre la integración de las exposiciones relacionadas con el clima en la exposición humana y su evolución ante el cambio climático.",
+      "reference_value": "Investigación sobre la integración de las exposiciones relacionadas con el clima en la exposición humana y su evolución ante el cambio climático.",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Resumen fiel al título original; evita extrapolar documentación general.",
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:topics",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "topics",
+      "original_astra_value": [
+        "Cambio climático",
+        "Exposición humana",
+        "Salud ambiental"
+      ],
+      "reference_value": [
+        "Cambio climático",
+        "Exposición humana",
+        "Salud ambiental"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:sectors",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "sectors",
+      "original_astra_value": [
+        "Salud",
+        "Medio ambiente"
+      ],
+      "reference_value": [
+        "Salud",
+        "Medio ambiente"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:activities",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "activities",
+      "original_astra_value": [
+        "Integración de exposiciones climáticas",
+        "Caracterización de cambios en la exposición humana"
+      ],
+      "reference_value": [
+        "Integración de exposiciones climáticas",
+        "Caracterización de cambios en la exposición humana"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:target_entities",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "target_entities",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:geographic_scope",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "geographic_scope",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: disposiciones geográficas genéricas o condicionales sin concreción del topic.",
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:participation_mode",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "4caddf14-acca-4726-9e78-2fe67b1f9045:funding_type",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "field": "funding_type",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "4caddf14-acca-4726-9e78-2fe67b1f9045",
+      "inference_id": "0f319d45-8394-488c-9d0a-bc59eabe7d75",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:summary",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "summary",
+      "original_astra_value": "Impulsa el potencial de EOSC para la valorización del conocimiento y la colaboración entre industria y academia.",
+      "reference_value": "Impulsa el potencial de EOSC para la valorización del conocimiento y la colaboración entre industria y academia.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:topics",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "topics",
+      "original_astra_value": [
+        "EOSC",
+        "Valorización del conocimiento",
+        "Colaboración industria-academia"
+      ],
+      "reference_value": [
+        "EOSC",
+        "Valorización del conocimiento",
+        "Colaboración industria-academia"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Representa los conceptos fundamentales del título sin extrapolar documentación general.",
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:sectors",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "sectors",
+      "original_astra_value": [
+        "Investigación",
+        "Industria",
+        "Infraestructuras de investigación"
+      ],
+      "reference_value": [
+        "Investigación",
+        "Industria",
+        "Infraestructuras de investigación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:activities",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "activities",
+      "original_astra_value": [
+        "Fortalecimiento de EOSC",
+        "Valorización del conocimiento",
+        "Colaboración entre industria y academia"
+      ],
+      "reference_value": [
+        "Fortalecimiento de EOSC",
+        "Valorización del conocimiento",
+        "Colaboración entre industria y academia"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:target_entities",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Universidades",
+        "Empresas",
+        "Organismos de investigación",
+        "Consorcios de infraestructuras de investigación"
+      ],
+      "reference_value": [
+        "Universidades",
+        "Empresas",
+        "Organismos de investigación",
+        "Consorcios de infraestructuras de investigación"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Categorías orientativas coherentes con la colaboración industria-academia; no constituyen confirmación jurídica.",
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:geographic_scope",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Estados miembros de la UE",
+        "Países asociados",
+        "Terceros países no asociados"
+      ],
+      "reference_value": [
+        "Estados miembros de la UE",
+        "Países asociados",
+        "Terceros países no asociados"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:participation_mode",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "participation_mode",
+      "original_astra_value": "consortium",
+      "reference_value": "consortium",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "La regla general disponible sustenta el consorcio; posibles excepciones específicas quedan sin verificar.",
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24:funding_type",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "23050d86-b0d7-4938-bcb1-b2dda8b8bd24",
+      "inference_id": "d97ab9ad-6eaf-4542-aa47-c39beaa18d5f",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:summary",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "summary",
+      "original_astra_value": "Subvenciones para medidas de información sobre la Política Agrícola Común (PAC), con una financiación del 60 % de los costes subvencionables.",
+      "reference_value": "Subvenciones para medidas de información sobre la Política Agrícola Común (PAC), con una financiación del 60 % de los costes subvencionables.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:topics",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "topics",
+      "original_astra_value": [
+        "Política Agrícola Común",
+        "Información sobre políticas agrarias"
+      ],
+      "reference_value": [
+        "Política Agrícola Común",
+        "Información sobre políticas agrarias"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:sectors",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "sectors",
+      "original_astra_value": [
+        "Agricultura",
+        "Comunicación"
+      ],
+      "reference_value": [
+        "Agricultura",
+        "Comunicación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:activities",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "activities",
+      "original_astra_value": [
+        "Medidas de información sobre la PAC"
+      ],
+      "reference_value": [
+        "Medidas de información sobre la PAC"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:target_entities",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Asociaciones",
+        "Agrupaciones de interés",
+        "Organizaciones internacionales",
+        "Empresas",
+        "Personas autónomas"
+      ],
+      "reference_value": [
+        "Asociaciones",
+        "Agrupaciones de interés",
+        "Organizaciones internacionales",
+        "Empresas",
+        "Personas autónomas"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:geographic_scope",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "geographic_scope",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: se recuperan referencias a apartados geográficos, pero no su contenido concreto.",
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:participation_mode",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "ccfa6243-715c-49a7-9693-daba525d50ff:funding_type",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "identifier": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "El instrumento es una subvención; la combinación de modalidades de costes no implica financiación mixta.",
+      "classification_id": "ccfa6243-715c-49a7-9693-daba525d50ff",
+      "inference_id": "2c5235aa-c37f-4e95-9377-85fd80eb089e",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:summary",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "summary",
+      "original_astra_value": "European City Facility, vinculada a LIFE-2025-CET, contempla participación en consorcio. Los fragmentos aportados no permiten precisar sus objetivos y actividades: incluyen contenidos de otros ámbitos y ejemplos generales de financiación.",
+      "reference_value": "European City Facility, vinculada a LIFE-2025-CET, contempla participación en consorcio. Los fragmentos aportados no permiten precisar sus objetivos y actividades: incluyen contenidos de otros ámbitos y ejemplos generales de financiación.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:topics",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "topics",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: los fragmentos temáticos no son inequívocamente atribuibles al topic.",
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:sectors",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "sectors",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: no se acredita la aplicabilidad de los fragmentos sectoriales al topic.",
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:activities",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "activities",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: las actividades recuperadas no se atribuyen inequívocamente al topic.",
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:target_entities",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "target_entities",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:geographic_scope",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Países elegibles no especificados"
+      ],
+      "reference_value": [
+        "Países elegibles no especificados"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:participation_mode",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "participation_mode",
+      "original_astra_value": "consortium",
+      "reference_value": "consortium",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "El documento identifica expresamente el topic y exige al menos tres solicitantes de países distintos.",
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "5ca84033-c266-40d6-965e-0194bc49b0e0:funding_type",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "field": "funding_type",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención aceptada: los ejemplos generales no acreditan el instrumento específico del topic.",
+      "classification_id": "5ca84033-c266-40d6-965e-0194bc49b0e0",
+      "inference_id": "50d589a4-521c-4cd0-9f71-688c88a01661",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:summary",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "summary",
+      "original_astra_value": "Iniciativas conjuntas de clústeres para la recuperación europea, con impacto esperado en la innovación de productos y procesos de las pymes.",
+      "reference_value": "Iniciativas conjuntas de clústeres para la recuperación europea, con impacto esperado en la innovación de productos y procesos de las pymes.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:topics",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "topics",
+      "original_astra_value": [
+        "Recuperación europea",
+        "Cooperación entre clústeres",
+        "Innovación empresarial"
+      ],
+      "reference_value": [
+        "Recuperación europea",
+        "Cooperación entre clústeres",
+        "Innovación empresarial"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:sectors",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "sectors",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:activities",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "activities",
+      "original_astra_value": [
+        "Iniciativas conjuntas de clústeres",
+        "Desarrollo y mejora de productos",
+        "Innovación en procesos empresariales",
+        "Difusión de resultados"
+      ],
+      "reference_value": [
+        "Iniciativas conjuntas de clústeres",
+        "Desarrollo y mejora de productos",
+        "Innovación en procesos empresariales",
+        "Difusión de resultados"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:target_entities",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Organizaciones de clústeres",
+        "Pymes"
+      ],
+      "reference_value": [
+        "Organizaciones de clústeres",
+        "Pymes"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:geographic_scope",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Europa"
+      ],
+      "reference_value": [
+        "Europa"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:participation_mode",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d:funding_type",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "field": "funding_type",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "3730c0b0-3907-4eaa-bc17-671045c24a5d",
+      "inference_id": "4f344a34-ded5-49dc-b233-57dd4c98bd2b",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:summary",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "summary",
+      "original_astra_value": "Subvenciones de la AECID para acciones de innovación y conocimiento en cooperación al desarrollo en 2026.",
+      "reference_value": "Subvenciones de la AECID para acciones de innovación y conocimiento en cooperación al desarrollo en 2026.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:topics",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "topics",
+      "original_astra_value": [
+        "Cooperación al desarrollo",
+        "Innovación",
+        "Conocimiento",
+        "Alianzas multiactor"
+      ],
+      "reference_value": [
+        "Cooperación al desarrollo",
+        "Innovación",
+        "Conocimiento",
+        "Alianzas multiactor"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Temas coherentes con las acciones de innovación, conocimiento y alianzas multiactor.",
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:sectors",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "sectors",
+      "original_astra_value": [
+        "Cooperación internacional",
+        "Economía social",
+        "Ámbito académico",
+        "Investigación"
+      ],
+      "reference_value": [
+        "Cooperación internacional",
+        "Economía social",
+        "Ámbito académico",
+        "Investigación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:activities",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "activities",
+      "original_astra_value": [
+        "Acciones de innovación para el desarrollo",
+        "Acciones de conocimiento"
+      ],
+      "reference_value": [
+        "Acciones de innovación para el desarrollo",
+        "Acciones de conocimiento"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:target_entities",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Empresas",
+        "Entidades de economía social",
+        "ONGD",
+        "Universidades",
+        "Fundaciones universitarias",
+        "Centros de investigación"
+      ],
+      "reference_value": [
+        "Empresas",
+        "Entidades de economía social",
+        "ONGD",
+        "Universidades",
+        "Fundaciones universitarias",
+        "Centros de investigación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:geographic_scope",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "geographic_scope",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:participation_mode",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "participation_mode",
+      "original_astra_value": "both",
+      "reference_value": "both",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Las acciones de innovación requieren agrupación y las de conocimiento admiten ambas modalidades.",
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "818a1e77-1996-44dd-8297-de21b4fff35e:funding_type",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "identifier": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "818a1e77-1996-44dd-8297-de21b4fff35e",
+      "inference_id": "159e68de-3cd0-49ee-be99-72e44668234f",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:summary",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "summary",
+      "original_astra_value": "Subvenciones para proyectos de entidades sin ánimo de lucro que impulsen la promoción, profesionalización, innovación y desarrollo del sector cultural y creativo.",
+      "reference_value": "Subvenciones para proyectos de entidades sin ánimo de lucro que impulsen la promoción, profesionalización, innovación y desarrollo del sector cultural y creativo.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:topics",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "topics",
+      "original_astra_value": [
+        "Promoción cultural",
+        "Innovación digital",
+        "Profesionalización",
+        "Empleo cultural",
+        "Igualdad de género",
+        "Internacionalización",
+        "Propiedad intelectual",
+        "Acceso a la cultura",
+        "Sostenibilidad",
+        "Objetivos de Desarrollo Sostenible",
+        "Mecenazgo",
+        "Equilibrio territorial"
+      ],
+      "reference_value": [
+        "Promoción cultural",
+        "Innovación digital",
+        "Profesionalización",
+        "Empleo cultural",
+        "Igualdad de género",
+        "Internacionalización",
+        "Propiedad intelectual",
+        "Acceso a la cultura",
+        "Sostenibilidad",
+        "Objetivos de Desarrollo Sostenible",
+        "Mecenazgo",
+        "Equilibrio territorial"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Las etiquetas representan las finalidades culturales recogidas en el extracto.",
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:sectors",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "sectors",
+      "original_astra_value": [
+        "Cultura",
+        "Industrias creativas"
+      ],
+      "reference_value": [
+        "Cultura",
+        "Industrias creativas"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:activities",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "activities",
+      "original_astra_value": [
+        "Promoción y difusión de contenidos culturales",
+        "Difusión de productos y servicios culturales",
+        "Proyectos de innovación y tecnologías digitales",
+        "Formación de profesionales culturales",
+        "Dinamización y articulación del sector cultural",
+        "Internacionalización cultural",
+        "Defensa de la propiedad intelectual",
+        "Promoción del acceso a la cultura",
+        "Proyectos de sostenibilidad cultural",
+        "Impulso del mecenazgo y la financiación privada",
+        "Alianzas entre operadores culturales"
+      ],
+      "reference_value": [
+        "Promoción y difusión de contenidos culturales",
+        "Difusión de productos y servicios culturales",
+        "Proyectos de innovación y tecnologías digitales",
+        "Formación de profesionales culturales",
+        "Dinamización y articulación del sector cultural",
+        "Internacionalización cultural",
+        "Defensa de la propiedad intelectual",
+        "Promoción del acceso a la cultura",
+        "Proyectos de sostenibilidad cultural",
+        "Impulso del mecenazgo y la financiación privada",
+        "Alianzas entre operadores culturales"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:target_entities",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Entidades sin ánimo de lucro"
+      ],
+      "reference_value": [
+        "Entidades sin ánimo de lucro"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:geographic_scope",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "España",
+        "Unión Europea",
+        "Espacio Económico Europeo",
+        "Internacional"
+      ],
+      "reference_value": [
+        "España"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "parcialmente_correcto",
+      "observation": "Mezcla nacionalidad de beneficiarios y objetivos de internacionalización con ámbito territorial; se prioriza España.",
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:participation_mode",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:funding_type",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "identifier": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97",
+      "inference_id": "106ad20f-8453-44cf-a2e8-0a8d48eb4d26",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:summary",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "summary",
+      "original_astra_value": "Subvenciones de 2026 a municipios aragoneses para construir viviendas públicas de alquiler o rehabilitar edificaciones destinadas a ese fin.",
+      "reference_value": "Subvenciones de 2026 a municipios aragoneses para construir viviendas públicas de alquiler o rehabilitar edificaciones destinadas a ese fin.",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Resumen fiel al objeto y destinatarios de la convocatoria.",
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:topics",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "topics",
+      "original_astra_value": [
+        "Vivienda pública",
+        "Alquiler",
+        "Rehabilitación de edificios"
+      ],
+      "reference_value": [
+        "Vivienda pública",
+        "Alquiler",
+        "Rehabilitación de edificios"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:sectors",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "sectors",
+      "original_astra_value": [
+        "Vivienda",
+        "Construcción"
+      ],
+      "reference_value": [
+        "Vivienda",
+        "Construcción"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:activities",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "activities",
+      "original_astra_value": [
+        "Construcción de viviendas públicas de alquiler",
+        "Rehabilitación de edificaciones para alquiler público"
+      ],
+      "reference_value": [
+        "Construcción de viviendas públicas de alquiler",
+        "Rehabilitación de edificaciones para alquiler público"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:target_entities",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Municipios"
+      ],
+      "reference_value": [
+        "Municipios"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Identificación inequívoca de municipios; la delimitación territorial corresponde a otro campo.",
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:geographic_scope",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Aragón"
+      ],
+      "reference_value": [
+        "Aragón"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:participation_mode",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "85ae2673-b17f-4341-b08d-1febffe24ff1:funding_type",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "identifier": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Subvención identificada inequívocamente en metadatos y documento específico.",
+      "classification_id": "85ae2673-b17f-4341-b08d-1febffe24ff1",
+      "inference_id": "47f4403b-0695-48d5-b753-1f2333325d18",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:summary",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "summary",
+      "original_astra_value": "Subvenciones de 2026 para proyectos de entidades sin ánimo de lucro en Aragón sobre familias, infancia y adolescencia, incluida la conciliación personal, familiar y laboral.",
+      "reference_value": "Subvenciones de 2026 para proyectos de entidades sin ánimo de lucro en Aragón sobre familias, infancia y adolescencia, incluida la conciliación personal, familiar y laboral.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:topics",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "topics",
+      "original_astra_value": [
+        "Familias",
+        "Infancia",
+        "Adolescencia",
+        "Conciliación personal, familiar y laboral"
+      ],
+      "reference_value": [
+        "Familias",
+        "Infancia",
+        "Adolescencia",
+        "Conciliación personal, familiar y laboral"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:sectors",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "sectors",
+      "original_astra_value": [
+        "Servicios sociales",
+        "Apoyo familiar"
+      ],
+      "reference_value": [
+        "Servicios sociales",
+        "Apoyo familiar"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Servicios sociales y apoyo familiar representan adecuadamente el ámbito sectorial.",
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:activities",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "activities",
+      "original_astra_value": [
+        "Proyectos de conciliación para familias con hijos"
+      ],
+      "reference_value": [
+        "Proyectos de conciliación para familias con hijos"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Identifica la línea de conciliación descrita en los fragmentos disponibles.",
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:target_entities",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Entidades sin ánimo de lucro"
+      ],
+      "reference_value": [
+        "Entidades sin ánimo de lucro"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:geographic_scope",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Aragón"
+      ],
+      "reference_value": [
+        "Aragón"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:participation_mode",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: no se establece la participación individual como única modalidad.",
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3:funding_type",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "identifier": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "dc4fb269-2f43-45cc-b3a0-f6eb4a56ebc3",
+      "inference_id": "2e6872c6-2497-4ce1-b1c7-3efef23c93c8",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:summary",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "summary",
+      "original_astra_value": "Subvenciones para actuaciones de los CEEIs de Castilla-La Mancha que impulsen el emprendimiento innovador, la capacitación empresarial y la adopción de tecnologías avanzadas.",
+      "reference_value": "Subvenciones para actuaciones de los CEEIs de Castilla-La Mancha que impulsen el emprendimiento innovador, la capacitación empresarial y la adopción de tecnologías avanzadas.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:topics",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "topics",
+      "original_astra_value": [
+        "Emprendimiento innovador",
+        "Innovación regional",
+        "Especialización inteligente",
+        "Transición industrial",
+        "Adopción tecnológica",
+        "Cultura innovadora"
+      ],
+      "reference_value": [
+        "Emprendimiento innovador",
+        "Innovación regional",
+        "Especialización inteligente",
+        "Transición industrial",
+        "Adopción tecnológica",
+        "Cultura innovadora"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:sectors",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "sectors",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:activities",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "activities",
+      "original_astra_value": [
+        "Apoyo al inicio y consolidación empresarial",
+        "Capacitación empresarial",
+        "Asesoramiento sobre financiación",
+        "Asesoramiento sobre tecnologías avanzadas",
+        "Asesoramiento especializado para el crecimiento empresarial",
+        "Colaboración con agentes de innovación"
+      ],
+      "reference_value": [
+        "Apoyo al inicio y consolidación empresarial",
+        "Capacitación empresarial",
+        "Asesoramiento sobre financiación",
+        "Asesoramiento sobre tecnologías avanzadas",
+        "Asesoramiento especializado para el crecimiento empresarial",
+        "Colaboración con agentes de innovación"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:target_entities",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Centros Europeos de Empresas e Innovación (CEEIs)"
+      ],
+      "reference_value": [
+        "Centros Europeos de Empresas e Innovación (CEEIs)"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:geographic_scope",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Castilla-La Mancha"
+      ],
+      "reference_value": [
+        "Castilla-La Mancha"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:participation_mode",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc:funding_type",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "identifier": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "36847af6-90d6-443b-b5d3-9b1ed33539bc",
+      "inference_id": "d20142c5-69e3-4c65-9201-359d63db75ee",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:summary",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "summary",
+      "original_astra_value": "Subvenciones para mejorar la competitividad de autónomos, microempresas y pequeñas empresas de Zaragoza, con una línea específica para sistemas de caja registradora homologados y facturación electrónica.",
+      "reference_value": "Subvenciones para mejorar la competitividad de autónomos, microempresas y pequeñas empresas de Zaragoza, con una línea específica para sistemas de caja registradora homologados y facturación electrónica.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:topics",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "topics",
+      "original_astra_value": [
+        "Competitividad empresarial",
+        "Facturación electrónica",
+        "Sistemas de caja registradora"
+      ],
+      "reference_value": [
+        "Competitividad empresarial",
+        "Facturación electrónica",
+        "Sistemas de caja registradora"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:sectors",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "sectors",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:activities",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "activities",
+      "original_astra_value": [
+        "Acciones de mejora de la competitividad",
+        "Implantación de cajas registradoras homologadas",
+        "Implantación de facturación electrónica"
+      ],
+      "reference_value": [
+        "Acciones de mejora de la competitividad",
+        "Implantación de cajas registradoras homologadas",
+        "Implantación de facturación electrónica"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:target_entities",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Autónomos",
+        "Microempresas",
+        "Pequeñas empresas"
+      ],
+      "reference_value": [
+        "Autónomos",
+        "Microempresas",
+        "Pequeñas empresas"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:geographic_scope",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Municipio de Zaragoza"
+      ],
+      "reference_value": [
+        "Municipio de Zaragoza"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:participation_mode",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "d69b834a-e439-4de0-bacf-a323cf803ba0:funding_type",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "identifier": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "d69b834a-e439-4de0-bacf-a323cf803ba0",
+      "inference_id": "045861c8-412f-484c-ae89-a381b4d8d6d8",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:summary",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "summary",
+      "original_astra_value": "Subvenciones del Ayuntamiento de Zaragoza para renovar taxis mediante la adquisición o transformación de vehículos eléctricos, híbridos y de gas en 2026.",
+      "reference_value": "Subvenciones del Ayuntamiento de Zaragoza para renovar taxis mediante la adquisición o transformación de vehículos eléctricos, híbridos y de gas en 2026.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:topics",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "topics",
+      "original_astra_value": [
+        "Renovación del taxi",
+        "Movilidad eléctrica",
+        "Vehículos híbridos",
+        "Vehículos de gas"
+      ],
+      "reference_value": [
+        "Renovación del taxi",
+        "Movilidad eléctrica",
+        "Vehículos híbridos",
+        "Vehículos de gas"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:sectors",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "sectors",
+      "original_astra_value": [
+        "Taxi",
+        "Transporte de viajeros"
+      ],
+      "reference_value": [
+        "Taxi",
+        "Transporte de viajeros"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:activities",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "activities",
+      "original_astra_value": [
+        "Adquisición de vehículos",
+        "Transformación de vehículos",
+        "Renovación de taxis"
+      ],
+      "reference_value": [
+        "Adquisición de vehículos",
+        "Transformación de vehículos",
+        "Renovación de taxis"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:target_entities",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Operadores de taxi"
+      ],
+      "reference_value": [
+        "Operadores de taxi"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:geographic_scope",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Zaragoza"
+      ],
+      "reference_value": [
+        "Zaragoza"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:participation_mode",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0:funding_type",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "identifier": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "5ec352b8-d626-4a0c-a72a-7bbe25eeced0",
+      "inference_id": "670f961c-7241-40d6-82e5-3a04d9485f3f",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:summary",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "summary",
+      "original_astra_value": "Ayudas municipales de Bocairent para estimular el emprendimiento mediante la financiación de gastos de inicio y funcionamiento de nuevas actividades económicas.",
+      "reference_value": "Ayudas municipales de Bocairent para estimular el emprendimiento mediante la financiación de gastos de inicio y funcionamiento de nuevas actividades económicas.",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:topics",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "topics",
+      "original_astra_value": [
+        "Emprendimiento",
+        "Creación de empresas"
+      ],
+      "reference_value": [
+        "Emprendimiento",
+        "Creación de empresas"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:sectors",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "sectors",
+      "original_astra_value": [],
+      "reference_value": [],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Abstención justificada: emprendimiento transversal sin delimitación sectorial.",
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:activities",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "activities",
+      "original_astra_value": [
+        "Puesta en marcha de negocios",
+        "Cuotas de Seguridad Social",
+        "Trámites y licencias",
+        "Notaría y registro mercantil",
+        "Asesoría fiscal, contable y laboral",
+        "Seguro de responsabilidad civil",
+        "Promoción y publicidad",
+        "Formación empresarial",
+        "Cuotas de asociaciones",
+        "Alquileres y suministros",
+        "Adquisición de equipamiento y mobiliario",
+        "Reformas y decoración",
+        "Sistemas de seguridad",
+        "Adaptación a normas de seguridad y protocolos sanitarios"
+      ],
+      "reference_value": [
+        "Puesta en marcha de negocios",
+        "Cuotas de Seguridad Social",
+        "Trámites y licencias",
+        "Notaría y registro mercantil",
+        "Asesoría fiscal, contable y laboral",
+        "Seguro de responsabilidad civil",
+        "Promoción y publicidad",
+        "Formación empresarial",
+        "Cuotas de asociaciones",
+        "Alquileres y suministros",
+        "Adquisición de equipamiento y mobiliario",
+        "Reformas y decoración",
+        "Sistemas de seguridad",
+        "Adaptación a normas de seguridad y protocolos sanitarios"
+      ],
+      "reference_level": "gold",
+      "human_review_status": "correcto",
+      "observation": "Se acepta incluir conceptos de gasto subvencionable relevantes para el descubrimiento de oportunidades.",
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:target_entities",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "target_entities",
+      "original_astra_value": [
+        "Personas emprendedoras",
+        "Personas jurídicas con nueva actividad económica"
+      ],
+      "reference_value": [
+        "Personas emprendedoras",
+        "Personas jurídicas con nueva actividad económica"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:geographic_scope",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "geographic_scope",
+      "original_astra_value": [
+        "Bocairent"
+      ],
+      "reference_value": [
+        "Bocairent"
+      ],
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:participation_mode",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "participation_mode",
+      "original_astra_value": "unknown",
+      "reference_value": "unknown",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    },
+    {
+      "annotation_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c:funding_type",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "identifier": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "field": "funding_type",
+      "original_astra_value": "grant",
+      "reference_value": "grant",
+      "reference_level": "silver",
+      "human_review_status": "not_reviewed",
+      "observation": null,
+      "classification_id": "1ea1c97e-5fff-4ad0-9831-6bd21263bf4c",
+      "inference_id": "6fdcaa3d-19e2-4dc6-afa8-d1bbb6ffee72",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774"
+    }
+  ],
+  "review_counts": {
+    "correcto": 38,
+    "parcialmente_correcto": 2
+  },
+  "level_counts": {
+    "silver": 120,
+    "gold": 40
+  },
+  "corrections": [
+    {
+      "annotation_id": "14a4cbaa-e493-41cb-9d70-e07d63a1df97:geographic_scope",
+      "reference_value": [
+        "España"
+      ]
+    },
+    {
+      "annotation_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437:geographic_scope",
+      "reference_value": [
+        "España"
+      ]
+    }
+  ],
+  "validation": {
+    "identifier_based_join": true,
+    "duplicates": 0,
+    "unmatched_reviews": 0,
+    "unreviewed_original_annotations": 120
+  }
+}

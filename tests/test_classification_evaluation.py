@@ -135,7 +135,9 @@ def test_context_modes_coexist_and_rag_records_selected_evidence(tmp_path, monke
     monkeypatch.setattr("public_grants.llm.runtime.ModelRuntime.provider_for_model", lambda self, model, **kwargs: object())
     monkeypatch.setattr("public_grants.llm.runtime.ModelRuntime.prepare_model", lambda self, provider, model, **kwargs: {"gpu": "100%"})
     monkeypatch.setattr("public_grants.classification.evaluation.ClassificationEvaluation._preflight_identity", staticmethod(lambda provider, provider_name, model: {"name": model, "digest": "fixture"}))
+    received_contexts = []
     def fake_classify(context, model, provider, **kwargs):
+        received_contexts.append(context)
         from public_grants.classification.service import OUTPUT_SCHEMA, classification_prompt
         from public_grants.llm import GenerationRequest, generation_preflight
         system, user = classification_prompt(context)
@@ -168,4 +170,34 @@ def test_context_modes_coexist_and_rag_records_selected_evidence(tmp_path, monke
     assert exported["exported"] == 1
     payload = __import__("json").loads((tmp_path / "rag.json").read_text(encoding="utf-8"))
     assert payload["items"][0]["inference_trace"]["finish_reason"] == "stop"
+
+    frozen_reference = tmp_path / "frozen-reference.json"
+    evaluation.export(
+        frozen_reference,
+        experiment_id="mode-test",
+        model="qwen3.5:9b",
+        context_mode="rag",
+        identifiers=["B-1"],
+    )
+    frozen_context = rows[0]["attempt"]["context"]
+    frozen_fingerprint = rows[0]["context_fingerprint"]
+    monkeypatch.setattr(
+        "public_grants.classification.evaluation.build_classification_context",
+        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("RAG no debe reconstruirse")),
+    )
+    frozen_run = evaluation.run(
+        model="qwen3.5:4b",
+        grant_ids=["B-1"],
+        context_mode="rag",
+        context_reference=str(frozen_reference),
+        run_id="frozen-test",
+    )
+    assert frozen_run["results"][0]["context_fingerprint"] == frozen_fingerprint
+    assert received_contexts[-1] == frozen_context
+    frozen_status = evaluation.status(
+        experiment_id="mode-test", model="qwen3.5:4b", run_id="frozen-test", context_mode="rag"
+    )
+    trace = frozen_status[0]["attempt"]
+    assert trace["frozen_context_reference"]["context_fingerprint"] == frozen_fingerprint
+    assert trace["context_trace"] == rows[0]["attempt"]["context_trace"]
     engine.dispose()

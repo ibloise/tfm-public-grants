@@ -65,6 +65,49 @@ class ClassificationEvaluation:
             for x in ids
         ]
 
+    def _load_context_reference(self, path):
+        """Carga y valida contextos RAG persistidos sin volver a recuperar documentos."""
+        source = Path(path)
+        raw = source.read_bytes()
+        payload = json.loads(raw)
+        if payload.get("context_mode") not in (None, "rag"):
+            raise ValueError("La referencia congelada no contiene contextos RAG.")
+        if payload.get("issues") and any(payload["issues"].get(key) for key in ("missing", "incomplete", "ambiguous", "errors")):
+            raise ValueError("La referencia congelada contiene resultados incompletos o ambiguos.")
+        items = {}
+        for row in payload.get("items", []):
+            key = (row.get("source"), str(row.get("identifier")))
+            if key in items:
+                raise ValueError(f"Convocatoria duplicada en referencia congelada: {key}.")
+            context = row.get("context")
+            trace = row.get("context_trace")
+            if row.get("status") != "complete" or not isinstance(context, dict) or not isinstance(trace, dict):
+                raise ValueError(f"Contexto o caracterización incompletos en referencia: {key}.")
+            if trace.get("mode") != "rag":
+                raise ValueError(f"Modalidad contextual inesperada en referencia: {key}.")
+            context_fp = classification_context_fingerprint(context, trace)
+            if context_fp != row.get("context_fingerprint"):
+                raise ValueError(f"Fingerprint de contexto no coincide en referencia: {key}.")
+            selected = trace.get("selected_chunks", [])
+            embedded = [item.get("chunk_id") for item in context.get("documents", [])]
+            if selected != embedded:
+                raise ValueError(f"Chunks del contexto no coinciden con la traza: {key}.")
+            system_prompt, user_prompt = classification_prompt(context)
+            prompt_fp = _fingerprint({
+                "classifier_version": CLASSIFIER_VERSION,
+                "system_prompt": system_prompt,
+                "user_prompt": user_prompt,
+                "output_schema": OUTPUT_SCHEMA,
+            })
+            if prompt_fp != row.get("prompt_fingerprint"):
+                raise ValueError(f"Fingerprint de prompt no coincide en referencia: {key}.")
+            items[key] = row
+        return {
+            "run_id": payload.get("run_id"),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "items": items,
+        }
+
     def inspect(self):
         rows = []
         with self.app.sessions() as session:
@@ -157,6 +200,7 @@ class ClassificationEvaluation:
         retry_failed=False,
         run_id="eval-001",
         context_mode="metadata",
+        context_reference=None,
     ):
         limits = self.app.config.inference.per_role.get("classification", {})
         max_tokens = max_tokens or limits.get(
@@ -172,9 +216,21 @@ class ClassificationEvaluation:
             wanted = set(grant_ids)
             selected = [item for item in selected if item[2] in wanted]
 
+        frozen_reference = None
+        if context_reference:
+            if context_mode != "rag":
+                raise ValueError("Los contextos congelados solo pueden utilizarse en modalidad rag.")
+            frozen_reference = self._load_context_reference(context_reference)
+            missing = [
+                (source, identifier) for source, _stratum, identifier in selected
+                if (source, str(identifier)) not in frozen_reference["items"]
+            ]
+            if missing:
+                raise ValueError(f"La referencia congelada no contiene las convocatorias seleccionadas: {missing}.")
+
         runtime = ModelRuntime(self.app.config, self.app.sessions)
         retrieval = None
-        if context_mode == "rag":
+        if context_mode == "rag" and frozen_reference is None:
             from ..retrieval.service import CorpusRetrieval
 
             retrieval = CorpusRetrieval(
@@ -215,16 +271,26 @@ class ClassificationEvaluation:
                 if grant is None:
                     outputs.append({"identifier": official_id, "status": "missing"})
                     continue
-                context, context_trace = build_classification_context(
-                    grant,
-                    mode=context_mode,
-                    retrieval=retrieval,
-                    context_window=context_window,
-                    max_tokens=max_tokens,
-                    documents_per_query=self.app.config.classification_context.documents_per_query,
-                    safety_factor=self.safety_factor,
-                    safety_margin_tokens=self.safety_margin_tokens,
+                reference_row = (
+                    frozen_reference["items"].get((source, str(official_id)))
+                    if frozen_reference else None
                 )
+                if frozen_reference and reference_row.get("grant_id") != grant.id:
+                    raise ValueError(f"La convocatoria {official_id} ya no corresponde al grant de la referencia congelada.")
+                if reference_row:
+                    context = reference_row["context"]
+                    context_trace = reference_row["context_trace"]
+                else:
+                    context, context_trace = build_classification_context(
+                        grant,
+                        mode=context_mode,
+                        retrieval=retrieval,
+                        context_window=context_window,
+                        max_tokens=max_tokens,
+                        documents_per_query=self.app.config.classification_context.documents_per_query,
+                        safety_factor=self.safety_factor,
+                        safety_margin_tokens=self.safety_margin_tokens,
+                    )
                 system_prompt, user_prompt = classification_prompt(context)
                 prompt_fp = _fingerprint(
                     {
@@ -234,6 +300,8 @@ class ClassificationEvaluation:
                         "output_schema": OUTPUT_SCHEMA,
                     }
                 )
+                if reference_row and prompt_fp != reference_row.get("prompt_fingerprint"):
+                    raise ValueError(f"El prompt efectivo no coincide con la referencia congelada para {official_id}.")
                 context_fp = (
                     _fingerprint(context)
                     if context_mode == "metadata"
@@ -292,7 +360,15 @@ class ClassificationEvaluation:
                         events = list(attempts[0].get("reuse_events", []))
                         if not any(event.get("run_id") == run_id for event in events):
                             events.append(
-                                {"experiment_id": self.manifest["id"], "run_id": run_id}
+                                {
+                                    "experiment_id": self.manifest["id"],
+                                    "run_id": run_id,
+                                    "context_reference": {
+                                        "run_id": frozen_reference["run_id"],
+                                        "sha256": frozen_reference["sha256"],
+                                        "context_fingerprint": context_fp,
+                                    } if frozen_reference else None,
+                                }
                             )
                         attempts[0]["reuse_events"] = events
                         inference.attempts = attempts
@@ -400,6 +476,13 @@ class ClassificationEvaluation:
                 "context": context,
                 "context_mode": context_mode,
                 "context_trace": context_trace,
+                "frozen_context_reference": {
+                    "run_id": frozen_reference["run_id"],
+                    "sha256": frozen_reference["sha256"],
+                    "classification_id": reference_row["classification_id"],
+                    "inference_id": reference_row["inference_id"],
+                    "context_fingerprint": context_fp,
+                } if reference_row else None,
                 "effective_prompt": {
                     "system": outcome.get("system_prompt", system_prompt),
                     "user": outcome.get("user_prompt", user_prompt),
@@ -419,6 +502,18 @@ class ClassificationEvaluation:
                 "generation_ms": outcome.get("generation_ms"),
                 "warnings": outcome.get("warnings", []),
                 "error": error,
+                "failure_category": (
+                    "infrastructure" if preflight_identity_error
+                    else "infrastructure" if preparation_error and isinstance(preparation_error.get("type"), str) and preparation_error["type"].startswith(("Connect", "ReadTimeout", "ConnectTimeout"))
+                    else "technical_incompatibility" if preparation_error
+                    else "technical_incompatibility" if error and error.get("type") in {
+                        "model_identity_changed", "gpu_not_confirmed", "gpu_context_mismatch",
+                        "gpu_postcheck_failed", "gpu_context_postcheck_failed",
+                        "provider_schema_incompatible",
+                    }
+                    else "inference_failure" if error
+                    else None
+                ),
                 "raw_response": outcome.get("raw_response"),
             }
             with self.app.sessions.begin() as session:
@@ -654,6 +749,7 @@ class ClassificationEvaluation:
                             "reasoning_tokens", "cached_input_tokens", "cache_write_input_tokens",
                             "latency_ms", "load_ms", "prompt_eval_ms", "generation_ms",
                             "warnings", "error", "prompt_fingerprint", "context_fingerprint",
+                            "failure_category", "frozen_context_reference",
                         )
                     },
                 "result": {field: row["result"].get(field) for field in FIELDS},
