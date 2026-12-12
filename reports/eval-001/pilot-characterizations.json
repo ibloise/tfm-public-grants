@@ -1,0 +1,127 @@
+[
+  {
+    "classification_id": "15fc36fd-85f8-4326-a075-1fdf4afb7e87",
+    "inference_id": "2fc10826-face-4d24-8bbb-fa456cc4a2e9",
+    "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+    "source": "bdns",
+    "identifier": "918664",
+    "model": "gpt-6-astra",
+    "effective_model": "gpt-6-astra",
+    "status": "complete",
+    "created_at": "2026-12-12T12:35:23.206892",
+    "result": {
+      "summary": "Ayudas de la Agencia Estatal de Investigación para proyectos de generación de conocimiento y formación de personal investigador predoctoral en la convocatoria 2026.",
+      "topics": [
+        "Generación de conocimiento",
+        "Formación investigadora"
+      ],
+      "sectors": [
+        "Investigación"
+      ],
+      "activities": [
+        "Proyectos de generación de conocimiento",
+        "Formación de personal investigador predoctoral"
+      ],
+      "target_entities": [],
+      "geographic_scope": [],
+      "participation_mode": "unknown",
+      "funding_type": "grant"
+    }
+  },
+  {
+    "classification_id": "730f6ece-f1d6-4f02-8347-965cd7fe53c6",
+    "inference_id": "8ac2b166-5143-433e-9bf1-70d00e4da5e4",
+    "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+    "source": "sedia",
+    "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+    "model": "gpt-6-astra",
+    "effective_model": "gpt-6-astra",
+    "status": "complete",
+    "created_at": "2026-12-12T12:35:15.268812",
+    "result": {
+      "summary": "Despliegue de la red de centros nacionales de coordinación con los Estados miembros.",
+      "topics": [
+        "Coordinación nacional",
+        "Redes de centros"
+      ],
+      "sectors": [],
+      "activities": [
+        "Despliegue de la red de centros nacionales de coordinación"
+      ],
+      "target_entities": [
+        "Centros nacionales de coordinación"
+      ],
+      "geographic_scope": [
+        "Estados miembros"
+      ],
+      "participation_mode": "unknown",
+      "funding_type": "unknown"
+    }
+  },
+  {
+    "classification_id": "33038296-0d6b-4777-9e85-237e55a1bd26",
+    "inference_id": "32903779-df83-481c-a8d7-26c17ed810fb",
+    "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+    "source": "bdns",
+    "identifier": "918664",
+    "model": "qwen3.5:9b",
+    "effective_model": "qwen3.5:9b",
+    "status": "complete",
+    "created_at": "2026-12-12T12:34:50.374973",
+    "result": {
+      "summary": "Ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "topics": [
+        "Generación de conocimiento",
+        "Formación de personal investigador predoctoral"
+      ],
+      "sectors": [
+        "Investigación científica"
+      ],
+      "activities": [
+        "Proyectos de generación de conocimiento",
+        "Formación de investigadores predoctorales"
+      ],
+      "target_entities": [],
+      "geographic_scope": [],
+      "participation_mode": "unknown",
+      "funding_type": "grant"
+    }
+  },
+  {
+    "classification_id": "79148050-a51c-42eb-ae61-a8c6cae13ed2",
+    "inference_id": "75e57fc9-b08a-4a8b-beaf-c7d6b8677d2b",
+    "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+    "source": "sedia",
+    "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+    "model": "qwen3.5:9b",
+    "effective_model": "qwen3.5:9b",
+    "status": "complete",
+    "created_at": "2026-12-12T12:34:46.907810",
+    "result": {
+      "summary": "Despliegue de la Red de Centros Nacionales de Coordinación con los Estados Miembros.",
+      "topics": [
+        "coordinación nacional",
+        "redes de centros",
+        "estados miembros"
+      ],
+      "sectors": [
+        "digital",
+        "gobernanza"
+      ],
+      "activities": [
+        "despliegue de infraestructura de coordinación",
+        "conexión con estados miembros"
+      ],
+      "target_entities": [
+        "centros nacionales de coordinación",
+        "estados miembros"
+      ],
+      "geographic_scope": [
+        "internacional",
+        "estados miembros"
+      ],
+      "participation_mode": "unknown",
+      "funding_type": "unknown"
+    }
+  }
+]

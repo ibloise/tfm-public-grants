@@ -98,13 +98,43 @@ def main(argv=None):
                 action="store_true",
                 help="Muestra detalles diagnósticos de progreso.",
             )
+    evaluation = commands.add_parser("evaluation", help="Caracterización experimental aislada.")
+    evaluation.add_argument("--config", default="config/application.yaml")
+    evaluation.add_argument("--corpus-manifest", default="config/corpus.yaml")
+    evaluation.add_argument("--selection", default="config/evaluation.yaml")
+    evaluation_commands = evaluation.add_subparsers(dest="evaluation_command", required=True)
+    evaluation_commands.add_parser("prepare")
+    run = evaluation_commands.add_parser("run")
+    run.add_argument("--model", required=True)
+    run.add_argument("--id", action="append")
+    run.add_argument("--reasoning-effort", choices=("low", "medium", "high", "xhigh"))
+    run.add_argument("--max-tokens", type=int, default=1200)
+    run.add_argument("--context-window", type=int, default=8192)
+    run.add_argument("--retry-failed", action="store_true")
+    run.add_argument("--run-id", default="eval-001")
+    state = evaluation_commands.add_parser("status")
+    state.add_argument("--model")
+    export = evaluation_commands.add_parser("export")
+    export.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     app = ApplicationService.open(args.config, args.corpus_manifest, initialize=True)
     progress = _progress_writer(
         quiet=getattr(args, "quiet", False), verbose=getattr(args, "verbose", False)
     )
     try:
-        if args.command == "init":
+        if args.command == "evaluation":
+            from .classification.evaluation import ClassificationEvaluation
+
+            operation = ClassificationEvaluation(app, args.selection)
+            if args.evaluation_command == "prepare":
+                result = operation.inspect()
+            elif args.evaluation_command == "run":
+                result = operation.run(model=args.model, grant_ids=args.id, reasoning_effort=args.reasoning_effort, max_tokens=args.max_tokens, context_window=args.context_window, retry_failed=args.retry_failed, run_id=args.run_id)
+            elif args.evaluation_command == "status":
+                result = operation.status(model=args.model)
+            else:
+                result = operation.export(args.output)
+        elif args.command == "init":
             result = {
                 "database": str(app.config.database),
                 "storage": str(app.config.storage),

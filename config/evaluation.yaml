@@ -1,0 +1,21 @@
+version: 1
+id: eval-001-v1
+selection:
+  sedia:
+    - DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION
+    - HORIZON-CL6-2027-01-ZEROPOLLUTION-03
+    - HORIZON-CL2-2025-03-HERITAGE-01
+    - HORIZON-CL4-2027-04-DIGITAL-EMERGING-04
+    - HORIZON-CL6-2027-02-FARM2FORK-03
+    - HORIZON-HLTH-2027-01-ENVHLTH-02
+    - HORIZON-INFRA-2027-01-EOSC-02
+    - IMCAP-2027-INFOME
+    - LIFE-2025-CET-EUCF
+    - SMP-COSME-2024-CLUSTER-01
+  bdns:
+    estatal: [918664, 896999, 900317, 882064]
+    autonomica: [920061, 924417, 929253]
+    local: [925729, 943799, 943733]
+notes:
+  sedia: "EuropeAid/187805/ID/ACT/MA existe en catálogo, pero no dispone de fragmentos indexados; se sustituye por HORIZON-CL6-2027-01-ZEROPOLLUTION-03, ya preparado e indexado."
+  bdns: "Selección estratificada de IDs del manifiesto; cubre I+D, innovación, cultura, vivienda, familias, pyme y taxi, con organismos estatales, autonómicos y locales."
