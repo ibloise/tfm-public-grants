@@ -1,0 +1,150 @@
+{
+  "quality": {
+    "characterizations": 20,
+    "annotations": 160,
+    "fields": {
+      "summary": {
+        "informados": 20,
+        "listas_vacias": 0,
+        "unknown": 0,
+        "total": 20
+      },
+      "topics": {
+        "informados": 18,
+        "listas_vacias": 2,
+        "unknown": 0,
+        "total": 20
+      },
+      "sectors": {
+        "informados": 11,
+        "listas_vacias": 9,
+        "unknown": 0,
+        "total": 20
+      },
+      "activities": {
+        "informados": 16,
+        "listas_vacias": 4,
+        "unknown": 0,
+        "total": 20
+      },
+      "target_entities": {
+        "informados": 8,
+        "listas_vacias": 12,
+        "unknown": 0,
+        "total": 20
+      },
+      "geographic_scope": {
+        "informados": 8,
+        "listas_vacias": 12,
+        "unknown": 0,
+        "total": 20
+      },
+      "participation_mode": {
+        "informados": 0,
+        "listas_vacias": 0,
+        "unknown": 20,
+        "total": 20
+      },
+      "funding_type": {
+        "informados": 10,
+        "listas_vacias": 0,
+        "unknown": 10,
+        "total": 20
+      }
+    },
+    "inference_errors": 0,
+    "latency_ms": {
+      "count": 20,
+      "mean": 9183.876511699418,
+      "median": 8909.211663498354,
+      "total": 183677.53023398836
+    },
+    "input_tokens": {
+      "count": 20,
+      "mean": 9461.9,
+      "total": 189238
+    },
+    "output_tokens": {
+      "count": 20,
+      "mean": 168.8,
+      "total": 3376
+    },
+    "reasoning_tokens": {
+      "count": 20,
+      "mean": 57.2,
+      "total": 1144
+    }
+  },
+  "issues": {
+    "missing": [],
+    "incomplete": [],
+    "ambiguous": [],
+    "errors": []
+  },
+  "reproducibility": {
+    "created_at": "2026-12-12T13:07:09.576643+00:00",
+    "code_revision": "39866590ec7cd332188aeceadfc1d9dfc795db08",
+    "working_tree_dirty": true,
+    "source_patch_sha256": "e1b6903630c518e163c146d6ee30fb3282503a977e4f00eabcb4ea7fe19508c8",
+    "execution_sources_sha256": "2d47ffb6580e3775847ec21c5501b8b849e928198cdb7c4e6a5ee42d80c5d364",
+    "selection_file": "config/evaluation.yaml",
+    "selection_sha256": "ee19ba7cce39b2382758c8dbb8f23bcfdbdae3fac09a36d30138031da2722a08",
+    "selection_count": 20,
+    "experiment_id": "eval-001-v1",
+    "model": "gpt-6-astra",
+    "configuration_fingerprint": "0634de885c1b12e31e845aee1ae078728fef9c689340d63a1622f58b445f76dc",
+    "run_id": "reference-v1",
+    "seed": 20261212,
+    "prompt_fingerprints": [
+      "098c2648d6c7ac0df02fd41a4dc03c9ca98f3af82d1a2f6e32c7bff69a7605d3",
+      "1f5b84958d0978dc5d882b1ac0f0ee89ba3b1c01e2b337a8b11222ff3121936e",
+      "25ee739f66b1b2657ad46b7204154de15ccf51656da8aabbce718cf5f5d0f00e",
+      "294a740d7640967f4333235a219ce4271449bac4074e1218619a578c2b76e093",
+      "33d9bded93015c2fd4d60880926ea8f6c70a035b168ed935d1bfb787f35a86e0",
+      "49782c17bdbd5562874b4a59d804e53b659dfcec24ecf6b90091f73d06971682",
+      "5ade310bde0636eee6cfd2b32185919c2431fae3471cfb596a5c83e3fe6ea8dc",
+      "5b60601e4d9ee7e046117cc25f2cf9647bca62702c8233d38d819a3eef449e10",
+      "7ed2716963cfe5bbaee182e3907031b5f6482fafeddae875a00b63a2ff62fd88",
+      "890329f9de6a1fd0a60df391e99d029254e8669d2f2024f040ef563c898fa9e7",
+      "8a0ada8d938086fe0ea249c78e53b819a021c838c431532e8cc562070ebab5f1",
+      "8c844c6583e2382b8c2feefcc03b2200a842bf7a4a1d5cd60e16de33b0cb8602",
+      "8fca1af28b557ddef040edbe82d6d2b9adb0444f54cf77cf15644cab30884387",
+      "a009aba494a09e456019ad59e3d8b7e08c182ca777d7233b70cc9d63e4efa89c",
+      "b7e486bbb05fe0ade42cdc024f488bfcc1f6205826d060c34e68e7efa82d6371",
+      "c5b794a2077cc61c3f853b0e61f15031ee25a2447735d430392ef72e9633308a",
+      "c6dcc7e7391f6506b944293cd964e4b4db4ba18c7c072da435f0f298afb34fdd",
+      "dd5bdb539fec32d9fb3b85b9238d9028be07d0c26fb5eee760459662828d05f6",
+      "de155be453491f33e804198551957481283c619b4e2b8550ca30b862d87cc0d8",
+      "dedc6b38789827c6210a26015d7243ce901b60a93457439f57809c3dda6691fa"
+    ],
+    "context_fingerprints": [
+      "0a7ccc0d4e9a0b553fa99c243ddeee3ee494bc3db794056e5083a0bae6843ace",
+      "10042c366e20f08ac6632c6e1d19ec0cd924792c5a0c43d92c76a949cd1e93b2",
+      "23fcbd8712c1c7e6a10fbfbfabe3325b210e0209006fc4d015f713a699f295fc",
+      "282c11b33fbdfd9b26383640cb1bddbbd41f556244fc6eeefc18ae0c0f6e701a",
+      "41c9f2eb27524324c0585e9531bd18b49c0d8c52dc317a520bfb7fa3e4ab1287",
+      "477c113e52d8a3016e3d1d2f11681934d9c566dc4db67a839464ae51a9dac1f8",
+      "59b6168c4b99f7eae0f242cd218a3310fadf0e3cb9a00102e12c000fda8dc08a",
+      "5ca75eba2c308a9f2324a3d66992a369eda63d7d41bcb283713c99c7f9f080e5",
+      "5f90264d08007b6db433076205def8c3dd6a096026591d1985b46f75a3f3b45a",
+      "693d33df69e958c2f6c8102f364364e39e5f6eda5b6ab1a198330a00ce43f709",
+      "7281f09b89fd2c648d500513218f83446b205b1e2ff173b79e134fb86c76d883",
+      "8a65168bfbd52b8c45f177f42a972e3624bd8e924ba0cb1f184889d6d8b5ff40",
+      "8d22a2d5e0736a1e359ccedd087dacacc51de7b5857c45774a9da0d673e577ac",
+      "91d0b3de09467039041504f7083293513fef42e1073883bc924c1239381a64d9",
+      "9e895d799ec396af7d9e65745be7a731cd463e22d8697c6d07c26ce6cd779623",
+      "b4a729ff32af87642c3069d3d2b953f885919d9a16d206b84e2325a904570484",
+      "c569aedbaeb36d85fc9c4c335c4ead9cbe712c9a6c4e09e83a8046889388ecad",
+      "c95cb401b41eba0ca276cacf49e560fd0c68d563c0258d5531eb319d914917ab",
+      "db9860a2ca6a8076159e391e5af9c9a31b40598a7ef058a53e6675a95196a83b",
+      "ffb6f30a86b50799e52aee884889626c901ea416bcda7485f961c33d05e658e5"
+    ],
+    "configuration_fingerprints": [
+      "0634de885c1b12e31e845aee1ae078728fef9c689340d63a1622f58b445f76dc"
+    ],
+    "effective_models": [
+      "{\"cli_version\": \"codex-cli 0.177.3\", \"name\": \"gpt-6-astra\"}"
+    ],
+    "reference_status": "provisional_pending_human_review"
+  }
+}

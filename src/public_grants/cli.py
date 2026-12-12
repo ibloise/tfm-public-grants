@@ -108,14 +108,24 @@ def main(argv=None):
     run.add_argument("--model", required=True)
     run.add_argument("--id", action="append")
     run.add_argument("--reasoning-effort", choices=("low", "medium", "high", "xhigh"))
-    run.add_argument("--max-tokens", type=int, default=1200)
-    run.add_argument("--context-window", type=int, default=8192)
+    run.add_argument("--max-tokens", type=int)
+    run.add_argument("--context-window", type=int)
     run.add_argument("--retry-failed", action="store_true")
     run.add_argument("--run-id", default="eval-001")
     state = evaluation_commands.add_parser("status")
     state.add_argument("--model")
+    state.add_argument("--experiment-id")
+    state.add_argument("--configuration-fingerprint")
+    state.add_argument("--run-id")
     export = evaluation_commands.add_parser("export")
     export.add_argument("--output", required=True)
+    export.add_argument("--model")
+    export.add_argument("--experiment-id")
+    export.add_argument("--configuration-fingerprint")
+    export.add_argument("--run-id")
+    export.add_argument("--review-xlsx")
+    export.add_argument("--report-output")
+    export.add_argument("--seed", type=int, default=20261212)
     args = parser.parse_args(argv)
     app = ApplicationService.open(args.config, args.corpus_manifest, initialize=True)
     progress = _progress_writer(
@@ -131,9 +141,23 @@ def main(argv=None):
             elif args.evaluation_command == "run":
                 result = operation.run(model=args.model, grant_ids=args.id, reasoning_effort=args.reasoning_effort, max_tokens=args.max_tokens, context_window=args.context_window, retry_failed=args.retry_failed, run_id=args.run_id)
             elif args.evaluation_command == "status":
-                result = operation.status(model=args.model)
+                result = operation.status(
+                    experiment_id=args.experiment_id,
+                    model=args.model,
+                    configuration_fingerprint=args.configuration_fingerprint,
+                    run_id=args.run_id,
+                )
             else:
-                result = operation.export(args.output)
+                result = operation.export(
+                    args.output,
+                    experiment_id=args.experiment_id,
+                    model=args.model,
+                    configuration_fingerprint=args.configuration_fingerprint,
+                    run_id=args.run_id,
+                    review_xlsx=args.review_xlsx,
+                    report_path=args.report_output,
+                    seed=args.seed,
+                )
         elif args.command == "init":
             result = {
                 "database": str(app.config.database),

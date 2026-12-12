@@ -81,12 +81,65 @@ class ModelRuntime:
     def provider(self, role):
         selected = self.select(role)
         name = selected["model"]
-        provider = (
-            self.codex_factory(model=name)
-            if name.startswith("gpt-") or name == "luna"
-            else self.ollama_factory()
-        )
+        provider = self.provider_for_model(name)
         return provider, selected
+
+    def provider_for_model(self, model, *, reasoning_effort=None):
+        """Construye un proveedor sin seleccionar ni activar una configuración de rol."""
+        if model.startswith("gpt-") or model == "luna":
+            options = {"model": model}
+            if reasoning_effort is not None:
+                options["reasoning_effort"] = reasoning_effort
+            return self.codex_factory(**options)
+        return self.ollama_factory()
+
+    def prepare_model(
+        self, provider, model, *, context_tokens, timeout_seconds=None
+    ):
+        """Preparación común de proveedor local; no modifica configuraciones guardadas."""
+        if not isinstance(provider, OllamaProvider):
+            return {
+                "provider": type(provider).__name__,
+                "model": model,
+                "prepared": True,
+            }
+        timeout = timeout_seconds or provider.timeout_seconds
+        known = provider.list_models()
+        if not any(x.get("name") == model or x.get("model") == model for x in known):
+            raise RuntimeError(
+                f"El modelo {model} no está instalado localmente; no se descargará automáticamente."
+            )
+        provider.unload_other_models(model)
+        status = provider._loaded_model_status(model)
+        if (
+            not status
+            or status.get("processor") != "100% GPU"
+            or status.get("context_length") != context_tokens
+        ):
+            if status:
+                provider.unload(model)
+            response = httpx.post(
+                f"{provider.base_url}/api/generate",
+                json={
+                    "model": model,
+                    "prompt": "",
+                    "stream": False,
+                    "keep_alive": "5m",
+                    "options": {"num_predict": 0, "num_ctx": context_tokens},
+                },
+                timeout=timeout,
+            )
+            response.raise_for_status()
+            status = provider._loaded_model_status(model)
+        if not status or status.get("processor") != "100% GPU":
+            raise RuntimeError(
+                f"Ollama no confirma GPU íntegra para {model}; no se iniciará la inferencia: {status!r}."
+            )
+        if status.get("context_length") != context_tokens:
+            raise RuntimeError(
+                f"Ollama confirma contexto {status.get('context_length')}, requerido {context_tokens}."
+            )
+        return status
 
     def prepare(self, role, *, context_tokens=None):
         """Carga un modelo Ollama local y verifica VRAM/contexto antes de usarlo."""
@@ -94,48 +147,12 @@ class ModelRuntime:
         name = selected["model"]
         limits = selected["limits"]
         context_tokens = context_tokens or limits["context_tokens"]
-        if not isinstance(provider, OllamaProvider):
-            return {
-                "provider": type(provider).__name__,
-                "model": name,
-                "prepared": True,
-            }
-        known = provider.list_models()
-        if not any(x.get("name") == name or x.get("model") == name for x in known):
-            raise RuntimeError(
-                f"El modelo {name} no está instalado localmente; no se descargará automáticamente."
-            )
-        provider.unload_other_models(name)
-        status = provider._loaded_model_status(name)
-        if (
-            not status
-            or status.get("processor") != "100% GPU"
-            or status.get("context_length") != context_tokens
-        ):
-            if status:
-                provider.unload(name)
-            response = httpx.post(
-                f"{provider.base_url}/api/generate",
-                json={
-                    "model": name,
-                    "prompt": "",
-                    "stream": False,
-                    "keep_alive": "5m",
-                    "options": {"num_predict": 0, "num_ctx": context_tokens},
-                },
-                timeout=limits["timeout_seconds"],
-            )
-            response.raise_for_status()
-            status = provider._loaded_model_status(name)
-        if not status or status.get("processor") != "100% GPU":
-            raise RuntimeError(
-                f"Ollama no confirma GPU íntegra para {name}; no se iniciará la inferencia: {status!r}."
-            )
-        if status.get("context_length") != context_tokens:
-            raise RuntimeError(
-                f"Ollama confirma contexto {status.get('context_length')}, requerido {context_tokens}."
-            )
-        return status
+        return self.prepare_model(
+            provider,
+            name,
+            context_tokens=context_tokens,
+            timeout_seconds=limits["timeout_seconds"],
+        )
 
     def role_provider(self, role, *, conversation_id=None, turn_id=None, record=True):
         runtime = self
