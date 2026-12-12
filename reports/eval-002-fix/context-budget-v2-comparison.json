@@ -1,0 +1,1608 @@
+{
+  "experiment_id": "eval-001-v1",
+  "run_ids": {
+    "qwen": "qwen-rag-context-budget-v2",
+    "astra": "astra-rag-context-budget-v2"
+  },
+  "budget": {
+    "context_window": 8192,
+    "max_output_tokens": 1200,
+    "safety_factor": 1.5,
+    "safety_margin_tokens": 512,
+    "estimation_strategy_version": "estimated-input-scale-v1"
+  },
+  "same_context_verified_for_all": true,
+  "contexts": [
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355",
+      "identical_context_objects": true,
+      "identical_selected_chunk_ids": true,
+      "selected_chunks": [
+        "c64d78a0af45d9ab97c482483c300fbf8d525da797fb936f56230c1d4bf7d5c9",
+        "fe9fbd445bd1451c0a2a0bedb3e6b6caae77823d9ab554007a903a2962f52007",
+        "aee856d1d1ad3136b7e388d6aebc0238be3783b2956feb716331ed5b360c383b",
+        "8abe1c4263a1a7a8c0d12a2d7184b14c07106051a399fa1153cfce393c8dd983",
+        "d66180955dd8fc3ba6f40c5c44caf98c45279c58dd80b0b73d510b514f88fe34",
+        "35eefb9562ab3057efec3c58d8c31f343a25a964e3f3c00afc1c549ecb518f08"
+      ],
+      "selected_count": 6,
+      "excluded_by_budget": [
+        {
+          "chunk_id": "3e740bfddc9f261f11e16fd35f6cb503cd7d845bee96e3d2acba53c1282d5d79",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "265e385ed92a3274a4d0ed8be76ec4b27078049c4610c3585162e87fc9656859",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "b8253e6d20fcb1084955e37deeb1d3b7718842d20afef202b63baed99c3e2c04",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "87f4e172695582cf05f3014ee40226ba95df139386a7d61e59558f4f74368c9c",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "0489b8e4a0465a83fc11756d65ddcdf47b5db9a74ec5bc27871f52f58ef5834d",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "3292063fa711363caeb274a9726320188a5d186b67233b358361e64007ffb7cc",
+          "reason": "context_budget"
+        }
+      ],
+      "preflight_estimate": {
+        "fits": true,
+        "context_requested": 8192,
+        "context_effective": null,
+        "message_tokens_estimated": 3963,
+        "schema_tokens_estimated_separately": 185,
+        "effective_input_tokens_estimated": 4148,
+        "safety_factor": 1.5,
+        "corrected_input_tokens_estimated": 6222,
+        "safety_margin_tokens": 512,
+        "generation_reserved_tokens": 1200,
+        "estimator": "utf8-bytes-div-4-v1",
+        "estimation_strategy_version": "estimated-input-scale-v1",
+        "exact_tokenization": false
+      },
+      "qwen": {
+        "classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+        "inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+        "input_tokens": 5633,
+        "output_tokens": 223,
+        "finish_reason": "stop",
+        "result": {
+          "summary": "Convocatoria para desplegar una red de centros nacionales de coordinación con los Estados miembros, enfocada en reforzar la cadena de suministro de tecnología digital y superar obstáculos financieros.",
+          "topics": [
+            "Digital",
+            "Supply Chain",
+            "Coordination Centres"
+          ],
+          "sectors": [
+            "Technology",
+            "Digital Infrastructure"
+          ],
+          "activities": [
+            "Deployment of National Coordination Centres",
+            "Financial support to third parties",
+            "Strengthening digital technology supply chain"
+          ],
+          "target_entities": [
+            "Member States",
+            "National Coordination Centres",
+            "EU entities",
+            "Non-EU participants (subject to eligibility rules)"
+          ],
+          "geographic_scope": [
+            "European Union",
+            "Member States"
+          ],
+          "participation_mode": "consortium",
+          "funding_type": "grant"
+        }
+      },
+      "astra": {
+        "classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+        "inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+        "input_tokens": 13607,
+        "output_tokens": 249,
+        "finish_reason": "completed",
+        "result": {
+          "summary": "Subvenciones para desplegar la red de Centros Nacionales de Coordinación con los Estados miembros, con apoyo financiero a terceros.",
+          "topics": [
+            "Coordinación nacional y europea",
+            "Redes de centros",
+            "Tecnologías digitales"
+          ],
+          "sectors": [
+            "Tecnología digital"
+          ],
+          "activities": [
+            "Despliegue de la red de Centros Nacionales de Coordinación",
+            "Apoyo financiero a terceros mediante subvenciones en cascada"
+          ],
+          "target_entities": [
+            "Centros Nacionales de Coordinación"
+          ],
+          "geographic_scope": [
+            "Unión Europea",
+            "Estados miembros"
+          ],
+          "participation_mode": "unknown",
+          "funding_type": "grant"
+        }
+      }
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d",
+      "identical_context_objects": true,
+      "identical_selected_chunk_ids": true,
+      "selected_chunks": [
+        "d8fa086d544331b68a83df30e932b63095adf6a9b88cfc12be4f3d615248687c",
+        "149f81e828f9e024bf782f7dff30f9269fcc73e7b63077467fdb03d84b81b123",
+        "189a69e8620289ede23700aac5932d8bf27db8e38caa99d342dcf7e1621b7f77",
+        "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+        "1bfca5aa6aec25cd48b6821eb96fcf176a27c648c45cea6ab2963c72a7e13921"
+      ],
+      "selected_count": 5,
+      "excluded_by_budget": [
+        {
+          "chunk_id": "f92bffeb878572621cddd9a91a2598f1870f86a366496be2d7e8f5c7493b6a27",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "718acb52be8233302cdb7b848af0c1e85fa54ea328e9b3ad624802aeae412040",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "2b9de7b1da04de54afdd94cea17affb641d64c54b86944fb3e21351859058bd2",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "aee856d1d1ad3136b7e388d6aebc0238be3783b2956feb716331ed5b360c383b",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "d3de1130716c32cdc8652f8117e28af6bd0759c5d77f30aa107cb4eed4b75c15",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "01721030169692a9efa6ea64170319723ceb835e929f317b8e6610035378b2a8",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "faa1de635bcd8218460ca3e6da97d6d879b6c7fdf1f3b9793df7291bcfcd7874",
+          "reason": "context_budget"
+        }
+      ],
+      "preflight_estimate": {
+        "fits": true,
+        "context_requested": 8192,
+        "context_effective": null,
+        "message_tokens_estimated": 4103,
+        "schema_tokens_estimated_separately": 185,
+        "effective_input_tokens_estimated": 4288,
+        "safety_factor": 1.5,
+        "corrected_input_tokens_estimated": 6432,
+        "safety_margin_tokens": 512,
+        "generation_reserved_tokens": 1200,
+        "estimator": "utf8-bytes-div-4-v1",
+        "estimation_strategy_version": "estimated-input-scale-v1",
+        "exact_tokenization": false
+      },
+      "qwen": {
+        "classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+        "inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+        "input_tokens": 5185,
+        "output_tokens": 335,
+        "finish_reason": "stop",
+        "result": {
+          "summary": "Convocatoria del programa Horizonte Europa (HORIZON-CL6-2027-02) enfocada en la sostenibilidad y salud de la ganadería terrestre mediante el estudio del microbioma bajo un enfoque One Health. Financia actividades de investigación e innovación con una tasa de financiación del 100%.",
+          "topics": [
+            "Microbiome for terrestrial livestock sustainability and health within a One Health approach"
+          ],
+          "sectors": [
+            "Agricultura",
+            "Ganadería",
+            "Salud Animal",
+            "Investigación Científica",
+            "One Health"
+          ],
+          "activities": [
+            "Investigación sobre microbioma",
+            "Mejora de la sostenibilidad ganadera",
+            "Proyectos de salud animal integrada"
+          ],
+          "target_entities": [
+            "Entidades establecidas en Estados Miembros o Países Asociados",
+            "Organismos internacionales europeos",
+            "Cuerpos de la UE",
+            "Consorcios (excluidas entidades establecidas en China para acciones de innovación)"
+          ],
+          "geographic_scope": [
+            "Estados Miembros de la UE",
+            "Países Asociados",
+            "Exclusión explícita para entidades establecidas en China (para acciones de innovación)"
+          ],
+          "participation_mode": "consortium",
+          "funding_type": "grant"
+        }
+      },
+      "astra": {
+        "classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+        "inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+        "input_tokens": 13291,
+        "output_tokens": 385,
+        "finish_reason": "completed",
+        "result": {
+          "summary": "Convocatoria centrada en el microbioma para mejorar la sostenibilidad y la salud de la ganadería terrestre con un enfoque One Health.",
+          "topics": [
+            "Microbioma",
+            "Salud animal",
+            "Sostenibilidad ganadera",
+            "One Health"
+          ],
+          "sectors": [
+            "Ganadería",
+            "Sanidad animal"
+          ],
+          "activities": [
+            "Investigación e innovación en microbioma ganadero"
+          ],
+          "target_entities": [
+            "Organizaciones de investigación"
+          ],
+          "geographic_scope": [
+            "Unión Europea",
+            "Países asociados",
+            "Terceros países"
+          ],
+          "participation_mode": "unknown",
+          "funding_type": "unknown"
+        }
+      }
+    },
+    {
+      "identifier": "918664",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a",
+      "identical_context_objects": true,
+      "identical_selected_chunk_ids": true,
+      "selected_chunks": [
+        "fb17e784c6df3013cc5294bce5dced497c2f012c3cdfa6ad441bdbc917db3614",
+        "a1c0834367efb623d579a71c1f3e0a87b9508790462144bc9f0c675b3c0066fc",
+        "7c96fe670797a31e47f98ed62895773639d30a4cfd8eff9309e25c99a03dc4e1",
+        "b9f0a7e8b7437f03167f1daa3bce80be1dd073882345d54f0e6518ca6e685f94",
+        "e90f2a71b0244708541104fb6bb34e368e2b67decf8ce125bfa90e9e9d640f97"
+      ],
+      "selected_count": 5,
+      "excluded_by_budget": [
+        {
+          "chunk_id": "f2378bde63a10781bc8606df24f1d549e10d69d817ddb08745b3e1abc199238f",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "46a2db8681265a6aba98596bb0be64f483cc993561656983d268e553b9b1eeac",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "fdd1fc8f10926a6520254044d145750d869d4c6ac5183afa291910c19dd30ad8",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "558aebb9ef7f577c2335c2b846c5aed6b11d99f544d619b7ab73940984515573",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "9f349ec289b979564ffbac1dfb39c7d7c1685bb864167ffcc2a3ec66162fe810",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "b68c1ce73f680fc17ca9e2c10986a66e9707f50f64edb2092f673acf6eb03159",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "97f0ca83f7d3bd195bf6dc9e3243cb863f05af4aa93d199a04af12ba9309c046",
+          "reason": "context_budget"
+        }
+      ],
+      "preflight_estimate": {
+        "fits": true,
+        "context_requested": 8192,
+        "context_effective": null,
+        "message_tokens_estimated": 4020,
+        "schema_tokens_estimated_separately": 185,
+        "effective_input_tokens_estimated": 4205,
+        "safety_factor": 1.5,
+        "corrected_input_tokens_estimated": 6308,
+        "safety_margin_tokens": 512,
+        "generation_reserved_tokens": 1200,
+        "estimator": "utf8-bytes-div-4-v1",
+        "estimation_strategy_version": "estimated-input-scale-v1",
+        "exact_tokenization": false
+      },
+      "qwen": {
+        "classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+        "inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+        "input_tokens": 5330,
+        "output_tokens": 400,
+        "finish_reason": "stop",
+        "result": {
+          "summary": "Convocatoria de ayudas para financiar proyectos de generación de conocimiento (investigación orientada y no orientada) y actuaciones de formación de personal investigador predoctoral (tesis doctorales), gestionada por la Agencia Estatal de Investigación.",
+          "topics": [
+            "Generación de conocimiento",
+            "Investigación científica",
+            "Formación predoctoral",
+            "Tesis doctorales",
+            "Desafíos sociales"
+          ],
+          "sectors": [
+            "Ciencia",
+            "Tecnología",
+            "Innovación",
+            "Salud",
+            "Agricultura y alimentación"
+          ],
+          "activities": [
+            "Proyectos de investigación no orientada",
+            "Proyectos de investigación orientada a desafíos sociales",
+            "Formación de personal investigador predoctoral",
+            "Realización de tesis doctorales",
+            "Estancias en centros de I+D+i",
+            "Campañas de muestreo o toma de datos"
+          ],
+          "target_entities": [
+            "Organismos públicos de investigación",
+            "Universidades públicas y privadas",
+            "Entidades e instituciones sanitarias públicas y privadas sin ánimo de lucro",
+            "Institutos de investigación sanitaria acreditados",
+            "Centros Tecnológicos",
+            "Centros de Apoyo a la Innovación Tecnológica",
+            "Otros centros de I+D+i públicos y privados sin ánimo de lucro",
+            "Centros de I+D+i dependientes de las Comunidades Autónomas (sistema INIA-CSIC-CCAA)"
+          ],
+          "geographic_scope": [
+            "España"
+          ],
+          "participation_mode": "both",
+          "funding_type": "grant"
+        }
+      },
+      "astra": {
+        "classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+        "inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+        "input_tokens": 13461,
+        "output_tokens": 373,
+        "finish_reason": "completed",
+        "result": {
+          "summary": "Subvenciones para proyectos de investigación orientada y no orientada que generen conocimiento y aborden desafíos sociales, junto con formación predoctoral asociada.",
+          "topics": [
+            "Generación de conocimiento",
+            "Avance científico",
+            "Desafíos sociales",
+            "Formación predoctoral"
+          ],
+          "sectors": [
+            "Investigación e innovación",
+            "Educación superior",
+            "Salud",
+            "Agricultura",
+            "Alimentación"
+          ],
+          "activities": [
+            "Investigación orientada",
+            "Investigación no orientada",
+            "Tesis doctorales",
+            "Contratación predoctoral",
+            "Estancias de investigación",
+            "Campañas de muestreo",
+            "Toma de datos"
+          ],
+          "target_entities": [
+            "Organismos públicos de investigación",
+            "Universidades públicas y privadas",
+            "Entidades sanitarias sin ánimo de lucro",
+            "Institutos de investigación sanitaria",
+            "Centros tecnológicos",
+            "Centros de apoyo a la innovación tecnológica",
+            "Centros de I+D+i sin ánimo de lucro",
+            "Centros públicos de investigación agraria y alimentaria"
+          ],
+          "geographic_scope": [],
+          "participation_mode": "unknown",
+          "funding_type": "grant"
+        }
+      }
+    },
+    {
+      "identifier": "896999",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978",
+      "identical_context_objects": true,
+      "identical_selected_chunk_ids": true,
+      "selected_chunks": [
+        "4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915",
+        "1d6b1a53d09ac26f00c20330de4d28cc54ac985ebab22d0bf48d509cbbdaa808",
+        "688ee891656c336cb40f9f304c4f3665ffd8eaf2daca664f1f5cbb1a28cb7639",
+        "fc1d34d813d59a3830952b72fdb7826133888c04ba2bdef5c5ce8a7a6fbd1ea5"
+      ],
+      "selected_count": 4,
+      "excluded_by_budget": [
+        {
+          "chunk_id": "4f8a64df84a8c397cc481e5d76e1c7cdd1a4cabbb2a5f241f16d62784cdd5afc",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "ed6cce5d507814b75ecd7ae4dc2c563646b34b745408f3299d6e730ce133389a",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "055626ffa011ba31d92e847f2a740f7b1617a84072c010b6e063885d2699d2f6",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "7e51b23c4460d9ead60708dc42051652c392cfd53a0b1439913a3715e5bb44f0",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "7e51b23c4460d9ead60708dc42051652c392cfd53a0b1439913a3715e5bb44f0",
+          "reason": "context_budget"
+        },
+        {
+          "chunk_id": "00830be518f87cf32a36f062e685584e9fc9820f6d675f074e17e1b30e379ce8",
+          "reason": "context_budget"
+        }
+      ],
+      "preflight_estimate": {
+        "fits": true,
+        "context_requested": 8192,
+        "context_effective": null,
+        "message_tokens_estimated": 3936,
+        "schema_tokens_estimated_separately": 185,
+        "effective_input_tokens_estimated": 4121,
+        "safety_factor": 1.5,
+        "corrected_input_tokens_estimated": 6182,
+        "safety_margin_tokens": 512,
+        "generation_reserved_tokens": 1200,
+        "estimator": "utf8-bytes-div-4-v1",
+        "estimation_strategy_version": "estimated-input-scale-v1",
+        "exact_tokenization": false
+      },
+      "qwen": {
+        "classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+        "inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+        "input_tokens": 5015,
+        "output_tokens": 326,
+        "finish_reason": "stop",
+        "result": {
+          "summary": "Convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec gestionada por CDTI, dirigida a pequeñas empresas innovadoras con domicilio fiscal en España. Financia nuevos proyectos empresariales basados en tecnología y desarrollo de conocimiento, priorizando la incorporación de doctores y la formación. Las ayudas consisten en subvenciones que cubren entre el 70% y el 85% del presupuesto elegible (con incrementos por formación), con importes máximos de 325.000 euros y mínimos financiables de 175.000 euros.",
+          "topics": [
+            "innovación",
+            "empresarial",
+            "tecnología",
+            "contratación laboral doctores",
+            "formación"
+          ],
+          "sectors": [
+            "tecnológico",
+            "investigación científica"
+          ],
+          "activities": [
+            "desarrollo de nuevos proyectos empresariales",
+            "incorporación de personas con grado de doctor",
+            "actividades de capacitación y formación"
+          ],
+          "target_entities": [
+            "pequeñas empresas innovadoras",
+            "sociedades mercantiles constituidas en España"
+          ],
+          "geographic_scope": [
+            "España"
+          ],
+          "participation_mode": "unknown",
+          "funding_type": "grant"
+        }
+      },
+      "astra": {
+        "classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+        "inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+        "input_tokens": 13309,
+        "output_tokens": 307,
+        "finish_reason": "completed",
+        "result": {
+          "summary": "Subvenciones Neotec 2026 del CDTI para nuevos proyectos empresariales basados en tecnología y conocimiento investigador, con apoyo adicional a la contratación de doctores y la formación.",
+          "topics": [
+            "Emprendimiento tecnológico",
+            "Innovación empresarial",
+            "Desarrollo tecnológico",
+            "Talento investigador",
+            "Emprendimiento femenino"
+          ],
+          "sectors": [],
+          "activities": [
+            "Nuevos proyectos empresariales",
+            "Desarrollo de tecnología",
+            "Aplicación de conocimiento investigador",
+            "Contratación de doctores",
+            "Capacitación y formación"
+          ],
+          "target_entities": [
+            "Pequeñas empresas innovadoras",
+            "Sociedades mercantiles",
+            "Empresas de base tecnológica",
+            "Empresas lideradas por mujeres"
+          ],
+          "geographic_scope": [
+            "España"
+          ],
+          "participation_mode": "unknown",
+          "funding_type": "grant"
+        }
+      }
+    }
+  ],
+  "field_comparisons": [
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "summary",
+      "model": "qwen3.5:9b",
+      "metadata_value": "Despliegue de la Red de Centros Nacionales de Coordinación con los Estados Miembros.",
+      "rag_value": "Convocatoria para desplegar una red de centros nacionales de coordinación con los Estados miembros, enfocada en reforzar la cadena de suministro de tecnología digital y superar obstáculos financieros.",
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "topics",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "coordinación nacional",
+        "redes de centros",
+        "estados miembros"
+      ],
+      "rag_value": [
+        "Digital",
+        "Supply Chain",
+        "Coordination Centres"
+      ],
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "sectors",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "digital",
+        "gobernanza"
+      ],
+      "rag_value": [
+        "Technology",
+        "Digital Infrastructure"
+      ],
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "activities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "despliegue de infraestructura de coordinación",
+        "conexión con estados miembros"
+      ],
+      "rag_value": [
+        "Deployment of National Coordination Centres",
+        "Financial support to third parties",
+        "Strengthening digital technology supply chain"
+      ],
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "target_entities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "centros nacionales de coordinación",
+        "estados miembros"
+      ],
+      "rag_value": [
+        "Member States",
+        "National Coordination Centres",
+        "EU entities",
+        "Non-EU participants (subject to eligibility rules)"
+      ],
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "geographic_scope",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "internacional",
+        "estados miembros"
+      ],
+      "rag_value": [
+        "European Union",
+        "Member States"
+      ],
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "participation_mode",
+      "model": "qwen3.5:9b",
+      "metadata_value": "unknown",
+      "rag_value": "consortium",
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "funding_type",
+      "model": "qwen3.5:9b",
+      "metadata_value": "unknown",
+      "rag_value": "grant",
+      "changed": true,
+      "metadata_classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "metadata_inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "rag_classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "rag_inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "summary",
+      "model": "gpt-6-astra",
+      "metadata_value": "Despliegue de una red de centros nacionales de coordinación con los Estados miembros.",
+      "rag_value": "Subvenciones para desplegar la red de Centros Nacionales de Coordinación con los Estados miembros, con apoyo financiero a terceros.",
+      "changed": true,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "topics",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Coordinación nacional",
+        "Redes de coordinación"
+      ],
+      "rag_value": [
+        "Coordinación nacional y europea",
+        "Redes de centros",
+        "Tecnologías digitales"
+      ],
+      "changed": true,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "sectors",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Tecnología digital"
+      ],
+      "changed": true,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "activities",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Despliegue de la red de centros nacionales de coordinación"
+      ],
+      "rag_value": [
+        "Despliegue de la red de Centros Nacionales de Coordinación",
+        "Apoyo financiero a terceros mediante subvenciones en cascada"
+      ],
+      "changed": true,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "target_entities",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Centros nacionales de coordinación"
+      ],
+      "rag_value": [
+        "Centros Nacionales de Coordinación"
+      ],
+      "changed": true,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "geographic_scope",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Estados miembros"
+      ],
+      "rag_value": [
+        "Unión Europea",
+        "Estados miembros"
+      ],
+      "changed": true,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "participation_mode",
+      "model": "gpt-6-astra",
+      "metadata_value": "unknown",
+      "rag_value": "unknown",
+      "changed": false,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "funding_type",
+      "model": "gpt-6-astra",
+      "metadata_value": "unknown",
+      "rag_value": "grant",
+      "changed": true,
+      "metadata_classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "metadata_inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "rag_classification_id": "cdfa8636-6e8e-4589-a8d0-d31a1147d462",
+      "rag_inference_id": "25745ad8-b21a-4551-850d-7fe6d2847ce9",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "summary",
+      "model": "qwen3.5:9b",
+      "metadata_value": "Convocatoria para abordar la sostenibilidad y salud del ganado terrestre mediante el estudio del microbioma bajo un enfoque One Health.",
+      "rag_value": "Convocatoria del programa Horizonte Europa (HORIZON-CL6-2027-02) enfocada en la sostenibilidad y salud de la ganadería terrestre mediante el estudio del microbioma bajo un enfoque One Health. Financia actividades de investigación e innovación con una tasa de financiación del 100%.",
+      "changed": true,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "topics",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "Microbioma",
+        "Ganado terrestre",
+        "Sostenibilidad",
+        "Salud animal",
+        "Enfoque One Health"
+      ],
+      "rag_value": [
+        "Microbiome for terrestrial livestock sustainability and health within a One Health approach"
+      ],
+      "changed": true,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "sectors",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "Agricultura",
+        "Ganadería",
+        "Salud pública",
+        "Investigación científica"
+      ],
+      "rag_value": [
+        "Agricultura",
+        "Ganadería",
+        "Salud Animal",
+        "Investigación Científica",
+        "One Health"
+      ],
+      "changed": true,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "activities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "Investigación sobre microbioma",
+        "Mejora de la sostenibilidad ganadera",
+        "Proyectos de salud animal integrada"
+      ],
+      "rag_value": [
+        "Investigación sobre microbioma",
+        "Mejora de la sostenibilidad ganadera",
+        "Proyectos de salud animal integrada"
+      ],
+      "changed": false,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "target_entities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "Entidades establecidas en Estados Miembros o Países Asociados",
+        "Organismos internacionales europeos",
+        "Cuerpos de la UE",
+        "Consorcios (excluidas entidades establecidas en China para acciones de innovación)"
+      ],
+      "changed": true,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "geographic_scope",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "Estados Miembros de la UE",
+        "Países Asociados",
+        "Exclusión explícita para entidades establecidas en China (para acciones de innovación)"
+      ],
+      "changed": true,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "participation_mode",
+      "model": "qwen3.5:9b",
+      "metadata_value": "unknown",
+      "rag_value": "consortium",
+      "changed": true,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "funding_type",
+      "model": "qwen3.5:9b",
+      "metadata_value": "unknown",
+      "rag_value": "grant",
+      "changed": true,
+      "metadata_classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "metadata_inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "rag_classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "rag_inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "summary",
+      "model": "gpt-6-astra",
+      "metadata_value": "Convocatoria sobre el microbioma del ganado terrestre para mejorar la sostenibilidad y la salud desde un enfoque One Health.",
+      "rag_value": "Convocatoria centrada en el microbioma para mejorar la sostenibilidad y la salud de la ganadería terrestre con un enfoque One Health.",
+      "changed": true,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "topics",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Microbioma",
+        "Sostenibilidad ganadera",
+        "Salud animal",
+        "One Health"
+      ],
+      "rag_value": [
+        "Microbioma",
+        "Salud animal",
+        "Sostenibilidad ganadera",
+        "One Health"
+      ],
+      "changed": true,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "sectors",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Ganadería terrestre"
+      ],
+      "rag_value": [
+        "Ganadería",
+        "Sanidad animal"
+      ],
+      "changed": true,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "activities",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Investigación e innovación en microbioma ganadero"
+      ],
+      "changed": true,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "target_entities",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Organizaciones de investigación"
+      ],
+      "changed": true,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "geographic_scope",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Unión Europea",
+        "Países asociados",
+        "Terceros países"
+      ],
+      "changed": true,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "participation_mode",
+      "model": "gpt-6-astra",
+      "metadata_value": "unknown",
+      "rag_value": "unknown",
+      "changed": false,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "funding_type",
+      "model": "gpt-6-astra",
+      "metadata_value": "unknown",
+      "rag_value": "unknown",
+      "changed": false,
+      "metadata_classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "metadata_inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "rag_classification_id": "72a0bef7-bca7-4122-be6f-8d5f402d6a0f",
+      "rag_inference_id": "a7b55ef2-1c78-4470-99df-3c77f7e02cad",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d"
+    },
+    {
+      "identifier": "918664",
+      "field": "summary",
+      "model": "qwen3.5:9b",
+      "metadata_value": "Ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "rag_value": "Convocatoria de ayudas para financiar proyectos de generación de conocimiento (investigación orientada y no orientada) y actuaciones de formación de personal investigador predoctoral (tesis doctorales), gestionada por la Agencia Estatal de Investigación.",
+      "changed": true,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "topics",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "Generación de conocimiento",
+        "Formación de personal investigador predoctoral"
+      ],
+      "rag_value": [
+        "Generación de conocimiento",
+        "Investigación científica",
+        "Formación predoctoral",
+        "Tesis doctorales",
+        "Desafíos sociales"
+      ],
+      "changed": true,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "sectors",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "Investigación científica"
+      ],
+      "rag_value": [
+        "Ciencia",
+        "Tecnología",
+        "Innovación",
+        "Salud",
+        "Agricultura y alimentación"
+      ],
+      "changed": true,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "activities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [
+        "Proyectos de generación de conocimiento",
+        "Formación de investigadores predoctorales"
+      ],
+      "rag_value": [
+        "Proyectos de investigación no orientada",
+        "Proyectos de investigación orientada a desafíos sociales",
+        "Formación de personal investigador predoctoral",
+        "Realización de tesis doctorales",
+        "Estancias en centros de I+D+i",
+        "Campañas de muestreo o toma de datos"
+      ],
+      "changed": true,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "target_entities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "Organismos públicos de investigación",
+        "Universidades públicas y privadas",
+        "Entidades e instituciones sanitarias públicas y privadas sin ánimo de lucro",
+        "Institutos de investigación sanitaria acreditados",
+        "Centros Tecnológicos",
+        "Centros de Apoyo a la Innovación Tecnológica",
+        "Otros centros de I+D+i públicos y privados sin ánimo de lucro",
+        "Centros de I+D+i dependientes de las Comunidades Autónomas (sistema INIA-CSIC-CCAA)"
+      ],
+      "changed": true,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "geographic_scope",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "España"
+      ],
+      "changed": true,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "participation_mode",
+      "model": "qwen3.5:9b",
+      "metadata_value": "unknown",
+      "rag_value": "both",
+      "changed": true,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "funding_type",
+      "model": "qwen3.5:9b",
+      "metadata_value": "grant",
+      "rag_value": "grant",
+      "changed": false,
+      "metadata_classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "metadata_inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "rag_classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "rag_inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "summary",
+      "model": "gpt-6-astra",
+      "metadata_value": "Ayudas de la Agencia Estatal de Investigación para proyectos de generación de conocimiento y formación de personal investigador predoctoral en 2026.",
+      "rag_value": "Subvenciones para proyectos de investigación orientada y no orientada que generen conocimiento y aborden desafíos sociales, junto con formación predoctoral asociada.",
+      "changed": true,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "topics",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Generación de conocimiento",
+        "Formación predoctoral"
+      ],
+      "rag_value": [
+        "Generación de conocimiento",
+        "Avance científico",
+        "Desafíos sociales",
+        "Formación predoctoral"
+      ],
+      "changed": true,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "sectors",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Investigación"
+      ],
+      "rag_value": [
+        "Investigación e innovación",
+        "Educación superior",
+        "Salud",
+        "Agricultura",
+        "Alimentación"
+      ],
+      "changed": true,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "activities",
+      "model": "gpt-6-astra",
+      "metadata_value": [
+        "Proyectos de generación de conocimiento",
+        "Formación de personal investigador predoctoral"
+      ],
+      "rag_value": [
+        "Investigación orientada",
+        "Investigación no orientada",
+        "Tesis doctorales",
+        "Contratación predoctoral",
+        "Estancias de investigación",
+        "Campañas de muestreo",
+        "Toma de datos"
+      ],
+      "changed": true,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "target_entities",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Organismos públicos de investigación",
+        "Universidades públicas y privadas",
+        "Entidades sanitarias sin ánimo de lucro",
+        "Institutos de investigación sanitaria",
+        "Centros tecnológicos",
+        "Centros de apoyo a la innovación tecnológica",
+        "Centros de I+D+i sin ánimo de lucro",
+        "Centros públicos de investigación agraria y alimentaria"
+      ],
+      "changed": true,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "geographic_scope",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [],
+      "changed": false,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "participation_mode",
+      "model": "gpt-6-astra",
+      "metadata_value": "unknown",
+      "rag_value": "unknown",
+      "changed": false,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "918664",
+      "field": "funding_type",
+      "model": "gpt-6-astra",
+      "metadata_value": "grant",
+      "rag_value": "grant",
+      "changed": false,
+      "metadata_classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "metadata_inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "rag_classification_id": "d4ec2b4a-6e2e-4f3b-9bc2-58201f08f437",
+      "rag_inference_id": "39a066f3-1ea0-4a51-87bf-01360cd3dc63",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a"
+    },
+    {
+      "identifier": "896999",
+      "field": "summary",
+      "model": "qwen3.5:9b",
+      "metadata_value": "Convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec gestionada por CDTI.",
+      "rag_value": "Convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec gestionada por CDTI, dirigida a pequeñas empresas innovadoras con domicilio fiscal en España. Financia nuevos proyectos empresariales basados en tecnología y desarrollo de conocimiento, priorizando la incorporación de doctores y la formación. Las ayudas consisten en subvenciones que cubren entre el 70% y el 85% del presupuesto elegible (con incrementos por formación), con importes máximos de 325.000 euros y mínimos financiables de 175.000 euros.",
+      "changed": true,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "topics",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "innovación",
+        "empresarial",
+        "tecnología",
+        "contratación laboral doctores",
+        "formación"
+      ],
+      "changed": true,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "sectors",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "tecnológico",
+        "investigación científica"
+      ],
+      "changed": true,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "activities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "desarrollo de nuevos proyectos empresariales",
+        "incorporación de personas con grado de doctor",
+        "actividades de capacitación y formación"
+      ],
+      "changed": true,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "target_entities",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "pequeñas empresas innovadoras",
+        "sociedades mercantiles constituidas en España"
+      ],
+      "changed": true,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "geographic_scope",
+      "model": "qwen3.5:9b",
+      "metadata_value": [],
+      "rag_value": [
+        "España"
+      ],
+      "changed": true,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "participation_mode",
+      "model": "qwen3.5:9b",
+      "metadata_value": "unknown",
+      "rag_value": "unknown",
+      "changed": false,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "funding_type",
+      "model": "qwen3.5:9b",
+      "metadata_value": "grant",
+      "rag_value": "grant",
+      "changed": false,
+      "metadata_classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "metadata_inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "rag_classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "rag_inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "summary",
+      "model": "gpt-6-astra",
+      "metadata_value": "Convocatoria Neotec 2026 del CDTI para la concesión de subvenciones y entregas dinerarias sin contraprestación.",
+      "rag_value": "Subvenciones Neotec 2026 del CDTI para nuevos proyectos empresariales basados en tecnología y conocimiento investigador, con apoyo adicional a la contratación de doctores y la formación.",
+      "changed": true,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "topics",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Emprendimiento tecnológico",
+        "Innovación empresarial",
+        "Desarrollo tecnológico",
+        "Talento investigador",
+        "Emprendimiento femenino"
+      ],
+      "changed": true,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "sectors",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [],
+      "changed": false,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "activities",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Nuevos proyectos empresariales",
+        "Desarrollo de tecnología",
+        "Aplicación de conocimiento investigador",
+        "Contratación de doctores",
+        "Capacitación y formación"
+      ],
+      "changed": true,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "target_entities",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "Pequeñas empresas innovadoras",
+        "Sociedades mercantiles",
+        "Empresas de base tecnológica",
+        "Empresas lideradas por mujeres"
+      ],
+      "changed": true,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "geographic_scope",
+      "model": "gpt-6-astra",
+      "metadata_value": [],
+      "rag_value": [
+        "España"
+      ],
+      "changed": true,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "participation_mode",
+      "model": "gpt-6-astra",
+      "metadata_value": "unknown",
+      "rag_value": "unknown",
+      "changed": false,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    },
+    {
+      "identifier": "896999",
+      "field": "funding_type",
+      "model": "gpt-6-astra",
+      "metadata_value": "grant",
+      "rag_value": "grant",
+      "changed": false,
+      "metadata_classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "metadata_inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "rag_classification_id": "08c785b8-b9f6-4e70-b447-254bd397bdf3",
+      "rag_inference_id": "15c49487-f2b4-4ba8-b81c-05db92d8e612",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978"
+    }
+  ]
+}

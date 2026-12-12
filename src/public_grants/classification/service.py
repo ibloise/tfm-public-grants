@@ -94,6 +94,8 @@ def classify_context(
     classifier_version=CLASSIFIER_VERSION,
     max_tokens=1200,
     context_window=8192,
+    safety_factor=1.0,
+    safety_margin_tokens=None,
 ):
     system, user = classification_prompt(context)
     request = GenerationRequest(
@@ -110,7 +112,11 @@ def classify_context(
         seed=42,
         max_tokens=max_tokens,
     )
-    preflight = generation_preflight(request)
+    preflight = generation_preflight(
+        request,
+        safety_factor=safety_factor,
+        safety_margin=safety_margin_tokens,
+    )
     if not preflight["fits"]:
         raise ValueError(f"Contexto excede la ventana configurada: {preflight}")
     started = time.perf_counter()

@@ -103,6 +103,27 @@ def test_classification_rag_fingerprint_tracks_selected_document_content():
     assert classification_context_fingerprint(changed, changed_trace) != initial
 
 
+def test_generation_preflight_scales_estimate_and_keeps_other_role_defaults():
+    from public_grants.llm import GenerationRequest, generation_preflight
+
+    request = GenerationRequest(
+        model="fixture",
+        messages=[{"role": "user", "content": "x" * 2000}],
+        max_tokens=200,
+        context_window=1400,
+    )
+    legacy = generation_preflight(request)
+    calibrated = generation_preflight(request, safety_factor=1.5, safety_margin=512)
+    assert legacy["fits"]
+    assert calibrated["corrected_input_tokens_estimated"] == __import__("math").ceil(
+        calibrated["effective_input_tokens_estimated"] * 1.5
+    )
+    assert not calibrated["fits"]
+    assert calibrated["generation_reserved_tokens"] == 200
+    assert calibrated["safety_margin_tokens"] == 512
+    assert calibrated["estimation_strategy_version"] == "estimated-input-scale-v1"
+
+
 @pytest.mark.parametrize("scoped", [False, True])
 def test_document_search_scales_to_operational_occurrence_count_without_loading_orm_graph(tmp_path, scoped):
     from sqlalchemy import event

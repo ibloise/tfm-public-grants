@@ -558,6 +558,9 @@ class CorpusPipeline:
                                 "preflight": output.get("preflight")
                                 if isinstance(output, dict)
                                 else None,
+                                "finish_reason": output.get("finish_reason")
+                                if isinstance(output, dict)
+                                else None,
                             }
                         ],
                     )

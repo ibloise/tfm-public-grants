@@ -94,7 +94,9 @@ def compact_context(grant):
     return result
 
 
-def bounded_classification_context(grant, *, context_window, max_tokens):
+def bounded_classification_context(
+    grant, *, context_window, max_tokens, safety_factor=1.0, safety_margin_tokens=None
+):
     """Recorta descripción de forma determinista hasta cumplir preflight y reserva."""
     from ..llm import GenerationRequest, generation_preflight
     from .service import OUTPUT_SCHEMA, classification_prompt
@@ -113,7 +115,11 @@ def bounded_classification_context(grant, *, context_window, max_tokens):
             context_window=context_window,
             max_tokens=max_tokens,
         )
-        check = generation_preflight(request)
+        check = generation_preflight(
+            request,
+            safety_factor=safety_factor,
+            safety_margin=safety_margin_tokens,
+        )
         if check["fits"]:
             return context
         key = next(
@@ -148,13 +154,19 @@ def build_classification_context(
     context_window,
     max_tokens,
     documents_per_query=3,
+    safety_factor=1.0,
+    safety_margin_tokens=None,
 ):
     """Construye metadata o metadata enriquecida con resultados del buscador común."""
     if mode not in {"metadata", "rag"}:
         raise ValueError(f"Modalidad de contexto desconocida: {mode}")
     if mode == "metadata":
         context = bounded_classification_context(
-            grant, context_window=context_window, max_tokens=max_tokens
+            grant,
+            context_window=context_window,
+            max_tokens=max_tokens,
+            safety_factor=safety_factor,
+            safety_margin_tokens=safety_margin_tokens,
         )
         return context, {
             "mode": "metadata",
@@ -169,6 +181,9 @@ def build_classification_context(
             "retrieval_latency_ms": 0.0,
             "document_tokens": 0,
             "excluded_by_budget": [],
+            "safety_factor": safety_factor,
+            "safety_margin_tokens": safety_margin_tokens,
+            "estimation_strategy_version": "estimated-input-scale-v1",
         }
     if retrieval is None:
         raise ValueError("El modo rag requiere CorpusRetrieval preparado.")
@@ -183,7 +198,11 @@ def build_classification_context(
         max(max_tokens + 1800, int(context_window * 0.58)),
     )
     metadata = bounded_classification_context(
-        grant, context_window=metadata_window, max_tokens=max_tokens
+        grant,
+        context_window=metadata_window,
+        max_tokens=max_tokens,
+        safety_factor=safety_factor,
+        safety_margin_tokens=safety_margin_tokens,
     )
     started = time.perf_counter()
     groups = []
@@ -267,6 +286,8 @@ def build_classification_context(
                     trial_context,
                     context_window=context_window,
                     max_tokens=max_tokens,
+                    safety_factor=safety_factor,
+                    safety_margin_tokens=safety_margin_tokens,
                 ):
                     selected[chunk_id] = candidate
                     added = True
@@ -301,11 +322,16 @@ def build_classification_context(
         "document_tokens": sum(estimator.count(item["text"]) for item in selected.values()),
         "selected_count": len(selected),
         "excluded_by_budget": excluded,
+        "safety_factor": safety_factor,
+        "safety_margin_tokens": safety_margin_tokens,
+        "estimation_strategy_version": "estimated-input-scale-v1",
     }
     return context, trace
 
 
-def _classification_context_fits(context, *, context_window, max_tokens):
+def _classification_context_fits(
+    context, *, context_window, max_tokens, safety_factor=1.0, safety_margin_tokens=None
+):
     from ..llm import GenerationRequest, generation_preflight
     from .service import OUTPUT_SCHEMA, classification_prompt
 
@@ -317,7 +343,11 @@ def _classification_context_fits(context, *, context_window, max_tokens):
         context_window=context_window,
         max_tokens=max_tokens,
     )
-    return generation_preflight(request)["fits"]
+    return generation_preflight(
+        request,
+        safety_factor=safety_factor,
+        safety_margin=safety_margin_tokens,
+    )["fits"]
 
 
 def _retrieval_fingerprint_config(retrieval, documents_per_query):
@@ -354,6 +384,9 @@ def classification_context_fingerprint(context, trace):
         "queries": trace.get("queries", []),
         "retrieval_config": trace.get("retrieval_config"),
         "retrieval_policy_version": trace.get("retrieval_policy_version"),
+        "safety_factor": trace.get("safety_factor", 1.0),
+        "safety_margin_tokens": trace.get("safety_margin_tokens", 512),
+        "estimation_strategy_version": trace.get("estimation_strategy_version", "estimated-input-scale-v1"),
         "document_state": trace.get("document_state", []),
         "context": context,
     }

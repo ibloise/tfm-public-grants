@@ -1,5 +1,9 @@
 version: 1
 id: eval-001-v1
+context_budget:
+  safety_factor: 1.5
+  safety_margin_tokens: 512
+  estimation_strategy_version: estimated-input-scale-v1
 selection:
   sedia:
     - DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION

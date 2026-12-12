@@ -46,6 +46,16 @@ class ClassificationEvaluation:
         self.app = app
         self.manifest_path = Path(manifest_path)
         self.manifest = yaml.safe_load(self.manifest_path.read_text(encoding="utf-8"))
+        budget = self.manifest.get("context_budget", {})
+        self.safety_factor = float(budget.get("safety_factor", 1.0))
+        self.safety_margin_tokens = int(budget.get("safety_margin_tokens", 512))
+        self.estimation_strategy_version = budget.get(
+            "estimation_strategy_version", "estimated-input-scale-v1"
+        )
+        if self.safety_factor < 1 or self.safety_margin_tokens < 0:
+            raise ValueError("La configuración del presupuesto de contexto no es válida.")
+        if self.estimation_strategy_version != "estimated-input-scale-v1":
+            raise ValueError("Versión de estrategia de estimación no soportada.")
 
     def _selection(self):
         selection = self.manifest["selection"]
@@ -212,6 +222,8 @@ class ClassificationEvaluation:
                     context_window=context_window,
                     max_tokens=max_tokens,
                     documents_per_query=self.app.config.classification_context.documents_per_query,
+                    safety_factor=self.safety_factor,
+                    safety_margin_tokens=self.safety_margin_tokens,
                 )
                 system_prompt, user_prompt = classification_prompt(context)
                 prompt_fp = _fingerprint(
@@ -236,6 +248,9 @@ class ClassificationEvaluation:
                     "context_window": context_window,
                     "max_output_tokens": max_tokens,
                     "timeout_seconds": effective_limits,
+                    "safety_factor": self.safety_factor,
+                    "safety_margin_tokens": self.safety_margin_tokens,
+                    "estimation_strategy_version": self.estimation_strategy_version,
                 }
                 if context_mode == "rag":
                     effective_config["context_mode"] = "rag"
@@ -334,6 +349,8 @@ class ClassificationEvaluation:
                     provider,
                     max_tokens=max_tokens,
                     context_window=context_window,
+                    safety_factor=self.safety_factor,
+                    safety_margin_tokens=self.safety_margin_tokens,
                 )
             except Exception as exc:
                 outcome = {
@@ -390,6 +407,7 @@ class ClassificationEvaluation:
                 "effective_parameters": outcome.get("effective_parameters"),
                 "effective_schema": outcome.get("effective_schema"),
                 "preflight": outcome.get("preflight"),
+                "finish_reason": outcome.get("finish_reason"),
                 "input_tokens": outcome.get("input_tokens"),
                 "output_tokens": outcome.get("output_tokens"),
                 "reasoning_tokens": outcome.get("reasoning_tokens"),
@@ -629,8 +647,10 @@ class ClassificationEvaluation:
                         key: row["attempt"].get(key)
                         for key in (
                             "provider", "provider_version", "requested_model_identity",
+                            "effective_configuration",
                             "effective_model_identity", "reasoning_effort", "effective_parameters",
                             "effective_schema", "effective_prompt", "preflight", "input_tokens", "output_tokens",
+                            "finish_reason",
                             "reasoning_tokens", "cached_input_tokens", "cache_write_input_tokens",
                             "latency_ms", "load_ms", "prompt_eval_ms", "generation_ms",
                             "warnings", "error", "prompt_fingerprint", "context_fingerprint",

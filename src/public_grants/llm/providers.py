@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -68,12 +69,16 @@ class SchemaRestorationError(ValueError):
 
 
 def generation_preflight(
-    request: GenerationRequest, *, safety_margin: int = 512
+    request: GenerationRequest, *, safety_margin: int | None = None, safety_factor: float = 1.0
 ) -> dict[str, Any]:
     """Estimación conservadora compartida; no es tokenización exacta del modelo."""
     from ..documents.tokens import TokenEstimator
 
     estimator = TokenEstimator()
+    if not isinstance(safety_factor, (int, float)) or safety_factor < 1:
+        raise ValueError("safety_factor debe ser un número mayor o igual que 1.")
+    if safety_margin is not None and safety_margin < 0:
+        raise ValueError("safety_margin debe ser no negativo.")
     messages = sum(
         estimator.count(str(message.get("content", ""))) for message in request.messages
     )
@@ -83,11 +88,13 @@ def generation_preflight(
         else 0
     )
     effective_input = messages + schema
-    margin = max(safety_margin, (effective_input + 4) // 5)
+    corrected_input = math.ceil(effective_input * safety_factor)
+    # Sin override conserva la reserva dinámica histórica para otros roles.
+    margin = max(512, (effective_input + 4) // 5) if safety_margin is None else safety_margin
     context = request.context_window
     fits = (
         context is None
-        or effective_input + margin + (request.max_tokens or 0) <= context
+        or corrected_input + margin + (request.max_tokens or 0) <= context
     )
     return {
         "fits": fits,
@@ -96,9 +103,12 @@ def generation_preflight(
         "message_tokens_estimated": messages,
         "schema_tokens_estimated_separately": schema,
         "effective_input_tokens_estimated": effective_input,
+        "safety_factor": float(safety_factor),
+        "corrected_input_tokens_estimated": corrected_input,
         "safety_margin_tokens": margin,
         "generation_reserved_tokens": request.max_tokens or 0,
         "estimator": estimator.version,
+        "estimation_strategy_version": "estimated-input-scale-v1",
         "exact_tokenization": False,
     }
 

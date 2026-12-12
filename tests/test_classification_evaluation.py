@@ -130,15 +130,25 @@ def test_context_modes_coexist_and_rag_records_selected_evidence(tmp_path, monke
     app = ApplicationService(pipeline.config, pipeline.manifest, pipeline.sessions, pipeline=pipeline)
     app.ensure_embedding_provider = lambda: pipeline.embedding_provider
     selection = tmp_path / "selection.yaml"
-    selection.write_text(yaml.safe_dump({"id": "mode-test", "selection": {"sedia": [], "bdns": {"estatal": ["B-1"], "autonomica": [], "local": []}}}), encoding="utf-8")
+    selection.write_text(yaml.safe_dump({"id": "mode-test", "context_budget": {"safety_factor": 1.5, "safety_margin_tokens": 512, "estimation_strategy_version": "estimated-input-scale-v1"}, "selection": {"sedia": [], "bdns": {"estatal": ["B-1"], "autonomica": [], "local": []}}}), encoding="utf-8")
     evaluation = ClassificationEvaluation(app, selection)
     monkeypatch.setattr("public_grants.llm.runtime.ModelRuntime.provider_for_model", lambda self, model, **kwargs: object())
     monkeypatch.setattr("public_grants.llm.runtime.ModelRuntime.prepare_model", lambda self, provider, model, **kwargs: {"gpu": "100%"})
     monkeypatch.setattr("public_grants.classification.evaluation.ClassificationEvaluation._preflight_identity", staticmethod(lambda provider, provider_name, model: {"name": model, "digest": "fixture"}))
-    monkeypatch.setattr("public_grants.classification.evaluation.classify_context", lambda context, model, provider, **kwargs: {
-        "status": "completed", "characterization": {"summary": "ok", "topics": [], "sectors": [], "activities": [], "target_entities": [], "geographic_scope": [], "participation_mode": "unknown", "funding_type": "unknown"},
-        "effective_model": {"name": model, "digest": "fixture"}, "input_tokens": 9, "output_tokens": 2,
-    })
+    def fake_classify(context, model, provider, **kwargs):
+        from public_grants.classification.service import OUTPUT_SCHEMA, classification_prompt
+        from public_grants.llm import GenerationRequest, generation_preflight
+        system, user = classification_prompt(context)
+        preflight = generation_preflight(GenerationRequest(
+            model=model, messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            json_schema=OUTPUT_SCHEMA, context_window=kwargs["context_window"], max_tokens=kwargs["max_tokens"],
+        ), safety_factor=kwargs["safety_factor"], safety_margin=kwargs["safety_margin_tokens"])
+        return {
+            "status": "completed", "characterization": {"summary": "ok", "topics": [], "sectors": [], "activities": [], "target_entities": [], "geographic_scope": [], "participation_mode": "unknown", "funding_type": "unknown"},
+            "effective_model": {"name": model, "digest": "fixture"}, "input_tokens": 9, "output_tokens": 2,
+            "preflight": preflight, "finish_reason": "stop",
+        }
+    monkeypatch.setattr("public_grants.classification.evaluation.classify_context", fake_classify)
     metadata = evaluation.run(model="qwen3.5:9b", grant_ids=["B-1"], context_mode="metadata")
     rag = evaluation.run(model="qwen3.5:9b", grant_ids=["B-1"], context_mode="rag")
     assert metadata["results"][0]["context_fingerprint"] != rag["results"][0]["context_fingerprint"]
@@ -150,7 +160,12 @@ def test_context_modes_coexist_and_rag_records_selected_evidence(tmp_path, monke
     trace = rows[0]["attempt"]["context_trace"]
     assert trace["retrieval_latency_ms"] >= 0
     assert trace["selected_count"] >= 1
+    assert trace["safety_factor"] == 1.5
+    assert rows[0]["attempt"]["preflight"]["safety_factor"] == 1.5
+    assert rows[0]["attempt"]["finish_reason"] == "stop"
     assert all(item["reference"].get("reference_id") for item in trace["document_state"])
     exported = evaluation.export(tmp_path / "rag.json", experiment_id="mode-test", model="qwen3.5:9b", context_mode="rag", identifiers=["B-1"])
     assert exported["exported"] == 1
+    payload = __import__("json").loads((tmp_path / "rag.json").read_text(encoding="utf-8"))
+    assert payload["items"][0]["inference_trace"]["finish_reason"] == "stop"
     engine.dispose()
