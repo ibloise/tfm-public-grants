@@ -22,6 +22,8 @@ from ..persistence.models import (
     ChunkEmbedding,
     ChunkLexicalIndex,
     ChunkOccurrence,
+    DocumentObject,
+    DocumentReference,
     DocumentRepresentation,
     EmbeddingProfile,
     Grant,
@@ -225,22 +227,31 @@ class CorpusRetrieval:
         return not normalized or abs(float(np.linalg.norm(arr)) - 1) <= 1e-4
 
     def _classification_context(self, grant):
-        from ..classification.context import bounded_classification_context
+        return self._classification_context_details(grant)[0]
+
+    def _classification_context_details(self, grant):
+        from ..classification.context import build_classification_context
 
         limits = self.config.inference.per_role.get("classification", {})
-        return bounded_classification_context(
+        return build_classification_context(
             grant,
+            mode=self.config.classification_context.mode,
+            retrieval=self,
             context_window=limits.get(
                 "context_tokens", self.config.inference.context_tokens
             ),
             max_tokens=limits.get(
                 "max_output_tokens", self.config.inference.max_output_tokens
             ),
+            documents_per_query=self.config.classification_context.documents_per_query,
         )
 
-    def current_characterization(self, session, grant):
+    def current_characterization(self, session, grant, *, context_fingerprint=None, configuration_fingerprint=None):
         """Una sola regla para indexación y búsqueda; nunca elige por fecha solamente."""
-        return resolve_characterization(session, grant, self.config)
+        return resolve_characterization(
+            session, grant, self.config, context_fingerprint=context_fingerprint,
+            configuration_fingerprint=configuration_fingerprint,
+        )
 
     def search_grants(
         self,
@@ -298,7 +309,16 @@ class CorpusRetrieval:
                 for grant_id, source_metadata in metadata_rows:
                     grant = grants_by_id[grant_id]
                     set_committed_value(grant, "source_metadata", source_metadata)
-                    context = self._classification_context(grant)
+                    # Representaciones de búsqueda usan metadatos oficiales. La
+                    # recuperación documental solo se ejecuta en clasificación explícita.
+                    from ..classification.context import bounded_classification_context
+
+                    limits = self.config.inference.per_role.get("classification", {})
+                    context = bounded_classification_context(
+                        grant,
+                        context_window=limits.get("context_tokens", self.config.inference.context_tokens),
+                        max_tokens=limits.get("max_output_tokens", self.config.inference.max_output_tokens),
+                    )
                     cls = self.current_characterization(s, grant)
                     current_classifications[grant.id] = cls.result if cls else None
                     from ..classification.context import grant_representation
@@ -754,12 +774,19 @@ class CorpusRetrieval:
                         Chunk.id,
                         Chunk.text,
                         Chunk.locator,
+                        Chunk.section_hierarchy,
                         current_captures.c.grant_id,
                         current_captures.c.capture_id,
                         ChunkOccurrence.reference_id,
                         ChunkOccurrence.relation,
                         ChunkOccurrence.provenance,
                         DocumentRepresentation.id,
+                        DocumentRepresentation.content_sha256,
+                        DocumentReference.url,
+                        DocumentReference.label,
+                        DocumentObject.id,
+                        DocumentObject.sha256,
+                        DocumentObject.original_path,
                     )
                     .select_from(Chunk)
                     .join(ChunkOccurrence, ChunkOccurrence.chunk_id == Chunk.id)
@@ -774,6 +801,8 @@ class CorpusRetrieval:
                         DocumentRepresentation,
                         DocumentRepresentation.id == IndexedDocument.representation_id,
                     )
+                    .join(DocumentReference, DocumentReference.id == ChunkOccurrence.reference_id)
+                    .outerjoin(DocumentObject, DocumentObject.id == DocumentReference.object_id)
                     .where(*conditions)
                     .order_by(Chunk.id, ChunkOccurrence.id)
                 )
@@ -781,12 +810,19 @@ class CorpusRetrieval:
                     cid,
                     text_value,
                     locator,
+                    section_hierarchy,
                     gid,
                     cap_id,
                     ref_id,
                     relation,
                     provenance,
                     rep_id,
+                    representation_sha256,
+                    document_url,
+                    document_label,
+                    object_id,
+                    document_sha256,
+                    original_path,
                 ) in s.execute(selected_rows):
                     item = selected.setdefault(
                         cid,
@@ -796,8 +832,15 @@ class CorpusRetrieval:
                             "capture_id": cap_id,
                             "reference_id": ref_id,
                             "representation_id": rep_id,
+                            "representation_sha256": representation_sha256,
+                            "document_url": document_url,
+                            "document_label": document_label,
+                            "object_id": object_id,
+                            "document_sha256": document_sha256,
+                            "original_path": original_path,
                             "text": text_value,
                             "locator": locator,
+                            "section_hierarchy": section_hierarchy,
                             "occurrences": [],
                         },
                     )

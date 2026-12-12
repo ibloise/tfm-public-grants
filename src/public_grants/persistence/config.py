@@ -1,6 +1,7 @@
 """Configuración validada en YAML para la aplicación operativa."""
 
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -115,6 +116,17 @@ class InferenceConfig(StrictModel):
         return self
 
 
+class ClassificationContextConfig(StrictModel):
+    mode: Literal["metadata", "rag"] = "metadata"
+    documents_per_query: int = 3
+
+    @model_validator(mode="after")
+    def valid_context(self):
+        if self.documents_per_query < 1:
+            raise ValueError("documents_per_query debe ser positivo.")
+        return self
+
+
 class ApplicationConfig(StrictModel):
     version: int = 1
     database: str = "data/public_grants.sqlite3"
@@ -125,6 +137,9 @@ class ApplicationConfig(StrictModel):
     chunking: ChunkingConfig = Field(default_factory=ChunkingConfig)
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     inference: InferenceConfig = Field(default_factory=InferenceConfig)
+    classification_context: ClassificationContextConfig = Field(
+        default_factory=ClassificationContextConfig
+    )
 
     @classmethod
     def load(cls, path="config/application.yaml"):

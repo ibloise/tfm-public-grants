@@ -108,6 +108,7 @@ def main(argv=None):
     run.add_argument("--model", required=True)
     run.add_argument("--id", action="append")
     run.add_argument("--reasoning-effort", choices=("low", "medium", "high", "xhigh"))
+    run.add_argument("--context-mode", choices=("metadata", "rag"), default="metadata")
     run.add_argument("--max-tokens", type=int)
     run.add_argument("--context-window", type=int)
     run.add_argument("--retry-failed", action="store_true")
@@ -117,12 +118,16 @@ def main(argv=None):
     state.add_argument("--experiment-id")
     state.add_argument("--configuration-fingerprint")
     state.add_argument("--run-id")
+    state.add_argument("--context-mode", choices=("metadata", "rag"))
     export = evaluation_commands.add_parser("export")
     export.add_argument("--output", required=True)
     export.add_argument("--model")
     export.add_argument("--experiment-id")
     export.add_argument("--configuration-fingerprint")
     export.add_argument("--run-id")
+    export.add_argument("--context-mode", choices=("metadata", "rag"))
+    export.add_argument("--id", action="append")
+    export.add_argument("--allow-incomplete", action="store_true")
     export.add_argument("--review-xlsx")
     export.add_argument("--report-output")
     export.add_argument("--seed", type=int, default=20261212)
@@ -139,13 +144,14 @@ def main(argv=None):
             if args.evaluation_command == "prepare":
                 result = operation.inspect()
             elif args.evaluation_command == "run":
-                result = operation.run(model=args.model, grant_ids=args.id, reasoning_effort=args.reasoning_effort, max_tokens=args.max_tokens, context_window=args.context_window, retry_failed=args.retry_failed, run_id=args.run_id)
+                result = operation.run(model=args.model, grant_ids=args.id, reasoning_effort=args.reasoning_effort, max_tokens=args.max_tokens, context_window=args.context_window, retry_failed=args.retry_failed, run_id=args.run_id, context_mode=args.context_mode)
             elif args.evaluation_command == "status":
                 result = operation.status(
                     experiment_id=args.experiment_id,
                     model=args.model,
                     configuration_fingerprint=args.configuration_fingerprint,
                     run_id=args.run_id,
+                    context_mode=args.context_mode,
                 )
             else:
                 result = operation.export(
@@ -154,6 +160,9 @@ def main(argv=None):
                     model=args.model,
                     configuration_fingerprint=args.configuration_fingerprint,
                     run_id=args.run_id,
+                    context_mode=args.context_mode,
+                    identifiers=args.id,
+                    strict=not args.allow_incomplete,
                     review_xlsx=args.review_xlsx,
                     report_path=args.report_output,
                     seed=args.seed,

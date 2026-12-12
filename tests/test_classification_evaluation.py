@@ -121,3 +121,36 @@ def test_review_sample_is_reproducible_balanced_and_contains_abstentions(tmp_pat
     assert all(row[9] == "pendiente" for row in values[1:])
     assert {row[4] for row in values[1:]} == set(FIELDS)
     assert all("exact model context" in row[6] for row in values[1:])
+
+
+def test_context_modes_coexist_and_rag_records_selected_evidence(tmp_path, monkeypatch):
+    pipeline, engine = build(tmp_path)
+    pipeline.acquire()
+    pipeline.sync()
+    app = ApplicationService(pipeline.config, pipeline.manifest, pipeline.sessions, pipeline=pipeline)
+    app.ensure_embedding_provider = lambda: pipeline.embedding_provider
+    selection = tmp_path / "selection.yaml"
+    selection.write_text(yaml.safe_dump({"id": "mode-test", "selection": {"sedia": [], "bdns": {"estatal": ["B-1"], "autonomica": [], "local": []}}}), encoding="utf-8")
+    evaluation = ClassificationEvaluation(app, selection)
+    monkeypatch.setattr("public_grants.llm.runtime.ModelRuntime.provider_for_model", lambda self, model, **kwargs: object())
+    monkeypatch.setattr("public_grants.llm.runtime.ModelRuntime.prepare_model", lambda self, provider, model, **kwargs: {"gpu": "100%"})
+    monkeypatch.setattr("public_grants.classification.evaluation.ClassificationEvaluation._preflight_identity", staticmethod(lambda provider, provider_name, model: {"name": model, "digest": "fixture"}))
+    monkeypatch.setattr("public_grants.classification.evaluation.classify_context", lambda context, model, provider, **kwargs: {
+        "status": "completed", "characterization": {"summary": "ok", "topics": [], "sectors": [], "activities": [], "target_entities": [], "geographic_scope": [], "participation_mode": "unknown", "funding_type": "unknown"},
+        "effective_model": {"name": model, "digest": "fixture"}, "input_tokens": 9, "output_tokens": 2,
+    })
+    metadata = evaluation.run(model="qwen3.5:9b", grant_ids=["B-1"], context_mode="metadata")
+    rag = evaluation.run(model="qwen3.5:9b", grant_ids=["B-1"], context_mode="rag")
+    assert metadata["results"][0]["context_fingerprint"] != rag["results"][0]["context_fingerprint"]
+    resumed = evaluation.run(model="qwen3.5:9b", grant_ids=["B-1"], context_mode="rag")
+    assert resumed["results"][0]["status"] == "reused"
+    assert resumed["results"][0]["inference_id"] == rag["results"][0]["inference_id"]
+    rows = evaluation.status(experiment_id="mode-test", context_mode="rag")
+    assert len(rows) == 1 and rows[0]["attempt"]["context_trace"]["mode"] == "rag"
+    trace = rows[0]["attempt"]["context_trace"]
+    assert trace["retrieval_latency_ms"] >= 0
+    assert trace["selected_count"] >= 1
+    assert all(item["reference"].get("reference_id") for item in trace["document_state"])
+    exported = evaluation.export(tmp_path / "rag.json", experiment_id="mode-test", model="qwen3.5:9b", context_mode="rag", identifiers=["B-1"])
+    assert exported["exported"] == 1
+    engine.dispose()

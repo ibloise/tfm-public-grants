@@ -372,6 +372,12 @@ class CorpusPipeline:
                 "pending": len(grant_ids or self._db_grants()),
                 "reason": "provider_not_configured",
             }
+        if self.config.classification_context.mode == "rag" and self.embedding_provider is None:
+            return {
+                "classified": 0,
+                "pending": len(grant_ids or self._db_grants()),
+                "reason": "embedding_provider_not_configured_for_rag_context",
+            }
         count = 0
         with self.sessions() as s:
             grants = list(
@@ -389,10 +395,37 @@ class CorpusPipeline:
             total=len(grants),
         )
         for position, grant in enumerate(grants, 1):
-            context = self._classification_context(grant)
-            fingerprint = _hash(context)
+            context, context_trace = self.retrieval._classification_context_details(grant)
+            from ..classification.context import classification_context_fingerprint
+
+            fingerprint = (
+                _hash(context)
+                if context_trace["mode"] == "metadata"
+                else classification_context_fingerprint(context, context_trace)
+            )
+            limits = self.config.inference.per_role.get("classification", {})
+            effective_classification_config = {
+                "model": self.config.models.classification,
+                "prompt": "classification-v2",
+                "context_tokens": limits.get("context_tokens", self.config.inference.context_tokens),
+                "max_output_tokens": limits.get("max_output_tokens", self.config.inference.max_output_tokens),
+            }
+            if context_trace["mode"] == "rag":
+                effective_classification_config |= {
+                    "context_mode": "rag",
+                    "context_strategy": {
+                        key: context_trace.get(key) for key in (
+                            "strategy_version", "query_set_version", "queries",
+                            "retrieval_config", "retrieval_policy_version",
+                        )
+                    },
+                }
+            configuration_fingerprint = _hash(effective_classification_config)
             with self.sessions() as s:
-                current = self.current_characterization(s, grant)
+                current = self.current_characterization(
+                    s, grant, context_fingerprint=fingerprint,
+                    configuration_fingerprint=configuration_fingerprint,
+                )
             if current:
                 reused += 1
                 emit_progress(
@@ -485,19 +518,6 @@ class CorpusPipeline:
                 if isinstance(output, dict)
                 else prompt_version
             )
-            limits = self.config.inference.per_role.get("classification", {})
-            configuration_fingerprint = _hash(
-                {
-                    "model": self.config.models.classification,
-                    "prompt": "classification-v2",
-                    "context_tokens": limits.get(
-                        "context_tokens", self.config.inference.context_tokens
-                    ),
-                    "max_output_tokens": limits.get(
-                        "max_output_tokens", self.config.inference.max_output_tokens
-                    ),
-                }
-            )
             inference_id = str(uuid.uuid4())
             classification = GrantClassification(
                 id=str(uuid.uuid4()),
@@ -531,6 +551,9 @@ class CorpusPipeline:
                             {
                                 "prompt_version": classification.prompt_version,
                                 "started_at": started.isoformat(),
+                                "context_mode": context_trace["mode"],
+                                "context_trace": context_trace,
+                                "context": context,
                                 "effective_model_identity": effective_identity,
                                 "preflight": output.get("preflight")
                                 if isinstance(output, dict)
@@ -581,8 +604,11 @@ class CorpusPipeline:
     def _classification_context(self, grant: Grant):
         return self.retrieval._classification_context(grant)
 
-    def current_characterization(self, session: Session, grant: Grant):
-        return self.retrieval.current_characterization(session, grant)
+    def current_characterization(self, session: Session, grant: Grant, *, context_fingerprint=None, configuration_fingerprint=None):
+        return self.retrieval.current_characterization(
+            session, grant, context_fingerprint=context_fingerprint,
+            configuration_fingerprint=configuration_fingerprint,
+        )
 
     def status_one(self, grant_id):
         with self.sessions() as s:

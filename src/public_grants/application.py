@@ -1058,7 +1058,10 @@ class ApplicationService:
             )
             if not dry_run and "process" in requested:
                 processor = DoclingProcessor(self.config, progress=progress)
-            if not dry_run and ({"embed", "grant-index"} & requested):
+            if not dry_run and (
+                ({"embed", "grant-index"} & requested)
+                or ("classify" in requested and self.config.classification_context.mode == "rag")
+            ):
                 embedding_provider = self.ensure_embedding_provider()
             if not dry_run and "classify" in requested:
                 from .classification.service import classify_context

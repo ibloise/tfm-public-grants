@@ -1,0 +1,871 @@
+{
+  "experiment_id": "eval-001-v1",
+  "model": "gpt-6-astra",
+  "configuration_fingerprint": null,
+  "run_id": "reference-rag-pilot",
+  "count": 4,
+  "issues": {
+    "missing": [],
+    "incomplete": [],
+    "ambiguous": [],
+    "errors": []
+  },
+  "quality": {
+    "characterizations": 4,
+    "annotations": 32,
+    "fields": {
+      "summary": {
+        "informados": 4,
+        "listas_vacias": 0,
+        "unknown": 0,
+        "total": 4
+      },
+      "topics": {
+        "informados": 3,
+        "listas_vacias": 1,
+        "unknown": 0,
+        "total": 4
+      },
+      "sectors": {
+        "informados": 2,
+        "listas_vacias": 2,
+        "unknown": 0,
+        "total": 4
+      },
+      "activities": {
+        "informados": 2,
+        "listas_vacias": 2,
+        "unknown": 0,
+        "total": 4
+      },
+      "target_entities": {
+        "informados": 1,
+        "listas_vacias": 3,
+        "unknown": 0,
+        "total": 4
+      },
+      "geographic_scope": {
+        "informados": 1,
+        "listas_vacias": 3,
+        "unknown": 0,
+        "total": 4
+      },
+      "participation_mode": {
+        "informados": 0,
+        "listas_vacias": 0,
+        "unknown": 4,
+        "total": 4
+      },
+      "funding_type": {
+        "informados": 2,
+        "listas_vacias": 0,
+        "unknown": 2,
+        "total": 4
+      }
+    },
+    "inference_errors": 0,
+    "latency_ms": {
+      "count": 4,
+      "mean": 9777.867691250322,
+      "median": 9386.700623499564,
+      "total": 39111.470765001286
+    },
+    "input_tokens": {
+      "count": 4,
+      "mean": 9471.75,
+      "total": 37887
+    },
+    "output_tokens": {
+      "count": 4,
+      "mean": 202.5,
+      "total": 810
+    },
+    "reasoning_tokens": {
+      "count": 4,
+      "mean": 91.0,
+      "total": 364
+    }
+  },
+  "reproducibility": {
+    "created_at": "2026-12-12T15:36:39.215497+00:00",
+    "code_revision": "99946a7eb362f15717526cefa9424deee8cc9cb1",
+    "working_tree_dirty": true,
+    "source_patch_sha256": "6cc0eeae4583b65ee6f9e09aa707bb1e9dd71dc99a72636d119aa53c9786cc23",
+    "execution_sources_sha256": "6f4d72279732c0d11fadfba8262ad61943babcb60527b119574d2d01b85832bc",
+    "selection_file": "config/evaluation.yaml",
+    "selection_sha256": "ee19ba7cce39b2382758c8dbb8f23bcfdbdae3fac09a36d30138031da2722a08",
+    "selection_count": 4,
+    "experiment_id": "eval-001-v1",
+    "model": "gpt-6-astra",
+    "configuration_fingerprint": null,
+    "run_id": "reference-rag-pilot",
+    "seed": 20261212,
+    "prompt_fingerprints": [
+      "098c2648d6c7ac0df02fd41a4dc03c9ca98f3af82d1a2f6e32c7bff69a7605d3",
+      "294a740d7640967f4333235a219ce4271449bac4074e1218619a578c2b76e093",
+      "890329f9de6a1fd0a60df391e99d029254e8669d2f2024f040ef563c898fa9e7",
+      "8a0ada8d938086fe0ea249c78e53b819a021c838c431532e8cc562070ebab5f1"
+    ],
+    "context_fingerprints": [
+      "282c11b33fbdfd9b26383640cb1bddbbd41f556244fc6eeefc18ae0c0f6e701a",
+      "5ca75eba2c308a9f2324a3d66992a369eda63d7d41bcb283713c99c7f9f080e5",
+      "c95cb401b41eba0ca276cacf49e560fd0c68d563c0258d5531eb319d914917ab",
+      "ffb6f30a86b50799e52aee884889626c901ea416bcda7485f961c33d05e658e5"
+    ],
+    "configuration_fingerprints": [
+      "0634de885c1b12e31e845aee1ae078728fef9c689340d63a1622f58b445f76dc"
+    ],
+    "effective_models": [
+      "{\"cli_version\": \"codex-cli 0.177.3\", \"name\": \"gpt-6-astra\"}"
+    ],
+    "reference_status": "provisional_pending_human_review"
+  },
+  "items": [
+    {
+      "classification_id": "84dda116-3546-4697-a1fd-ef7c7add6e37",
+      "inference_id": "1769c1b0-9de8-4f23-9c5b-c87aebcd1db5",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "experiment_id": "eval-001-v1",
+      "model": "gpt-6-astra",
+      "effective_model": "gpt-6-astra",
+      "effective_model_identity": {
+        "name": "gpt-6-astra",
+        "cli_version": "codex-cli 0.177.3"
+      },
+      "provider": "codex-cli",
+      "status": "complete",
+      "configuration_fingerprint": "0634de885c1b12e31e845aee1ae078728fef9c689340d63a1622f58b445f76dc",
+      "prompt_fingerprint": "890329f9de6a1fd0a60df391e99d029254e8669d2f2024f040ef563c898fa9e7",
+      "context_fingerprint": "c95cb401b41eba0ca276cacf49e560fd0c68d563c0258d5531eb319d914917ab",
+      "run_ids": [
+        "reference-rag-pilot",
+        "reference-v1"
+      ],
+      "latency_ms": 9358.133623998583,
+      "tokens_input": 9430,
+      "tokens_output": 213,
+      "tokens_reasoning": 97,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Deploying The Network of National Coordination Centres with Member States",
+        "description": "Deploying The Network of National Coordination Centres with Member States",
+        "program": "43152860",
+        "awarding_body": "DIGITAL-ECCC-2024-DEPLOY-NCC-06",
+        "topic": "DIGITAL-ECCC-2024-DEPLOY-NCC-06"
+      },
+      "context_trace": null,
+      "inference_trace": {
+        "provider": "codex-cli",
+        "provider_version": "codex-cli 0.177.3",
+        "requested_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "effective_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "reasoning_effort": "high",
+        "effective_parameters": {
+          "reasoning_effort": "high",
+          "sandbox": "read-only",
+          "shell_tool": false,
+          "apps": false,
+          "web_search": false,
+          "mcp": false,
+          "temporary_working_directory": true,
+          "ignore_rules": true,
+          "ignore_user_config": true,
+          "ephemeral": true,
+          "approval_policy": "never",
+          "schema_sha256": "5c31e1ec24275624684c4e27a0bcde7c17ee0c5eef3ca04c6152c76f3dc7139c",
+          "transport_schema_sha256": "c1cfedbdca4e959ebd97865499605c9764b1c9d6806e0caf8e54c7812b863ea3",
+          "schema_adaptations": [],
+          "schema_adapter_version": "codex-json-schema-v3",
+          "events": [
+            "thread.started",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "tool_events": []
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "activities",
+            "funding_type",
+            "geographic_scope",
+            "participation_mode",
+            "sectors",
+            "summary",
+            "target_entities",
+            "topics"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Deploying The Network of National Coordination Centres with Member States\",\n  \"description\": \"Deploying The Network of National Coordination Centres with Member States\",\n  \"program\": \"43152860\",\n  \"awarding_body\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06\",\n  \"topic\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 392,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 577,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 9430,
+        "output_tokens": 213,
+        "reasoning_tokens": 97,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "latency_ms": 9358.133623998583,
+        "load_ms": null,
+        "prompt_eval_ms": null,
+        "generation_ms": null,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "890329f9de6a1fd0a60df391e99d029254e8669d2f2024f040ef563c898fa9e7",
+        "context_fingerprint": "c95cb401b41eba0ca276cacf49e560fd0c68d563c0258d5531eb319d914917ab"
+      },
+      "result": {
+        "summary": "Despliegue de una red de centros nacionales de coordinación con los Estados miembros.",
+        "topics": [
+          "Coordinación nacional",
+          "Redes de coordinación"
+        ],
+        "sectors": [],
+        "activities": [
+          "Despliegue de la red de centros nacionales de coordinación"
+        ],
+        "target_entities": [
+          "Centros nacionales de coordinación"
+        ],
+        "geographic_scope": [
+          "Estados miembros"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "unknown"
+      }
+    },
+    {
+      "classification_id": "80ca7b58-3db9-4c0e-a196-326cd47680a0",
+      "inference_id": "775f65c6-e563-465b-810f-2e58fcfe82b5",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "experiment_id": "eval-001-v1",
+      "model": "gpt-6-astra",
+      "effective_model": "gpt-6-astra",
+      "effective_model_identity": {
+        "name": "gpt-6-astra",
+        "cli_version": "codex-cli 0.177.3"
+      },
+      "provider": "codex-cli",
+      "status": "complete",
+      "configuration_fingerprint": "0634de885c1b12e31e845aee1ae078728fef9c689340d63a1622f58b445f76dc",
+      "prompt_fingerprint": "8a0ada8d938086fe0ea249c78e53b819a021c838c431532e8cc562070ebab5f1",
+      "context_fingerprint": "ffb6f30a86b50799e52aee884889626c901ea416bcda7485f961c33d05e658e5",
+      "run_ids": [
+        "reference-rag-pilot",
+        "reference-v1"
+      ],
+      "latency_ms": 11659.621779002919,
+      "tokens_input": 9436,
+      "tokens_output": 193,
+      "tokens_reasoning": 79,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+        "description": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+        "program": "43108390",
+        "awarding_body": "HORIZON-CL6-2027-02",
+        "topic": "HORIZON-CL6-2027-02"
+      },
+      "context_trace": null,
+      "inference_trace": {
+        "provider": "codex-cli",
+        "provider_version": "codex-cli 0.177.3",
+        "requested_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "effective_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "reasoning_effort": "high",
+        "effective_parameters": {
+          "reasoning_effort": "high",
+          "sandbox": "read-only",
+          "shell_tool": false,
+          "apps": false,
+          "web_search": false,
+          "mcp": false,
+          "temporary_working_directory": true,
+          "ignore_rules": true,
+          "ignore_user_config": true,
+          "ephemeral": true,
+          "approval_policy": "never",
+          "schema_sha256": "5c31e1ec24275624684c4e27a0bcde7c17ee0c5eef3ca04c6152c76f3dc7139c",
+          "transport_schema_sha256": "c1cfedbdca4e959ebd97865499605c9764b1c9d6806e0caf8e54c7812b863ea3",
+          "schema_adaptations": [],
+          "schema_adapter_version": "codex-json-schema-v3",
+          "events": [
+            "thread.started",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "tool_events": []
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "activities",
+            "funding_type",
+            "geographic_scope",
+            "participation_mode",
+            "sectors",
+            "summary",
+            "target_entities",
+            "topics"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Microbiome for terrestrial livestock sustainability and health within a One Health approach\",\n  \"description\": \"Microbiome for terrestrial livestock sustainability and health within a One Health approach\",\n  \"program\": \"43108390\",\n  \"awarding_body\": \"HORIZON-CL6-2027-02\",\n  \"topic\": \"HORIZON-CL6-2027-02\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 395,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 580,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 9436,
+        "output_tokens": 193,
+        "reasoning_tokens": 79,
+        "cached_input_tokens": 8064,
+        "cache_write_input_tokens": 0,
+        "latency_ms": 11659.621779002919,
+        "load_ms": null,
+        "prompt_eval_ms": null,
+        "generation_ms": null,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "8a0ada8d938086fe0ea249c78e53b819a021c838c431532e8cc562070ebab5f1",
+        "context_fingerprint": "ffb6f30a86b50799e52aee884889626c901ea416bcda7485f961c33d05e658e5"
+      },
+      "result": {
+        "summary": "Convocatoria sobre el microbioma del ganado terrestre para mejorar la sostenibilidad y la salud desde un enfoque One Health.",
+        "topics": [
+          "Microbioma",
+          "Sostenibilidad ganadera",
+          "Salud animal",
+          "One Health"
+        ],
+        "sectors": [
+          "Ganadería terrestre"
+        ],
+        "activities": [],
+        "target_entities": [],
+        "geographic_scope": [],
+        "participation_mode": "unknown",
+        "funding_type": "unknown"
+      }
+    },
+    {
+      "classification_id": "398964db-e613-4c7f-ad3e-2d2bb756cbe5",
+      "inference_id": "47130fc8-cbc0-4b36-9032-a16c4d56e06c",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "experiment_id": "eval-001-v1",
+      "model": "gpt-6-astra",
+      "effective_model": "gpt-6-astra",
+      "effective_model_identity": {
+        "name": "gpt-6-astra",
+        "cli_version": "codex-cli 0.177.3"
+      },
+      "provider": "codex-cli",
+      "status": "complete",
+      "configuration_fingerprint": "0634de885c1b12e31e845aee1ae078728fef9c689340d63a1622f58b445f76dc",
+      "prompt_fingerprint": "294a740d7640967f4333235a219ce4271449bac4074e1218619a578c2b76e093",
+      "context_fingerprint": "5ca75eba2c308a9f2324a3d66992a369eda63d7d41bcb283713c99c7f9f080e5",
+      "run_ids": [
+        "reference-rag-pilot",
+        "reference-v1"
+      ],
+      "latency_ms": 9415.267623000545,
+      "tokens_input": 9494,
+      "tokens_output": 224,
+      "tokens_reasoning": 102,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+        "description": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+        "program": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+        "awarding_body": "AGENCIA ESTATAL DE INVESTIGACIÓN"
+      },
+      "context_trace": null,
+      "inference_trace": {
+        "provider": "codex-cli",
+        "provider_version": "codex-cli 0.177.3",
+        "requested_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "effective_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "reasoning_effort": "high",
+        "effective_parameters": {
+          "reasoning_effort": "high",
+          "sandbox": "read-only",
+          "shell_tool": false,
+          "apps": false,
+          "web_search": false,
+          "mcp": false,
+          "temporary_working_directory": true,
+          "ignore_rules": true,
+          "ignore_user_config": true,
+          "ephemeral": true,
+          "approval_policy": "never",
+          "schema_sha256": "5c31e1ec24275624684c4e27a0bcde7c17ee0c5eef3ca04c6152c76f3dc7139c",
+          "transport_schema_sha256": "c1cfedbdca4e959ebd97865499605c9764b1c9d6806e0caf8e54c7812b863ea3",
+          "schema_adaptations": [],
+          "schema_adapter_version": "codex-json-schema-v3",
+          "events": [
+            "thread.started",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "tool_events": []
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "activities",
+            "funding_type",
+            "geographic_scope",
+            "participation_mode",
+            "sectors",
+            "summary",
+            "target_entities",
+            "topics"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.\",\n  \"description\": \"Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.\",\n  \"program\": \"SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN\",\n  \"awarding_body\": \"AGENCIA ESTATAL DE INVESTIGACIÓN\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 481,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 666,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 9494,
+        "output_tokens": 224,
+        "reasoning_tokens": 102,
+        "cached_input_tokens": 8064,
+        "cache_write_input_tokens": 0,
+        "latency_ms": 9415.267623000545,
+        "load_ms": null,
+        "prompt_eval_ms": null,
+        "generation_ms": null,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "294a740d7640967f4333235a219ce4271449bac4074e1218619a578c2b76e093",
+        "context_fingerprint": "5ca75eba2c308a9f2324a3d66992a369eda63d7d41bcb283713c99c7f9f080e5"
+      },
+      "result": {
+        "summary": "Ayudas de la Agencia Estatal de Investigación para proyectos de generación de conocimiento y formación de personal investigador predoctoral en 2026.",
+        "topics": [
+          "Generación de conocimiento",
+          "Formación predoctoral"
+        ],
+        "sectors": [
+          "Investigación"
+        ],
+        "activities": [
+          "Proyectos de generación de conocimiento",
+          "Formación de personal investigador predoctoral"
+        ],
+        "target_entities": [],
+        "geographic_scope": [],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "classification_id": "97a8273a-9635-4700-9819-7ebf3cd2790b",
+      "inference_id": "e3e63d13-2a27-498c-a5aa-93c437e693dc",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "experiment_id": "eval-001-v1",
+      "model": "gpt-6-astra",
+      "effective_model": "gpt-6-astra",
+      "effective_model_identity": {
+        "name": "gpt-6-astra",
+        "cli_version": "codex-cli 0.177.3"
+      },
+      "provider": "codex-cli",
+      "status": "complete",
+      "configuration_fingerprint": "0634de885c1b12e31e845aee1ae078728fef9c689340d63a1622f58b445f76dc",
+      "prompt_fingerprint": "098c2648d6c7ac0df02fd41a4dc03c9ca98f3af82d1a2f6e32c7bff69a7605d3",
+      "context_fingerprint": "282c11b33fbdfd9b26383640cb1bddbbd41f556244fc6eeefc18ae0c0f6e701a",
+      "run_ids": [
+        "reference-rag-pilot",
+        "reference-v1"
+      ],
+      "latency_ms": 8678.447738999239,
+      "tokens_input": 9527,
+      "tokens_output": 180,
+      "tokens_reasoning": 86,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+        "description": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+        "program": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+        "awarding_body": "CENTRO PARA EL DESARROLLO TECNOLÓGICO Y LA INNOVACIÓN E.P.E"
+      },
+      "context_trace": null,
+      "inference_trace": {
+        "provider": "codex-cli",
+        "provider_version": "codex-cli 0.177.3",
+        "requested_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "effective_model_identity": {
+          "name": "gpt-6-astra",
+          "cli_version": "codex-cli 0.177.3"
+        },
+        "reasoning_effort": "high",
+        "effective_parameters": {
+          "reasoning_effort": "high",
+          "sandbox": "read-only",
+          "shell_tool": false,
+          "apps": false,
+          "web_search": false,
+          "mcp": false,
+          "temporary_working_directory": true,
+          "ignore_rules": true,
+          "ignore_user_config": true,
+          "ephemeral": true,
+          "approval_policy": "never",
+          "schema_sha256": "5c31e1ec24275624684c4e27a0bcde7c17ee0c5eef3ca04c6152c76f3dc7139c",
+          "transport_schema_sha256": "c1cfedbdca4e959ebd97865499605c9764b1c9d6806e0caf8e54c7812b863ea3",
+          "schema_adaptations": [],
+          "schema_adapter_version": "codex-json-schema-v3",
+          "events": [
+            "thread.started",
+            "turn.started",
+            "item.completed",
+            "turn.completed"
+          ],
+          "tool_events": []
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "activities",
+            "funding_type",
+            "geographic_scope",
+            "participation_mode",
+            "sectors",
+            "summary",
+            "target_entities",
+            "topics"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec\",\n  \"description\": \"Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec\",\n  \"program\": \"SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN\",\n  \"awarding_body\": \"CENTRO PARA EL DESARROLLO TECNOLÓGICO Y LA INNOVACIÓN E.P.E\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 478,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 663,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 9527,
+        "output_tokens": 180,
+        "reasoning_tokens": 86,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "latency_ms": 8678.447738999239,
+        "load_ms": null,
+        "prompt_eval_ms": null,
+        "generation_ms": null,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "098c2648d6c7ac0df02fd41a4dc03c9ca98f3af82d1a2f6e32c7bff69a7605d3",
+        "context_fingerprint": "282c11b33fbdfd9b26383640cb1bddbbd41f556244fc6eeefc18ae0c0f6e701a"
+      },
+      "result": {
+        "summary": "Convocatoria Neotec 2026 del CDTI para la concesión de subvenciones y entregas dinerarias sin contraprestación.",
+        "topics": [],
+        "sectors": [],
+        "activities": [],
+        "target_entities": [],
+        "geographic_scope": [],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    }
+  ]
+}

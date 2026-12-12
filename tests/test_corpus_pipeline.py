@@ -70,6 +70,39 @@ def test_classification_context_is_compact_and_bounded_for_large_source_metadata
     assert '[recortado]' in context['description']
 
 
+def test_catalog_search_does_not_run_document_classification_queries(tmp_path, monkeypatch):
+    pipe, engine = build(tmp_path)
+    pipe.acquire()
+    pipe.sync()
+    calls = []
+    original = pipe.retrieval.search_documents
+
+    def tracked(*args, **kwargs):
+        calls.append(kwargs.get("grant_id"))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(pipe.retrieval, "search_documents", tracked)
+    pipe.retrieval.search_grants("energía", limit=5)
+    assert calls == []
+    engine.dispose()
+
+
+def test_classification_rag_fingerprint_tracks_selected_document_content():
+    from public_grants.classification.context import classification_context_fingerprint
+
+    context = {"metadata": {"title": "Call"}, "documents": [{"chunk_id": "c1", "text": "Text A"}]}
+    trace = {
+        "mode": "rag", "strategy_version": "classification-rag-v1",
+        "query_set_version": "classification-query-set-v1", "queries": [],
+        "retrieval_config": {"limit": 3}, "retrieval_policy_version": "policy-v1",
+        "document_state": [{"chunk_id": "c1", "content_sha256": "sha-a"}],
+    }
+    initial = classification_context_fingerprint(context, trace)
+    changed = {**context, "documents": [{"chunk_id": "c1", "text": "Text B"}]}
+    changed_trace = {**trace, "document_state": [{"chunk_id": "c1", "content_sha256": "sha-b"}]}
+    assert classification_context_fingerprint(changed, changed_trace) != initial
+
+
 @pytest.mark.parametrize("scoped", [False, True])
 def test_document_search_scales_to_operational_occurrence_count_without_loading_orm_graph(tmp_path, scoped):
     from sqlalchemy import event

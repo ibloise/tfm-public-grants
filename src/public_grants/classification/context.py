@@ -3,8 +3,27 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import time
 
 from ..documents.tokens import TokenEstimator
+
+CLASSIFICATION_RAG_VERSION = "classification-rag-v1"
+CLASSIFICATION_QUERY_SET_VERSION = "classification-query-set-v1"
+CLASSIFICATION_QUERIES = {
+    "sedia": (
+        ("purpose_activities", "objectives scope funded activities expected outcomes"),
+        ("beneficiaries_topics", "eligible applicants beneficiaries target entities thematic sectors"),
+        ("geography_participation", "geographic scope consortium participation individual eligibility"),
+        ("funding", "funding rate grant financing instrument budget"),
+    ),
+    "bdns": (
+        ("purpose_activities", "objeto finalidad objetivos actividades financiables"),
+        ("beneficiaries_topics", "beneficiarios entidades destinatarias sectores temáticos"),
+        ("geography_participation", "ámbito geográfico participación individual agrupación entidades"),
+        ("funding", "subvención financiación cuantía instrumento modalidad de ayuda"),
+    ),
+}
 
 _FIELDS = (
     "title",
@@ -119,6 +138,228 @@ def bounded_classification_context(grant, *, context_window, max_tokens):
             context[key] = value[:new_size].rsplit(" ", 1)[0] + " [recortado]"
         else:
             context.pop(key)
+
+
+def build_classification_context(
+    grant,
+    *,
+    mode,
+    retrieval,
+    context_window,
+    max_tokens,
+    documents_per_query=3,
+):
+    """Construye metadata o metadata enriquecida con resultados del buscador común."""
+    if mode not in {"metadata", "rag"}:
+        raise ValueError(f"Modalidad de contexto desconocida: {mode}")
+    if mode == "metadata":
+        context = bounded_classification_context(
+            grant, context_window=context_window, max_tokens=max_tokens
+        )
+        return context, {
+            "mode": "metadata",
+            "strategy_version": "classification-metadata-v1",
+            "query_set_version": None,
+            "queries": [],
+            "retrieval_config": None,
+            "retrieval_policy_version": None,
+            "groups": [],
+            "selected_chunks": [],
+            "document_state": [],
+            "retrieval_latency_ms": 0.0,
+            "document_tokens": 0,
+            "excluded_by_budget": [],
+        }
+    if retrieval is None:
+        raise ValueError("El modo rag requiere CorpusRetrieval preparado.")
+    query_groups = CLASSIFICATION_QUERIES.get(grant.source_id)
+    if query_groups is None:
+        raise ValueError(f"No hay consultas documentales para {grant.source_id}.")
+
+    # Reserva aproximadamente el 58 % al contexto de metadatos y el resto a
+    # fragmentos; los límites efectivos siguen verificándose sobre el prompt completo.
+    metadata_window = min(
+        context_window,
+        max(max_tokens + 1800, int(context_window * 0.58)),
+    )
+    metadata = bounded_classification_context(
+        grant, context_window=metadata_window, max_tokens=max_tokens
+    )
+    started = time.perf_counter()
+    groups = []
+    candidates = {}
+    for group_name, query in query_groups:
+        results = retrieval.search_documents(
+            query, grant_id=grant.id, limit=documents_per_query
+        )
+        chunk_ids = []
+        for result in results:
+            chunk_id = result["chunk_id"]
+            chunk_ids.append(chunk_id)
+            occurrence = next(
+                (
+                    item
+                    for item in result.get("occurrences", [])
+                    if item.get("grant_id") == grant.id
+                ),
+                {},
+            )
+            candidate = candidates.get(chunk_id)
+            if candidate is None:
+                candidate = {
+                    "chunk_id": chunk_id,
+                    "text": result["text"],
+                    "locator": result.get("locator") or {},
+                    "page_start": result.get("page_start"),
+                    "page_end": result.get("page_end"),
+                    "sections": result.get("section_hierarchy") or [],
+                    "reference": {
+                        "reference_id": occurrence.get("reference_id")
+                        or result.get("reference_id"),
+                        "capture_id": occurrence.get("capture_id")
+                        or result.get("capture_id"),
+                        "object_id": result.get("object_id"),
+                        "document_label": result.get("document_label"),
+                        "document_url": result.get("document_url"),
+                        "original_path": result.get("original_path"),
+                        "document_sha256": result.get("document_sha256"),
+                        "representation_id": result.get("representation_id"),
+                        "representation_sha256": result.get("representation_sha256"),
+                        "relation": occurrence.get("relation")
+                        or result.get("relation"),
+                    },
+                    "groups": [],
+                }
+                candidates[chunk_id] = candidate
+            if group_name not in candidate["groups"]:
+                candidate["groups"].append(group_name)
+        groups.append(
+            {
+                "name": group_name,
+                "query": query,
+                "ranked_chunk_ids": chunk_ids,
+                "result_count": len(results),
+            }
+        )
+    retrieval_latency = (time.perf_counter() - started) * 1000
+
+    context = {"metadata": metadata, "documents": []}
+    positions = [0] * len(groups)
+    selected = {}
+    excluded = []
+    while True:
+        added = False
+        for group_index, group in enumerate(groups):
+            ranked = group["ranked_chunk_ids"]
+            while positions[group_index] < len(ranked):
+                chunk_id = ranked[positions[group_index]]
+                positions[group_index] += 1
+                if chunk_id in selected:
+                    continue
+                candidate = candidates[chunk_id]
+                trial = dict(selected)
+                trial[chunk_id] = candidate
+                trial_context = {
+                    "metadata": metadata,
+                    "documents": list(trial.values()),
+                }
+                if _classification_context_fits(
+                    trial_context,
+                    context_window=context_window,
+                    max_tokens=max_tokens,
+                ):
+                    selected[chunk_id] = candidate
+                    added = True
+                    break
+                excluded.append({"chunk_id": chunk_id, "reason": "context_budget"})
+        if not added:
+            break
+    context["documents"] = list(selected.values())
+    estimator = TokenEstimator()
+    trace = {
+        "mode": "rag",
+        "strategy_version": CLASSIFICATION_RAG_VERSION,
+        "query_set_version": CLASSIFICATION_QUERY_SET_VERSION,
+        "queries": [{"group": item["name"], "query": item["query"]} for item in groups],
+        "retrieval_config": _retrieval_fingerprint_config(retrieval, documents_per_query),
+        "retrieval_policy_version": _applicability_policy_version(),
+        "groups": groups,
+        "selected_chunks": list(selected),
+        "document_state": [
+            {
+                "chunk_id": item["chunk_id"],
+                "groups": item["groups"],
+                "reference": item["reference"],
+                "locator": item["locator"],
+                "page_start": item["page_start"],
+                "page_end": item["page_end"],
+                "content_sha256": hashlib.sha256(item["text"].encode()).hexdigest(),
+            }
+            for item in selected.values()
+        ],
+        "retrieval_latency_ms": retrieval_latency,
+        "document_tokens": sum(estimator.count(item["text"]) for item in selected.values()),
+        "selected_count": len(selected),
+        "excluded_by_budget": excluded,
+    }
+    return context, trace
+
+
+def _classification_context_fits(context, *, context_window, max_tokens):
+    from ..llm import GenerationRequest, generation_preflight
+    from .service import OUTPUT_SCHEMA, classification_prompt
+
+    system, user = classification_prompt(context)
+    request = GenerationRequest(
+        model="",
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        json_schema=OUTPUT_SCHEMA,
+        context_window=context_window,
+        max_tokens=max_tokens,
+    )
+    return generation_preflight(request)["fits"]
+
+
+def _retrieval_fingerprint_config(retrieval, documents_per_query):
+    config = retrieval.config
+    return {
+        "documents_per_query": documents_per_query,
+        "lexical_top_k": config.retrieval.lexical_top_k,
+        "vector_top_k": config.retrieval.vector_top_k,
+        "final_top_k": config.retrieval.final_top_k,
+        "rrf_k": config.retrieval.rrf_k,
+        "lexical_weight": config.retrieval.lexical_weight,
+        "vector_weight": config.retrieval.vector_weight,
+        "embedding_model": config.embedding.model,
+        "embedding_revision": config.embedding.revision,
+        "embedding_dimensions": config.embedding.dimensions,
+        "processing_version": config.processing.version,
+        "processing_fingerprint": retrieval._active_processing_hash(),
+        "chunking_version": retrieval._active_chunking_version(),
+    }
+
+
+def _applicability_policy_version():
+    from ..retrieval.applicability import POLICY_VERSION
+
+    return POLICY_VERSION
+
+
+def classification_context_fingerprint(context, trace):
+    """Fingerprint estable del contexto y de las identidades documentales efectivas."""
+    value = {
+        "mode": trace["mode"],
+        "strategy_version": trace["strategy_version"],
+        "query_set_version": trace.get("query_set_version"),
+        "queries": trace.get("queries", []),
+        "retrieval_config": trace.get("retrieval_config"),
+        "retrieval_policy_version": trace.get("retrieval_policy_version"),
+        "document_state": trace.get("document_state", []),
+        "context": context,
+    }
+    return hashlib.sha256(
+        json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str).encode()
+    ).hexdigest()
 
 
 def grant_representation(grant, characterization=None, *, context=None):

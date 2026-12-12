@@ -1,0 +1,34 @@
+{
+  "starting_commit": "99946a7eb362f15717526cefa9424deee8cc9cb1",
+  "experiment_id": "eval-001-v1",
+  "run_id": "reference-rag-pilot",
+  "identifiers": [
+    "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+    "918664",
+    "896999"
+  ],
+  "context_mode_operational": "metadata",
+  "embedding_device": "cuda",
+  "qwen_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "qwen_gpu_execution": "100% GPU",
+  "astra_cli": "codex-cli 0.177.3",
+  "astra_reasoning_effort": "high",
+  "source_exports": {
+    "gpt-6-astra:metadata": "reports/eval-002-fix/astra-metadata.json",
+    "gpt-6-astra:rag": "reports/eval-002-fix/astra-rag.json",
+    "qwen3.5:9b:metadata": "reports/eval-002-fix/qwen-metadata.json",
+    "qwen3.5:9b:rag": "reports/eval-002-fix/qwen-rag.json"
+  },
+  "automated_tests": {
+    "command": ".venv/bin/python -m pytest -q --ignore=tests/integration",
+    "result": "189 passed in 57.53s"
+  },
+  "failed_inference": {
+    "model": "qwen3.5:9b",
+    "context_mode": "rag",
+    "identifier": "918664",
+    "retries": 2,
+    "reason": "invalid_classification: Unterminated JSON string at line 20 column 5 (char 709)"
+  }
+}

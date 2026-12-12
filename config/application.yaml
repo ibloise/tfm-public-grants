@@ -49,3 +49,6 @@ inference:
     investigation: {context_tokens: 8192, max_output_tokens: 2048}
     verification: {context_tokens: 4096, max_output_tokens: 384}
     compliance: {context_tokens: 8192, max_output_tokens: 1024}
+classification_context:
+  mode: metadata
+  documents_per_query: 3

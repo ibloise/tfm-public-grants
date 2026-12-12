@@ -1,0 +1,435 @@
+{
+  "by_model_and_mode": {
+    "gpt-6-astra:metadata": {
+      "characterizations": 4,
+      "annotations": 32,
+      "fields": {
+        "summary": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "topics": {
+          "total": 4,
+          "informados": 3,
+          "listas_vacias": 1,
+          "unknown": 0
+        },
+        "sectors": {
+          "total": 4,
+          "informados": 2,
+          "listas_vacias": 2,
+          "unknown": 0
+        },
+        "activities": {
+          "total": 4,
+          "informados": 2,
+          "listas_vacias": 2,
+          "unknown": 0
+        },
+        "target_entities": {
+          "total": 4,
+          "informados": 1,
+          "listas_vacias": 3,
+          "unknown": 0
+        },
+        "geographic_scope": {
+          "total": 4,
+          "informados": 1,
+          "listas_vacias": 3,
+          "unknown": 0
+        },
+        "participation_mode": {
+          "total": 4,
+          "informados": 0,
+          "listas_vacias": 0,
+          "unknown": 4
+        },
+        "funding_type": {
+          "total": 4,
+          "informados": 2,
+          "listas_vacias": 0,
+          "unknown": 2
+        }
+      },
+      "per_call": [
+        {
+          "source": "sedia",
+          "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0,
+          "inference_ms": 9358.133623998583,
+          "total_ms": 9358.133623998583,
+          "input_tokens": 9430,
+          "output_tokens": 213,
+          "reasoning_tokens": 97
+        },
+        {
+          "source": "sedia",
+          "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0,
+          "inference_ms": 11659.621779002919,
+          "total_ms": 11659.621779002919,
+          "input_tokens": 9436,
+          "output_tokens": 193,
+          "reasoning_tokens": 79
+        },
+        {
+          "source": "bdns",
+          "identifier": "918664",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0,
+          "inference_ms": 9415.267623000545,
+          "total_ms": 9415.267623000545,
+          "input_tokens": 9494,
+          "output_tokens": 224,
+          "reasoning_tokens": 102
+        },
+        {
+          "source": "bdns",
+          "identifier": "896999",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0,
+          "inference_ms": 8678.447738999239,
+          "total_ms": 8678.447738999239,
+          "input_tokens": 9527,
+          "output_tokens": 180,
+          "reasoning_tokens": 86
+        }
+      ]
+    },
+    "gpt-6-astra:rag": {
+      "characterizations": 4,
+      "annotations": 32,
+      "fields": {
+        "summary": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "topics": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "sectors": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "activities": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "target_entities": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "geographic_scope": {
+          "total": 4,
+          "informados": 3,
+          "listas_vacias": 1,
+          "unknown": 0
+        },
+        "participation_mode": {
+          "total": 4,
+          "informados": 1,
+          "listas_vacias": 0,
+          "unknown": 3
+        },
+        "funding_type": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        }
+      },
+      "per_call": [
+        {
+          "source": "sedia",
+          "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+          "chunks": 8,
+          "doc_tokens": 2116,
+          "retrieval_ms": 27029.80413700061,
+          "inference_ms": 8028.468750999309,
+          "total_ms": 35058.27288799992,
+          "input_tokens": 15115,
+          "output_tokens": 245,
+          "reasoning_tokens": 83
+        },
+        {
+          "source": "sedia",
+          "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "chunks": 7,
+          "doc_tokens": 2794,
+          "retrieval_ms": 27733.46593700262,
+          "inference_ms": 12453.398555000604,
+          "total_ms": 40186.864492003224,
+          "input_tokens": 14938,
+          "output_tokens": 369,
+          "reasoning_tokens": 165
+        },
+        {
+          "source": "bdns",
+          "identifier": "918664",
+          "chunks": 9,
+          "doc_tokens": 2306,
+          "retrieval_ms": 26216.7821419971,
+          "inference_ms": 10809.411516002001,
+          "total_ms": 37026.1936579991,
+          "input_tokens": 15490,
+          "output_tokens": 360,
+          "reasoning_tokens": 56
+        },
+        {
+          "source": "bdns",
+          "identifier": "896999",
+          "chunks": 7,
+          "doc_tokens": 2402,
+          "retrieval_ms": 26183.699754998088,
+          "inference_ms": 9750.325590997818,
+          "total_ms": 35934.025345995906,
+          "input_tokens": 14974,
+          "output_tokens": 287,
+          "reasoning_tokens": 65
+        }
+      ]
+    },
+    "qwen3.5:9b:metadata": {
+      "characterizations": 4,
+      "annotations": 32,
+      "fields": {
+        "summary": {
+          "total": 4,
+          "informados": 4,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "topics": {
+          "total": 4,
+          "informados": 3,
+          "listas_vacias": 1,
+          "unknown": 0
+        },
+        "sectors": {
+          "total": 4,
+          "informados": 3,
+          "listas_vacias": 1,
+          "unknown": 0
+        },
+        "activities": {
+          "total": 4,
+          "informados": 3,
+          "listas_vacias": 1,
+          "unknown": 0
+        },
+        "target_entities": {
+          "total": 4,
+          "informados": 1,
+          "listas_vacias": 3,
+          "unknown": 0
+        },
+        "geographic_scope": {
+          "total": 4,
+          "informados": 1,
+          "listas_vacias": 3,
+          "unknown": 0
+        },
+        "participation_mode": {
+          "total": 4,
+          "informados": 0,
+          "listas_vacias": 0,
+          "unknown": 4
+        },
+        "funding_type": {
+          "total": 4,
+          "informados": 2,
+          "listas_vacias": 0,
+          "unknown": 2
+        }
+      },
+      "per_call": [
+        {
+          "source": "sedia",
+          "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0.0,
+          "inference_ms": 4486.068325000815,
+          "total_ms": 4486.068325000815,
+          "input_tokens": 364,
+          "output_tokens": 188,
+          "reasoning_tokens": null
+        },
+        {
+          "source": "sedia",
+          "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0.0,
+          "inference_ms": 4588.58733499801,
+          "total_ms": 4588.58733499801,
+          "input_tokens": 360,
+          "output_tokens": 199,
+          "reasoning_tokens": null
+        },
+        {
+          "source": "bdns",
+          "identifier": "918664",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0.0,
+          "inference_ms": 3398.0987860013556,
+          "total_ms": 3398.0987860013556,
+          "input_tokens": 423,
+          "output_tokens": 144,
+          "reasoning_tokens": null
+        },
+        {
+          "source": "bdns",
+          "identifier": "896999",
+          "chunks": 0,
+          "doc_tokens": 0,
+          "retrieval_ms": 0.0,
+          "inference_ms": 2408.842621000076,
+          "total_ms": 2408.842621000076,
+          "input_tokens": 447,
+          "output_tokens": 91,
+          "reasoning_tokens": null
+        }
+      ]
+    },
+    "qwen3.5:9b:rag": {
+      "characterizations": 3,
+      "annotations": 24,
+      "fields": {
+        "summary": {
+          "total": 3,
+          "informados": 3,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "topics": {
+          "total": 3,
+          "informados": 3,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "sectors": {
+          "total": 3,
+          "informados": 3,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "activities": {
+          "total": 3,
+          "informados": 3,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "target_entities": {
+          "total": 3,
+          "informados": 3,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "geographic_scope": {
+          "total": 3,
+          "informados": 3,
+          "listas_vacias": 0,
+          "unknown": 0
+        },
+        "participation_mode": {
+          "total": 3,
+          "informados": 2,
+          "listas_vacias": 0,
+          "unknown": 1
+        },
+        "funding_type": {
+          "total": 3,
+          "informados": 3,
+          "listas_vacias": 0,
+          "unknown": 0
+        }
+      },
+      "per_call": [
+        {
+          "source": "sedia",
+          "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+          "chunks": 8,
+          "doc_tokens": 2116,
+          "retrieval_ms": 26907.249988998956,
+          "inference_ms": 9324.369481000758,
+          "total_ms": 36231.619469999714,
+          "input_tokens": 7498,
+          "output_tokens": 237,
+          "reasoning_tokens": null
+        },
+        {
+          "source": "sedia",
+          "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+          "chunks": 7,
+          "doc_tokens": 2794,
+          "retrieval_ms": 27717.98904499883,
+          "inference_ms": 12713.451776999136,
+          "total_ms": 40431.44082199797,
+          "input_tokens": 7248,
+          "output_tokens": 391,
+          "reasoning_tokens": null
+        },
+        {
+          "source": "bdns",
+          "identifier": "896999",
+          "chunks": 7,
+          "doc_tokens": 2402,
+          "retrieval_ms": 25972.525160999794,
+          "inference_ms": 11434.43705900063,
+          "total_ms": 37406.96222000042,
+          "input_tokens": 7184,
+          "output_tokens": 344,
+          "reasoning_tokens": null
+        }
+      ]
+    }
+  },
+  "pilot_failures": {
+    "missing": [
+      {
+        "source": "bdns",
+        "identifier": "918664"
+      }
+    ],
+    "incomplete": [
+      {
+        "identifier": "918664",
+        "configuration_fingerprint": "2a4acdd1c3c080f4c0dd2287581324fc9fc692b9c1f3364b71a0af5379262504"
+      }
+    ],
+    "ambiguous": [],
+    "errors": [
+      {
+        "identifier": "918664",
+        "status": "failed",
+        "classification_id": "4656077f-fd25-47bf-8bc0-876f78cfdccf"
+      },
+      {
+        "identifier": "918664",
+        "status": "failed",
+        "classification_id": "e54829e0-70a0-4ba0-b96c-324a4018cc48"
+      }
+    ]
+  }
+}

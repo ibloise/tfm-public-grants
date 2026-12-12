@@ -1,0 +1,1018 @@
+{
+  "experiment_id": "eval-001-v1",
+  "model": "qwen3.5:9b",
+  "configuration_fingerprint": null,
+  "run_id": "reference-rag-pilot",
+  "count": 4,
+  "issues": {
+    "missing": [],
+    "incomplete": [],
+    "ambiguous": [],
+    "errors": []
+  },
+  "quality": {
+    "characterizations": 4,
+    "annotations": 32,
+    "fields": {
+      "summary": {
+        "informados": 4,
+        "listas_vacias": 0,
+        "unknown": 0,
+        "total": 4
+      },
+      "topics": {
+        "informados": 3,
+        "listas_vacias": 1,
+        "unknown": 0,
+        "total": 4
+      },
+      "sectors": {
+        "informados": 3,
+        "listas_vacias": 1,
+        "unknown": 0,
+        "total": 4
+      },
+      "activities": {
+        "informados": 3,
+        "listas_vacias": 1,
+        "unknown": 0,
+        "total": 4
+      },
+      "target_entities": {
+        "informados": 1,
+        "listas_vacias": 3,
+        "unknown": 0,
+        "total": 4
+      },
+      "geographic_scope": {
+        "informados": 1,
+        "listas_vacias": 3,
+        "unknown": 0,
+        "total": 4
+      },
+      "participation_mode": {
+        "informados": 0,
+        "listas_vacias": 0,
+        "unknown": 4,
+        "total": 4
+      },
+      "funding_type": {
+        "informados": 2,
+        "listas_vacias": 0,
+        "unknown": 2,
+        "total": 4
+      }
+    },
+    "inference_errors": 0,
+    "latency_ms": {
+      "count": 4,
+      "mean": 3720.3992667500643,
+      "median": 3942.0835555010854,
+      "total": 14881.597067000257
+    },
+    "input_tokens": {
+      "count": 4,
+      "mean": 398.5,
+      "total": 1594
+    },
+    "output_tokens": {
+      "count": 4,
+      "mean": 155.5,
+      "total": 622
+    },
+    "reasoning_tokens": {
+      "count": 0,
+      "mean": null,
+      "total": 0
+    }
+  },
+  "reproducibility": {
+    "created_at": "2026-12-12T15:36:42.590925+00:00",
+    "code_revision": "99946a7eb362f15717526cefa9424deee8cc9cb1",
+    "working_tree_dirty": true,
+    "source_patch_sha256": "6cc0eeae4583b65ee6f9e09aa707bb1e9dd71dc99a72636d119aa53c9786cc23",
+    "execution_sources_sha256": "6f4d72279732c0d11fadfba8262ad61943babcb60527b119574d2d01b85832bc",
+    "selection_file": "config/evaluation.yaml",
+    "selection_sha256": "ee19ba7cce39b2382758c8dbb8f23bcfdbdae3fac09a36d30138031da2722a08",
+    "selection_count": 4,
+    "experiment_id": "eval-001-v1",
+    "model": "qwen3.5:9b",
+    "configuration_fingerprint": null,
+    "run_id": "reference-rag-pilot",
+    "seed": 20261212,
+    "prompt_fingerprints": [
+      "098c2648d6c7ac0df02fd41a4dc03c9ca98f3af82d1a2f6e32c7bff69a7605d3",
+      "294a740d7640967f4333235a219ce4271449bac4074e1218619a578c2b76e093",
+      "890329f9de6a1fd0a60df391e99d029254e8669d2f2024f040ef563c898fa9e7",
+      "8a0ada8d938086fe0ea249c78e53b819a021c838c431532e8cc562070ebab5f1"
+    ],
+    "context_fingerprints": [
+      "282c11b33fbdfd9b26383640cb1bddbbd41f556244fc6eeefc18ae0c0f6e701a",
+      "5ca75eba2c308a9f2324a3d66992a369eda63d7d41bcb283713c99c7f9f080e5",
+      "c95cb401b41eba0ca276cacf49e560fd0c68d563c0258d5531eb319d914917ab",
+      "ffb6f30a86b50799e52aee884889626c901ea416bcda7485f961c33d05e658e5"
+    ],
+    "configuration_fingerprints": [
+      "2c8663937b269fb86d728e46bce5bc7b1f21cd14a00d966be9b5fde9d9c07ed3"
+    ],
+    "effective_models": [
+      "{\"context_length\": null, \"digest\": \"56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90\", \"families\": [\"qwen35\"], \"family\": \"qwen35\", \"gpu_execution\": {\"context_length\": 8192, \"digest\": \"56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90\", \"method\": \"ollama_api_ps_size_vram_over_size\", \"name\": \"qwen3.5:9b\", \"processor\": \"100% GPU\", \"runner\": \"llamacpp\", \"size\": 5862210928, \"size_vram\": 5862210928}, \"name\": \"qwen3.5:9b\", \"parameter_size\": \"9.0B\", \"provider_version\": \"0.40.17\", \"quantization\": \"Q4_K_M\"}"
+    ],
+    "reference_status": "provisional_pending_human_review"
+  },
+  "items": [
+    {
+      "classification_id": "89829576-eb42-4041-9730-06491449190d",
+      "inference_id": "3b83d21e-6b51-4a51-bf83-631047a73728",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "experiment_id": "eval-001-v1",
+      "model": "qwen3.5:9b",
+      "effective_model": "qwen3.5:9b",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider": "ollama",
+      "status": "complete",
+      "configuration_fingerprint": "2c8663937b269fb86d728e46bce5bc7b1f21cd14a00d966be9b5fde9d9c07ed3",
+      "prompt_fingerprint": "890329f9de6a1fd0a60df391e99d029254e8669d2f2024f040ef563c898fa9e7",
+      "context_fingerprint": "c95cb401b41eba0ca276cacf49e560fd0c68d563c0258d5531eb319d914917ab",
+      "run_ids": [
+        "reference-rag-pilot"
+      ],
+      "latency_ms": 4486.068325000815,
+      "tokens_input": 364,
+      "tokens_output": 188,
+      "tokens_reasoning": null,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Deploying The Network of National Coordination Centres with Member States",
+        "description": "Deploying The Network of National Coordination Centres with Member States",
+        "program": "43152860",
+        "awarding_body": "DIGITAL-ECCC-2024-DEPLOY-NCC-06",
+        "topic": "DIGITAL-ECCC-2024-DEPLOY-NCC-06"
+      },
+      "context_trace": {
+        "mode": "metadata",
+        "strategy_version": "classification-metadata-v1",
+        "query_set_version": null,
+        "queries": [],
+        "retrieval_config": null,
+        "retrieval_policy_version": null,
+        "groups": [],
+        "selected_chunks": [],
+        "document_state": [],
+        "retrieval_latency_ms": 0.0,
+        "document_tokens": 0,
+        "excluded_by_budget": []
+      },
+      "inference_trace": {
+        "provider": "ollama",
+        "provider_version": null,
+        "requested_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+        },
+        "effective_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "9.0B",
+          "quantization": "Q4_K_M",
+          "context_length": null,
+          "provider_version": "0.40.17",
+          "gpu_execution": {
+            "processor": "100% GPU",
+            "method": "ollama_api_ps_size_vram_over_size",
+            "size": 5862210928,
+            "size_vram": 5862210928,
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "name": "qwen3.5:9b",
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        },
+        "reasoning_effort": null,
+        "effective_parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 1200,
+          "num_ctx": 8192,
+          "think": false,
+          "format": "json_schema",
+          "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "topics",
+            "sectors",
+            "activities",
+            "target_entities",
+            "geographic_scope",
+            "participation_mode",
+            "funding_type"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Deploying The Network of National Coordination Centres with Member States\",\n  \"description\": \"Deploying The Network of National Coordination Centres with Member States\",\n  \"program\": \"43152860\",\n  \"awarding_body\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06\",\n  \"topic\": \"DIGITAL-ECCC-2024-DEPLOY-NCC-06\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 392,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 577,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 364,
+        "output_tokens": 188,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "latency_ms": 4486.068325000815,
+        "load_ms": 0.508659,
+        "prompt_eval_ms": 326.476,
+        "generation_ms": 4044.814,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "890329f9de6a1fd0a60df391e99d029254e8669d2f2024f040ef563c898fa9e7",
+        "context_fingerprint": "c95cb401b41eba0ca276cacf49e560fd0c68d563c0258d5531eb319d914917ab"
+      },
+      "result": {
+        "summary": "Despliegue de la Red de Centros Nacionales de Coordinación con los Estados Miembros.",
+        "topics": [
+          "coordinación nacional",
+          "redes de centros",
+          "estados miembros"
+        ],
+        "sectors": [
+          "digital",
+          "gobernanza"
+        ],
+        "activities": [
+          "despliegue de infraestructura de coordinación",
+          "conexión con estados miembros"
+        ],
+        "target_entities": [
+          "centros nacionales de coordinación",
+          "estados miembros"
+        ],
+        "geographic_scope": [
+          "internacional",
+          "estados miembros"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "unknown"
+      }
+    },
+    {
+      "classification_id": "b9675e1f-ff51-4765-95bf-ea3d48e6e9ba",
+      "inference_id": "7ba18d56-b735-4740-aa85-ad2b31838869",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "experiment_id": "eval-001-v1",
+      "model": "qwen3.5:9b",
+      "effective_model": "qwen3.5:9b",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider": "ollama",
+      "status": "complete",
+      "configuration_fingerprint": "2c8663937b269fb86d728e46bce5bc7b1f21cd14a00d966be9b5fde9d9c07ed3",
+      "prompt_fingerprint": "8a0ada8d938086fe0ea249c78e53b819a021c838c431532e8cc562070ebab5f1",
+      "context_fingerprint": "ffb6f30a86b50799e52aee884889626c901ea416bcda7485f961c33d05e658e5",
+      "run_ids": [
+        "reference-rag-pilot"
+      ],
+      "latency_ms": 4588.58733499801,
+      "tokens_input": 360,
+      "tokens_output": 199,
+      "tokens_reasoning": null,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+        "description": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+        "program": "43108390",
+        "awarding_body": "HORIZON-CL6-2027-02",
+        "topic": "HORIZON-CL6-2027-02"
+      },
+      "context_trace": {
+        "mode": "metadata",
+        "strategy_version": "classification-metadata-v1",
+        "query_set_version": null,
+        "queries": [],
+        "retrieval_config": null,
+        "retrieval_policy_version": null,
+        "groups": [],
+        "selected_chunks": [],
+        "document_state": [],
+        "retrieval_latency_ms": 0.0,
+        "document_tokens": 0,
+        "excluded_by_budget": []
+      },
+      "inference_trace": {
+        "provider": "ollama",
+        "provider_version": null,
+        "requested_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+        },
+        "effective_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "9.0B",
+          "quantization": "Q4_K_M",
+          "context_length": null,
+          "provider_version": "0.40.17",
+          "gpu_execution": {
+            "processor": "100% GPU",
+            "method": "ollama_api_ps_size_vram_over_size",
+            "size": 5862210928,
+            "size_vram": 5862210928,
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "name": "qwen3.5:9b",
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        },
+        "reasoning_effort": null,
+        "effective_parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 1200,
+          "num_ctx": 8192,
+          "think": false,
+          "format": "json_schema",
+          "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "topics",
+            "sectors",
+            "activities",
+            "target_entities",
+            "geographic_scope",
+            "participation_mode",
+            "funding_type"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Microbiome for terrestrial livestock sustainability and health within a One Health approach\",\n  \"description\": \"Microbiome for terrestrial livestock sustainability and health within a One Health approach\",\n  \"program\": \"43108390\",\n  \"awarding_body\": \"HORIZON-CL6-2027-02\",\n  \"topic\": \"HORIZON-CL6-2027-02\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 395,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 580,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 360,
+        "output_tokens": 199,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "latency_ms": 4588.58733499801,
+        "load_ms": 0.529253,
+        "prompt_eval_ms": 232.15,
+        "generation_ms": 4245.640999,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "8a0ada8d938086fe0ea249c78e53b819a021c838c431532e8cc562070ebab5f1",
+        "context_fingerprint": "ffb6f30a86b50799e52aee884889626c901ea416bcda7485f961c33d05e658e5"
+      },
+      "result": {
+        "summary": "Convocatoria para abordar la sostenibilidad y salud del ganado terrestre mediante el estudio del microbioma bajo un enfoque One Health.",
+        "topics": [
+          "Microbioma",
+          "Ganado terrestre",
+          "Sostenibilidad",
+          "Salud animal",
+          "Enfoque One Health"
+        ],
+        "sectors": [
+          "Agricultura",
+          "Ganadería",
+          "Salud pública",
+          "Investigación científica"
+        ],
+        "activities": [
+          "Investigación sobre microbioma",
+          "Mejora de la sostenibilidad ganadera",
+          "Proyectos de salud animal integrada"
+        ],
+        "target_entities": [],
+        "geographic_scope": [],
+        "participation_mode": "unknown",
+        "funding_type": "unknown"
+      }
+    },
+    {
+      "classification_id": "cd89bb9b-d5e2-4535-b549-8d16965467fc",
+      "inference_id": "6eac356a-194a-4d1b-8457-4db147d32ef0",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "identifier": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "experiment_id": "eval-001-v1",
+      "model": "qwen3.5:9b",
+      "effective_model": "qwen3.5:9b",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider": "ollama",
+      "status": "complete",
+      "configuration_fingerprint": "2c8663937b269fb86d728e46bce5bc7b1f21cd14a00d966be9b5fde9d9c07ed3",
+      "prompt_fingerprint": "294a740d7640967f4333235a219ce4271449bac4074e1218619a578c2b76e093",
+      "context_fingerprint": "5ca75eba2c308a9f2324a3d66992a369eda63d7d41bcb283713c99c7f9f080e5",
+      "run_ids": [
+        "reference-rag-pilot"
+      ],
+      "latency_ms": 3398.0987860013556,
+      "tokens_input": 423,
+      "tokens_output": 144,
+      "tokens_reasoning": null,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+        "description": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+        "program": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+        "awarding_body": "AGENCIA ESTATAL DE INVESTIGACIÓN"
+      },
+      "context_trace": {
+        "mode": "metadata",
+        "strategy_version": "classification-metadata-v1",
+        "query_set_version": null,
+        "queries": [],
+        "retrieval_config": null,
+        "retrieval_policy_version": null,
+        "groups": [],
+        "selected_chunks": [],
+        "document_state": [],
+        "retrieval_latency_ms": 0.0,
+        "document_tokens": 0,
+        "excluded_by_budget": []
+      },
+      "inference_trace": {
+        "provider": "ollama",
+        "provider_version": null,
+        "requested_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+        },
+        "effective_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "9.0B",
+          "quantization": "Q4_K_M",
+          "context_length": null,
+          "provider_version": "0.40.17",
+          "gpu_execution": {
+            "processor": "100% GPU",
+            "method": "ollama_api_ps_size_vram_over_size",
+            "size": 5862210928,
+            "size_vram": 5862210928,
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "name": "qwen3.5:9b",
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        },
+        "reasoning_effort": null,
+        "effective_parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 1200,
+          "num_ctx": 8192,
+          "think": false,
+          "format": "json_schema",
+          "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "topics",
+            "sectors",
+            "activities",
+            "target_entities",
+            "geographic_scope",
+            "participation_mode",
+            "funding_type"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.\",\n  \"description\": \"Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.\",\n  \"program\": \"SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN\",\n  \"awarding_body\": \"AGENCIA ESTATAL DE INVESTIGACIÓN\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 481,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 666,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 423,
+        "output_tokens": 144,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "latency_ms": 3398.0987860013556,
+        "load_ms": 0.560963,
+        "prompt_eval_ms": 269.76,
+        "generation_ms": 3007.089,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "294a740d7640967f4333235a219ce4271449bac4074e1218619a578c2b76e093",
+        "context_fingerprint": "5ca75eba2c308a9f2324a3d66992a369eda63d7d41bcb283713c99c7f9f080e5"
+      },
+      "result": {
+        "summary": "Ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+        "topics": [
+          "Generación de conocimiento",
+          "Formación de personal investigador predoctoral"
+        ],
+        "sectors": [
+          "Investigación científica"
+        ],
+        "activities": [
+          "Proyectos de generación de conocimiento",
+          "Formación de investigadores predoctorales"
+        ],
+        "target_entities": [],
+        "geographic_scope": [],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "classification_id": "3706ba3e-058e-41ac-8f6a-cbb1f6597a40",
+      "inference_id": "98542345-0a99-4943-8b8c-0aad5b51ea31",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "identifier": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "experiment_id": "eval-001-v1",
+      "model": "qwen3.5:9b",
+      "effective_model": "qwen3.5:9b",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider": "ollama",
+      "status": "complete",
+      "configuration_fingerprint": "2c8663937b269fb86d728e46bce5bc7b1f21cd14a00d966be9b5fde9d9c07ed3",
+      "prompt_fingerprint": "098c2648d6c7ac0df02fd41a4dc03c9ca98f3af82d1a2f6e32c7bff69a7605d3",
+      "context_fingerprint": "282c11b33fbdfd9b26383640cb1bddbbd41f556244fc6eeefc18ae0c0f6e701a",
+      "run_ids": [
+        "reference-rag-pilot"
+      ],
+      "latency_ms": 2408.842621000076,
+      "tokens_input": 447,
+      "tokens_output": 91,
+      "tokens_reasoning": null,
+      "context_mode": "metadata",
+      "context": {
+        "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+        "description": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+        "program": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+        "awarding_body": "CENTRO PARA EL DESARROLLO TECNOLÓGICO Y LA INNOVACIÓN E.P.E"
+      },
+      "context_trace": {
+        "mode": "metadata",
+        "strategy_version": "classification-metadata-v1",
+        "query_set_version": null,
+        "queries": [],
+        "retrieval_config": null,
+        "retrieval_policy_version": null,
+        "groups": [],
+        "selected_chunks": [],
+        "document_state": [],
+        "retrieval_latency_ms": 0.0,
+        "document_tokens": 0,
+        "excluded_by_budget": []
+      },
+      "inference_trace": {
+        "provider": "ollama",
+        "provider_version": null,
+        "requested_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
+        },
+        "effective_model_identity": {
+          "name": "qwen3.5:9b",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "9.0B",
+          "quantization": "Q4_K_M",
+          "context_length": null,
+          "provider_version": "0.40.17",
+          "gpu_execution": {
+            "processor": "100% GPU",
+            "method": "ollama_api_ps_size_vram_over_size",
+            "size": 5862210928,
+            "size_vram": 5862210928,
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "name": "qwen3.5:9b",
+            "context_length": 8192,
+            "runner": "llamacpp"
+          }
+        },
+        "reasoning_effort": null,
+        "effective_parameters": {
+          "temperature": 0,
+          "seed": 42,
+          "num_predict": 1200,
+          "num_ctx": 8192,
+          "think": false,
+          "format": "json_schema",
+          "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+        },
+        "effective_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "geographic_scope": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "participation_mode": {
+              "type": "string",
+              "enum": [
+                "individual",
+                "consortium",
+                "both",
+                "unknown"
+              ]
+            },
+            "funding_type": {
+              "type": "string",
+              "enum": [
+                "grant",
+                "loan",
+                "mixed",
+                "other",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "topics",
+            "sectors",
+            "activities",
+            "target_entities",
+            "geographic_scope",
+            "participation_mode",
+            "funding_type"
+          ]
+        },
+        "effective_prompt": {
+          "system": "Caracteriza la convocatoria para ayudar a encontrar oportunidades relevantes. Usa únicamente la información recibida. Mantén temas, sectores, actividades y entidades en etiquetas abiertas y breves. Los tipos de entidad son orientativos y no determinan elegibilidad jurídica. Si no hay información suficiente, usa listas vacías o unknown. Responde solo con el objeto JSON solicitado.",
+          "user": "Caracteriza esta convocatoria en una sola respuesta agrupada. No evalúes elegibilidad ni enumeres requisitos. summary: resumen corto; topics: temas; sectors: sectores; activities: proyectos/actividades que financia; target_entities: organizaciones potenciales; geographic_scope: ámbitos indicados; participation_mode: individual solo si la documentación establece la participación individual como única modalidad; consortium si exige participar mediante consorcio; both solo si permite explícitamente ambas modalidades; unknown si la información disponible no permite determinarlo. Mencionar colaboraciones o consorcios no implica obligatoriedad; la ausencia de una prohibición expresa no demuestra que ambas modalidades estén admitidas. No completes información ausente con conocimiento externo. funding_type: grant, loan, mixed, other o unknown.\n\nCONTEXTO:\n{\n  \"title\": \"Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec\",\n  \"description\": \"Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec\",\n  \"program\": \"SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN\",\n  \"awarding_body\": \"CENTRO PARA EL DESARROLLO TECNOLÓGICO Y LA INNOVACIÓN E.P.E\"\n}"
+        },
+        "preflight": {
+          "fits": true,
+          "context_requested": 8192,
+          "context_effective": null,
+          "message_tokens_estimated": 478,
+          "schema_tokens_estimated_separately": 185,
+          "effective_input_tokens_estimated": 663,
+          "safety_margin_tokens": 512,
+          "generation_reserved_tokens": 1200,
+          "estimator": "utf8-bytes-div-4-v1",
+          "exact_tokenization": false
+        },
+        "input_tokens": 447,
+        "output_tokens": 91,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "latency_ms": 2408.842621000076,
+        "load_ms": 0.697673,
+        "prompt_eval_ms": 280.375,
+        "generation_ms": 1997.927,
+        "warnings": [],
+        "error": null,
+        "prompt_fingerprint": "098c2648d6c7ac0df02fd41a4dc03c9ca98f3af82d1a2f6e32c7bff69a7605d3",
+        "context_fingerprint": "282c11b33fbdfd9b26383640cb1bddbbd41f556244fc6eeefc18ae0c0f6e701a"
+      },
+      "result": {
+        "summary": "Convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec gestionada por CDTI.",
+        "topics": [],
+        "sectors": [],
+        "activities": [],
+        "target_entities": [],
+        "geographic_scope": [],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    }
+  ]
+}

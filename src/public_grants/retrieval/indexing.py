@@ -356,7 +356,14 @@ class CorpusIndexing:
             dimensions=profile["dimensions"],
         )
         for position, grant in enumerate(grants, 1):
-            context = self.retrieval._classification_context(grant)
+            from ..classification.context import bounded_classification_context
+
+            limits = self.retrieval.config.inference.per_role.get("classification", {})
+            context = bounded_classification_context(
+                grant,
+                context_window=limits.get("context_tokens", self.retrieval.config.inference.context_tokens),
+                max_tokens=limits.get("max_output_tokens", self.retrieval.config.inference.max_output_tokens),
+            )
             with self.sessions() as s:
                 cls = self.retrieval.current_characterization(s, grant)
             from ..classification.context import grant_representation

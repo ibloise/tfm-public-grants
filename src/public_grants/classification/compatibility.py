@@ -20,13 +20,54 @@ def _fingerprint(value):
     ).hexdigest()
 
 
-def resolve_characterization(session, grant, application=None):
+def resolve_characterization(session, grant, application=None, *, context_fingerprint=None, configuration_fingerprint=None):
     """Devuelve solo el resultado de clasificación vigente y compatible."""
     from .context import bounded_classification_context
 
     limits = (
         application.inference.per_role.get("classification", {}) if application else {}
     )
+    if application and application.classification_context.mode == "rag":
+        if context_fingerprint is None:
+            # Catálogo/indexación no debe disparar búsquedas documentales. En modo
+            # RAG se expone el último resultado vigente del modelo activo.
+            rows = list(session.scalars(
+                select(GrantClassification)
+                .where(
+                    GrantClassification.grant_id == grant.id,
+                    GrantClassification.status == "complete",
+                    GrantClassification.prompt_version == "classification-v2",
+                    GrantClassification.classifier_version == "classification-v2",
+                )
+                .order_by(GrantClassification.created_at.desc())
+            ))
+            model = application.models.classification
+            for row in rows:
+                inference = session.get(ModelInference, row.inference_id) if row.inference_id else None
+                attempt = (inference.attempts or [{}])[0] if inference else {}
+                if attempt.get("context_mode") == "rag" and row.model_id.startswith(model):
+                    return row
+            return None
+        query = select(GrantClassification).where(
+            GrantClassification.grant_id == grant.id,
+            GrantClassification.context_fingerprint == context_fingerprint,
+            GrantClassification.prompt_version == "classification-v2",
+            GrantClassification.classifier_version == "classification-v2",
+            GrantClassification.status == "complete",
+        )
+        if configuration_fingerprint is not None:
+            query = query.where(
+                GrantClassification.configuration_fingerprint == configuration_fingerprint
+            )
+        rows = list(session.scalars(query.order_by(GrantClassification.created_at.desc())))
+        model = application.models.classification
+        for row in rows:
+            inference = session.get(ModelInference, row.inference_id) if row.inference_id else None
+            attempt = (inference.attempts or [{}])[0] if inference else {}
+            if attempt.get("context_mode") == "rag" and row.model_id.startswith(model):
+                return row
+        return None
+
     context = bounded_classification_context(
         grant,
         context_window=limits.get(

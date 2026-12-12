@@ -25,7 +25,7 @@ from ..persistence.models import (
     ModelConfiguration,
     ModelInference,
 )
-from .context import bounded_classification_context
+from .context import build_classification_context, classification_context_fingerprint
 from .service import CLASSIFIER_VERSION, FIELDS, OUTPUT_SCHEMA, classification_prompt, classify_context
 
 
@@ -107,7 +107,7 @@ class ClassificationEvaluation:
             "items": rows,
         }
 
-    def _filtered(self, *, experiment_id=None, model=None, configuration_fingerprint=None, run_id=None):
+    def _filtered(self, *, experiment_id=None, model=None, configuration_fingerprint=None, run_id=None, context_mode=None):
         rows = self.status()
         return [
             row
@@ -119,6 +119,7 @@ class ClassificationEvaluation:
                 or row["configuration_fingerprint"] == configuration_fingerprint
             )
             and (run_id is None or run_id in row["run_ids"])
+            and (context_mode is None or row.get("context_mode") == context_mode)
         ]
 
     @staticmethod
@@ -145,6 +146,7 @@ class ClassificationEvaluation:
         context_window=None,
         retry_failed=False,
         run_id="eval-001",
+        context_mode="metadata",
     ):
         limits = self.app.config.inference.per_role.get("classification", {})
         max_tokens = max_tokens or limits.get(
@@ -161,6 +163,13 @@ class ClassificationEvaluation:
             selected = [item for item in selected if item[2] in wanted]
 
         runtime = ModelRuntime(self.app.config, self.app.sessions)
+        retrieval = None
+        if context_mode == "rag":
+            from ..retrieval.service import CorpusRetrieval
+
+            retrieval = CorpusRetrieval(
+                self.app.config, self.app.sessions, self.app.ensure_embedding_provider()
+            )
         provider_name = "codex_cli" if model.startswith(("gpt-", "astra")) else "ollama"
         provider = runtime.provider_for_model(
             model, reasoning_effort=reasoning_effort or ("high" if provider_name == "codex_cli" else None)
@@ -196,8 +205,13 @@ class ClassificationEvaluation:
                 if grant is None:
                     outputs.append({"identifier": official_id, "status": "missing"})
                     continue
-                context = bounded_classification_context(
-                    grant, context_window=context_window, max_tokens=max_tokens
+                context, context_trace = build_classification_context(
+                    grant,
+                    mode=context_mode,
+                    retrieval=retrieval,
+                    context_window=context_window,
+                    max_tokens=max_tokens,
+                    documents_per_query=self.app.config.classification_context.documents_per_query,
                 )
                 system_prompt, user_prompt = classification_prompt(context)
                 prompt_fp = _fingerprint(
@@ -208,7 +222,11 @@ class ClassificationEvaluation:
                         "output_schema": OUTPUT_SCHEMA,
                     }
                 )
-                context_fp = _fingerprint(context)
+                context_fp = (
+                    _fingerprint(context)
+                    if context_mode == "metadata"
+                    else classification_context_fingerprint(context, context_trace)
+                )
                 effective_config = {
                     "experiment_id": self.manifest["id"],
                     "model": model,
@@ -219,6 +237,15 @@ class ClassificationEvaluation:
                     "max_output_tokens": max_tokens,
                     "timeout_seconds": effective_limits,
                 }
+                if context_mode == "rag":
+                    effective_config["context_mode"] = "rag"
+                    effective_config["context_strategy"] = {
+                        key: context_trace.get(key)
+                        for key in (
+                            "strategy_version", "query_set_version", "queries",
+                            "retrieval_config", "retrieval_policy_version",
+                        )
+                    }
                 config_fp = _fingerprint(effective_config)
                 candidates = list(
                     session.scalars(
@@ -254,6 +281,7 @@ class ClassificationEvaluation:
                             )
                         attempts[0]["reuse_events"] = events
                         inference.attempts = attempts
+                        session.commit()
                     outputs.append(
                         {
                             "identifier": official_id,
@@ -353,6 +381,8 @@ class ClassificationEvaluation:
                 "preparation": preparation,
                 "preflight_identity_error": preflight_identity_error,
                 "context": context,
+                "context_mode": context_mode,
+                "context_trace": context_trace,
                 "effective_prompt": {
                     "system": outcome.get("system_prompt", system_prompt),
                     "user": outcome.get("user_prompt", user_prompt),
@@ -465,6 +495,7 @@ class ClassificationEvaluation:
         model=None,
         configuration_fingerprint=None,
         run_id=None,
+        context_mode=None,
     ):
         with self.app.sessions() as session:
             pairs = session.execute(
@@ -489,6 +520,8 @@ class ClassificationEvaluation:
                 if run_id and run_id not in run_ids:
                     continue
                 attempt = attempts[0] if attempts else {}
+                if context_mode and attempt.get("context_mode", "metadata") != context_mode:
+                    continue
                 result.append(
                     {
                         "classification_id": classification.id,
@@ -512,6 +545,7 @@ class ClassificationEvaluation:
                         "tokens_output": inference.tokens_output,
                         "tokens_reasoning": attempt.get("reasoning_tokens"),
                         "attempt": attempt,
+                        "context_mode": attempt.get("context_mode", "metadata"),
                         "result": classification.result,
                     }
                 )
@@ -525,6 +559,8 @@ class ClassificationEvaluation:
         model=None,
         configuration_fingerprint=None,
         run_id=None,
+        context_mode=None,
+        identifiers=None,
         strict=True,
         review_xlsx=None,
         report_path=None,
@@ -535,11 +571,15 @@ class ClassificationEvaluation:
             model=model,
             configuration_fingerprint=configuration_fingerprint,
             run_id=run_id,
+            context_mode=context_mode,
         )
         expected = {
             (source, identifier)
             for source, _stratum, identifier in self._selection()
+            if identifiers is None or identifier in {str(x) for x in identifiers}
         }
+        if identifiers is not None:
+            rows = [row for row in rows if row["identifier"] in {str(x) for x in identifiers}]
         complete_rows = [row for row in rows if row["status"] == "complete"]
         issues = {"missing": [], "incomplete": [], "ambiguous": [], "errors": []}
         grouped = defaultdict(list)
@@ -582,7 +622,9 @@ class ClassificationEvaluation:
                 if key not in {"attempt", "result"}
             }
             | {
+                "context_mode": row.get("context_mode", "metadata"),
                 "context": row["attempt"].get("context"),
+                "context_trace": row["attempt"].get("context_trace"),
                     "inference_trace": {
                         key: row["attempt"].get(key)
                         for key in (
