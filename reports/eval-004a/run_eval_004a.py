@@ -155,6 +155,27 @@ def export_xlsx(sample_rows,path):
     wb.save(path)
 
 def main():
+    # Keep the already-reviewed samples and workbooks immutable. Once frozen
+    # artifacts exist, validate them through the FIX loader and require the
+    # checkpointed runner, which never regenerates them.
+    frozen = [OUT / name for name in (
+        "calibration-sample.json", "validation-sample.json", "sample-id-manifest.json",
+        "calibration-human-review.xlsx", "validation-human-review.xlsx",
+    )]
+    existing = [path.exists() for path in frozen]
+    if any(existing):
+        if not all(existing):
+            raise RuntimeError("Conjunto de muestras/XLSX congelados parcial; se aborta sin sobrescribir.")
+        import importlib.util
+
+        fix_script = ROOT / "reports/eval-004a-fix/run_eval_004a_fix.py"
+        spec = importlib.util.spec_from_file_location("eval004a_fix_validator", fix_script)
+        module = importlib.util.module_from_spec(spec)
+        if spec is None or spec.loader is None:
+            raise RuntimeError("No se pudo cargar el validador de artefactos congelados EVAL-004A-FIX.")
+        spec.loader.exec_module(module)
+        module.load_frozen_inputs()
+        raise RuntimeError("Muestras y XLSX existentes validados y preservados; utilice run_eval_004a_fix.py para reanudar el juez.")
     refs,rows,input_hashes=load()
     cat,metrics,matrices=categorical(rows)
     if len(cat)!=320 or sum(x['level']=='gold' for x in cat)!=80 or sum(x['level']=='silver' for x in cat)!=240:

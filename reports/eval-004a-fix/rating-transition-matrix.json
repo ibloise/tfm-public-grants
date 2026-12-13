@@ -1,0 +1,35 @@
+{
+  "category_order": [
+    "correcto",
+    "parcialmente_correcto",
+    "incorrecto",
+    "indeterminado"
+  ],
+  "matrix": {
+    "correcto": {
+      "correcto": 5,
+      "parcialmente_correcto": 0,
+      "incorrecto": 0,
+      "indeterminado": 0
+    },
+    "parcialmente_correcto": {
+      "correcto": 5,
+      "parcialmente_correcto": 4,
+      "incorrecto": 0,
+      "indeterminado": 0
+    },
+    "incorrecto": {
+      "correcto": 1,
+      "parcialmente_correcto": 0,
+      "incorrecto": 8,
+      "indeterminado": 0
+    },
+    "indeterminado": {
+      "correcto": 0,
+      "parcialmente_correcto": 0,
+      "incorrecto": 1,
+      "indeterminado": 0
+    }
+  },
+  "n": 24
+}

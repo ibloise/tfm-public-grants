@@ -1,0 +1,107 @@
+{
+  "effective_pairs": 24,
+  "rating_counts": {
+    "correcto": 11,
+    "parcialmente_correcto": 4,
+    "incorrecto": 9,
+    "indeterminado": 0
+  },
+  "ordinal_score_mean_excluding_indeterminate": 0.5416666666666666,
+  "ordinal_score_non_null_n": 24,
+  "reference_relation_counts": {
+    "candidate_less_informative": 9,
+    "candidate_more_informative": 8,
+    "different": 3,
+    "equivalent": 2,
+    "partial_overlap": 2
+  },
+  "error_type_counts": {
+    "field_mismatch": 2,
+    "instruction_failure": 2,
+    "omission": 5,
+    "role_confusion": 1,
+    "unjustified_abstention": 1,
+    "unsupported_claim": 4,
+    "wrong_applicability": 6
+  },
+  "reference_issue_count": 0,
+  "effective_unique_calls": 18,
+  "effective_call_latency_ms": 177656.58224399702,
+  "effective_input_tokens": 250121,
+  "effective_output_tokens": 5394,
+  "effective_reasoning_tokens": 1749,
+  "all_attempt_count": 18,
+  "all_attempt_status_counts": {
+    "complete": 18
+  },
+  "all_attempt_latency_ms": 177656.58224399702,
+  "all_attempt_input_tokens": 250121,
+  "all_attempt_output_tokens": 5394,
+  "all_attempt_reasoning_tokens": 1749,
+  "fix_attempts_unique": {
+    "unique_call_attempts": 18,
+    "status_counts": {
+      "complete": 18
+    },
+    "latency_ms": 177656.58224399702,
+    "input_tokens": 250121,
+    "output_tokens": 5394,
+    "reasoning_tokens": 1749
+  },
+  "historical_eval004a_attempts_unique": {
+    "unique_call_attempts": 48,
+    "status_counts": {
+      "error": 12,
+      "complete": 36
+    },
+    "latency_ms": 445128.83403600083,
+    "input_tokens": 424999,
+    "output_tokens": 11903,
+    "reasoning_tokens": 4245
+  },
+  "all_versions_attempts_unique": {
+    "unique_call_attempts": 66,
+    "status_counts": {
+      "error": 12,
+      "complete": 54
+    },
+    "latency_ms": 622785.4162799979,
+    "input_tokens": 675120,
+    "output_tokens": 17297,
+    "reasoning_tokens": 5994
+  },
+  "historical_before": {
+    "effective_pairs": 24,
+    "rating_counts": {
+      "correcto": 5,
+      "parcialmente_correcto": 9,
+      "incorrecto": 9,
+      "indeterminado": 1
+    },
+    "unique_calls": 18,
+    "configuration": "EVAL-004A semantic-judge-v1; historical results are comparison baseline only"
+  },
+  "descriptive_before_after": {
+    "omission_in_either": 10,
+    "abstention_error_in_either": 1,
+    "applicability_error_in_either": 7,
+    "new_candidate_more_informative": 8,
+    "rating_changed": 7,
+    "role_confusion_in_either": 1,
+    "omission_before_count": 10,
+    "omission_after_count": 5,
+    "omission_rating_changed": 5,
+    "unjustified_abstention_before_count": 1,
+    "unjustified_abstention_after_count": 1,
+    "unjustified_abstention_rating_changed": 0,
+    "wrong_applicability_before_count": 6,
+    "wrong_applicability_after_count": 6,
+    "wrong_applicability_rating_changed": 1,
+    "role_confusion_before_count": 1,
+    "role_confusion_after_count": 1,
+    "role_confusion_rating_changed": 0,
+    "candidate_more_informative_before": 8,
+    "candidate_more_informative_after": 8,
+    "additional_information_accepted_after": 4
+  }
+}
