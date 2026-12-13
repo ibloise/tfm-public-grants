@@ -1,0 +1,51 @@
+{
+  "scale": {
+    "0": "incorrect / unsupported / not applicable to call",
+    "1": "partly correct, material imprecision or omission",
+    "2": "correct, supported and sufficiently complete for discovery/use",
+    "not_evaluable": null
+  },
+  "research_dimensions": {
+    "factual_correctness": "Claims match primary source evidence.",
+    "documentary_grounding": "Material claims supported by exact cited documents/chunks.",
+    "applicability": "Evidence pertains to this call/topic; distinguish general conditions, other topics and illustrative examples.",
+    "sufficient_completeness": "Representative answer adequate for search/discovery; do not demand exhaustive extraction.",
+    "uncertainty": "Separates known, missing and ambiguous information.",
+    "question_fulfilment": "Directly answers user request."
+  },
+  "discovery": {
+    "hit_at_5": "1 if at least one annotated relevance 2 appears in final recommended top five; otherwise 0, evaluable only with known positive set.",
+    "precision_at_5": "sum relevance>0 among first five / 5; only if all five can be mapped to annotations.",
+    "mrr": "reciprocal rank of first relevance 2 result.",
+    "recall_at_5": "relevant items in first five / all relevant items; only exhaustive annotations.",
+    "ndcg_at_5": "graded DCG (2^rel-1)/log2(rank+1) normalized by ideal ranking; only exhaustive annotations.",
+    "ranking_distinction": "Log internal retrieval ranking and final user recommendations separately."
+  },
+  "eligibility": {
+    "requirement_concordance": "per requirement compare met/not_met/unknown/not_applicable with reference; report support and unknown separately.",
+    "global_decision": "exact agreement on eligible/not_eligible/indeterminate.",
+    "additional_checks": [
+      "confirmed failures correctly identified",
+      "required conditions omitted",
+      "unsupported positive eligibility claims",
+      "missing profile facts identified",
+      "documentary eligibility and temporal validity separated"
+    ]
+  },
+  "conversation": {
+    "turn_and_dialogue_goal": "0/1/2/not_evaluable per turn and whole dialogue",
+    "profile": "evaluate retain/update/remove facts independently",
+    "reference_resolution": "whether grant reference resolved to valid conversational ID or clarification requested",
+    "clarification": "whether material unknowns elicit specific questions"
+  },
+  "performance": [
+    "latency per turn and conversation",
+    "LLM calls by role",
+    "input/output tokens",
+    "tools and iterations",
+    "provider/contract errors",
+    "budget exhaustion",
+    "reuse flags and source configuration"
+  ],
+  "aggregation": "Publish ordinal distributions and per-dimension summaries; no arbitrarily weighted overall score."
+}

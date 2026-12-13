@@ -1,0 +1,174 @@
+{
+  "shared": {
+    "assistant_max_iterations_per_turn": 10,
+    "investigation_max_iterations_per_call": 12,
+    "retrieval": "config/application.yaml; identical across A/B/C",
+    "tools": [
+      "search_calls",
+      "get_call",
+      "investigate_call",
+      "assess_call",
+      "read_previous_result",
+      "read_profile",
+      "resolve_call_ref",
+      "available_references",
+      "record_recommendations",
+      "update_profile",
+      "select_call",
+      "validate_references"
+    ],
+    "prompts": "current production prompts; fingerprints in corpus manifest",
+    "classification": "qwen3.5:9b precomputed; do not infer again",
+    "conversation_isolation": "fresh conversation per scenario/configuration; share state only among turns of one multi-turn scenario",
+    "provider_capability_differences": {
+      "ollama": "local GPU runtime; structured output/runtime capabilities depend on installed Ollama version and model",
+      "codex_cli": "Codex CLI provider; remote model access and structured response support; provider-specific reasoning controls"
+    }
+  },
+  "configurations": [
+    {
+      "id": "A",
+      "name": "Local",
+      "roles": {
+        "classification": {
+          "model": "qwen3.5:9b",
+          "precalculated": true,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 1200,
+          "timeout_seconds": 300
+        },
+        "orchestration": {
+          "model": "qwen3.5:9b",
+          "precalculated": false,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 1024,
+          "timeout_seconds": 300
+        },
+        "investigation": {
+          "model": "qwen3.5:9b",
+          "precalculated": false,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "timeout_seconds": 300
+        },
+        "verification": {
+          "model": "qwen3.5:9b",
+          "precalculated": false,
+          "provider": "ollama",
+          "context_tokens": 4096,
+          "max_output_tokens": 384,
+          "timeout_seconds": 300
+        },
+        "compliance": {
+          "model": "qwen3.5:9b",
+          "precalculated": false,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 1024,
+          "timeout_seconds": 300
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "Operativa actual",
+      "roles": {
+        "classification": {
+          "model": "qwen3.5:9b",
+          "precalculated": true,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 1200,
+          "timeout_seconds": 300
+        },
+        "orchestration": {
+          "model": "qwen3.5:9b",
+          "precalculated": false,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 1024,
+          "timeout_seconds": 300
+        },
+        "investigation": {
+          "model": "qwen3.5:9b",
+          "precalculated": false,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "timeout_seconds": 300
+        },
+        "verification": {
+          "model": "gpt-6-luna",
+          "precalculated": false,
+          "provider": "codex_cli",
+          "context_tokens": 4096,
+          "max_output_tokens": 384,
+          "timeout_seconds": 300
+        },
+        "compliance": {
+          "model": "qwen3.5:9b",
+          "precalculated": false,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 1024,
+          "timeout_seconds": 300
+        }
+      }
+    },
+    {
+      "id": "C",
+      "name": "Frontera",
+      "roles": {
+        "classification": {
+          "model": "qwen3.5:9b",
+          "precalculated": true,
+          "provider": "ollama",
+          "context_tokens": 8192,
+          "max_output_tokens": 1200,
+          "timeout_seconds": 300
+        },
+        "orchestration": {
+          "model": "gpt-6-luna",
+          "precalculated": false,
+          "provider": "codex_cli",
+          "context_tokens": 8192,
+          "max_output_tokens": 1024,
+          "timeout_seconds": 300
+        },
+        "investigation": {
+          "model": "gpt-6-luna",
+          "precalculated": false,
+          "provider": "codex_cli",
+          "context_tokens": 8192,
+          "max_output_tokens": 2048,
+          "timeout_seconds": 300
+        },
+        "verification": {
+          "model": "gpt-6-luna",
+          "precalculated": false,
+          "provider": "codex_cli",
+          "context_tokens": 4096,
+          "max_output_tokens": 384,
+          "timeout_seconds": 300
+        },
+        "compliance": {
+          "model": "gpt-6-luna",
+          "precalculated": false,
+          "provider": "codex_cli",
+          "context_tokens": 8192,
+          "max_output_tokens": 1024,
+          "timeout_seconds": 300
+        }
+      }
+    }
+  ],
+  "compatibility_inspection": {
+    "runtime": "ModelRuntime maps gpt-* to CodexCLIProvider and other IDs to OllamaProvider; ApplicationService supports role-specific role_provider wiring.",
+    "classification": "precomputed corpus characterization; no classification inference in benchmark design.",
+    "not_smoke_tested": true,
+    "reason": "No experimental model runs were authorized in EVAL-005A."
+  }
+}

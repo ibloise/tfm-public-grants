@@ -1,0 +1,51 @@
+{
+  "base_commit": "e19c961bb8b9c7659df86734e14ae6be244c508f",
+  "created_at_utc": "2026-12-13T12:05:23.140268+00:00",
+  "corpus_inventory_fingerprint": "ccd42e5dc7888c3479bdc4d9b4cd47604a5d0db1b7931d00c83a02a4eaa2a6cc",
+  "database_sha256": "d336d4786be0db5fe246ec9efb4354d5461f53c2c23fb6cb6a69e78b3c0431be",
+  "input_artifact_hashes": {
+    "config/application.yaml": "8c9e8be1f335654bb2e64b1c0071fe6fcd8a4131bf7366bc7ff2c655a0b46bce",
+    "config/corpus.yaml": "272f22082fc0450ce8192aca66918557d011ff9867d4e9b1a025bd6983644acd",
+    "src/public_grants/application.py": "adf5c52de89020b5f6be0ca9786d00508cfb67a0dfb8829c2aaf8fe006e7881b",
+    "src/public_grants/assistant/controller.py": "4d20982189bae2d11fd3c98a8c81f84c934ddcdb5f85b350bf4991e5bdbb0f45",
+    "src/public_grants/investigation/controller.py": "ae7770ef0a8c340c6bf77bc925da730456d51f6575aa9b8f8406ed6bea8bdf7b",
+    "src/public_grants/eligibility/contracts.py": "e3ca846fe34f3b8d8e85f0933897ad1f0eadd3823ef1e93235225592de828454",
+    "scripts/build_conversation_benchmark.py": "17d258abddaa1cee0fe0c03a9572a914cfd8a56835ecd588697c4594fdf99c21"
+  },
+  "prompt_bundle_fingerprint": "3c6f9db3483b8bd593e2a632e5ae076107d9882b2c6a598904015de73c3f520f",
+  "eval003_comparison": {
+    "artifact_exists": true,
+    "sha256": "56da04362ec84d8aae659f041196e7122c364cc34331bc62e2fda1ccdac41a69"
+  },
+  "scenario_count": 40,
+  "scenario_id_sha256": "6202d8a03266ebabcf95fc339a2e9437703484773225458b79fc39c8555b4945",
+  "evidence_count": 32,
+  "discovery_relevance_annotations": 24,
+  "versions": {
+    "python": "3.13.5",
+    "sqlite": "3.50.2",
+    "codex_cli": "not invoked / version not captured",
+    "openpyxl": "3.1.5"
+  },
+  "checks": {
+    "database_opened_read_only": true,
+    "models_invoked": false,
+    "assistant_turns_run": false,
+    "acquisition_performed": false,
+    "embeddings_recalculated": false,
+    "operational_config_modified": false,
+    "reference_rows_provisional": true
+  },
+  "generated_artifacts_sha256": {
+    "README.md": "bb80ec014072dbe5a567900f429dedf5b9e4d6b01d99f249560cbb17b979a5e5",
+    "corpus-manifest.json": "c37dbd738ec2d4f4741d5d41f69902a9eb0823a6250f17e80687c271bca668dd",
+    "discovery-relevance.jsonl": "6d82fb629b2acd0598536d99d61511249d8e7ed698da7c941279751629e265f9",
+    "evaluation-rubric.json": "84e6eb16284c2ba03c61a311b2556b820ffff51fc82db6534b27040a60ca2efd",
+    "experiment-configurations.json": "be622d3516a3fe6c6411cd334c7a167118bb77530aaeb3cd6de7cd6ccafc7751",
+    "reference-answers.jsonl": "411bba9f4a33f6c5ed83ced34c86428a72bf2d05b2f2f1cebb4b5ae615fddc39",
+    "reference-evidence.jsonl": "dba3dae063604be7617a446a04938035ce02c574ed68b5a84a7bddaac7dcf004",
+    "reference-review.xlsx": "004353edcf747efb96b169a3e5810ed433be99bf3b862b1b76426d40da5761de",
+    "scenarios.jsonl": "7c406d83f9b879e9e23f0af37c5a5fd21a16e1149483f63e76588dd959f24935"
+  },
+  "report_builder": "scripts/build_conversation_benchmark.py"
+}
