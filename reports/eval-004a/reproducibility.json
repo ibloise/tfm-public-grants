@@ -1,0 +1,33 @@
+{
+  "source_artifacts_sha256": {
+    "reference-gold-silver.json": "26a31a0a85428cc08f16ef850dad4c07c140874974bf4b18c9972cb821602df9",
+    "predictions.jsonl": "3ede46da65e74c2ef3ba2c3e050a429637b5f4c5d42e0973f1da9e2a2561dc6c",
+    "model-manifest.json": "56da04362ec84d8aae659f041196e7122c364cc34331bc62e2fda1ccdac41a69",
+    "technical-metrics.json": "68619f8825a8f6281fe3f3b5aac4b6ac216c86d179930f33778cd243db3b515b",
+    "reproducibility.json": "a2ac80e30f3f996d328b780e200f704ad7940ba82bc088391693fabc8adcd0d4"
+  },
+  "context_fingerprints_verified": true,
+  "model_identity_crosschecks_verified": true,
+  "technical_metrics_crosschecks_verified": true,
+  "prediction_pairs": 1280,
+  "categorical_comparisons": 320,
+  "semantic_pairs": 960,
+  "calibration_pairs": 24,
+  "validation_pairs": 48,
+  "seed": 20261213,
+  "validation_disjoint_grants_from_calibration": true,
+  "judge_cli_version": "codex-cli 0.177.3",
+  "pilot_call_attempts": 48,
+  "pilot_final_pairs_complete": 24,
+  "pilot_final_pairs_pending": 0,
+  "pilot_attempt_status_counts": {
+    "error": 12,
+    "complete": 36,
+    "valid_fields": 24
+  },
+  "pilot_latency_ms_total": 445128.83403600083,
+  "pilot_input_tokens_total": 424999,
+  "pilot_output_tokens_total": 11903,
+  "pilot_reasoning_tokens_total": 4245,
+  "created_at": "2026-12-13T10:21:58Z"
+}

@@ -1,0 +1,506 @@
+{
+  "fefeb3ef7f010bbc6019": {
+    "model": "gpt-6-luna",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "geographic_scope",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "08da4f5ee3597aa47687": {
+    "model": "ministral-3:8b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "topics",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "e6cce63691cbeda1a07f": {
+    "model": "phi4-mini:latest",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "77bedb83051e6bae5534": {
+    "model": "qwen3:4b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "activities",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "fe25fad0ec7c1ff641ee": {
+    "model": "qwen3.5:9b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "summary",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "499827edabfa2728d8c0": {
+    "model": "qwen3.5:4b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "target_entities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "018bd54a29e857b2eaad": {
+    "model": "qwen3.5:2b",
+    "identifier": "929253",
+    "field": "summary",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "1583ff6b5cb00865c9ac": {
+    "model": "gemma4:e4b",
+    "identifier": "929253",
+    "field": "sectors",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "9e1f0c77f91192bac0f8": {
+    "model": "qwen3.5:2b",
+    "identifier": "929253",
+    "field": "topics",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "24dc916ccbd550ffbc4d": {
+    "model": "gemma4:e4b",
+    "identifier": "929253",
+    "field": "target_entities",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "50365760a9535d74ef38": {
+    "model": "phi4-mini:latest",
+    "identifier": "929253",
+    "field": "topics",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "9e795ccf563b8067fffc": {
+    "model": "gemma4:e4b",
+    "identifier": "929253",
+    "field": "summary",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "a5738018a6311fa3416a": {
+    "model": "qwen3.5:9b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "target_entities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "6c6a2eed56cd3212827e": {
+    "model": "qwen3.5:9b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "f2acf077583584c705d8": {
+    "model": "qwen3.5:2b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "geographic_scope",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "6e3bb3cfad3ecd3f700a": {
+    "model": "qwen3:4b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "4933b75b1e23d5ca3605": {
+    "model": "phi4-mini:latest",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "target_entities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "4cf989eb39897db229a4": {
+    "model": "gpt-6-luna",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "summary",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "7cbed745c48bfda78519": {
+    "model": "qwen3:4b",
+    "identifier": "943733",
+    "field": "activities",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "3cad684de8c9a669ed7f": {
+    "model": "qwen3.5:4b",
+    "identifier": "943733",
+    "field": "geographic_scope",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "cf5a2081db42eea6d791": {
+    "model": "gpt-6-luna",
+    "identifier": "943733",
+    "field": "activities",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "7939eeae3690cbc9e6f8": {
+    "model": "qwen3.5:4b",
+    "identifier": "943733",
+    "field": "topics",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "7f0634e4298a1e1f060a": {
+    "model": "ministral-3:8b",
+    "identifier": "943733",
+    "field": "geographic_scope",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "79613b790c52c2f3ffa0": {
+    "model": "ministral-3:8b",
+    "identifier": "943733",
+    "field": "activities",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "78c09c1d5f17393a0ffa": {
+    "model": "phi4-mini:latest",
+    "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+    "field": "summary",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "ad37cf905c8d3807e7dd": {
+    "model": "qwen3.5:9b",
+    "identifier": "924417",
+    "field": "activities",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "fd9c331e8ac35aab1c1d": {
+    "model": "qwen3.5:4b",
+    "identifier": "900317",
+    "field": "target_entities",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "9a03e06f001987622626": {
+    "model": "qwen3:4b",
+    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "bd28debad15bedbaface": {
+    "model": "qwen3.5:2b",
+    "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+    "field": "geographic_scope",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "bba9805bcd3a713e6aa1": {
+    "model": "gemma4:e4b",
+    "identifier": "900317",
+    "field": "topics",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "6b1c86451ae257c1844d": {
+    "model": "ministral-3:8b",
+    "identifier": "925729",
+    "field": "summary",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "33194bcc7d70dd187b1e": {
+    "model": "gpt-6-luna",
+    "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+    "field": "summary",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "048370c50073e0cc1565": {
+    "model": "ministral-3:8b",
+    "identifier": "SMP-COSME-2024-CLUSTER-01",
+    "field": "activities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "92e224591c48199c2c08": {
+    "model": "qwen3.5:2b",
+    "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+    "field": "geographic_scope",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "99c3034ec24162287490": {
+    "model": "qwen3.5:4b",
+    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "field": "summary",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "5b346b24897aaf65c956": {
+    "model": "qwen3:4b",
+    "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+    "field": "geographic_scope",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "55356b4b92966bdfa163": {
+    "model": "phi4-mini:latest",
+    "identifier": "896999",
+    "field": "target_entities",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "6cc741e10ae07423f14b": {
+    "model": "qwen3.5:2b",
+    "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "9260aedc2539104ee83b": {
+    "model": "gpt-6-luna",
+    "identifier": "900317",
+    "field": "geographic_scope",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "99ec77d9205b995d9031": {
+    "model": "qwen3.5:2b",
+    "identifier": "896999",
+    "field": "summary",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "2402f3c32eecee9eebef": {
+    "model": "qwen3.5:4b",
+    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "field": "topics",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "ee3a97438873fc5de83c": {
+    "model": "gpt-6-luna",
+    "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+    "field": "summary",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "5d8dc24aafa6f333fb12": {
+    "model": "ministral-3:8b",
+    "identifier": "882064",
+    "field": "sectors",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "80d7e275e4009b761d15": {
+    "model": "qwen3.5:9b",
+    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "field": "geographic_scope",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "92bf4a3a7a13225549f7": {
+    "model": "qwen3.5:2b",
+    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+    "field": "activities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "9c2bf3bb13e9090890ef": {
+    "model": "qwen3:4b",
+    "identifier": "896999",
+    "field": "summary",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "84cbed7a4309d6b21de2": {
+    "model": "ministral-3:8b",
+    "identifier": "943799",
+    "field": "sectors",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "d6c17ca4b97f5f491703": {
+    "model": "qwen3.5:9b",
+    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+    "field": "activities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "6114ffeeb2cbadc2d649": {
+    "model": "gpt-6-luna",
+    "identifier": "924417",
+    "field": "activities",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "568eec9b75cc286aedf0": {
+    "model": "qwen3:4b",
+    "identifier": "900317",
+    "field": "target_entities",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "15a79463b0c265285fe5": {
+    "model": "gpt-6-luna",
+    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+    "field": "target_entities",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "0c03f3b7dfc412888f21": {
+    "model": "qwen3.5:2b",
+    "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+    "field": "geographic_scope",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "12ba946445c4a5f089d6": {
+    "model": "gemma4:e4b",
+    "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+    "field": "target_entities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "88ddc776d91a0509caf3": {
+    "model": "ministral-3:8b",
+    "identifier": "924417",
+    "field": "sectors",
+    "source": "bdns",
+    "level": "gold"
+  },
+  "1c5402c052573243f9bf": {
+    "model": "gpt-6-luna",
+    "identifier": "920061",
+    "field": "topics",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "465e24a24f29f449e5d0": {
+    "model": "qwen3.5:9b",
+    "identifier": "943799",
+    "field": "geographic_scope",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "192824ff4b0583c8852d": {
+    "model": "ministral-3:8b",
+    "identifier": "900317",
+    "field": "geographic_scope",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "d29051cf889d859188b1": {
+    "model": "qwen3:4b",
+    "identifier": "896999",
+    "field": "activities",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "63adb6b20feb5d7f2516": {
+    "model": "qwen3.5:9b",
+    "identifier": "924417",
+    "field": "target_entities",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "c9ee8ef531593fa87a44": {
+    "model": "qwen3.5:4b",
+    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+    "field": "summary",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "1e215f79e1e69d436ce3": {
+    "model": "qwen3:4b",
+    "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+    "field": "target_entities",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "e5c602a8d88405e7ae72": {
+    "model": "phi4-mini:latest",
+    "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "0bcf27d8f0fa727759a1": {
+    "model": "qwen3.5:4b",
+    "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "b132c65596a1032706e2": {
+    "model": "qwen3.5:9b",
+    "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+    "field": "target_entities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "1678d95ce8b13f73f5b2": {
+    "model": "gemma4:e4b",
+    "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+    "field": "sectors",
+    "source": "sedia",
+    "level": "gold"
+  },
+  "6cfc9e476aef8e39c994": {
+    "model": "qwen3.5:4b",
+    "identifier": "943799",
+    "field": "topics",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "e295a686a03c57c703eb": {
+    "model": "phi4-mini:latest",
+    "identifier": "925729",
+    "field": "activities",
+    "source": "bdns",
+    "level": "silver"
+  },
+  "df660ba11a4642a3cd07": {
+    "model": "phi4-mini:latest",
+    "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+    "field": "topics",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "5bb291d679cf7ca01bea": {
+    "model": "phi4-mini:latest",
+    "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+    "field": "activities",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "57e6d1607a9d360bb331": {
+    "model": "gemma4:e4b",
+    "identifier": "SMP-COSME-2024-CLUSTER-01",
+    "field": "topics",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "1615d9c7b3376bda9451": {
+    "model": "gemma4:e4b",
+    "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+    "field": "topics",
+    "source": "sedia",
+    "level": "silver"
+  },
+  "952811bddd78bacabd04": {
+    "model": "gemma4:e4b",
+    "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+    "field": "topics",
+    "source": "sedia",
+    "level": "silver"
+  }
+}

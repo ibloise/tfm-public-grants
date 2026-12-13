@@ -1,0 +1,108 @@
+{
+  "provider": "codex_cli",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "schema_version": "semantic-judge-v1",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "judgments"
+    ],
+    "properties": {
+      "judgments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "rating",
+            "reference_relation",
+            "error_types",
+            "reference_issue",
+            "justification",
+            "evidence_chunk_ids"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "enum": [
+                "summary",
+                "topics",
+                "sectors",
+                "activities",
+                "target_entities",
+                "geographic_scope"
+              ]
+            },
+            "rating": {
+              "type": "string",
+              "enum": [
+                "correcto",
+                "parcialmente_correcto",
+                "incorrecto",
+                "indeterminado"
+              ]
+            },
+            "reference_relation": {
+              "type": "string",
+              "enum": [
+                "equivalent",
+                "candidate_more_informative",
+                "candidate_less_informative",
+                "partial_overlap",
+                "different",
+                "not_assessable"
+              ]
+            },
+            "error_types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "omission",
+                  "unsupported_claim",
+                  "wrong_applicability",
+                  "contradiction",
+                  "role_confusion",
+                  "field_mismatch",
+                  "unjustified_abstention",
+                  "instruction_failure"
+                ]
+              }
+            },
+            "reference_issue": {
+              "type": "boolean"
+            },
+            "justification": {
+              "type": "string"
+            },
+            "evidence_chunk_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "prompt_fingerprint": "d1a99a315666d37396edcaf77ae9a9aee186ec0d4fe2910ccfd6b3c037f65bb8",
+  "system_prompt": "Evalúas caracterizaciones de convocatorias públicas con evidencia documental congelada. No uses conocimiento externo ni herramientas. El contexto proporcionado es la única evidencia admisible. Emite un juicio independiente para cada campo solicitado; no permitas que la valoración de uno condicione los demás.\n\nValora fundamentación documental, aplicabilidad a esta convocatoria concreta y completitud útil para búsqueda. Distingue información específica del topic, condiciones generales aplicables, otros topics, ejemplos ilustrativos y documentación transversal de aplicabilidad incierta. Un texto literal puede ser inaplicable si pertenece a otro topic. Distingue solicitantes, beneficiarios directos, destinatarios finales y colaboradores. Acepta equivalencias, idiomas y granularidades distintas; no exijas copiar la referencia. La referencia ayuda a comparar, pero no es verdad absoluta: contrasta discrepancias con el contexto y marca reference_issue si parece incorrecta. Información adicional válida no se penaliza. Abstención vacía justificada es correcto; abstención con evidencia relevante es omisión. Si faltan evidencias para juzgar, usa indeterminado. No inventes chunk IDs.\n\nRating: correcto (aplicable, sustentado y suficiente); parcialmente_correcto (útil con errores u omisiones relevantes); incorrecto (predominantemente no sustentado, inaplicable o incumple); indeterminado (no valorable con fiabilidad). Incluye relación semántica candidato-referencia separada del rating contextual. Errores permitidos: omission, unsupported_claim, wrong_applicability, contradiction, role_confusion, field_mismatch, unjustified_abstention, instruction_failure. Justificación breve y específica.",
+  "original_classifier_field_definitions": {
+    "summary": "resumen corto",
+    "topics": "temas",
+    "sectors": "sectores",
+    "activities": "proyectos/actividades que financia",
+    "target_entities": "organizaciones potenciales",
+    "geographic_scope": "ámbitos indicados"
+  },
+  "tools_disabled": [
+    "shell_tool",
+    "apps",
+    "web_search"
+  ],
+  "requested_grouping": "one call per model and grant, jointly judging requested fields"
+}
