@@ -7,7 +7,10 @@ from corpus_fixture import build
 from public_grants.application import ApplicationService
 from public_grants.investigation.service import investigation_configuration_fingerprint
 from public_grants.persistence.models import Grant
-from scripts.run_conversation_benchmark import retryable_provider_failure
+from scripts.run_conversation_benchmark import (
+    embedding_execution_mode,
+    retryable_provider_failure,
+)
 
 
 def test_experimental_scope_limits_search_and_direct_identifier_but_default_is_global(tmp_path):
@@ -89,3 +92,8 @@ def test_retry_policy_ignores_failures_from_other_conversations():
     ]}}]
 
     assert not retryable_provider_failure("target", rows)
+
+
+def test_embedding_execution_mode_records_validation_without_recalculation():
+    assert embedding_execution_mode({"representations_verified": 20}) == "not_computed"
+    assert embedding_execution_mode({"embedding_device": "cuda:0"}) == "cuda:0"

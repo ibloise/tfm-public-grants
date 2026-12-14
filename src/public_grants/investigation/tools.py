@@ -60,12 +60,16 @@ class InvestigationTools:
         self.read_evidence_sets = []
         self.direct_read_chunks = set()
         self.seen_document_ids = set()
+        self.document_inventory_total = None
+        self.document_inventory_next_offset = 0
 
     def list_documents(self, offset: int = 0, limit: int = 10) -> dict:
         result = self.knowledge.list_documents(
             self._grant_id(), offset=offset, limit=limit
         )
         document_ids = [item["document_id"] for item in result["documents"]]
+        self.document_inventory_total = result.get("total", self.document_inventory_total)
+        self.document_inventory_next_offset = result.get("next_offset")
         new_document_ids = [
             document_id for document_id in document_ids
             if document_id not in self.seen_document_ids
@@ -74,6 +78,8 @@ class InvestigationTools:
         return {
             **result,
             "new_document_ids": new_document_ids,
+            "inventory_seen_count": len(self.seen_document_ids),
+            "inventory_complete": result.get("next_offset") is None,
             "documents": [
                 {
                     key: document.get(key)
@@ -469,6 +475,9 @@ class InvestigationTools:
                 self.research_actions_since_update = 0
                 self.searched_evidence_since_update.clear()
             if name == "list_documents" and row.get("status") in {"completed", "repeated"}:
+                if result.get("total") is not None:
+                    self.document_inventory_total = result["total"]
+                self.document_inventory_next_offset = result.get("next_offset")
                 result_ids = result.get("new_document_ids")
                 if result_ids is None:
                     result_ids = [
@@ -879,6 +888,15 @@ class InvestigationTools:
 
     def progress_summary(self):
         return {
+            "document_inventory": {
+                "documents_seen": len(self.seen_document_ids),
+                "total_documents": self.document_inventory_total,
+                "next_offset": self.document_inventory_next_offset,
+                "complete": (
+                    self.document_inventory_next_offset is None
+                    and self.document_inventory_total is not None
+                ),
+            },
             "research_actions_since_memory_update": self.research_actions_since_update,
             "available_evidence_ids": list(self.evidence_by_id)[-24:],
             "new_evidence_ids_since_memory_update": sorted(

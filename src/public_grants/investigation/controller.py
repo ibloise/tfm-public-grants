@@ -29,7 +29,10 @@ SYSTEM_PROMPT = (
     "cuestión concreta y no representa un inventario general de elegibilidad. Solo para scope eligibility, actualiza coverage_status "
     "a sufficient si se ha investigado razonablemente el inventario general del objetivo y no quedan limitaciones relevantes; "
     "usa insufficient o unknown cuando no puedas sostener esa cobertura. Puedes finalizar cuando la investigación "
-    "sea suficiente o cuando la documentación no permita resolver el objetivo. Elige de forma autónoma entre inventariar documentos, "
+    "sea suficiente o cuando la documentación no permita resolver el objetivo. No es necesario inventariar todos los documentos "
+    "antes de buscar: usa el inventario solo para orientar la navegación. Cuando list_documents devuelve document_id, título y "
+    "metadatos, puedes pasar directamente a search_evidence o read_document. No repitas una página ya examinada; si next_offset "
+    "es null o no aparecen documentos nuevos, continúa con búsqueda/lectura o consolida. Elige de forma autónoma entre inventariar documentos, "
     "buscar en el corpus o en documentos concretos, leer páginas o avanzar secuencialmente, ampliar contexto y actualizar la memoria. "
     "Registra en update_memory los hallazgos sustentados antes de finalizar. "
     "Usa la consolidación periódica como orientación cuando ya haya evidencia útil; inventariar documentos sirve para orientar la "
@@ -99,6 +102,9 @@ class InvestigationController:
         self.recovery_required = False
         self.last_action_signature = None
         self.consecutive_no_progress_actions = 0
+        self.action_no_progress_counts = {}
+        self.blocked_action_signatures = set()
+        self.blocked_action_replays = {}
         self.termination_reason = None
         records = store.logs(evaluation_id)
         for record in records:
@@ -108,6 +114,19 @@ class InvestigationController:
         actions = store.actions(evaluation_id)
         self.iterations = len(actions)
         self.tools.restore_actions(actions)
+        for action in actions:
+            signature = self._action_signature(
+                action.get("action"), action.get("arguments", {})
+            )
+            loop_state = action.get("loop_prevention") or {}
+            if loop_state.get("signature_no_progress_count"):
+                self.action_no_progress_counts[signature] = loop_state[
+                    "signature_no_progress_count"
+                ]
+            elif action.get("status") == "completed":
+                self.action_no_progress_counts.pop(signature, None)
+            if loop_state.get("signature_blocked"):
+                self.blocked_action_signatures.add(signature)
         if actions:
             last_action = actions[-1]
             self.last_action_signature = self._action_signature(
@@ -408,6 +427,66 @@ class InvestigationController:
                     return self.store.result(self.evaluation_id)
                 continue
             self.invalid_actions = 0
+            signature = self._action_signature(action["action"], action["arguments"])
+            if signature in self.blocked_action_signatures:
+                attempts = self.blocked_action_replays.get(signature, 0) + 1
+                self.blocked_action_replays[signature] = attempts
+                alternatives = (
+                    "busca con una consulta distinta o documentos nuevos, lee evidencias nuevas, "
+                    "registra hallazgos sustentados con update_memory o finaliza como partial si no hay más evidencia"
+                )
+                message = (
+                    "Esta combinación exacta de acción y argumentos ya se intentó dos veces sin progreso; "
+                    f"no se ejecutó otra vez. Alternativas: {alternatives}. No inventes IDs ni hallazgos."
+                )
+                self.store.append_action(
+                    self.evaluation_id,
+                    {
+                        "iteration": iteration,
+                        **action,
+                        "status": "blocked",
+                        "error": message,
+                        "at": _now(),
+                        "loop_prevention": {
+                            "reason": "repeated_signature_without_progress",
+                            "signature_blocked": True,
+                            "blocked_replay": attempts,
+                        },
+                    },
+                )
+                self.manifest.update(
+                    status="running", updated_at=_now(), iterations=self.iterations
+                )
+                self.store.save_manifest(self.evaluation_id, self.manifest)
+                recent_result = {
+                    "action_blocked": action["action"],
+                    "arguments": action["arguments"],
+                    "message": message,
+                    "available_alternatives": [
+                        "search_evidence con una consulta diferente o IDs documentales nuevos",
+                        "read_evidence con evidencias aún no leídas",
+                        "update_memory con hallazgos respaldados",
+                        "finish_evaluation con status partial si no hay evidencia suficiente",
+                    ],
+                }
+                self.last_action_signature = signature
+                if self.on_event:
+                    self.on_event(
+                        {
+                            "event": action["action"],
+                            "status": "blocked",
+                            "details": {"reason": "repeated_signature_without_progress"},
+                        }
+                    )
+                if attempts >= 2:
+                    self.termination_reason = "repeated_blocked_action_without_progress"
+                    self._record_terminal(
+                        "partial",
+                        "No se alcanzó una conclusión documental adicional tras bloquear acciones repetidas sin progreso.",
+                        self.termination_reason,
+                    )
+                    return self.store.result(self.evaluation_id)
+                continue
             if action["action"] == "finish_evaluation":
                 self.store.append_action(
                     self.evaluation_id,
@@ -439,13 +518,21 @@ class InvestigationController:
                 status = "error"
                 tool_error = {"type": type(exc).__name__, "message": str(exc)}
                 tool_recoverable = isinstance(exc, (KeyError, ValueError, TypeError))
-            signature = self._action_signature(action["action"], action["arguments"])
-            if signature == self.last_action_signature and not self._has_material_progress(
+            material_progress = self._has_material_progress(
                 action["action"], tool_result, status
-            ):
+            )
+            if signature == self.last_action_signature and not material_progress:
                 self.consecutive_no_progress_actions += 1
             else:
                 self.consecutive_no_progress_actions = 0
+            no_progress_count = (
+                0 if material_progress
+                else self.action_no_progress_counts.get(signature, 0) + 1
+            )
+            if material_progress:
+                self.action_no_progress_counts.pop(signature, None)
+            else:
+                self.action_no_progress_counts[signature] = no_progress_count
             self.last_action_signature = signature
             loop_reason = None
             if self.consecutive_no_progress_actions >= 2:
@@ -453,6 +540,14 @@ class InvestigationController:
                 self.memory["coverage_limitations"] = _unique(
                     self.memory.get("coverage_limitations", [])
                     + ["Se detectaron acciones equivalentes consecutivas sin progreso; se requieren estrategias alternativas."]
+                )
+                self.store.save_memory(self.evaluation_id, self.memory)
+            if no_progress_count >= 2:
+                self.blocked_action_signatures.add(signature)
+                loop_reason = "repeated_signature_without_progress_blocked"
+                self.memory["coverage_limitations"] = _unique(
+                    self.memory.get("coverage_limitations", [])
+                    + ["Se bloqueó una combinación exacta de acción y argumentos tras dos intentos sin progreso; siguen disponibles estrategias alternativas."]
                 )
                 self.store.save_memory(self.evaluation_id, self.memory)
             action_record = {
@@ -466,7 +561,9 @@ class InvestigationController:
                 "at": _now(),
                 "loop_prevention": {
                     "consecutive_no_progress": self.consecutive_no_progress_actions,
+                    "signature_no_progress_count": no_progress_count,
                     "reason": loop_reason,
+                    "signature_blocked": signature in self.blocked_action_signatures,
                 },
             }
             self.store.append_action(self.evaluation_id, action_record)
@@ -644,11 +741,11 @@ class InvestigationController:
             },
             "available_tools": {
                 "list_documents": {
-                    "description": "Consulta una página del inventario de documentos de la convocatoria actual. Usa el document_id devuelto para búsquedas focalizadas o lecturas directas; no cargues inventarios completos de una vez.",
+                    "description": "Consulta una página del inventario como orientación. Recibirás document_id, título, estado y paginación; usa esos IDs para búsquedas focalizadas o lecturas directas. No es necesario completar el inventario antes de buscar y no repitas páginas sin documentos nuevos.",
                     "arguments": {"offset": 0, "limit": "1..30"},
                 },
                 "search_evidence": {
-                    "description": "Busca evidencia en la convocatoria fijada. Opcionalmente limita la recuperación a uno o varios document_id devueltos por list_documents.",
+                    "description": "Busca evidencia en la convocatoria fijada. Opcionalmente limita la recuperación a uno o varios document_id devueltos por list_documents. Si no necesitas filtrar por documentos, omite document_ids; no envíes una lista vacía.",
                     "arguments": {"query": "texto", "top_k": "1..8", "document_ids": ["document_id opcional"]},
                 },
                 "read_document": {
@@ -758,7 +855,10 @@ class InvestigationController:
     @staticmethod
     def _action_summary(result):
         if "documents" in result and "total" in result:
-            return {key: result[key] for key in ("documents", "total", "offset", "next_offset", "new_document_ids") if key in result}
+            return {key: result[key] for key in (
+                "documents", "total", "offset", "next_offset", "new_document_ids",
+                "inventory_seen_count", "inventory_complete",
+            ) if key in result}
         if "selected_chunk_ids" in result:
             return {key: result[key] for key in (
                 "document_id", "title", "capture_id", "evidence_ids", "selected_chunk_ids",
@@ -985,6 +1085,9 @@ def _compact_recent_result(value):
     result = {
         key: value[key]
         for key in (
+            "action_blocked",
+            "arguments",
+            "available_alternatives",
             "query",
             "evidence_ids",
             "new_evidence_ids",
@@ -1003,6 +1106,27 @@ def _compact_recent_result(value):
         )
         if key in value
     }
+    if "documents" in value and "total" in value:
+        result["document_inventory"] = {
+            key: value[key]
+            for key in (
+                "total", "offset", "next_offset", "new_document_ids",
+                "inventory_seen_count", "inventory_complete",
+            )
+            if key in value
+        }
+        result["documents"] = [
+            {
+                key: item.get(key)
+                for key in (
+                    "document_id", "title", "type", "role", "chunk_count",
+                    "page_start", "page_end", "processing_status",
+                )
+                if item.get(key) is not None
+            }
+            for item in value.get("documents", [])[:12]
+            if isinstance(item, dict)
+        ]
     for collection in ("evidence", "expanded_evidence"):
         rows = value.get(collection)
         if not isinstance(rows, list):

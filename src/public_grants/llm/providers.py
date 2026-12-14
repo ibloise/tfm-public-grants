@@ -556,7 +556,10 @@ class CodexCLIProvider:
                 else:
                     result[key] = adapt(value, path)
             if node.get("type") == "object":
-                extra = node.get("additionalProperties", False)
+                # JSON Schema deja abierto un objeto si additionalProperties se
+                # omite. Codex exige cerrar los objetos, por lo que debemos
+                # transportar también esa forma como JSON serializado.
+                extra = node.get("additionalProperties", True)
                 if isinstance(extra, dict):
                     # Representa mapas como pares y se reconstruyen tras la respuesta.
                     result = {
@@ -576,8 +579,13 @@ class CodexCLIProvider:
                     )
                 elif extra is True:
                     result = {
-                        "anyOf": [{"type": "string"}, {"type": "null"}],
-                        "description": "Objeto JSON codificado como texto; el proveedor lo reconstruye antes de validar.",
+                        "type": "string",
+                        "description": (
+                            "Objeto JSON completo serializado como texto. Devuelve "
+                            "una cadena JSON que contenga el objeto y sus argumentos; "
+                            'por ejemplo: "{\\"query\\":\\"texto\\"}". '
+                            "Incluye todos los argumentos requeridos; usa {} solo si la acción no requiere parámetros."
+                        ),
                     }
                     adaptations.append(
                         {"path": path, "change": "open_object_to_json_text"}
@@ -628,12 +636,18 @@ class CodexCLIProvider:
                             ) from exc
                     if change == "open_object_to_json_text" and isinstance(parent, str):
                         try:
-                            return json.loads(parent)
+                            restored = json.loads(parent)
                         except (TypeError, ValueError) as exc:
                             raise SchemaRestorationError(
                                 adaptation["path"],
                                 f"Restauración de objeto inválida en {adaptation['path']}: {exc}",
                             ) from exc
+                        if not isinstance(restored, dict):
+                            raise SchemaRestorationError(
+                                adaptation["path"],
+                                f"El valor restaurado debe ser un objeto JSON en {adaptation['path']}.",
+                            )
+                        return restored
                     if change == "map_to_key_value_array" and isinstance(parent, list):
                         try:
                             keys = [item["key"] for item in parent]

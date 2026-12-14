@@ -1,0 +1,194 @@
+{
+  "execution_id": "eval005b-20261214T110929Z",
+  "state": "completed",
+  "entries": {
+    "A:D01": {
+      "configuration_id": "A",
+      "scenario_id": "D01",
+      "conversation_id": "4816bc4a-d9f0-49bb-b2da-90fefdfeeb94",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:09:29.503912+00:00",
+      "finished_at_utc": "2026-12-14T11:09:52.056807+00:00",
+      "turn_ids": [
+        "7c7a02f9-3d93-4899-9f49-3501ee2a5d39"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/A-D01-4816bc4a-d9f0-49bb-b2da-90fefdfeeb94.zip",
+      "error": null
+    },
+    "A:R01": {
+      "configuration_id": "A",
+      "scenario_id": "R01",
+      "conversation_id": "ca43dad8-ac16-4ae9-8320-f53fd31f0be7",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:09:52.073578+00:00",
+      "finished_at_utc": "2026-12-14T11:11:23.878093+00:00",
+      "turn_ids": [
+        "7c84e99c-a3b4-4235-8736-628e613c8b4c"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/A-R01-ca43dad8-ac16-4ae9-8320-f53fd31f0be7.zip",
+      "error": null
+    },
+    "A:E01": {
+      "configuration_id": "A",
+      "scenario_id": "E01",
+      "conversation_id": "14f1ccae-d1d7-4e97-a8fb-dbabfaed267b",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:11:23.888098+00:00",
+      "finished_at_utc": "2026-12-14T11:21:14.713691+00:00",
+      "turn_ids": [
+        "342d8e61-8142-4cb0-be2c-f4dd50ab0fef"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/A-E01-14f1ccae-d1d7-4e97-a8fb-dbabfaed267b.zip",
+      "error": null
+    },
+    "A:M01": {
+      "configuration_id": "A",
+      "scenario_id": "M01",
+      "conversation_id": "06eab83d-0044-4062-8be3-69e32409f612",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:21:14.728627+00:00",
+      "finished_at_utc": "2026-12-14T11:26:44.783010+00:00",
+      "turn_ids": [
+        "3cf37410-845f-430c-a182-b6476169c428",
+        "9b0bb937-c688-4f04-9aae-f4653164874d",
+        "ffecfe13-33b3-429a-8896-4445635d908a"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/A-M01-06eab83d-0044-4062-8be3-69e32409f612.zip",
+      "error": null
+    },
+    "B:D01": {
+      "configuration_id": "B",
+      "scenario_id": "D01",
+      "conversation_id": "e54c8c20-a1e8-46e9-8ef6-8a90d3e582fd",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:26:44.801091+00:00",
+      "finished_at_utc": "2026-12-14T11:26:57.298917+00:00",
+      "turn_ids": [
+        "0ed8acf9-f338-4084-9697-6e33b40186b7"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/B-D01-e54c8c20-a1e8-46e9-8ef6-8a90d3e582fd.zip",
+      "error": null
+    },
+    "B:R01": {
+      "configuration_id": "B",
+      "scenario_id": "R01",
+      "conversation_id": "7b3dc9d7-72c0-4667-88c2-64cc8ad01a21",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:26:57.310946+00:00",
+      "finished_at_utc": "2026-12-14T11:28:55.792658+00:00",
+      "turn_ids": [
+        "145ca118-1c96-44c3-88ae-7574f6a69dd7"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/B-R01-7b3dc9d7-72c0-4667-88c2-64cc8ad01a21.zip",
+      "error": null
+    },
+    "B:E01": {
+      "configuration_id": "B",
+      "scenario_id": "E01",
+      "conversation_id": "5d6149f9-5cf6-449b-afe1-1487ea0ffa06",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:28:55.805332+00:00",
+      "finished_at_utc": "2026-12-14T11:34:50.274568+00:00",
+      "turn_ids": [
+        "a9c995c0-2524-4fad-bd10-663cf92e8489"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/B-E01-5d6149f9-5cf6-449b-afe1-1487ea0ffa06.zip",
+      "error": null
+    },
+    "B:M01": {
+      "configuration_id": "B",
+      "scenario_id": "M01",
+      "conversation_id": "1ec3e92b-5364-474c-b020-b9e896db5b69",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:34:50.293732+00:00",
+      "finished_at_utc": "2026-12-14T11:47:18.715973+00:00",
+      "turn_ids": [
+        "6ba08340-7632-4620-9cad-61ef90059bd0",
+        "0baac3d0-0edf-4cd6-8fcb-d966a64a79dd",
+        "eca6cb51-5102-4208-a662-39ed7477f71c"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/B-M01-1ec3e92b-5364-474c-b020-b9e896db5b69.zip",
+      "error": null
+    },
+    "C:D01": {
+      "configuration_id": "C",
+      "scenario_id": "D01",
+      "conversation_id": "312f22b8-dfb2-4870-a287-9984bce90c2a",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:47:18.734407+00:00",
+      "finished_at_utc": "2026-12-14T11:47:44.791452+00:00",
+      "turn_ids": [
+        "5ca01eab-147b-4908-8976-414b54d48bf5"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/C-D01-312f22b8-dfb2-4870-a287-9984bce90c2a.zip",
+      "error": null
+    },
+    "C:R01": {
+      "configuration_id": "C",
+      "scenario_id": "R01",
+      "conversation_id": "85692d52-887c-43bf-9811-9d9ccbd56019",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:47:44.806439+00:00",
+      "finished_at_utc": "2026-12-14T11:49:03.269112+00:00",
+      "turn_ids": [
+        "9109658e-b91c-4593-a98e-1480c40a8ea9"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/C-R01-85692d52-887c-43bf-9811-9d9ccbd56019.zip",
+      "error": null
+    },
+    "C:E01": {
+      "configuration_id": "C",
+      "scenario_id": "E01",
+      "conversation_id": "384d10fc-30e4-4cb2-8156-8d5518be3e5f",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:49:03.281602+00:00",
+      "finished_at_utc": "2026-12-14T11:50:16.341176+00:00",
+      "turn_ids": [
+        "cb5d1809-5f04-4f6e-bcf2-f11a44cfc152"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/C-E01-384d10fc-30e4-4cb2-8156-8d5518be3e5f.zip",
+      "error": null
+    },
+    "C:M01": {
+      "configuration_id": "C",
+      "scenario_id": "M01",
+      "conversation_id": "5183d2cd-9674-4c1a-872b-15e1e6a932d9",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T11:50:16.354898+00:00",
+      "finished_at_utc": "2026-12-14T11:58:48.338524+00:00",
+      "turn_ids": [
+        "bc3adf19-61a1-441f-890d-bdce3a452433",
+        "3de21c17-b8fe-4d4c-baf3-3248e45d4b26",
+        "f0661ba5-e01e-43fa-b099-0b3230f7b5a6"
+      ],
+      "export_path": "reports/eval-005b-fix/pilot-rerun-1/conversation-exports/C-M01-5183d2cd-9674-4c1a-872b-15e1e6a932d9.zip",
+      "error": null
+    }
+  },
+  "updated_at_utc": "2026-12-14T11:58:48.348962+00:00",
+  "finished_at_utc": "2026-12-14T11:59:39.124100+00:00"
+}

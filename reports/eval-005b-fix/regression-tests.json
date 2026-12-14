@@ -1,0 +1,29 @@
+{
+  "suite": "pytest",
+  "command": ".venv/bin/python -m pytest -q",
+  "result": "passed",
+  "passed": 235,
+  "skipped": 7,
+  "failed": 0,
+  "duration_seconds": 60.69,
+  "targeted_contract_roundtrip_coverage": [
+    "search_calls",
+    "investigate_call",
+    "assess_call",
+    "update_profile",
+    "respond",
+    "search_evidence",
+    "read_document",
+    "read_evidence",
+    "update_memory",
+    "finish_evaluation"
+  ],
+  "coverage_notes": [
+    "Open JSON-schema object argument adaptation and restoration tested before functional validation.",
+    "Closed schemas for classification, verification, compliance and experimental judging covered by regression tests.",
+    "Optional empty filters and exact-ID handling tested.",
+    "Investigation navigation/repetition guard, experimental scope, conversation-level reuse and normal-scope behavior tested."
+  ],
+  "real_provider_smoke": "reports/eval-005b-fix/smoke-test-results.json",
+  "real_application_smoke": "eligibility smoke blocked before inference; no GPU available"
+}

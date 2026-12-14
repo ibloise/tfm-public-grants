@@ -241,6 +241,33 @@ class ModelRuntime:
             effective = effective.get("name") or effective.get("model")
         if record:
             with self.sessions.begin() as s:
+                attempt = {
+                    "prompt_version": prompt_version,
+                    "contract_version": contract_version,
+                    "prompt_id": request.prompt_id,
+                    "selected_context": context,
+                    "selected_output": output,
+                    "configured_context": limits["context_tokens"],
+                    "configured_output": limits["max_output_tokens"],
+                    "provider": type(provider).__name__,
+                    "effective_prompt": request.messages,
+                    "preflight": preflight,
+                    "trace_context": trace_context or {},
+                    "preflight_or_prepare_error": error if result is None else None,
+                }
+                if result is not None:
+                    attempt.update(
+                        effective_model=result.effective_model,
+                        effective_parameters=result.effective_parameters,
+                        effective_schema=result.effective_schema,
+                        response=result.response,
+                        transport_response=result.transport_response,
+                        restoration_error=result.restoration_error,
+                        finish_reason=result.finish_reason,
+                        reasoning_tokens=result.reasoning_tokens,
+                        cached_input_tokens=result.cached_input_tokens,
+                        cache_write_input_tokens=result.cache_write_input_tokens,
+                    )
                 s.add(
                     ModelInference(
                         id=str(uuid.uuid4()),
@@ -254,24 +281,7 @@ class ModelRuntime:
                         latency_ms=result.total_ms if result else latency,
                         status=status,
                         error=json.dumps(error, ensure_ascii=False) if error else None,
-                        attempts=[
-                            {
-                                "prompt_version": prompt_version,
-                                "contract_version": contract_version,
-                                "prompt_id": request.prompt_id,
-                                "selected_context": context,
-                                "selected_output": output,
-                                "configured_context": limits["context_tokens"],
-                                "configured_output": limits["max_output_tokens"],
-                                "provider": type(provider).__name__,
-                                "effective_prompt": request.messages,
-                                "preflight": preflight,
-                                "trace_context": trace_context or {},
-                                "preflight_or_prepare_error": error
-                                if result is None
-                                else None,
-                            }
-                        ],
+                        attempts=[attempt],
                     )
                 )
         if result is None:

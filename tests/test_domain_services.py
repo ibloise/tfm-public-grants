@@ -311,7 +311,7 @@ def test_investigator_records_supported_partial_findings_and_rejects_unsupported
 
 def test_investigator_final_iteration_schema_only_allows_finishing(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
-    provider=ActionSequenceProvider([{'action':'read_memory','arguments':{}} for _ in range(12)])
+    provider=ActionSequenceProvider([{'action':'read_memory','arguments':{'offset':i}} for i in range(12)])
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Resolver condiciones',
         provider=provider,model='synthetic-agent',max_iterations=12)
     assert provider.calls==12 and result['metrics']['iterations']==12

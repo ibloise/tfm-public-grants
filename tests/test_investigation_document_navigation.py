@@ -15,6 +15,7 @@ from public_grants.investigation.service import (
 )
 from public_grants.investigation.contracts import ACTION_NAMES
 from public_grants.investigation import controller as controller_module
+from public_grants.investigation.controller import _compact_recent_result
 from public_grants.investigation.tools import InvestigationTools
 from public_grants.knowledge import KnowledgeService
 from public_grants.llm import GenerationResult
@@ -410,21 +411,25 @@ def test_simulated_agent_reads_later_amendment_and_cites_unverified_evidence(tmp
     engine.dispose()
 
 
-def test_persistent_equivalent_document_actions_end_at_budget_without_forcing_consolidation(tmp_path):
+def test_persistent_equivalent_document_actions_are_blocked_with_alternatives(tmp_path):
     pipe, engine, knowledge, grant, _, _, _ = _tools(tmp_path)
     docs = knowledge.list_documents(grant["id"])["documents"]
-    document_id = docs[0]["document_id"]
+    document_id = next(x["document_id"] for x in docs if x["chunk_count"])
     repeated = {"action": "read_document", "arguments": {"document_id": document_id, "offset": 0, "limit": 5}}
-    provider = ActionProvider([repeated, repeated, repeated, repeated])
+    finish = {"action": "finish_evaluation", "arguments": {"status": "partial", "conclusion": "No se resolvió el objetivo."}}
+    provider = ActionProvider([repeated, repeated, repeated, repeated, finish])
     result = investigate(
         knowledge=knowledge, source="bdns", identifier="B-1", objective="Revisar el documento disponible.",
-        provider=provider, model="synthetic-agent", max_iterations=4,
+        provider=provider, model="synthetic-agent", max_iterations=6,
     )
     actions = InvestigationStore(knowledge.sessions, knowledge).actions(result["evaluation_id"])
-    assert result["termination_reason"] == "equivalent_actions_without_progress"
-    assert any((x.get("loop_prevention") or {}).get("reason") for x in actions)
-    assert len(actions) == 4
-    assert provider.requests[-1].json_schema["properties"]["action"]["enum"] == ["finish_evaluation"]
+    blocked = [x for x in actions if x.get("status") == "blocked"]
+    assert len(blocked) == 1
+    assert blocked[0]["loop_prevention"]["reason"] == "repeated_signature_without_progress"
+    assert "Alternativas" in blocked[0]["error"]
+    assert result["status"] == "partial"
+    assert provider.requests[3].json_schema["properties"]["action"]["enum"] == list(ACTION_NAMES)
+    assert "available_alternatives" in provider.requests[4].messages[-1]["content"]
     engine.dispose()
 
 
@@ -563,3 +568,28 @@ def test_budget_exhaustion_returns_partial_with_registered_findings(tmp_path):
     assert result["findings"] and "F001" in result["conclusion"]
     assert "budget" in result["termination_reason"] or "iteration" in result["termination_reason"]
     engine.dispose()
+
+
+def test_document_inventory_projection_keeps_ids_and_pagination_for_next_action():
+    value = {
+        "documents": [{
+            "document_id": "doc-1", "title": "Bases reguladoras", "role": "official_document",
+            "chunk_count": 14, "processing_status": "processed", "private_payload": "discard",
+        }],
+        "total": 3,
+        "offset": 0,
+        "next_offset": 1,
+        "new_document_ids": ["doc-1"],
+        "inventory_seen_count": 1,
+        "inventory_complete": False,
+    }
+    projected = _compact_recent_result(value)
+    assert projected["documents"] == [{
+        "document_id": "doc-1", "title": "Bases reguladoras", "role": "official_document",
+        "chunk_count": 14, "processing_status": "processed",
+    }]
+    assert projected["document_inventory"] == {
+        "total": 3, "offset": 0, "next_offset": 1, "new_document_ids": ["doc-1"],
+        "inventory_seen_count": 1, "inventory_complete": False,
+    }
+    assert "private_payload" not in json.dumps(projected)

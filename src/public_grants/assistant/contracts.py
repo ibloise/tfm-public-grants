@@ -18,7 +18,7 @@ ACTION_SCHEMA = {
     "additionalProperties": False,
     "properties": {
         "action": {"type": "string", "enum": list(ACTION_NAMES)},
-        "arguments": {"type": "object"},
+        "arguments": {"type": "object", "additionalProperties": True},
     },
     "required": ["action", "arguments"],
 }
@@ -40,7 +40,9 @@ def validate_action(value):
     if action == "search_calls":
         query = args.get("query")
         top = args.get("top_k", 5)
-        filters = args.get("filters") or {}
+        filters = args.get("filters", {})
+        if filters is None:
+            filters = {}
         profile = args.get("index_profile")
         if not isinstance(query, str) or not query.strip():
             raise ActionValidationError("search_calls requiere query.")
@@ -50,6 +52,11 @@ def validate_action(value):
             raise ActionValidationError("filters debe ser un objeto.")
         filters = dict(filters)
         identifier = filters.get("identifier")
+        if isinstance(identifier, str) and not identifier.strip():
+            # Un filtro opcional vacío equivale a omitirlo; los valores no
+            # vacíos conservan la ruta de búsqueda exacta del identificador.
+            filters.pop("identifier")
+            identifier = None
         if identifier is not None:
             if not isinstance(identifier, str) or not identifier.strip():
                 raise ActionValidationError(

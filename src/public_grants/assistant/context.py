@@ -118,7 +118,7 @@ def build_context(
         "recent_tool_result": _context_tool_result(recent),
         "available_tools": {
             "search_calls": {
-                "description": "Recupera candidatos. La búsqueda no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para BDNS usa el número oficial (se aceptan 876727, BDNS 876727, BDNS:876727 y BDNS-876727); para SEDIA/Horizon conserva el identificador completo. Pasa el valor en filters.identifier. La búsqueda exacta respeta la fuente indicada y encuentra también convocatorias cerradas; nunca sustituye una identidad ausente por una coincidencia semántica. Los filtros temporales solo se aplican si se solicitan explícitamente. Las búsquedas temáticas ordinarias usan convocatorias abiertas, próximas o sin estado conocido.",
+                "description": "Recupera candidatos. La búsqueda no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para BDNS usa el número oficial (se aceptan 876727, BDNS 876727, BDNS:876727 y BDNS-876727); para SEDIA/Horizon conserva el identificador completo. Incluye filters.identifier solo si tienes un identificador oficial exacto; omite filtros opcionales que no apliquen, nunca los envíes como cadena vacía o espacios. La búsqueda exacta respeta la fuente indicada y encuentra también convocatorias cerradas; nunca sustituye una identidad ausente o inválida por una coincidencia semántica. Los filtros temporales solo se aplican si se solicitan explícitamente. Las búsquedas temáticas ordinarias usan convocatorias abiertas, próximas o sin estado conocido.",
                 "available_profiles": sorted(tools.search_profiles or []),
                 "default_profile": tools.default_search_profile,
                 "profile_fixed": tools.lock_search_profile,
@@ -155,7 +155,7 @@ def build_context(
             },
             "assess_call": {
                 "arguments": {"call_ref": "C001"},
-                "description": "Evaluación global solo tras selección explícita; máximo 3 por turno.",
+                    "description": "Ejecuta la evaluación de elegibilidad con el perfil actual y los requisitos documentados. Úsala cuando se pida valorar si cumple un requisito concreto, comprobar requisitos o evaluar elegibilidad, aunque no se solicite una decisión global. Si la convocatoria ya se recuperó, usa select_call primero como selección correspondiente a la petición; no pidas confirmación. Conserva los datos faltantes y no infieras elegibilidad global de un único requisito.",
             },
             "read_profile": {"arguments": {}},
             "update_profile": {

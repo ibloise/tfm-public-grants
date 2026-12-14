@@ -21,7 +21,9 @@ from public_grants.persistence.models import (
 )
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"reports/eval-005b"
+DEFAULT_INPUT=ROOT/"reports/eval-005b"
+OUT=DEFAULT_INPUT
+INPUT=DEFAULT_INPUT
 EXPORTS=OUT/"conversation-exports"
 
 
@@ -77,15 +79,13 @@ def activate_experimental_corpus(sessions, base_config, manifest, selected_ids, 
             if app.pipeline.retrieval.current_characterization(s,grant).id!=expected["id"]:
                 raise RuntimeError(f"El resolver no selecciona la caracterización congelada para {grant.official_id}.")
     before=db_fingerprint(sessions)
-    embedding=app.ensure_embedding_provider()
-    embedding_device=str(getattr(embedding.model,"device","unknown"))
-    if not embedding_device.startswith("cuda"):
-        raise RuntimeError(f"Embeddings no confirma CUDA: {embedding_device}")
-    app.pipeline.index_grants(grant_ids=selected_ids)
+    # EVAL-005B ya activó las representaciones RAG congeladas. Aquí solo
+    # verificamos su identidad; no se cargan modelos ni se recalculan vectores.
+    active_representations=verify_search_representations(app,sessions,selected_characterizations)
     after=db_fingerprint(sessions)
-    if before["chunk_ids_sha256"]!=after["chunk_ids_sha256"] or before["chunk_embedding_ids_sha256"]!=after["chunk_embedding_ids_sha256"] or before["document_object_hashes_sha256"]!=after["document_object_hashes_sha256"]:
-        raise RuntimeError("La actualización de representaciones afectó documentos/chunks/embeddings documentales.")
-    state={"before":before,"after":after,"database_unchanged_dimensions":["document_objects","document_representations","indexed_documents","chunks","chunk_embeddings","grant_classifications"],"embedding_device":embedding_device}
+    if before!=after:
+        raise RuntimeError("La verificación experimental modificó el corpus o alguna representación congelada.")
+    state={"before":before,"after":after,"database_unchanged_dimensions":["document_objects","document_representations","indexed_documents","chunks","chunk_embeddings","grant_classifications","grant_search_representations","grant_embeddings","grant_lexical_index"],"embedding_generation":"not invoked; frozen active representations verified","representations":active_representations}
     return app,config,state
 
 
@@ -116,26 +116,49 @@ def object_data(value):
     return str(value)
 
 
+def embedding_execution_mode(index_state):
+    """Indica si el ejecutor calculó embeddings de índice o solo los verificó."""
+    return index_state.get("embedding_device") or "not_computed"
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--pilot",action="store_true",help="4 escenarios, 3 configuraciones")
     group.add_argument("--full",action="store_true",help="30 escenarios, 3 configuraciones; reutiliza el piloto compatible")
     group.add_argument("--status",action="store_true",help="Muestra estado persistido de ejecución")
+    parser.add_argument("--input-dir",default=str(DEFAULT_INPUT),help="Directorio de artefactos congelados EVAL-005B")
+    parser.add_argument("--output-dir",default=None,help="Directorio de resultados; permite conservar intactos los artefactos fuente")
     parser.add_argument("--config",choices=["A","B","C"],action="append")
     parser.add_argument("--scenario",action="append")
     parser.add_argument("--resume",action="store_true")
     parser.add_argument("--export",action="store_true")
     args=parser.parse_args()
+    global OUT, INPUT, EXPORTS
+    INPUT=Path(args.input_dir).resolve()
+    OUT=Path(args.output_dir).resolve() if args.output_dir else INPUT
+    EXPORTS=OUT/"conversation-exports"
+    OUT.mkdir(parents=True,exist_ok=True)
+    frozen_path=ROOT/"reports/eval-005b-fix/frozen-input-verification.json"
+    frozen=None
+    if INPUT==DEFAULT_INPUT and frozen_path.exists():
+        frozen=load_json(frozen_path)
+        mismatches=[]
+        for item in frozen.get("files",[]):
+            path=ROOT/item["path"]
+            if not path.is_file() or file_hash(path)!=item["sha256"]:
+                mismatches.append(item["path"])
+        if mismatches:
+            raise RuntimeError("Las entradas congeladas EVAL-005B no coinciden: "+", ".join(mismatches))
     status_path=OUT/"execution-status.json"
     if args.status:
         print(status_path.read_text(encoding="utf-8") if status_path.exists() else '{"state":"not_started"}')
         return
     if not args.resume and status_path.exists():
         raise SystemExit("Ya existe una ejecución. Utiliza --resume para continuar sin duplicar conversaciones.")
-    scenarios=read_lines(OUT/"scenarios.jsonl")
-    char_manifest=load_json(OUT/"characterization-manifest.json")
-    configs=load_json(OUT/"experiment-configurations.json")
+    scenarios=read_lines(INPUT/"scenarios.jsonl")
+    char_manifest=load_json(INPUT/"characterization-manifest.json")
+    configs=load_json(INPUT/"experiment-configurations.json")
     allowed={x["grant_id"] for x in char_manifest["entries"]}
     selected_chars={x["grant_id"]:{"id":x["classification_id"],**{k:x[k] for k in ("context_fingerprint","model_id","prompt_version","classifier_version")}} for x in char_manifest["entries"]}
     if len(allowed)!=20 or len(selected_chars)!=20:raise RuntimeError("El universo experimental no tiene exactamente 20 caracterizaciones.")
@@ -151,28 +174,23 @@ def main():
     base=ApplicationConfig.load(ROOT/"config/application.yaml")
     manifest=CorpusManifest.load(ROOT/"config/corpus.yaml")
     engine=make_engine(base.database);sessions=session_factory(engine)
-    all_scenarios=read_lines(OUT/"scenarios.jsonl")
-    report=load_json(OUT/"reproducibility.json")
+    all_scenarios=read_lines(INPUT/"scenarios.jsonl")
+    report=load_json(INPUT/"reproducibility.json")
     corpus_app,rag_config,index_state=activate_experimental_corpus(sessions,base,manifest,allowed,selected_chars)
     representation_manifest=verify_search_representations(corpus_app,sessions,selected_chars)
-    report["characterization_index_activation"]={**index_state,"representations":representation_manifest,"grant_representation_count_before":index_state["before"].get("grant_search_representations"),"grant_representation_count_after":index_state["after"].get("grant_search_representations")}
-    corpus_manifest=load_json(OUT/"corpus-manifest.json")
-    activated={x["official_id"]:x for x in representation_manifest}
-    for grant_row in corpus_manifest["grants"]:
-        grant_row["active_search_representation_after"]=activated.get(grant_row["official_id"])
-    write_json(OUT/"corpus-manifest.json",corpus_manifest)
-    updated_char_manifest={**char_manifest,"representation_activation":representation_manifest,"index_update":index_state}
-    write_json(OUT/"characterization-manifest.json",updated_char_manifest)
-    report["frozen_artifacts"]["corpus-manifest.json"]=hashlib.sha256((OUT/"corpus-manifest.json").read_bytes()).hexdigest()
-    report["frozen_artifacts"]["characterization-manifest.json"]=hashlib.sha256((OUT/"characterization-manifest.json").read_bytes()).hexdigest()
+    report["characterization_index_activation"]={**index_state,"representations":representation_manifest}
     write_json(OUT/"reproducibility.json",report)
     # Adapt normal runtime models only in this process/configuration; config/application.yaml remains unchanged.
     db_before=report.get("inputs",{}).get("database")
-    frozen_inputs={name:file_hash(OUT/name) for name in (
-        "scenarios.jsonl", "reference-answers.jsonl", "reference-evidence.jsonl",
-        "discovery-relevance.jsonl", "evaluation-rubric.json", "experiment-configurations.json",
-        "corpus-manifest.json", "characterization-manifest.json",
-    )}
+    frozen_inputs=(
+        {item["path"]:item["sha256"] for item in frozen["files"]}
+        if frozen is not None
+        else {name:file_hash(INPUT/name) for name in (
+            "scenarios.jsonl", "reference-answers.jsonl", "reference-evidence.jsonl",
+            "discovery-relevance.jsonl", "evaluation-rubric.json", "experiment-configurations.json",
+            "corpus-manifest.json", "characterization-manifest.json",
+        )}
+    )
     execution_config={"id":f"eval005b-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}","started_at_utc":datetime.now(timezone.utc).isoformat(),"pilot_included_first":True,"scenario_ids":[x["scenario_id"] for x in all_scenarios],"configuration_ids":config_ids,"serial":True,"allowed_grant_ids":sorted(allowed),"corpus_fingerprint":fingerprint(representation_manifest),"frozen_input_sha256":frozen_inputs,"input_fingerprint":fingerprint({"frozen_input_sha256":frozen_inputs,"scenarios":all_scenarios,"configurations":config_ids,"representations":representation_manifest})}
     exec_manifest_path=OUT/"execution-manifest.json"
     if exec_manifest_path.exists() and args.resume:
@@ -211,7 +229,7 @@ def main():
         for scenario in scenarios:
             key=f"{config_id}:{scenario['scenario_id']}"; planned+=1
             old=status["entries"].get(key)
-            if old and old.get("state")=="completed":
+            if old and old.get("state") in {"completed","partial"}:
                 completed+=1;continue
             if old and args.resume and old.get("state") in {"failed","running"}:
                 interrupted=old.get("state")=="running"
@@ -235,7 +253,7 @@ def main():
             if old:history.append({k:v for k,v in old.items() if k!="attempt_history"})
             entry={"configuration_id":config_id,"scenario_id":scenario["scenario_id"],"conversation_id":cid,"state":"running","retry_count":attempt,"attempt_history":history,"started_at_utc":datetime.now(timezone.utc).isoformat()}
             status["entries"][key]=entry;write_json(status_path,status)
-            turn_ids=[];technical_error=None
+            turn_ids=[];technical_error=None;partial_turn=False
             for sequence,message in enumerate(scenario["user_messages"],1):
                 started=time.perf_counter();utc=datetime.now(timezone.utc).isoformat()
                 try:
@@ -245,6 +263,7 @@ def main():
                     if turn_id:turn_ids.append(turn_id)
                     details=app.conversation_data(cid,debug_turn_id=turn_id,include_artifacts=True) if turn_id else app.conversation_data(cid,include_artifacts=True)
                     status_turn=result.get("status","unknown")
+                    partial_turn = partial_turn or status_turn == "partial"
                     turn_rows.append({"configuration_id":config_id,"scenario_id":scenario["scenario_id"],"conversation_id":cid,"turn_number":sequence,"turn_id":turn_id,"user_message":message,"response":result.get("answer") or result.get("final_answer") or result.get("response"),"turn_status":status_turn,"elapsed_ms":elapsed,"run_started_at_utc":utc,"assistant_result":object_data(result),"trace":object_data(details),"fingerprints":{"corpus":execution_config["corpus_fingerprint"],"inputs":execution_config["input_fingerprint"]}})
                     write_lines(OUT/"turn-results.jsonl",turn_rows)
                     if status_turn not in {"completed","partial"}:
@@ -258,7 +277,8 @@ def main():
             export_path=EXPORTS/f"{config_id}-{scenario['scenario_id']}-{cid}.zip"
             try:export_path.write_bytes(app.export_conversation(cid))
             except Exception as exc:technical_error=technical_error or {"type":"export_error","message":str(exc)}
-            entry.update({"state":"failed" if technical_error else "completed","finished_at_utc":datetime.now(timezone.utc).isoformat(),"turn_ids":turn_ids,"export_path":str(export_path.relative_to(ROOT)),"error":technical_error})
+            conversation_state="failed" if technical_error else ("partial" if partial_turn else "completed")
+            entry.update({"state":conversation_state,"finished_at_utc":datetime.now(timezone.utc).isoformat(),"turn_ids":turn_ids,"export_path":str(export_path.relative_to(ROOT)),"error":technical_error})
             conversation=app.conversation_data(cid,include_artifacts=True)
             conv_rows.append({"configuration_id":config_id,"scenario_id":scenario["scenario_id"],"conversation_id":cid,"state":entry["state"],"turn_count":len(scenario["user_messages"]),"turn_ids":turn_ids,"status":object_data(conversation.get("state")),"metrics":object_data(conversation.get("conversation_metrics")),"export_path":entry["export_path"],"error":technical_error,"reuse_scope":"conversation_id"})
             status["entries"][key]=entry;status["updated_at_utc"]=datetime.now(timezone.utc).isoformat();write_json(status_path,status)
@@ -267,7 +287,7 @@ def main():
             else:completed+=1
     status["state"]="completed" if not failed else "completed_with_failures"
     status["finished_at_utc"]=datetime.now(timezone.utc).isoformat();write_json(status_path,status)
-    write_json(OUT/"pilot-results.json" if args.pilot else OUT/"full-run-results.json",{"execution_id":execution_config["id"],"state":status["state"],"planned_conversations":planned,"completed_or_reused":completed,"failed":failed,"turns_planned":sum(len(s["user_messages"]) for s in scenarios)*len(config_ids),"local_embedding_device":index_state["embedding_device"],"index_state":index_state,"configuration_ids":config_ids,"scenario_ids":[x["scenario_id"] for x in scenarios],"status_path":str(status_path.relative_to(ROOT))})
+    write_json(OUT/"pilot-results.json" if args.pilot else OUT/"full-run-results.json",{"execution_id":execution_config["id"],"state":status["state"],"planned_conversations":planned,"completed_or_reused":completed,"failed":failed,"turns_planned":sum(len(s["user_messages"]) for s in scenarios)*len(config_ids),"local_embedding_device":embedding_execution_mode(index_state),"index_state":index_state,"configuration_ids":config_ids,"scenario_ids":[x["scenario_id"] for x in scenarios],"status_path":str(status_path.relative_to(ROOT))})
     if not args.pilot and not selected_scenarios and len(scenarios)==30 and set(config_ids)=={"A","B","C"}:
         effective_ids={x["conversation_id"] for x in status["entries"].values() if x.get("conversation_id")}
         write_json(OUT/"technical-metrics.json",aggregate_metrics(conv_rows,turn_rows,effective_conversation_ids=effective_ids))

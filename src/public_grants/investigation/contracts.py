@@ -17,7 +17,7 @@ ACTION_SCHEMA = {
     "additionalProperties": False,
     "properties": {
         "action": {"type": "string", "enum": list(ACTION_NAMES)},
-        "arguments": {"type": "object"},
+        "arguments": {"type": "object", "additionalProperties": True},
     },
     "required": ["action", "arguments"],
 }
@@ -54,9 +54,12 @@ def validate_action(value, allowed_actions=None):
         if not isinstance(top_k, int) or isinstance(top_k, bool) or not 1 <= top_k <= 8:
             raise ActionValidationError("top_k debe estar entre 1 y 8.")
         document_ids = arguments.get("document_ids")
+        # Es un filtro opcional: [] representa ausencia de acotación.
+        # Los elementos de una lista no vacía siguen validándose estrictamente.
+        if document_ids == []:
+            document_ids = None
         if document_ids is not None and (
             not isinstance(document_ids, list)
-            or not document_ids
             or len(document_ids) > 20
             or any(not isinstance(item, str) or not item.strip() for item in document_ids)
         ):

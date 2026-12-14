@@ -1,0 +1,238 @@
+{
+  "created_at_utc": "2026-12-14T10:26:15.058710+00:00",
+  "astra_calls": 0,
+  "benchmark_references_used": false,
+  "checks": [
+    {
+      "role": "orchestration",
+      "model": "qwen3.5:9b",
+      "provider": "ollama",
+      "effective_model": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "action": "search_calls",
+      "arguments": {
+        "query": "ayudas para investigación científica",
+        "top_k": 3,
+        "filters": {}
+      },
+      "raw_transport_response": null,
+      "restored_response": "{\n  \"action\": \"search_calls\",\n  \"arguments\": {\n    \"query\": \"ayudas para investigación científica\",\n    \"top_k\": 3,\n    \"filters\": {}\n  }\n}",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 384,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "a72e3e97bed11928caebe6133073d04d1f49e07e6c321a4348c8c3bd8118c607"
+      },
+      "input_tokens": 94,
+      "output_tokens": 49,
+      "reasoning_tokens": null,
+      "latency_ms": 1491.5018729989242,
+      "schema_sha256": "4af4760ba7a241d8278fc473efce32f16f1d3be72eed325648cf2290c8df3ced",
+      "gpu_preparation": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 5862210928,
+        "size_vram": 5862210928,
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "name": "qwen3.5:9b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "status": "passed"
+    },
+    {
+      "role": "orchestration",
+      "model": "gpt-6-luna",
+      "provider": "codex-cli",
+      "effective_model": {
+        "name": "gpt-6-luna",
+        "cli_version": "codex-cli 0.177.4"
+      },
+      "action": "search_calls",
+      "arguments": {
+        "query": "ayudas para investigación científica",
+        "top_k": 3,
+        "filters": {}
+      },
+      "raw_transport_response": "{\"action\":\"search_calls\",\"arguments\":\"{\\\"query\\\":\\\"ayudas para investigación científica\\\",\\\"top_k\\\":3,\\\"filters\\\":{}}\"}",
+      "restored_response": "{\"action\": \"search_calls\", \"arguments\": {\"query\": \"ayudas para investigación científica\", \"top_k\": 3, \"filters\": {}}}",
+      "effective_parameters": {
+        "reasoning_effort": "medium",
+        "sandbox": "read-only",
+        "shell_tool": false,
+        "apps": false,
+        "web_search": false,
+        "mcp": false,
+        "temporary_working_directory": true,
+        "ignore_rules": true,
+        "ignore_user_config": true,
+        "ephemeral": true,
+        "approval_policy": "never",
+        "schema_sha256": "4af4760ba7a241d8278fc473efce32f16f1d3be72eed325648cf2290c8df3ced",
+        "transport_schema_sha256": "c57bb2f3d55681a90e8f08dc60e68201fc47f08c1d4a80b8182408fc3f0bb322",
+        "schema_adaptations": [
+          {
+            "path": "$.arguments",
+            "change": "open_object_to_json_text"
+          }
+        ],
+        "schema_adapter_version": "codex-json-schema-v3",
+        "events": [
+          "thread.started",
+          "turn.started",
+          "item.completed",
+          "turn.completed"
+        ],
+        "tool_events": []
+      },
+      "input_tokens": 8568,
+      "output_tokens": 37,
+      "reasoning_tokens": 0,
+      "latency_ms": 3659.2062349991465,
+      "schema_sha256": "4af4760ba7a241d8278fc473efce32f16f1d3be72eed325648cf2290c8df3ced",
+      "gpu_preparation": null,
+      "status": "passed"
+    },
+    {
+      "role": "investigation",
+      "model": "qwen3.5:9b",
+      "provider": "ollama",
+      "effective_model": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "action": "search_evidence",
+      "arguments": {
+        "query": "requisitos de participación y beneficiarios",
+        "top_k": 3
+      },
+      "raw_transport_response": null,
+      "restored_response": "{\n  \"action\": \"search_evidence\",\n  \"arguments\": {\n    \"query\": \"requisitos de participación y beneficiarios\",\n    \"top_k\": 3,\n    \"filters\": {}\n  }\n}",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 384,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "0779f36a0dcc3e98bcd9a60556aaa74bfbee87df37fd6ac746ddb89954165208"
+      },
+      "input_tokens": 94,
+      "output_tokens": 53,
+      "reasoning_tokens": null,
+      "latency_ms": 1322.3717009968823,
+      "schema_sha256": "c1d544e035aade53eb43ebe36404e47121213f703a322817b9c7e952e9ee35b1",
+      "gpu_preparation": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 5862210928,
+        "size_vram": 5862210928,
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "name": "qwen3.5:9b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "status": "passed"
+    },
+    {
+      "role": "investigation",
+      "model": "gpt-6-luna",
+      "provider": "codex-cli",
+      "effective_model": {
+        "name": "gpt-6-luna",
+        "cli_version": "codex-cli 0.177.4"
+      },
+      "action": "search_evidence",
+      "arguments": {
+        "query": "requisitos de participación y beneficiarios",
+        "top_k": 3
+      },
+      "raw_transport_response": "{\"action\":\"search_evidence\",\"arguments\":\"{\\\"query\\\":\\\"requisitos de participación y beneficiarios\\\",\\\"top_k\\\":3}\"}",
+      "restored_response": "{\"action\": \"search_evidence\", \"arguments\": {\"query\": \"requisitos de participación y beneficiarios\", \"top_k\": 3}}",
+      "effective_parameters": {
+        "reasoning_effort": "medium",
+        "sandbox": "read-only",
+        "shell_tool": false,
+        "apps": false,
+        "web_search": false,
+        "mcp": false,
+        "temporary_working_directory": true,
+        "ignore_rules": true,
+        "ignore_user_config": true,
+        "ephemeral": true,
+        "approval_policy": "never",
+        "schema_sha256": "c1d544e035aade53eb43ebe36404e47121213f703a322817b9c7e952e9ee35b1",
+        "transport_schema_sha256": "40f5df004c59340370cf41d1f1240109f02693c2cb84879f138383355a479674",
+        "schema_adaptations": [
+          {
+            "path": "$.arguments",
+            "change": "open_object_to_json_text"
+          }
+        ],
+        "schema_adapter_version": "codex-json-schema-v3",
+        "events": [
+          "thread.started",
+          "turn.started",
+          "item.completed",
+          "turn.completed"
+        ],
+        "tool_events": []
+      },
+      "input_tokens": 8561,
+      "output_tokens": 36,
+      "reasoning_tokens": 0,
+      "latency_ms": 3410.3010520011594,
+      "schema_sha256": "c1d544e035aade53eb43ebe36404e47121213f703a322817b9c7e952e9ee35b1",
+      "gpu_preparation": null,
+      "status": "passed"
+    }
+  ],
+  "eligibility_application_smoke": {
+    "path": "reports/eval-005b-fix/eligibility-smoke",
+    "status": "blocked_before_inference",
+    "provider_calls": 0,
+    "reason": "Application initialization failed because the configured CUDA embedding runtime could not see a GPU; nvidia-smi failed to communicate with the driver, and Ollama was unreachable.",
+    "astra_calls": 0
+  }
+}

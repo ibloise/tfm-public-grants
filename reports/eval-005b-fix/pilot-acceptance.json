@@ -1,0 +1,150 @@
+{
+  "state": "blocked",
+  "benchmark_may_start": false,
+  "pilot_execution": {
+    "conversations_planned": 12,
+    "conversations_completed": 12,
+    "conversations_failed": 0,
+    "turns_planned": 18,
+    "turns_persisted": 18,
+    "execution_status": "completed"
+  },
+  "criteria": {
+    "A": {
+      "discovery_search_action": true,
+      "research_content_access_in_R01": false,
+      "research_content_access_in_multiturn": true,
+      "e01_assess_call": true,
+      "verification_role_invoked": false,
+      "compliance_role_invoked": false,
+      "multiturn_three_messages": true,
+      "configuration_acceptance": "failed"
+    },
+    "B": {
+      "discovery_search_action": true,
+      "research_content_access_in_R01": false,
+      "research_content_access_in_multiturn": true,
+      "e01_assess_call": true,
+      "verification_role_invoked": false,
+      "compliance_role_invoked": false,
+      "multiturn_three_messages": true,
+      "configuration_acceptance": "failed"
+    },
+    "C": {
+      "discovery_search_action": true,
+      "research_content_access_in_R01": false,
+      "research_content_access_in_multiturn": true,
+      "e01_assess_call": false,
+      "verification_role_invoked": false,
+      "compliance_role_invoked": false,
+      "multiturn_three_messages": true,
+      "configuration_acceptance": "failed"
+    }
+  },
+  "blockers": [
+    "A: E01/eligibility did not invoke verification and compliance roles over a sufficient documented inventory.",
+    "B: E01/eligibility did not invoke verification and compliance roles over a sufficient documented inventory.",
+    "C: E01/eligibility did not invoke verification and compliance roles over a sufficient documented inventory."
+  ],
+  "additional_eligibility_smoke": {
+    "path": "reports/eval-005b-fix/eligibility-smoke",
+    "conversations": 3,
+    "messages_sent": 0,
+    "state": "failed_before_inference",
+    "reason": "No CUDA GPUs are available; the NVIDIA driver is unreachable and Ollama is inaccessible in the current runtime.",
+    "counts_as_acceptance_evidence": false
+  },
+  "full_run_not_started_reason": "Pilot acceptance failed and the local GPU runtime became unavailable. Starting the 90-conversation run would violate the explicit gate and GPU execution requirement.",
+  "pilot_execution_by_configuration": {
+    "A": {
+      "conversations": 4,
+      "turns": 6,
+      "assistant_turn_elapsed_ms": 538594.7,
+      "llm_calls": 44,
+      "llm_calls_by_role": {
+        "orchestration": 27,
+        "investigation": 17
+      },
+      "tokens_input": 131708,
+      "tokens_output": 5909,
+      "reasoning_tokens": "No expuesto para inferencias locales; Codex CLI no informó este dato en los registros de aplicación.",
+      "tools": {
+        "search_calls": 6,
+        "respond": 7,
+        "update_profile": 1,
+        "select_call": 1,
+        "investigation:list_documents": 2,
+        "investigation:search_evidence": 2,
+        "investigation:read_document": 4,
+        "assess_call": 3,
+        "investigation:read_evidence": 6,
+        "investigation:update_memory": 2,
+        "investigate_call": 9,
+        "investigation:finish_evaluation": 1
+      },
+      "investigation_result_summaries": {
+        "Investigación partial.": 6
+      }
+    },
+    "B": {
+      "conversations": 4,
+      "turns": 6,
+      "assistant_turn_elapsed_ms": 748683.1,
+      "llm_calls": 44,
+      "llm_calls_by_role": {
+        "orchestration": 20,
+        "investigation": 24
+      },
+      "tokens_input": 129560,
+      "tokens_output": 7444,
+      "reasoning_tokens": "No expuesto para inferencias locales; Codex CLI no informó este dato en los registros de aplicación.",
+      "tools": {
+        "search_calls": 4,
+        "respond": 6,
+        "update_profile": 1,
+        "assess_call": 4,
+        "select_call": 1,
+        "investigation:list_documents": 2,
+        "investigation:search_evidence": 4,
+        "investigation:invalid_action": 1,
+        "investigation:read_document": 4,
+        "investigation:read_evidence": 4,
+        "investigation:update_memory": 4,
+        "investigation:read_memory": 3,
+        "investigation:finish_evaluation": 2,
+        "investigate_call": 4
+      },
+      "investigation_result_summaries": {
+        "Investigación partial.": 2
+      }
+    },
+    "C": {
+      "conversations": 4,
+      "turns": 6,
+      "assistant_turn_elapsed_ms": 663440.5,
+      "llm_calls": 60,
+      "llm_calls_by_role": {
+        "orchestration": 36,
+        "investigation": 24
+      },
+      "tokens_input": 1187382,
+      "tokens_output": 14965,
+      "reasoning_tokens": "No expuesto para inferencias locales; Codex CLI no informó este dato en los registros de aplicación.",
+      "tools": {
+        "search_calls": 15,
+        "respond": 6,
+        "update_profile": 4,
+        "read_previous_result": 1,
+        "investigation:search_evidence": 11,
+        "investigation:update_memory": 4,
+        "investigation:read_evidence": 5,
+        "investigation:finish_evaluation": 2,
+        "investigate_call": 10,
+        "investigation:expand_evidence": 2
+      },
+      "investigation_result_summaries": {
+        "Investigación partial.": 10
+      }
+    }
+  }
+}
