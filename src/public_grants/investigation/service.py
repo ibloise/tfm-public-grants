@@ -173,7 +173,7 @@ def investigation_fingerprint(knowledge, grant_id):
     ).hexdigest()
 
 
-def investigation_configuration_fingerprint(knowledge, *, model, scope, provider=None):
+def investigation_configuration_fingerprint(knowledge, *, model, scope, provider=None, reuse_scope_id=None):
     from hashlib import sha256
 
     from ..retrieval.applicability import POLICY_VERSION
@@ -193,6 +193,8 @@ def investigation_configuration_fingerprint(knowledge, *, model, scope, provider
         "tool_behavior_version": tools_module.TOOL_BEHAVIOR_VERSION,
         "document_applicability_policy": POLICY_VERSION,
     }
+    if reuse_scope_id is not None:
+        payload["reuse_scope_id"] = reuse_scope_id
     return sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str).encode()
     ).hexdigest(), identity
@@ -229,7 +231,8 @@ def investigate(
     }
     effective_model = model or knowledge.config.models.investigation
     config_fingerprint, model_identity = investigation_configuration_fingerprint(
-        knowledge, model=effective_model, scope=scope, provider=provider
+        knowledge, model=effective_model, scope=scope, provider=provider,
+        reuse_scope_id=(conversation_id if knowledge.conversation_scoped_investigation_reuse else None),
     )
     manifest = {
         "schema_version": "investigation-v1",

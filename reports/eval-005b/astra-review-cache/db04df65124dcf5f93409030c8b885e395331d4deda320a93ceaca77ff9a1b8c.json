@@ -1,0 +1,151 @@
+{
+  "items": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "relevance": "0",
+      "justification": "Financia capacidades y cooperación transfronteriza en ciberseguridad mediante centros nacionales de coordinación; no investigación aplicada agroganadera sostenible.",
+      "evidence_chunk_ids": [
+        "1cf5d25beaef3e412d826a07c4a53c1f0eda4b29f67f25e8108d3b8f3d330f95"
+      ]
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "relevance": "1",
+      "justification": "El título encaja con soluciones para reducir la contaminación agrícola. Falta acreditar la modalidad de investigación aplicada y la cooperación entre países: las condiciones específicas aportadas pertenecen a otro tema.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "relevance": "0",
+      "justification": "Su objeto es una asociación sobre patrimonio cultural resiliente. La mención a prácticas agrícolas tradicionales aparece en otro contexto y no demuestra financiación de investigación agroganadera sostenible.",
+      "evidence_chunk_ids": [
+        "0eeeed4f81d20502e89138409fc79e07ce232471931be9d0957ad6b41b279a1e"
+      ]
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "relevance": "not_assessable",
+      "justification": "El título identifica investigación e innovación en IA, pero no enumera los sectores prioritarios. Los fragmentos no permiten comprobar si admite investigación agroganadera sostenible ni sus condiciones de cooperación internacional.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "relevance": "1",
+      "justification": "El microbioma para la sostenibilidad y salud del ganado presenta un encaje temático claro. No se acreditan la modalidad aplicada ni la cooperación internacional de esta convocatoria; las condiciones específicas suministradas corresponden a otro tema.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "relevance": "0",
+      "justification": "El título se centra en la exposición humana relacionada con el clima y sus cambios. Ese objeto no corresponde a investigación aplicada en agricultura y ganadería sostenibles.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "relevance": "0",
+      "justification": "El objeto identificado es reforzar EOSC para valorizar conocimiento y colaborar entre industria y academia. No se establece una línea de investigación agroganadera; la colaboración genérica no basta para justificar el encaje.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "relevance": "0",
+      "justification": "Apoya medidas informativas sobre la Política Agrícola Común, una modalidad distinta de la investigación aplicada con equipos internacionales.",
+      "evidence_chunk_ids": [
+        "103e5888a858151ce5ef20014fd3f725cda49ba6e4bd8ff08dbcc66bef48c998"
+      ]
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "relevance": "not_assessable",
+      "justification": "El título European City Facility y los fragmentos generales de elegibilidad no describen las actividades financiables. No permiten evaluar su relación con la investigación agroganadera internacional solicitada.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "relevance": "not_assessable",
+      "justification": "Se identifican iniciativas conjuntas de clústeres, pero los fragmentos solo ofrecen información administrativa. Faltan el alcance sectorial, las actividades financiables y las condiciones para equipos de investigación de distintos países.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "918664",
+      "relevance": "1",
+      "justification": "Financia investigación y contempla proyectos bilaterales de equipos españoles con Polonia o Suiza, cada país financiando a sus grupos. Es una opción condicionada al encaje agroganadero aplicado y a participar desde las entidades de I+D+i públicas o privadas sin ánimo de lucro contempladas.",
+      "evidence_chunk_ids": [
+        "0aa7a51e59e004e2536d106b90f199782dd8e4389b359b2ef96688f187c84296",
+        "d1b9897d168c3d529a13b33acc7abdc37d5567f571688d79dc739d660ba80ebd"
+      ]
+    },
+    {
+      "official_id": "896999",
+      "relevance": "0",
+      "justification": "La modalidad apoya la creación de empresas innovadoras y proyectos empresariales tecnológicos. No se acredita financiación de investigación agroganadera cooperativa internacional; contratar doctores no establece ese encaje.",
+      "evidence_chunk_ids": [
+        "cf824a1e482acfbdc43bf47ef6a8aa72c2b3492a79e6c22fe4c0fbdf68d9b5b1"
+      ]
+    },
+    {
+      "official_id": "900317",
+      "relevance": "1",
+      "justification": "Posible encaje si la investigación se articula como innovación para el desarrollo vinculada a seguridad alimentaria y sostenibilidad en países socios. Admite entidades investigadoras, pero las acciones de innovación requieren al menos dos tipologías de entidad; no queda acreditada la cooperación entre equipos de distintos países.",
+      "evidence_chunk_ids": [
+        "97bb407cdbbc7fb1ef68af15033b81077ae1a5b53b9688f67672d4d26a6c45ce",
+        "fd0cae02d138b2ef2f23aa493922b841f98d8cb7519a55db866938e726cf147d"
+      ]
+    },
+    {
+      "official_id": "882064",
+      "relevance": "0",
+      "justification": "Financia proyectos del sector cultural y creativo de entidades sin ánimo de lucro con residencia fiscal en España. Su objeto no cubre la investigación agroganadera solicitada.",
+      "evidence_chunk_ids": [
+        "b96518a210b46714c5a19ebc81399ad006f8f3a5342e5945a59ca7bbc02fd252"
+      ]
+    },
+    {
+      "official_id": "920061",
+      "relevance": "0",
+      "justification": "Destinada a municipios aragoneses para construir o rehabilitar vivienda pública de alquiler. No corresponde al objeto ni a la modalidad de investigación internacional solicitada.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "924417",
+      "relevance": "0",
+      "justification": "Financia proyectos sobre familias, infancia y adolescencia ejecutados por entidades sin ánimo de lucro, ajenos a la investigación agroganadera sostenible.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "929253",
+      "relevance": "0",
+      "justification": "Apoya actuaciones de los CEEIs de Castilla-La Mancha para capacitar a empresas regionales. Las empresas son destinatarias de ese apoyo; no se identifica financiación directa para equipos internacionales de investigación agroganadera.",
+      "evidence_chunk_ids": [
+        "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed"
+      ]
+    },
+    {
+      "official_id": "925729",
+      "relevance": "0",
+      "justification": "Apoya competitividad, marketing y digitalización de pymes y autónomos mediante actuaciones en Zaragoza. No acredita la modalidad de investigación aplicada agroganadera con cooperación internacional.",
+      "evidence_chunk_ids": [
+        "4933821b62e663de921a5b3bd21221d92b54c288a747a344a3f23d6f659f2d4c",
+        "4fb692ef354facbf1edd47f8825f546fe05f2c304bbd52adb5f7bac5cc17de0c"
+      ]
+    },
+    {
+      "official_id": "943799",
+      "relevance": "0",
+      "justification": "Subvenciona adquisición o transformación de vehículos para titulares de licencias de taxi de Zaragoza. No financia investigación agroganadera.",
+      "evidence_chunk_ids": [
+        "969e361204b50c6405128eb7a0c00cb89704431d8bbcce29da7489e0b1a20f2a"
+      ]
+    },
+    {
+      "official_id": "943733",
+      "relevance": "0",
+      "justification": "Ayuda municipal de Bocairent para gastos de inicio y funcionamiento de nuevas actividades económicas. No presenta una modalidad de investigación agroganadera ni cooperación científica internacional.",
+      "evidence_chunk_ids": [
+        "9741665ab12a091a328b6000b1942288d0afa3119fb9b049ce22133e5e06da6a",
+        "5b31615155abea327b514d13f56ad39af0bd51f745dd2fce451fe413bc8d2a0d"
+      ]
+    }
+  ],
+  "response_sha256": "d9f9924a416ba8f2b67ae6fca862dfe175a349d57cc0aa68c0118b4b1e37cbc4"
+}

@@ -1,0 +1,714 @@
+{
+  "benchmark": "EVAL-005B",
+  "created_at_utc": "2026-12-14T07:51:00.709832+00:00",
+  "scope": "20 EVAL-003 grants; no acquisition or document duplication",
+  "selection_source": "config/evaluation.yaml and reports/eval-003/reference-gold-silver.json",
+  "grant_ids": [
+    "035df97b-131d-4ca9-8763-ea9e175df9b3",
+    "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+    "124239b2-76d7-4329-b0f6-0e88abd6df07",
+    "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+    "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+    "170a8aa1-5b91-4496-a067-9cf404da77b7",
+    "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+    "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+    "222b1e67-61f0-4250-90a5-ac62c67fb616",
+    "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+    "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+    "587314df-b785-4d29-af22-9372eca50bae",
+    "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+    "72605ca7-8107-44b3-b89f-fcd0f0243049",
+    "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+    "9ea6b445-d196-4765-9507-03cd13aa8973",
+    "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+    "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+    "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+    "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d"
+  ],
+  "grants": [
+    {
+      "id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "source": "sedia",
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "title": "Deploying The Network of National Coordination Centres with Member States",
+      "description": "Deploying The Network of National Coordination Centres with Member States",
+      "capture": {
+        "id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+        "version": 2,
+        "captured_at": "2026-12-08 11:03:19.117922",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "documented"
+      },
+      "active_search_representation_before": {
+        "id": "78e2881e-7783-5f33-8778-1b3f327b98d0",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "7f05bdcb784d5bf0fb32e957a14e4c28c78a4800a4d5d7c08f795c75c843fd15"
+      },
+      "active_search_representation_after": {
+        "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+        "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+        "characterization_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+        "characterization_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355",
+        "representation_id": "522160ba-d3dd-530b-a295-2e385dc301f0",
+        "representation_fingerprint": "78179f1b8615c46821c46114974e0bd4c08d617499a0d9ef21156ead50bbdfc0",
+        "lexical_index_id": "fc17cdef-3698-53a6-96e7-7d8b8a44cd12",
+        "embedding_id": "5b219385-13be-49ff-8495-af018ce5b01a",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "78179f1b8615c46821c46114974e0bd4c08d617499a0d9ef21156ead50bbdfc0"
+      }
+    },
+    {
+      "id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "source": "sedia",
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "title": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "description": "Improve the capacity to monitor and reduce air pollution from agriculture",
+      "capture": {
+        "id": "7ab8f60a-5966-44ec-a72c-0d464fa56484",
+        "version": 1,
+        "captured_at": "2026-12-08 11:06:31.391447",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "d44148c8-1b32-5005-b35a-f280fe7b4fa9",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "83a9dab786f9828fa0244072780165f418448c45f1a7be407843e277b5166f91"
+      },
+      "active_search_representation_after": {
+        "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+        "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+        "characterization_id": "64bc5d06-e554-480f-8c05-796d6d8a42dd",
+        "characterization_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d",
+        "representation_id": "1722b81a-66d8-5678-afb7-6dbf2b053c6b",
+        "representation_fingerprint": "6f2f933bf11bf6994e5e1b786c4a72f964ac6c16f9984d93b94bd0f00d99a42b",
+        "lexical_index_id": "fff88515-feaa-538a-b3e6-9c8718e99bc7",
+        "embedding_id": "fcdeddfb-1d85-4248-9ea1-6899f15a0505",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "6f2f933bf11bf6994e5e1b786c4a72f964ac6c16f9984d93b94bd0f00d99a42b"
+      }
+    },
+    {
+      "id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "source": "sedia",
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "title": "Co-funded European partnership for Resilient Cultural Heritage",
+      "description": "Co-funded European partnership for Resilient Cultural Heritage",
+      "capture": {
+        "id": "cef8a4d9-5cd2-4f12-b7cc-ab8cf1721114",
+        "version": 1,
+        "captured_at": "2026-12-08 10:47:35.340235",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "0f6c383e-5a5e-5529-9ab6-3c740cdd0408",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "cd4efc1e26a38f44bc9b0e1b8039f2bdec03c7b62bb1d0e05e61cef0f6d63f5e"
+      },
+      "active_search_representation_after": {
+        "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+        "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+        "characterization_id": "6bad873f-b561-4668-944c-3bbba47255c9",
+        "characterization_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd",
+        "representation_id": "a6dcdba8-1cab-5945-9175-8328458550d2",
+        "representation_fingerprint": "6251c6878969c6ef4fc296fbb64630d500caebdc386cfb241e6c270a70302ed3",
+        "lexical_index_id": "c3485313-31f4-5333-9220-7ce4e76055dd",
+        "embedding_id": "d6401ae1-cd50-4c1d-a4d7-b5a1a5224776",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "6251c6878969c6ef4fc296fbb64630d500caebdc386cfb241e6c270a70302ed3"
+      }
+    },
+    {
+      "id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "source": "sedia",
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "title": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "description": "Apply AI: Challenge-Driven AI Innovation Booster in Apply AI prioritised sectors (RIA) (Partnership in AI, Data and Robotics)",
+      "capture": {
+        "id": "ea62f4dc-26d4-4e14-8bbc-8690aff8ffed",
+        "version": 2,
+        "captured_at": "2026-12-08 11:03:42.134107",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "977b47ca-ccc8-5ca9-8886-885a7b9072f8",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "f429b67945d956b659f135b340b219f0b281b403da502eb67f03fef831225a28"
+      },
+      "active_search_representation_after": {
+        "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+        "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+        "characterization_id": "ae28441f-db2e-44a8-b6ac-19d54dacc929",
+        "characterization_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1",
+        "representation_id": "5b8ecb0f-e9f7-5d40-9b26-d20eca0e5d28",
+        "representation_fingerprint": "519d73a23f59923f286234272ba73b99cfca8368d1d05e38a4b7b8b76c0b4c3b",
+        "lexical_index_id": "564fb8c3-6896-5a95-8854-900bde737b56",
+        "embedding_id": "cea32ce8-5456-4994-960f-bc0146b89162",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "519d73a23f59923f286234272ba73b99cfca8368d1d05e38a4b7b8b76c0b4c3b"
+      }
+    },
+    {
+      "id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "source": "sedia",
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "title": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "description": "Microbiome for terrestrial livestock sustainability and health within a One Health approach",
+      "capture": {
+        "id": "ed155384-2188-472d-962a-4ad1ef49d751",
+        "version": 1,
+        "captured_at": "2026-12-08 11:07:11.692160",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "64a487a2-5b39-5c91-b5e5-4c8244664ee2",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "6b300e9c05b2a6288ea5e5f9473897a1e506278a9f91015c9ab5ee892706b880"
+      },
+      "active_search_representation_after": {
+        "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+        "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+        "characterization_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+        "characterization_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d",
+        "representation_id": "69510eac-da37-5ceb-b87e-dc489250da5e",
+        "representation_fingerprint": "83c4f7e4657f148734ac6ce5b709fe93be152a6bf2d8175d09e3b34df3b003c1",
+        "lexical_index_id": "0b90bc46-d7ad-5451-9fb8-e53c8a6778ad",
+        "embedding_id": "e22b67cd-470c-417c-a819-16a1bdd66a41",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "83c4f7e4657f148734ac6ce5b709fe93be152a6bf2d8175d09e3b34df3b003c1"
+      }
+    },
+    {
+      "id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "source": "sedia",
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "title": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "description": "Su klimatu susijusios ekspozicijos integravimas į žmogaus ekspoziciją ir jos pokyčių apibūdinimas reaguojant į klimato kaitą",
+      "capture": {
+        "id": "495e7983-62d1-4a44-b0f8-d1f40b084e05",
+        "version": 1,
+        "captured_at": "2026-12-08 11:07:46.177735",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "687ecde6-8f78-59b7-bf03-0696dfe26755",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "a7560f34125c9f49f8dc86b31e8af508e4a02fd98b262679f0e2889ab0d90c41"
+      },
+      "active_search_representation_after": {
+        "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+        "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+        "characterization_id": "2e8b16d9-4cae-4c17-9f1f-33c129c2f1db",
+        "characterization_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b",
+        "representation_id": "54168774-140c-57e1-840b-f371f9d93d56",
+        "representation_fingerprint": "b07d9a7e2ed28a135729978e57dd3862d1ce5d55ba6c9cafa19e192f73521a28",
+        "lexical_index_id": "2277289e-2ff1-5496-98ec-ec6c1ee4987a",
+        "embedding_id": "5bab3d3e-092a-4218-a965-1c77a5947168",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "b07d9a7e2ed28a135729978e57dd3862d1ce5d55ba6c9cafa19e192f73521a28"
+      }
+    },
+    {
+      "id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "source": "sedia",
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "title": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "description": "Strengthening the potential of the EOSC for knowledge valorisation and industry-academia collaboration (EOSC Partnership)",
+      "capture": {
+        "id": "55cc6778-6495-4181-9da4-92069c90e096",
+        "version": 1,
+        "captured_at": "2026-12-08 11:08:08.388685",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "06ba684c-5ba8-5f18-8c49-a69c400ef067",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "38bf205691471d39c8def2e52553aef71c976a171b6b6c85ad140eb03f778a3b"
+      },
+      "active_search_representation_after": {
+        "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+        "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+        "characterization_id": "ec4c621e-d4c9-4433-8a3f-aae7d8117519",
+        "characterization_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2",
+        "representation_id": "726c01ff-f2a1-5414-8e4b-522711d52bfc",
+        "representation_fingerprint": "7f437ac2c29b2f58fbb68fbf9f67af93a2f203d0dcb5afba3afb0842094ead55",
+        "lexical_index_id": "39133429-468f-52a4-8f40-ea33081c0540",
+        "embedding_id": "ff3733ff-446c-4686-8081-55f33266a601",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "7f437ac2c29b2f58fbb68fbf9f67af93a2f203d0dcb5afba3afb0842094ead55"
+      }
+    },
+    {
+      "id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "source": "sedia",
+      "official_id": "IMCAP-2027-INFOME",
+      "title": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "description": "Στήριξη μέτρων ενημέρωσης σχετικά με την κοινή γεωργική πολιτική (ΚΓΠΠ)",
+      "capture": {
+        "id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+        "version": 1,
+        "captured_at": "2026-12-08 11:09:25.352972",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "b0aeee65-f5b1-5493-951e-d440797bfe7f",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "25a8ac15b4efc7cf5e66f47a5cc140478fc43f66fcb27d310e2e68ea500f4ea2"
+      },
+      "active_search_representation_after": {
+        "official_id": "IMCAP-2027-INFOME",
+        "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+        "characterization_id": "e7ef59ba-80b9-4c0c-becf-993d368d0874",
+        "characterization_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46",
+        "representation_id": "e0cf17db-c2ca-51b7-98d1-412d1dd19200",
+        "representation_fingerprint": "85f9134f6a5f6dea673f35a5515aa822896fdeedac25ad58e3f52fc0745f6a63",
+        "lexical_index_id": "94438ddf-de1e-5a05-a8e9-8ac3625c84f5",
+        "embedding_id": "17570fed-a2c4-47b9-a0d3-8623579c384b",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "85f9134f6a5f6dea673f35a5515aa822896fdeedac25ad58e3f52fc0745f6a63"
+      }
+    },
+    {
+      "id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "source": "sedia",
+      "official_id": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility",
+      "description": "European City Facility",
+      "capture": {
+        "id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+        "version": 1,
+        "captured_at": "2026-12-08 11:09:30.845893",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "ac29fccc-ceaa-52f1-8692-d4de13cba5b4",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "ce189bbe604d23ac8234b447aed1e33171ba4d03e4265a8a4e39ae175025f1e3"
+      },
+      "active_search_representation_after": {
+        "official_id": "LIFE-2025-CET-EUCF",
+        "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+        "characterization_id": "28ac6579-7f31-4709-9d0d-645c093504a7",
+        "characterization_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31",
+        "representation_id": "9baa84d1-b4de-52e0-b7e9-c1832b7fe486",
+        "representation_fingerprint": "cb45cd12093ad6540516910f89122a20b91fb94d66f0636876ffd34b1d72df53",
+        "lexical_index_id": "f3889a1f-7cb7-54ac-a272-9ee68034704a",
+        "embedding_id": "4d370f55-3764-4033-9fa5-7f5a5bf15e95",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "cb45cd12093ad6540516910f89122a20b91fb94d66f0636876ffd34b1d72df53"
+      }
+    },
+    {
+      "id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "source": "sedia",
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "title": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "description": "Joint Cluster Initiatives (EUROCLUSTERS) for Europe’s recovery",
+      "capture": {
+        "id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+        "version": 1,
+        "captured_at": "2026-12-08 11:09:36.021773",
+        "technical_status": "acquired",
+        "document_coverage": "partial",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "07bcc8ca-a8d7-5864-abc5-8c962a34f387",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "42051701ea7f96b35c89de3394e6eda3d17ba43347bd0a6868ea60a95d57f8ad"
+      },
+      "active_search_representation_after": {
+        "official_id": "SMP-COSME-2024-CLUSTER-01",
+        "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+        "characterization_id": "ae93cdb5-6002-4aa1-ad64-a7b7dcb2f5ec",
+        "characterization_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc",
+        "representation_id": "a2349d87-81b2-53d4-9677-dfccc4b4a747",
+        "representation_fingerprint": "aabf707fb6f395ab2515ad0ac0fcd637f6419e0938b577d289b93b97d7d3342f",
+        "lexical_index_id": "4c456f86-fb74-56c3-af29-62513551fbc8",
+        "embedding_id": "37b10d56-f5f4-45ac-8d28-85d418b7d722",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "aabf707fb6f395ab2515ad0ac0fcd637f6419e0938b577d289b93b97d7d3342f"
+      }
+    },
+    {
+      "id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "source": "bdns",
+      "official_id": "918664",
+      "title": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "description": "Resolución de 30 de septiembre de 2026 de la Presidencia de la Agencia Estatal de Investigación que aprueba la convocatoria 2026 de ayudas a Proyectos de Generación de Conocimiento y actuaciones para formación de personal investigador predoctoral.",
+      "capture": {
+        "id": "54f189dd-ea35-4438-90d4-22dde5408a17",
+        "version": 1,
+        "captured_at": "2026-12-09 20:50:44.260076",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "feb2020e-f640-5894-9138-08a5b96e025b",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "921dfa6ccf383493b34e12fddfa0454c3db23d8330f6921189a93d5bfc436b8d"
+      },
+      "active_search_representation_after": {
+        "official_id": "918664",
+        "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+        "characterization_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+        "characterization_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a",
+        "representation_id": "9f4b5b67-025d-53ec-9c9a-1d49c49e527c",
+        "representation_fingerprint": "fec5855c662cb1e184d768bd94bf3106648db48c84278cfc0c3ed77adb2b2a0b",
+        "lexical_index_id": "ba0504bd-1cc0-50ef-935b-6e9dde010964",
+        "embedding_id": "207aba62-9bb8-4a81-ac5f-4e00e2648334",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "fec5855c662cb1e184d768bd94bf3106648db48c84278cfc0c3ed77adb2b2a0b"
+      }
+    },
+    {
+      "id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "source": "bdns",
+      "official_id": "896999",
+      "title": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "description": "Resolución de 6 de abril de 2026 de la Presidencia del Centro para el Desarrollo Tecnológico y la Innovación E.P.E. (CDTI), por la que se aprueba la convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec",
+      "capture": {
+        "id": "bcafc2a1-a4a9-4854-a54a-8f9e3ad8c963",
+        "version": 1,
+        "captured_at": "2026-12-09 20:21:54.594138",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "7119aed9-4c27-5fe2-80b2-5d5635bc340c",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "2da8763b38895a717edd273dc8932dc01a4136186b3c8a161aa06d52158712d9"
+      },
+      "active_search_representation_after": {
+        "official_id": "896999",
+        "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+        "characterization_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+        "characterization_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978",
+        "representation_id": "94a71442-71de-5222-b971-282bb15d3192",
+        "representation_fingerprint": "1b9f720404a75e3b6e7c2e3e6914663581d68351e1755bcbe78ac1bfbab3eeaa",
+        "lexical_index_id": "c178aa14-d61a-56c7-9b6f-f2a2c2c8c973",
+        "embedding_id": "20773dd1-ee96-4cc7-9980-70e927c9ae33",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "1b9f720404a75e3b6e7c2e3e6914663581d68351e1755bcbe78ac1bfbab3eeaa"
+      }
+    },
+    {
+      "id": "587314df-b785-4d29-af22-9372eca50bae",
+      "source": "bdns",
+      "official_id": "900317",
+      "title": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "description": "Resolución de 15 de abril de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se convocan subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación 2026",
+      "capture": {
+        "id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+        "version": 1,
+        "captured_at": "2026-12-09 20:51:48.181512",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "4d2f5a53-125d-5bbf-8cc2-5730e2938293",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "6ae41e4c0ed9ffa432319cdd684b37ededb32016851b4e148be0474d21d36d85"
+      },
+      "active_search_representation_after": {
+        "official_id": "900317",
+        "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+        "characterization_id": "7f403234-409b-486b-894e-ef53969e46d8",
+        "characterization_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0",
+        "representation_id": "402dd9b8-67bb-56b8-ba1f-2c98c3fe3d96",
+        "representation_fingerprint": "457476607ad0f9e92edbba3e384d23bed99b69c5e0bff6a36a71e6d7b90efc4d",
+        "lexical_index_id": "538077ab-4b42-520f-982f-2cc59f687be3",
+        "embedding_id": "9c580c88-11be-4998-8101-5523d9b5de1c",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "457476607ad0f9e92edbba3e384d23bed99b69c5e0bff6a36a71e6d7b90efc4d"
+      }
+    },
+    {
+      "id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "source": "bdns",
+      "official_id": "882064",
+      "title": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "description": "Ayudas a entidades sin ánimo de lucro para la acción y la promoción cultural correspondientes al año 2026",
+      "capture": {
+        "id": "f710c047-a985-4698-bb35-1a6834d34e06",
+        "version": 1,
+        "captured_at": "2026-12-09 20:52:08.976270",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "36cf3fb1-4b26-5116-8982-d7a452eca07a",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "98be6de4d0d8547c17a70c93680a0fa7ece4b8d6c879317740c028baf5a887ee"
+      },
+      "active_search_representation_after": {
+        "official_id": "882064",
+        "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+        "characterization_id": "62e0f3b1-4f36-43dc-b5af-18ea28b82173",
+        "characterization_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb",
+        "representation_id": "7e5b93f1-3a1c-5cc0-8f9b-f978c71c89eb",
+        "representation_fingerprint": "94b2e565862d7e214ae92c472a40382ba3419b0709e778edf52f6a462de4de9b",
+        "lexical_index_id": "943953cb-81f2-5c20-8184-9eb5764a618e",
+        "embedding_id": "94a67f5e-9439-4672-a55a-f412c3a43c89",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "94b2e565862d7e214ae92c472a40382ba3419b0709e778edf52f6a462de4de9b"
+      }
+    },
+    {
+      "id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "source": "bdns",
+      "official_id": "920061",
+      "title": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "description": "Convocatoria subvenciones a municipios aragoneses para la construcción de viviendas públicas de alquiler o rehabilitación de edificaciones para el mismo fin 2026",
+      "capture": {
+        "id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+        "version": 1,
+        "captured_at": "2026-12-09 20:54:37.432852",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "f894dcb0-85ec-59b4-966c-248e50f0de24",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "5a37772e55f06dbeeb01ccd49befb6aee415ece8e08fd6566afbb8659c1ca988"
+      },
+      "active_search_representation_after": {
+        "official_id": "920061",
+        "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+        "characterization_id": "79803915-9da6-426f-810c-7c8069434957",
+        "characterization_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07",
+        "representation_id": "93f9e745-8b19-542f-b759-41d8e4f693d0",
+        "representation_fingerprint": "425ab141454eaaa64573f413a94d200c91ab5412d0ba4c3af170b5fc4788887a",
+        "lexical_index_id": "06876897-b76f-5fd9-8810-a5262aeb8dd7",
+        "embedding_id": "402ee945-17e7-408e-b0c1-3b6a41456ca1",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "425ab141454eaaa64573f413a94d200c91ab5412d0ba4c3af170b5fc4788887a"
+      }
+    },
+    {
+      "id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "source": "bdns",
+      "official_id": "924417",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "description": "CONVOCATORIA DE SUBVENCIONES PARA EL AÑO \n2026, DESTINADAS A LA REALIZACIÓN DE PROYECTOS EN MATERIA DE FAMILIAS, \nINFANCIA Y ADOLESCENCIA POR ENTIDADES SIN ÁNIMO DE LUCRO",
+      "capture": {
+        "id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+        "version": 1,
+        "captured_at": "2026-12-09 20:54:15.686506",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "a902d60f-a0fd-58f9-bd0b-2725f752272e",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "4bd806861dddbe2e025de0e19ec0fa93a4eac1daf52a7f850dc12255b89cf737"
+      },
+      "active_search_representation_after": {
+        "official_id": "924417",
+        "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+        "characterization_id": "72575873-a347-4836-980a-41e05f6eb6bc",
+        "characterization_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b",
+        "representation_id": "a14858dc-8b85-5714-8667-9309b368cf8c",
+        "representation_fingerprint": "c856d5284540e33814374292b99297f37f633ee496073caa3b40a7de9d835a72",
+        "lexical_index_id": "08763abb-b4b5-5008-acd7-8f57fcd99acf",
+        "embedding_id": "30ff27e7-2d5f-4a55-975e-9824720ad9ef",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "c856d5284540e33814374292b99297f37f633ee496073caa3b40a7de9d835a72"
+      }
+    },
+    {
+      "id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "source": "bdns",
+      "official_id": "929253",
+      "title": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "description": "Resolución de 10/09/2026, por la que se aprueba la convocatoria de las ayudas al fomento del emprendimiento innovador en Castilla-La Mancha, cofinanciables en el marco del Programa Feder de Castilla-La Mancha 2021-2027, para el ejercicio 2026.",
+      "capture": {
+        "id": "30ac22dc-7ed3-4452-af95-e5b9c185c8a4",
+        "version": 1,
+        "captured_at": "2026-12-09 20:53:36.937689",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "6a80d487-2aaa-5d20-89a0-9e62f73ef6cb",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "3693e96a9da652d2b6db8a5f613519dd9af7fe0a031284a72f50ef177d0de83c"
+      },
+      "active_search_representation_after": {
+        "official_id": "929253",
+        "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+        "characterization_id": "5b04236d-cea4-4119-972f-a8f0b3bcdee6",
+        "characterization_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59",
+        "representation_id": "12249ba3-6c81-5e15-a50d-1a2f6f5290f3",
+        "representation_fingerprint": "f82f8a9e44f0b523340bc3e21e0353a8af75642a8a26a567cb414ea9876c8523",
+        "lexical_index_id": "4cdf50ca-04b0-5ffc-af6b-827cdddf8272",
+        "embedding_id": "49992799-9d88-4f9b-9b63-5cb4a6119a57",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "f82f8a9e44f0b523340bc3e21e0353a8af75642a8a26a567cb414ea9876c8523"
+      }
+    },
+    {
+      "id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "source": "bdns",
+      "official_id": "925729",
+      "title": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "description": "CONVOCATORIA PÚBLICA DE SUBVENCIONES PARA LA MEJORA DE LA COMPETITIVIDAD EMPRESARIAL DE PYMES Y AUTÓNOMOS 2026",
+      "capture": {
+        "id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+        "version": 1,
+        "captured_at": "2026-12-09 20:21:55.791161",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "817f1bf6-d910-5f66-b8b4-1f15f6cb72ec",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "f7a6b611a7982b55f0711ac938ad5fa4a887df056e98a48eb442642295739fd6"
+      },
+      "active_search_representation_after": {
+        "official_id": "925729",
+        "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+        "characterization_id": "149ddf06-ae75-4b12-866f-453acd4ef810",
+        "characterization_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac",
+        "representation_id": "5ef5fc7a-747f-51af-a76a-bd1675ef1448",
+        "representation_fingerprint": "ca3df9879341efc3def99efa22666f615ddd23a37bc718591a5f26c92e87df4f",
+        "lexical_index_id": "650de1f6-03c3-56ff-8c81-97275caa5642",
+        "embedding_id": "b55900b2-a335-49ff-bc71-885f24acf634",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "ca3df9879341efc3def99efa22666f615ddd23a37bc718591a5f26c92e87df4f"
+      }
+    },
+    {
+      "id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "source": "bdns",
+      "official_id": "943799",
+      "title": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "description": "CONVOCATORIA DE SUBVENCIONES PARA LA RENOVACIÓN DEL TAXI: ELÉCTRICO, HÍBRIDO Y GAS, EN EL AÑO 2026",
+      "capture": {
+        "id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+        "version": 1,
+        "captured_at": "2026-12-09 20:54:47.690235",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "a58a98d4-7894-5280-ab54-80aa9d7dee26",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "0738c4b5ccd1302e9b83ff7451313985a4eecc3b786f864aab1bbdca6c530320"
+      },
+      "active_search_representation_after": {
+        "official_id": "943799",
+        "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+        "characterization_id": "c7cc5e29-ba08-4c8a-8cfe-0f5c35a043c9",
+        "characterization_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7",
+        "representation_id": "fda4f1a5-80c0-52cc-9cb4-5cc3af6127be",
+        "representation_fingerprint": "e287ed7135b8e08cb9d9ac7e9d204984d679f5b1a2d6d57bbfc620a227eed6d1",
+        "lexical_index_id": "e4837d6a-3ad0-5ebf-9110-35c66fd791f6",
+        "embedding_id": "73eafbf4-9b44-48b5-ac89-5ddbc0a6f645",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "e287ed7135b8e08cb9d9ac7e9d204984d679f5b1a2d6d57bbfc620a227eed6d1"
+      }
+    },
+    {
+      "id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "source": "bdns",
+      "official_id": "943733",
+      "title": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "description": "Concesión de ayudas municipales para estimular la actividad emprendedora.",
+      "capture": {
+        "id": "0f74b9cd-6d2a-488b-b26a-cd357e0f659a",
+        "version": 1,
+        "captured_at": "2026-12-09 20:54:48.702954",
+        "technical_status": "acquired",
+        "document_coverage": "complete",
+        "regulatory_coverage": "partial"
+      },
+      "active_search_representation_before": {
+        "id": "c60f6425-c439-5825-8d83-3393b1612402",
+        "version": "compact-metadata+classification-v2",
+        "fingerprint": "9813906d098f1e7d10a85eb2a35c3a81d2cc2bf8dc8523bbb0a52d6159ab164d"
+      },
+      "active_search_representation_after": {
+        "official_id": "943733",
+        "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+        "characterization_id": "a3a828b0-18c8-4fc7-9e3a-df9f26342570",
+        "characterization_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774",
+        "representation_id": "3be32aeb-fc97-5c4c-a2da-324c22ec3de0",
+        "representation_fingerprint": "9c4687ca61d72216a50e0a6d1586baf59dfa2ec139c78508e904db7bd914128f",
+        "lexical_index_id": "545a9d2d-73d2-51a4-a7f0-afa7eb8c8ce7",
+        "embedding_id": "65468ee7-efc4-4024-bf99-49cf06e2487b",
+        "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "embedding_representation_hash": "9c4687ca61d72216a50e0a6d1586baf59dfa2ec139c78508e904db7bd914128f"
+      }
+    }
+  ],
+  "source_counts": {
+    "sedia": 10,
+    "bdns": 10,
+    "bdns_territorial_distribution": {
+      "state": 4,
+      "autonomous": 3,
+      "local": 3
+    }
+  },
+  "operational_catalog_count": 120,
+  "db_table_counts": {
+    "sources": 2,
+    "grants": 120,
+    "grant_captures": 124,
+    "document_objects": 354,
+    "document_representations": 686,
+    "indexed_documents": 343,
+    "chunks": 44018,
+    "chunk_embeddings": 44018,
+    "grant_classifications": 337,
+    "embedding_profiles": 1,
+    "grant_search_representations": 120,
+    "grant_embeddings": 120,
+    "grant_lexical_index": 120
+  },
+  "embeddings": {
+    "profiles": [
+      {
+        "id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+        "provider": "SentenceTransformerProvider",
+        "model": "intfloat/multilingual-e5-small",
+        "revision": "d2648e288f5fe1641aeab663a7fa6d1f0d1daff2",
+        "dimensions": 384,
+        "config": "{\"model\": \"intfloat/multilingual-e5-small\", \"revision\": \"d2648e288f5fe1641aeab663a7fa6d1f0d1daff2\", \"dimensions\": 384, \"normalization\": \"l2-float32\", \"dtype\": \"float32\", \"document_prefix\": \"passage: \", \"length_policy\": \"window_mean\", \"max_sequence_length\": 512}"
+      }
+    ],
+    "chunk_embeddings_unchanged_expected": true
+  },
+  "document_objects_fingerprint": "ecc11564d027829362e436ef80c0ece33afbb1a070b23441915ec89d0231bfbf",
+  "document_representations_fingerprint": "756e4d3e332b8a376db9719016116cd9360b69a4f81a0b2ba9900fda7be6007d",
+  "corpus_file_sha256": "d336d4786be0db5fe246ec9efb4354d5461f53c2c23fb6cb6a69e78b3c0431be",
+  "characterization_count": 20,
+  "retrieval_config_sha256": "8c9e8be1f335654bb2e64b1c0071fe6fcd8a4131bf7366bc7ff2c655a0b46bce",
+  "context_mode_experimental": "rag"
+}

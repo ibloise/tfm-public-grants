@@ -1,0 +1,157 @@
+{
+  "items": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "relevance": "0",
+      "justification": "Apoya el funcionamiento de los centros nacionales de coordinación y la adopción y difusión de soluciones de ciberseguridad. No acredita desarrollo y pruebas conjuntos entre investigación e industria; las pymes son destinatarias del apoyo.",
+      "evidence_chunk_ids": [
+        "7d66641eaaf09e2888823a56f6c696a42f7f0b3e1ef6c652ffe53dc5acc544de"
+      ]
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "relevance": "0",
+      "justification": "Su objeto es monitorizar y reducir la contaminación atmosférica agrícola. Las referencias generales a la transición digital no acreditan el desarrollo tecnológico colaborativo solicitado.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "relevance": "0",
+      "justification": "La asociación se centra en patrimonio cultural resiliente. No se acredita una línea de desarrollo y pruebas de tecnologías digitales avanzadas; los fragmentos sobre otros ámbitos no justifican ese encaje.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "relevance": "1",
+      "justification": "El título identifica innovación en IA mediante una RIA vinculada a una asociación, con claro encaje tecnológico. Faltan condiciones específicas que acrediten las pruebas y la colaboración entre investigación e industria.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "relevance": "0",
+      "justification": "Se centra en microbioma, sostenibilidad y salud ganadera. No hay evidencia específica que vincule esta convocatoria con el desarrollo y ensayo colaborativo de tecnologías digitales avanzadas.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "relevance": "0",
+      "justification": "El título trata la exposición humana relacionada con el clima. El fragmento sobre bioimpresión corresponde a otra convocatoria y no acredita el encaje digital solicitado.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "relevance": "1",
+      "justification": "El título establece expresamente colaboración entre industria y academia y valorización del conocimiento mediante EOSC. No concreta desarrollo y pruebas de tecnologías digitales avanzadas.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "relevance": "0",
+      "justification": "Financia medidas de información sobre la política agrícola común, una modalidad ajena al desarrollo y ensayo tecnológico colaborativo solicitado.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "relevance": "not_assessable",
+      "justification": "El título y los fragmentos administrativos no describen las actividades financiables. No permiten determinar si contempla desarrollo tecnológico, pruebas o colaboración entre investigación e industria.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "relevance": "1",
+      "justification": "Promueve proyectos empresariales colaborativos y adopción de tecnologías avanzadas, como IA e IoT, mediante Euroclusters. El encaje es parcial: prima incorporar soluciones existentes y no acredita desarrollo y pruebas con entidades investigadoras.",
+      "evidence_chunk_ids": [
+        "180b98ad8caa39b56d32620db210ccb0b6f22c65ce15e7424b196c06349b61e2"
+      ]
+    },
+    {
+      "official_id": "918664",
+      "relevance": "1",
+      "justification": "Puede encajar en la vertiente investigadora de un proyecto digital. Se dirige a equipos de entidades públicas y privadas sin ánimo de lucro vinculadas a I+D+i; no acredita una modalidad conjunta con empresas industriales.",
+      "evidence_chunk_ids": [
+        "02401d46b63b992dc46306de9c34f0784a705fed633200039b3f7003b2828a4c",
+        "0aa7a51e59e004e2536d106b90f199782dd8e4389b359b2ef96688f187c84296"
+      ]
+    },
+    {
+      "official_id": "896999",
+      "relevance": "1",
+      "justification": "Apoya nuevas empresas innovadoras y contempla actuaciones de I+D y colaboraciones externas. Podría encajar mediante una nueva empresa con tecnología digital, pero no acredita específicamente pruebas ni cooperación con organismos investigadores.",
+      "evidence_chunk_ids": [
+        "cf824a1e482acfbdc43bf47ef6a8aa72c2b3492a79e6c22fe4c0fbdf68d9b5b1",
+        "1893d79301a6f4f36c2ef4b427ccf90d1bf4b696b9b90b795e01df9894269789"
+      ]
+    },
+    {
+      "official_id": "900317",
+      "relevance": "1",
+      "justification": "Contempla innovación con IA y tecnologías digitales y fomenta alianzas público-privadas. El posible encaje exige orientar el proyecto a cooperación al desarrollo en países socios y prioridades sociales; no se acreditan las condiciones de ensayo ni del consorcio.",
+      "evidence_chunk_ids": [
+        "fd0cae02d138b2ef2f23aa493922b841f98d8cb7519a55db866938e726cf147d",
+        "b826b5357589017fea9a17ae79842adc63b65a38e6092071a8857c76e8cfadcd"
+      ]
+    },
+    {
+      "official_id": "882064",
+      "relevance": "0",
+      "justification": "Financia acción y promoción cultural de entidades sin ánimo de lucro con residencia fiscal en España. La incorporación de tecnologías digitales a contenidos culturales no acredita desarrollo y pruebas de tecnología avanzada en colaboración investigadora-industrial.",
+      "evidence_chunk_ids": [
+        "b96518a210b46714c5a19ebc81399ad006f8f3a5342e5945a59ca7bbc02fd252"
+      ]
+    },
+    {
+      "official_id": "920061",
+      "relevance": "0",
+      "justification": "Financia construcción o rehabilitación de viviendas públicas de alquiler y tiene como beneficiarios a municipios aragoneses propietarios del suelo o inmueble. No corresponde a la actividad tecnológica solicitada.",
+      "evidence_chunk_ids": [
+        "eddce815f4b04fc9f40de0e8dc2292413bdabd86effd2524d41a1cc6cedc13fa",
+        "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+      ]
+    },
+    {
+      "official_id": "924417",
+      "relevance": "0",
+      "justification": "Apoya proyectos sociales de entidades sin ánimo de lucro sobre familias, infancia y conciliación en Aragón. Las actuaciones descritas son servicios de cuidados, sin encaje con I+D digital colaborativa.",
+      "evidence_chunk_ids": [
+        "6b87d71f116b8f8057e2f5b98e8fba92899f3da8f668bf480c91be6d35c100bb",
+        "5a9dbd60eb78f63e1823cbecaa88767282e53226230d67a913a8abc36f2060f0"
+      ]
+    },
+    {
+      "official_id": "929253",
+      "relevance": "0",
+      "justification": "Los beneficiarios directos son los CEEIs de Castilla-La Mancha, que prestan apoyo y asesoramiento a empresas regionales. Valorar colaboración y adopción tecnológica no acredita financiación del desarrollo y ensayo conjunto solicitado.",
+      "evidence_chunk_ids": [
+        "cd6274a4df23b9fd24da3a1a552c15ecab1e263368144bb1230b816b1724796d",
+        "ce50a8b72721607abc1082588df6b5ed848f1cc5328d027e1ff1641f3fc8cd29"
+      ]
+    },
+    {
+      "official_id": "925729",
+      "relevance": "0",
+      "justification": "Apoya competitividad de pymes y autónomos mediante marketing, software y digitalización empresarial en Zaragoza. Las actividades descritas no corresponden a desarrollo y pruebas de tecnologías avanzadas con investigación e industria.",
+      "evidence_chunk_ids": [
+        "4933821b62e663de921a5b3bd21221d92b54c288a747a344a3f23d6f659f2d4c",
+        "4fb692ef354facbf1edd47f8825f546fe05f2c304bbd52adb5f7bac5cc17de0c"
+      ]
+    },
+    {
+      "official_id": "943799",
+      "relevance": "0",
+      "justification": "Subvenciona adquisición o transformación de vehículos para titulares de licencias de taxi de Zaragoza. No financia desarrollo ni experimentación digital colaborativa.",
+      "evidence_chunk_ids": [
+        "969e361204b50c6405128eb7a0c00cb89704431d8bbcce29da7489e0b1a20f2a"
+      ]
+    },
+    {
+      "official_id": "943733",
+      "relevance": "0",
+      "justification": "Ayuda municipal de Bocairent para gastos de inicio y funcionamiento de nuevas actividades económicas. No presenta una línea específica de desarrollo tecnológico avanzado ni colaboración entre investigación e industria.",
+      "evidence_chunk_ids": [
+        "9741665ab12a091a328b6000b1942288d0afa3119fb9b049ce22133e5e06da6a",
+        "5b31615155abea327b514d13f56ad39af0bd51f745dd2fce451fe413bc8d2a0d"
+      ]
+    }
+  ],
+  "response_sha256": "d001fdf40020a5d93e0d4eb7ebc4ff47183a3b93cc10d968fc612eeb865956eb"
+}

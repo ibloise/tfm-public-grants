@@ -1,0 +1,234 @@
+{
+  "metric_resolution": "effective results use one latest conversation_id per configuration/scenario from execution-status.json; all_attempts_cumulative retains failed and replaced conversations",
+  "reasoning_tokens": "not exposed by installed ApplicationService ModelInference persistence; provider limitation",
+  "by_configuration": [
+    {
+      "configuration_id": "A",
+      "effective": {
+        "conversations": 30,
+        "completed": 21,
+        "failed": 9,
+        "turns": 36,
+        "turn_statuses": {
+          "completed": 27,
+          "failed": 9
+        },
+        "total_turn_elapsed_ms": 654365.5602920008,
+        "mean_turn_elapsed_ms": 18176.821119222244,
+        "llm_latency_ms": 540680.0726979922,
+        "tokens_input": 425563,
+        "tokens_output": 15057,
+        "llm_calls_by_role": {
+          "orchestration": {
+            "calls": 120,
+            "tokens_input": 267146,
+            "tokens_output": 11845,
+            "latency_ms": 382857.6068009861,
+            "failures": 0
+          },
+          "investigation": {
+            "calls": 72,
+            "tokens_input": 158417,
+            "tokens_output": 3212,
+            "latency_ms": 157822.46589700662,
+            "failures": 0
+          }
+        },
+        "tool_calls": {
+          "search_calls": 38,
+          "respond": 28,
+          "update_profile": 17,
+          "investigation:list_documents": 66,
+          "investigation:finish_evaluation": 6,
+          "investigate_call": 9,
+          "invalid_action": 28
+        }
+      },
+      "all_attempts_cumulative": {
+        "conversations": 30,
+        "completed": 21,
+        "failed": 9,
+        "turns": 36,
+        "turn_statuses": {
+          "completed": 27,
+          "failed": 9
+        },
+        "total_turn_elapsed_ms": 654365.5602920008,
+        "mean_turn_elapsed_ms": 18176.821119222244,
+        "llm_latency_ms": 540680.0726979922,
+        "tokens_input": 425563,
+        "tokens_output": 15057,
+        "llm_calls_by_role": {
+          "orchestration": {
+            "calls": 120,
+            "tokens_input": 267146,
+            "tokens_output": 11845,
+            "latency_ms": 382857.6068009861,
+            "failures": 0
+          },
+          "investigation": {
+            "calls": 72,
+            "tokens_input": 158417,
+            "tokens_output": 3212,
+            "latency_ms": 157822.46589700662,
+            "failures": 0
+          }
+        },
+        "tool_calls": {
+          "search_calls": 38,
+          "respond": 28,
+          "update_profile": 17,
+          "investigation:list_documents": 66,
+          "investigation:finish_evaluation": 6,
+          "investigate_call": 9,
+          "invalid_action": 28
+        }
+      },
+      "failed_or_superseded_conversations": 0
+    },
+    {
+      "configuration_id": "B",
+      "effective": {
+        "conversations": 30,
+        "completed": 19,
+        "failed": 11,
+        "turns": 36,
+        "turn_statuses": {
+          "completed": 25,
+          "failed": 11
+        },
+        "total_turn_elapsed_ms": 1057916.3350660093,
+        "mean_turn_elapsed_ms": 29386.564862944702,
+        "llm_latency_ms": 675956.0982270017,
+        "tokens_input": 432493,
+        "tokens_output": 15186,
+        "llm_calls_by_role": {
+          "orchestration": {
+            "calls": 124,
+            "tokens_input": 274634,
+            "tokens_output": 11805,
+            "latency_ms": 522066.1240599951,
+            "failures": 0
+          },
+          "investigation": {
+            "calls": 72,
+            "tokens_input": 157859,
+            "tokens_output": 3381,
+            "latency_ms": 153889.97416700659,
+            "failures": 0
+          }
+        },
+        "tool_calls": {
+          "search_calls": 39,
+          "respond": 26,
+          "invalid_action": 33,
+          "investigation:list_documents": 64,
+          "investigation:finish_evaluation": 6,
+          "investigate_call": 9,
+          "update_profile": 16,
+          "investigation:invalid_action": 2,
+          "read_previous_result": 1
+        }
+      },
+      "all_attempts_cumulative": {
+        "conversations": 31,
+        "completed": 19,
+        "failed": 12,
+        "turns": 37,
+        "turn_statuses": {
+          "completed": 25,
+          "failed": 12
+        },
+        "total_turn_elapsed_ms": 1377905.0147770068,
+        "mean_turn_elapsed_ms": 37240.67607505424,
+        "llm_latency_ms": 984820.3356430028,
+        "tokens_input": 437969,
+        "tokens_output": 15299,
+        "llm_calls_by_role": {
+          "orchestration": {
+            "calls": 128,
+            "tokens_input": 280110,
+            "tokens_output": 11918,
+            "latency_ms": 830930.3614759957,
+            "failures": 1
+          },
+          "investigation": {
+            "calls": 72,
+            "tokens_input": 157859,
+            "tokens_output": 3381,
+            "latency_ms": 153889.97416700659,
+            "failures": 0
+          }
+        },
+        "tool_calls": {
+          "search_calls": 41,
+          "respond": 26,
+          "invalid_action": 33,
+          "update_profile": 17,
+          "investigation:list_documents": 64,
+          "investigation:finish_evaluation": 6,
+          "investigate_call": 9,
+          "investigation:invalid_action": 2,
+          "read_previous_result": 1
+        }
+      },
+      "failed_or_superseded_conversations": 1
+    },
+    {
+      "configuration_id": "C",
+      "effective": {
+        "conversations": 30,
+        "completed": 0,
+        "failed": 30,
+        "turns": 30,
+        "turn_statuses": {
+          "failed": 30
+        },
+        "total_turn_elapsed_ms": 892456.9948310091,
+        "mean_turn_elapsed_ms": 29748.56649436697,
+        "llm_latency_ms": 883052.9358699787,
+        "tokens_input": 1820881,
+        "tokens_output": 12486,
+        "llm_calls_by_role": {
+          "orchestration": {
+            "calls": 90,
+            "tokens_input": 1820881,
+            "tokens_output": 12486,
+            "latency_ms": 883052.9358699787,
+            "failures": 0
+          }
+        },
+        "tool_calls": {
+          "invalid_action": 90
+        }
+      },
+      "all_attempts_cumulative": {
+        "conversations": 30,
+        "completed": 0,
+        "failed": 30,
+        "turns": 30,
+        "turn_statuses": {
+          "failed": 30
+        },
+        "total_turn_elapsed_ms": 892456.9948310091,
+        "mean_turn_elapsed_ms": 29748.56649436697,
+        "llm_latency_ms": 883052.9358699787,
+        "tokens_input": 1820881,
+        "tokens_output": 12486,
+        "llm_calls_by_role": {
+          "orchestration": {
+            "calls": 90,
+            "tokens_input": 1820881,
+            "tokens_output": 12486,
+            "latency_ms": 883052.9358699787,
+            "failures": 0
+          }
+        },
+        "tool_calls": {
+          "invalid_action": 90
+        }
+      },
+      "failed_or_superseded_conversations": 0
+    }
+  ]
+}

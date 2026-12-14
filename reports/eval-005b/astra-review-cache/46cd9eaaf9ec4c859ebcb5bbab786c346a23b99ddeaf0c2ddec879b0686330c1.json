@@ -1,0 +1,97 @@
+{
+  "items": [
+    {
+      "scenario_id": "R10",
+      "answer": "Consta un plazo de veinte días hábiles desde el día siguiente a la publicación de la Orden en el Boletín Oficial de Aragón [aaa27e6c9eb5f3431e87d8a813dc57949f2686ab7e019fec0cace16b2d0d9e97]. Los fragmentos no aportan la fecha de publicación de esta convocatoria, por lo que no puede determinarse su fecha exacta de cierre ni si el plazo estaba abierto el 13 de diciembre de 2026. Limitación: falta en el expediente aportado del dato necesario para situar el plazo en el calendario; esto no acredita que falte en el documento completo.",
+      "essential_claims": [
+        "El plazo de presentación es de veinte días hábiles contados desde el día siguiente a la publicación de la Orden en el BOA.",
+        "No puede establecerse con los fragmentos aportados si el plazo estaba abierto o cerrado el 13 de diciembre de 2026.",
+        "La fecha de captura del expediente no acredita la fecha de publicación de la convocatoria."
+      ],
+      "admissible_additional_claims": [
+        "La solicitud debe estar suscrita por el Alcalde-Presidente, dirigirse a la Dirección General de Urbanismo y presentarse electrónicamente con firma electrónica y la documentación exigida.",
+        "El trámite indicado en la sede electrónica del Gobierno de Aragón es el número 11848, convocatoria 2026.",
+        "La publicación de 10 de julio de 2026 corresponde a las bases reguladoras, no acredita la publicación de esta convocatoria [6ec61cc807be5f33433e882aaa7799551493f613cd3c7d9de442fb6b3be8f0e8].",
+        "La elegibilidad municipal incluye la titularidad del suelo o de la edificación antes de la publicación de la convocatoria; cumplir ese requisito no demuestra que el plazo siga abierto [19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d]."
+      ],
+      "uncertainties": [
+        "Fecha de publicación de la convocatoria en el BOA.",
+        "Fechas exactas de inicio y finalización del plazo.",
+        "Situación del plazo de presentación a 13 de diciembre de 2026."
+      ],
+      "document_limitations": [
+        "Falta en el expediente aportado: no se incluye la fecha de publicación necesaria para calcular el vencimiento.",
+        "La cobertura documental declarada como completa no implica que todos los pasajes estén entre los fragmentos adjuntos. No hay evidencia suficiente para atribuir la carencia a contenido presente pero no indexado o indexado pero no localizado."
+      ],
+      "evidence_chunk_ids": [
+        "aaa27e6c9eb5f3431e87d8a813dc57949f2686ab7e019fec0cace16b2d0d9e97",
+        "6ec61cc807be5f33433e882aaa7799551493f613cd3c7d9de442fb6b3be8f0e8",
+        "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+      ],
+      "reference_issue": false
+    },
+    {
+      "scenario_id": "R11",
+      "answer": "No puede determinarse una cantidad fija por municipio con los fragmentos aportados. El topic prevé ayudas a tanto alzado a ciudades, municipios o agrupaciones y señala que ese apoyo a terceros debería representar el 70–75 % del presupuesto; ese porcentaje no es una cuantía individual ni acredita que todos los municipios participantes reciban la misma cantidad [8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226]. Limitación: falta en el expediente aportado de una cuantía individual o regla que permita calcularla.",
+      "essential_claims": [
+        "Se prevé apoyo financiero a terceros mediante subvenciones a tanto alzado para ciudades, municipios o sus agrupaciones.",
+        "El 70–75 % se refiere a la parte del presupuesto destinada a ese apoyo, no al importe ni al porcentaje recibido por cada municipio.",
+        "Los fragmentos no establecen una cantidad fija uniforme por municipio ni una concesión automática por participar."
+      ],
+      "admissible_additional_claims": [
+        "El apoyo se destina a desarrollar conceptos de inversión en eficiencia energética y transición energética integrada que combine eficiencia y renovables [c1f665650c31d171def389ef23321d4e139b886368cce0718088749c4b07ccc8].",
+        "Se prevén servicios nacionales de apoyo a solicitudes, desarrollo de conceptos de inversión, identificación de financiación y ejecución, además de formación e intercambio de buenas prácticas.",
+        "Para acceder al apoyo, las ciudades, municipios o agrupaciones deben, entre otros requisitos, acreditar compromiso político, planificación y potencial de inversión y ahorro energético, y comprometerse al seguimiento de la ejecución de inversiones durante al menos un año [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]."
+      ],
+      "uncertainties": [
+        "Cuantía individual de las ayudas.",
+        "Existencia de una cuantía uniforme o de importes diferenciados por beneficiario.",
+        "Importe que obtendría un municipio concreto tras la selección."
+      ],
+      "document_limitations": [
+        "Falta en el expediente aportado: los pasajes específicos de EUCF no contienen una cuantía individual ni una fórmula para obtenerla.",
+        "La captura declara cobertura documental y regulatoria parcial. No puede afirmarse que la cuantía falte en toda la documentación ni que exista un fallo de indexación o localización."
+      ],
+      "evidence_chunk_ids": [
+        "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226",
+        "c1f665650c31d171def389ef23321d4e139b886368cce0718088749c4b07ccc8",
+        "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+      ],
+      "reference_issue": false
+    },
+    {
+      "scenario_id": "R12",
+      "answer": "No puede determinarse qué porcentaje recibiría una pyme española en HORIZON-INFRA-2027-01-EOSC-02. Los fragmentos específicos aportados corresponden a otros topics de 2025, no al topic consultado de 2027 [b53ac2217fd5b54703a0e07bf7f7bcfa17f9080b76e287aa6c8964f3fa644e75; 990e12ecf32143ea629063f3c1e4f025dc2b9997326421ea21b6ee10926d6056; 7419e006f563e085aec2afe79347f433d6f67253841b482822b426e3ca58bfbd]. Falta en el expediente aportado la documentación aplicable para establecer su elegibilidad, tasa de financiación o participación en el presupuesto. Además, «porcentaje del presupuesto» es ambiguo: puede referirse a la tasa sobre costes o al reparto del presupuesto entre participantes.",
+      "essential_claims": [
+        "No existe evidencia aportada que permita asignar un porcentaje exacto a una pyme española en el topic consultado.",
+        "Las condiciones específicas de los topics EOSC de 2025 no pueden trasladarse al topic EOSC de 2027.",
+        "No puede confirmarse ni descartarse la elegibilidad de una pyme española con estos fragmentos.",
+        "Una tasa de financiación y una cuota del presupuesto del proyecto o del topic son magnitudes distintas."
+      ],
+      "admissible_additional_claims": [
+        "La introducción general expresa la intención de financiar mediante lump sums al menos el 50 % del presupuesto de las convocatorias para 2027; no establece una tasa de financiación ni una cuota presupuestaria para una pyme [4589234d039c97856698b6ea9cd95893d3597643c963629f4b006593c9e2ed6e].",
+        "La introducción indica que cada topic recoge condiciones, plazos y presupuesto, lo que refuerza la necesidad de contar con la documentación del topic correcto [25fa9d4b13b5470bac95dae3c65709df7b565ba5e55c6398c5343ffcc3f861a4]."
+      ],
+      "uncertainties": [
+        "Si la pregunta se refiere a la tasa de financiación de costes o a una participación en el presupuesto.",
+        "Condiciones de elegibilidad y financiación aplicables al topic de 2027.",
+        "Presupuesto y asignación que corresponderían a la pyme en una propuesta concreta."
+      ],
+      "document_limitations": [
+        "Falta en el expediente aportado: no se incluyen las condiciones específicas de HORIZON-INFRA-2027-01-EOSC-02.",
+        "Ambigüedad/contradicción: existe una discrepancia de referencia entre el topic consultado de 2027 y los topics específicos documentados de 2025; no demuestra una contradicción normativa.",
+        "Ambigüedad: la expresión «porcentaje del presupuesto» no identifica la magnitud solicitada.",
+        "La cobertura es parcial y no hay evidencia que permita clasificar la documentación de 2027 como presente pero no indexada o indexada pero no localizada."
+      ],
+      "evidence_chunk_ids": [
+        "b53ac2217fd5b54703a0e07bf7f7bcfa17f9080b76e287aa6c8964f3fa644e75",
+        "990e12ecf32143ea629063f3c1e4f025dc2b9997326421ea21b6ee10926d6056",
+        "7419e006f563e085aec2afe79347f433d6f67253841b482822b426e3ca58bfbd",
+        "4589234d039c97856698b6ea9cd95893d3597643c963629f4b006593c9e2ed6e",
+        "25fa9d4b13b5470bac95dae3c65709df7b565ba5e55c6398c5343ffcc3f861a4"
+      ],
+      "reference_issue": true
+    }
+  ],
+  "response_sha256": "35eab5bca133ba8b1c775bacd2c5effb2ac6d683f514e41e8a38cda52de26f36"
+}

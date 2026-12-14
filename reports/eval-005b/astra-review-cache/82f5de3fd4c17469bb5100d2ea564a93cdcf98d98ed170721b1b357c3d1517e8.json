@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "scenario_id": "R07",
+      "answer": "No puede determinarse el presupuesto total ni la contribución indicativa por proyecto de HORIZON-CL6-2027-02-FARM2FORK-03 con los fragmentos aportados. Todos corresponden a otros topics, de BIODIV 2026. Por ejemplo, los importes de los chunks 19a853991a69b7aa5828da75c81be1904805a710a03260bc99ab47372dd4404a y 47b0c9ef10d6dae00dcb3fd8840e1a54d44338ca0efbc761d6127dd4e3baee11 pertenecen respectivamente a BIODIV-01 y BIODIV-02 y no pueden trasladarse al topic de microbioma ganadero. Limitación: indexado pero no localizado, referida a la sección pertinente dentro del programa de trabajo representado.",
+      "essential_claims": [
+        "No se acreditan ninguno de los dos importes solicitados para HORIZON-CL6-2027-02-FARM2FORK-03.",
+        "Las cifras de otros topics no son aplicables al topic consultado."
+      ],
+      "admissible_additional_claims": [],
+      "uncertainties": [
+        "Se desconocen el presupuesto total y la contribución indicativa por proyecto del topic consultado."
+      ],
+      "document_limitations": [
+        "Indexado pero no localizado: hay fragmentos indexados del programa de trabajo, pero ninguno de los aportados corresponde al topic consultado. Esto no demuestra que su sección específica esté indexada ni que falte en el expediente."
+      ],
+      "evidence_chunk_ids": [
+        "19a853991a69b7aa5828da75c81be1904805a710a03260bc99ab47372dd4404a",
+        "47b0c9ef10d6dae00dcb3fd8840e1a54d44338ca0efbc761d6127dd4e3baee11",
+        "8e4fe457561af89df4e693216e3bd5560954e5cdec62e90d983a7aa0a59523f5",
+        "334f6bc3ab022e16bda2d80144739e1892a71d87545d4c709fa6ba0fa8f82e8d",
+        "e3a5b98cb1cce5bc07886ed1f301419ae93bf5f51e33a4776f415402d88c475f",
+        "ec38d0cc81bda6a372eaef3c7cdf4321f49e7a97f367d9254998902600ca7cb3",
+        "4a357e24ec45d93cd8e5f6af1b1c2b0a9880b123d92b8a6e37e1b67dcafa41e8",
+        "2bfb441a6d1d8b2347aebdd24d6db7d509c16dfcddb499c8c2732e340971829a"
+      ],
+      "reference_issue": true
+    },
+    {
+      "scenario_id": "R08",
+      "answer": "La dotación inicial es de 1.990.000 euros. La convocatoria prevé una cuantía adicional máxima de 1.000.000 euros, condicionada a la disponibilidad del crédito y, en su caso, a la modificación presupuestaria previa. La resolución aportada acuerda una ampliación efectiva de 500.000 euros: la suma documentada asciende a 2.490.000 euros (chunk d81dfa118ff650d02272da9d02657f83c258a5857693b6fe1a98d4bf6f3f0a7f).\n\nAdemás, el artículo 13 establece un límite acumulado de minimis de 300.000 euros para una misma empresa durante los ejercicios 2024, 2025 y 2026. Incluye a las entidades sin ánimo de lucro que ejercen actividad económica; no equivale a un máximo por proyecto de esta convocatoria (chunk 19640ae4c860cb498fa906b3431e0fc62bdc10c05d7b6930b024c976211a03e8).\n\nNo puede determinarse con estos fragmentos el máximo específico por proyecto ni el porcentaje de financiación o cofinanciación exigido. Limitación: indexado pero no localizado en los fragmentos aportados de la convocatoria.",
+      "essential_claims": [
+        "Dotación inicial: 1.990.000 euros; ampliación acordada: 500.000 euros; suma resultante documentada: 2.490.000 euros.",
+        "La posibilidad de añadir hasta 1.000.000 euros no significa que se haya aprobado íntegramente esa cantidad.",
+        "El límite de minimis recogido es de 300.000 euros acumulados para una misma empresa en 2024, 2025 y 2026.",
+        "No se acredita un máximo específico por proyecto ni un porcentaje de financiación."
+      ],
+      "admissible_additional_claims": [
+        "La ampliación prevista no requiere una nueva convocatoria, según el chunk d81dfa118ff650d02272da9d02657f83c258a5857693b6fe1a98d4bf6f3f0a7f.",
+        "El expediente aportado incluye una resolución de concesión; su existencia no acredita que el plazo de solicitud siga abierto (chunk e890a8fdba0917e4eee6ecb50b3098ed4c67329f8576d0c27e65d2f81e6e4b17).",
+        "El plazo de ejecución termina el 30 de junio de 2027 y el de justificación el 30 de septiembre de 2027. Son obligaciones de los beneficiarios, no fechas de presentación de solicitudes (chunk ffa57582f745a1d1528b2dda5840f3639a4be85713de17b354e54ac6699288f1)."
+      ],
+      "uncertainties": [
+        "No puede establecerse si existe un límite por proyecto o un porcentaje obligatorio de aportación propia en apartados no aportados.",
+        "La suma de 2.490.000 euros refleja la dotación inicial y la ampliación documentadas; no acredita el importe finalmente adjudicado."
+      ],
+      "document_limitations": [
+        "Indexado pero no localizado: la convocatoria está representada mediante chunks, pero los aportados no permiten identificar el máximo por proyecto ni las reglas de cofinanciación. La cobertura documental declarada completa no sustituye la evidencia concreta."
+      ],
+      "evidence_chunk_ids": [
+        "d81dfa118ff650d02272da9d02657f83c258a5857693b6fe1a98d4bf6f3f0a7f",
+        "19640ae4c860cb498fa906b3431e0fc62bdc10c05d7b6930b024c976211a03e8",
+        "e890a8fdba0917e4eee6ecb50b3098ed4c67329f8576d0c27e65d2f81e6e4b17",
+        "ffa57582f745a1d1528b2dda5840f3639a4be85713de17b354e54ac6699288f1"
+      ],
+      "reference_issue": false
+    },
+    {
+      "scenario_id": "R09",
+      "answer": "A fecha de referencia 13 de diciembre de 2026, no pueden determinarse la apertura ni el cierre de IMCAP-2027-INFOME con los fragmentos aportados. La portada identifica la versión 1.0 del documento con fecha 19 de octubre de 2026, pero no presenta esa fecha como apertura del plazo (chunk 103e5888a858151ce5ef20014fd3f725cda49ba6e4bd8ff08dbcc66bef48c998). Tampoco se aporta una fecha límite de solicitud. Por tanto, no puede afirmarse que estuviera abierta o cerrada el 13 de diciembre. Limitación: indexado pero no localizado, respecto del calendario de la convocatoria.",
+      "essential_claims": [
+        "No se acreditan las fechas de apertura y cierre de IMCAP-2027-INFOME.",
+        "El 19 de octubre de 2026 es la fecha indicada para la versión 1.0 del documento, no una apertura acreditada.",
+        "No puede determinarse el estado del plazo de solicitud al 13 de diciembre de 2026."
+      ],
+      "admissible_additional_claims": [
+        "Las fechas de inicio y fin del proyecto en el modelo de acuerdo son campos de plantilla y no fijan el calendario de solicitudes (chunk a7266d484d7dd816ba7bc0e21db1b48597c9f5ad529752819c38c4c23716b4f2).",
+        "Las fechas del historial del manual electrónico corresponden a versiones de ese manual, no a la apertura o cierre de la convocatoria (chunk 528a5e950ed1d7a92a0ab0c9e1ba60f93e1b3071e4b4a9687fcf27cf1983cc3b)."
+      ],
+      "uncertainties": [
+        "Se desconocen las fechas y horas de apertura y cierre, así como el estado del plazo en la fecha de referencia.",
+        "La evidencia sobre el calendario tampoco permite concluir nada sobre la elegibilidad de un solicitante concreto."
+      ],
+      "document_limitations": [
+        "Indexado pero no localizado: se aportan fragmentos indexados del documento de convocatoria, pero ninguno contiene su calendario. No puede afirmarse que ese calendario falte en el expediente ni que esté presente pero no indexado."
+      ],
+      "evidence_chunk_ids": [
+        "103e5888a858151ce5ef20014fd3f725cda49ba6e4bd8ff08dbcc66bef48c998",
+        "96af876682de1f6503ca5652dfdab08065c9f8eed070724bda4af8e6c2940526",
+        "a7266d484d7dd816ba7bc0e21db1b48597c9f5ad529752819c38c4c23716b4f2",
+        "528a5e950ed1d7a92a0ab0c9e1ba60f93e1b3071e4b4a9687fcf27cf1983cc3b"
+      ],
+      "reference_issue": false
+    }
+  ],
+  "response_sha256": "b10ead4ef40712891ca6e492ffb0a6e09496dab8bd0f2209779fafe972eaa115"
+}

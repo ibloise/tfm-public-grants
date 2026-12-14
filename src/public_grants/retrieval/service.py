@@ -28,9 +28,11 @@ from ..persistence.models import (
     EmbeddingProfile,
     Grant,
     GrantCapture,
+    GrantClassification,
     GrantEmbedding,
     GrantSearchRepresentation,
     IndexedDocument,
+    ModelInference,
     SearchResult,
     SearchRun,
 )
@@ -134,6 +136,8 @@ class CorpusRetrieval:
         self.config = config
         self.sessions = sessions
         self.embedding_provider = embedding_provider
+        self.allowed_grant_ids = None
+        self.selected_characterization_ids = None
 
     def _active_processing_hash(self) -> str:
         return processing_fingerprint(self.config.processing)
@@ -248,6 +252,22 @@ class CorpusRetrieval:
 
     def current_characterization(self, session, grant, *, context_fingerprint=None, configuration_fingerprint=None):
         """Una sola regla para indexación y búsqueda; nunca elige por fecha solamente."""
+        selected = self.selected_characterization_ids
+        if selected is not None:
+            expected = selected.get(grant.id)
+            if expected is None:
+                return None
+            row = session.get(GrantClassification, expected["id"])
+            if (row is None or row.grant_id != grant.id or row.status != "complete"
+                    or row.context_fingerprint != expected["context_fingerprint"]
+                    or row.model_id != expected["model_id"]
+                    or row.prompt_version != expected["prompt_version"]
+                    or row.classifier_version != expected["classifier_version"]):
+                raise ValueError(f"La caracterización seleccionada para {grant.official_id} no coincide con su manifiesto congelado.")
+            inference = session.get(ModelInference, row.inference_id) if row.inference_id else None
+            if not inference or inference.status != "complete" or inference.effective_model != row.model_id:
+                raise ValueError(f"La inferencia de caracterización seleccionada para {grant.official_id} no está íntegra.")
+            return row
         return resolve_characterization(
             session, grant, self.config, context_fingerprint=context_fingerprint,
             configuration_fingerprint=configuration_fingerprint,
@@ -275,6 +295,8 @@ class CorpusRetrieval:
         limit = limit or self.config.retrieval.final_top_k
         with self.sessions() as s:
             q = select(Grant).options(defer(Grant.source_metadata))
+            if self.allowed_grant_ids is not None:
+                q = q.where(Grant.id.in_(self.allowed_grant_ids or {"__none__"}))
             if source:
                 q = q.where(Grant.source_id == source)
             if identifier is not None:
@@ -500,6 +522,8 @@ class CorpusRetrieval:
     ):
         with self.sessions() as session:
             query = select(Grant)
+            if self.allowed_grant_ids is not None:
+                query = query.where(Grant.id.in_(self.allowed_grant_ids or {"__none__"}))
             if source:
                 query = query.where(Grant.source_id == source)
             if identifier is not None:
@@ -569,9 +593,17 @@ class CorpusRetrieval:
                 Chunk.chunking_version == self._active_chunking_version(),
             ]
             if grant_id:
+                if self.allowed_grant_ids is not None and grant_id not in self.allowed_grant_ids:
+                    raise KeyError(f"La convocatoria {grant_id} queda fuera del ámbito experimental.")
                 conditions.append(current_captures.c.grant_id == grant_id)
             if capture_id:
+                if self.allowed_grant_ids is not None:
+                    capture_grant = s.scalar(select(GrantCapture.grant_id).where(GrantCapture.id == capture_id))
+                    if capture_grant not in self.allowed_grant_ids:
+                        raise KeyError(f"La captura {capture_id} queda fuera del ámbito experimental.")
                 conditions.append(current_captures.c.capture_id == capture_id)
+            if self.allowed_grant_ids is not None:
+                conditions.append(current_captures.c.grant_id.in_(self.allowed_grant_ids or {"__none__"}))
             if representation_ids is not None:
                 conditions.append(
                     DocumentRepresentation.id.in_(representation_ids or {"__none__"})
@@ -763,6 +795,10 @@ class CorpusRetrieval:
                     conditions.append(current_captures.c.grant_id == grant_id)
                 if capture_id:
                     conditions.append(current_captures.c.capture_id == capture_id)
+                if self.allowed_grant_ids is not None:
+                    conditions.append(
+                        current_captures.c.grant_id.in_(self.allowed_grant_ids or {"__none__"})
+                    )
                 if representation_ids is not None:
                     conditions.append(
                         DocumentRepresentation.id.in_(

@@ -527,6 +527,7 @@ class ConversationTools:
             model=inventory_model,
             scope="eligibility",
             provider=self.investigator_provider,
+            reuse_scope_id=(self.conversation_id if self.knowledge.conversation_scoped_investigation_reuse else None),
         )
         with self.knowledge.sessions() as s:
             rows = list(

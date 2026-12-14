@@ -1,0 +1,2950 @@
+{
+  "source": "persistencia EVAL-003",
+  "count": 20,
+  "entries": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "classification_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "inference_id": "7337a41d-0d41-4052-ab86-4e1fbeeaa5f7",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "4523b4d7b1bffec1ec2dde099064acf761b0475922540f62f82bd026d44c4188",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "4523b4d7b1bffec1ec2dde099064acf761b0475922540f62f82bd026d44c4188",
+      "context_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "9631e9c8e85db4d75dbb8e7a90856e689e241009f2ef29ccebbc080d80dcc9ec",
+      "active_capture_id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+      "context_documents": [
+        {
+          "chunk_id": "c64d78a0af45d9ab97c482483c300fbf8d525da797fb936f56230c1d4bf7d5c9",
+          "reference_id": "98175ffa-ff56-4933-9d39-0d516a42f937",
+          "capture_id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+          "object_id": "1600008c-7a71-4b2e-9f3a-f3dda429c7f3",
+          "document_sha256": "d6717e4f60803187cbc519c35493360e02bba5b35adc495d87231271425de589",
+          "representation_id": "45c0b0cc-1c53-4e22-879d-edcb20a53101",
+          "representation_sha256": "780f40dfeb8cad0725ebaeca9934f43d59585f4fafa25f6329135433d4ad4e3b"
+        },
+        {
+          "chunk_id": "fe9fbd445bd1451c0a2a0bedb3e6b6caae77823d9ab554007a903a2962f52007",
+          "reference_id": "98175ffa-ff56-4933-9d39-0d516a42f937",
+          "capture_id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+          "object_id": "1600008c-7a71-4b2e-9f3a-f3dda429c7f3",
+          "document_sha256": "d6717e4f60803187cbc519c35493360e02bba5b35adc495d87231271425de589",
+          "representation_id": "45c0b0cc-1c53-4e22-879d-edcb20a53101",
+          "representation_sha256": "780f40dfeb8cad0725ebaeca9934f43d59585f4fafa25f6329135433d4ad4e3b"
+        },
+        {
+          "chunk_id": "aee856d1d1ad3136b7e388d6aebc0238be3783b2956feb716331ed5b360c383b",
+          "reference_id": "ecdd1fcd-4287-49b4-8844-e8dc22ce6ab1",
+          "capture_id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+          "object_id": "497c05be-6781-4d93-ae97-2bb06720b8ba",
+          "document_sha256": "8e5505551a2f63a0499b55ce5d8b6ea73048e5ff94f93890ee598dd11b02e0e7",
+          "representation_id": "878d84f2-8e40-4866-ae6d-56df106afa49",
+          "representation_sha256": "560f6c2792e7a49817fbbd25450542be6ce071e62b7b11b53aee6eea7d7de6df"
+        },
+        {
+          "chunk_id": "8abe1c4263a1a7a8c0d12a2d7184b14c07106051a399fa1153cfce393c8dd983",
+          "reference_id": "98175ffa-ff56-4933-9d39-0d516a42f937",
+          "capture_id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+          "object_id": "1600008c-7a71-4b2e-9f3a-f3dda429c7f3",
+          "document_sha256": "d6717e4f60803187cbc519c35493360e02bba5b35adc495d87231271425de589",
+          "representation_id": "45c0b0cc-1c53-4e22-879d-edcb20a53101",
+          "representation_sha256": "780f40dfeb8cad0725ebaeca9934f43d59585f4fafa25f6329135433d4ad4e3b"
+        },
+        {
+          "chunk_id": "d66180955dd8fc3ba6f40c5c44caf98c45279c58dd80b0b73d510b514f88fe34",
+          "reference_id": "98175ffa-ff56-4933-9d39-0d516a42f937",
+          "capture_id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+          "object_id": "1600008c-7a71-4b2e-9f3a-f3dda429c7f3",
+          "document_sha256": "d6717e4f60803187cbc519c35493360e02bba5b35adc495d87231271425de589",
+          "representation_id": "45c0b0cc-1c53-4e22-879d-edcb20a53101",
+          "representation_sha256": "780f40dfeb8cad0725ebaeca9934f43d59585f4fafa25f6329135433d4ad4e3b"
+        },
+        {
+          "chunk_id": "35eefb9562ab3057efec3c58d8c31f343a25a964e3f3c00afc1c549ecb518f08",
+          "reference_id": "98175ffa-ff56-4933-9d39-0d516a42f937",
+          "capture_id": "3e42a1bb-7b4e-4bce-9003-1e22c4b52b9b",
+          "object_id": "1600008c-7a71-4b2e-9f3a-f3dda429c7f3",
+          "document_sha256": "d6717e4f60803187cbc519c35493360e02bba5b35adc495d87231271425de589",
+          "representation_id": "45c0b0cc-1c53-4e22-879d-edcb20a53101",
+          "representation_sha256": "780f40dfeb8cad0725ebaeca9934f43d59585f4fafa25f6329135433d4ad4e3b"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria para desplegar una red de centros nacionales de coordinación con los Estados miembros, enfocada en reforzar la cadena de suministro de tecnología digital y superar obstáculos financieros.",
+        "topics": [
+          "Digital",
+          "Supply Chain",
+          "Coordination Centres"
+        ],
+        "sectors": [
+          "Technology",
+          "Digital Infrastructure"
+        ],
+        "activities": [
+          "Deployment of National Coordination Centres",
+          "Financial support to third parties",
+          "Strengthening digital technology supply chain"
+        ],
+        "target_entities": [
+          "Member States",
+          "National Coordination Centres",
+          "EU entities",
+          "Non-EU participants (subject to eligibility rules)"
+        ],
+        "geographic_scope": [
+          "European Union",
+          "Member States"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "classification_id": "64bc5d06-e554-480f-8c05-796d6d8a42dd",
+      "inference_id": "5608e656-01aa-42da-ad1f-d74df34cb099",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "3fadaed3d5ca90a3fda301495098b54bd2e609ce374870e3a673b750c9b822ea",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "3fadaed3d5ca90a3fda301495098b54bd2e609ce374870e3a673b750c9b822ea",
+      "context_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "f92edb84b37eb5ffdebd6d2a42ca90efb38339020cae655c0dd6b16c7c03f452",
+      "active_capture_id": "7ab8f60a-5966-44ec-a72c-0d464fa56484",
+      "context_documents": [
+        {
+          "chunk_id": "d8fa086d544331b68a83df30e932b63095adf6a9b88cfc12be4f3d615248687c",
+          "reference_id": "6cf2b48a-d5c7-4d23-b917-b41bf7c17b63",
+          "capture_id": "7ab8f60a-5966-44ec-a72c-0d464fa56484",
+          "object_id": "5a4d9476-6312-4ae8-a361-2c684ac192b1",
+          "document_sha256": "aca46f0c11ba6189392b41b8fc68531115d8747cc0f54b11d049f72fbaa85630",
+          "representation_id": "60142109-f36d-4f1a-bbe7-b61096b12f0c",
+          "representation_sha256": "26868f2e092f699fdaf71b295bff4deb0c8bd6331fbae785efe942c395618311"
+        },
+        {
+          "chunk_id": "1bfca5aa6aec25cd48b6821eb96fcf176a27c648c45cea6ab2963c72a7e13921",
+          "reference_id": "170b90da-cf3a-4299-a90d-08726dabfc76",
+          "capture_id": "7ab8f60a-5966-44ec-a72c-0d464fa56484",
+          "object_id": "a2bba0fd-60fa-436f-a9a8-7fc0cfbf29cf",
+          "document_sha256": "5c4337c4984629697d5a073f66862ead9fe291d64c561e003ea5f154df8de78f",
+          "representation_id": "024ab9b7-4214-47a4-8925-02f2a6a74d47",
+          "representation_sha256": "aabe6327bb0090b97859d972be4d80abdd350d54c066ae6679c93de207d2146e"
+        },
+        {
+          "chunk_id": "aee856d1d1ad3136b7e388d6aebc0238be3783b2956feb716331ed5b360c383b",
+          "reference_id": "d143e19c-ba36-4add-a020-623274641ebd",
+          "capture_id": "7ab8f60a-5966-44ec-a72c-0d464fa56484",
+          "object_id": "497c05be-6781-4d93-ae97-2bb06720b8ba",
+          "document_sha256": "8e5505551a2f63a0499b55ce5d8b6ea73048e5ff94f93890ee598dd11b02e0e7",
+          "representation_id": "878d84f2-8e40-4866-ae6d-56df106afa49",
+          "representation_sha256": "560f6c2792e7a49817fbbd25450542be6ce071e62b7b11b53aee6eea7d7de6df"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "d06ab9d4-4e03-4e58-b8eb-391fac16e82f",
+          "capture_id": "7ab8f60a-5966-44ec-a72c-0d464fa56484",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "718acb52be8233302cdb7b848af0c1e85fa54ea328e9b3ad624802aeae412040",
+          "reference_id": "170b90da-cf3a-4299-a90d-08726dabfc76",
+          "capture_id": "7ab8f60a-5966-44ec-a72c-0d464fa56484",
+          "object_id": "a2bba0fd-60fa-436f-a9a8-7fc0cfbf29cf",
+          "document_sha256": "5c4337c4984629697d5a073f66862ead9fe291d64c561e003ea5f154df8de78f",
+          "representation_id": "024ab9b7-4214-47a4-8925-02f2a6a74d47",
+          "representation_sha256": "aabe6327bb0090b97859d972be4d80abdd350d54c066ae6679c93de207d2146e"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria del Programa Horizonte Europa (HORIZON-CL6-2027-01) para mejorar la capacidad de monitorizar y reducir la contaminación atmosférica derivada de la agricultura, enfocada en actividades de investigación e innovación.",
+        "topics": [
+          "Contaminación atmosférica",
+          "Agricultura",
+          "Monitorización ambiental",
+          "Reducción de emisiones"
+        ],
+        "sectors": [
+          "Agricultura",
+          "Medio ambiente",
+          "Investigación científica"
+        ],
+        "activities": [
+          "Desarrollo de capacidades de monitorización",
+          "Implementación de estrategias de reducción de contaminación",
+          "Innovación en prácticas agrícolas sostenibles",
+          "Acciones de coordinación y apoyo (CSA)"
+        ],
+        "target_entities": [
+          "Entidades afiliadas establecidas en países miembros o asociados",
+          "Organismos creados bajo derecho de la UE",
+          "Socios asociados (no elegibles como beneficiarios principales)",
+          "Entidades de terceros países (como socios asociados)"
+        ],
+        "geographic_scope": [
+          "Unión Europea",
+          "Países asociados",
+          "Terceros países (limitado a roles específicos)"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "classification_id": "6bad873f-b561-4668-944c-3bbba47255c9",
+      "inference_id": "a98e97a1-8530-451a-84b6-800e76940e56",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "81852101cea352555de0a15966a372676798e766d81b68594f64b1dee994e6fa",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "81852101cea352555de0a15966a372676798e766d81b68594f64b1dee994e6fa",
+      "context_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "8fdd6a5ad98998f4a3345e8f0b5f1df97bbbfd8358c6468e0ceb5dd0e758679a",
+      "active_capture_id": "cef8a4d9-5cd2-4f12-b7cc-ab8cf1721114",
+      "context_documents": [
+        {
+          "chunk_id": "778ace1a062788b2b2f6e75af87af901490348660b84af15cef29eb277a2fdb3",
+          "reference_id": "034c4aba-13e2-4d28-b4b9-cbb052cee589",
+          "capture_id": "cef8a4d9-5cd2-4f12-b7cc-ab8cf1721114",
+          "object_id": "559e4665-2047-4fdc-8c0a-3147830eccca",
+          "document_sha256": "638103f89d7ff185a479f064efef296b75bd5d8613d450ad2f9c847088cabd98",
+          "representation_id": "3abff80a-0c35-42fd-9640-dcf56c465399",
+          "representation_sha256": "e393f2af6bb65109866a6a512155d5a3e617a5beac00b44356f997a42f69a5b2"
+        },
+        {
+          "chunk_id": "149f81e828f9e024bf782f7dff30f9269fcc73e7b63077467fdb03d84b81b123",
+          "reference_id": "d0b5cd5b-8fcb-4a58-9767-d36a463eda43",
+          "capture_id": "cef8a4d9-5cd2-4f12-b7cc-ab8cf1721114",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        },
+        {
+          "chunk_id": "189a69e8620289ede23700aac5932d8bf27db8e38caa99d342dcf7e1621b7f77",
+          "reference_id": "d0b5cd5b-8fcb-4a58-9767-d36a463eda43",
+          "capture_id": "cef8a4d9-5cd2-4f12-b7cc-ab8cf1721114",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "4d692238-aa30-4f70-bd06-1184ca8b37c2",
+          "capture_id": "cef8a4d9-5cd2-4f12-b7cc-ab8cf1721114",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "d3de1130716c32cdc8652f8117e28af6bd0759c5d77f30aa107cb4eed4b75c15",
+          "reference_id": "d0b5cd5b-8fcb-4a58-9767-d36a463eda43",
+          "capture_id": "cef8a4d9-5cd2-4f12-b7cc-ab8cf1721114",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Co-funded European partnership for Resilient Cultural Heritage focused on excellence, methodology, and interdisciplinary approaches within the Horizon Europe framework.",
+        "topics": [
+          "Resilient Cultural Heritage",
+          "Excellence",
+          "Methodology",
+          "Interdisciplinary approaches"
+        ],
+        "sectors": [
+          "Cultural Heritage",
+          "Research and Innovation"
+        ],
+        "activities": [
+          "Partnership formation",
+          "Coordination of national/regional research activities",
+          "Integration of expertise from different disciplines",
+          "Open science practices",
+          "Engagement of citizens and civil society"
+        ],
+        "target_entities": [
+          "Legal entities established in Member States or Associated Countries",
+          "EU bodies",
+          "International European research organisations",
+          "Associations and interest groupings (ERICs)",
+          "Joint Research Centre (JRC) as associated partner or beneficiary without funding"
+        ],
+        "geographic_scope": [
+          "European Union Member States",
+          "Associated Countries",
+          "Excludes China for Innovation Actions"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "classification_id": "ae28441f-db2e-44a8-b6ac-19d54dacc929",
+      "inference_id": "f65676ca-7ae0-4d80-825b-8f11ef518cff",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "5370a19174f3c5117b80c932dcc407237d2e68ee0e84cbc8e8623dcf44e7abd2",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "5370a19174f3c5117b80c932dcc407237d2e68ee0e84cbc8e8623dcf44e7abd2",
+      "context_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "7cf55036f55bc63cd6189c136b00a8d20d3d2a1f038a3849db7150a167ec94e6",
+      "active_capture_id": "ea62f4dc-26d4-4e14-8bbc-8690aff8ffed",
+      "context_documents": [
+        {
+          "chunk_id": "d8fa086d544331b68a83df30e932b63095adf6a9b88cfc12be4f3d615248687c",
+          "reference_id": "ec190246-bd58-48a6-9450-340a5181276c",
+          "capture_id": "ea62f4dc-26d4-4e14-8bbc-8690aff8ffed",
+          "object_id": "5a4d9476-6312-4ae8-a361-2c684ac192b1",
+          "document_sha256": "aca46f0c11ba6189392b41b8fc68531115d8747cc0f54b11d049f72fbaa85630",
+          "representation_id": "60142109-f36d-4f1a-bbe7-b61096b12f0c",
+          "representation_sha256": "26868f2e092f699fdaf71b295bff4deb0c8bd6331fbae785efe942c395618311"
+        },
+        {
+          "chunk_id": "2b9de7b1da04de54afdd94cea17affb641d64c54b86944fb3e21351859058bd2",
+          "reference_id": "ebd45a69-9f21-4cb5-9bd2-8e60d5d12405",
+          "capture_id": "ea62f4dc-26d4-4e14-8bbc-8690aff8ffed",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "aee856d1d1ad3136b7e388d6aebc0238be3783b2956feb716331ed5b360c383b",
+          "reference_id": "b59fc4e5-014c-4a02-829d-e9cc5de449d3",
+          "capture_id": "ea62f4dc-26d4-4e14-8bbc-8690aff8ffed",
+          "object_id": "497c05be-6781-4d93-ae97-2bb06720b8ba",
+          "document_sha256": "8e5505551a2f63a0499b55ce5d8b6ea73048e5ff94f93890ee598dd11b02e0e7",
+          "representation_id": "878d84f2-8e40-4866-ae6d-56df106afa49",
+          "representation_sha256": "560f6c2792e7a49817fbbd25450542be6ce071e62b7b11b53aee6eea7d7de6df"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "ebd45a69-9f21-4cb5-9bd2-8e60d5d12405",
+          "capture_id": "ea62f4dc-26d4-4e14-8bbc-8690aff8ffed",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "1bfca5aa6aec25cd48b6821eb96fcf176a27c648c45cea6ab2963c72a7e13921",
+          "reference_id": "3d89b1e4-dab1-460c-9740-581c0997ad13",
+          "capture_id": "ea62f4dc-26d4-4e14-8bbc-8690aff8ffed",
+          "object_id": "a2bba0fd-60fa-436f-a9a8-7fc0cfbf29cf",
+          "document_sha256": "5c4337c4984629697d5a073f66862ead9fe291d64c561e003ea5f154df8de78f",
+          "representation_id": "024ab9b7-4214-47a4-8925-02f2a6a74d47",
+          "representation_sha256": "aabe6327bb0090b97859d972be4d80abdd350d54c066ae6679c93de207d2146e"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria 'Apply AI: Challenge-Driven AI Innovation Booster' enmarcada en el Programa de Investigación e Innovación (RIA) y la Alianza en IA, Datos y Robótica. Busca impulsar la innovación impulsada por desafíos en sectores prioritarios de Apply AI mediante actividades de I+D+i orientadas a resultados socioeconómicos específicos.",
+        "topics": [
+          "Innovación impulsada por desafíos",
+          "Sectores prioritarios de Apply AI",
+          "Impacto socioeconómico"
+        ],
+        "sectors": [
+          "IA",
+          "Datos",
+          "Robótica",
+          "Tecnologías emergentes"
+        ],
+        "activities": [
+          "Investigación e innovación (I+D+i)",
+          "Desarrollo de soluciones tecnológicas",
+          "Implementación de resultados en sectores prioritarios",
+          "Colaboración público-privada o entre entidades"
+        ],
+        "target_entities": [
+          "Organismos de investigación",
+          "Empresas",
+          "Centros tecnológicos",
+          "Universidades",
+          "Entidades públicas",
+          "Startups",
+          "Pequeñas y medianas empresas (PYMEs)"
+        ],
+        "geographic_scope": [
+          "Unión Europea",
+          "Países asociados",
+          "Países identificados en condiciones específicas"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "classification_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "inference_id": "7bcde37b-901e-4d22-ada5-61e3cd9ad12c",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "c3521368db028c20bb2438a284cb72a476327ebe8a45cd4f74db50dd93c06cd6",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "c3521368db028c20bb2438a284cb72a476327ebe8a45cd4f74db50dd93c06cd6",
+      "context_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "53f36930bda5ae163a5bb1a9c0926c3edfd3447edd80ae5e021de2421d1b0aed",
+      "active_capture_id": "ed155384-2188-472d-962a-4ad1ef49d751",
+      "context_documents": [
+        {
+          "chunk_id": "d8fa086d544331b68a83df30e932b63095adf6a9b88cfc12be4f3d615248687c",
+          "reference_id": "a8156677-73c6-46ec-82cc-84799824cd39",
+          "capture_id": "ed155384-2188-472d-962a-4ad1ef49d751",
+          "object_id": "5a4d9476-6312-4ae8-a361-2c684ac192b1",
+          "document_sha256": "aca46f0c11ba6189392b41b8fc68531115d8747cc0f54b11d049f72fbaa85630",
+          "representation_id": "60142109-f36d-4f1a-bbe7-b61096b12f0c",
+          "representation_sha256": "26868f2e092f699fdaf71b295bff4deb0c8bd6331fbae785efe942c395618311"
+        },
+        {
+          "chunk_id": "149f81e828f9e024bf782f7dff30f9269fcc73e7b63077467fdb03d84b81b123",
+          "reference_id": "c84fc120-9a38-4ba4-a032-145718b08321",
+          "capture_id": "ed155384-2188-472d-962a-4ad1ef49d751",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        },
+        {
+          "chunk_id": "189a69e8620289ede23700aac5932d8bf27db8e38caa99d342dcf7e1621b7f77",
+          "reference_id": "c84fc120-9a38-4ba4-a032-145718b08321",
+          "capture_id": "ed155384-2188-472d-962a-4ad1ef49d751",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "6f6a0cbc-baae-4992-aad6-95e678250b55",
+          "capture_id": "ed155384-2188-472d-962a-4ad1ef49d751",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "1bfca5aa6aec25cd48b6821eb96fcf176a27c648c45cea6ab2963c72a7e13921",
+          "reference_id": "329f7a7e-6479-4b3f-9cb9-429f41594f8c",
+          "capture_id": "ed155384-2188-472d-962a-4ad1ef49d751",
+          "object_id": "a2bba0fd-60fa-436f-a9a8-7fc0cfbf29cf",
+          "document_sha256": "5c4337c4984629697d5a073f66862ead9fe291d64c561e003ea5f154df8de78f",
+          "representation_id": "024ab9b7-4214-47a4-8925-02f2a6a74d47",
+          "representation_sha256": "aabe6327bb0090b97859d972be4d80abdd350d54c066ae6679c93de207d2146e"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria del programa Horizonte Europa (HORIZON-CL6-2027-02) enfocada en la sostenibilidad y salud de la ganadería terrestre mediante el estudio del microbioma bajo un enfoque One Health. Financia actividades de investigación e innovación con una tasa de financiación del 100%.",
+        "topics": [
+          "Microbiome for terrestrial livestock sustainability and health within a One Health approach"
+        ],
+        "sectors": [
+          "Agricultura",
+          "Ganadería",
+          "Salud Animal",
+          "Investigación Científica",
+          "One Health"
+        ],
+        "activities": [
+          "Investigación sobre microbioma",
+          "Mejora de la sostenibilidad ganadera",
+          "Proyectos de salud animal integrada"
+        ],
+        "target_entities": [
+          "Entidades establecidas en Estados Miembros o Países Asociados",
+          "Organismos internacionales europeos",
+          "Cuerpos de la UE",
+          "Consorcios (excluidas entidades establecidas en China para acciones de innovación)"
+        ],
+        "geographic_scope": [
+          "Estados Miembros de la UE",
+          "Países Asociados",
+          "Exclusión explícita para entidades establecidas en China (para acciones de innovación)"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "classification_id": "2e8b16d9-4cae-4c17-9f1f-33c129c2f1db",
+      "inference_id": "b8912667-1727-4e8e-bdee-f4f80d2e2f72",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "e7645f274c6f49341f3b3c045cb10812aa59e669d47328f55631c589bc31bfc8",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "e7645f274c6f49341f3b3c045cb10812aa59e669d47328f55631c589bc31bfc8",
+      "context_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "d8ccde548ffe05697aaba09ff62d25b8351829034d5b8fa1ce65d6a8872e56df",
+      "active_capture_id": "495e7983-62d1-4a44-b0f8-d1f40b084e05",
+      "context_documents": [
+        {
+          "chunk_id": "a37c03ba8fda886e1b7f08d65336d2e293291405290da26cbe06d2087f06aed0",
+          "reference_id": "aeb55236-d9a1-467c-894b-6a83a58f9f98",
+          "capture_id": "495e7983-62d1-4a44-b0f8-d1f40b084e05",
+          "object_id": "ef1162b4-b3c2-4fdc-820f-8e6b4ab633fc",
+          "document_sha256": "821aed1f23a73170bc7405e260919700e5f460ce06f98aa6e886770ccb7aa17c",
+          "representation_id": "6e3c1835-0ab5-4abc-9a31-19a8a019a1c3",
+          "representation_sha256": "479e59486f52c962b5361537d2d50c1ad6e0d96e82df49b0523edb7a440f5d84"
+        },
+        {
+          "chunk_id": "2b9de7b1da04de54afdd94cea17affb641d64c54b86944fb3e21351859058bd2",
+          "reference_id": "66944ff3-07d4-4247-af2f-844c076a167f",
+          "capture_id": "495e7983-62d1-4a44-b0f8-d1f40b084e05",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "aee856d1d1ad3136b7e388d6aebc0238be3783b2956feb716331ed5b360c383b",
+          "reference_id": "5e9c3228-3f18-48fc-ab15-e4b193ff8ab4",
+          "capture_id": "495e7983-62d1-4a44-b0f8-d1f40b084e05",
+          "object_id": "497c05be-6781-4d93-ae97-2bb06720b8ba",
+          "document_sha256": "8e5505551a2f63a0499b55ce5d8b6ea73048e5ff94f93890ee598dd11b02e0e7",
+          "representation_id": "878d84f2-8e40-4866-ae6d-56df106afa49",
+          "representation_sha256": "560f6c2792e7a49817fbbd25450542be6ce071e62b7b11b53aee6eea7d7de6df"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "66944ff3-07d4-4247-af2f-844c076a167f",
+          "capture_id": "495e7983-62d1-4a44-b0f8-d1f40b084e05",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "d8fa086d544331b68a83df30e932b63095adf6a9b88cfc12be4f3d615248687c",
+          "reference_id": "771bfbc5-945d-45c1-901d-eb48c6b35970",
+          "capture_id": "495e7983-62d1-4a44-b0f8-d1f40b084e05",
+          "object_id": "5a4d9476-6312-4ae8-a361-2c684ac192b1",
+          "document_sha256": "aca46f0c11ba6189392b41b8fc68531115d8747cc0f54b11d049f72fbaa85630",
+          "representation_id": "60142109-f36d-4f1a-bbe7-b61096b12f0c",
+          "representation_sha256": "26868f2e092f699fdaf71b295bff4deb0c8bd6331fbae785efe942c395618311"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria para integrar las exposiciones relacionadas con el clima en la exposición humana y describir sus cambios como respuesta al cambio climático, contribuyendo a desarrollar nuevas herramientas digitales para una sociedad saludable.",
+        "topics": [
+          "Integración de exposiciones climáticas",
+          "Cambio climático",
+          "Exposición humana",
+          "Herramientas digitales para la salud"
+        ],
+        "sectors": [
+          "Salud",
+          "Tecnología digital",
+          "Investigación y desarrollo"
+        ],
+        "activities": [
+          "Desarrollo de nuevas herramientas, tecnologías y soluciones digitales para una sociedad saludable",
+          "Análisis de exposiciones relacionadas con el clima",
+          "Descripción de cambios en la exposición humana ante el cambio climático"
+        ],
+        "target_entities": [
+          "Organizaciones de investigación",
+          "Entidades del sector salud",
+          "Empresas tecnológicas",
+          "Universidades",
+          "Centros de innovación"
+        ],
+        "geographic_scope": [
+          "Unión Europea",
+          "Países elegibles según condiciones de la convocatoria"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "classification_id": "ec4c621e-d4c9-4433-8a3f-aae7d8117519",
+      "inference_id": "c937b918-a36e-4f77-b0c5-da15ea87c976",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "a6995d833f4a6e65f23ff32a088750c979e8cef59b862c8ab70ccfc64f201688",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "a6995d833f4a6e65f23ff32a088750c979e8cef59b862c8ab70ccfc64f201688",
+      "context_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "399bec0ccaea9e4d89ba1896c9ce73d5af4dabcc61fc9c8399b0288d08d73ea9",
+      "active_capture_id": "55cc6778-6495-4181-9da4-92069c90e096",
+      "context_documents": [
+        {
+          "chunk_id": "718acb52be8233302cdb7b848af0c1e85fa54ea328e9b3ad624802aeae412040",
+          "reference_id": "6a4f1b2a-3c40-4225-a022-d7f3e964a969",
+          "capture_id": "55cc6778-6495-4181-9da4-92069c90e096",
+          "object_id": "a2bba0fd-60fa-436f-a9a8-7fc0cfbf29cf",
+          "document_sha256": "5c4337c4984629697d5a073f66862ead9fe291d64c561e003ea5f154df8de78f",
+          "representation_id": "024ab9b7-4214-47a4-8925-02f2a6a74d47",
+          "representation_sha256": "aabe6327bb0090b97859d972be4d80abdd350d54c066ae6679c93de207d2146e"
+        },
+        {
+          "chunk_id": "149f81e828f9e024bf782f7dff30f9269fcc73e7b63077467fdb03d84b81b123",
+          "reference_id": "10dbb003-f95e-4fc9-99ef-f1c52f5250c1",
+          "capture_id": "55cc6778-6495-4181-9da4-92069c90e096",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        },
+        {
+          "chunk_id": "189a69e8620289ede23700aac5932d8bf27db8e38caa99d342dcf7e1621b7f77",
+          "reference_id": "10dbb003-f95e-4fc9-99ef-f1c52f5250c1",
+          "capture_id": "55cc6778-6495-4181-9da4-92069c90e096",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "d790dabf-4c92-4752-8987-eee4185d7db1",
+          "capture_id": "55cc6778-6495-4181-9da4-92069c90e096",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "d3de1130716c32cdc8652f8117e28af6bd0759c5d77f30aa107cb4eed4b75c15",
+          "reference_id": "10dbb003-f95e-4fc9-99ef-f1c52f5250c1",
+          "capture_id": "55cc6778-6495-4181-9da4-92069c90e096",
+          "object_id": "18150860-62de-41da-8594-157a816e3057",
+          "document_sha256": "2f2454f28b18583af2f9684455c80d35a17bda5ded7000de0c416e3960037d81",
+          "representation_id": "4e848563-df53-4137-83b5-f1ea97865660",
+          "representation_sha256": "c9d19376adf7fd7cc682aaa5b47fc3001fc3b0a266c5d81bed976f7241b165c1"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria para fortalecer el potencial de la EOSC en la valorización del conocimiento y la colaboración industria-academia (EOSC Partnership), enfocada en acciones de coordinación y apoyo.",
+        "topics": [
+          "valorización del conocimiento",
+          "colaboración industria-academia"
+        ],
+        "sectors": [
+          "infraestructura de investigación",
+          "ciencia abierta"
+        ],
+        "activities": [
+          "acciones de coordinación y apoyo (CSA)",
+          "acciones cofinanciadas del programa (CoFund)"
+        ],
+        "target_entities": [
+          "entidades legales establecidas en Estados miembros o países asociados",
+          "cuerpos de la UE",
+          "organizaciones internacionales europeas de investigación",
+          "consorcios de tres entidades independientes en diferentes países"
+        ],
+        "geographic_scope": [
+          "Estados miembros de la UE",
+          "países asociados",
+          "excluidas entidades establecidas en China para acciones de innovación"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "classification_id": "e7ef59ba-80b9-4c0c-becf-993d368d0874",
+      "inference_id": "32370f78-57a2-4e6e-9a0a-22a29fdd169a",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "2a7ecfb25df65d1d57931c43079be45bd1f50ad0fcd51ac94ac8a3352fc4a21c",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "2a7ecfb25df65d1d57931c43079be45bd1f50ad0fcd51ac94ac8a3352fc4a21c",
+      "context_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "741ce16bceee17ca71ff4f64e84dea6b5f7d6c7e1cec62969013f58d0b678b8d",
+      "active_capture_id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+      "context_documents": [
+        {
+          "chunk_id": "58171a3916a70ee71ddd29fd066e9854435622b31c7d59151107189d524a90bf",
+          "reference_id": "f597b9bc-d077-4db5-abad-9f2f9e10f10a",
+          "capture_id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+          "object_id": "846206d9-4ecf-4872-ab98-6591c8a6de0b",
+          "document_sha256": "86ca0f486a9056077c52fbc55a5a0d13a814586b4cabc39e03b72bd709e27e25",
+          "representation_id": "3cb25de2-afa0-4a88-9ad4-142f9f7ddfab",
+          "representation_sha256": "f5682ef608169a4911edf821fb8c4c9fef98fde3c2dee0600be4f688bd25628d"
+        },
+        {
+          "chunk_id": "7916ee163b8f9f977747d72b60668b27140f49e4fe8f91a7b17477f94329015f",
+          "reference_id": "f597b9bc-d077-4db5-abad-9f2f9e10f10a",
+          "capture_id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+          "object_id": "846206d9-4ecf-4872-ab98-6591c8a6de0b",
+          "document_sha256": "86ca0f486a9056077c52fbc55a5a0d13a814586b4cabc39e03b72bd709e27e25",
+          "representation_id": "3cb25de2-afa0-4a88-9ad4-142f9f7ddfab",
+          "representation_sha256": "f5682ef608169a4911edf821fb8c4c9fef98fde3c2dee0600be4f688bd25628d"
+        },
+        {
+          "chunk_id": "753b31cb8a20c495091719e6a35d97e2d0bc6f19f576e7ec285268db3f9f6c21",
+          "reference_id": "f597b9bc-d077-4db5-abad-9f2f9e10f10a",
+          "capture_id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+          "object_id": "846206d9-4ecf-4872-ab98-6591c8a6de0b",
+          "document_sha256": "86ca0f486a9056077c52fbc55a5a0d13a814586b4cabc39e03b72bd709e27e25",
+          "representation_id": "3cb25de2-afa0-4a88-9ad4-142f9f7ddfab",
+          "representation_sha256": "f5682ef608169a4911edf821fb8c4c9fef98fde3c2dee0600be4f688bd25628d"
+        },
+        {
+          "chunk_id": "123387e3e5fa9de3295a06a0b2161a9257f75a5132b923e8db9d1cf24d60490b",
+          "reference_id": "f597b9bc-d077-4db5-abad-9f2f9e10f10a",
+          "capture_id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+          "object_id": "846206d9-4ecf-4872-ab98-6591c8a6de0b",
+          "document_sha256": "86ca0f486a9056077c52fbc55a5a0d13a814586b4cabc39e03b72bd709e27e25",
+          "representation_id": "3cb25de2-afa0-4a88-9ad4-142f9f7ddfab",
+          "representation_sha256": "f5682ef608169a4911edf821fb8c4c9fef98fde3c2dee0600be4f688bd25628d"
+        },
+        {
+          "chunk_id": "1568e71adfe93986fbaf15d5af2f4d683d2d7af6464a2bdfb713979668287dbe",
+          "reference_id": "f597b9bc-d077-4db5-abad-9f2f9e10f10a",
+          "capture_id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+          "object_id": "846206d9-4ecf-4872-ab98-6591c8a6de0b",
+          "document_sha256": "86ca0f486a9056077c52fbc55a5a0d13a814586b4cabc39e03b72bd709e27e25",
+          "representation_id": "3cb25de2-afa0-4a88-9ad4-142f9f7ddfab",
+          "representation_sha256": "f5682ef608169a4911edf821fb8c4c9fef98fde3c2dee0600be4f688bd25628d"
+        },
+        {
+          "chunk_id": "04ff4330120752ba2f7b8f046f71df64dee15232f0441bf9fff2fa1b689b8066",
+          "reference_id": "f597b9bc-d077-4db5-abad-9f2f9e10f10a",
+          "capture_id": "54d3327b-a653-4a37-8a18-6d437b098e0f",
+          "object_id": "846206d9-4ecf-4872-ab98-6591c8a6de0b",
+          "document_sha256": "86ca0f486a9056077c52fbc55a5a0d13a814586b4cabc39e03b72bd709e27e25",
+          "representation_id": "3cb25de2-afa0-4a88-9ad4-142f9f7ddfab",
+          "representation_sha256": "f5682ef608169a4911edf821fb8c4c9fef98fde3c2dee0600be4f688bd25628d"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria para financiar medidas de información sobre la Política Agrícola Común (PAC), gestionada por IMCAP-2027-INFOME.",
+        "topics": [
+          "Política Agrícola Común",
+          "Medidas de información"
+        ],
+        "sectors": [
+          "Agricultura",
+          "Comunicación"
+        ],
+        "activities": [
+          "Desarrollo y ejecución de campañas de información sobre la PAC",
+          "Producción de material informativo",
+          "Difusión de contenidos agrícolas"
+        ],
+        "target_entities": [
+          "Entidades con personalidad jurídica",
+          "Personas físicas autónomas (comerciantes individuales)",
+          "Organizaciones internacionales",
+          "Asociaciones y agrupaciones de interés",
+          "Entidades sin personalidad jurídica (con capacidad legal específica)"
+        ],
+        "geographic_scope": [
+          "Unión Europea"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "classification_id": "28ac6579-7f31-4709-9d0d-645c093504a7",
+      "inference_id": "b1746cfd-9be7-4eea-9984-98d8b49f1521",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "e8e7ddb51c491c0cb5b1f729a151b3ac98c6e2bb472685149c6b6d093fe0737c",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "e8e7ddb51c491c0cb5b1f729a151b3ac98c6e2bb472685149c6b6d093fe0737c",
+      "context_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "50d201c816a36bcbafbfa4e60930cca2e608ba06844a43d95869381d2a0f86f6",
+      "active_capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+      "context_documents": [
+        {
+          "chunk_id": "8b1bbc72bf4f1efba6b3d42aa9f23dac7f32cbba40d313e9d697dbf6da1d2741",
+          "reference_id": "8ff13a5b-51ce-454d-8cb9-1d8c7d77e407",
+          "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+          "object_id": "347dd5b2-1964-4784-ad5d-d971a4bb40b5",
+          "document_sha256": "07b22411977bc327162869f877cb5b78efe4ef9757a97b288971028cd7eb2e36",
+          "representation_id": "ff0e063b-2d14-45ce-a52c-4a82772f12a1",
+          "representation_sha256": "6a86699bc0d32aaca5ec63a2cd6a80af0b98c87c103eaa9693c41eba5dd2cbb2"
+        },
+        {
+          "chunk_id": "b81f661631246fe78a6a61212cb18717366f77b1c34d826b512905df285a9275",
+          "reference_id": "8ff13a5b-51ce-454d-8cb9-1d8c7d77e407",
+          "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+          "object_id": "347dd5b2-1964-4784-ad5d-d971a4bb40b5",
+          "document_sha256": "07b22411977bc327162869f877cb5b78efe4ef9757a97b288971028cd7eb2e36",
+          "representation_id": "ff0e063b-2d14-45ce-a52c-4a82772f12a1",
+          "representation_sha256": "6a86699bc0d32aaca5ec63a2cd6a80af0b98c87c103eaa9693c41eba5dd2cbb2"
+        },
+        {
+          "chunk_id": "aee856d1d1ad3136b7e388d6aebc0238be3783b2956feb716331ed5b360c383b",
+          "reference_id": "3c042c16-3901-462d-b2d8-a13f1465e2dc",
+          "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+          "object_id": "497c05be-6781-4d93-ae97-2bb06720b8ba",
+          "document_sha256": "8e5505551a2f63a0499b55ce5d8b6ea73048e5ff94f93890ee598dd11b02e0e7",
+          "representation_id": "878d84f2-8e40-4866-ae6d-56df106afa49",
+          "representation_sha256": "560f6c2792e7a49817fbbd25450542be6ce071e62b7b11b53aee6eea7d7de6df"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "4bda795c-fe31-499d-ac95-fee126c47af9",
+          "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "ba2a439236b15009120d828c698cf3dc1c8ed7cfcba65a2dfa59de9f456479b5",
+          "reference_id": "8ff13a5b-51ce-454d-8cb9-1d8c7d77e407",
+          "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+          "object_id": "347dd5b2-1964-4784-ad5d-d971a4bb40b5",
+          "document_sha256": "07b22411977bc327162869f877cb5b78efe4ef9757a97b288971028cd7eb2e36",
+          "representation_id": "ff0e063b-2d14-45ce-a52c-4a82772f12a1",
+          "representation_sha256": "6a86699bc0d32aaca5ec63a2cd6a80af0b98c87c103eaa9693c41eba5dd2cbb2"
+        },
+        {
+          "chunk_id": "e536d8d2c5894b6faa28f99d3ea4fea83b676c422966c1400a1ae03d3c8d0888",
+          "reference_id": "4bda795c-fe31-499d-ac95-fee126c47af9",
+          "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria LIFE-2025-CET para financiar proyectos de renovación energética en edificios residenciales privados (Scope A) y otras acciones relacionadas con la energía, el clima y la economía circular. Los proyectos deben presentar resultados concretos que contribuyan a impactos específicos del tema, cubriendo todo el 'viaje del cliente' del propietario (diseño técnico, permisos, selección de profesionales, contratación, financiación y supervisión). Se requiere una composición de consorcio mínima de 3 solicitantes de 3 países diferentes para la mayoría de los temas, o al menos uno para otros específicos. El coordinador debe estar establecido en un país elegible.",
+        "topics": [
+          "LIFE-2025-CET-LOCAL",
+          "LIFE-2025-CET-POLICY",
+          "LIFE-2025-CETBETTERRENO",
+          "LIFE-2025-CET-INDUSTRY",
+          "LIFE-2025-CET-DHC",
+          "LIFE-2025-CET-EUCF",
+          "LIFE-2025-CET-ENERPOV",
+          "LIFE-2025-CET-ENERCOM",
+          "LIFE-2025-CET-BUILDSKILLS",
+          "LIFE-2025-CET-PRIVAFIN",
+          "LIFE-2025-CETOSS",
+          "LIFE-2025-CET-PDA"
+        ],
+        "sectors": [
+          "Energía",
+          "Edificación sostenible",
+          "Economía circular",
+          "Cambio climático",
+          "Residencial privado"
+        ],
+        "activities": [
+          "Renovación energética de edificios residenciales existentes",
+          "Servicios integrados de renovación del hogar (diseño, permisos, contratación, financiación)",
+          "Supervisión de contratistas y garantía de calidad",
+          "Apoyo a propietarios privados y asociaciones de condominios"
+        ],
+        "target_entities": [
+          "Entidades públicas o privadas",
+          "Organismos sin ánimo de lucro",
+          "Organismos con ánimo de lucro",
+          "Asociaciones de propietarios",
+          "Cooperativas",
+          "Consorcios de organizaciones"
+        ],
+        "geographic_scope": [
+          "Países elegibles de la UE (coordinador)",
+          "Ámbito internacional para consorcios (mínimo 3 países)"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "classification_id": "ae93cdb5-6002-4aa1-ad64-a7b7dcb2f5ec",
+      "inference_id": "0e96ce2a-3417-40f5-9825-30470dce93e2",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "7724adc52947c93d5b2c4b65000abd80c5fa23a1174cd6120c3927be42777a46",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "40c0276e38b0bb1af7a9c7e9018601a2483432f2e05b7386d30f7a518e8a5f80",
+      "prompt_fingerprint": "7724adc52947c93d5b2c4b65000abd80c5fa23a1174cd6120c3927be42777a46",
+      "context_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "69aa5239dc62f0913ffa4a1902c281563486e7a7bb2284161a7ed7344419a1a7",
+      "active_capture_id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+      "context_documents": [
+        {
+          "chunk_id": "5baf97e15928d26bece034f44fcfe557b2c653200c3b2a840c26036a63ae6d50",
+          "reference_id": "92fafba4-9600-4f4d-8543-06231df22287",
+          "capture_id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+          "object_id": "02d47ff8-12b9-4643-b602-b26ef3cd55e3",
+          "document_sha256": "6152586f2abe2982ec657b70126f610e136f7f76f366c16ff1afcbbdf911ddda",
+          "representation_id": "9cffb615-d357-433c-9127-8f6b94b10f93",
+          "representation_sha256": "131243ef2a84e0f77c4b476c797f60615f0a81e33e20678809577f2e56f0629d"
+        },
+        {
+          "chunk_id": "2b9de7b1da04de54afdd94cea17affb641d64c54b86944fb3e21351859058bd2",
+          "reference_id": "57373085-abc9-46ef-ac61-1cdfdfa705c8",
+          "capture_id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "664a21dd09f2526ae3a3af2305d2237b876c99c47a850b37bf463c540d5bc7d6",
+          "reference_id": "e4a819a3-37a8-421d-b66a-1a6ffdb18b88",
+          "capture_id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+          "object_id": "fad4b381-6d63-4965-9d74-a01c087a5395",
+          "document_sha256": "94791db00d21623f2ac5512f4829948931dbc83d1a5142b07bf41acfac966176",
+          "representation_id": "788b0f1c-8818-449b-bf06-44c7715220fe",
+          "representation_sha256": "79bf1ec8c61cc033732473b6fce856e4d59ffbfc04ad669b10486ddd8c891dc5"
+        },
+        {
+          "chunk_id": "05fc8d0896898f34913ec0cba3c7875915c86fc0632dc6ac70e1dcba570c50d3",
+          "reference_id": "57373085-abc9-46ef-ac61-1cdfdfa705c8",
+          "capture_id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        },
+        {
+          "chunk_id": "32f45216926662aba72c584c7434a4a2e37948ebd33b247c0e09724ce32ce5f1",
+          "reference_id": "e4a819a3-37a8-421d-b66a-1a6ffdb18b88",
+          "capture_id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+          "object_id": "fad4b381-6d63-4965-9d74-a01c087a5395",
+          "document_sha256": "94791db00d21623f2ac5512f4829948931dbc83d1a5142b07bf41acfac966176",
+          "representation_id": "788b0f1c-8818-449b-bf06-44c7715220fe",
+          "representation_sha256": "79bf1ec8c61cc033732473b6fce856e4d59ffbfc04ad669b10486ddd8c891dc5"
+        },
+        {
+          "chunk_id": "faa1de635bcd8218460ca3e6da97d6d879b6c7fdf1f3b9793df7291bcfcd7874",
+          "reference_id": "57373085-abc9-46ef-ac61-1cdfdfa705c8",
+          "capture_id": "99ca64a5-301c-40d8-8250-ea89ea0bb98b",
+          "object_id": "713f1d9d-26d3-4e3b-ae15-4e36c335fa07",
+          "document_sha256": "0a5f44cda75f001554477fee81603f20f0232a834d4ddbcb664ce55cb83f77fe",
+          "representation_id": "74972940-8efd-4aaa-815d-3286dcf48709",
+          "representation_sha256": "798b6507c288dd99c534db6315b26d9ee961c052651f34725e8e6c0a46358cd5"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria para iniciativas conjuntas de clúster (EUROCLUSTERS) enfocadas en la recuperación de Europa, gestionada por el programa SMP-COSME-2024-CLUSTER.",
+        "topics": [
+          "recuperación_europea",
+          "iniciativas_clúster",
+          "cooperación_transnacional"
+        ],
+        "sectors": [
+          "industrial",
+          "empresarial",
+          "innovación"
+        ],
+        "activities": [
+          "proyectos_clúster",
+          "cooperación_interempresarial",
+          "desarrollo_europeo"
+        ],
+        "target_entities": [
+          "clúster",
+          "consorcios",
+          "PYMES",
+          "organizaciones_sin_pers_ juridica"
+        ],
+        "geographic_scope": [
+          "Unión_Europea",
+          "países_de_la_UE"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "918664",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "classification_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "inference_id": "5acc1b3d-ee5d-4a92-81f3-4cdda4508d8f",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "39828843c018c881698f0ca6f9e715056f563cd46e03eabbeb0c492a26741fb2",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "39828843c018c881698f0ca6f9e715056f563cd46e03eabbeb0c492a26741fb2",
+      "context_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "206b80ec266a59097ccd948ca23a5c07ddff76ca0d8b5083fbd467b8b2a1abfd",
+      "active_capture_id": "54f189dd-ea35-4438-90d4-22dde5408a17",
+      "context_documents": [
+        {
+          "chunk_id": "fb17e784c6df3013cc5294bce5dced497c2f012c3cdfa6ad441bdbc917db3614",
+          "reference_id": "d0367bed-4aaf-44fb-9e1b-2eb71e34856e",
+          "capture_id": "54f189dd-ea35-4438-90d4-22dde5408a17",
+          "object_id": "c1bd53a3-7477-4a9f-9729-ea6ab04e97ff",
+          "document_sha256": "28f1528804031f2fe4ac6fad5929cd50e3e2a4eb9a41d892297d2569102d0118",
+          "representation_id": "605c921f-f58c-4305-bb5a-f03bf3c56fe1",
+          "representation_sha256": "47066c04daf182ca16bedaa283c26725409654fe5b5f81e791155992122bbb04"
+        },
+        {
+          "chunk_id": "a1c0834367efb623d579a71c1f3e0a87b9508790462144bc9f0c675b3c0066fc",
+          "reference_id": "d0367bed-4aaf-44fb-9e1b-2eb71e34856e",
+          "capture_id": "54f189dd-ea35-4438-90d4-22dde5408a17",
+          "object_id": "c1bd53a3-7477-4a9f-9729-ea6ab04e97ff",
+          "document_sha256": "28f1528804031f2fe4ac6fad5929cd50e3e2a4eb9a41d892297d2569102d0118",
+          "representation_id": "605c921f-f58c-4305-bb5a-f03bf3c56fe1",
+          "representation_sha256": "47066c04daf182ca16bedaa283c26725409654fe5b5f81e791155992122bbb04"
+        },
+        {
+          "chunk_id": "7c96fe670797a31e47f98ed62895773639d30a4cfd8eff9309e25c99a03dc4e1",
+          "reference_id": "98b63f17-49c7-480e-b15b-1179e34d021f",
+          "capture_id": "54f189dd-ea35-4438-90d4-22dde5408a17",
+          "object_id": "64bd7ca3-41e2-4c4a-bcdf-6f674ec0453b",
+          "document_sha256": "f2c076cecb9f34a5b4b439180faa42721b334f753cb3c39922f86db401bfe208",
+          "representation_id": "508eb86f-341f-4535-a452-95f2711f2bc5",
+          "representation_sha256": "16e387303db43282ec53965a29191535069f2d11a9be216d517d45a4ab5fc21e"
+        },
+        {
+          "chunk_id": "b9f0a7e8b7437f03167f1daa3bce80be1dd073882345d54f0e6518ca6e685f94",
+          "reference_id": "d0367bed-4aaf-44fb-9e1b-2eb71e34856e",
+          "capture_id": "54f189dd-ea35-4438-90d4-22dde5408a17",
+          "object_id": "c1bd53a3-7477-4a9f-9729-ea6ab04e97ff",
+          "document_sha256": "28f1528804031f2fe4ac6fad5929cd50e3e2a4eb9a41d892297d2569102d0118",
+          "representation_id": "605c921f-f58c-4305-bb5a-f03bf3c56fe1",
+          "representation_sha256": "47066c04daf182ca16bedaa283c26725409654fe5b5f81e791155992122bbb04"
+        },
+        {
+          "chunk_id": "e90f2a71b0244708541104fb6bb34e368e2b67decf8ce125bfa90e9e9d640f97",
+          "reference_id": "d0367bed-4aaf-44fb-9e1b-2eb71e34856e",
+          "capture_id": "54f189dd-ea35-4438-90d4-22dde5408a17",
+          "object_id": "c1bd53a3-7477-4a9f-9729-ea6ab04e97ff",
+          "document_sha256": "28f1528804031f2fe4ac6fad5929cd50e3e2a4eb9a41d892297d2569102d0118",
+          "representation_id": "605c921f-f58c-4305-bb5a-f03bf3c56fe1",
+          "representation_sha256": "47066c04daf182ca16bedaa283c26725409654fe5b5f81e791155992122bbb04"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria de ayudas para financiar proyectos de generación de conocimiento (investigación orientada y no orientada) y actuaciones de formación de personal investigador predoctoral (tesis doctorales), gestionada por la Agencia Estatal de Investigación.",
+        "topics": [
+          "Generación de conocimiento",
+          "Investigación científica",
+          "Formación predoctoral",
+          "Tesis doctorales",
+          "Desafíos sociales"
+        ],
+        "sectors": [
+          "Ciencia",
+          "Tecnología",
+          "Innovación",
+          "Salud",
+          "Agricultura y alimentación"
+        ],
+        "activities": [
+          "Proyectos de investigación no orientada",
+          "Proyectos de investigación orientada a desafíos sociales",
+          "Formación de personal investigador predoctoral",
+          "Realización de tesis doctorales",
+          "Estancias en centros de I+D+i",
+          "Campañas de muestreo o toma de datos"
+        ],
+        "target_entities": [
+          "Organismos públicos de investigación",
+          "Universidades públicas y privadas",
+          "Entidades e instituciones sanitarias públicas y privadas sin ánimo de lucro",
+          "Institutos de investigación sanitaria acreditados",
+          "Centros Tecnológicos",
+          "Centros de Apoyo a la Innovación Tecnológica",
+          "Otros centros de I+D+i públicos y privados sin ánimo de lucro",
+          "Centros de I+D+i dependientes de las Comunidades Autónomas (sistema INIA-CSIC-CCAA)"
+        ],
+        "geographic_scope": [
+          "España"
+        ],
+        "participation_mode": "both",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "896999",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "classification_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "inference_id": "189d2b7a-5221-4eee-bc57-c94856495e2f",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "3c5be1bdd9fb3413db065622f9a7fdcf30f26145601f6d32504d1afadd6f7bd8",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "3c5be1bdd9fb3413db065622f9a7fdcf30f26145601f6d32504d1afadd6f7bd8",
+      "context_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "6135aa1480727481c1b1f7e6669a253b330eb3f43caf527851983a3c94f6c447",
+      "active_capture_id": "bcafc2a1-a4a9-4854-a54a-8f9e3ad8c963",
+      "context_documents": [
+        {
+          "chunk_id": "4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915",
+          "reference_id": "26e62638-b995-4b3d-b4ea-a038c7fcd5b9",
+          "capture_id": "bcafc2a1-a4a9-4854-a54a-8f9e3ad8c963",
+          "object_id": "88560b31-1362-4b61-a7c0-8eff989e21ac",
+          "document_sha256": "e818b437cc3e01e27f53a860f65d5fcc558d36aacc6bda9d478c3760737d1bc3",
+          "representation_id": "447881ae-c6cb-43b1-88c3-acc405ea1e25",
+          "representation_sha256": "7818723e88ec04e1ec28abb68911d639e42b0f0c75bf57cf43d3bb7c6bdb91e6"
+        },
+        {
+          "chunk_id": "1d6b1a53d09ac26f00c20330de4d28cc54ac985ebab22d0bf48d509cbbdaa808",
+          "reference_id": "b926ec95-15d7-4bd5-b34c-0486be209e12",
+          "capture_id": "bcafc2a1-a4a9-4854-a54a-8f9e3ad8c963",
+          "object_id": "4419a160-9696-4486-a4ed-0d1650c36186",
+          "document_sha256": "f69869b4b54a6b6b0f81892d76259e3fec6ad8b0dd5126a807522820e6d68262",
+          "representation_id": "738cce40-557c-4bc4-b0b8-9376684ea50d",
+          "representation_sha256": "d71b0e6361deb3cbda58a4801213561730257dcd0284dc0c423b28bc1a29054c"
+        },
+        {
+          "chunk_id": "688ee891656c336cb40f9f304c4f3665ffd8eaf2daca664f1f5cbb1a28cb7639",
+          "reference_id": "b926ec95-15d7-4bd5-b34c-0486be209e12",
+          "capture_id": "bcafc2a1-a4a9-4854-a54a-8f9e3ad8c963",
+          "object_id": "4419a160-9696-4486-a4ed-0d1650c36186",
+          "document_sha256": "f69869b4b54a6b6b0f81892d76259e3fec6ad8b0dd5126a807522820e6d68262",
+          "representation_id": "738cce40-557c-4bc4-b0b8-9376684ea50d",
+          "representation_sha256": "d71b0e6361deb3cbda58a4801213561730257dcd0284dc0c423b28bc1a29054c"
+        },
+        {
+          "chunk_id": "fc1d34d813d59a3830952b72fdb7826133888c04ba2bdef5c5ce8a7a6fbd1ea5",
+          "reference_id": "b926ec95-15d7-4bd5-b34c-0486be209e12",
+          "capture_id": "bcafc2a1-a4a9-4854-a54a-8f9e3ad8c963",
+          "object_id": "4419a160-9696-4486-a4ed-0d1650c36186",
+          "document_sha256": "f69869b4b54a6b6b0f81892d76259e3fec6ad8b0dd5126a807522820e6d68262",
+          "representation_id": "738cce40-557c-4bc4-b0b8-9376684ea50d",
+          "representation_sha256": "d71b0e6361deb3cbda58a4801213561730257dcd0284dc0c423b28bc1a29054c"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria para el año 2026 del procedimiento de concesión de ayudas Neotec gestionada por CDTI, dirigida a pequeñas empresas innovadoras con domicilio fiscal en España. Financia nuevos proyectos empresariales basados en tecnología y desarrollo de conocimiento, priorizando la incorporación de doctores y la formación. Las ayudas consisten en subvenciones que cubren entre el 70% y el 85% del presupuesto elegible (con incrementos por formación), con importes máximos de 325.000 euros y mínimos financiables de 175.000 euros.",
+        "topics": [
+          "innovación",
+          "empresarial",
+          "tecnología",
+          "contratación laboral doctores",
+          "formación"
+        ],
+        "sectors": [
+          "tecnológico",
+          "investigación científica"
+        ],
+        "activities": [
+          "desarrollo de nuevos proyectos empresariales",
+          "incorporación de personas con grado de doctor",
+          "actividades de capacitación y formación"
+        ],
+        "target_entities": [
+          "pequeñas empresas innovadoras",
+          "sociedades mercantiles constituidas en España"
+        ],
+        "geographic_scope": [
+          "España"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "900317",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "classification_id": "7f403234-409b-486b-894e-ef53969e46d8",
+      "inference_id": "a1711245-fa69-4916-91ec-4f0b86a7765c",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "b52094e02a47c0f7906079840288974319ee5990a7a3014eee658fbf19307864",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "b52094e02a47c0f7906079840288974319ee5990a7a3014eee658fbf19307864",
+      "context_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "887ae64be63bffc2c2d832c83b87e72ed81e42a54749445e071c696d853a3f73",
+      "active_capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+      "context_documents": [
+        {
+          "chunk_id": "5e64f43f98b10c76a3c427ddd6ead76427a33daa01459d0805a7039f78703f28",
+          "reference_id": "a96e3efb-d47f-4fb8-886b-2a045579026c",
+          "capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+          "object_id": "fa070d6f-ba25-4403-9fc1-1d7b40608112",
+          "document_sha256": "b14e45ecbfd1d95052734947e14ff2935a3f43757676ff6b4d35ecf06cad0ff6",
+          "representation_id": "fda9462c-6a1b-413d-9221-a16f7d10884f",
+          "representation_sha256": "e5113202af289f78be9a70a93236969e57983b5726f7ecb0350df65d4640e333"
+        },
+        {
+          "chunk_id": "d728dd0fa881e2b63aa484d06d1ff7e16dbdda14f754e06555a0204d8911279e",
+          "reference_id": "a96e3efb-d47f-4fb8-886b-2a045579026c",
+          "capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+          "object_id": "fa070d6f-ba25-4403-9fc1-1d7b40608112",
+          "document_sha256": "b14e45ecbfd1d95052734947e14ff2935a3f43757676ff6b4d35ecf06cad0ff6",
+          "representation_id": "fda9462c-6a1b-413d-9221-a16f7d10884f",
+          "representation_sha256": "e5113202af289f78be9a70a93236969e57983b5726f7ecb0350df65d4640e333"
+        },
+        {
+          "chunk_id": "02f5cdb0a48059399ca38d8f4e0d2aff8a146c4fd6dfe5dd7643c5c74a964520",
+          "reference_id": "a96e3efb-d47f-4fb8-886b-2a045579026c",
+          "capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+          "object_id": "fa070d6f-ba25-4403-9fc1-1d7b40608112",
+          "document_sha256": "b14e45ecbfd1d95052734947e14ff2935a3f43757676ff6b4d35ecf06cad0ff6",
+          "representation_id": "fda9462c-6a1b-413d-9221-a16f7d10884f",
+          "representation_sha256": "e5113202af289f78be9a70a93236969e57983b5726f7ecb0350df65d4640e333"
+        },
+        {
+          "chunk_id": "be5e072d1e379a923137a34179ab6773c01abd5565f5ce769cc25a6953db5feb",
+          "reference_id": "a96e3efb-d47f-4fb8-886b-2a045579026c",
+          "capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+          "object_id": "fa070d6f-ba25-4403-9fc1-1d7b40608112",
+          "document_sha256": "b14e45ecbfd1d95052734947e14ff2935a3f43757676ff6b4d35ecf06cad0ff6",
+          "representation_id": "fda9462c-6a1b-413d-9221-a16f7d10884f",
+          "representation_sha256": "e5113202af289f78be9a70a93236969e57983b5726f7ecb0350df65d4640e333"
+        },
+        {
+          "chunk_id": "4545351785f15fc12a14051ac0b38df2a5f3a872d66cb7e3d59bad34e9135314",
+          "reference_id": "a96e3efb-d47f-4fb8-886b-2a045579026c",
+          "capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+          "object_id": "fa070d6f-ba25-4403-9fc1-1d7b40608112",
+          "document_sha256": "b14e45ecbfd1d95052734947e14ff2935a3f43757676ff6b4d35ecf06cad0ff6",
+          "representation_id": "fda9462c-6a1b-413d-9221-a16f7d10884f",
+          "representation_sha256": "e5113202af289f78be9a70a93236969e57983b5726f7ecb0350df65d4640e333"
+        },
+        {
+          "chunk_id": "68351920ddbf675278250a8f971c9b3632a8e171b45d6b033807e0f9872a3530",
+          "reference_id": "a96e3efb-d47f-4fb8-886b-2a045579026c",
+          "capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+          "object_id": "fa070d6f-ba25-4403-9fc1-1d7b40608112",
+          "document_sha256": "b14e45ecbfd1d95052734947e14ff2935a3f43757676ff6b4d35ecf06cad0ff6",
+          "representation_id": "fda9462c-6a1b-413d-9221-a16f7d10884f",
+          "representation_sha256": "e5113202af289f78be9a70a93236969e57983b5726f7ecb0350df65d4640e333"
+        },
+        {
+          "chunk_id": "c991946dcaad7ff483b0df9f80d8fa787d195dab857bfd59a2c89825e5887cfd",
+          "reference_id": "a96e3efb-d47f-4fb8-886b-2a045579026c",
+          "capture_id": "9a3c5ed0-1c6f-4768-917f-dc24735567e8",
+          "object_id": "fa070d6f-ba25-4403-9fc1-1d7b40608112",
+          "document_sha256": "b14e45ecbfd1d95052734947e14ff2935a3f43757676ff6b4d35ecf06cad0ff6",
+          "representation_id": "fda9462c-6a1b-413d-9221-a16f7d10884f",
+          "representation_sha256": "e5113202af289f78be9a70a93236969e57983b5726f7ecb0350df65d4640e333"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Subvenciones para la realización de Acciones de Cooperación al Desarrollo en el ámbito de la innovación, financiando proyectos que requieran colaboración entre entidades de tipologías distintas (sector privado, social o académico), excluyendo gastos meramente de compra y participaciones individuales para acciones de innovación.",
+        "topics": [
+          "innovación",
+          "cooperación al desarrollo",
+          "trabajo en red",
+          "alianzas multiactor"
+        ],
+        "sectors": [
+          "sector privado empresarial",
+          "economía social",
+          "sector social",
+          "ámbito académico y de la investigación"
+        ],
+        "activities": [
+          "realización de acciones de cooperación al desarrollo en el ámbito de la innovación",
+          "proyectos conjuntos entre entidades de tipologías distintas",
+          "alianzas multiactor para acciones de conocimiento"
+        ],
+        "target_entities": [
+          "empresas",
+          "cooperativas",
+          "mutualidades",
+          "fundaciones",
+          "asociaciones con actividad económica",
+          "sociedades laborales",
+          "empresas de inserción",
+          "centros especiales de empleo",
+          "cofradías de pescadores",
+          "sociedades agrarias de transformación",
+          "ONGD inscritas en el Registro de ONGD adscrito a la AECID",
+          "universidades",
+          "fundaciones universitarias",
+          "centros de investigación públicos y privados"
+        ],
+        "geographic_scope": [
+          "España",
+          "internacional (cooperación al desarrollo)"
+        ],
+        "participation_mode": "consortium",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "882064",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "classification_id": "62e0f3b1-4f36-43dc-b5af-18ea28b82173",
+      "inference_id": "74a61cc2-470c-4a39-97cd-60c24fe40878",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "2221259e80e28241fd51a3dd8bbb4c00ecef55e6c820bc63e2319708f766b3e7",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "2221259e80e28241fd51a3dd8bbb4c00ecef55e6c820bc63e2319708f766b3e7",
+      "context_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "ff41cbfe1659c08694c5c860f1f2b79a30dcf48dd71ce3b226cd294c4f32c21c",
+      "active_capture_id": "f710c047-a985-4698-bb35-1a6834d34e06",
+      "context_documents": [
+        {
+          "chunk_id": "b96518a210b46714c5a19ebc81399ad006f8f3a5342e5945a59ca7bbc02fd252",
+          "reference_id": "9c6a222a-919e-4d99-94f4-a5fb265e6a36",
+          "capture_id": "f710c047-a985-4698-bb35-1a6834d34e06",
+          "object_id": "53aeddb8-5f6b-4640-8ca5-81be6a22201f",
+          "document_sha256": "7ec6c21d91e92355430e12cd71451a94f672f1b172bb7c19b114adeb5f560137",
+          "representation_id": "227e5676-ab58-4ceb-bbee-d8297968bb41",
+          "representation_sha256": "7b7e7142c0e614831a45f25fb50c25ab1b3332f8beed4400d52e9c8db854cc73"
+        },
+        {
+          "chunk_id": "02d3819fa0155279eee53fd84e4280c739a10c79bf8847c3033904a71d868ca9",
+          "reference_id": "b72e2919-cd52-40fb-9973-1fefcda03305",
+          "capture_id": "f710c047-a985-4698-bb35-1a6834d34e06",
+          "object_id": "c41b6e09-7fb5-42d0-b775-dac4460cbf85",
+          "document_sha256": "1cd6f6f46bb984f5ce4468150e5e0eaaedc37b038121a067dfd1543debf73a77",
+          "representation_id": "78dcdbc2-c880-483e-a3b6-1da02ee6dfc2",
+          "representation_sha256": "4887eec8f8e6d9071b6823dfda5864f4dac83aa1e429eae6748cd7e9659a2694"
+        },
+        {
+          "chunk_id": "d659d733560f08c617fb16d6bc655c43a68d0e834ca5659885c54825a9f6e21d",
+          "reference_id": "e30622eb-e451-439a-b46f-29ef32e7d5aa",
+          "capture_id": "f710c047-a985-4698-bb35-1a6834d34e06",
+          "object_id": "b89cdfd8-7d70-4ae8-9a7b-45ffb9ad48b2",
+          "document_sha256": "fa9de69812d194f419770f50b1c406473a960114cfd5816de33e88aa966343ea",
+          "representation_id": "7187c338-7a8c-4183-92bc-59558cba974c",
+          "representation_sha256": "f598508602dd8deeaf06fc48330aaca1b25915c9972e88aab8cbde9f23252af6"
+        },
+        {
+          "chunk_id": "405194bcece7bc39ccdf0749953a252942d990669dc6cb9dace311ea76d4039f",
+          "reference_id": "8ea07703-b8b7-4438-b491-1eec4267ce83",
+          "capture_id": "f710c047-a985-4698-bb35-1a6834d34e06",
+          "object_id": "8dde1bbe-9817-40fe-acdd-6e9a6cde5f5f",
+          "document_sha256": "44ad7143d8acead2391cbdb383d4a2ce8d6a7fb07ea50429f4715c31ddef8f4a",
+          "representation_id": "412fea22-329a-4969-a390-18008554d85a",
+          "representation_sha256": "9d0422646204f60f0b259ef287e03d3502fdffd8faf1c1ba725075ba8d0fa7c4"
+        },
+        {
+          "chunk_id": "ebe62fb286e2d92f4bab203664394287978a6f3afa9341f53d20f9e335b8fd42",
+          "reference_id": "8ea07703-b8b7-4438-b491-1eec4267ce83",
+          "capture_id": "f710c047-a985-4698-bb35-1a6834d34e06",
+          "object_id": "8dde1bbe-9817-40fe-acdd-6e9a6cde5f5f",
+          "document_sha256": "44ad7143d8acead2391cbdb383d4a2ce8d6a7fb07ea50429f4715c31ddef8f4a",
+          "representation_id": "412fea22-329a-4969-a390-18008554d85a",
+          "representation_sha256": "9d0422646204f60f0b259ef287e03d3502fdffd8faf1c1ba725075ba8d0fa7c4"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Ayudas públicas para la acción y promoción cultural dirigidas a entidades sin ánimo de lucro (nacionales o UE/EEE con residencia fiscal en España) para financiar proyectos que fomenten la innovación, profesionalización, internacionalización y sostenibilidad del sector cultural. El importe máximo imputable es de 1.990.000 euros, con posibilidad de una cuantía adicional de hasta 1.000.000 euros. Las actividades deben realizarse antes del 30 de junio de 2027.",
+        "topics": [
+          "innovación",
+          "tecnologías digitales",
+          "profesionalización",
+          "igualdad de género",
+          "internacionalización",
+          "propiedad intelectual",
+          "sostenibilidad",
+          "mecenazgo cultural"
+        ],
+        "sectors": [
+          "cultura",
+          "creativo"
+        ],
+        "activities": [
+          "promoción y difusión de contenidos culturales",
+          "proyectos con innovación y tecnologías digitales",
+          "formación para mejorar la igualdad de género en el sector cultural",
+          "vertebración y dinamización del sector cultural",
+          "alianzas entre operadores públicos y privados"
+        ],
+        "target_entities": [
+          "personas jurídicas sin ánimo de lucro",
+          "de nacionalidad española",
+          "de la Unión Europea",
+          "de los Estados signatarios del Acuerdo sobre el Espacio Económico Europeo",
+          "con residencia fiscal en España"
+        ],
+        "geographic_scope": [
+          "España",
+          "Unión Europea",
+          "Espacio Económico Europeo"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "920061",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "classification_id": "79803915-9da6-426f-810c-7c8069434957",
+      "inference_id": "27383248-6cd2-4a7f-95f1-77a9c7e7d040",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "ed8e2971b346badfd9ee9ceee5371ad6901047ef4dcc29d059c6a8ffecf1e062",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "ed8e2971b346badfd9ee9ceee5371ad6901047ef4dcc29d059c6a8ffecf1e062",
+      "context_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "85ae4b237b9a091abc6025b16d2976be423cf6d736c133aca922760b211d117d",
+      "active_capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+      "context_documents": [
+        {
+          "chunk_id": "37086fa6d8d011be32a62e4bb22aa33dbda0e15be5f63c12864c45c0f0ee262e",
+          "reference_id": "20483fd4-1383-4805-a415-3945cce0a09e",
+          "capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+          "object_id": "772ed14a-c657-4310-a943-3c04ce03cf9d",
+          "document_sha256": "8b71bfee32b7bed72ce4e1d044e92b96798175c2cd8077098103363508fb1935",
+          "representation_id": "0313eab0-cbb0-495d-a753-29df25a81962",
+          "representation_sha256": "30ecbb2358b8140cb61bd1cc6108cbf3eb88350151878fc75f796d32476576d3"
+        },
+        {
+          "chunk_id": "a07201d66ec4fb99a583477e5cf12775441e336417ae5d82e4d808c0043cc073",
+          "reference_id": "20483fd4-1383-4805-a415-3945cce0a09e",
+          "capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+          "object_id": "772ed14a-c657-4310-a943-3c04ce03cf9d",
+          "document_sha256": "8b71bfee32b7bed72ce4e1d044e92b96798175c2cd8077098103363508fb1935",
+          "representation_id": "0313eab0-cbb0-495d-a753-29df25a81962",
+          "representation_sha256": "30ecbb2358b8140cb61bd1cc6108cbf3eb88350151878fc75f796d32476576d3"
+        },
+        {
+          "chunk_id": "4a22c34d0f62c76f20b2d3a3cd91c2384004c3a7442d3e774794204ac1f3881c",
+          "reference_id": "20483fd4-1383-4805-a415-3945cce0a09e",
+          "capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+          "object_id": "772ed14a-c657-4310-a943-3c04ce03cf9d",
+          "document_sha256": "8b71bfee32b7bed72ce4e1d044e92b96798175c2cd8077098103363508fb1935",
+          "representation_id": "0313eab0-cbb0-495d-a753-29df25a81962",
+          "representation_sha256": "30ecbb2358b8140cb61bd1cc6108cbf3eb88350151878fc75f796d32476576d3"
+        },
+        {
+          "chunk_id": "33a26f5d8efb2872fff5be1f1c8dd7db17137bed1f3c6963225684a9b4414cb9",
+          "reference_id": "20483fd4-1383-4805-a415-3945cce0a09e",
+          "capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+          "object_id": "772ed14a-c657-4310-a943-3c04ce03cf9d",
+          "document_sha256": "8b71bfee32b7bed72ce4e1d044e92b96798175c2cd8077098103363508fb1935",
+          "representation_id": "0313eab0-cbb0-495d-a753-29df25a81962",
+          "representation_sha256": "30ecbb2358b8140cb61bd1cc6108cbf3eb88350151878fc75f796d32476576d3"
+        },
+        {
+          "chunk_id": "61157fc64c81d6120d2f166ce686e3c48844b8ed45b0b70d5fe2f4295fa8e7bf",
+          "reference_id": "20483fd4-1383-4805-a415-3945cce0a09e",
+          "capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+          "object_id": "772ed14a-c657-4310-a943-3c04ce03cf9d",
+          "document_sha256": "8b71bfee32b7bed72ce4e1d044e92b96798175c2cd8077098103363508fb1935",
+          "representation_id": "0313eab0-cbb0-495d-a753-29df25a81962",
+          "representation_sha256": "30ecbb2358b8140cb61bd1cc6108cbf3eb88350151878fc75f796d32476576d3"
+        },
+        {
+          "chunk_id": "3c365468bebdf693961363bee106b8010586de6fa28d2d8d80866f4961b5fefd",
+          "reference_id": "20483fd4-1383-4805-a415-3945cce0a09e",
+          "capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+          "object_id": "772ed14a-c657-4310-a943-3c04ce03cf9d",
+          "document_sha256": "8b71bfee32b7bed72ce4e1d044e92b96798175c2cd8077098103363508fb1935",
+          "representation_id": "0313eab0-cbb0-495d-a753-29df25a81962",
+          "representation_sha256": "30ecbb2358b8140cb61bd1cc6108cbf3eb88350151878fc75f796d32476576d3"
+        },
+        {
+          "chunk_id": "d332fb071593aac476538c90932c2d340e8425ebf82d7ffba15c873fc6e94d9a",
+          "reference_id": "20483fd4-1383-4805-a415-3945cce0a09e",
+          "capture_id": "6e2381d6-efac-4f53-996b-550ab8c3f3cf",
+          "object_id": "772ed14a-c657-4310-a943-3c04ce03cf9d",
+          "document_sha256": "8b71bfee32b7bed72ce4e1d044e92b96798175c2cd8077098103363508fb1935",
+          "representation_id": "0313eab0-cbb0-495d-a753-29df25a81962",
+          "representation_sha256": "30ecbb2358b8140cb61bd1cc6108cbf3eb88350151878fc75f796d32476576d3"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Subvención para municipios de Aragón destinados a la construcción o rehabilitación de viviendas públicas de alquiler.",
+        "topics": [
+          "construcción",
+          "rehabilitación",
+          "vivienda pública",
+          "alquiler"
+        ],
+        "sectors": [
+          "vivienda",
+          "urbanismo",
+          "construcción civil"
+        ],
+        "activities": [
+          "construcción de viviendas de alquiler público",
+          "rehabilitación de edificaciones para alquiler público"
+        ],
+        "target_entities": [
+          "municipios aragoneses"
+        ],
+        "geographic_scope": [
+          "Aragón"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "924417",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "classification_id": "72575873-a347-4836-980a-41e05f6eb6bc",
+      "inference_id": "8aa35df6-40d2-4a9a-a6dc-3e7bfee076d3",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "c4d77e56f9809cf146e388c9f161522274142624ba9e7c5cfea7e35d5b37f64f",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "c4d77e56f9809cf146e388c9f161522274142624ba9e7c5cfea7e35d5b37f64f",
+      "context_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "fcccb7f9eb74dcc6db63dafaa58dcc5c4d30938cc39adf1d98f764feff8e310c",
+      "active_capture_id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+      "context_documents": [
+        {
+          "chunk_id": "7bb660a8718e5fe940c80012f136b69610915597c13b2ad1848670936b713f5e",
+          "reference_id": "627c3383-af59-4cab-8c4e-97066453b83d",
+          "capture_id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+          "object_id": "00dc714f-eafe-44fd-a381-920c11fe99a6",
+          "document_sha256": "0689290d633207a88982b7f480a01e4a6261044d183e7fd33a91fa0dcd740fa9",
+          "representation_id": "02b6e3d2-d740-40eb-88b3-5948f930d6d0",
+          "representation_sha256": "5ff2a417ced6cf5875e847fa9f530e74ccdbb6c19694f72719f9738ecce2db8d"
+        },
+        {
+          "chunk_id": "fad839e6078b3b8bb669b05bc673ba16170b50da0a1be3114e5dfe9a440b1ab6",
+          "reference_id": "627c3383-af59-4cab-8c4e-97066453b83d",
+          "capture_id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+          "object_id": "00dc714f-eafe-44fd-a381-920c11fe99a6",
+          "document_sha256": "0689290d633207a88982b7f480a01e4a6261044d183e7fd33a91fa0dcd740fa9",
+          "representation_id": "02b6e3d2-d740-40eb-88b3-5948f930d6d0",
+          "representation_sha256": "5ff2a417ced6cf5875e847fa9f530e74ccdbb6c19694f72719f9738ecce2db8d"
+        },
+        {
+          "chunk_id": "6b87d71f116b8f8057e2f5b98e8fba92899f3da8f668bf480c91be6d35c100bb",
+          "reference_id": "627c3383-af59-4cab-8c4e-97066453b83d",
+          "capture_id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+          "object_id": "00dc714f-eafe-44fd-a381-920c11fe99a6",
+          "document_sha256": "0689290d633207a88982b7f480a01e4a6261044d183e7fd33a91fa0dcd740fa9",
+          "representation_id": "02b6e3d2-d740-40eb-88b3-5948f930d6d0",
+          "representation_sha256": "5ff2a417ced6cf5875e847fa9f530e74ccdbb6c19694f72719f9738ecce2db8d"
+        },
+        {
+          "chunk_id": "8f2f5b82fead51a51c3cdc5d58a740df6d2ddf1863055e3004e9baf75582cd18",
+          "reference_id": "627c3383-af59-4cab-8c4e-97066453b83d",
+          "capture_id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+          "object_id": "00dc714f-eafe-44fd-a381-920c11fe99a6",
+          "document_sha256": "0689290d633207a88982b7f480a01e4a6261044d183e7fd33a91fa0dcd740fa9",
+          "representation_id": "02b6e3d2-d740-40eb-88b3-5948f930d6d0",
+          "representation_sha256": "5ff2a417ced6cf5875e847fa9f530e74ccdbb6c19694f72719f9738ecce2db8d"
+        },
+        {
+          "chunk_id": "c0e856d5dbd937d61f8e407a1e43b16e1da3f47d063c80df1724cefe6b48e248",
+          "reference_id": "627c3383-af59-4cab-8c4e-97066453b83d",
+          "capture_id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+          "object_id": "00dc714f-eafe-44fd-a381-920c11fe99a6",
+          "document_sha256": "0689290d633207a88982b7f480a01e4a6261044d183e7fd33a91fa0dcd740fa9",
+          "representation_id": "02b6e3d2-d740-40eb-88b3-5948f930d6d0",
+          "representation_sha256": "5ff2a417ced6cf5875e847fa9f530e74ccdbb6c19694f72719f9738ecce2db8d"
+        },
+        {
+          "chunk_id": "57107830ed9029e1d3a73bf6f1ae947d95bb74d78adf11902b1148b2960b6e5a",
+          "reference_id": "627c3383-af59-4cab-8c4e-97066453b83d",
+          "capture_id": "fc0b8b96-982a-497a-856d-704ddb90162b",
+          "object_id": "00dc714f-eafe-44fd-a381-920c11fe99a6",
+          "document_sha256": "0689290d633207a88982b7f480a01e4a6261044d183e7fd33a91fa0dcd740fa9",
+          "representation_id": "02b6e3d2-d740-40eb-88b3-5948f930d6d0",
+          "representation_sha256": "5ff2a417ced6cf5875e847fa9f530e74ccdbb6c19694f72719f9738ecce2db8d"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria de subvenciones para el año 2026 dirigida a entidades sin ánimo de lucro con sede en Aragón, destinadas a financiar proyectos en materia de familias, infancia y adolescencia, enfocados en la conciliación personal, familiar y laboral.",
+        "topics": [
+          "familias",
+          "infancia",
+          "adolescencia",
+          "conciliación",
+          "protección integral",
+          "vulnerabilidad"
+        ],
+        "sectors": [
+          "acción social",
+          "servicios sociales",
+          "educación familiar",
+          "salud mental",
+          "derechos de la infancia"
+        ],
+        "activities": [
+          "facilitar conciliación personal, familiar y laboral",
+          "protección de familias e infancia",
+          "prevención de violencia familiar",
+          "apoyo a la parentalidad",
+          "intervención social en comunidades vulnerables"
+        ],
+        "target_entities": [
+          "entidades sin ánimo de lucro",
+          "organizaciones sociales aragonesas"
+        ],
+        "geographic_scope": [
+          "Comunidad Autónoma de Aragón",
+          "territorio aragonés"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "929253",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "classification_id": "5b04236d-cea4-4119-972f-a8f0b3bcdee6",
+      "inference_id": "db97dddd-dff4-4c1a-adc6-b3863f476380",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "2d5506c98db171d259ba17ecdf6861b425234d47276105a1903f4ef9fc8c7383",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "2d5506c98db171d259ba17ecdf6861b425234d47276105a1903f4ef9fc8c7383",
+      "context_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "46c3803a89400a9f38c486db9ca23f1345a87d6fd13c5756d2795ccc94e6b8e9",
+      "active_capture_id": "30ac22dc-7ed3-4452-af95-e5b9c185c8a4",
+      "context_documents": [
+        {
+          "chunk_id": "cd6274a4df23b9fd24da3a1a552c15ecab1e263368144bb1230b816b1724796d",
+          "reference_id": "f10e3b12-9430-4906-97dc-f8be22420f4c",
+          "capture_id": "30ac22dc-7ed3-4452-af95-e5b9c185c8a4",
+          "object_id": "f6baaef8-53bd-4ad5-ab5e-7aaa809aaef4",
+          "document_sha256": "1f43f794dec5b076e4dffdc826b9150ce28eeadff467a8b951f20443d527c6f8",
+          "representation_id": "2e77e791-4f8f-425d-944d-38f2142f2773",
+          "representation_sha256": "7b198b0f47ecbe15ba063bb34f97437744af31760b42c4be3081cc7ed7133482"
+        },
+        {
+          "chunk_id": "cd73dab179e7b7f3e2b5c23806df333b8c7c676ca9119d83ed3a1f07db8225ef",
+          "reference_id": "c91eb069-f83f-47ca-8e6a-1dc5ed623682",
+          "capture_id": "30ac22dc-7ed3-4452-af95-e5b9c185c8a4",
+          "object_id": "f8732745-d580-4b6d-b7f5-37cc821917f3",
+          "document_sha256": "3f406dc7aa26320eac3ecba86987bc05286abd9d62f5ae224c8b2a4368717183",
+          "representation_id": "9c72281f-367d-4827-969f-718088562c45",
+          "representation_sha256": "ce00f76d34fe6422dbfc2a7e0f4e1be517e961c5af71cdfee8b2759332704fe4"
+        },
+        {
+          "chunk_id": "ce50a8b72721607abc1082588df6b5ed848f1cc5328d027e1ff1641f3fc8cd29",
+          "reference_id": "c91eb069-f83f-47ca-8e6a-1dc5ed623682",
+          "capture_id": "30ac22dc-7ed3-4452-af95-e5b9c185c8a4",
+          "object_id": "f8732745-d580-4b6d-b7f5-37cc821917f3",
+          "document_sha256": "3f406dc7aa26320eac3ecba86987bc05286abd9d62f5ae224c8b2a4368717183",
+          "representation_id": "9c72281f-367d-4827-969f-718088562c45",
+          "representation_sha256": "ce00f76d34fe6422dbfc2a7e0f4e1be517e961c5af71cdfee8b2759332704fe4"
+        },
+        {
+          "chunk_id": "310527c3795f74a543aa04686c74807ff95fb55e79d0898853d2b5c17165d2ca",
+          "reference_id": "c91eb069-f83f-47ca-8e6a-1dc5ed623682",
+          "capture_id": "30ac22dc-7ed3-4452-af95-e5b9c185c8a4",
+          "object_id": "f8732745-d580-4b6d-b7f5-37cc821917f3",
+          "document_sha256": "3f406dc7aa26320eac3ecba86987bc05286abd9d62f5ae224c8b2a4368717183",
+          "representation_id": "9c72281f-367d-4827-969f-718088562c45",
+          "representation_sha256": "ce00f76d34fe6422dbfc2a7e0f4e1be517e961c5af71cdfee8b2759332704fe4"
+        },
+        {
+          "chunk_id": "5dac05e483c12e8eac82da34604dc7d4a8608888d8688efe748fefa5fc91f09b",
+          "reference_id": "c91eb069-f83f-47ca-8e6a-1dc5ed623682",
+          "capture_id": "30ac22dc-7ed3-4452-af95-e5b9c185c8a4",
+          "object_id": "f8732745-d580-4b6d-b7f5-37cc821917f3",
+          "document_sha256": "3f406dc7aa26320eac3ecba86987bc05286abd9d62f5ae224c8b2a4368717183",
+          "representation_id": "9c72281f-367d-4827-969f-718088562c45",
+          "representation_sha256": "ce00f76d34fe6422dbfc2a7e0f4e1be517e961c5af71cdfee8b2759332704fe4"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Ayudas para el fomento del emprendimiento innovador en Castilla-La Mancha destinadas a fortalecer el sistema de innovación regional y apoyar a los Centros Europeos de Empresas e Innovación (CEEIs) mediante actuaciones dirigidas al apoyo al inicio, desarrollo y consolidación de la actividad económica de pymes y personas emprendedoras.",
+        "topics": [
+          "emprendimiento innovador",
+          "transformación económica",
+          "innovación regional",
+          "desarrollo tecnológico",
+          "pymes"
+        ],
+        "sectors": [
+          "empresas",
+          "innovación",
+          "tecnología",
+          "economía inteligente"
+        ],
+        "activities": [
+          "apoyo al inicio de actividad empresarial",
+          "desarrollo y consolidación de la actividad económica",
+          "asesoramiento individual y especializado para pymes",
+          "adopción de nuevas tecnologías",
+          "fortalecimiento del ecosistema emprendedor"
+        ],
+        "target_entities": [
+          "Centros Europeos de Empresas e Innovación (CEEIs)",
+          "pymes",
+          "personas emprendedoras"
+        ],
+        "geographic_scope": [
+          "Castilla-La Mancha"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "925729",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "classification_id": "149ddf06-ae75-4b12-866f-453acd4ef810",
+      "inference_id": "b607fc6d-89bb-4c53-960b-ee15d5549a9c",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "eba78dd45fd1d23a87d7bb790f4fbece872ac469aa88ef4ea776eb96d4c4904f",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "eba78dd45fd1d23a87d7bb790f4fbece872ac469aa88ef4ea776eb96d4c4904f",
+      "context_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "6ba6aaa25bf7e80db62ed2cfc9cbd2d7c5f743980db83a50160122f5d6ad8da4",
+      "active_capture_id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+      "context_documents": [
+        {
+          "chunk_id": "5074f15bd7a3ce6caf4d7b028a8ab50b69410d4707cf411b8651b2f529cf6e89",
+          "reference_id": "69d9da44-07ab-4d5c-8acd-1763b1b54d10",
+          "capture_id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+          "object_id": "d762aa09-0f8e-45e7-bf24-ce341a227a7e",
+          "document_sha256": "045285314fd449224740c0a139522813b8b6baa764ddad6619dc72a853dbabe7",
+          "representation_id": "eb418996-c059-4668-afe2-46cef7269806",
+          "representation_sha256": "c6eb0e6c2fb9794e74777c04ecc97a34f0cde5ac3daef5bdd560c179281e1f66"
+        },
+        {
+          "chunk_id": "60b589f9ebe014cdfc802a5663ca4e6beb6b78b8a0f5e8a806bff1f5bb8dbcb5",
+          "reference_id": "69d9da44-07ab-4d5c-8acd-1763b1b54d10",
+          "capture_id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+          "object_id": "d762aa09-0f8e-45e7-bf24-ce341a227a7e",
+          "document_sha256": "045285314fd449224740c0a139522813b8b6baa764ddad6619dc72a853dbabe7",
+          "representation_id": "eb418996-c059-4668-afe2-46cef7269806",
+          "representation_sha256": "c6eb0e6c2fb9794e74777c04ecc97a34f0cde5ac3daef5bdd560c179281e1f66"
+        },
+        {
+          "chunk_id": "1790e1265759c363ed19ce31c5459774da186a3ed7bbee0205eabb9ec4468090",
+          "reference_id": "e4dcd7b0-1bb1-49cc-b5cb-60ec60df3bac",
+          "capture_id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+          "object_id": "cca38859-fc3a-4ec5-9d76-507f19751c78",
+          "document_sha256": "53d36d9a520b0597e295d4630601a59bd4a3f9aee0b4c949a5b754ac0e52529c",
+          "representation_id": "07c83227-38b3-48b0-aa9b-7e80ecc24293",
+          "representation_sha256": "af375c112df0fca564b72a9620f9249df20617a1a71067808b1fcee35531ed57"
+        },
+        {
+          "chunk_id": "b224c55b3820da68be860e4e7f9dd259bac4cd66b0a5564ff236e799aacfcf74",
+          "reference_id": "69d9da44-07ab-4d5c-8acd-1763b1b54d10",
+          "capture_id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+          "object_id": "d762aa09-0f8e-45e7-bf24-ce341a227a7e",
+          "document_sha256": "045285314fd449224740c0a139522813b8b6baa764ddad6619dc72a853dbabe7",
+          "representation_id": "eb418996-c059-4668-afe2-46cef7269806",
+          "representation_sha256": "c6eb0e6c2fb9794e74777c04ecc97a34f0cde5ac3daef5bdd560c179281e1f66"
+        },
+        {
+          "chunk_id": "db5c690992d9b40ae5e5d9140d0677d9eabf6a7467201e2a69376aab093867d8",
+          "reference_id": "69d9da44-07ab-4d5c-8acd-1763b1b54d10",
+          "capture_id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+          "object_id": "d762aa09-0f8e-45e7-bf24-ce341a227a7e",
+          "document_sha256": "045285314fd449224740c0a139522813b8b6baa764ddad6619dc72a853dbabe7",
+          "representation_id": "eb418996-c059-4668-afe2-46cef7269806",
+          "representation_sha256": "c6eb0e6c2fb9794e74777c04ecc97a34f0cde5ac3daef5bdd560c179281e1f66"
+        },
+        {
+          "chunk_id": "5b55c55cb7b1543ab9dad89c121912984d8cb91140c8ef47e726a0a2edc147c1",
+          "reference_id": "69d9da44-07ab-4d5c-8acd-1763b1b54d10",
+          "capture_id": "25e97f4c-1ffe-43be-be05-2243035ab2b1",
+          "object_id": "d762aa09-0f8e-45e7-bf24-ce341a227a7e",
+          "document_sha256": "045285314fd449224740c0a139522813b8b6baa764ddad6619dc72a853dbabe7",
+          "representation_id": "eb418996-c059-4668-afe2-46cef7269806",
+          "representation_sha256": "c6eb0e6c2fb9794e74777c04ecc97a34f0cde5ac3daef5bdd560c179281e1f66"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria pública de subvenciones del Ayuntamiento de Zaragoza para mejorar la competitividad empresarial de autónomos, microempresas y pequeñas empresas ubicadas en Zaragoza (hasta 20 trabajadores), financiando gastos corrientes e inventariables relacionados con acciones de competitividad y cumplimiento normativo fiscal.",
+        "topics": [
+          "competitividad empresarial",
+          "gastos corrientes",
+          "gastos inventariables",
+          "facturación electrónica",
+          "caja registradora homologada"
+        ],
+        "sectors": [
+          "PYMES",
+          "autónomos",
+          "microempresas"
+        ],
+        "activities": [
+          "acciones para la mejora de la competitividad empresarial",
+          "implementación de sistemas de caja registradora homologados",
+          "facturación electrónica"
+        ],
+        "target_entities": [
+          "autónomos",
+          "microempresas",
+          "pequeñas empresas"
+        ],
+        "geographic_scope": [
+          "Zaragoza",
+          "término municipal de Zaragoza"
+        ],
+        "participation_mode": "both",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "943799",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "classification_id": "c7cc5e29-ba08-4c8a-8cfe-0f5c35a043c9",
+      "inference_id": "26416928-fe14-4e7b-a6af-07eeb0cf8c7b",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "07993214afc123fd3df4225884c993439cd30a448b3d8fc314456621352ce9d1",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "07993214afc123fd3df4225884c993439cd30a448b3d8fc314456621352ce9d1",
+      "context_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "384b15df33fb8196f127498b525081231177a58d55911ca4c92db708856ad8a0",
+      "active_capture_id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+      "context_documents": [
+        {
+          "chunk_id": "2c67e27ebc1a86adea6da1e50e88c4773cc42de38d97a19f3ee456a65f4657bc",
+          "reference_id": "f8c03c31-7f14-44fd-a997-261c682cf72d",
+          "capture_id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+          "object_id": "d137bb4d-de19-4b99-9302-9e23389014c8",
+          "document_sha256": "e230525837fc5531e9501fdfe17677e78ee100654a92ca64d2e87a25727420ca",
+          "representation_id": "0243db74-60af-4c63-a7e4-52c433e6f1e6",
+          "representation_sha256": "a3275f78720997d560046279a380893f71f89899018998c081f1e7e0acfeb360"
+        },
+        {
+          "chunk_id": "4dde7698d47ce333ad428f2dcc338ee7cf674fcc18ae31ceb4e16ce8b066ad46",
+          "reference_id": "f8c03c31-7f14-44fd-a997-261c682cf72d",
+          "capture_id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+          "object_id": "d137bb4d-de19-4b99-9302-9e23389014c8",
+          "document_sha256": "e230525837fc5531e9501fdfe17677e78ee100654a92ca64d2e87a25727420ca",
+          "representation_id": "0243db74-60af-4c63-a7e4-52c433e6f1e6",
+          "representation_sha256": "a3275f78720997d560046279a380893f71f89899018998c081f1e7e0acfeb360"
+        },
+        {
+          "chunk_id": "5d6cf2a6ba7ce0a2f09817e31eafc6008468e2b353c939b7906d460f93332d82",
+          "reference_id": "f8c03c31-7f14-44fd-a997-261c682cf72d",
+          "capture_id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+          "object_id": "d137bb4d-de19-4b99-9302-9e23389014c8",
+          "document_sha256": "e230525837fc5531e9501fdfe17677e78ee100654a92ca64d2e87a25727420ca",
+          "representation_id": "0243db74-60af-4c63-a7e4-52c433e6f1e6",
+          "representation_sha256": "a3275f78720997d560046279a380893f71f89899018998c081f1e7e0acfeb360"
+        },
+        {
+          "chunk_id": "b464b0ef634f193788c3253bc0dcf7491eea1ff91c571ed8184c6288f81b1211",
+          "reference_id": "f8c03c31-7f14-44fd-a997-261c682cf72d",
+          "capture_id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+          "object_id": "d137bb4d-de19-4b99-9302-9e23389014c8",
+          "document_sha256": "e230525837fc5531e9501fdfe17677e78ee100654a92ca64d2e87a25727420ca",
+          "representation_id": "0243db74-60af-4c63-a7e4-52c433e6f1e6",
+          "representation_sha256": "a3275f78720997d560046279a380893f71f89899018998c081f1e7e0acfeb360"
+        },
+        {
+          "chunk_id": "bbc7900228691f9d0bb31245bf16862168b4d92f5248c04115244aafd0a02c1c",
+          "reference_id": "f8c03c31-7f14-44fd-a997-261c682cf72d",
+          "capture_id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+          "object_id": "d137bb4d-de19-4b99-9302-9e23389014c8",
+          "document_sha256": "e230525837fc5531e9501fdfe17677e78ee100654a92ca64d2e87a25727420ca",
+          "representation_id": "0243db74-60af-4c63-a7e4-52c433e6f1e6",
+          "representation_sha256": "a3275f78720997d560046279a380893f71f89899018998c081f1e7e0acfeb360"
+        },
+        {
+          "chunk_id": "a7c410bbd506514f793612ae52dd324e46488b4caa9519464afdf59b511b0805",
+          "reference_id": "f8c03c31-7f14-44fd-a997-261c682cf72d",
+          "capture_id": "04248a49-8f98-4d2b-b806-14c959c1640f",
+          "object_id": "d137bb4d-de19-4b99-9302-9e23389014c8",
+          "document_sha256": "e230525837fc5531e9501fdfe17677e78ee100654a92ca64d2e87a25727420ca",
+          "representation_id": "0243db74-60af-4c63-a7e4-52c433e6f1e6",
+          "representation_sha256": "a3275f78720997d560046279a380893f71f89899018998c081f1e7e0acfeb360"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Convocatoria de subvención para la renovación de vehículos de taxi (eléctricos, híbridos y gas) en Zaragoza en 2026.",
+        "topics": [
+          "renovación de flota",
+          "movilidad sostenible",
+          "transporte público"
+        ],
+        "sectors": [
+          "transporte",
+          "medio ambiente",
+          "servicios públicos"
+        ],
+        "activities": [
+          "adquisición de vehículo eléctrico",
+          "adquisición de vehículo híbrido",
+          "adquisición de vehículo a gas",
+          "transformación de vehículo a estas tecnologías"
+        ],
+        "target_entities": [
+          "taxistas",
+          "empresas de taxi",
+          "cooperativas de transporte"
+        ],
+        "geographic_scope": [
+          "Zaragoza",
+          "Área Metropolitana de Zaragoza"
+        ],
+        "participation_mode": "unknown",
+        "funding_type": "grant"
+      }
+    },
+    {
+      "official_id": "943733",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "classification_id": "a3a828b0-18c8-4fc7-9e3a-df9f26342570",
+      "inference_id": "3edf268c-e859-49b0-a9a2-e0f07708aa3d",
+      "model_id": "qwen3.5:9b",
+      "prompt_version": "297a1babdcfe45412075e9c0860ca6a9e86daf15f9a257a10b27096547650019",
+      "classifier_version": "classification-v2",
+      "configuration_fingerprint": "7064df466e30d581188034d6069cc4837f01ca97a0ba27f04dbfc7376e452df4",
+      "prompt_fingerprint": "297a1babdcfe45412075e9c0860ca6a9e86daf15f9a257a10b27096547650019",
+      "context_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774",
+      "effective_model_identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "context_mode": "rag",
+      "status": "complete",
+      "result_fingerprint": "8c982af7ef1be4ac78e5139003a10cb7a6235df758964bebd714d49b422f9542",
+      "active_capture_id": "0f74b9cd-6d2a-488b-b26a-cd357e0f659a",
+      "context_documents": [
+        {
+          "chunk_id": "6f7119a1d1c1719ec65e2ea8c9f45912ffb262528cc66e2a954a880430155161",
+          "reference_id": "a14d492f-e171-42f3-b62a-8e82268c595a",
+          "capture_id": "0f74b9cd-6d2a-488b-b26a-cd357e0f659a",
+          "object_id": "6b202482-1062-45ef-a2c9-bc91e6da2b9d",
+          "document_sha256": "69abf2bb55d938404b35777ee68b5807ad2ec7ea1449a37a7f0fd4fb5b82f857",
+          "representation_id": "c7a07408-a68c-4a90-bd8e-caf52b138f50",
+          "representation_sha256": "9c3e9fdc65d3f58b084173f43cbd92414c66008f0e64224366afbb92603b6397"
+        },
+        {
+          "chunk_id": "e37738e9c364073ef9d32b1e626a7dd3a8e83096232202712575da45b6f00965",
+          "reference_id": "69455277-025e-4ae2-af50-ca60edaebf98",
+          "capture_id": "0f74b9cd-6d2a-488b-b26a-cd357e0f659a",
+          "object_id": "8f36a6f3-222c-4e3a-9243-ac468edc5d3e",
+          "document_sha256": "0d46cf04b37c6461afc26499e344927323a685a92d0d009b1feced972f7c170d",
+          "representation_id": "a71ce0fd-3044-4033-b7cc-75182f423633",
+          "representation_sha256": "5c40f382543bdd335cc60b8785b933d2d425c1f84fac9a4dd680d9f272bb1df9"
+        },
+        {
+          "chunk_id": "5b31615155abea327b514d13f56ad39af0bd51f745dd2fce451fe413bc8d2a0d",
+          "reference_id": "a14d492f-e171-42f3-b62a-8e82268c595a",
+          "capture_id": "0f74b9cd-6d2a-488b-b26a-cd357e0f659a",
+          "object_id": "6b202482-1062-45ef-a2c9-bc91e6da2b9d",
+          "document_sha256": "69abf2bb55d938404b35777ee68b5807ad2ec7ea1449a37a7f0fd4fb5b82f857",
+          "representation_id": "c7a07408-a68c-4a90-bd8e-caf52b138f50",
+          "representation_sha256": "9c3e9fdc65d3f58b084173f43cbd92414c66008f0e64224366afbb92603b6397"
+        },
+        {
+          "chunk_id": "9741665ab12a091a328b6000b1942288d0afa3119fb9b049ce22133e5e06da6a",
+          "reference_id": "e9f16ad6-4cba-4873-876b-770cc3fedd5d",
+          "capture_id": "0f74b9cd-6d2a-488b-b26a-cd357e0f659a",
+          "object_id": "ac3e88ec-a02e-421d-b160-9f4dd73ba920",
+          "document_sha256": "4603c869502da4ef2973e50c7e2bc030878ce31f90de7f3c975edb2a9d37d305",
+          "representation_id": "cedc5928-6fd8-46b7-920f-81ac75fe4bd3",
+          "representation_sha256": "b7fafee37c43720282cee5ce0370102be60d721d6ef0b8f5a93c453bcf0d6faf"
+        },
+        {
+          "chunk_id": "3d84f2d92cfb73a09ca6df724e2a7345982cc82e1e5f83b38339084666da7d51",
+          "reference_id": "0580838c-afab-43d5-8d94-052b77e30392",
+          "capture_id": "0f74b9cd-6d2a-488b-b26a-cd357e0f659a",
+          "object_id": "5de23bc1-941e-4d89-9411-e7b5083556ed",
+          "document_sha256": "ab527b8b13fd2a90a5c83666cfcc5c64d2149a0e08f2d8ac6170b5f79fdf9d57",
+          "representation_id": "5ac51db0-f5c3-47a5-a7e4-9b6e4aa5455c",
+          "representation_sha256": "b42c5b90ac6b30d78bfd7e0286428bf58197d8cbda40a38c1b00ac5cad55f0c7"
+        }
+      ],
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "schema_fingerprint": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8",
+      "result": {
+        "summary": "Concesión de ayudas municipales para estimular la actividad emprendedora, destinadas a personas físicas y jurídicas que hayan dado de alta una actividad económica entre noviembre de 2025 y octubre de 2026.",
+        "topics": [
+          "emprendimiento",
+          "actividad económica",
+          "subvenciones municipales"
+        ],
+        "sectors": [
+          "empresarial",
+          "comercial",
+          "servicios"
+        ],
+        "activities": [
+          "cuotas a la seguridad social",
+          "gastos de puesta en funcionamiento del proyecto",
+          "tasas por prestación del servicio de tramitación",
+          "declaraciones responsables o licencias",
+          "gastos de notaría y registro mercantil",
+          "asesoría fiscal, contable y laboral",
+          "seguro de responsabilidad civil obligatorio",
+          "gastos de promoción y publicidad",
+          "gastos de formación vinculados al proyecto empresarial",
+          "cuotas como miembro de asociaciones",
+          "abono de alquileres y suministros de servicios",
+          "adquisición de equipamientos y bienes muebles",
+          "reformas, decoración y pintura",
+          "sistemas para garantizar la seguridad",
+          "actuaciones para cumplir con normativas de seguridad y protocolos sanitarios"
+        ],
+        "target_entities": [
+          "personas físicas",
+          "personas jurídicas"
+        ],
+        "geographic_scope": [
+          "Bocairent",
+          "Valencia"
+        ],
+        "participation_mode": "both",
+        "funding_type": "grant"
+      }
+    }
+  ],
+  "no_new_classifications": true,
+  "representation_activation": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "grant_id": "219fea88-d0a3-4db6-86e5-ffbd1c7080b5",
+      "characterization_id": "5c777f68-c732-4a8a-bac1-98590e4c5836",
+      "characterization_fingerprint": "7adb95c08f7d18702f1bb3808e9527fbc04fbe13d99cc026b8c269fb2dace355",
+      "representation_id": "522160ba-d3dd-530b-a295-2e385dc301f0",
+      "representation_fingerprint": "78179f1b8615c46821c46114974e0bd4c08d617499a0d9ef21156ead50bbdfc0",
+      "lexical_index_id": "fc17cdef-3698-53a6-96e7-7d8b8a44cd12",
+      "embedding_id": "5b219385-13be-49ff-8495-af018ce5b01a",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "78179f1b8615c46821c46114974e0bd4c08d617499a0d9ef21156ead50bbdfc0"
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "grant_id": "170a8aa1-5b91-4496-a067-9cf404da77b7",
+      "characterization_id": "64bc5d06-e554-480f-8c05-796d6d8a42dd",
+      "characterization_fingerprint": "a3d290cd302178f11388efa9200813666d9a5a077c3c5030fc93180c5daf751d",
+      "representation_id": "1722b81a-66d8-5678-afb7-6dbf2b053c6b",
+      "representation_fingerprint": "6f2f933bf11bf6994e5e1b786c4a72f964ac6c16f9984d93b94bd0f00d99a42b",
+      "lexical_index_id": "fff88515-feaa-538a-b3e6-9c8718e99bc7",
+      "embedding_id": "fcdeddfb-1d85-4248-9ea1-6899f15a0505",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "6f2f933bf11bf6994e5e1b786c4a72f964ac6c16f9984d93b94bd0f00d99a42b"
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "grant_id": "d6b1d9db-a1b9-4d37-a5fc-df3403014816",
+      "characterization_id": "6bad873f-b561-4668-944c-3bbba47255c9",
+      "characterization_fingerprint": "d2a863bdefd55009dc1bd1c2f892aaa7cffc99f679a588d13f86a57e651115dd",
+      "representation_id": "a6dcdba8-1cab-5945-9175-8328458550d2",
+      "representation_fingerprint": "6251c6878969c6ef4fc296fbb64630d500caebdc386cfb241e6c270a70302ed3",
+      "lexical_index_id": "c3485313-31f4-5333-9220-7ce4e76055dd",
+      "embedding_id": "d6401ae1-cd50-4c1d-a4d7-b5a1a5224776",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "6251c6878969c6ef4fc296fbb64630d500caebdc386cfb241e6c270a70302ed3"
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "grant_id": "f74e2d09-cb4b-490d-91ca-aad84df346d4",
+      "characterization_id": "ae28441f-db2e-44a8-b6ac-19d54dacc929",
+      "characterization_fingerprint": "1221d9d009f70381c020de1e248a4647f8470c598ebd6226f53f64f011cdd7f1",
+      "representation_id": "5b8ecb0f-e9f7-5d40-9b26-d20eca0e5d28",
+      "representation_fingerprint": "519d73a23f59923f286234272ba73b99cfca8368d1d05e38a4b7b8b76c0b4c3b",
+      "lexical_index_id": "564fb8c3-6896-5a95-8854-900bde737b56",
+      "embedding_id": "cea32ce8-5456-4994-960f-bc0146b89162",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "519d73a23f59923f286234272ba73b99cfca8368d1d05e38a4b7b8b76c0b4c3b"
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "grant_id": "0afe2a93-e34b-4ff7-bd9d-a003f7b48f13",
+      "characterization_id": "8a0f519d-9a2d-4f5c-9f08-abc191c6d020",
+      "characterization_fingerprint": "e34d2c2fbf44868565ce72c9d9fbb67d8b4b50e3e38a31528e95c77513d6b78d",
+      "representation_id": "69510eac-da37-5ceb-b87e-dc489250da5e",
+      "representation_fingerprint": "83c4f7e4657f148734ac6ce5b709fe93be152a6bf2d8175d09e3b34df3b003c1",
+      "lexical_index_id": "0b90bc46-d7ad-5451-9fb8-e53c8a6778ad",
+      "embedding_id": "e22b67cd-470c-417c-a819-16a1bdd66a41",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "83c4f7e4657f148734ac6ce5b709fe93be152a6bf2d8175d09e3b34df3b003c1"
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "grant_id": "60a355b9-9c47-4cd8-b6f9-4d750018edc2",
+      "characterization_id": "2e8b16d9-4cae-4c17-9f1f-33c129c2f1db",
+      "characterization_fingerprint": "b69b339dcd77ce3cdb44b958c73c4ace47c8a6c6f7a0b4b79244b04be69ca98b",
+      "representation_id": "54168774-140c-57e1-840b-f371f9d93d56",
+      "representation_fingerprint": "b07d9a7e2ed28a135729978e57dd3862d1ce5d55ba6c9cafa19e192f73521a28",
+      "lexical_index_id": "2277289e-2ff1-5496-98ec-ec6c1ee4987a",
+      "embedding_id": "5bab3d3e-092a-4218-a965-1c77a5947168",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "b07d9a7e2ed28a135729978e57dd3862d1ce5d55ba6c9cafa19e192f73521a28"
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "grant_id": "222b1e67-61f0-4250-90a5-ac62c67fb616",
+      "characterization_id": "ec4c621e-d4c9-4433-8a3f-aae7d8117519",
+      "characterization_fingerprint": "05478e5774d53f9303b9b71086e3829de156e6cb2b261c731ced63333690c5e2",
+      "representation_id": "726c01ff-f2a1-5414-8e4b-522711d52bfc",
+      "representation_fingerprint": "7f437ac2c29b2f58fbb68fbf9f67af93a2f203d0dcb5afba3afb0842094ead55",
+      "lexical_index_id": "39133429-468f-52a4-8f40-ea33081c0540",
+      "embedding_id": "ff3733ff-446c-4686-8081-55f33266a601",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "7f437ac2c29b2f58fbb68fbf9f67af93a2f203d0dcb5afba3afb0842094ead55"
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "grant_id": "2e4806c7-56eb-424b-90ab-bcb3eaae9723",
+      "characterization_id": "e7ef59ba-80b9-4c0c-becf-993d368d0874",
+      "characterization_fingerprint": "0756f308ff5b423e73ba5a26f4b5576fbe454eba971ca40172e95188b2df9b46",
+      "representation_id": "e0cf17db-c2ca-51b7-98d1-412d1dd19200",
+      "representation_fingerprint": "85f9134f6a5f6dea673f35a5515aa822896fdeedac25ad58e3f52fc0745f6a63",
+      "lexical_index_id": "94438ddf-de1e-5a05-a8e9-8ac3625c84f5",
+      "embedding_id": "17570fed-a2c4-47b9-a0d3-8623579c384b",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "85f9134f6a5f6dea673f35a5515aa822896fdeedac25ad58e3f52fc0745f6a63"
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+      "characterization_id": "28ac6579-7f31-4709-9d0d-645c093504a7",
+      "characterization_fingerprint": "02f765b5254b1fdd581e264ff815e5948fa275110912cd00d3b8e3796125af31",
+      "representation_id": "9baa84d1-b4de-52e0-b7e9-c1832b7fe486",
+      "representation_fingerprint": "cb45cd12093ad6540516910f89122a20b91fb94d66f0636876ffd34b1d72df53",
+      "lexical_index_id": "f3889a1f-7cb7-54ac-a272-9ee68034704a",
+      "embedding_id": "4d370f55-3764-4033-9fa5-7f5a5bf15e95",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "cb45cd12093ad6540516910f89122a20b91fb94d66f0636876ffd34b1d72df53"
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "grant_id": "9168d305-b2a7-449d-8ff1-a7bb541c719a",
+      "characterization_id": "ae93cdb5-6002-4aa1-ad64-a7b7dcb2f5ec",
+      "characterization_fingerprint": "e5261b7d8b1339a8baf7c845bedcb0babc61e2b63b41116f31747188fac10abc",
+      "representation_id": "a2349d87-81b2-53d4-9677-dfccc4b4a747",
+      "representation_fingerprint": "aabf707fb6f395ab2515ad0ac0fcd637f6419e0938b577d289b93b97d7d3342f",
+      "lexical_index_id": "4c456f86-fb74-56c3-af29-62513551fbc8",
+      "embedding_id": "37b10d56-f5f4-45ac-8d28-85d418b7d722",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "aabf707fb6f395ab2515ad0ac0fcd637f6419e0938b577d289b93b97d7d3342f"
+    },
+    {
+      "official_id": "918664",
+      "grant_id": "16af1467-102e-4a7d-90ff-52f3124c0f2e",
+      "characterization_id": "d2cb4d96-d069-4544-b796-b898b79d0418",
+      "characterization_fingerprint": "8d75d64951ad00b9fa7f465632d58108f4ea21d5bc9dfe89b40fdfdfee5c623a",
+      "representation_id": "9f4b5b67-025d-53ec-9c9a-1d49c49e527c",
+      "representation_fingerprint": "fec5855c662cb1e184d768bd94bf3106648db48c84278cfc0c3ed77adb2b2a0b",
+      "lexical_index_id": "ba0504bd-1cc0-50ef-935b-6e9dde010964",
+      "embedding_id": "207aba62-9bb8-4a81-ac5f-4e00e2648334",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "fec5855c662cb1e184d768bd94bf3106648db48c84278cfc0c3ed77adb2b2a0b"
+    },
+    {
+      "official_id": "896999",
+      "grant_id": "1a35618b-12dd-4b33-9a5a-939601f1ec88",
+      "characterization_id": "397d22e6-e099-45ca-abdc-395e7c83681f",
+      "characterization_fingerprint": "89cee8587e69585c29617c75b85b4631480b8ad86cef11939841ef65c5266978",
+      "representation_id": "94a71442-71de-5222-b971-282bb15d3192",
+      "representation_fingerprint": "1b9f720404a75e3b6e7c2e3e6914663581d68351e1755bcbe78ac1bfbab3eeaa",
+      "lexical_index_id": "c178aa14-d61a-56c7-9b6f-f2a2c2c8c973",
+      "embedding_id": "20773dd1-ee96-4cc7-9980-70e927c9ae33",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "1b9f720404a75e3b6e7c2e3e6914663581d68351e1755bcbe78ac1bfbab3eeaa"
+    },
+    {
+      "official_id": "900317",
+      "grant_id": "587314df-b785-4d29-af22-9372eca50bae",
+      "characterization_id": "7f403234-409b-486b-894e-ef53969e46d8",
+      "characterization_fingerprint": "aa0c22ffbcc4c65e19d3448efb67582e607ce8f5ca3cfc319964a8db4cd58ca0",
+      "representation_id": "402dd9b8-67bb-56b8-ba1f-2c98c3fe3d96",
+      "representation_fingerprint": "457476607ad0f9e92edbba3e384d23bed99b69c5e0bff6a36a71e6d7b90efc4d",
+      "lexical_index_id": "538077ab-4b42-520f-982f-2cc59f687be3",
+      "embedding_id": "9c580c88-11be-4998-8101-5523d9b5de1c",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "457476607ad0f9e92edbba3e384d23bed99b69c5e0bff6a36a71e6d7b90efc4d"
+    },
+    {
+      "official_id": "882064",
+      "grant_id": "3dcaafe8-9d23-4d51-b4a8-632012ea6524",
+      "characterization_id": "62e0f3b1-4f36-43dc-b5af-18ea28b82173",
+      "characterization_fingerprint": "f3c9ceb4d5898594693fe1212f6467cc64c34eea9258a1e34cd6665d628824fb",
+      "representation_id": "7e5b93f1-3a1c-5cc0-8f9b-f978c71c89eb",
+      "representation_fingerprint": "94b2e565862d7e214ae92c472a40382ba3419b0709e778edf52f6a462de4de9b",
+      "lexical_index_id": "943953cb-81f2-5c20-8184-9eb5764a618e",
+      "embedding_id": "94a67f5e-9439-4672-a55a-f412c3a43c89",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "94b2e565862d7e214ae92c472a40382ba3419b0709e778edf52f6a462de4de9b"
+    },
+    {
+      "official_id": "920061",
+      "grant_id": "f96eae44-28a5-4619-af4c-6e2c1dd6ba7d",
+      "characterization_id": "79803915-9da6-426f-810c-7c8069434957",
+      "characterization_fingerprint": "9ce0d14dfc491371b6e9b34956b28fa306a126aeb5738b0e61321cf34cabed07",
+      "representation_id": "93f9e745-8b19-542f-b759-41d8e4f693d0",
+      "representation_fingerprint": "425ab141454eaaa64573f413a94d200c91ab5412d0ba4c3af170b5fc4788887a",
+      "lexical_index_id": "06876897-b76f-5fd9-8810-a5262aeb8dd7",
+      "embedding_id": "402ee945-17e7-408e-b0c1-3b6a41456ca1",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "425ab141454eaaa64573f413a94d200c91ab5412d0ba4c3af170b5fc4788887a"
+    },
+    {
+      "official_id": "924417",
+      "grant_id": "c20aa992-fa03-4f41-acf0-531573f7a5e1",
+      "characterization_id": "72575873-a347-4836-980a-41e05f6eb6bc",
+      "characterization_fingerprint": "1c2d7f82ef5cf6380f9de3122af93354704eced29f3bbca6250aa3acaf23a18b",
+      "representation_id": "a14858dc-8b85-5714-8667-9309b368cf8c",
+      "representation_fingerprint": "c856d5284540e33814374292b99297f37f633ee496073caa3b40a7de9d835a72",
+      "lexical_index_id": "08763abb-b4b5-5008-acd7-8f57fcd99acf",
+      "embedding_id": "30ff27e7-2d5f-4a55-975e-9824720ad9ef",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "c856d5284540e33814374292b99297f37f633ee496073caa3b40a7de9d835a72"
+    },
+    {
+      "official_id": "929253",
+      "grant_id": "131407d0-4e9b-4c94-87f4-fca11d02f19c",
+      "characterization_id": "5b04236d-cea4-4119-972f-a8f0b3bcdee6",
+      "characterization_fingerprint": "c21b00565eda111a621c9a3fe042d5f631b74a52c2cd7e16551fce67581aca59",
+      "representation_id": "12249ba3-6c81-5e15-a50d-1a2f6f5290f3",
+      "representation_fingerprint": "f82f8a9e44f0b523340bc3e21e0353a8af75642a8a26a567cb414ea9876c8523",
+      "lexical_index_id": "4cdf50ca-04b0-5ffc-af6b-827cdddf8272",
+      "embedding_id": "49992799-9d88-4f9b-9b63-5cb4a6119a57",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "f82f8a9e44f0b523340bc3e21e0353a8af75642a8a26a567cb414ea9876c8523"
+    },
+    {
+      "official_id": "925729",
+      "grant_id": "72605ca7-8107-44b3-b89f-fcd0f0243049",
+      "characterization_id": "149ddf06-ae75-4b12-866f-453acd4ef810",
+      "characterization_fingerprint": "b1394fd3ef5143c485af626558c0f2051807ad2cbfab2337989970ad82b807ac",
+      "representation_id": "5ef5fc7a-747f-51af-a76a-bd1675ef1448",
+      "representation_fingerprint": "ca3df9879341efc3def99efa22666f615ddd23a37bc718591a5f26c92e87df4f",
+      "lexical_index_id": "650de1f6-03c3-56ff-8c81-97275caa5642",
+      "embedding_id": "b55900b2-a335-49ff-bc71-885f24acf634",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "ca3df9879341efc3def99efa22666f615ddd23a37bc718591a5f26c92e87df4f"
+    },
+    {
+      "official_id": "943799",
+      "grant_id": "124239b2-76d7-4329-b0f6-0e88abd6df07",
+      "characterization_id": "c7cc5e29-ba08-4c8a-8cfe-0f5c35a043c9",
+      "characterization_fingerprint": "0b51494aaddc63ff909501e6bdeb10238b66fa352571191a2f05293acccdd3f7",
+      "representation_id": "fda4f1a5-80c0-52cc-9cb4-5cc3af6127be",
+      "representation_fingerprint": "e287ed7135b8e08cb9d9ac7e9d204984d679f5b1a2d6d57bbfc620a227eed6d1",
+      "lexical_index_id": "e4837d6a-3ad0-5ebf-9110-35c66fd791f6",
+      "embedding_id": "73eafbf4-9b44-48b5-ac89-5ddbc0a6f645",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "e287ed7135b8e08cb9d9ac7e9d204984d679f5b1a2d6d57bbfc620a227eed6d1"
+    },
+    {
+      "official_id": "943733",
+      "grant_id": "035df97b-131d-4ca9-8763-ea9e175df9b3",
+      "characterization_id": "a3a828b0-18c8-4fc7-9e3a-df9f26342570",
+      "characterization_fingerprint": "999262503bca284b43991e48029f829b1dba147c0a7ca170aab80f196a8c5774",
+      "representation_id": "3be32aeb-fc97-5c4c-a2da-324c22ec3de0",
+      "representation_fingerprint": "9c4687ca61d72216a50e0a6d1586baf59dfa2ec139c78508e904db7bd914128f",
+      "lexical_index_id": "545a9d2d-73d2-51a4-a7f0-afa7eb8c8ce7",
+      "embedding_id": "65468ee7-efc4-4024-bf99-49cf06e2487b",
+      "embedding_profile_id": "f4bd44721017e397ba5b101732327ba38e64cc037c19b7ca2129d46be9ed7be6",
+      "embedding_representation_hash": "9c4687ca61d72216a50e0a6d1586baf59dfa2ec139c78508e904db7bd914128f"
+    }
+  ],
+  "index_update": {
+    "before": {
+      "grants": 120,
+      "grant_captures": 124,
+      "document_objects": 354,
+      "document_representations": 686,
+      "indexed_documents": 343,
+      "chunks": 44018,
+      "chunk_embeddings": 44018,
+      "grant_classifications": 337,
+      "grant_search_representations": 140,
+      "grant_embeddings": 140,
+      "grant_lexical_index": 140,
+      "chunk_ids_sha256": "2e0efef4cd04d5501dfa7f604abd977b4eff735d9583cef3539743eff9d37e10",
+      "chunk_embedding_ids_sha256": "f59349ad8005e426436d741376ef31d6cbbc71df82e0afe4c13ad5fa167ce129",
+      "document_object_hashes_sha256": "188be2c127208300ea19b0d71b93210b709b11bff0ab129191408b0ad5c15048"
+    },
+    "after": {
+      "grants": 120,
+      "grant_captures": 124,
+      "document_objects": 354,
+      "document_representations": 686,
+      "indexed_documents": 343,
+      "chunks": 44018,
+      "chunk_embeddings": 44018,
+      "grant_classifications": 337,
+      "grant_search_representations": 140,
+      "grant_embeddings": 140,
+      "grant_lexical_index": 140,
+      "chunk_ids_sha256": "2e0efef4cd04d5501dfa7f604abd977b4eff735d9583cef3539743eff9d37e10",
+      "chunk_embedding_ids_sha256": "f59349ad8005e426436d741376ef31d6cbbc71df82e0afe4c13ad5fa167ce129",
+      "document_object_hashes_sha256": "188be2c127208300ea19b0d71b93210b709b11bff0ab129191408b0ad5c15048"
+    },
+    "database_unchanged_dimensions": [
+      "document_objects",
+      "document_representations",
+      "indexed_documents",
+      "chunks",
+      "chunk_embeddings",
+      "grant_classifications"
+    ],
+    "embedding_device": "cuda:0"
+  }
+}

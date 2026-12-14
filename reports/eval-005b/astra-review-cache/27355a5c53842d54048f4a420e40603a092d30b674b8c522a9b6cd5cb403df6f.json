@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "relevance": "0",
+      "justification": "Su objeto es desplegar una red de centros nacionales de coordinación con los Estados miembros, ajeno al proyecto cultural planteado. Los fragmentos generales no acreditan otro encaje.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "relevance": "0",
+      "justification": "Financia la vigilancia y reducción de la contaminación atmosférica agrícola. Las referencias culturales de fragmentos generales o de otros temas no vinculan esta convocatoria con la necesidad.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "relevance": "not_assessable",
+      "justification": "El título apunta a una asociación europea cofinanciada sobre patrimonio cultural, pero faltan condiciones que permitan valorar el acceso de la asociación estatal y la modalidad de apoyo. Los fragmentos corresponden a otros temas.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "relevance": "0",
+      "justification": "Se orienta a investigación e innovación en inteligencia artificial en sectores priorizados. La consulta no plantea esa actividad y los fragmentos generales sobre cultura no acreditan encaje.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "relevance": "0",
+      "justification": "Su objeto es el microbioma para la sostenibilidad y salud ganadera. No corresponde a un proyecto cultural con impacto social.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "relevance": "0",
+      "justification": "Trata la exposición humana relacionada con el clima y sus cambios ante el cambio climático. No presenta conexión sustantiva con la actividad cultural solicitada.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "relevance": "0",
+      "justification": "Se centra en EOSC, valorización del conocimiento y colaboración entre industria y academia. Las menciones culturales del documento general no describen esta convocatoria.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "relevance": "0",
+      "justification": "Apoya medidas informativas sobre la Política Agrícola Común, una finalidad distinta del proyecto cultural descrito.",
+      "evidence_chunk_ids": [
+        "103e5888a858151ce5ef20014fd3f725cda49ba6e4bd8ff08dbcc66bef48c998"
+      ]
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "relevance": "not_assessable",
+      "justification": "El título European City Facility y los documentos genéricos no detallan actuaciones, beneficiarios directos ni condiciones territoriales. No permiten determinar su compatibilidad con la asociación y el proyecto.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "relevance": "0",
+      "justification": "Su objeto son iniciativas conjuntas de clústeres para la recuperación europea. No se acredita una vía de apoyo al proyecto cultural de la asociación; los fragmentos administrativos no aportan ese vínculo.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "918664",
+      "relevance": "0",
+      "justification": "Financia investigación científica y exige entidades de investigación entre sus beneficiarios. Ser una asociación cultural sin ánimo de lucro no acredita esa condición, y el proyecto descrito no es de investigación.",
+      "evidence_chunk_ids": [
+        "7c96fe670797a31e47f98ed62895773639d30a4cfd8eff9309e25c99a03dc4e1"
+      ]
+    },
+    {
+      "official_id": "896999",
+      "relevance": "0",
+      "justification": "La convocatoria se encuadra en la creación de nuevas empresas innovadoras. Esa finalidad no corresponde al apoyo solicitado por una asociación cultural sin ánimo de lucro.",
+      "evidence_chunk_ids": [
+        "cf824a1e482acfbdc43bf47ef6a8aa72c2b3492a79e6c22fe4c0fbdf68d9b5b1"
+      ]
+    },
+    {
+      "official_id": "900317",
+      "relevance": "1",
+      "justification": "Incluye una acción que combina cultura, desarrollo comunitario e innovación social. El encaje exigiría ajustarse a la cooperación al desarrollo y al trabajo con la Red de CCE, además de verificar elegibilidad y territorio; el ámbito estatal de la asociación no basta.",
+      "evidence_chunk_ids": [
+        "3580d7ef028825abe495a54495505845f2a0ff31f13132aafdb51107cdbb89fc",
+        "23de8a47dd2a0cf88261600cee9ca6084e7ee965c9231617b1d6697036e8d877"
+      ]
+    },
+    {
+      "official_id": "882064",
+      "relevance": "2",
+      "justification": "Apoya proyectos culturales de entidades sin ánimo de lucro e identifica a asociaciones y fundaciones como principales beneficiarias. Su dimensión de comunicación cultural entre comunidades autónomas resulta compatible con el alcance estatal planteado.",
+      "evidence_chunk_ids": [
+        "9386eaf7545af63a2f5ff748d0ac95b64991ba20d7f90bcb5a2c822983c61825",
+        "63d27f91104a4902f88c72d2034bb731451a6a03f45b83d6ef0347714c07fd60"
+      ]
+    },
+    {
+      "official_id": "920061",
+      "relevance": "0",
+      "justification": "Está dirigida a municipios aragoneses para construir o rehabilitar vivienda pública de alquiler. No coincide con el beneficiario, el objeto ni el alcance solicitados.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "924417",
+      "relevance": "0",
+      "justification": "Exige sede y ámbito de actuación en Aragón y financia actuaciones de familias, infancia y adolescencia. La condición no lucrativa compartida no resuelve el desajuste territorial y de finalidad.",
+      "evidence_chunk_ids": [
+        "4ead5c4c4c957961ef5c12ffcd867b2241ba6bc96dc40911f2642b913635ed3b",
+        "c61d9e1395f495625d32aa9016750801ad886b55ca9b3664b833dc46f29f3038"
+      ]
+    },
+    {
+      "official_id": "929253",
+      "relevance": "0",
+      "justification": "Se orienta al emprendimiento innovador y exige un establecimiento o sucursal en Castilla-La Mancha donde desarrollar la actividad. No se acredita encaje con el proyecto cultural estatal; los servicios a pymes son actuaciones valoradas, no prueba de elegibilidad de la asociación.",
+      "evidence_chunk_ids": [
+        "755649fbc3df0282238b76ca62c6d949f626e894d43da0b29f1b96c6078030b2",
+        "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+      ]
+    },
+    {
+      "official_id": "925729",
+      "relevance": "0",
+      "justification": "Financia la competitividad empresarial de pymes y autónomos. No corresponde al perfil ni a la finalidad cultural y social descritos.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "943799",
+      "relevance": "0",
+      "justification": "Exige una licencia de autotaxi de Zaragoza y financia la adquisición o transformación de vehículos. Es ajena al proyecto y al tipo de entidad solicitante.",
+      "evidence_chunk_ids": [
+        "969e361204b50c6405128eb7a0c00cb89704431d8bbcce29da7489e0b1a20f2a"
+      ]
+    },
+    {
+      "official_id": "943733",
+      "relevance": "0",
+      "justification": "Es una ayuda municipal de Bocairent al inicio de actividades económicas dadas de alta en un periodo concreto. No se plantea ese supuesto empresarial y local en la necesidad cultural de alcance estatal.",
+      "evidence_chunk_ids": [
+        "9741665ab12a091a328b6000b1942288d0afa3119fb9b049ce22133e5e06da6a",
+        "5b31615155abea327b514d13f56ad39af0bd51f745dd2fce451fe413bc8d2a0d"
+      ]
+    }
+  ],
+  "response_sha256": "a05da087b01d6ada5ff24d424fa8a8daf8cbd9c1d63cf57f00bcc2e68094b370"
+}

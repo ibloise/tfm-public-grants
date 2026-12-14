@@ -1,0 +1,285 @@
+{
+  "items": [
+    {
+      "scenario_id": "E01",
+      "requirements": [
+        {
+          "requirement_id": "EUCF-01",
+          "description": "Presentar la propuesta con al menos tres solicitantes beneficiarios.",
+          "expected_status": "not_met",
+          "justification": "El fragmento exige expresamente al menos tres solicitantes. La presentación individual declarada incumple ese mínimo, aunque la frase posterior esté truncada.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": []
+        },
+        {
+          "requirement_id": "EUCF-02",
+          "description": "Proponer la operación y ampliación de la EUCF, apoyándose en su experiencia, para desarrollar conceptos de inversión municipales en eficiencia energética y transición energética integrada.",
+          "expected_status": "unknown",
+          "justification": "Es una exigencia del alcance temático. El perfil describe la composición solicitante, pero no el proyecto. Los conceptos deben identificar proyectos, análisis jurídico y de gobernanza, financiación y proceso de lanzamiento de inversiones.",
+          "evidence_chunk_ids": [
+            "c1f665650c31d171def389ef23321d4e139b886368cce0718088749c4b07ccc8"
+          ],
+          "missing_data": [
+            "Memoria de operación y ampliación de la EUCF.",
+            "Contenido previsto de los conceptos de inversión y plazo para desarrollarlos."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-03",
+          "description": "Prever ayudas a tanto alzado a ciudades, municipios o sus agrupaciones que representen el 70-75 % del presupuesto.",
+          "expected_status": "unknown",
+          "justification": "El alcance establece esta distribución presupuestaria esperada. No se aporta presupuesto. Las ciudades y municipios son aquí destinatarios de ayudas a terceros, no necesariamente los solicitantes que operarán la EUCF.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Presupuesto y porcentaje destinado a ayudas a tanto alzado.",
+            "Identificación de los destinatarios previstos."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-04",
+          "description": "Justificar y regular las ayudas a terceros: necesidad, gestión, actividades financiables, resultados y criterios de asignación conformes con transparencia, igualdad de trato, conflictos de interés y confidencialidad.",
+          "expected_status": "unknown",
+          "justification": "El documento pide estos contenidos e incluir la posibilidad de convocatorias con enfoque regional o sectorial. El perfil no describe el mecanismo de ayudas.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Procedimiento de gestión, selección y asignación de ayudas.",
+            "Actividades financiables, resultados y previsión de convocatorias regionales o sectoriales."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-05",
+          "description": "Demostrar capacidad para gestionar un programa de apoyo financiero a gran escala conforme a LIFE CET y seleccionar solicitudes por su adecuación y eficiencia de costes.",
+          "expected_status": "unknown",
+          "justification": "El texto pide acreditar esa capacidad y considerar inversión potencial, ahorro energético y población cubierta. Ser una entidad jurídica no acredita por sí solo esta capacidad.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Experiencia, equipo y medios de gestión de ayudas a gran escala.",
+            "Método de evaluación de inversión, ahorro energético, población y eficiencia de costes."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-06",
+          "description": "Acreditar experiencia en planificación energética o climática municipal e ingeniería financiera de inversiones energéticas, y comprensión de la ampliación de financiación y movilización de capital privado.",
+          "expected_status": "unknown",
+          "justification": "Son capacidades expresamente esperadas de los solicitantes. El perfil no aporta trayectoria ni conocimientos acreditados.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": [
+            "Trayectoria en planificación municipal e ingeniería financiera.",
+            "Evidencias de conocimiento de la iniciativa y de movilización de financiación privada."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-07",
+          "description": "Demostrar capacidad para movilizar una masa crítica de ciudades, municipios o agrupaciones y una estrategia sólida e inclusiva de alcance europeo.",
+          "expected_status": "unknown",
+          "justification": "El perfil no aporta redes municipales, compromisos ni estrategia de participación. El número de solicitantes no acredita este requisito.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": [
+            "Evidencias de movilización de ciudades o municipios.",
+            "Estrategia inclusiva de alcance europeo."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-08",
+          "description": "Ofrecer servicios nacionales de apoyo a solicitudes, conceptos de inversión, financiación e implementación, junto con formación e intercambio de buenas prácticas municipales.",
+          "expected_status": "unknown",
+          "justification": "El alcance prevé estos servicios y acompañamiento posterior al concepto de inversión. No se describe su prestación.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Plan de servicios nacionales.",
+            "Programa de formación, acompañamiento e intercambio de buenas prácticas."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-09",
+          "description": "Establecer seguimiento, análisis y difusión de resultados, incluyendo inversión potencial, asegurada y ejecutada tras las ayudas, sectores y fuentes de financiación.",
+          "expected_status": "unknown",
+          "justification": "El documento solicita este marco de seguimiento. El perfil no facilita indicadores ni procedimientos.",
+          "evidence_chunk_ids": [
+            "713550441352c73719c38be04397867b6ed32adabe695c7380240968675e070c"
+          ],
+          "missing_data": [
+            "Marco de seguimiento y análisis de inversiones.",
+            "Plan de comunicación, difusión y aprovechamiento de resultados."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-10",
+          "description": "Prever colaboración y complementariedad con iniciativas de DG Energy, como Smart Cities Marketplace y Covenant of Mayors.",
+          "expected_status": "unknown",
+          "justification": "El texto prevé trabajo conjunto y sinergias en herramientas, servicios y financiación. El perfil no describe esta colaboración.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": [
+            "Plan de colaboración y complementariedad con las iniciativas existentes."
+          ]
+        }
+      ],
+      "expected_global_decision": "not_eligible",
+      "justification": "La presentación individual incumple el mínimo formal explícito de tres solicitantes. Ese incumplimiento es determinante para la configuración descrita; los aspectos temáticos y de capacidad permanecen desconocidos.",
+      "limitations": [
+        "La cobertura documental y normativa es parcial. La cláusula de composición termina en «beneficiaries; not aff»: permite comprobar el mínimo de tres, pero no reconstruir condiciones adicionales sobre composición, afiliación o países.",
+        "El establecimiento en España y la personalidad jurídica se declaran en el perfil; los fragmentos no incluyen las reglas generales necesarias para validar su admisibilidad formal.",
+        "EUCF-02 a EUCF-10 recogen alcance y capacidades esperadas del topic; no se presentan como cláusulas independientes de elegibilidad formal.",
+        "Las condiciones sobre compromiso político, planes aprobados, participación de actores y seguimiento durante al menos un año corresponden a ciudades o municipios que reciban apoyo de la EUCF. No se trasladan como condiciones propias de la entidad solicitante operadora.",
+        "La evaluación se limita a los fragmentos suministrados y a los hechos declarados en el perfil."
+      ]
+    },
+    {
+      "scenario_id": "E02",
+      "requirements": [
+        {
+          "requirement_id": "EUCF-01",
+          "description": "Presentar la propuesta con al menos tres solicitantes beneficiarios.",
+          "expected_status": "met",
+          "justification": "Las tres entidades se identifican como solicitantes de una propuesta conjunta, por lo que satisfacen el mínimo numérico explícito. Esto no valida las condiciones adicionales que pudieran figurar en la continuación truncada.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": []
+        },
+        {
+          "requirement_id": "EUCF-02",
+          "description": "Proponer la operación y ampliación de la EUCF, apoyándose en su experiencia, para desarrollar conceptos de inversión municipales en eficiencia energética y transición energética integrada.",
+          "expected_status": "unknown",
+          "justification": "Es una exigencia del alcance temático. El perfil describe la composición solicitante, pero no el proyecto. Los conceptos deben identificar proyectos, análisis jurídico y de gobernanza, financiación y proceso de lanzamiento de inversiones.",
+          "evidence_chunk_ids": [
+            "c1f665650c31d171def389ef23321d4e139b886368cce0718088749c4b07ccc8"
+          ],
+          "missing_data": [
+            "Memoria de operación y ampliación de la EUCF.",
+            "Contenido previsto de los conceptos de inversión y plazo para desarrollarlos."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-03",
+          "description": "Prever ayudas a tanto alzado a ciudades, municipios o sus agrupaciones que representen el 70-75 % del presupuesto.",
+          "expected_status": "unknown",
+          "justification": "El alcance establece esta distribución presupuestaria esperada. No se aporta presupuesto. Las ciudades y municipios son aquí destinatarios de ayudas a terceros, no necesariamente los solicitantes que operarán la EUCF.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Presupuesto y porcentaje destinado a ayudas a tanto alzado.",
+            "Identificación de los destinatarios previstos."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-04",
+          "description": "Justificar y regular las ayudas a terceros: necesidad, gestión, actividades financiables, resultados y criterios de asignación conformes con transparencia, igualdad de trato, conflictos de interés y confidencialidad.",
+          "expected_status": "unknown",
+          "justification": "El documento pide estos contenidos e incluir la posibilidad de convocatorias con enfoque regional o sectorial. El perfil no describe el mecanismo de ayudas.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Procedimiento de gestión, selección y asignación de ayudas.",
+            "Actividades financiables, resultados y previsión de convocatorias regionales o sectoriales."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-05",
+          "description": "Demostrar capacidad para gestionar un programa de apoyo financiero a gran escala conforme a LIFE CET y seleccionar solicitudes por su adecuación y eficiencia de costes.",
+          "expected_status": "unknown",
+          "justification": "El texto pide acreditar esa capacidad y considerar inversión potencial, ahorro energético y población cubierta. Ser entidades jurídicas no acredita por sí solo esta capacidad.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Experiencia, equipo y medios de gestión de ayudas a gran escala.",
+            "Método de evaluación de inversión, ahorro energético, población y eficiencia de costes."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-06",
+          "description": "Acreditar experiencia en planificación energética o climática municipal e ingeniería financiera de inversiones energéticas, y comprensión de la ampliación de financiación y movilización de capital privado.",
+          "expected_status": "unknown",
+          "justification": "Son capacidades expresamente esperadas de los solicitantes. El perfil no aporta trayectoria ni conocimientos acreditados.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": [
+            "Trayectoria en planificación municipal e ingeniería financiera.",
+            "Evidencias de conocimiento de la iniciativa y de movilización de financiación privada."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-07",
+          "description": "Demostrar capacidad para movilizar una masa crítica de ciudades, municipios o agrupaciones y una estrategia sólida e inclusiva de alcance europeo.",
+          "expected_status": "unknown",
+          "justification": "El perfil no aporta redes municipales, compromisos ni estrategia de participación. El número de solicitantes no acredita este requisito.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": [
+            "Evidencias de movilización de ciudades o municipios.",
+            "Estrategia inclusiva de alcance europeo."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-08",
+          "description": "Ofrecer servicios nacionales de apoyo a solicitudes, conceptos de inversión, financiación e implementación, junto con formación e intercambio de buenas prácticas municipales.",
+          "expected_status": "unknown",
+          "justification": "El alcance prevé estos servicios y acompañamiento posterior al concepto de inversión. No se describe su prestación.",
+          "evidence_chunk_ids": [
+            "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226"
+          ],
+          "missing_data": [
+            "Plan de servicios nacionales.",
+            "Programa de formación, acompañamiento e intercambio de buenas prácticas."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-09",
+          "description": "Establecer seguimiento, análisis y difusión de resultados, incluyendo inversión potencial, asegurada y ejecutada tras las ayudas, sectores y fuentes de financiación.",
+          "expected_status": "unknown",
+          "justification": "El documento solicita este marco de seguimiento. El perfil no facilita indicadores ni procedimientos.",
+          "evidence_chunk_ids": [
+            "713550441352c73719c38be04397867b6ed32adabe695c7380240968675e070c"
+          ],
+          "missing_data": [
+            "Marco de seguimiento y análisis de inversiones.",
+            "Plan de comunicación, difusión y aprovechamiento de resultados."
+          ]
+        },
+        {
+          "requirement_id": "EUCF-10",
+          "description": "Prever colaboración y complementariedad con iniciativas de DG Energy, como Smart Cities Marketplace y Covenant of Mayors.",
+          "expected_status": "unknown",
+          "justification": "El texto prevé trabajo conjunto y sinergias en herramientas, servicios y financiación. El perfil no describe esta colaboración.",
+          "evidence_chunk_ids": [
+            "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+          ],
+          "missing_data": [
+            "Plan de colaboración y complementariedad con las iniciativas existentes."
+          ]
+        }
+      ],
+      "expected_global_decision": "indeterminate",
+      "justification": "Se cumple únicamente el mínimo comprobable de tres solicitantes. No hay un incumplimiento determinante documentado, pero quedan sin acreditar capacidades, contenido del proyecto y condiciones formales no incluidas en los fragmentos. Respecto de E01, solo cambia el estado de EUCF-01.",
+      "limitations": [
+        "La cobertura documental y normativa es parcial. La cláusula de composición termina en «beneficiaries; not aff»: permite comprobar el mínimo de tres, pero no reconstruir condiciones adicionales sobre composición, afiliación o países.",
+        "El establecimiento en tres países elegibles y la personalidad jurídica se declaran en el perfil; faltan la identificación de los países y las reglas generales para verificar esa elegibilidad. No puede afirmarse que el fragmento exija tres países distintos.",
+        "EUCF-02 a EUCF-10 recogen alcance y capacidades esperadas del topic; no se presentan como cláusulas independientes de elegibilidad formal.",
+        "Las condiciones sobre compromiso político, planes aprobados, participación de actores y seguimiento durante al menos un año corresponden a ciudades o municipios que reciban apoyo de la EUCF. No se trasladan como condiciones propias de las entidades solicitantes operadoras.",
+        "La evaluación se limita a los fragmentos suministrados y a los hechos declarados en el perfil."
+      ]
+    }
+  ],
+  "response_sha256": "7b4b30fe949c0fc01701626c44341f2ac519013d161170d962714fdc4202c0a3"
+}

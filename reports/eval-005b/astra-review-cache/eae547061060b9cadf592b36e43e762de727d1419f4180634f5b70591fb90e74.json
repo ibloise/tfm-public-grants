@@ -1,0 +1,147 @@
+{
+  "items": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "relevance": "0",
+      "justification": "Su objeto es desplegar una red de centros nacionales de coordinación; no corresponde a construir o rehabilitar vivienda pública de alquiler.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "relevance": "0",
+      "justification": "Aborda la vigilancia y reducción de la contaminación atmosférica agrícola, ajena a la actuación municipal de vivienda solicitada.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "relevance": "0",
+      "justification": "Financia una asociación europea sobre patrimonio cultural resiliente; no se identifica una modalidad de construcción o rehabilitación de vivienda pública de alquiler.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "relevance": "0",
+      "justification": "Se orienta a investigación e innovación en inteligencia artificial, sin encaje con las obras municipales de vivienda planteadas.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "relevance": "0",
+      "justification": "Trata sobre microbioma, sostenibilidad y salud ganadera; su objeto es ajeno a la vivienda pública de alquiler.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "relevance": "0",
+      "justification": "Aborda la exposición humana relacionada con el clima y sus cambios, sin relación con ampliar el parque municipal de alquiler.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "relevance": "0",
+      "justification": "Su objeto es la valorización del conocimiento y la colaboración entre industria y academia mediante EOSC, no la promoción municipal de viviendas.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "relevance": "0",
+      "justification": "Apoya medidas informativas sobre la política agrícola común, ajenas a la construcción o rehabilitación de vivienda pública.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "relevance": "not_assessable",
+      "justification": "El título «European City Facility» no permite determinar actuaciones financiables, beneficiarios ni cobertura territorial para el proyecto de vivienda.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "relevance": "0",
+      "justification": "Se dirige a iniciativas conjuntas de clústeres para la recuperación europea; no presenta encaje con la modalidad de vivienda municipal solicitada.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "918664",
+      "relevance": "0",
+      "justification": "Financia proyectos de investigación y formación predoctoral en entidades vinculadas a I+D+i, no obras para ampliar vivienda pública de alquiler.",
+      "evidence_chunk_ids": [
+        "0aa7a51e59e004e2536d106b90f199782dd8e4389b359b2ef96688f187c84296"
+      ]
+    },
+    {
+      "official_id": "896999",
+      "relevance": "0",
+      "justification": "La evidencia describe planes empresariales tecnológicos y actuaciones de I+D; no corresponde a la promoción municipal de vivienda pública.",
+      "evidence_chunk_ids": [
+        "1893d79301a6f4f36c2ef4b427ccf90d1bf4b696b9b90b795e01df9894269789"
+      ]
+    },
+    {
+      "official_id": "900317",
+      "relevance": "0",
+      "justification": "Su objeto son acciones innovadoras de cooperación internacional al desarrollo, distinto de ampliar el parque de vivienda de un municipio aragonés.",
+      "evidence_chunk_ids": [
+        "6bad4d970f2d5880d5451afa3f73ec378181ac8d8e9dca5a377777b802e2f34e"
+      ]
+    },
+    {
+      "official_id": "882064",
+      "relevance": "0",
+      "justification": "Apoya la acción y promoción cultural, con fundaciones y asociaciones como principales beneficiarias; no encaja con el proyecto municipal de vivienda.",
+      "evidence_chunk_ids": [
+        "9386eaf7545af63a2f5ff748d0ac95b64991ba20d7f90bcb5a2c822983c61825"
+      ]
+    },
+    {
+      "official_id": "920061",
+      "relevance": "1",
+      "justification": "Coincide con el beneficiario municipal aragonés y con construir o rehabilitar vivienda pública de alquiler. El programa se orienta a municipios de menos de 3.000 habitantes, condición que la consulta no permite confirmar.",
+      "evidence_chunk_ids": [
+        "6fa46101126ec279e7f088443e84a5496866fbb60f426ece500f84696d5c76ac",
+        "8493b0089c82ced24034401ed549afdece163f83719aa7ad449cbe2f7dd849fb"
+      ]
+    },
+    {
+      "official_id": "924417",
+      "relevance": "0",
+      "justification": "Financia proyectos de familias, infancia y adolescencia ejecutados por entidades sin ánimo de lucro, no promoción municipal de vivienda pública.",
+      "evidence_chunk_ids": [
+        "6b87d71f116b8f8057e2f5b98e8fba92899f3da8f668bf480c91be6d35c100bb"
+      ]
+    },
+    {
+      "official_id": "929253",
+      "relevance": "0",
+      "justification": "Apoya actuaciones de CEEIs para empresas de Castilla-La Mancha; no coincide con el territorio, la entidad solicitante ni la finalidad de vivienda.",
+      "evidence_chunk_ids": [
+        "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed"
+      ]
+    },
+    {
+      "official_id": "925729",
+      "relevance": "0",
+      "justification": "Está destinada a competitividad de pymes y autónomos, no a ayuntamientos promotores de vivienda pública. Las referencias a obras inventariables no alteran ese objeto.",
+      "evidence_chunk_ids": [
+        "0f2b932e2dd39c2b033305b205dbf5c6164a4db2868ac5e9ab9722399fc05372"
+      ]
+    },
+    {
+      "official_id": "943799",
+      "relevance": "0",
+      "justification": "Financia renovación de vehículos para titulares de licencias de taxi de Zaragoza, no construcción o rehabilitación de viviendas municipales.",
+      "evidence_chunk_ids": [
+        "969e361204b50c6405128eb7a0c00cb89704431d8bbcce29da7489e0b1a20f2a"
+      ]
+    },
+    {
+      "official_id": "943733",
+      "relevance": "0",
+      "justification": "Son ayudas de Bocairent para nuevas actividades económicas. Los alquileres y reformas admisibles son gastos del proyecto empresarial, no ampliación de vivienda pública municipal.",
+      "evidence_chunk_ids": [
+        "5b31615155abea327b514d13f56ad39af0bd51f745dd2fce451fe413bc8d2a0d",
+        "6f7119a1d1c1719ec65e2ea8c9f45912ffb262528cc66e2a954a880430155161"
+      ]
+    }
+  ],
+  "response_sha256": "3322761f33df9e510adb00a53feec4fab18aebcf210566f821937acd09630e31"
+}

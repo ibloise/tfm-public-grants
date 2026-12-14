@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "scenario_id": "R04",
+      "answer": "La convocatoria apoya actuaciones de los Centros Europeos de Empresas e Innovación (CEEIs) de Castilla-La Mancha para fortalecer la innovación de las empresas regionales, mejorar sus conocimientos, habilidades y eficiencia, facilitar la adopción de tecnologías y promover una transformación económica innovadora. Los beneficiarios directos son los CEEIs; las empresas son destinatarias de sus actuaciones. No se acredita una ayuda directa destinada genéricamente a cualquier startup o pyme innovadora. [955739bf14e30dc2cb39d70f438dbd41665e563f5e25647df763b7e1a59bf9a3; b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed]",
+      "essential_claims": [
+        "Los beneficiarios directos son los CEEIs de Castilla-La Mancha. [955739bf14e30dc2cb39d70f438dbd41665e563f5e25647df763b7e1a59bf9a3]",
+        "Las actuaciones apoyadas atienden necesidades de las empresas regionales y desarrollan sus capacidades para mejorar su eficiencia e impulsar la transformación innovadora. [b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed]"
+      ],
+      "admissible_additional_claims": [
+        "Los CEEIs impulsan los sectores estratégicos de especialización regional, el acceso a nuevo conocimiento, la adopción de tecnologías y la cultura innovadora. [955739bf14e30dc2cb39d70f438dbd41665e563f5e25647df763b7e1a59bf9a3]",
+        "La concesión se tramita en concurrencia competitiva. [b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed]",
+        "El crédito máximo es de 432.000 euros de fondos propios: 332.000 para 2026 y 100.000 para 2027. Las ayudas podrán ser cofinanciadas por FEDER conforme al porcentaje aprobado en el programa, sin que este fragmento concrete dicho porcentaje. [5dac05e483c12e8eac82da34604dc7d4a8608888d8688efe748fefa5fc91f09b]"
+      ],
+      "uncertainties": [],
+      "document_limitations": [],
+      "evidence_chunk_ids": [
+        "955739bf14e30dc2cb39d70f438dbd41665e563f5e25647df763b7e1a59bf9a3",
+        "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed",
+        "5dac05e483c12e8eac82da34604dc7d4a8608888d8688efe748fefa5fc91f09b"
+      ],
+      "reference_issue": false
+    },
+    {
+      "scenario_id": "R05",
+      "answer": "Puede confirmarse que las propuestas deben presentarse por al menos tres solicitantes, identificados como beneficiarios. No puede reconstruirse la composición completa del consorcio: la cláusula termina en «beneficiaries; not aff», por lo que no permite confirmar íntegramente el tratamiento de entidades afiliadas ni eventuales requisitos de países o independencia. Limitación: indexado pero no localizado, respecto de la continuación de la cláusula en los fragmentos aportados. Los solicitantes proponen gestionar la European City Facility; se espera experiencia sólida en planificación energética y climática municipal, ingeniería financiera y movilización de ciudades. Las ciudades, municipios o sus agrupaciones son destinatarios del apoyo de la Facility y tienen condiciones propias para acceder a él; esas condiciones no describen la composición del consorcio gestor. [dfda95cb615f360431b1aafa78551c859987587ddc06d5bf2c03b8b252920313; f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]",
+      "essential_claims": [
+        "El texto visible exige al menos tres solicitantes, en calidad de beneficiarios; la frase sobre composición está truncada. [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]",
+        "El topic contempla gestionar una European City Facility bajo LIFE CET, dando continuidad y ampliando el enfoque de la iniciativa existente. [dfda95cb615f360431b1aafa78551c859987587ddc06d5bf2c03b8b252920313]",
+        "Debe distinguirse entre los solicitantes que desarrollan la Facility y las ciudades, municipios o agrupaciones que reciben su apoyo. El fragmento no exige que los tres solicitantes sean tres ciudades. [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]"
+      ],
+      "admissible_additional_claims": [
+        "Se espera que los solicitantes conozcan los retos de ampliar la financiación, especialmente la privada, y puedan movilizar una masa crítica de municipios con una estrategia inclusiva de alcance europeo. [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]",
+        "Para recibir apoyo, las ciudades o agrupaciones deben, entre otros aspectos, acreditar compromiso político, explicar sus procesos de planificación y recursos, y demostrar potencial sustancial de inversión y ahorro energético mediante SECAP aprobados políticamente, planes locales de calefacción y refrigeración o planes de ambición similar. [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]",
+        "Las destinatarias deben describir sectores de inversión, soluciones financieras y gobernanza; prever participación de actores técnicos, financieros y ciudadanía, capacitación duradera de la administración y seguimiento de la ejecución de inversiones durante al menos un año. [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]"
+      ],
+      "uncertainties": [
+        "No puede determinarse la regla completa de composición del consorcio, incluida cualquier distribución geográfica, exigencia de independencia o exclusión íntegra de entidades afiliadas."
+      ],
+      "document_limitations": [
+        "Indexado pero no localizado: la continuación de la cláusula específica de composición no figura en los fragmentos disponibles. El truncamiento no demuestra que esa información falte en el documento original. [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970]",
+        "Los fragmentos sobre industria y financiación privada de otros topics no permiten completar los requisitos específicos de LIFE-2025-CET-EUCF."
+      ],
+      "evidence_chunk_ids": [
+        "dfda95cb615f360431b1aafa78551c859987587ddc06d5bf2c03b8b252920313",
+        "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970"
+      ],
+      "reference_issue": true
+    },
+    {
+      "scenario_id": "R06",
+      "answer": "El solicitante identificado es una sociedad mercantil que tenga la consideración de pequeña empresa innovadora, válidamente constituida, con personalidad jurídica propia y domicilio fiscal en España, sujeta a los restantes requisitos y exclusiones de la convocatoria. Presenta un nuevo proyecto empresarial basado en tecnologías o conocimientos procedentes de la investigación, con una estrategia de negocio sustentada en el desarrollo tecnológico. [4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915] Debe aportar un plan de empresa que abarque todas sus líneas de actividad previstas. [2fbe496caafeea4c932c066487e8a7d371fea25e09f73f746d1fe4afd16b1153] Los fragmentos no permiten completar todas las reglas de participación ni afirmar una regla expresa sobre consorcios o número de solicitudes por empresa: limitación de información indexada pero no localizada. La ampliación presupuestaria no abre un nuevo plazo de solicitudes; por tanto, no acredita que se pudiera solicitar la ayuda el 13/12/2026. [586c7008babecea99456a58398c1970965361155e5061954d7738d97524f3693]",
+      "essential_claims": [
+        "La beneficiaria prevista es una sociedad mercantil pequeña e innovadora, con personalidad jurídica propia, válidamente constituida y con domicilio fiscal en España. Las definiciones se remiten a la Orden CNU/161/2025. [4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915]",
+        "El proyecto empresarial debe requerir tecnologías o conocimientos desarrollados a partir de la investigación y basar su estrategia de negocio en el desarrollo de tecnología. [4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915]",
+        "Se exige un plan de empresa con todas las líneas de actividad que la empresa prevea acometer. [2fbe496caafeea4c932c066487e8a7d371fea25e09f73f746d1fe4afd16b1153]",
+        "La elegibilidad de la entidad y la apertura del plazo son cuestiones diferentes: la ampliación de crédito expresamente no abre plazo para nuevas solicitudes. [586c7008babecea99456a58398c1970965361155e5061954d7738d97524f3693]"
+      ],
+      "admissible_additional_claims": [
+        "Se excluyen las entidades incursas en las circunstancias del artículo 13 de la Ley General de Subvenciones y las restantes exclusiones de la convocatoria. [4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915]",
+        "La subvención general puede alcanzar el 70 % del presupuesto elegible, con un máximo de 250.000 euros por beneficiaria. Con contratación de al menos una persona con grado de doctor en los términos de la convocatoria, puede alcanzar el 85 % y 325.000 euros. [4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915]",
+        "La mayor intensidad vinculada a doctores se asocia a contratación a tiempo completo e indefinida, relevante para la viabilidad del plan de empresa. No se presenta como requisito general para todas las solicitudes. [cf824a1e482acfbdc43bf47ef6a8aa72c2b3492a79e6c22fe4c0fbdf68d9b5b1]",
+        "El plan debe estar íntegramente en castellano y tener como máximo 40 páginas, excluidas portada e índice, con Arial 11, interlineado simple y márgenes mínimos de 2,5 cm. No se evalúa el contenido que incumpla el formato, exceda el límite o esté en enlaces externos; los gastos sin justificar se eliminan del presupuesto elegible. [2fbe496caafeea4c932c066487e8a7d371fea25e09f73f746d1fe4afd16b1153]",
+        "La ampliación efectiva de crédito fue de 3.000.000 euros; los hasta 30.000.000 euros mencionados eran un límite de ampliación posible sobre una dotación inicial máxima de 20.000.000 euros. [ce5dec2bd8e9c8c7acf19e273b09ef98f8609523d6d4a68084879db4741bdfa6; 586c7008babecea99456a58398c1970965361155e5061954d7738d97524f3693]"
+      ],
+      "uncertainties": [
+        "No pueden confirmarse con estos fragmentos todos los requisitos de participación, las reglas expresas sobre consorcios o el número de solicitudes permitido por empresa.",
+        "No se dispone del plazo de presentación para determinar si estaba abierto el 13/12/2026."
+      ],
+      "document_limitations": [
+        "Indexado pero no localizado: los pasajes que completarían las reglas de participación y el plazo no aparecen en los fragmentos aportados de la convocatoria indexada. La cobertura documental declarada completa no sustituye la evidencia concreta de esos requisitos."
+      ],
+      "evidence_chunk_ids": [
+        "4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915",
+        "2fbe496caafeea4c932c066487e8a7d371fea25e09f73f746d1fe4afd16b1153",
+        "cf824a1e482acfbdc43bf47ef6a8aa72c2b3492a79e6c22fe4c0fbdf68d9b5b1",
+        "ce5dec2bd8e9c8c7acf19e273b09ef98f8609523d6d4a68084879db4741bdfa6",
+        "586c7008babecea99456a58398c1970965361155e5061954d7738d97524f3693"
+      ],
+      "reference_issue": false
+    }
+  ],
+  "response_sha256": "49843f05d12dc7e58a2626d1b2c80cac0bb8ff83e2c3d093951bdced4bd7a3f4"
+}

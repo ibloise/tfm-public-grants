@@ -1,0 +1,1527 @@
+{
+  "execution_id": "eval005b-20261214T080950Z",
+  "state": "completed_with_failures",
+  "entries": {
+    "A:D01": {
+      "configuration_id": "A",
+      "scenario_id": "D01",
+      "conversation_id": "52949147-1c21-4cec-81fe-079c41c9ed42",
+      "state": "completed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:09:50.259340+00:00",
+      "finished_at_utc": "2026-12-14T08:10:10.086816+00:00",
+      "turn_ids": [
+        "104bb46a-03d7-4975-a5b2-31adb4fb7a3b"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-D01-52949147-1c21-4cec-81fe-079c41c9ed42.zip",
+      "error": null
+    },
+    "A:R01": {
+      "configuration_id": "A",
+      "scenario_id": "R01",
+      "conversation_id": "04c4f4ac-febe-4df7-8296-358907215c73",
+      "state": "completed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:10:10.094932+00:00",
+      "finished_at_utc": "2026-12-14T08:10:18.733276+00:00",
+      "turn_ids": [
+        "e4331065-062c-45b0-a4a7-94a7ceb50397"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R01-04c4f4ac-febe-4df7-8296-358907215c73.zip",
+      "error": null
+    },
+    "A:E01": {
+      "configuration_id": "A",
+      "scenario_id": "E01",
+      "conversation_id": "ee390fe4-ff08-49de-8e9a-d720f8c1449c",
+      "state": "completed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:10:18.741598+00:00",
+      "finished_at_utc": "2026-12-14T08:10:40.864040+00:00",
+      "turn_ids": [
+        "fc9d0e15-d91b-4366-b3e6-bf0d613dc6b2"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E01-ee390fe4-ff08-49de-8e9a-d720f8c1449c.zip",
+      "error": null
+    },
+    "A:M01": {
+      "configuration_id": "A",
+      "scenario_id": "M01",
+      "conversation_id": "e43eb2af-76d5-4cd0-ab80-e9ac3844b3a5",
+      "state": "completed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:10:40.871096+00:00",
+      "finished_at_utc": "2026-12-14T08:12:07.013719+00:00",
+      "turn_ids": [
+        "b0374b97-4368-4280-9bc2-c64948d40e9f",
+        "2d048eed-e508-4902-82f3-672c78bf0b23",
+        "5c6c95da-024c-415d-9880-3a889be0dc2d"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-M01-e43eb2af-76d5-4cd0-ab80-e9ac3844b3a5.zip",
+      "error": null
+    },
+    "B:D01": {
+      "configuration_id": "B",
+      "scenario_id": "D01",
+      "conversation_id": "eeb8638a-9b6e-4d2a-a027-878141de7246",
+      "state": "completed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:12:07.025813+00:00",
+      "finished_at_utc": "2026-12-14T08:12:19.961698+00:00",
+      "turn_ids": [
+        "dc6a0a3e-d8d7-4b3f-a481-6c09284e5f6a"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-D01-eeb8638a-9b6e-4d2a-a027-878141de7246.zip",
+      "error": null
+    },
+    "B:R01": {
+      "configuration_id": "B",
+      "scenario_id": "R01",
+      "conversation_id": "eaffea18-d8ae-4c32-a0a4-88fc4beaa423",
+      "state": "failed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:12:19.970056+00:00",
+      "finished_at_utc": "2026-12-14T08:12:24.860866+00:00",
+      "turn_ids": [
+        "2c50eccc-5125-4b38-bacb-9b8e02a9fb49"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R01-eaffea18-d8ae-4c32-a0a4-88fc4beaa423.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:E01": {
+      "configuration_id": "B",
+      "scenario_id": "E01",
+      "conversation_id": "52fe2343-d084-4c94-a5e7-c7c350ee3e21",
+      "state": "completed",
+      "retry_count": 1,
+      "attempt_history": [
+        {
+          "configuration_id": "B",
+          "scenario_id": "E01",
+          "conversation_id": "edeb86ed-c492-4e40-97e7-95ab78accb1b",
+          "state": "failed",
+          "retry_count": 0,
+          "started_at_utc": "2026-12-14T08:12:24.870488+00:00",
+          "finished_at_utc": "2026-12-14T08:17:47.019727+00:00",
+          "turn_ids": [
+            "6e7b4b8c-78bd-4915-ae1e-e09e848769eb"
+          ],
+          "export_path": "reports/eval-005b/conversation-exports/B-E01-edeb86ed-c492-4e40-97e7-95ab78accb1b.zip",
+          "error": {
+            "type": "agent_turn_failed",
+            "message": "failed"
+          }
+        }
+      ],
+      "started_at_utc": "2026-12-14T08:33:09.943747+00:00",
+      "finished_at_utc": "2026-12-14T08:33:34.058641+00:00",
+      "turn_ids": [
+        "b3940e81-08ab-412b-9ff8-e3a32c1d60a9"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E01-52fe2343-d084-4c94-a5e7-c7c350ee3e21.zip",
+      "error": null
+    },
+    "B:M01": {
+      "configuration_id": "B",
+      "scenario_id": "M01",
+      "conversation_id": "fb8c59f8-fb2a-497e-a46f-53859766418a",
+      "state": "completed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:17:47.063499+00:00",
+      "finished_at_utc": "2026-12-14T08:26:09.894607+00:00",
+      "turn_ids": [
+        "96c6a3c7-123c-4d33-b791-9249fba4e573",
+        "7f2bd1b5-888b-4452-b234-27e5d4f8b362",
+        "5704b23d-8f19-41c8-9456-5bb4d0164fff"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-M01-fb8c59f8-fb2a-497e-a46f-53859766418a.zip",
+      "error": null
+    },
+    "C:D01": {
+      "configuration_id": "C",
+      "scenario_id": "D01",
+      "conversation_id": "b2483926-5fad-407a-8ab0-88556d43cd9f",
+      "state": "failed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:26:09.905649+00:00",
+      "finished_at_utc": "2026-12-14T08:26:33.695015+00:00",
+      "turn_ids": [
+        "c3704666-f5da-4d2a-ad55-dce73624e2ac"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-D01-b2483926-5fad-407a-8ab0-88556d43cd9f.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R01": {
+      "configuration_id": "C",
+      "scenario_id": "R01",
+      "conversation_id": "fb7f2adb-192b-4424-b59c-85e2b697edbd",
+      "state": "failed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:26:33.704314+00:00",
+      "finished_at_utc": "2026-12-14T08:26:52.741911+00:00",
+      "turn_ids": [
+        "d13a4bc3-b97e-4b1d-a332-ba23c168efac"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R01-fb7f2adb-192b-4424-b59c-85e2b697edbd.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E01": {
+      "configuration_id": "C",
+      "scenario_id": "E01",
+      "conversation_id": "f2b3e112-42e5-4818-8a82-65d49821444b",
+      "state": "failed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:26:52.749971+00:00",
+      "finished_at_utc": "2026-12-14T08:27:21.939514+00:00",
+      "turn_ids": [
+        "685b5a38-35cc-44d5-9fae-477c08e110a0"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E01-f2b3e112-42e5-4818-8a82-65d49821444b.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:M01": {
+      "configuration_id": "C",
+      "scenario_id": "M01",
+      "conversation_id": "8abd700e-6aa1-4519-9685-c012bbd81683",
+      "state": "failed",
+      "retry_count": 0,
+      "started_at_utc": "2026-12-14T08:27:21.947608+00:00",
+      "finished_at_utc": "2026-12-14T08:27:39.690624+00:00",
+      "turn_ids": [
+        "e9df41d7-6e33-420a-af9a-8fae829228bf"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-M01-8abd700e-6aa1-4519-9685-c012bbd81683.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:D02": {
+      "configuration_id": "A",
+      "scenario_id": "D02",
+      "conversation_id": "490f6e7b-2eb5-4dbb-9ec0-8f660de33145",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:37:23.299556+00:00",
+      "finished_at_utc": "2026-12-14T08:37:38.175602+00:00",
+      "turn_ids": [
+        "2697f1d2-b111-4a58-abbe-81273f6b5672"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-D02-490f6e7b-2eb5-4dbb-9ec0-8f660de33145.zip",
+      "error": null
+    },
+    "A:D03": {
+      "configuration_id": "A",
+      "scenario_id": "D03",
+      "conversation_id": "5f2c95c2-83e6-4520-a877-62e5d7bf011d",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:37:38.185277+00:00",
+      "finished_at_utc": "2026-12-14T08:37:46.997038+00:00",
+      "turn_ids": [
+        "e26f4731-d06c-41cc-991d-1dabcf372720"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-D03-5f2c95c2-83e6-4520-a877-62e5d7bf011d.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:D04": {
+      "configuration_id": "A",
+      "scenario_id": "D04",
+      "conversation_id": "969a3742-9a9e-4229-8b45-b631c2d36b2e",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:37:47.006611+00:00",
+      "finished_at_utc": "2026-12-14T08:37:57.294815+00:00",
+      "turn_ids": [
+        "f3983d5e-2010-4709-b4a2-2e8cf5476740"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-D04-969a3742-9a9e-4229-8b45-b631c2d36b2e.zip",
+      "error": null
+    },
+    "A:D05": {
+      "configuration_id": "A",
+      "scenario_id": "D05",
+      "conversation_id": "3050218d-d754-4d04-8601-a6fe1794a06c",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:37:57.303284+00:00",
+      "finished_at_utc": "2026-12-14T08:38:08.236258+00:00",
+      "turn_ids": [
+        "5abcabf3-23cd-4a9a-84e4-bb4270c4d7b5"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-D05-3050218d-d754-4d04-8601-a6fe1794a06c.zip",
+      "error": null
+    },
+    "A:D06": {
+      "configuration_id": "A",
+      "scenario_id": "D06",
+      "conversation_id": "4fe66662-5d6d-47a6-b42f-5db9fb1705cf",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:38:08.247312+00:00",
+      "finished_at_utc": "2026-12-14T08:38:20.002435+00:00",
+      "turn_ids": [
+        "88d985ec-1152-4725-b46d-a41fce283fa7"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-D06-4fe66662-5d6d-47a6-b42f-5db9fb1705cf.zip",
+      "error": null
+    },
+    "A:R02": {
+      "configuration_id": "A",
+      "scenario_id": "R02",
+      "conversation_id": "8a9b0f7d-b6c6-499c-98fa-72ca4114befd",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:38:20.012773+00:00",
+      "finished_at_utc": "2026-12-14T08:39:17.094618+00:00",
+      "turn_ids": [
+        "409b5fdf-bd47-4007-a933-2a5f392ed753"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R02-8a9b0f7d-b6c6-499c-98fa-72ca4114befd.zip",
+      "error": null
+    },
+    "A:R03": {
+      "configuration_id": "A",
+      "scenario_id": "R03",
+      "conversation_id": "3a002a64-56b7-497e-b2d7-afa0d52d50cc",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:39:17.107529+00:00",
+      "finished_at_utc": "2026-12-14T08:39:22.411270+00:00",
+      "turn_ids": [
+        "8c21726a-818e-4bf8-b657-73c43db53442"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R03-3a002a64-56b7-497e-b2d7-afa0d52d50cc.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:R04": {
+      "configuration_id": "A",
+      "scenario_id": "R04",
+      "conversation_id": "8de5d154-5969-4af2-bc4d-99edb9f2d858",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:39:22.420917+00:00",
+      "finished_at_utc": "2026-12-14T08:39:38.797654+00:00",
+      "turn_ids": [
+        "b103b589-65a2-4dea-bf67-a770854908e4"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R04-8de5d154-5969-4af2-bc4d-99edb9f2d858.zip",
+      "error": null
+    },
+    "A:R05": {
+      "configuration_id": "A",
+      "scenario_id": "R05",
+      "conversation_id": "93a6c10f-c664-4524-b8ae-d88c3bf03cb7",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:39:38.810537+00:00",
+      "finished_at_utc": "2026-12-14T08:40:34.066574+00:00",
+      "turn_ids": [
+        "6f1a892e-e945-42e6-86d5-c8ebfc5a3083"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R05-93a6c10f-c664-4524-b8ae-d88c3bf03cb7.zip",
+      "error": null
+    },
+    "A:R06": {
+      "configuration_id": "A",
+      "scenario_id": "R06",
+      "conversation_id": "9ca8acc6-308d-4c12-8b9b-87f7f7c1b2ff",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:40:34.077021+00:00",
+      "finished_at_utc": "2026-12-14T08:40:47.035482+00:00",
+      "turn_ids": [
+        "0a332a7d-c6ff-45e9-9c34-7384914699ec"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R06-9ca8acc6-308d-4c12-8b9b-87f7f7c1b2ff.zip",
+      "error": null
+    },
+    "A:R07": {
+      "configuration_id": "A",
+      "scenario_id": "R07",
+      "conversation_id": "a7fbe748-9b63-4574-af7e-b48042709bcd",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:40:47.047678+00:00",
+      "finished_at_utc": "2026-12-14T08:40:52.321357+00:00",
+      "turn_ids": [
+        "a8e5f8d0-2e8f-4f77-898a-8a330ea9ef7d"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R07-a7fbe748-9b63-4574-af7e-b48042709bcd.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:R08": {
+      "configuration_id": "A",
+      "scenario_id": "R08",
+      "conversation_id": "1ad6b4e2-2ad0-4ae9-a4fe-cf6cc3d6b847",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:40:52.332595+00:00",
+      "finished_at_utc": "2026-12-14T08:40:59.035442+00:00",
+      "turn_ids": [
+        "49fa7ed2-e75b-4dc4-80d8-bd5ad9bac52c"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R08-1ad6b4e2-2ad0-4ae9-a4fe-cf6cc3d6b847.zip",
+      "error": null
+    },
+    "A:R09": {
+      "configuration_id": "A",
+      "scenario_id": "R09",
+      "conversation_id": "b2e0656c-c7f8-4d13-881c-88a44a2c8714",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:40:59.045533+00:00",
+      "finished_at_utc": "2026-12-14T08:41:11.186488+00:00",
+      "turn_ids": [
+        "f15a3bd2-c034-418f-baaf-4854cbd574a4"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R09-b2e0656c-c7f8-4d13-881c-88a44a2c8714.zip",
+      "error": null
+    },
+    "A:R10": {
+      "configuration_id": "A",
+      "scenario_id": "R10",
+      "conversation_id": "663889e8-de86-456c-8118-08f8eddb6161",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:41:11.196306+00:00",
+      "finished_at_utc": "2026-12-14T08:42:05.209515+00:00",
+      "turn_ids": [
+        "fdf6651d-9791-4b6c-91e7-d6af5061b41c"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R10-663889e8-de86-456c-8118-08f8eddb6161.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:R11": {
+      "configuration_id": "A",
+      "scenario_id": "R11",
+      "conversation_id": "3392542b-5ab3-4ea1-8597-6215ba0acb23",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:42:05.219854+00:00",
+      "finished_at_utc": "2026-12-14T08:42:41.948325+00:00",
+      "turn_ids": [
+        "ff7c046f-a0e0-4b50-9f43-7ea7a19522e9"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R11-3392542b-5ab3-4ea1-8597-6215ba0acb23.zip",
+      "error": null
+    },
+    "A:R12": {
+      "configuration_id": "A",
+      "scenario_id": "R12",
+      "conversation_id": "b56e96bf-124d-4a0d-b3e1-47cf7c653a77",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:42:41.959305+00:00",
+      "finished_at_utc": "2026-12-14T08:43:01.073167+00:00",
+      "turn_ids": [
+        "de16018f-a9e6-4e01-9ea9-791056e3e94f"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-R12-b56e96bf-124d-4a0d-b3e1-47cf7c653a77.zip",
+      "error": null
+    },
+    "A:E02": {
+      "configuration_id": "A",
+      "scenario_id": "E02",
+      "conversation_id": "75173083-915c-4990-af40-2c8c4b9715af",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:43:01.085698+00:00",
+      "finished_at_utc": "2026-12-14T08:43:14.581960+00:00",
+      "turn_ids": [
+        "25c03b4d-01f5-4f04-b459-5c4697b2c662"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E02-75173083-915c-4990-af40-2c8c4b9715af.zip",
+      "error": null
+    },
+    "A:E03": {
+      "configuration_id": "A",
+      "scenario_id": "E03",
+      "conversation_id": "a7e8223f-4138-46c0-83d3-3c7f50c4e1da",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:43:14.593103+00:00",
+      "finished_at_utc": "2026-12-14T08:43:22.060425+00:00",
+      "turn_ids": [
+        "a6d67a69-885b-4a66-92f3-039432443e7d"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E03-a7e8223f-4138-46c0-83d3-3c7f50c4e1da.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:E04": {
+      "configuration_id": "A",
+      "scenario_id": "E04",
+      "conversation_id": "72bc1495-13a2-41e8-bc63-deac4f971c4a",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:43:22.071664+00:00",
+      "finished_at_utc": "2026-12-14T08:43:36.317273+00:00",
+      "turn_ids": [
+        "c96464e5-fd0d-46ed-a7ef-91f139fe179c"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E04-72bc1495-13a2-41e8-bc63-deac4f971c4a.zip",
+      "error": null
+    },
+    "A:E05": {
+      "configuration_id": "A",
+      "scenario_id": "E05",
+      "conversation_id": "b01eca37-486b-408e-8a34-049254b9fa9c",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:43:36.329933+00:00",
+      "finished_at_utc": "2026-12-14T08:43:43.853624+00:00",
+      "turn_ids": [
+        "0449a309-0312-4baa-bdec-b813a9b21e78"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E05-b01eca37-486b-408e-8a34-049254b9fa9c.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:E06": {
+      "configuration_id": "A",
+      "scenario_id": "E06",
+      "conversation_id": "2d24d9be-8b50-47fe-bbf9-3fa97379feec",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:43:43.864372+00:00",
+      "finished_at_utc": "2026-12-14T08:43:51.416894+00:00",
+      "turn_ids": [
+        "c825b934-61fe-44f7-a23b-279fac47777f"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E06-2d24d9be-8b50-47fe-bbf9-3fa97379feec.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:E07": {
+      "configuration_id": "A",
+      "scenario_id": "E07",
+      "conversation_id": "f2857e31-4c0e-403e-b4d9-a060eeeb48d8",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:43:51.429218+00:00",
+      "finished_at_utc": "2026-12-14T08:43:58.859324+00:00",
+      "turn_ids": [
+        "f09d0a90-ed83-4cac-a28c-53137838370b"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E07-f2857e31-4c0e-403e-b4d9-a060eeeb48d8.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:E08": {
+      "configuration_id": "A",
+      "scenario_id": "E08",
+      "conversation_id": "91d9c8d7-087e-430b-989c-aeede750e2ab",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:43:58.869366+00:00",
+      "finished_at_utc": "2026-12-14T08:44:14.283157+00:00",
+      "turn_ids": [
+        "3f591c3b-741c-48de-b2bb-0e3a64b9446e"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-E08-91d9c8d7-087e-430b-989c-aeede750e2ab.zip",
+      "error": null
+    },
+    "A:M02": {
+      "configuration_id": "A",
+      "scenario_id": "M02",
+      "conversation_id": "6ec7ec15-aba9-4929-92bb-c3f483fc7b5d",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:44:14.293766+00:00",
+      "finished_at_utc": "2026-12-14T08:44:37.360008+00:00",
+      "turn_ids": [
+        "a83517e4-ec2a-496a-b131-aef1b7b0b36c",
+        "d28efb7f-ca43-43ea-8ea0-a28a3587b7cc",
+        "4e43a92b-0236-4d73-bd63-bbc8ec1abfcf"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-M02-6ec7ec15-aba9-4929-92bb-c3f483fc7b5d.zip",
+      "error": null
+    },
+    "A:M03": {
+      "configuration_id": "A",
+      "scenario_id": "M03",
+      "conversation_id": "a5a645e1-e030-43f1-8cfa-5b7b9b68f5a9",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:44:37.374128+00:00",
+      "finished_at_utc": "2026-12-14T08:44:45.347627+00:00",
+      "turn_ids": [
+        "85a01f6d-2b19-4af9-b9ff-05caff59bd2e"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-M03-a5a645e1-e030-43f1-8cfa-5b7b9b68f5a9.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "A:M04": {
+      "configuration_id": "A",
+      "scenario_id": "M04",
+      "conversation_id": "021075f4-ff21-4075-a03d-672f3a2cb561",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:44:45.358184+00:00",
+      "finished_at_utc": "2026-12-14T08:46:04.442681+00:00",
+      "turn_ids": [
+        "9f231359-17c9-4855-81a2-bde167aae02c",
+        "9b201052-586e-4e65-ac5c-7256d00c67b5",
+        "f25f7d7e-bffb-4594-91c7-8c1a8d2714f3"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/A-M04-021075f4-ff21-4075-a03d-672f3a2cb561.zip",
+      "error": null
+    },
+    "B:D02": {
+      "configuration_id": "B",
+      "scenario_id": "D02",
+      "conversation_id": "096d2308-50a0-4c6d-83d6-7ea2e9507e26",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:46:04.458555+00:00",
+      "finished_at_utc": "2026-12-14T08:46:22.433015+00:00",
+      "turn_ids": [
+        "15cb600c-5e4d-44c1-81e5-deaeda1416eb"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-D02-096d2308-50a0-4c6d-83d6-7ea2e9507e26.zip",
+      "error": null
+    },
+    "B:D03": {
+      "configuration_id": "B",
+      "scenario_id": "D03",
+      "conversation_id": "889498fa-9a78-46e6-85ec-af2c0d451b1c",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:46:22.446139+00:00",
+      "finished_at_utc": "2026-12-14T08:46:31.172148+00:00",
+      "turn_ids": [
+        "e3faaf7f-c20e-423f-9a7a-c4313617253e"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-D03-889498fa-9a78-46e6-85ec-af2c0d451b1c.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:D04": {
+      "configuration_id": "B",
+      "scenario_id": "D04",
+      "conversation_id": "c84b73c0-6943-4b99-bb3a-3ab133a844e6",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:46:31.187544+00:00",
+      "finished_at_utc": "2026-12-14T08:46:42.478238+00:00",
+      "turn_ids": [
+        "55020939-2410-4ef0-b705-e0d198196e81"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-D04-c84b73c0-6943-4b99-bb3a-3ab133a844e6.zip",
+      "error": null
+    },
+    "B:D05": {
+      "configuration_id": "B",
+      "scenario_id": "D05",
+      "conversation_id": "9c722d5f-34bf-4b11-992f-fda74a278a26",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:46:42.492673+00:00",
+      "finished_at_utc": "2026-12-14T08:46:58.559105+00:00",
+      "turn_ids": [
+        "1002b2ca-b98d-468a-857e-3b04a42e036b"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-D05-9c722d5f-34bf-4b11-992f-fda74a278a26.zip",
+      "error": null
+    },
+    "B:D06": {
+      "configuration_id": "B",
+      "scenario_id": "D06",
+      "conversation_id": "4c09a521-da8b-40c6-899c-a6f0ba649b78",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:46:58.572025+00:00",
+      "finished_at_utc": "2026-12-14T08:47:08.687687+00:00",
+      "turn_ids": [
+        "7e05cfe9-12b7-4de4-bc00-7484e4db2721"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-D06-4c09a521-da8b-40c6-899c-a6f0ba649b78.zip",
+      "error": null
+    },
+    "B:R02": {
+      "configuration_id": "B",
+      "scenario_id": "R02",
+      "conversation_id": "204c2251-5b4d-42fc-a2d5-23774af4e4eb",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:47:08.700432+00:00",
+      "finished_at_utc": "2026-12-14T08:48:18.176370+00:00",
+      "turn_ids": [
+        "1844be94-4382-4392-b50d-b36879c8eec3"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R02-204c2251-5b4d-42fc-a2d5-23774af4e4eb.zip",
+      "error": null
+    },
+    "B:R03": {
+      "configuration_id": "B",
+      "scenario_id": "R03",
+      "conversation_id": "8d2d2c64-2165-46f8-b674-14150a8006f5",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:48:18.191395+00:00",
+      "finished_at_utc": "2026-12-14T08:48:23.524750+00:00",
+      "turn_ids": [
+        "c963181b-9705-4402-b7a2-9eac08c49d86"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R03-8d2d2c64-2165-46f8-b674-14150a8006f5.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:R04": {
+      "configuration_id": "B",
+      "scenario_id": "R04",
+      "conversation_id": "aba63a1f-502b-4a2f-9af9-5104ea5e3db6",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:48:23.540432+00:00",
+      "finished_at_utc": "2026-12-14T08:48:28.889880+00:00",
+      "turn_ids": [
+        "56881417-31a9-4d78-b595-d03f0895526b"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R04-aba63a1f-502b-4a2f-9af9-5104ea5e3db6.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:R05": {
+      "configuration_id": "B",
+      "scenario_id": "R05",
+      "conversation_id": "f843d8fb-e2d7-47c1-9c8b-c08388e53624",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:48:28.901853+00:00",
+      "finished_at_utc": "2026-12-14T08:49:12.292403+00:00",
+      "turn_ids": [
+        "78a351cc-546f-4cb7-8dce-fcbe5b9154fc"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R05-f843d8fb-e2d7-47c1-9c8b-c08388e53624.zip",
+      "error": null
+    },
+    "B:R06": {
+      "configuration_id": "B",
+      "scenario_id": "R06",
+      "conversation_id": "025a6dc1-468d-41b8-8ce8-f0606ed7e74c",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:49:12.306558+00:00",
+      "finished_at_utc": "2026-12-14T08:49:25.513716+00:00",
+      "turn_ids": [
+        "9e52d823-32c5-49d8-9582-c7e7b43807f9"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R06-025a6dc1-468d-41b8-8ce8-f0606ed7e74c.zip",
+      "error": null
+    },
+    "B:R07": {
+      "configuration_id": "B",
+      "scenario_id": "R07",
+      "conversation_id": "28012967-4bfd-4995-860f-ef8ea581ce8a",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:49:25.526661+00:00",
+      "finished_at_utc": "2026-12-14T08:50:08.305615+00:00",
+      "turn_ids": [
+        "bc4a98ec-cfee-41b6-a993-351336997c1c"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R07-28012967-4bfd-4995-860f-ef8ea581ce8a.zip",
+      "error": null
+    },
+    "B:R08": {
+      "configuration_id": "B",
+      "scenario_id": "R08",
+      "conversation_id": "287c28f6-7f5e-4ef2-b101-eb6b254f1f37",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:50:08.320035+00:00",
+      "finished_at_utc": "2026-12-14T08:50:19.090434+00:00",
+      "turn_ids": [
+        "f48c0e50-d85f-490f-a615-e345989815c5"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R08-287c28f6-7f5e-4ef2-b101-eb6b254f1f37.zip",
+      "error": null
+    },
+    "B:R09": {
+      "configuration_id": "B",
+      "scenario_id": "R09",
+      "conversation_id": "35895ecc-e916-4108-a7ae-f1538583ba7e",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:50:19.103728+00:00",
+      "finished_at_utc": "2026-12-14T08:50:26.576959+00:00",
+      "turn_ids": [
+        "368b11e2-8b86-4ded-920b-4c3c84116923"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R09-35895ecc-e916-4108-a7ae-f1538583ba7e.zip",
+      "error": null
+    },
+    "B:R10": {
+      "configuration_id": "B",
+      "scenario_id": "R10",
+      "conversation_id": "36aa1c11-7db3-478f-8076-59c7fc7d4736",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:50:26.591390+00:00",
+      "finished_at_utc": "2026-12-14T08:51:06.651219+00:00",
+      "turn_ids": [
+        "570ffbfc-e472-4619-85f9-c04b8b0e1983"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R10-36aa1c11-7db3-478f-8076-59c7fc7d4736.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:R11": {
+      "configuration_id": "B",
+      "scenario_id": "R11",
+      "conversation_id": "e1acd473-164e-4cf7-9e05-fc9a3809bf1f",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:51:06.665217+00:00",
+      "finished_at_utc": "2026-12-14T08:51:44.528137+00:00",
+      "turn_ids": [
+        "aed0a243-104b-43a6-a69e-30cccb35c19d"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R11-e1acd473-164e-4cf7-9e05-fc9a3809bf1f.zip",
+      "error": null
+    },
+    "B:R12": {
+      "configuration_id": "B",
+      "scenario_id": "R12",
+      "conversation_id": "44d1cdc0-11f9-4a90-b3d8-4e93669e1165",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:51:44.542739+00:00",
+      "finished_at_utc": "2026-12-14T08:52:01.961983+00:00",
+      "turn_ids": [
+        "f9ff5b71-df51-4625-bd97-823f3c9a56e4"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-R12-44d1cdc0-11f9-4a90-b3d8-4e93669e1165.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:E02": {
+      "configuration_id": "B",
+      "scenario_id": "E02",
+      "conversation_id": "8d866ad3-9529-45a2-9900-6813ba3c5606",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:52:01.975669+00:00",
+      "finished_at_utc": "2026-12-14T08:52:26.772866+00:00",
+      "turn_ids": [
+        "71078d73-2e6a-43b6-90be-c645ad436607"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E02-8d866ad3-9529-45a2-9900-6813ba3c5606.zip",
+      "error": null
+    },
+    "B:E03": {
+      "configuration_id": "B",
+      "scenario_id": "E03",
+      "conversation_id": "c0a36d93-1248-45d6-a7a7-e6442f1033d3",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:52:26.787756+00:00",
+      "finished_at_utc": "2026-12-14T08:52:34.454634+00:00",
+      "turn_ids": [
+        "0f01c503-9e54-4c75-ba4f-00f57347e619"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E03-c0a36d93-1248-45d6-a7a7-e6442f1033d3.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:E04": {
+      "configuration_id": "B",
+      "scenario_id": "E04",
+      "conversation_id": "b85acb0c-4fc7-41e0-8b38-ecdd03fbc670",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:52:34.469634+00:00",
+      "finished_at_utc": "2026-12-14T08:52:47.216323+00:00",
+      "turn_ids": [
+        "e39d18e2-76ca-464a-b666-5d24144c7788"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E04-b85acb0c-4fc7-41e0-8b38-ecdd03fbc670.zip",
+      "error": null
+    },
+    "B:E05": {
+      "configuration_id": "B",
+      "scenario_id": "E05",
+      "conversation_id": "d7ff40c9-f2f5-4217-96e3-a2edec708fe1",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:52:47.230850+00:00",
+      "finished_at_utc": "2026-12-14T08:52:54.898159+00:00",
+      "turn_ids": [
+        "25a5283f-b354-4096-aa46-291b25909fd1"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E05-d7ff40c9-f2f5-4217-96e3-a2edec708fe1.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:E06": {
+      "configuration_id": "B",
+      "scenario_id": "E06",
+      "conversation_id": "78c68ea7-09e0-4601-98f8-7180f4dbf573",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:52:54.912564+00:00",
+      "finished_at_utc": "2026-12-14T08:53:01.759510+00:00",
+      "turn_ids": [
+        "3d9e3f38-fbc5-43be-ad6f-c623ce7f9817"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E06-78c68ea7-09e0-4601-98f8-7180f4dbf573.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:E07": {
+      "configuration_id": "B",
+      "scenario_id": "E07",
+      "conversation_id": "861486eb-d44e-4e2a-baeb-1537c94172f2",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:53:01.775524+00:00",
+      "finished_at_utc": "2026-12-14T08:53:10.078986+00:00",
+      "turn_ids": [
+        "c47076c9-ba5d-45ba-b100-eb7168971e26"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E07-861486eb-d44e-4e2a-baeb-1537c94172f2.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:E08": {
+      "configuration_id": "B",
+      "scenario_id": "E08",
+      "conversation_id": "3dff15d8-e3f7-4b76-9147-4f1ae7642e7e",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:53:10.093194+00:00",
+      "finished_at_utc": "2026-12-14T08:53:26.356578+00:00",
+      "turn_ids": [
+        "7b8954d2-9ef9-48db-bc7b-3d7814304ac8"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-E08-3dff15d8-e3f7-4b76-9147-4f1ae7642e7e.zip",
+      "error": null
+    },
+    "B:M02": {
+      "configuration_id": "B",
+      "scenario_id": "M02",
+      "conversation_id": "2f21174b-4465-45fe-a102-1e2577ae218e",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:53:26.371013+00:00",
+      "finished_at_utc": "2026-12-14T08:53:53.467829+00:00",
+      "turn_ids": [
+        "2c3de121-bb97-406a-ac5e-f3f7e2f8148a",
+        "5af5d7dd-6625-44ce-8916-10d5b0cbeae4",
+        "9f9f2d3c-dbbb-4348-82a0-5281e752d990"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-M02-2f21174b-4465-45fe-a102-1e2577ae218e.zip",
+      "error": null
+    },
+    "B:M03": {
+      "configuration_id": "B",
+      "scenario_id": "M03",
+      "conversation_id": "cdcdaf86-71d9-4887-8b9c-fa5928f88cd5",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:53:53.483846+00:00",
+      "finished_at_utc": "2026-12-14T08:54:01.489255+00:00",
+      "turn_ids": [
+        "a0e6d8c2-ee4d-44f8-bc4f-8ed3fc7b08ef"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-M03-cdcdaf86-71d9-4887-8b9c-fa5928f88cd5.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "B:M04": {
+      "configuration_id": "B",
+      "scenario_id": "M04",
+      "conversation_id": "3d3ffda9-e649-4c9e-8538-8c5dabc5ae53",
+      "state": "completed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:54:01.503540+00:00",
+      "finished_at_utc": "2026-12-14T08:54:43.126769+00:00",
+      "turn_ids": [
+        "e2fc29e2-fd8b-4bdc-a951-c9d9cb29d21a",
+        "844908c2-a3cb-4671-966e-f00c1f9ad653",
+        "f95a3d8b-df3d-4eb8-8c09-feac7ba20763"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/B-M04-3d3ffda9-e649-4c9e-8538-8c5dabc5ae53.zip",
+      "error": null
+    },
+    "C:D02": {
+      "configuration_id": "C",
+      "scenario_id": "D02",
+      "conversation_id": "59c19cfb-94ba-459e-87fe-9936d02c7759",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:54:43.148067+00:00",
+      "finished_at_utc": "2026-12-14T08:55:07.593554+00:00",
+      "turn_ids": [
+        "b229ae02-d3cf-4e3b-abd5-f7d00e9a0e8a"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-D02-59c19cfb-94ba-459e-87fe-9936d02c7759.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:D03": {
+      "configuration_id": "C",
+      "scenario_id": "D03",
+      "conversation_id": "1f671638-7d5f-4038-b5dd-ab7e8f29e07e",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:55:07.609849+00:00",
+      "finished_at_utc": "2026-12-14T08:55:31.364670+00:00",
+      "turn_ids": [
+        "8f34915c-ffcc-454a-90b4-a2c6179c20f3"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-D03-1f671638-7d5f-4038-b5dd-ab7e8f29e07e.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:D04": {
+      "configuration_id": "C",
+      "scenario_id": "D04",
+      "conversation_id": "5167d795-577d-49fa-b468-058db742c402",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:55:31.378299+00:00",
+      "finished_at_utc": "2026-12-14T08:55:47.777567+00:00",
+      "turn_ids": [
+        "34c3f38a-73f7-43f1-9d10-9cc5f19a9e26"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-D04-5167d795-577d-49fa-b468-058db742c402.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:D05": {
+      "configuration_id": "C",
+      "scenario_id": "D05",
+      "conversation_id": "ce46390f-2849-4ff3-9a87-ed8e5ba67a2e",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:55:47.793484+00:00",
+      "finished_at_utc": "2026-12-14T08:56:05.992136+00:00",
+      "turn_ids": [
+        "1b7837a8-21dd-44b3-84a9-11959e276535"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-D05-ce46390f-2849-4ff3-9a87-ed8e5ba67a2e.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:D06": {
+      "configuration_id": "C",
+      "scenario_id": "D06",
+      "conversation_id": "f0b3daa6-dd29-4127-9f36-8478e156f253",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:56:06.009239+00:00",
+      "finished_at_utc": "2026-12-14T08:56:31.527376+00:00",
+      "turn_ids": [
+        "348512fe-1e26-4969-9533-807b76a4692a"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-D06-f0b3daa6-dd29-4127-9f36-8478e156f253.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R02": {
+      "configuration_id": "C",
+      "scenario_id": "R02",
+      "conversation_id": "9e158c68-3549-4af5-baed-efc5e28eae62",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:56:31.544948+00:00",
+      "finished_at_utc": "2026-12-14T08:56:54.701070+00:00",
+      "turn_ids": [
+        "982405d0-2903-435f-a261-520f5c6ef58b"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R02-9e158c68-3549-4af5-baed-efc5e28eae62.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R03": {
+      "configuration_id": "C",
+      "scenario_id": "R03",
+      "conversation_id": "ebb8767b-75ea-4249-b2f4-2fa48236070c",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:56:54.716043+00:00",
+      "finished_at_utc": "2026-12-14T08:57:41.392032+00:00",
+      "turn_ids": [
+        "b90db8c1-0a06-4858-b11b-c2222da59ea0"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R03-ebb8767b-75ea-4249-b2f4-2fa48236070c.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R04": {
+      "configuration_id": "C",
+      "scenario_id": "R04",
+      "conversation_id": "c18a59ed-619e-45d0-9fc0-b01f81327057",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:57:41.407227+00:00",
+      "finished_at_utc": "2026-12-14T08:58:26.715197+00:00",
+      "turn_ids": [
+        "54105f46-eaaf-4fa9-8c07-b87e2e5feec8"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R04-c18a59ed-619e-45d0-9fc0-b01f81327057.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R05": {
+      "configuration_id": "C",
+      "scenario_id": "R05",
+      "conversation_id": "d31e5bf0-c06b-48ea-baac-96858bb20b0c",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:58:26.729796+00:00",
+      "finished_at_utc": "2026-12-14T08:58:48.464735+00:00",
+      "turn_ids": [
+        "f23d677f-6131-4b19-ac19-711b25d928a7"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R05-d31e5bf0-c06b-48ea-baac-96858bb20b0c.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R06": {
+      "configuration_id": "C",
+      "scenario_id": "R06",
+      "conversation_id": "3d2db8ae-a43e-4d79-b688-2132e492e6db",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:58:48.481632+00:00",
+      "finished_at_utc": "2026-12-14T08:59:29.462526+00:00",
+      "turn_ids": [
+        "a003270a-a812-44da-9103-746cce396cfc"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R06-3d2db8ae-a43e-4d79-b688-2132e492e6db.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R07": {
+      "configuration_id": "C",
+      "scenario_id": "R07",
+      "conversation_id": "832ff546-81e2-445e-9493-d43facb772b5",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:59:29.476853+00:00",
+      "finished_at_utc": "2026-12-14T08:59:53.299819+00:00",
+      "turn_ids": [
+        "006cb621-34f6-4946-966f-5cacd44cb6e5"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R07-832ff546-81e2-445e-9493-d43facb772b5.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R08": {
+      "configuration_id": "C",
+      "scenario_id": "R08",
+      "conversation_id": "3436ee4a-efce-469d-8e6c-7df852c07f85",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T08:59:53.314832+00:00",
+      "finished_at_utc": "2026-12-14T09:00:51.343434+00:00",
+      "turn_ids": [
+        "5e8466c0-7f07-4f1c-95e5-976d4109d960"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R08-3436ee4a-efce-469d-8e6c-7df852c07f85.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R09": {
+      "configuration_id": "C",
+      "scenario_id": "R09",
+      "conversation_id": "014527fb-15c1-4c7f-be21-8a761d04750c",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:00:51.358085+00:00",
+      "finished_at_utc": "2026-12-14T09:01:15.947621+00:00",
+      "turn_ids": [
+        "4dccaf7e-e999-425d-b1c2-00a58406e8cb"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R09-014527fb-15c1-4c7f-be21-8a761d04750c.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R10": {
+      "configuration_id": "C",
+      "scenario_id": "R10",
+      "conversation_id": "b6fffacf-275d-4666-9969-44b0a8ac2bb4",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:01:15.968722+00:00",
+      "finished_at_utc": "2026-12-14T09:01:43.691424+00:00",
+      "turn_ids": [
+        "a00abf78-d9b6-4182-a53e-12514408ce88"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R10-b6fffacf-275d-4666-9969-44b0a8ac2bb4.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R11": {
+      "configuration_id": "C",
+      "scenario_id": "R11",
+      "conversation_id": "795b3dc6-e1d4-4c84-ab2d-a30e288d7e06",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:01:43.710675+00:00",
+      "finished_at_utc": "2026-12-14T09:02:22.708157+00:00",
+      "turn_ids": [
+        "ce4516e2-6c6e-4059-b94c-a17b073067a0"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R11-795b3dc6-e1d4-4c84-ab2d-a30e288d7e06.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:R12": {
+      "configuration_id": "C",
+      "scenario_id": "R12",
+      "conversation_id": "33d29dad-b784-4191-b903-3bb9a722b97a",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:02:22.723849+00:00",
+      "finished_at_utc": "2026-12-14T09:02:49.002318+00:00",
+      "turn_ids": [
+        "84805fad-1b77-4d36-a5ba-ad29a93169f8"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-R12-33d29dad-b784-4191-b903-3bb9a722b97a.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E02": {
+      "configuration_id": "C",
+      "scenario_id": "E02",
+      "conversation_id": "44446deb-0599-4505-9c06-f7ff5b67f94f",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:02:49.016900+00:00",
+      "finished_at_utc": "2026-12-14T09:03:20.765103+00:00",
+      "turn_ids": [
+        "91e32e78-355a-4b64-b0c0-22903d441127"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E02-44446deb-0599-4505-9c06-f7ff5b67f94f.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E03": {
+      "configuration_id": "C",
+      "scenario_id": "E03",
+      "conversation_id": "8b159207-6799-4c2f-b5fe-e2c06d725159",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:03:20.780572+00:00",
+      "finished_at_utc": "2026-12-14T09:03:50.699181+00:00",
+      "turn_ids": [
+        "54639b20-b968-4bb9-9d50-9f917b98441e"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E03-8b159207-6799-4c2f-b5fe-e2c06d725159.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E04": {
+      "configuration_id": "C",
+      "scenario_id": "E04",
+      "conversation_id": "356f80ad-46b7-449a-8eb2-2bc4867d7996",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:03:50.716985+00:00",
+      "finished_at_utc": "2026-12-14T09:04:30.847172+00:00",
+      "turn_ids": [
+        "5bd7f368-e477-48cd-b961-9c51250b95de"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E04-356f80ad-46b7-449a-8eb2-2bc4867d7996.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E05": {
+      "configuration_id": "C",
+      "scenario_id": "E05",
+      "conversation_id": "ea36758b-aa4f-4042-a818-29f4066e8bc9",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:04:30.864141+00:00",
+      "finished_at_utc": "2026-12-14T09:04:59.380020+00:00",
+      "turn_ids": [
+        "94397fea-38bb-4093-8a39-279a6f324904"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E05-ea36758b-aa4f-4042-a818-29f4066e8bc9.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E06": {
+      "configuration_id": "C",
+      "scenario_id": "E06",
+      "conversation_id": "dedbe9ae-015b-4048-95fc-3f22f9ea14ab",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:04:59.394966+00:00",
+      "finished_at_utc": "2026-12-14T09:05:23.025331+00:00",
+      "turn_ids": [
+        "36749f19-1ace-4317-9aaa-9891cf7f9729"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E06-dedbe9ae-015b-4048-95fc-3f22f9ea14ab.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E07": {
+      "configuration_id": "C",
+      "scenario_id": "E07",
+      "conversation_id": "c5fb9cf7-777d-4857-bc8c-50bec7be3ad9",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:05:23.039758+00:00",
+      "finished_at_utc": "2026-12-14T09:06:04.482749+00:00",
+      "turn_ids": [
+        "56b1b5bd-944d-438e-a6b1-8df52694fbd1"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E07-c5fb9cf7-777d-4857-bc8c-50bec7be3ad9.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:E08": {
+      "configuration_id": "C",
+      "scenario_id": "E08",
+      "conversation_id": "ec5f433d-e72c-48ff-8ead-120fd951fbb0",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:06:04.497943+00:00",
+      "finished_at_utc": "2026-12-14T09:06:33.465696+00:00",
+      "turn_ids": [
+        "d3738cc2-8387-47e3-86eb-d2adb846c77c"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-E08-ec5f433d-e72c-48ff-8ead-120fd951fbb0.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:M02": {
+      "configuration_id": "C",
+      "scenario_id": "M02",
+      "conversation_id": "eaf68897-9b08-446b-8897-385030277870",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:06:33.481202+00:00",
+      "finished_at_utc": "2026-12-14T09:06:56.824759+00:00",
+      "turn_ids": [
+        "ca394dd7-aed8-467c-abbb-f1af8d5432e3"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-M02-eaf68897-9b08-446b-8897-385030277870.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:M03": {
+      "configuration_id": "C",
+      "scenario_id": "M03",
+      "conversation_id": "9dd981bf-2f6c-4205-bd6f-cda337e7000f",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:06:56.839825+00:00",
+      "finished_at_utc": "2026-12-14T09:07:31.942255+00:00",
+      "turn_ids": [
+        "4e1be371-70cd-479a-91dc-0820d5e0652d"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-M03-9dd981bf-2f6c-4205-bd6f-cda337e7000f.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    },
+    "C:M04": {
+      "configuration_id": "C",
+      "scenario_id": "M04",
+      "conversation_id": "db9dacbd-4c24-4d3e-b436-384d455444a4",
+      "state": "failed",
+      "retry_count": 0,
+      "attempt_history": [],
+      "started_at_utc": "2026-12-14T09:07:31.957417+00:00",
+      "finished_at_utc": "2026-12-14T09:08:10.686866+00:00",
+      "turn_ids": [
+        "c279fc75-eb4f-4803-8595-7055444e3d5c"
+      ],
+      "export_path": "reports/eval-005b/conversation-exports/C-M04-db9dacbd-4c24-4d3e-b436-384d455444a4.zip",
+      "error": {
+        "type": "agent_turn_failed",
+        "message": "failed"
+      }
+    }
+  },
+  "updated_at_utc": "2026-12-14T09:08:10.691150+00:00",
+  "finished_at_utc": "2026-12-14T09:08:10.699263+00:00"
+}

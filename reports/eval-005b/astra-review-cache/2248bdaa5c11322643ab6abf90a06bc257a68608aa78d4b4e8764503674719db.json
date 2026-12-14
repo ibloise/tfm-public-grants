@@ -1,0 +1,150 @@
+{
+  "items": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "relevance": "0",
+      "justification": "Su objeto es desplegar la red de centros nacionales de coordinación, no financiar la I+D de una pyme. Las menciones generales a IA y pymes no acreditan ese encaje.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "relevance": "0",
+      "justification": "Se centra en contaminación atmosférica agrícola, sin vínculo acreditado con la solución propuesta. El fragmento sobre «AI in Science» corresponde a otra convocatoria.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "relevance": "0",
+      "justification": "Financia una asociación europea cofinanciada sobre patrimonio cultural resiliente. No se acredita encaje con un proyecto empresarial de I+D en IA; las referencias a IA pertenecen a otros ámbitos del programa.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "relevance": "1",
+      "justification": "El título acredita innovación en IA mediante una RIA, próxima al proyecto solicitado. El encaje depende de abordar los retos y sectores prioritarios indicados; faltan condiciones específicas para confirmar la participación de la pyme española.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "relevance": "0",
+      "justification": "Su objeto es el microbioma del ganado terrestre y su salud y sostenibilidad. No consta relación del proyecto con ese ámbito; las referencias generales a IA no acreditan relevancia.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "relevance": "0",
+      "justification": "El tema aborda la exposición humana relacionada con el clima. La consulta no identifica esa aplicación y las menciones a IA son prioridades generales del clúster de salud.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "relevance": "not_assessable",
+      "justification": "El título apunta a valorización del conocimiento y colaboración entre industria y academia mediante EOSC, pero no permite determinar si financia esta I+D empresarial. Los fragmentos aportados corresponden a otros ámbitos o convocatorias de 2025.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "relevance": "0",
+      "justification": "Apoya medidas informativas sobre la política agrícola común, una modalidad ajena al desarrollo de un proyecto de I+D en IA.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "relevance": "not_assessable",
+      "justification": "El título no detalla actividades ni beneficiarios. El único fragmento contiene reglas generales sobre transferencia de resultados y no permite evaluar la financiación del proyecto de esta pyme.",
+      "evidence_chunk_ids": [
+        "81bba33352e6e1d81707f567830113787bd8da6bc1d96ad97f7dfbcb40b43aed"
+      ]
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "relevance": "0",
+      "justification": "Las actuaciones descritas son de Euroclusters para facilitar la adopción de tecnologías y soluciones existentes por empresas. Las pymes aparecen como destinatarias del apoyo, sin acreditarse financiación de su propio proyecto de I+D.",
+      "evidence_chunk_ids": [
+        "180b98ad8caa39b56d32620db210ccb0b6f22c65ce15e7424b196c06349b61e2"
+      ]
+    },
+    {
+      "official_id": "918664",
+      "relevance": "0",
+      "justification": "Financia investigación, pero las categorías de beneficiarios descritas son organismos y entidades de investigación, no una pyme tecnológica por su condición empresarial. No consta que la solicitante pertenezca a alguna categoría admitida.",
+      "evidence_chunk_ids": [
+        "7c96fe670797a31e47f98ed62895773639d30a4cfd8eff9309e25c99a03dc4e1"
+      ]
+    },
+    {
+      "official_id": "896999",
+      "relevance": "1",
+      "justification": "NEOTEC apoya proyectos empresariales basados en tecnología procedente de investigación, en cualquier ámbito tecnológico. Encaja potencialmente, pero exige pequeñas empresas y puesta en marcha de proyectos empresariales; ser una pyme que realiza I+D no confirma esas condiciones.",
+      "evidence_chunk_ids": [
+        "fb4a60b3fa807356b4ca65818f5777747c14a8573887592cdfa7505adb13b91b",
+        "cf824a1e482acfbdc43bf47ef6a8aa72c2b3492a79e6c22fe4c0fbdf68d9b5b1"
+      ]
+    },
+    {
+      "official_id": "900317",
+      "relevance": "0",
+      "justification": "Las acciones de innovación financian aplicación y escalado de soluciones ya desarrolladas y probadas para cooperación al desarrollo, con agrupaciones de entidades de distinta tipología. La necesidad expresada es financiar I+D, sin ese objeto ni modalidad.",
+      "evidence_chunk_ids": [
+        "97bb407cdbbc7fb1ef68af15033b81077ae1a5b53b9688f67672d4d26a6c45ce",
+        "dbf6b2d9559e30c2c0f65765fba766c9b4282667b105ca3f4018541f2b8fe4a2"
+      ]
+    },
+    {
+      "official_id": "882064",
+      "relevance": "0",
+      "justification": "Está dirigida a entidades sin ánimo de lucro para acción y promoción cultural. No encaja con la entidad ni con la actividad solicitadas; las cláusulas sobre IA no modifican ese objeto.",
+      "evidence_chunk_ids": [
+        "9386eaf7545af63a2f5ff748d0ac95b64991ba20d7f90bcb5a2c822983c61825"
+      ]
+    },
+    {
+      "official_id": "920061",
+      "relevance": "0",
+      "justification": "Los beneficiarios son municipios aragoneses y se financia vivienda pública de alquiler o rehabilitación. No corresponde a una pyme ni a I+D en IA.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "924417",
+      "relevance": "0",
+      "justification": "Exige entidades sin ánimo de lucro con sede y actuación en Aragón, para proyectos de familias, infancia y adolescencia. No encaja con el tipo de entidad ni con el proyecto descrito.",
+      "evidence_chunk_ids": [
+        "4ead5c4c4c957961ef5c12ffcd867b2241ba6bc96dc40911f2642b913635ed3b"
+      ]
+    },
+    {
+      "official_id": "929253",
+      "relevance": "0",
+      "justification": "Los beneficiarios directos son los CEEIs de Castilla-La Mancha. Las empresas regionales reciben sus servicios, pero esta convocatoria no financia directamente el proyecto de I+D de la pyme.",
+      "evidence_chunk_ids": [
+        "cd6274a4df23b9fd24da3a1a552c15ecab1e263368144bb1230b816b1724796d"
+      ]
+    },
+    {
+      "official_id": "925729",
+      "relevance": "1",
+      "justification": "Puede ofrecer apoyo parcial a una pyme mediante un proyecto de mejora de competitividad. Requiere actuaciones en Zaragoza y gastos de 2026; falta confirmar que la I+D propuesta encaje en las líneas financiables.",
+      "evidence_chunk_ids": [
+        "84b236d04e2406585af55fd6897382250060f04d46b9fc4ef3492718042f5921",
+        "4fb692ef354facbf1edd47f8825f546fe05f2c304bbd52adb5f7bac5cc17de0c"
+      ]
+    },
+    {
+      "official_id": "943799",
+      "relevance": "0",
+      "justification": "Financia adquisición o transformación de vehículos para el servicio de taxi en Zaragoza. Su objeto no guarda relación con el proyecto de I+D en IA.",
+      "evidence_chunk_ids": [
+        "7dd5d488db8e5341c5617a438d55238bb6efd16b6cda06c4e238d6015bd6b367"
+      ]
+    },
+    {
+      "official_id": "943733",
+      "relevance": "1",
+      "justification": "Podría cubrir gastos complementarios de puesta en marcha y equipamiento si la actividad se dio de alta entre el 1/11/2025 y el 30/10/2026 y cumple el ámbito municipal, no identificado en el fragmento. No acredita financiación específica de I+D.",
+      "evidence_chunk_ids": [
+        "9741665ab12a091a328b6000b1942288d0afa3119fb9b049ce22133e5e06da6a"
+      ]
+    }
+  ],
+  "response_sha256": "6813290d5ff877fac2574ca524ed0f335ca8da18a5f245d2a1834d2cc3edcf70"
+}

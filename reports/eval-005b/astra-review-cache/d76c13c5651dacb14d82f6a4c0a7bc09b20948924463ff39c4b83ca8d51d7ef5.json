@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "scenario_id": "R01",
+      "answer": "Se espera apoyar a ciudades, municipios europeos o sus agrupaciones para preparar conceptos de inversión en eficiencia energética y en transición energética integrada que combine eficiencia y renovables. Cada concepto debe identificar una cartera potencial de proyectos, incluir análisis jurídico y de gobernanza, explicar cómo se financiarán las inversiones y diseñar el proceso para ponerlas en marcha, dentro de un período limitado cuya duración no se concreta en el fragmento [c1f665650c31d171def389ef23321d4e139b886368cce0718088749c4b07ccc8].\nLos objetivos son contribuir a las metas climáticas y energéticas de 2030 y a la neutralidad climática en 2050, reducir costes energéticos mediante ahorro y suministro de electricidad renovable, mejorar la eficiencia del gasto público y movilizar inversión privada. La agregación de proyectos pequeños en paquetes de mayor tamaño es parte del papel atribuido a los municipios [dfda95cb615f360431b1aafa78551c859987587ddc06d5bf2c03b8b252920313].",
+      "essential_claims": [
+        "Los conceptos deben abordar eficiencia energética o inversiones integradas que combinen eficiencia energética y renovables.",
+        "Deben contener cartera potencial de proyectos, análisis jurídico y de gobernanza, financiación prevista y proceso de lanzamiento de las inversiones.",
+        "Persiguen ahorro energético, suministro renovable y reducción de costes, contribuyendo a los objetivos de 2030 y a la neutralidad climática en 2050."
+      ],
+      "admissible_additional_claims": [
+        "El topic financia la operación de una European City Facility que proporcionará apoyo financiero y servicios a municipios; debe distinguirse al solicitante que gestionará la Facility de los municipios que recibirán apoyo.",
+        "Las subvenciones a tanto alzado a ciudades, municipios o agrupaciones deberían representar el 70–75 % del presupuesto; ese porcentaje no es una tasa de financiación de las inversiones municipales [8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226].",
+        "Se prevén servicios nacionales para preparar solicitudes y conceptos, identificar financiación y apoyar la ejecución, además de capacitación e intercambio de buenas prácticas [8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226].",
+        "Para recibir apoyo, los municipios deben acreditar, entre otras condiciones, compromiso político, planificación y recursos, potencial sustancial de inversión y ahorro basado en planes políticamente aprobados, sectores de inversión, soluciones financieras y gobernanza; también participación de actores técnicos y financieros y ciudadanía, capacitación administrativa a largo plazo y seguimiento de la ejecución durante al menos un año [f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970].",
+        "La Facility debe seguir el potencial de inversión y los volúmenes asegurados y efectivamente ejecutados después de finalizar la ayuda a tanto alzado, incluidos sectores y fuentes de financiación [713550441352c73719c38be04397867b6ed32adabe695c7380240968675e070c]."
+      ],
+      "uncertainties": [
+        "No puede precisarse la duración máxima para elaborar el concepto a partir de estos fragmentos.",
+        "Las condiciones de apoyo descritas no permiten determinar si existía un plazo de solicitudes abierto el 2026-12-13."
+      ],
+      "document_limitations": [
+        "Falta en el expediente aportado: no se incluyen un plazo numérico de elaboración del concepto ni fechas de apertura y cierre.",
+        "Falta en el expediente aportado: varios fragmentos están truncados, incluido el final de las condiciones de participación; no permiten reconstruir todos los requisitos.",
+        "Los pasajes sobre PDA o sobre otros topics no se trasladan como condiciones de EUCF."
+      ],
+      "evidence_chunk_ids": [
+        "c1f665650c31d171def389ef23321d4e139b886368cce0718088749c4b07ccc8",
+        "dfda95cb615f360431b1aafa78551c859987587ddc06d5bf2c03b8b252920313",
+        "8ad4e074b666c41ed77f294b66a998ee7d196b406e9ed4c0986d8e3706cfd226",
+        "f45ce1da73a1a265a0cb4b8065df2f27be7f22bf9d3218b68d386398947b5970",
+        "713550441352c73719c38be04397867b6ed32adabe695c7380240968675e070c"
+      ],
+      "reference_issue": false
+    },
+    {
+      "scenario_id": "R02",
+      "answer": "No puede determinarse el problema específico ni los resultados esperados de HORIZON-CL6-2027-02-FARM2FORK-03 con los fragmentos aportados. El título de la ficha únicamente identifica su orientación: microbioma para la sostenibilidad y la salud del ganado terrestre bajo un enfoque One Health; no sustituye al contenido del topic.\nLos fragmentos incluyen una introducción general al programa y extractos del índice correspondientes a otros topics, sin el alcance ni los resultados esperados de esta oportunidad [00315b0bc49714b76c5c4eefdd3a9c67de1bd816683026c9e3a2a0497f8df501; 057dee8ffe305e956dcbae200894670e0e8cc0ca6092643de6ca022065d220c9; 2cf24d67daa43121300bd97a463fa8a02a809eba9b9c91f1adee3dfb83327b75]. Limitación: falta en el expediente aportado de los pasajes específicos necesarios para responder.",
+      "essential_claims": [
+        "La orientación temática solo puede describirse al nivel del título facilitado.",
+        "No hay evidencia específica suficiente para identificar el problema que debe resolverse, los resultados esperados ni las actividades exigidas.",
+        "No deben atribuirse a este topic objetivos, presupuestos o condiciones de las convocatorias horizontales o de otros topics citados."
+      ],
+      "admissible_additional_claims": [
+        "Se aportan fragmentos del programa de trabajo 2026–2027 y de su parte sobre alimentación, bioeconomía, recursos naturales, agricultura y medio ambiente, pero ninguno desarrolla el topic consultado."
+      ],
+      "uncertainties": [
+        "No pueden concretarse especies ganaderas, intervenciones, indicadores, impactos ni requisitos de participación.",
+        "No puede determinarse si el texto específico está ausente del expediente completo, presente pero no indexado, o indexado pero no localizado.",
+        "El año 2027 del identificador no permite establecer por sí solo si la convocatoria estaba abierta el 2026-12-13."
+      ],
+      "document_limitations": [
+        "Falta en el expediente aportado: los fragmentos disponibles no contienen las secciones específicas de problema, alcance y resultados esperados. Esta etiqueta se limita al material suministrado y no afirma que falten en el documento original completo.",
+        "La cobertura declarada como parcial no permite diagnosticar un fallo concreto de indexación o localización."
+      ],
+      "evidence_chunk_ids": [
+        "00315b0bc49714b76c5c4eefdd3a9c67de1bd816683026c9e3a2a0497f8df501",
+        "057dee8ffe305e956dcbae200894670e0e8cc0ca6092643de6ca022065d220c9",
+        "2cf24d67daa43121300bd97a463fa8a02a809eba9b9c91f1adee3dfb83327b75"
+      ],
+      "reference_issue": true
+    },
+    {
+      "scenario_id": "R03",
+      "answer": "Pueden ser beneficiarios los municipios aragoneses, conforme a la definición del artículo 3 de las bases reguladoras, cuyo ámbito se refiere a municipios de menos de 3.000 habitantes [6ec61cc807be5f33433e882aaa7799551493f613cd3c7d9de442fb6b3be8f0e8]. Deben aportar suelo apto para construir o una edificación para rehabilitar, de titularidad municipal anterior a la publicación de la convocatoria. Se exige suelo urbano consolidado o, si no existe instrumento urbanístico propio, que reúna los requisitos exigibles para ello [19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d].\nEl destino es la vivienda pública de alquiler, mediante nueva construcción o rehabilitación [975ca259c2ce1917dc948b7a8ff03ea11322d616273a5678fb41eea2c8d8c232]. Los inmuebles deben mantener su condición de vivienda pública durante al menos veinte años; esta obligación y el importe concedido deben constar en el Registro de la Propiedad. El incumplimiento del destino, que el texto vincula en todo caso a la enajenación o gravamen del bien, es causa de reintegro [cf207bac44662be94d0e33c0f970f1d9ce400cf4339b553858a513eea7d399ef].",
+      "essential_claims": [
+        "Los beneficiarios son municipios aragoneses en el ámbito de las bases para municipios de menos de 3.000 habitantes, con remisión a la definición de su artículo 3.",
+        "El suelo o edificio debe pertenecer al municipio antes de publicarse la convocatoria y cumplir las condiciones urbanísticas indicadas.",
+        "Las actuaciones deben producir viviendas públicas de alquiler, por nueva construcción o rehabilitación.",
+        "La condición de vivienda pública debe mantenerse al menos veinte años y reflejarse registralmente junto con la subvención concedida."
+      ],
+      "admissible_additional_claims": [
+        "Los municipios deben cumplir las obligaciones del artículo 16 de las bases y de la convocatoria [19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d].",
+        "Se excluyen municipios afectados por las sanciones o condenas firmes descritas por discriminación y prácticas contrarias a los derechos de mujeres, personas LGTBI o personas con discapacidad; también se contemplan sanciones laborales e incumplimiento de los requisitos ambientales [19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d].",
+        "La concesión se tramita en concurrencia competitiva [975ca259c2ce1917dc948b7a8ff03ea11322d616273a5678fb41eea2c8d8c232].",
+        "La falta de adopción de los acuerdos y actos municipales necesarios para ejecutar las obras también constituye causa de reintegro [cf207bac44662be94d0e33c0f970f1d9ce400cf4339b553858a513eea7d399ef]."
+      ],
+      "uncertainties": [
+        "No puede precisarse cómo se acredita o computa la población ni reconstruirse íntegramente la definición de municipio beneficiario sin el artículo 3 de las bases.",
+        "La elegibilidad descrita no acredita que el plazo de solicitud estuviera abierto el 2026-12-13."
+      ],
+      "document_limitations": [
+        "Falta en el expediente aportado: no se transcriben los artículos 3 y 16 de las bases ni las fechas de apertura y cierre. La declaración de cobertura documental completa no hace que esos contenidos estén disponibles en los fragmentos suministrados.",
+        "Las referencias a las bases de 2024 son antecedentes; el fragmento de la convocatoria de 2026 identifica expresamente las bases de la Orden VFL/1008/2026. Esto no constituye por sí mismo una contradicción."
+      ],
+      "evidence_chunk_ids": [
+        "6ec61cc807be5f33433e882aaa7799551493f613cd3c7d9de442fb6b3be8f0e8",
+        "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d",
+        "975ca259c2ce1917dc948b7a8ff03ea11322d616273a5678fb41eea2c8d8c232",
+        "cf207bac44662be94d0e33c0f970f1d9ce400cf4339b553858a513eea7d399ef"
+      ],
+      "reference_issue": false
+    }
+  ],
+  "response_sha256": "465d558806da4ff85dc6ad79870405c11f4d0df1fb685334ea53738d56ddffbc"
+}

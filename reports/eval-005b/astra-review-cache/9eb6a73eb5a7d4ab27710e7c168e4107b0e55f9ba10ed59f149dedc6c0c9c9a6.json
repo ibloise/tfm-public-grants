@@ -1,0 +1,155 @@
+{
+  "items": [
+    {
+      "official_id": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "relevance": "0",
+      "justification": "Su objeto es desplegar una red de centros nacionales de coordinación; no corresponde a instalar un observatorio astronómico escolar.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "relevance": "0",
+      "justification": "Se centra en vigilar y reducir la contaminación atmosférica agrícola. El carácter rural del colegio no vincula el observatorio con ese objetivo.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "relevance": "0",
+      "justification": "Financia una asociación europea cofinanciada sobre patrimonio cultural resiliente. Esa finalidad y modalidad no corresponden a una instalación astronómica educativa.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "relevance": "0",
+      "justification": "Es una acción de investigación e innovación en inteligencia artificial para sectores prioritarios. La instalación solicitada no constituye ese tipo de proyecto.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "relevance": "0",
+      "justification": "Su objeto es el microbioma y la sostenibilidad y salud del ganado terrestre. No guarda relación con un observatorio astronómico escolar.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "relevance": "0",
+      "justification": "El título trata la exposición humana relacionada con el clima y sus cambios. Ese objeto no corresponde a astronomía educativa ni a la instalación solicitada.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "HORIZON-INFRA-2027-01-EOSC-02",
+      "relevance": "0",
+      "justification": "Se dirige a la valorización del conocimiento y la colaboración industria-academia mediante EOSC. No presenta una línea para instalar observatorios escolares.",
+      "evidence_chunk_ids": []
+    },
+    {
+      "official_id": "IMCAP-2027-INFOME",
+      "relevance": "0",
+      "justification": "Financia medidas informativas sobre la Política Agrícola Común. La ubicación rural y la finalidad educativa no convierten un observatorio astronómico en información sobre la PAC.",
+      "evidence_chunk_ids": [
+        "849621f4be77d7c774513a333004b40c7353ca5102637339314cabda3514a4e5"
+      ]
+    },
+    {
+      "official_id": "LIFE-2025-CET-EUCF",
+      "relevance": "not_assessable",
+      "justification": "El título es genérico y los fragmentos describen instrumentos de eficiencia energética y servicios a comunidades energéticas sin identificar el alcance específico de EUCF. No permiten establecer sus beneficiarios ni inversiones admisibles; no hay encaje directo acreditado.",
+      "evidence_chunk_ids": [
+        "3ca2c986d21a1119c57becd2ca078b67f8000df1bdc87f9087ba7340a52e6918",
+        "728f4acb22c3aa93173b3f7dba4bddb14d802eca80f998452e245ceabb47f67d"
+      ]
+    },
+    {
+      "official_id": "SMP-COSME-2024-CLUSTER-01",
+      "relevance": "0",
+      "justification": "Apoya iniciativas de clústeres y cooperación empresarial con pymes. El colegio y su instalación educativa no corresponden a ese objeto; las pymes destinatarias tampoco equivalen al centro escolar.",
+      "evidence_chunk_ids": [
+        "aaa2a3c3233fc7519f5e4e6badf35bce7f8c575a173b77a0a19f2372891bb2b3"
+      ]
+    },
+    {
+      "official_id": "918664",
+      "relevance": "0",
+      "justification": "Las ayudas se orientan a proyectos de investigación y formación predoctoral, con organismos de investigación como beneficiarios. Un observatorio para actividades escolares no constituye el proyecto investigador exigido.",
+      "evidence_chunk_ids": [
+        "8f2a6cb5151bf8076e88187b371e9a48125d9224063880f754544f4387fa5766"
+      ]
+    },
+    {
+      "official_id": "896999",
+      "relevance": "0",
+      "justification": "NEOTEC exige pequeñas sociedades mercantiles innovadoras con domicilio fiscal en España y nuevos proyectos empresariales basados en tecnología. La instalación educativa de un colegio no responde a esa modalidad.",
+      "evidence_chunk_ids": [
+        "4c66730695b4605a54bba1f06ae3bc7db8a47ad4f323adfa5c58c908a8fbf915"
+      ]
+    },
+    {
+      "official_id": "900317",
+      "relevance": "0",
+      "justification": "La línea educativa pertenece a cooperación al desarrollo y exige prácticas pedagógicas innovadoras para fortalecer los sistemas educativos. La mera instalación de un observatorio escolar no acredita ese objeto; tampoco se acredita al colegio como beneficiario directo.",
+      "evidence_chunk_ids": [
+        "b826b5357589017fea9a17ae79842adc63b65a38e6092071a8857c76e8cfadcd"
+      ]
+    },
+    {
+      "official_id": "882064",
+      "relevance": "0",
+      "justification": "Apoya proyectos del sector cultural y creativo de entidades sin ánimo de lucro con residencia fiscal en España y excluye entes públicos. No se acredita que el observatorio educativo pertenezca a ese objeto ni que el colegio reúna el perfil beneficiario.",
+      "evidence_chunk_ids": [
+        "b96518a210b46714c5a19ebc81399ad006f8f3a5342e5945a59ca7bbc02fd252"
+      ]
+    },
+    {
+      "official_id": "920061",
+      "relevance": "0",
+      "justification": "Está destinada a municipios aragoneses para construir o rehabilitar viviendas públicas de alquiler. No coincide con el solicitante ni con el uso astronómico educativo.",
+      "evidence_chunk_ids": [
+        "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+      ]
+    },
+    {
+      "official_id": "924417",
+      "relevance": "0",
+      "justification": "Aunque contempla actividades socioeducativas para infancia y familias, excluye gastos de inversión. La instalación de un observatorio no encaja en los gastos admitidos; atender a escolares tampoco acredita la elegibilidad del colegio.",
+      "evidence_chunk_ids": [
+        "a6fb2c2de8fd5dd434c8ba6c3a87269e14692d7561c30699fcfb8732cf08b8ee",
+        "33610b46f570dd444aed27e7371820c7aabeaa9709acf10034d2688c02dd1b0c"
+      ]
+    },
+    {
+      "official_id": "929253",
+      "relevance": "0",
+      "justification": "Apoya actuaciones de los CEEI para capacitar a empresas de Castilla-La Mancha y exige establecimiento regional. Las empresas son destinatarias de esas actuaciones; no es una ayuda para equipamiento educativo de colegios.",
+      "evidence_chunk_ids": [
+        "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed",
+        "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+      ]
+    },
+    {
+      "official_id": "925729",
+      "relevance": "0",
+      "justification": "Financia competitividad empresarial de autónomos, microempresas y pequeñas empresas de la ciudad de Zaragoza. El proyecto escolar descrito no responde a ese objeto ni acredita ese perfil territorial y empresarial.",
+      "evidence_chunk_ids": [
+        "92e519706f5eebc814beb1d5e6a428958af95c7ecd447a942cd7d2b9af956f14"
+      ]
+    },
+    {
+      "official_id": "943799",
+      "relevance": "0",
+      "justification": "Financia vehículos de energías alternativas destinados al servicio de taxi en Zaragoza. No cubre observatorios ni actividades educativas escolares.",
+      "evidence_chunk_ids": [
+        "7dd5d488db8e5341c5617a438d55238bb6efd16b6cda06c4e238d6015bd6b367"
+      ]
+    },
+    {
+      "official_id": "943733",
+      "relevance": "0",
+      "justification": "Es una ayuda municipal de Bocairent para nuevas actividades económicas dadas de alta en el periodo establecido. Que admita equipamiento no convierte la instalación escolar en un proyecto de emprendimiento elegible.",
+      "evidence_chunk_ids": [
+        "9741665ab12a091a328b6000b1942288d0afa3119fb9b049ce22133e5e06da6a",
+        "5b31615155abea327b514d13f56ad39af0bd51f745dd2fce451fe413bc8d2a0d"
+      ]
+    }
+  ],
+  "response_sha256": "7c03c178dabb857ff0f1c6ca4f400ae822270049e29cf95fce53a39ce7ca5182"
+}

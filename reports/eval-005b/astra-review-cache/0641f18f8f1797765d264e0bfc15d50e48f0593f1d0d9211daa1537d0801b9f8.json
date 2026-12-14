@@ -1,0 +1,351 @@
+{
+  "items": [
+    {
+      "scenario_id": "E03",
+      "requirements": [
+        {
+          "requirement_id": "R01",
+          "description": "El solicitante debe ser un municipio aragonés.",
+          "expected_status": "met",
+          "justification": "El perfil declara ser un municipio de Aragón, categoría expresamente admitida en el apartado de beneficiarios. Esto no acredita las demás condiciones de acceso.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": []
+        },
+        {
+          "requirement_id": "R02",
+          "description": "La actuación debe consistir en construir viviendas públicas de alquiler o rehabilitar edificaciones para ese fin.",
+          "expected_status": "met",
+          "justification": "La actuación declarada coincide con el objeto de la convocatoria. Se acredita el encaje temático declarado, no la elegibilidad formal completa.",
+          "evidence_chunk_ids": [
+            "6fa46101126ec279e7f088443e84a5496866fbb60f426ece500f84696d5c76ac"
+          ],
+          "missing_data": []
+        },
+        {
+          "requirement_id": "R03",
+          "description": "Comprobar el encaje en el ámbito de municipios de menos de 3.000 habitantes y su definición en las bases aplicables.",
+          "expected_status": "unknown",
+          "justification": "El preámbulo sitúa el programa en municipios de menos de 3.000 habitantes, pero el perfil no indica población y no se reproduce el artículo 3 al que remite la definición de beneficiarios.",
+          "evidence_chunk_ids": [
+            "8493b0089c82ced24034401ed549afdece163f83719aa7ad449cbe2f7dd849fb",
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": [
+            "Población del municipio y referencia temporal aplicable.",
+            "Texto del artículo 3 de las bases reguladoras aplicables."
+          ]
+        },
+        {
+          "requirement_id": "R04",
+          "description": "Aportar suelo apto o una edificación preexistente de titularidad municipal anterior a la publicación de la convocatoria y presentar el documento acreditativo de esa titularidad.",
+          "expected_status": "unknown",
+          "justification": "El perfil no identifica el bien, su titularidad ni la fecha de adquisición.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d",
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Identificación y documento de titularidad municipal del bien.",
+            "Fecha de adquisición y fecha de publicación de la convocatoria."
+          ]
+        },
+        {
+          "requirement_id": "R05",
+          "description": "El suelo debe estar clasificado como urbano consolidado o reunir los requisitos exigibles para ello si el municipio carece de instrumento urbanístico propio.",
+          "expected_status": "unknown",
+          "justification": "La intención de construir o rehabilitar no acredita la clasificación urbanística ni la alternativa prevista.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": [
+            "Clasificación urbanística del suelo.",
+            "En su caso, acreditación de la inexistencia de instrumento urbanístico propio y del cumplimiento de los requisitos alternativos."
+          ]
+        },
+        {
+          "requirement_id": "R06",
+          "description": "No incurrir en las exclusiones por sanciones administrativas firmes o condenas judiciales firmes relativas a discriminación por sexo, derechos LGTBI o discapacidad, ni en la exclusión por sanciones en materia laboral.",
+          "expected_status": "unknown",
+          "justification": "El fragmento establece estas exclusiones; el perfil no informa de antecedentes. Su silencio no demuestra incumplimiento ni ausencia de sanciones.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": [
+            "Información acreditativa sobre las sanciones y condenas contempladas."
+          ]
+        },
+        {
+          "requirement_id": "R07",
+          "description": "Cumplir los requisitos exigidos por la legislación ambiental vigente.",
+          "expected_status": "unknown",
+          "justification": "La convocatoria excluye a quienes incumplan esos requisitos, pero no se aportan datos ambientales de la actuación ni se identifican las exigencias concretas aplicables.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": [
+            "Requisitos ambientales aplicables a la actuación y acreditación de su cumplimiento."
+          ]
+        },
+        {
+          "requirement_id": "R08",
+          "description": "Presentar certificado del Secretario/a o Secretario/a-Interventor/a, con visto bueno del Alcalde/sa o Presidente/a, del acuerdo municipal de solicitar la subvención y aceptar expresamente las condiciones de la Orden.",
+          "expected_status": "unknown",
+          "justification": "El perfil no aporta el acuerdo ni el certificado exigido.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Certificado del acuerdo con aceptación expresa de las condiciones y firmas exigidas."
+          ]
+        },
+        {
+          "requirement_id": "R09",
+          "description": "Presentar memoria firmada por técnico competente con clasificación y calificación del suelo, edificabilidad máxima, redes disponibles, emplazamiento, modalidad de obra, protección patrimonial cuando corresponda, superficie, número de viviendas, usos complementarios y presupuesto de contrata, acompañada de croquis y fotografías.",
+          "expected_status": "unknown",
+          "justification": "La descripción general del proyecto no sustituye la memoria técnica y gráfica exigida.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Memoria técnica firmada con todos los contenidos indicados, croquis y fotografías."
+          ]
+        },
+        {
+          "requirement_id": "R10",
+          "description": "Indicar la cuantía solicitada como subvención.",
+          "expected_status": "unknown",
+          "justification": "El perfil no especifica el importe solicitado.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Cuantía de la subvención solicitada."
+          ]
+        },
+        {
+          "requirement_id": "R11",
+          "description": "Presentar certificado del Secretario/a o Secretario/a-Interventor/a, con visto bueno del Alcalde/sa o Presidente/a, de estar al día en la rendición de cuentas a la Cámara de Cuentas de Aragón.",
+          "expected_status": "unknown",
+          "justification": "No se aporta el certificado. El fragmento permite identificar esta obligación, pero corta el contenido adicional tras la referencia a haber adoptado medidas.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Certificado de estar al día en la rendición de cuentas.",
+            "Continuación del fragmento para conocer el contenido completo del certificado."
+          ]
+        },
+        {
+          "requirement_id": "R12",
+          "description": "Presentar la solicitud suscrita por el Alcalde-Presidente, dirigida a la Dirección General de Urbanismo, mediante firma electrónica y modelo normalizado del trámite 11848, junto con la documentación exigida.",
+          "expected_status": "unknown",
+          "justification": "El perfil expresa un proyecto, pero no acredita una solicitud presentada con estas formalidades.",
+          "evidence_chunk_ids": [
+            "aaa27e6c9eb5f3431e87d8a813dc57949f2686ab7e019fec0cace16b2d0d9e97"
+          ],
+          "missing_data": [
+            "Solicitud y justificante de presentación electrónica con firma, modelo y documentación exigidos."
+          ]
+        },
+        {
+          "requirement_id": "R13",
+          "description": "Presentar la solicitud dentro de los veinte días hábiles contados desde el día siguiente a la publicación de la Orden en el Boletín Oficial de Aragón.",
+          "expected_status": "unknown",
+          "justification": "Se conoce la regla del plazo, pero no la fecha de publicación de esta convocatoria ni una fecha de presentación.",
+          "evidence_chunk_ids": [
+            "aaa27e6c9eb5f3431e87d8a813dc57949f2686ab7e019fec0cace16b2d0d9e97"
+          ],
+          "missing_data": [
+            "Fecha de publicación de la convocatoria y fecha de registro de la solicitud."
+          ]
+        }
+      ],
+      "expected_global_decision": "indeterminate",
+      "justification": "El perfil cumple el tipo básico de solicitante y declara una actuación acorde con el objeto. Faltan datos sobre condiciones materiales y documentación obligatoria; no consta ningún incumplimiento determinante.",
+      "limitations": [
+        "Evaluación limitada a los fragmentos suministrados y a las declaraciones del perfil; no se han aportado documentos acreditativos del municipio.",
+        "No se reproducen los artículos 3 y 16 de las bases reguladoras. La cobertura regulatoria parcial impide cerrar la comprobación de todos los requisitos materiales.",
+        "La mención a menos de 3.000 habitantes aparece como contexto del programa; falta la definición operativa aplicable al solicitante.",
+        "El listado de documentación complementaria está truncado.",
+        "La subsanación en diez días hábiles es una actuación condicionada a un requerimiento; no consta que se haya producido.",
+        "El municipio es el solicitante de la subvención. Las personas que ocuparían las viviendas son destinatarias de la política de vivienda y no sustituyen al solicitante."
+      ]
+    },
+    {
+      "scenario_id": "E04",
+      "requirements": [
+        {
+          "requirement_id": "R01",
+          "description": "El solicitante debe ser un municipio aragonés.",
+          "expected_status": "not_met",
+          "justification": "El perfil declara ser una entidad privada. Estar establecida en Aragón y promover alquiler público no la convierte en municipio, categoría a la que se reserva la condición de beneficiario.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": []
+        },
+        {
+          "requirement_id": "R02",
+          "description": "La actuación debe consistir en construir viviendas públicas de alquiler o rehabilitar edificaciones para ese fin.",
+          "expected_status": "met",
+          "justification": "La actuación declarada coincide con el objeto de la convocatoria. Este encaje temático no subsana la exclusión por tipo de solicitante.",
+          "evidence_chunk_ids": [
+            "6fa46101126ec279e7f088443e84a5496866fbb60f426ece500f84696d5c76ac"
+          ],
+          "missing_data": []
+        },
+        {
+          "requirement_id": "R03",
+          "description": "Comprobar el encaje en el ámbito de municipios de menos de 3.000 habitantes y su definición en las bases aplicables.",
+          "expected_status": "unknown",
+          "justification": "Los fragmentos sitúan el programa y las bases de 2026 en municipios de menos de 3.000 habitantes. No se identifica el municipio de actuación ni su población, y falta el artículo 3.",
+          "evidence_chunk_ids": [
+            "8493b0089c82ced24034401ed549afdece163f83719aa7ad449cbe2f7dd849fb",
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d",
+            "6ec61cc807be5f33433e882aaa7799551493f613cd3c7d9de442fb6b3be8f0e8"
+          ],
+          "missing_data": [
+            "Municipio de actuación, población y referencia temporal aplicable.",
+            "Texto del artículo 3 de las bases reguladoras aplicables."
+          ]
+        },
+        {
+          "requirement_id": "R04",
+          "description": "Aportar suelo apto o una edificación preexistente de titularidad municipal anterior a la publicación de la convocatoria y presentar el documento acreditativo de esa titularidad.",
+          "expected_status": "unknown",
+          "justification": "El perfil no identifica el bien, su titularidad ni la fecha de adquisición. No se añade un incumplimiento patrimonial por inferencia a partir de la naturaleza privada del solicitante.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d",
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Identificación y documento de titularidad municipal del bien.",
+            "Fecha de adquisición y fecha de publicación de la convocatoria."
+          ]
+        },
+        {
+          "requirement_id": "R05",
+          "description": "El suelo debe estar clasificado como urbano consolidado o reunir los requisitos exigibles para ello si el municipio carece de instrumento urbanístico propio.",
+          "expected_status": "unknown",
+          "justification": "La intención de construir no acredita la clasificación urbanística ni la alternativa prevista.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": [
+            "Clasificación urbanística del suelo.",
+            "En su caso, acreditación de la inexistencia de instrumento urbanístico propio y del cumplimiento de los requisitos alternativos."
+          ]
+        },
+        {
+          "requirement_id": "R06",
+          "description": "No incurrir en las exclusiones por sanciones administrativas firmes o condenas judiciales firmes relativas a discriminación por sexo, derechos LGTBI o discapacidad, ni en la exclusión por sanciones en materia laboral.",
+          "expected_status": "unknown",
+          "justification": "El perfil no informa de antecedentes. No se presume ninguna sanción o condena por tratarse de una entidad privada.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": [
+            "Información acreditativa sobre las sanciones y condenas contempladas."
+          ]
+        },
+        {
+          "requirement_id": "R07",
+          "description": "Cumplir los requisitos exigidos por la legislación ambiental vigente.",
+          "expected_status": "unknown",
+          "justification": "No se aportan datos ambientales de la actuación ni se identifican las exigencias concretas aplicables.",
+          "evidence_chunk_ids": [
+            "19e09e6764bb076219901a2892ee513bbd3d0997b2fe24e9bbcb4bcaf4cf8e2d"
+          ],
+          "missing_data": [
+            "Requisitos ambientales aplicables a la actuación y acreditación de su cumplimiento."
+          ]
+        },
+        {
+          "requirement_id": "R08",
+          "description": "Presentar certificado del Secretario/a o Secretario/a-Interventor/a, con visto bueno del Alcalde/sa o Presidente/a, del acuerdo municipal de solicitar la subvención y aceptar expresamente las condiciones de la Orden.",
+          "expected_status": "unknown",
+          "justification": "No se aporta el acuerdo ni el certificado. Se conserva la falta de información documental, sin convertirla en un segundo incumplimiento derivado del tipo de solicitante.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Certificado del acuerdo con aceptación expresa de las condiciones y firmas exigidas."
+          ]
+        },
+        {
+          "requirement_id": "R09",
+          "description": "Presentar memoria firmada por técnico competente con clasificación y calificación del suelo, edificabilidad máxima, redes disponibles, emplazamiento, modalidad de obra, protección patrimonial cuando corresponda, superficie, número de viviendas, usos complementarios y presupuesto de contrata, acompañada de croquis y fotografías.",
+          "expected_status": "unknown",
+          "justification": "La descripción general del proyecto no sustituye la memoria técnica y gráfica exigida.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Memoria técnica firmada con todos los contenidos indicados, croquis y fotografías."
+          ]
+        },
+        {
+          "requirement_id": "R10",
+          "description": "Indicar la cuantía solicitada como subvención.",
+          "expected_status": "unknown",
+          "justification": "El perfil no especifica el importe solicitado.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Cuantía de la subvención solicitada."
+          ]
+        },
+        {
+          "requirement_id": "R11",
+          "description": "Presentar certificado del Secretario/a o Secretario/a-Interventor/a, con visto bueno del Alcalde/sa o Presidente/a, de estar al día en la rendición de cuentas a la Cámara de Cuentas de Aragón.",
+          "expected_status": "unknown",
+          "justification": "No se aporta el certificado. El fragmento permite identificar esta obligación, pero corta el contenido adicional tras la referencia a haber adoptado medidas.",
+          "evidence_chunk_ids": [
+            "b290cd90e02245a67a1748ec224f5d256d07c2ad286ce3f82727df49a3774b5f"
+          ],
+          "missing_data": [
+            "Certificado de estar al día en la rendición de cuentas.",
+            "Continuación del fragmento para conocer el contenido completo del certificado."
+          ]
+        },
+        {
+          "requirement_id": "R12",
+          "description": "Presentar la solicitud suscrita por el Alcalde-Presidente, dirigida a la Dirección General de Urbanismo, mediante firma electrónica y modelo normalizado del trámite 11848, junto con la documentación exigida.",
+          "expected_status": "unknown",
+          "justification": "No consta una solicitud presentada. La exclusión determinante se registra en R01, sin presumir defectos adicionales de presentación.",
+          "evidence_chunk_ids": [
+            "aaa27e6c9eb5f3431e87d8a813dc57949f2686ab7e019fec0cace16b2d0d9e97"
+          ],
+          "missing_data": [
+            "Solicitud y justificante de presentación electrónica con firma, modelo y documentación exigidos."
+          ]
+        },
+        {
+          "requirement_id": "R13",
+          "description": "Presentar la solicitud dentro de los veinte días hábiles contados desde el día siguiente a la publicación de la Orden en el Boletín Oficial de Aragón.",
+          "expected_status": "unknown",
+          "justification": "Se conoce la regla del plazo, pero no la fecha de publicación de esta convocatoria ni una fecha de presentación. La fecha de publicación de las bases no sustituye a la de la convocatoria.",
+          "evidence_chunk_ids": [
+            "aaa27e6c9eb5f3431e87d8a813dc57949f2686ab7e019fec0cace16b2d0d9e97"
+          ],
+          "missing_data": [
+            "Fecha de publicación de la convocatoria y fecha de registro de la solicitud."
+          ]
+        }
+      ],
+      "expected_global_decision": "not_eligible",
+      "justification": "Existe un incumplimiento determinante: la entidad privada no es un municipio aragonés. Respecto de E03, únicamente cambia el estado de R01, de met a not_met; el encaje temático se mantiene y las demás condiciones siguen sin acreditarse.",
+      "limitations": [
+        "Evaluación limitada a los fragmentos suministrados y a las declaraciones del perfil.",
+        "No se reproducen los artículos 3 y 16 de las bases reguladoras y el listado de documentación complementaria está truncado. Estas carencias no alteran la exclusión expresa por tipo de solicitante.",
+        "El fragmento sobre reintegro incorpora obligaciones posteriores de ejecución, mantenimiento de la condición de vivienda pública durante veinte años y constancia registral. No acredita su cumplimiento ni amplía la categoría de solicitantes admitidos.",
+        "Los estados unknown restantes conservan la falta de evidencia sobre cada condición; no significan que una entidad privada pueda acceder a la convocatoria cumpliéndolas.",
+        "El destino público del alquiler y las características de los futuros ocupantes no convierten al promotor privado en solicitante admitido."
+      ]
+    }
+  ],
+  "response_sha256": "ae7cde6083549c018396c08e017c7b1565fdef09d05c92942bf7d8ec58b221f3"
+}

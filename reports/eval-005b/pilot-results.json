@@ -1,0 +1,64 @@
+{
+  "execution_id": "eval005b-20261214T080950Z",
+  "state": "completed_with_failures",
+  "planned_conversations": 12,
+  "completed_or_reused": 7,
+  "failed": 5,
+  "turns_planned": 18,
+  "local_embedding_device": "cuda:0",
+  "index_state": {
+    "before": {
+      "grants": 120,
+      "grant_captures": 124,
+      "document_objects": 354,
+      "document_representations": 686,
+      "indexed_documents": 343,
+      "chunks": 44018,
+      "chunk_embeddings": 44018,
+      "grant_classifications": 337,
+      "grant_search_representations": 140,
+      "grant_embeddings": 140,
+      "grant_lexical_index": 140,
+      "chunk_ids_sha256": "2e0efef4cd04d5501dfa7f604abd977b4eff735d9583cef3539743eff9d37e10",
+      "chunk_embedding_ids_sha256": "f59349ad8005e426436d741376ef31d6cbbc71df82e0afe4c13ad5fa167ce129",
+      "document_object_hashes_sha256": "188be2c127208300ea19b0d71b93210b709b11bff0ab129191408b0ad5c15048"
+    },
+    "after": {
+      "grants": 120,
+      "grant_captures": 124,
+      "document_objects": 354,
+      "document_representations": 686,
+      "indexed_documents": 343,
+      "chunks": 44018,
+      "chunk_embeddings": 44018,
+      "grant_classifications": 337,
+      "grant_search_representations": 140,
+      "grant_embeddings": 140,
+      "grant_lexical_index": 140,
+      "chunk_ids_sha256": "2e0efef4cd04d5501dfa7f604abd977b4eff735d9583cef3539743eff9d37e10",
+      "chunk_embedding_ids_sha256": "f59349ad8005e426436d741376ef31d6cbbc71df82e0afe4c13ad5fa167ce129",
+      "document_object_hashes_sha256": "188be2c127208300ea19b0d71b93210b709b11bff0ab129191408b0ad5c15048"
+    },
+    "database_unchanged_dimensions": [
+      "document_objects",
+      "document_representations",
+      "indexed_documents",
+      "chunks",
+      "chunk_embeddings",
+      "grant_classifications"
+    ],
+    "embedding_device": "cuda:0"
+  },
+  "configuration_ids": [
+    "A",
+    "B",
+    "C"
+  ],
+  "scenario_ids": [
+    "D01",
+    "R01",
+    "E01",
+    "M01"
+  ],
+  "status_path": "reports/eval-005b/execution-status.json"
+}

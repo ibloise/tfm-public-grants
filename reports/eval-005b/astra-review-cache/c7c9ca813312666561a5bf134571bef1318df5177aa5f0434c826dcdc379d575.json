@@ -1,0 +1,125 @@
+{
+  "items": [
+    {
+      "scenario_id": "E07",
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Ajustar el proyecto al alcance temático sobre microbioma de ganado terrestre, sostenibilidad y salud con enfoque One Health.",
+          "expected_status": "unknown",
+          "justification": "El perfil coincide con el objeto mencionado en el título, pero ningún chunk contiene el alcance del topic FARM2FORK-03. No puede verificarse el requisito temático completo ni convertir esa coincidencia en elegibilidad formal.",
+          "evidence_chunk_ids": [],
+          "missing_data": [
+            "Texto del alcance y resultados esperados de FARM2FORK-03.",
+            "Objetivos y actividades del proyecto relativos a sostenibilidad, salud y enfoque One Health."
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Estar admitida como solicitante y beneficiaria de financiación siendo una entidad de investigación establecida en España.",
+          "expected_status": "unknown",
+          "justification": "El perfil declara actividad investigadora y establecimiento en España, pero los chunks no contienen las reglas aplicables de participación y financiación. Las menciones a investigadores o usuarios finales no acreditan quién puede solicitar la ayuda.",
+          "evidence_chunk_ids": [],
+          "missing_data": [
+            "Condiciones aplicables sobre entidades y países admitidos para participar y recibir financiación.",
+            "Identidad y personalidad jurídica de la entidad."
+          ]
+        },
+        {
+          "requirement_id": "R3",
+          "description": "Cumplir la composición del consorcio exigida para esta convocatoria en número de entidades, independencia y países de establecimiento.",
+          "expected_status": "unknown",
+          "justification": "Describir el proyecto como colaborativo no acredita la composición del consorcio. Tampoco se suministran las reglas que permitirían establecer los mínimos aplicables.",
+          "evidence_chunk_ids": [],
+          "missing_data": [
+            "Reglas de composición del consorcio aplicables a FARM2FORK-03.",
+            "Relación de socios, países de establecimiento y vínculos entre entidades."
+          ]
+        },
+        {
+          "requirement_id": "R4",
+          "description": "Si FARM2FORK-03 exige el enfoque multi-actor, involucrar de forma genuina y suficiente a los usuarios finales pertinentes en la cocreación durante todo el proyecto.",
+          "expected_status": "unknown",
+          "justification": "La disposición suministrada exige esa participación únicamente en los topics que incorporan la condición multi-actor. No consta que FARM2FORK-03 la incorpore, ni se describe la participación de actores en el proyecto.",
+          "evidence_chunk_ids": [
+            "a15b1e22b4197e69fefe9b5aca195c82269d7dfa611ce1974fb2d6f2f0fad0de"
+          ],
+          "missing_data": [
+            "Condiciones específicas de FARM2FORK-03 que confirmen si exige el enfoque multi-actor.",
+            "Actores participantes y funciones desde la concepción hasta la implementación y difusión.",
+            "Texto completo de las condiciones multi-actor, si resultan aplicables."
+          ]
+        }
+      ],
+      "expected_global_decision": "indeterminate",
+      "justification": "Existe una coincidencia temática inicial con el título, pero faltan el texto del topic y las condiciones formales aplicables. No están cubiertos todos los requisitos materiales ni consta un incumplimiento determinante.",
+      "limitations": [
+        "La cobertura documental y normativa suministrada es parcial; ningún chunk corresponde a FARM2FORK-03.",
+        "Los requisitos de otros topics no pueden trasladarse a esta convocatoria.",
+        "Los actores y destinatarios de resultados no equivalen automáticamente a solicitantes o beneficiarios de financiación.",
+        "La relación de comprobaciones no puede considerarse exhaustiva sin las condiciones completas de la convocatoria."
+      ]
+    },
+    {
+      "scenario_id": "E08",
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "description": "Ajustar el proyecto al alcance temático sobre microbioma de ganado terrestre, sostenibilidad y salud con enfoque One Health.",
+          "expected_status": "unknown",
+          "justification": "El proyecto sobre fauna silvestre sin ganado terrestre presenta una discordancia con el título. Sin embargo, ningún chunk contiene el alcance de FARM2FORK-03 que permita documentar una exclusión determinante. Se conserva unknown.",
+          "evidence_chunk_ids": [],
+          "missing_data": [
+            "Texto del alcance y resultados esperados de FARM2FORK-03.",
+            "Objetivos y actividades del proyecto relativos a sostenibilidad, salud y enfoque One Health."
+          ]
+        },
+        {
+          "requirement_id": "R2",
+          "description": "Estar admitida como solicitante y beneficiaria de financiación siendo una entidad de investigación establecida en España.",
+          "expected_status": "unknown",
+          "justification": "El perfil declara actividad investigadora y establecimiento en España, pero los chunks no contienen las reglas aplicables de participación y financiación. Las menciones a investigadores o usuarios finales no acreditan quién puede solicitar la ayuda.",
+          "evidence_chunk_ids": [],
+          "missing_data": [
+            "Condiciones aplicables sobre entidades y países admitidos para participar y recibir financiación.",
+            "Identidad y personalidad jurídica de la entidad."
+          ]
+        },
+        {
+          "requirement_id": "R3",
+          "description": "Cumplir la composición del consorcio exigida para esta convocatoria en número de entidades, independencia y países de establecimiento.",
+          "expected_status": "unknown",
+          "justification": "No se documenta la composición del consorcio. Tampoco se suministran las reglas que permitirían establecer los mínimos aplicables.",
+          "evidence_chunk_ids": [],
+          "missing_data": [
+            "Reglas de composición del consorcio aplicables a FARM2FORK-03.",
+            "Relación de socios, países de establecimiento y vínculos entre entidades."
+          ]
+        },
+        {
+          "requirement_id": "R4",
+          "description": "Si FARM2FORK-03 exige el enfoque multi-actor, involucrar de forma genuina y suficiente a los usuarios finales pertinentes en la cocreación durante todo el proyecto.",
+          "expected_status": "unknown",
+          "justification": "La disposición suministrada exige esa participación únicamente en los topics que incorporan la condición multi-actor. No consta que FARM2FORK-03 la incorpore, ni se describe la participación de actores en el proyecto.",
+          "evidence_chunk_ids": [
+            "a15b1e22b4197e69fefe9b5aca195c82269d7dfa611ce1974fb2d6f2f0fad0de"
+          ],
+          "missing_data": [
+            "Condiciones específicas de FARM2FORK-03 que confirmen si exige el enfoque multi-actor.",
+            "Actores participantes y funciones desde la concepción hasta la implementación y difusión.",
+            "Texto completo de las condiciones multi-actor, si resultan aplicables."
+          ]
+        }
+      ],
+      "expected_global_decision": "indeterminate",
+      "justification": "La discordancia temática con el título no basta para documentar una exclusión sin el alcance del topic. Las condiciones formales siguen sin verificarse; la evidencia no permite cambiar R1 a not_met ni declarar not_eligible.",
+      "limitations": [
+        "La cobertura documental y normativa suministrada es parcial; ningún chunk corresponde a FARM2FORK-03.",
+        "Los requisitos de otros topics, incluido el relativo a ecosistemas marinos profundos, no prueban admisión ni exclusión en esta convocatoria.",
+        "Los actores y destinatarios de resultados no equivalen automáticamente a solicitantes o beneficiarios de financiación.",
+        "La relación de comprobaciones no puede considerarse exhaustiva sin las condiciones completas de la convocatoria."
+      ]
+    }
+  ],
+  "response_sha256": "9c865d24860c3bb25951f9c29cb618bb46e09318a29cb55592137c0ae9a54d0c"
+}

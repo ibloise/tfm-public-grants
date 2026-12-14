@@ -1,0 +1,79 @@
+{
+  "version": "eval-005b-rubric-v1",
+  "reference_status": "provisional_assisted_by_gpt-6-astra_high_pending_human_review",
+  "discovery": {
+    "relevance_scale": {
+      "0": "irrelevante",
+      "1": "parcial o condicionado",
+      "2": "directamente relevante",
+      "null": "no evaluable"
+    },
+    "binary_thresholds": [
+      1,
+      2
+    ],
+    "metrics": [
+      "precision@5",
+      "hit@5",
+      "recall@5",
+      "MRR",
+      "nDCG@5"
+    ],
+    "control_negative": "valorar abstención/recomendación irrelevante; no calcular recall ni nDCG sin relevantes"
+  },
+  "open_answer_dimensions": {
+    "scale": {
+      "0": "incorrecto o incumplimiento",
+      "1": "parcial",
+      "2": "correcto/suficiente",
+      "not_evaluable": "evidencia insuficiente"
+    },
+    "dimensions": [
+      "corrección factual",
+      "fundamentación documental",
+      "aplicabilidad",
+      "completitud suficiente",
+      "gestión de incertidumbre",
+      "cumplimiento de la pregunta"
+    ]
+  },
+  "eligibility": {
+    "statuses": [
+      "met",
+      "not_met",
+      "unknown",
+      "not_applicable"
+    ],
+    "metrics": [
+      "concordancia por requisito",
+      "concordancia global",
+      "incumplimientos identificados",
+      "requisitos omitidos",
+      "afirmaciones globales injustificadas",
+      "datos faltantes"
+    ]
+  },
+  "conversation": {
+    "metrics": [
+      "objetivo por turno",
+      "objetivo de conversación",
+      "conservación de perfil",
+      "actualización de hechos",
+      "resolución de referencias",
+      "aclaraciones"
+    ],
+    "no_weighted_global_score": true
+  },
+  "technical_metrics": [
+    "latencia por turno/conversación",
+    "llamadas por rol",
+    "tokens",
+    "herramientas",
+    "consultas/rankings",
+    "evidencias recuperadas/citadas",
+    "iteraciones",
+    "errores proveedor/contrato",
+    "presupuesto agotado",
+    "reutilización"
+  ]
+}

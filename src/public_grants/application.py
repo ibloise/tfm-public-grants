@@ -52,7 +52,8 @@ class ApplicationService:
 
     _pipeline_lock = threading.Lock()
 
-    def __init__(self, config, manifest, sessions, *, pipeline=None):
+    def __init__(self, config, manifest, sessions, *, pipeline=None,
+                 allowed_grant_ids=None, conversation_scoped_investigation_reuse=False):
         self.config = config
         self.manifest = manifest
         self.sessions = sessions
@@ -60,6 +61,10 @@ class ApplicationService:
         self.knowledge = KnowledgeService(
             retrieval=self.pipeline.retrieval, storage=self.pipeline.storage
         )
+        if allowed_grant_ids is not None:
+            self.pipeline.retrieval.allowed_grant_ids = set(allowed_grant_ids)
+            self.knowledge.allowed_grant_ids = set(allowed_grant_ids)
+        self.knowledge.conversation_scoped_investigation_reuse = conversation_scoped_investigation_reuse
         self.storage = self.pipeline.storage
         self._embedding_provider = None
 
@@ -122,6 +127,8 @@ class ApplicationService:
                         select(Grant).where(
                             Grant.official_id == str(identifier),
                             *([Grant.source_id == source] if source else []),
+                            *([Grant.id.in_(self.knowledge.allowed_grant_ids or {"__none__"})]
+                              if self.knowledge.allowed_grant_ids is not None else []),
                         )
                     )
                 ]

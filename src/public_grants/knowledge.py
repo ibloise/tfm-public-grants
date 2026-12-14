@@ -28,6 +28,12 @@ class KnowledgeService:
         self.retrieval = retrieval
         self.storage = storage
         self.sessions = retrieval.sessions
+        self.allowed_grant_ids = retrieval.allowed_grant_ids
+        self.conversation_scoped_investigation_reuse = False
+
+    def require_grant(self, grant_id):
+        if self.allowed_grant_ids is not None and grant_id not in self.allowed_grant_ids:
+            raise KeyError(f"La convocatoria {grant_id} queda fuera del ámbito experimental.")
 
     @property
     def config(self):
@@ -38,6 +44,8 @@ class KnowledgeService:
             query = select(Grant).order_by(Grant.source_id, Grant.official_id)
             if source:
                 query = query.where(Grant.source_id == source)
+            if self.allowed_grant_ids is not None:
+                query = query.where(Grant.id.in_(self.allowed_grant_ids or {"__none__"}))
             if offset:
                 query = query.offset(offset)
             if limit is not None:
@@ -51,7 +59,7 @@ class KnowledgeService:
                     Grant.source_id == source, Grant.official_id == str(identifier)
                 )
             )
-            if grant is None:
+            if grant is None or (self.allowed_grant_ids is not None and grant.id not in self.allowed_grant_ids):
                 raise KeyError(f"No existe la convocatoria {source}/{identifier}.")
             result = self._grant_dict(grant)
             current = self.retrieval.current_characterization(session, grant)
@@ -70,7 +78,7 @@ class KnowledgeService:
     def get_grant_by_id(self, grant_id):
         with self.sessions() as session:
             grant = session.get(Grant, grant_id)
-            if grant is None:
+            if grant is None or (self.allowed_grant_ids is not None and grant.id not in self.allowed_grant_ids):
                 raise KeyError(grant_id)
             result = self._grant_dict(grant)
             current = self.retrieval.current_characterization(session, grant)
@@ -115,6 +123,7 @@ class KnowledgeService:
         }
 
     def references(self, grant_id, *, current=True):
+        self.require_grant(grant_id)
         with self.sessions() as session:
             capture = self._capture(session, grant_id) if current else None
             query = select(DocumentReference).where(
@@ -146,6 +155,7 @@ class KnowledgeService:
 
     def list_documents(self, grant_id, *, limit=20, offset=0):
         """Inventario paginado de referencias documentales de la captura vigente."""
+        self.require_grant(grant_id)
         _validate_page(limit, offset, maximum=100)
         with self.sessions() as session:
             capture = self._capture(session, grant_id)
@@ -167,6 +177,7 @@ class KnowledgeService:
 
     def document(self, grant_id, document_id):
         """Obtiene una referencia estable solo si pertenece a la convocatoria y captura vigentes."""
+        self.require_grant(grant_id)
         with self.sessions() as session:
             capture = self._capture(session, grant_id)
             if capture is None:
@@ -186,6 +197,7 @@ class KnowledgeService:
         self, grant_id, document_id, *, page_start=None, page_end=None, offset=0, limit=5
     ):
         """Lee chunks por posición de una referencia documental vigente."""
+        self.require_grant(grant_id)
         _validate_page(limit, offset, maximum=50)
         if page_start is not None and (not isinstance(page_start, int) or page_start < 1):
             raise ValueError("page_start debe ser un entero positivo.")
@@ -347,6 +359,7 @@ class KnowledgeService:
         return result
 
     def preparation(self, grant_id):
+        self.require_grant(grant_id)
         with self.sessions() as session:
             return preparation_status(
                 session,
@@ -372,6 +385,8 @@ class KnowledgeService:
         representation_ids: Collection[str] | None = None,
         limit: int | None = 10,
     ) -> list[dict]:
+        if grant_id is not None:
+            self.require_grant(grant_id)
         return self.retrieval.search_documents(
             query,
             grant_id=grant_id,
@@ -390,6 +405,8 @@ class KnowledgeService:
         )
 
     def get_chunk(self, chunk_id, *, grant_id=None):
+        if grant_id is not None:
+            self.require_grant(grant_id)
         with self.sessions() as session:
             chunk = session.get(Chunk, chunk_id)
             if chunk is None:
@@ -418,9 +435,13 @@ class KnowledgeService:
             )
             if grant_id:
                 query = query.where(GrantCapture.grant_id == grant_id)
+            if self.allowed_grant_ids is not None:
+                query = query.where(GrantCapture.grant_id.in_(self.allowed_grant_ids or {"__none__"}))
             provenance = []
             current_capture_ids = {}
             for occ, cap, ref, obj, idx, rep in session.execute(query):
+                if self.allowed_grant_ids is not None and cap.grant_id not in self.allowed_grant_ids:
+                    continue
                 if cap.grant_id not in current_capture_ids:
                     current_capture_ids[cap.grant_id] = self._capture(
                         session, cap.grant_id
@@ -445,6 +466,8 @@ class KnowledgeService:
                 raise KeyError(
                     f"El fragmento {chunk_id} no pertenece a la convocatoria solicitada o no está vigente."
                 )
+            if self.allowed_grant_ids is not None and not provenance:
+                raise KeyError(f"El fragmento {chunk_id} no tiene procedencia dentro del ámbito experimental.")
             return {
                 "chunk_id": chunk.id,
                 "text": chunk.text,
@@ -457,6 +480,8 @@ class KnowledgeService:
             }
 
     def expand_chunk(self, chunk_id, *, grant_id=None, radius=2):
+        if grant_id is not None:
+            self.require_grant(grant_id)
         if not isinstance(radius, int) or radius < 0 or radius > 10:
             raise ValueError("radius debe estar entre 0 y 10.")
         from .observability import log_rss
@@ -529,7 +554,12 @@ class KnowledgeService:
             )
         output = []
         for identifier, _, _ in rows:
-            item = self.get_chunk(identifier, grant_id=grant_id)
+            try:
+                item = self.get_chunk(identifier, grant_id=grant_id)
+            except KeyError:
+                if self.allowed_grant_ids is None or grant_id is not None:
+                    raise
+                continue
             if identifier in scopes:
                 item["applicability"] = scopes[identifier]
             output.append(item)
@@ -537,6 +567,7 @@ class KnowledgeService:
 
     def grant_documents(self, grant_id):
         """Capturas, representaciones e índices vigentes con preparación derivada."""
+        self.require_grant(grant_id)
         with self.sessions() as session:
             captures = list(
                 session.scalars(

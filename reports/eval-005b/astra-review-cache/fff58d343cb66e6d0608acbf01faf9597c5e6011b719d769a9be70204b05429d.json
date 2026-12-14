@@ -1,0 +1,272 @@
+{
+  "items": [
+    {
+      "scenario_id": "E05",
+      "requirements": [
+        {
+          "requirement_id": "FEI-01",
+          "description": "Ser un Centro Europeo de Empresas e Innovación (CEEI) de Castilla-La Mancha para solicitar la ayuda como beneficiario.",
+          "expected_status": "unknown",
+          "justification": "El perfil acredita declarativamente ser una pyme tecnológica española, pero no indica si tiene la condición de CEEI de Castilla-La Mancha. Ser pyme no acredita esa condición ni permite descartar por sí solo que la tenga. Las empresas atendidas por los CEEIs no son, por ese motivo, solicitantes admitidos.",
+          "evidence_chunk_ids": [
+            "955739bf14e30dc2cb39d70f438dbd41665e563f5e25647df763b7e1a59bf9a3",
+            "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed"
+          ],
+          "missing_data": [
+            "Acreditación o confirmación de la condición de CEEI de Castilla-La Mancha del solicitante."
+          ]
+        },
+        {
+          "requirement_id": "FEI-02",
+          "description": "Estar al corriente de reintegros de subvenciones, obligaciones tributarias estatales y regionales y Seguridad Social antes de la propuesta de resolución.",
+          "expected_status": "unknown",
+          "justification": "El perfil no informa sobre ninguna de estas obligaciones.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Acreditación del cumplimiento de las obligaciones indicadas en el momento exigido."
+          ]
+        },
+        {
+          "requirement_id": "FEI-03",
+          "description": "Disponer de un establecimiento o sucursal en Castilla-La Mancha donde se desarrolle la actividad subvencionada.",
+          "expected_status": "unknown",
+          "justification": "Ser una empresa española no acredita disponer de un establecimiento operativo en Castilla-La Mancha.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Ubicación del establecimiento o sucursal y vinculación con la actividad propuesta."
+          ]
+        },
+        {
+          "requirement_id": "FEI-04",
+          "description": "No incurrir en las circunstancias del artículo 13, apartados 2, 3 y 3 bis, de la Ley 38/2003.",
+          "expected_status": "unknown",
+          "justification": "El fragmento exige esta condición, pero el perfil no aporta información sobre su cumplimiento y no se reproduce el contenido de los apartados citados.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Acreditación de ausencia de las circunstancias citadas.",
+            "Texto de los apartados legales referidos para comprobar sus condiciones concretas."
+          ]
+        },
+        {
+          "requirement_id": "FEI-05",
+          "description": "Que los administradores y representantes legales no estén incursos en incompatibilidades de la Ley 11/2003 de Castilla-La Mancha.",
+          "expected_status": "unknown",
+          "justification": "No se aporta información sobre administradores, representantes ni sus posibles incompatibilidades.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Información y acreditación sobre incompatibilidades de administradores y representantes.",
+            "Contenido de los supuestos legales remitidos."
+          ]
+        },
+        {
+          "requirement_id": "FEI-06",
+          "description": "No recibir servicios de antiguos cargos públicos autonómicos que incumplan el artículo 19.5 de la Ley 11/2003 durante los dos años posteriores a su cese.",
+          "expected_status": "unknown",
+          "justification": "El perfil no informa sobre servicios prestados por antiguos cargos públicos.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Información sobre estos prestadores, fechas de cese y cumplimiento de la disposición citada."
+          ]
+        },
+        {
+          "requirement_id": "FEI-07",
+          "description": "No estar sujeto a una orden de recuperación pendiente por una ayuda declarada ilegal e incompatible por la Comisión, salvo la excepción prevista para determinados desastres naturales.",
+          "expected_status": "unknown",
+          "justification": "No consta información sobre órdenes de recuperación pendientes ni sobre la excepción.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Acreditación de ausencia de órdenes de recuperación pendientes o de aplicación de la excepción."
+          ]
+        },
+        {
+          "requirement_id": "FEI-08",
+          "description": "Encaje temático: proponer actuaciones de un CEEI dirigidas a capacitar a empresas de la región y fortalecer el sistema regional de innovación.",
+          "expected_status": "unknown",
+          "justification": "La creación o el escalado de una empresa innovadora guarda relación temática con el emprendimiento, pero no describe actuaciones de un CEEI para empresas de la región. Esta afinidad temática no acredita elegibilidad formal.",
+          "evidence_chunk_ids": [
+            "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed",
+            "ce50a8b72721607abc1082588df6b5ed848f1cc5328d027e1ff1641f3fc8cd29"
+          ],
+          "missing_data": [
+            "Memoria de actuaciones, entidad ejecutora, empresas destinatarias y ámbito territorial."
+          ]
+        }
+      ],
+      "expected_global_decision": "indeterminate",
+      "justification": "No se acredita la condición determinante de CEEI de Castilla-La Mancha ni los restantes requisitos formales. Tampoco se declara expresamente carecer de esa condición, por lo que la ausencia de información se mantiene como unknown. Ser pyme tecnológica y tener tres años no permite declarar elegibilidad.",
+      "limitations": [
+        "La evidencia corresponde a ayudas al fomento del emprendimiento innovador para CEEIs; no acredita una convocatoria EIBT de financiación directa a empresas.",
+        "Los fragmentos no establecen que ser pyme o tener tres años de antigüedad sean requisitos de acceso del solicitante.",
+        "Las referencias a pymes y personas emprendedoras en el baremo describen destinatarios de actuaciones. Se valoran actuaciones de apoyo y asesoramiento, colaboración con agentes e impacto empresarial; no constituyen por sí mismas requisitos de admisión.",
+        "No se aportan las bases completas ni todas las disposiciones remitidas. El baremo demográfico está truncado y no puede reconstruirse.",
+        "La conclusión se limita a los fragmentos suministrados; la etiqueta de cobertura documental completa no sustituye el contenido no aportado."
+      ]
+    },
+    {
+      "scenario_id": "E06",
+      "requirements": [
+        {
+          "requirement_id": "FEI-01",
+          "description": "Ser un Centro Europeo de Empresas e Innovación (CEEI) de Castilla-La Mancha para solicitar la ayuda como beneficiario.",
+          "expected_status": "unknown",
+          "justification": "El perfil declara ser una gran empresa tecnológica española, pero no indica si tiene la condición de CEEI de Castilla-La Mancha. El cambio de tamaño respecto de E05 no acredita ni descarta por sí solo esa condición. Las empresas atendidas por los CEEIs no son, por ese motivo, solicitantes admitidos.",
+          "evidence_chunk_ids": [
+            "cd6274a4df23b9fd24da3a1a552c15ecab1e263368144bb1230b816b1724796d",
+            "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed"
+          ],
+          "missing_data": [
+            "Acreditación o confirmación de la condición de CEEI de Castilla-La Mancha del solicitante."
+          ]
+        },
+        {
+          "requirement_id": "FEI-02",
+          "description": "Estar al corriente de reintegros de subvenciones, obligaciones tributarias estatales y regionales y Seguridad Social antes de la propuesta de resolución.",
+          "expected_status": "unknown",
+          "justification": "El perfil no informa sobre ninguna de estas obligaciones.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Acreditación del cumplimiento de las obligaciones indicadas en el momento exigido."
+          ]
+        },
+        {
+          "requirement_id": "FEI-03",
+          "description": "Disponer de un establecimiento o sucursal en Castilla-La Mancha donde se desarrolle la actividad subvencionada.",
+          "expected_status": "unknown",
+          "justification": "Ser una empresa española no acredita disponer de un establecimiento operativo en Castilla-La Mancha.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Ubicación del establecimiento o sucursal y vinculación con la actividad propuesta."
+          ]
+        },
+        {
+          "requirement_id": "FEI-04",
+          "description": "No incurrir en las circunstancias del artículo 13, apartados 2, 3 y 3 bis, de la Ley 38/2003.",
+          "expected_status": "unknown",
+          "justification": "El fragmento exige esta condición, pero el perfil no aporta información sobre su cumplimiento y no se reproduce el contenido de los apartados citados.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Acreditación de ausencia de las circunstancias citadas.",
+            "Texto de los apartados legales referidos para comprobar sus condiciones concretas."
+          ]
+        },
+        {
+          "requirement_id": "FEI-05",
+          "description": "Que los administradores y representantes legales no estén incursos en incompatibilidades de la Ley 11/2003 de Castilla-La Mancha.",
+          "expected_status": "unknown",
+          "justification": "No se aporta información sobre administradores, representantes ni sus posibles incompatibilidades.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Información y acreditación sobre incompatibilidades de administradores y representantes.",
+            "Contenido de los supuestos legales remitidos."
+          ]
+        },
+        {
+          "requirement_id": "FEI-06",
+          "description": "No recibir servicios de antiguos cargos públicos autonómicos que incumplan el artículo 19.5 de la Ley 11/2003 durante los dos años posteriores a su cese.",
+          "expected_status": "unknown",
+          "justification": "El perfil no informa sobre servicios prestados por antiguos cargos públicos.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Información sobre estos prestadores, fechas de cese y cumplimiento de la disposición citada."
+          ]
+        },
+        {
+          "requirement_id": "FEI-07",
+          "description": "No estar sujeto a una orden de recuperación pendiente por una ayuda declarada ilegal e incompatible por la Comisión, salvo la excepción prevista para determinados desastres naturales.",
+          "expected_status": "unknown",
+          "justification": "No consta información sobre órdenes de recuperación pendientes ni sobre la excepción.",
+          "evidence_chunk_ids": [
+            "c7b14a512e3cf85a4e2b20f6b6cbf3dd1b6a65331ca8c4f0c02ca1d8c7f37b45"
+          ],
+          "missing_data": [
+            "Acreditación de ausencia de órdenes de recuperación pendientes o de aplicación de la excepción."
+          ]
+        },
+        {
+          "requirement_id": "FEI-08",
+          "description": "Encaje temático: proponer actuaciones de un CEEI dirigidas a capacitar a empresas de la región y fortalecer el sistema regional de innovación.",
+          "expected_status": "unknown",
+          "justification": "El mismo proyecto de creación o escalado no describe actuaciones de un CEEI para empresas de la región. El cambio de tamaño del solicitante no resuelve este encaje. La afinidad con el emprendimiento innovador no acredita elegibilidad formal.",
+          "evidence_chunk_ids": [
+            "b194599ff4662ed21538354ef2b7edf44ef35cf9574635ed61d36c80f07957ed",
+            "ce50a8b72721607abc1082588df6b5ed848f1cc5328d027e1ff1641f3fc8cd29"
+          ],
+          "missing_data": [
+            "Memoria de actuaciones, entidad ejecutora, empresas destinatarias y ámbito territorial."
+          ]
+        },
+        {
+          "requirement_id": "FEI-09",
+          "description": "Presentar la solicitud telemáticamente con firma electrónica mediante el formulario del procedimiento; solo se admitirá una solicitud por interesado.",
+          "expected_status": "unknown",
+          "justification": "El perfil expresa intención de solicitar, pero no acredita presentación. Si hay varias solicitudes, el fragmento prevé admitir la última, salvo la renuncia expresa regulada; la duplicidad no implica automáticamente exclusión total.",
+          "evidence_chunk_ids": [
+            "d5f57e1ffb6b60bf37f8fd7033df62a1af5b289d1a53aeb1bc52f9173a7a0844"
+          ],
+          "missing_data": [
+            "Solicitud firmada y justificante de presentación.",
+            "Información sobre otras solicitudes y eventuales renuncias."
+          ]
+        },
+        {
+          "requirement_id": "FEI-10",
+          "description": "Aportar NIF, acreditación válida de la representación del firmante y escritura de constitución y sus modificaciones, en su caso.",
+          "expected_status": "unknown",
+          "justification": "La antigüedad declarada no acredita que se haya aportado la documentación preceptiva.",
+          "evidence_chunk_ids": [
+            "d5f57e1ffb6b60bf37f8fd7033df62a1af5b289d1a53aeb1bc52f9173a7a0844"
+          ],
+          "missing_data": [
+            "NIF, documento de representación y escritura de constitución con sus modificaciones aplicables."
+          ]
+        },
+        {
+          "requirement_id": "FEI-11",
+          "description": "Para colaboraciones externas y consultorías, aportar presupuestos o facturas proforma detallados y, cuando el gasto subvencionable sea igual o superior a 15.000 euros, tres ofertas previas de distintos proveedores, salvo insuficiencia de proveedores justificada en la memoria.",
+          "expected_status": "unknown",
+          "justification": "No se conocen las contrataciones ni sus importes, por lo que tampoco puede establecerse si se activa esta exigencia. El fragmento exige además justificar la elección conforme a eficiencia y economía.",
+          "evidence_chunk_ids": [
+            "d5f57e1ffb6b60bf37f8fd7033df62a1af5b289d1a53aeb1bc52f9173a7a0844"
+          ],
+          "missing_data": [
+            "Relación e importe de colaboraciones externas y consultorías.",
+            "Presupuestos, ofertas previas y justificación de la elección o de la excepción, según corresponda."
+          ]
+        }
+      ],
+      "expected_global_decision": "indeterminate",
+      "justification": "Se conserva la decisión de E05: el cambio de pyme a gran empresa no permite modificar el requisito determinante de ser CEEI de Castilla-La Mancha. No hay acreditación suficiente de cumplimiento ni incumplimiento determinante documentado. Las condiciones procedimentales adicionales tampoco están acreditadas.",
+      "limitations": [
+        "La evidencia corresponde a ayudas al fomento del emprendimiento innovador para CEEIs; no acredita una convocatoria EIBT de financiación directa a empresas.",
+        "No consta una exclusión formal de solicitantes por ser grandes empresas ni un requisito de antigüedad de tres años. No procede inventar ese cambio de resultado entre perfiles.",
+        "Las menciones a pymes y personas emprendedoras pertenecen al destino y valoración de las actuaciones; no demuestran una regla general de elegibilidad del solicitante basada en su tamaño.",
+        "FEI-09 a FEI-11 se incluyen porque E06 aporta un fragmento procedimental adicional. Son diferencias de evidencia disponible, no consecuencias del cambio de tamaño empresarial.",
+        "El fragmento de solicitudes no incluye las fechas del plazo y termina truncado. Las bases y las disposiciones legales remitidas no están íntegramente disponibles.",
+        "Los criterios de valoración y las obligaciones posteriores de justificación y pago no sustituyen los requisitos de acceso ni acreditan su cumplimiento."
+      ]
+    }
+  ],
+  "response_sha256": "13efaf95f6d7b306f6d6130fa647a9265e5119cd7f60c6070461a6a25370cb18"
+}
