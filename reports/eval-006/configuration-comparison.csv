@@ -1,0 +1,3 @@
+configuration,research_results,research_completed,research_partial,research_interrupted,research_latency_ms,research_input_tokens,research_output_tokens,eligibility_inventories,inventory_reuses,eligibility_evaluations,requirements_identified,requirements_evaluated,verifications,compliance
+A,12,4,8,0,2838681.0851929914,442845,14305,4,4,8,30,30,30,30
+C,12,4,6,2,2036130.397875997,2977967,33567,4,4,6,24,24,24,24

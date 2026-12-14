@@ -1,0 +1,121 @@
+{
+  "count": 23,
+  "all_match": true,
+  "files": [
+    {
+      "path": "reports/eval-005b/scenarios.jsonl",
+      "sha256": "e14b13ba1397a51ed569fcaef568872a8a3b8da776d3d017cdbad977f3f27a84",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/reference-answers.jsonl",
+      "sha256": "1b9a0d44b47a0e4b4c0de783d9ec7447f5139b9fb5244ec65d9e30f00cf234a5",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/reference-evidence.jsonl",
+      "sha256": "b8b71679b50d865e29b92cc6c7ccbe78a4f8d68245a53b0034a023042a030e34",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/discovery-relevance.jsonl",
+      "sha256": "0698ac012f9b27a1a85b86ce07ef7daedc3442d55db86a95f7f08ac4cae68fba",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/evaluation-rubric.json",
+      "sha256": "fb5a5adefc404bf494f7b0d328e00678574741239bf89886122e9db6af648f29",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/experiment-configurations.json",
+      "sha256": "d26552565a3d8b614390a4804d458cd5d1015e40f685f0d4d49a44c29874899b",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/corpus-manifest.json",
+      "sha256": "65dcb2a29b16a58a44bd4555db9985f8e674b8e59d780b3427b381810c6a15a3",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/characterization-manifest.json",
+      "sha256": "b0878c24112e65c4ec51f246ce74efa8a22d3427e3e74b34286d9456c6eb9b81",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/reference-review.xlsx",
+      "sha256": "fb45e9dc17aa3a11ec8a145a753ff74ccec0b8118e773d674e13d5184b9f0b6b",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/0641f18f8f1797765d264e0bfc15d50e48f0593f1d0d9211daa1537d0801b9f8.json",
+      "sha256": "887edd8ea34ba0da0ba17328f6c3b187f33db38fcc672eafad52e51113f16b94",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/15cfc8d4fb662ba4532988b0e61eb33d915ebabc2a5c6661b0c663a7ff242ed3.json",
+      "sha256": "405f9cf5fba1cb69fbbde7991abd3b580e0a825f81c7cfd74a49ed05a83ed9fd",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/2248bdaa5c11322643ab6abf90a06bc257a68608aa78d4b4e8764503674719db.json",
+      "sha256": "8bac2646a3565bd98212bbc42b2351bdc9449b487e56af36465312ed6ade9053",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/26d499df507212330b34f809ee0fccc51d9c838c7edc58c29b8cc663afab2327.json",
+      "sha256": "ef927fad7abaedf5d19c24c05d571bb4ed939b892ff555b6136b2fb34c9b5359",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/27355a5c53842d54048f4a420e40603a092d30b674b8c522a9b6cd5cb403df6f.json",
+      "sha256": "df6e9fed3308a00d279f5beccea832a30af6a0b435bf5992e69e1bdeaeb04462",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/46cd9eaaf9ec4c859ebcb5bbab786c346a23b99ddeaf0c2ddec879b0686330c1.json",
+      "sha256": "a07e4658de8751d8656e5d6a6bb257e1d2a5628763db37fc8ebd08c841b1fa11",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/5abc53b068564ac38a4e09b84f07449f1da66c348562cdaeb717ee9032343201.json",
+      "sha256": "f42819513d9ea361b9325c7e38e6d063f7e8aae7f5783013b5feef3104c64b66",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/82f5de3fd4c17469bb5100d2ea564a93cdcf98d98ed170721b1b357c3d1517e8.json",
+      "sha256": "3bc3a8c03211f0273b43caecc2eee0b9e90f53f01daa6099d89c1422b94864cf",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/9eb6a73eb5a7d4ab27710e7c168e4107b0e55f9ba10ed59f149dedc6c0c9c9a6.json",
+      "sha256": "c2e6e8e178b5365de2ec76fb7a3f09bcb48f8dc7cd739c7b8f3e6268a823b069",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/c7c9ca813312666561a5bf134571bef1318df5177aa5f0434c826dcdc379d575.json",
+      "sha256": "aff14c7d7821a2f387789540d0931bc579298c100b51e33f2a085b21e8516fcf",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/d76c13c5651dacb14d82f6a4c0a7bc09b20948924463ff39c4b83ca8d51d7ef5.json",
+      "sha256": "5394856d7f14138980d0298ad030c75fdf2e96633202e277b6f2aa3bb74567b9",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/db04df65124dcf5f93409030c8b885e395331d4deda320a93ceaca77ff9a1b8c.json",
+      "sha256": "523f8a0a67e6dcde9b6e0c025693907dbb1786250ed891b53ca3eba1ab0ac9ee",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/eae547061060b9cadf592b36e43e762de727d1419f4180634f5b70591fb90e74.json",
+      "sha256": "a79ffb631e9c2cf26a5b4efd1f7bf663a5ebc564e255fa9c83ce054d7a9948db",
+      "matches": true
+    },
+    {
+      "path": "reports/eval-005b/astra-review-cache/fff58d343cb66e6d0608acbf01faf9597c5e6011b719d769a9be70204b05429d.json",
+      "sha256": "5b5b70952cc68966029753bd136da628faa3dc2062a153fc6b3cd4927cf3f3ce",
+      "matches": true
+    }
+  ]
+}

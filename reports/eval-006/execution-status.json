@@ -1,0 +1,370 @@
+{
+  "state": "completed",
+  "entries": {
+    "D:D01": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [
+        {
+          "state": "failed",
+          "error": "RuntimeError('No hay proveedor de embeddings configurado.')"
+        }
+      ]
+    },
+    "D:D02": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [
+        {
+          "state": "failed",
+          "error": "RuntimeError('No hay proveedor de embeddings configurado.')"
+        }
+      ]
+    },
+    "D:D03": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [
+        {
+          "state": "failed",
+          "error": "RuntimeError('No hay proveedor de embeddings configurado.')"
+        }
+      ]
+    },
+    "D:D04": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [
+        {
+          "state": "failed",
+          "error": "RuntimeError('No hay proveedor de embeddings configurado.')"
+        }
+      ]
+    },
+    "D:D05": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [
+        {
+          "state": "failed",
+          "error": "RuntimeError('No hay proveedor de embeddings configurado.')"
+        }
+      ]
+    },
+    "D:D06": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [
+        {
+          "state": "failed",
+          "error": "RuntimeError('No hay proveedor de embeddings configurado.')"
+        }
+      ]
+    },
+    "R:A:R01": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "64d00b08-f03a-4fde-9ccb-413d11574def",
+      "evaluation_id": "0bb74ecb-595d-4575-8815-592e1577770f"
+    },
+    "R:A:R02": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "0147b3ce-55bc-4226-9c1c-a271baa7a22f",
+      "evaluation_id": "f1b8880c-e5e6-4338-b0b4-4656178fd2e4"
+    },
+    "R:A:R03": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "b60e6a24-1a7b-4e41-8722-b0acf4552bd9",
+      "evaluation_id": "4ea4f590-12eb-49a2-bf6b-06abd2d5fcfd"
+    },
+    "R:A:R04": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "c40eca9a-dffa-4eed-b69f-4c1c0407a348",
+      "evaluation_id": "da65a601-8e5b-4e07-b02b-fad91ff619ec"
+    },
+    "R:A:R05": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "039068fa-b6d7-44a3-9709-862e0fd0ab75",
+      "evaluation_id": "3ae2ee91-eeba-4264-931a-f7493c32a3f5"
+    },
+    "R:A:R06": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "3530d308-56d4-4894-9fac-f00ae4f3a39b",
+      "evaluation_id": "fd6e3116-49e6-45ab-8be9-6212ea04b7d7"
+    },
+    "R:A:R07": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "6347bd91-a9f8-4665-980c-cb6a6572cec5",
+      "evaluation_id": "d28f56c8-101b-4cce-8bac-a3544ac14267"
+    },
+    "R:A:R08": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "6b453d57-9051-4dfa-91a9-86667f4414c7",
+      "evaluation_id": "c3b84dc4-9ebf-4f8a-9f85-e383200e088a"
+    },
+    "R:A:R09": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "3eeed339-042f-4dfe-ae04-f95361eeacda",
+      "evaluation_id": "fd606d77-ce57-4e3b-9451-e1ca5164f935"
+    },
+    "R:A:R10": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "d70ee1ac-b523-4053-8e5d-aa2434a1044b",
+      "evaluation_id": "abd5de19-a120-4a29-b882-bfede831a1a0"
+    },
+    "R:A:R11": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "bc7a92bf-5f54-48be-96e8-e67c9c19591d",
+      "evaluation_id": "2eb0e878-0017-4f19-9983-adf8606e449e"
+    },
+    "R:A:R12": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "649b6afe-cf8c-4da0-b460-dfcf50df08a5",
+      "evaluation_id": "08f34194-7c57-405c-88ed-d711520cf239"
+    },
+    "R:C:R01": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "44da85cc-2c30-475f-9816-c517afff4912",
+      "evaluation_id": "db96b69c-187c-4d87-a487-67d7abd2a488"
+    },
+    "R:C:R02": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "aa022531-2316-48ce-ba19-af4994a15d0b",
+      "evaluation_id": "658d917a-c1ee-47c7-9d61-42f0687c1649"
+    },
+    "R:C:R03": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "5b19b79f-ac52-4f56-9aa1-8af2e233fdff",
+      "evaluation_id": "9751cb7f-3d08-4314-9987-23cf8f774a3c"
+    },
+    "R:C:R04": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "b07d24a5-ea64-40c9-849b-acfba1cd8a44",
+      "evaluation_id": "636a0fc6-85ee-46eb-888e-d45ae87755d7"
+    },
+    "R:C:R05": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "6f680e14-a16e-493b-a3ed-80d8ad2091b8",
+      "evaluation_id": "d7430a4b-dc85-4314-ad84-dfd99c54a99e"
+    },
+    "R:C:R06": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "83361ae7-67d7-4c56-9dbe-a6d961fa42ba",
+      "evaluation_id": "9276240c-da97-4ef3-a5f4-153925cad7ca"
+    },
+    "R:C:R07": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "05c35b09-643d-4ffa-9b92-434a07980f61",
+      "evaluation_id": "5fdedb55-9258-4516-b4d7-096cbbf8f914"
+    },
+    "R:C:R08": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "b1130a97-5665-497b-985c-90a365571766",
+      "evaluation_id": "e258dfbf-4fe0-4e2e-885e-c63befdfa657"
+    },
+    "R:C:R09": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "d781532f-dae5-4d53-b1c7-f8d4ca0686c0",
+      "evaluation_id": "3d2e29c7-7151-4f77-8b88-f0367586c47d"
+    },
+    "R:C:R10": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "a2e48765-0279-419c-acf0-6a567a6f3960",
+      "evaluation_id": "91ceda2d-19d2-42e4-abd4-10984060e0c4"
+    },
+    "R:C:R11": {
+      "state": "interrupted",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "09b314d7-77ff-4bb4-a170-c7a82e78078d",
+      "evaluation_id": "3c321b8b-955b-4c52-a4ba-225755315459"
+    },
+    "R:C:R12": {
+      "state": "interrupted",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "ab6a429e-805e-4f0d-a878-8c6a73b38123",
+      "evaluation_id": "b5773487-361d-4b5b-99b4-16b2d0760e77"
+    },
+    "E:A:E01": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "2fba5198-cc6f-4a12-b635-026cbee68161",
+      "evaluation_id": "be91c137-7419-443c-94f9-f1f59d45ba88"
+    },
+    "E:A:E02": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "dc63a17f-4dc0-431c-ab7d-98e81bfa9969",
+      "evaluation_id": "be91c137-7419-443c-94f9-f1f59d45ba88"
+    },
+    "E:A:E03": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "6a74c7ad-767f-412b-97a5-645b1c507219",
+      "evaluation_id": "7762fa32-2933-4723-a555-313839a75fc4"
+    },
+    "E:A:E04": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "371bdcdd-3fa7-423f-a90f-844fee9be2d5",
+      "evaluation_id": "7762fa32-2933-4723-a555-313839a75fc4"
+    },
+    "E:A:E05": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "072ca9f1-c448-4c0d-ba2c-6578e5e3cbbd",
+      "evaluation_id": "a713f847-832c-4925-8020-24602cfa2efa"
+    },
+    "E:A:E06": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "6d8718e9-1931-4736-825d-e76ca82bbf2d",
+      "evaluation_id": "a713f847-832c-4925-8020-24602cfa2efa"
+    },
+    "E:A:E07": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "d3312973-e490-44e8-8592-77540dfc305e",
+      "evaluation_id": "1a86dfc7-3584-4409-9b79-02c4508d5491"
+    },
+    "E:A:E08": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "8aa43418-f82b-4bbe-8a4b-308e1e5f8852",
+      "evaluation_id": "1a86dfc7-3584-4409-9b79-02c4508d5491"
+    },
+    "E:C:E01": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "d7812f7c-a423-4398-98d8-dd57a7a76f75",
+      "evaluation_id": "34bd632f-671d-4843-b670-983e189bd92e"
+    },
+    "E:C:E02": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "0ac48612-0cbc-4c6b-852a-f7105cf92286",
+      "evaluation_id": "34bd632f-671d-4843-b670-983e189bd92e"
+    },
+    "E:C:E03": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "9989ea42-4860-41a3-a16f-52ac310b7b6a",
+      "evaluation_id": "a8e1465b-80c1-42b4-a4af-d3bed5599765"
+    },
+    "E:C:E04": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "e621c967-2cc5-46f8-b128-36e4c1f16028",
+      "evaluation_id": "a8e1465b-80c1-42b4-a4af-d3bed5599765"
+    },
+    "E:C:E05": {
+      "state": "interrupted",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "806a0e9a-4d42-4c78-9dc0-f5f6aa1eb25b",
+      "evaluation_id": "c58d507f-89d7-4ca2-a935-c5b18188b980"
+    },
+    "E:C:E06": {
+      "state": "interrupted",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "b5209053-3ef5-400e-9017-1e84b6347ced",
+      "evaluation_id": "c58d507f-89d7-4ca2-a935-c5b18188b980"
+    },
+    "E:C:E07": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "9e645841-1b1a-41af-bb48-cce9b4b3dc7d",
+      "evaluation_id": "7df1ead4-2e2e-4d72-9450-77e4aa63aad7"
+    },
+    "E:C:E08": {
+      "state": "partial",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "eadcb37b-e508-4dba-a63a-fca5c7226c64",
+      "evaluation_id": "7df1ead4-2e2e-4d72-9450-77e4aa63aad7"
+    },
+    "M:A:M01": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "255c85f7-a025-4da1-b643-48da147653e6"
+    },
+    "M:A:M02": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "0c18e3dc-d08d-425f-87bf-7d9f54d68a64"
+    },
+    "M:A:M03": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "092f1da7-885a-4246-a55a-b9fff2f52ad0"
+    },
+    "M:A:M04": {
+      "state": "completed",
+      "attempt": 1,
+      "history": [],
+      "conversation_id": "5a1f3adc-1845-496a-bd17-ef962d59bb42"
+    }
+  },
+  "updated_at_utc": "2026-12-14T18:01:47.806727+00:00"
+}

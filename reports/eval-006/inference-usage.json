@@ -1,0 +1,130 @@
+{
+  "by_configuration_and_block": {
+    "A:R": {
+      "calls": 138,
+      "input_tokens": 442845,
+      "output_tokens": 14305,
+      "latency_ms": 563244.5086309891,
+      "statuses": {
+        "complete": 138
+      },
+      "effective_models": {
+        "qwen3.5:9b": 138
+      },
+      "providers": {
+        "OllamaProvider": 138
+      },
+      "contexts": {
+        "8192": 138
+      },
+      "outputs": {
+        "2048": 138
+      }
+    },
+    "C:R": {
+      "calls": 125,
+      "input_tokens": 2977967,
+      "output_tokens": 33567,
+      "latency_ms": 1215177.6063539586,
+      "statuses": {
+        "complete": 123,
+        "failed": 2
+      },
+      "effective_models": {
+        "gpt-6-luna": 125
+      },
+      "providers": {
+        "CodexCLIProvider": 125
+      },
+      "contexts": {
+        "8192": 125
+      },
+      "outputs": {
+        "2048": 125
+      }
+    },
+    "A:E": {
+      "calls": 64,
+      "input_tokens": 147483,
+      "output_tokens": 11729,
+      "latency_ms": 339079.0770730164,
+      "statuses": {
+        "complete": 64
+      },
+      "effective_models": {
+        "qwen3.5:9b": 64
+      },
+      "providers": {
+        "OllamaProvider": 64
+      },
+      "contexts": {
+        "8192": 49,
+        "4096": 15
+      },
+      "outputs": {
+        "2048": 41,
+        "384": 15,
+        "1024": 8
+      }
+    },
+    "C:E": {
+      "calls": 70,
+      "input_tokens": 1113210,
+      "output_tokens": 16334,
+      "latency_ms": 549650.4885489556,
+      "statuses": {
+        "complete": 69,
+        "failed": 1
+      },
+      "effective_models": {
+        "gpt-6-luna": 70
+      },
+      "providers": {
+        "CodexCLIProvider": 70
+      },
+      "contexts": {
+        "8192": 58,
+        "4096": 12
+      },
+      "outputs": {
+        "2048": 36,
+        "384": 12,
+        "1024": 22
+      }
+    },
+    "A:M": {
+      "calls": 43,
+      "input_tokens": 105380,
+      "output_tokens": 5644,
+      "latency_ms": 178636.53184100258,
+      "statuses": {
+        "complete": 34,
+        "failed": 9
+      },
+      "effective_models": {
+        "qwen3.5:9b": 43
+      },
+      "providers": {
+        "OllamaProvider": 43
+      },
+      "contexts": {
+        "8192": 43
+      },
+      "outputs": {
+        "1024": 29,
+        "2048": 14
+      }
+    }
+  },
+  "provider_names": [
+    "CodexCLIProvider",
+    "OllamaProvider"
+  ],
+  "local_runtime_versions": [
+    "0.40.17"
+  ],
+  "gpu_processor_evidence": [
+    "100% GPU"
+  ],
+  "note": "Trazas ModelInference limitadas a las conversaciones EVAL-006; no se exportan prompts efectivos."
+}

@@ -1,0 +1,83 @@
+{
+  "effective_by_configuration": {
+    "A": {
+      "R": {
+        "results": 12,
+        "statuses": {
+          "partial": 8,
+          "completed": 4
+        },
+        "effective_latency_ms": 2838681.0851929914,
+        "iterations": 138,
+        "input_tokens": 442845,
+        "output_tokens": 14305,
+        "evidence_ids": 93
+      },
+      "E": {
+        "profile_scenarios": 8,
+        "inventories": 4,
+        "inventory_reuses": 4
+      },
+      "eligibility_totals": {
+        "evaluations": 8,
+        "requirements_identified": 30,
+        "requirements_evaluated": 30,
+        "verifications": 30,
+        "compliance": 30,
+        "decisions": {
+          "indeterminate": 8
+        }
+      }
+    },
+    "C": {
+      "R": {
+        "results": 12,
+        "statuses": {
+          "partial": 6,
+          "completed": 4,
+          "interrupted": 2
+        },
+        "effective_latency_ms": 2036130.397875997,
+        "iterations": 125,
+        "input_tokens": 2977967,
+        "output_tokens": 33567,
+        "evidence_ids": 170
+      },
+      "E": {
+        "profile_scenarios": 8,
+        "inventories": 4,
+        "inventory_reuses": 4
+      },
+      "eligibility_totals": {
+        "evaluations": 6,
+        "requirements_identified": 24,
+        "requirements_evaluated": 24,
+        "verifications": 24,
+        "compliance": 24,
+        "decisions": {
+          "indeterminate": 5,
+          "not_eligible": 1
+        }
+      }
+    }
+  },
+  "effective_discovery_queries": 6,
+  "effective_discovery_results": 60,
+  "attempts": {
+    "discovery-results.jsonl": 12,
+    "research-results.jsonl": 28,
+    "eligibility-inventories.jsonl": 16,
+    "eligibility-results.jsonl": 14,
+    "conversation-results.jsonl": 4
+  },
+  "effective": {
+    "discovery": 6,
+    "research": 24,
+    "eligibility_inventories": 16,
+    "eligibility_evaluations": 14,
+    "conversations": 4,
+    "turns": 12
+  },
+  "status_entries": 50,
+  "metric_note": "Métricas técnicas descriptivas. No se calcula calidad semántica ni puntuación global; corresponde a EVAL-007."
+}

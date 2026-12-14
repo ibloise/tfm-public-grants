@@ -1,0 +1,93 @@
+{
+  "by_configuration_and_block": {
+    "A:M": {
+      "total": 55,
+      "by_tool_status": {
+        "search_calls:started": 8,
+        "search_calls:completed": 4,
+        "search_calls:repeated": 4,
+        "investigate_call:started": 7,
+        "list_documents:completed": 3,
+        "search_evidence:completed": 1,
+        "update_memory:completed": 3,
+        "read_evidence:completed": 1,
+        "read_evidence:repeated": 2,
+        "read_evidence:blocked": 2,
+        "investigate_call:completed": 6,
+        "investigate_call:repeated": 1,
+        "read_previous_result:started": 1,
+        "read_previous_result:completed": 1,
+        "select_call:started": 1,
+        "select_call:completed": 1,
+        "agent_loop_prevented:partial": 1,
+        "orchestrator:error": 8
+      }
+    },
+    "A:R": {
+      "total": 138,
+      "by_tool_status": {
+        "list_documents:completed": 11,
+        "search_evidence:completed": 17,
+        "update_memory:completed": 12,
+        "read_evidence:completed": 26,
+        "read_evidence:repeated": 19,
+        "read_evidence:blocked": 9,
+        "update_memory:error": 1,
+        "update_memory:repeated": 1,
+        "finish_evaluation:completed": 8,
+        "read_document:error": 22,
+        "read_document:blocked": 1,
+        "invalid_action:invalid": 3,
+        "read_document:completed": 1,
+        "search_evidence:repeated": 7
+      }
+    },
+    "C:R": {
+      "total": 125,
+      "by_tool_status": {
+        "search_evidence:completed": 36,
+        "search_evidence:repeated": 18,
+        "update_memory:completed": 24,
+        "read_evidence:completed": 19,
+        "expand_evidence:completed": 4,
+        "finish_evaluation:completed": 10,
+        "list_documents:completed": 7,
+        "invalid_action:invalid": 1,
+        "update_memory:error": 1,
+        "update_memory:repeated": 1,
+        "read_evidence:repeated": 2,
+        "model_error:error": 2
+      }
+    },
+    "A:E": {
+      "total": 41,
+      "by_tool_status": {
+        "list_documents:completed": 4,
+        "search_evidence:completed": 4,
+        "invalid_action:invalid": 1,
+        "read_evidence:completed": 7,
+        "read_document:error": 9,
+        "read_evidence:repeated": 5,
+        "update_memory:completed": 6,
+        "finish_evaluation:completed": 3,
+        "search_evidence:repeated": 1,
+        "update_memory:repeated": 1
+      }
+    },
+    "C:E": {
+      "total": 36,
+      "by_tool_status": {
+        "search_evidence:completed": 15,
+        "search_evidence:repeated": 6,
+        "update_memory:completed": 5,
+        "finish_evaluation:completed": 3,
+        "expand_evidence:completed": 1,
+        "model_error:error": 1,
+        "read_evidence:completed": 4,
+        "list_documents:completed": 1
+      }
+    }
+  },
+  "conversation_scope": 44,
+  "note": "Acciones operativas persistidas limitadas a las conversaciones identificadas por EVAL-006."
+}

@@ -1,0 +1,35 @@
+{
+  "state": "ready_for_eval007",
+  "status_path": "reports/eval-006/execution-status.json",
+  "outputs": [
+    "discovery-results.jsonl",
+    "research-results.jsonl",
+    "research-evidence.jsonl",
+    "investigation-actions.jsonl",
+    "eligibility-inventories.jsonl",
+    "eligibility-results.jsonl",
+    "eligibility-requirements.jsonl",
+    "eligibility-verifications.jsonl",
+    "conversation-results.jsonl",
+    "turn-results.jsonl",
+    "tool-usage.json",
+    "inference-usage.json"
+  ],
+  "effective_counts": {
+    "discovery": 6,
+    "research": 24,
+    "eligibility_inventories": 16,
+    "eligibility_evaluations": 14,
+    "conversations": 4,
+    "turns": 12
+  },
+  "raw_attempt_counts": {
+    "discovery-results.jsonl": 12,
+    "research-results.jsonl": 28,
+    "eligibility-inventories.jsonl": 16,
+    "eligibility-results.jsonl": 14,
+    "conversation-results.jsonl": 4
+  },
+  "quality_scoring_performed": false,
+  "metrics_path": "reports/eval-006/technical-metrics.json"
+}

@@ -1,0 +1,229 @@
+{
+  "failed_attempts": [
+    {
+      "artifact": "discovery-results.jsonl",
+      "scenario_id": "D01",
+      "configuration_id": null,
+      "status": "failed",
+      "error": "RuntimeError('No hay proveedor de embeddings configurado.')",
+      "attempt": null
+    },
+    {
+      "artifact": "discovery-results.jsonl",
+      "scenario_id": "D02",
+      "configuration_id": null,
+      "status": "failed",
+      "error": "RuntimeError('No hay proveedor de embeddings configurado.')",
+      "attempt": null
+    },
+    {
+      "artifact": "discovery-results.jsonl",
+      "scenario_id": "D03",
+      "configuration_id": null,
+      "status": "failed",
+      "error": "RuntimeError('No hay proveedor de embeddings configurado.')",
+      "attempt": null
+    },
+    {
+      "artifact": "discovery-results.jsonl",
+      "scenario_id": "D04",
+      "configuration_id": null,
+      "status": "failed",
+      "error": "RuntimeError('No hay proveedor de embeddings configurado.')",
+      "attempt": null
+    },
+    {
+      "artifact": "discovery-results.jsonl",
+      "scenario_id": "D05",
+      "configuration_id": null,
+      "status": "failed",
+      "error": "RuntimeError('No hay proveedor de embeddings configurado.')",
+      "attempt": null
+    },
+    {
+      "artifact": "discovery-results.jsonl",
+      "scenario_id": "D06",
+      "configuration_id": null,
+      "status": "failed",
+      "error": "RuntimeError('No hay proveedor de embeddings configurado.')",
+      "attempt": null
+    },
+    {
+      "artifact": "research-results.jsonl",
+      "scenario_id": "R04",
+      "configuration_id": "A",
+      "status": "failed",
+      "error": "OperationalError('(sqlite3.OperationalError) database is locked')",
+      "attempt": null
+    },
+    {
+      "artifact": "research-results.jsonl",
+      "scenario_id": "R05",
+      "configuration_id": "A",
+      "status": "failed",
+      "error": "OperationalError('(sqlite3.OperationalError) database is locked')",
+      "attempt": null
+    },
+    {
+      "artifact": "research-results.jsonl",
+      "scenario_id": "R05",
+      "configuration_id": "A",
+      "status": "failed",
+      "error": "OperationalError('(sqlite3.OperationalError) database is locked')",
+      "attempt": null
+    },
+    {
+      "artifact": "research-results.jsonl",
+      "scenario_id": "R11",
+      "configuration_id": "C",
+      "status": "interrupted",
+      "error": null,
+      "attempt": null
+    },
+    {
+      "artifact": "research-results.jsonl",
+      "scenario_id": "R12",
+      "configuration_id": "C",
+      "status": "interrupted",
+      "error": null,
+      "attempt": null
+    },
+    {
+      "artifact": "eligibility-inventories.jsonl",
+      "scenario_id": "E05",
+      "configuration_id": "C",
+      "status": "interrupted",
+      "error": null,
+      "attempt": null
+    },
+    {
+      "artifact": "eligibility-inventories.jsonl",
+      "scenario_id": "E06",
+      "configuration_id": "C",
+      "status": "interrupted",
+      "error": null,
+      "attempt": null
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "blocked",
+      "error": null,
+      "tool": "read_evidence",
+      "conversation_id": "255c85f7-a025-4da1-b643-48da147653e6"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "blocked",
+      "error": null,
+      "tool": "read_evidence",
+      "conversation_id": "255c85f7-a025-4da1-b643-48da147653e6"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "partial",
+      "error": null,
+      "tool": "agent_loop_prevented",
+      "conversation_id": "0c18e3dc-d08d-425f-87bf-7d9f54d68a64"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "0c18e3dc-d08d-425f-87bf-7d9f54d68a64"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "0c18e3dc-d08d-425f-87bf-7d9f54d68a64"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "092f1da7-885a-4246-a55a-b9fff2f52ad0"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "092f1da7-885a-4246-a55a-b9fff2f52ad0"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "092f1da7-885a-4246-a55a-b9fff2f52ad0"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "5a1f3adc-1845-496a-bd17-ef962d59bb42"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "5a1f3adc-1845-496a-bd17-ef962d59bb42"
+    },
+    {
+      "artifact": "operational-tool-trace",
+      "scenario_id": null,
+      "configuration_id": "A",
+      "block": "M",
+      "status": "error",
+      "error": null,
+      "tool": "orchestrator",
+      "conversation_id": "5a1f3adc-1845-496a-bd17-ef962d59bb42"
+    }
+  ],
+  "counts_by_artifact": {
+    "discovery-results.jsonl": 6,
+    "research-results.jsonl": 5,
+    "eligibility-inventories.jsonl": 2,
+    "operational-tool-trace": 11
+  },
+  "effective_partial_or_interrupted_research": {
+    "partial": 14,
+    "interrupted": 2
+  },
+  "note": "Los intentos fallidos se conservan; las métricas efectivas eligen el último resultado con resultado estructurado por unidad y configuración."
+}
