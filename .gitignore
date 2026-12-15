@@ -116,3 +116,8 @@ htmlcov/
 .DS_Store
 .idea/
 .vscode/
+# EVAL conversacional final: conservar en Git solo el informe y la plantilla ciega
+/reports/eval-006-v2/
+/reports/eval-007-v2/*
+!/reports/eval-007-v2/README.md
+!/reports/eval-007-v2/human-review.json

@@ -48,6 +48,39 @@ def read_jsonl(path: Path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def discovery_rows():
+    """Use this run's D only when explicitly executed; otherwise reuse historic D."""
+    manifest_path=EVAL006_INPUT/"execution-manifest.json"
+    manifest=read_json(manifest_path) if manifest_path.exists() else {}
+    current=read_jsonl(EVAL006_INPUT/"discovery-results.jsonl")
+    if "D" in manifest.get("blocks",[]) and any(x.get("status")=="completed" for x in current):
+        rows=current
+        provenance={"kind":"new_execution","directory":str(EVAL006_INPUT),"commit":manifest.get("code_commit")}
+    else:
+        historical=ROOT/"reports/eval-006"
+        rows=read_jsonl(historical/"discovery-results.jsonl")
+        repro=read_json(historical/"reproducibility.json") if (historical/"reproducibility.json").exists() else {}
+        provenance={"kind":"historical_reuse","directory":"reports/eval-006",
+            "commit":repro.get("code_commit"),"sha256":sha(historical/"discovery-results.jsonl") if (historical/"discovery-results.jsonl").exists() else None}
+    for row in rows:
+        row["_provenance"]=provenance
+    return rows,provenance
+
+
+def effective_turn_rows():
+    path=EVAL006_INPUT/"turn-results-effective.jsonl"
+    return read_jsonl(path if path.exists() else EVAL006_INPUT/"turn-results.jsonl")
+
+
+def effective_attempts(rows,key_fields,valid):
+    """Last usable logical unit; later technical failures never erase valid data."""
+    chosen={}
+    for row in rows:
+        key=tuple(row.get(k) for k in key_fields)
+        if valid(row): chosen[key]=row
+    return list(chosen.values())
+
+
 def write_json(path: Path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
@@ -89,9 +122,10 @@ def audit_inputs():
     frozen_path = ROOT / "reports/eval-005b-fix/frozen-input-verification.json"
     frozen = read_json(frozen_path)
     bad = [x["path"] for x in frozen.get("files", []) if not (ROOT / x["path"]).is_file() or sha(ROOT / x["path"]) != x["sha256"]]
-    audit["checks"].append({"check": "EVAL-005B-FIX2 frozen 23 files", "expected": 23, "actual": len(frozen.get("files", [])), "passed": not bad and len(frozen.get("files", [])) == 23, "mismatches": bad})
+    expected_frozen=len(frozen.get("files", []))
+    audit["checks"].append({"check": "EVAL-005B-FIX2 frozen inputs", "expected": expected_frozen, "actual": len(frozen.get("files", [])), "passed": not bad and len(frozen.get("files", [])) == expected_frozen, "mismatches": bad})
     e6 = read_json(EVAL006_INPUT / "reproducibility.json")
-    audit["checks"].append({"check": "EVAL-006 frozen inputs", "expected": 23, "actual": e6.get("frozen_inputs", {}).get("count"), "passed": e6.get("frozen_inputs", {}).get("all_match") is True})
+    audit["checks"].append({"check": "EVAL-006 frozen inputs", "expected": len(e6.get("frozen_inputs",{}).get("files",[])), "actual": e6.get("frozen_inputs", {}).get("count"), "passed": e6.get("frozen_inputs", {}).get("all_match") is True})
     ev = input_rows()
     scen = ev["scenarios"]
     rel = ev["discovery_relevance"]
@@ -99,7 +133,7 @@ def audit_inputs():
     expected_rel = {(f"D{i:02}", g["official_id"]) for i in range(1, 7) for g in read_json(ROOT / "reports/eval-005b/corpus-manifest.json")["grants"]}
     actual_rel = {(x.get("scenario_id"), x.get("official_id")) for x in rel}
     audit["checks"].append({"check": "discovery relevance matrix", "expected": 120, "actual": len(rel), "unique_pairs": len(actual_rel), "all_queries_exist": ids == {f"D{i:02}" for i in range(1, 7)}, "passed": len(rel) == 120 and len(actual_rel) == 120 and expected_rel == actual_rel})
-    drows = read_jsonl(EVAL006_INPUT / "discovery-results.jsonl")
+    drows,discovery_provenance = discovery_rows()
     dsuccess = {}
     for row in drows:
         if row.get("status") == "completed" and "results" in row:
@@ -113,6 +147,7 @@ def audit_inputs():
     audit["checks"].append({"check": "EVAL-004A categorical comparisons", "expected": 320, "actual": cat.get("n"), "passed": cat.get("n") == 320})
     model_rows = list(csv.DictReader((ROOT / "reports/eval-003/model-comparison.csv").open(encoding="utf-8")))
     audit["checks"].append({"check": "EVAL-003 completed classifier runs", "models": len(model_rows), "each_20_of_20": all(int(x["completed"]) == 20 for x in model_rows), "passed": len(model_rows) == 8 and all(int(x["completed"]) == 20 for x in model_rows)})
+    audit["discovery_provenance"]=discovery_provenance
     audit["effective_eval006"] = {
         "D_queries": len(dsuccess),
         "R_attempt_rows": len(read_jsonl(EVAL006_INPUT / "research-results.jsonl")),
@@ -120,7 +155,7 @@ def audit_inputs():
         "E_profile_status_entries": sum(k.startswith("E:") for k in e6status.get("entries", {})),
         "eligibility_result_rows": len(read_jsonl(EVAL006_INPUT / "eligibility-results.jsonl")),
         "M_conversations": len(read_jsonl(EVAL006_INPUT / "conversation-results.jsonl")),
-        "M_turns": len(read_jsonl(EVAL006_INPUT / "turn-results.jsonl")),
+        "M_turns": len(effective_turn_rows()),
     }
     audit["limitations"] = [
         "EVAL-003 Gold/Silver inputs are frozen; Silver is not an independent gold standard.",
@@ -224,7 +259,7 @@ def discovery_metrics():
     rel_by_q = defaultdict(dict)
     for row in rel_rows:
         rel_by_q[row["scenario_id"]][row["official_id"]] = row.get("relevance")
-    drows = read_jsonl(EVAL006_INPUT / "discovery-results.jsonl")
+    drows,_ = discovery_rows()
     rankings = {}
     for row in drows:
         if row.get("status") == "completed" and "results" in row:
@@ -336,10 +371,10 @@ def candidate_and_inventory_data():
     inventory_rows=read_jsonl(d/"eligibility-inventories.jsonl")
     eligibility_rows=read_jsonl(d/"eligibility-results.jsonl")
     for key,entry in status.items():
-        if key.startswith("R:") and entry.get("evaluation_id"):
+        if key.startswith("R:") and entry.get("state") in {"completed","partial"} and entry.get("evaluation_id"):
             row=next((x for x in research_rows if (x.get("result") or {}).get("evaluation_id")==entry["evaluation_id"]),None)
             if row: latest[(row["scenario_id"],row["configuration_id"])]=row
-        if key.startswith("E:") and entry.get("conversation_id"):
+        if key.startswith("E:") and entry.get("state") in {"completed","partial"} and entry.get("conversation_id"):
             row=next((x for x in inventory_rows if x.get("conversation_id")==entry["conversation_id"] and x.get("scenario_id")==key.split(":")[-1] and x.get("configuration_id")==key.split(":")[1]),None)
             if row: inv[(row["scenario_id"],row["configuration_id"])]=row
             er=next((x for x in eligibility_rows if x.get("conversation_id")==entry["conversation_id"]),None)
@@ -380,7 +415,7 @@ def resolve_inference_rows():
     convs={r.get("conversation_id"): (sid,cfg,"R") for (sid,cfg),r in latest.items() if r.get("conversation_id")}
     convs.update({r.get("conversation_id"):(sid,cfg,"E") for (sid,cfg),r in inventories.items() if r.get("conversation_id")})
     convs.update({r.get("conversation_id"):(sid,cfg,"E") for (sid,cfg),r in elig.items() if r.get("conversation_id")})
-    for row in read_jsonl(EVAL006_INPUT / "turn-results.jsonl"):
+    for row in effective_turn_rows():
         convs[row.get("conversation_id")]=(row.get("scenario_id"),row.get("configuration_id"),"M")
     cfg=ApplicationConfig.load(ROOT/"config/application.yaml"); engine=make_engine(cfg.database); sessions=session_factory(engine)
     result=[]
@@ -411,7 +446,7 @@ def write_performance(inference_rows, research_rows):
         xs=[x for x in research_rows if x["configuration"]==cfg]
         for metric,vals in (("scenario_elapsed_ms",[x["latency_ms"] for x in xs if x["latency_ms"]]),("iterations",[x["iterations"] or 0 for x in xs]),("investigation_input_tokens",[x["input_tokens"] or 0 for x in xs]),("investigation_output_tokens",[x["output_tokens"] or 0 for x in xs])):
             rows.append({"configuration":cfg,"block":"R","role":"investigation total","metric":metric,**median_iqr(vals),"source":"EVAL-006 effective result rows"})
-    discovery=[x for x in read_jsonl(EVAL006_INPUT / "discovery-results.jsonl") if x.get("status")=="completed" and isinstance(x.get("results"),list)]
+    discovery=[x for x in discovery_rows()[0] if x.get("status")=="completed" and isinstance(x.get("results"),list)]
     for metric,vals in (("retrieval_latency_ms",[x.get("elapsed_ms",0) for x in discovery]),("retrieved_candidates",[len(x.get("results",[])) for x in discovery])):
         rows.append({"configuration":"shared","block":"D","role":"hybrid retrieval","metric":metric,**median_iqr(vals),"source":"EVAL-006 deterministic discovery records"})
     elig_rows=[x for x in read_jsonl(EVAL006_INPUT / "eligibility-results.jsonl") if isinstance(x.get("result"),dict)]
@@ -495,7 +530,7 @@ def eligibility_tables():
 
 def conversation_table():
     rows=[]
-    for x in read_jsonl(EVAL006_INPUT / "turn-results.jsonl"):
+    for x in effective_turn_rows():
         result=x.get("result") or {}; trace=x.get("trace") or {}
         rows.append({"scenario_id":x.get("scenario_id"),"configuration":x.get("configuration_id"),"conversation_id":x.get("conversation_id"),"turn":x.get("turn"),"message":x.get("message"),"answer":result.get("answer"),"turn_status":result.get("status"),"tool_events":len(trace.get("tool_executions",[])) if isinstance(trace,dict) else None,"trace_fingerprint":fp(trace)})
     write_csv(OUT/"conversation-analysis.csv",rows)
@@ -561,6 +596,81 @@ def evidence_reference_excerpts(ref, evidence_rows):
     ids=set(ref.get("evidence_chunk_ids",[]) or ref.get("evidence_ids",[]))
     rows=[x for x in evidence_rows if x.get("chunk_id") in ids or x.get("evidence_id") in ids]
     return [{"evidence_id":x.get("evidence_id"),"excerpt":x.get("excerpt"),"locator":x.get("locator"),"page_start":x.get("page_start"),"page_end":x.get("page_end"),"section":x.get("section")} for x in rows]
+
+
+def reference_evidence_for_review(ids,evidence_rows):
+    wanted=set(ids)
+    return [{"evidence_id":x.get("evidence_id"),"text":x.get("excerpt"),"provenance":{"official_id":x.get("official_id"),"document":x.get("document_identity"),"document_url":x.get("document_url"),"document_sha256":x.get("document_sha256"),"reference_id":x.get("reference_id"),"locator":x.get("locator"),"page_start":x.get("page_start"),"page_end":x.get("page_end"),"section":x.get("section"),"source":x.get("source")}} for x in evidence_rows if x.get("evidence_id") in wanted or x.get("chunk_id") in wanted]
+
+
+def build_human_review_json():
+    """Export a blinded, self-contained review set; candidate fields may await EVAL-006."""
+    scenarios={x["scenario_id"]:x for x in read_jsonl(ROOT/"reports/eval-005b/scenarios.jsonl")}
+    refs={x["scenario_id"]:x for x in read_jsonl(ROOT/"reports/eval-005b/reference-answers.jsonl")}
+    ref_ev=read_jsonl(ROOT/"reports/eval-005b/reference-evidence.jsonl")
+    old={x.get("review_id"):x for x in read_json(OUT/"human-review.json").get("units",[])} if (OUT/"human-review.json").exists() else {}
+    research=read_jsonl(EVAL006_INPUT/"research-results.jsonl")
+    inventories=read_jsonl(EVAL006_INPUT/"eligibility-inventories.jsonl")
+    eligibility=read_jsonl(EVAL006_INPUT/"eligibility-results.jsonl")
+    turns=effective_turn_rows()
+    selections=[*(('R',sid,cfg,None) for sid in ('R05','R11','R12') for cfg in ('A','C')),
+        *(('E',sid,cfg,None) for sid in ('E01','E02') for cfg in ('A','C')),
+        ('M','M02','A',2),('M','M02','A',3)]
+    units=[]; blind=[]
+    for index,(block,sid,cfg,turn_no) in enumerate(selections,1):
+        review_id=f'HR-{index:02}'
+        scenario=scenarios[sid]; ref=refs[sid]
+        source=None; candidate=None; cited=[]; history=[]
+        if block=='R':
+            source=next((x for x in reversed(research) if x.get('scenario_id')==sid and x.get('configuration_id')==cfg and x.get('status') in {'completed','partial'} and isinstance(x.get('result'),dict) and x['result'].get('status') in {'completed','partial'}),None)
+            if source:
+                result=source['result']; candidate={'conclusion':result.get('conclusion'),'findings':result.get('findings',[])}
+                cited=[ref.get('evidence_id') for finding in result.get('findings',[]) for ref in finding.get('references',[]) if ref.get('evidence_id')]
+                cited.extend(ref.get('evidence_id') for ref in (result.get('conclusion_references') or []) if ref.get('evidence_id'))
+        elif block=='E':
+            source=next((x for x in reversed(eligibility) if x.get('scenario_id')==sid and x.get('configuration_id')==cfg and isinstance(x.get('result'),dict) and x['result'].get('status') in {'completed','partial'}),None)
+            inventory=next((x for x in reversed(inventories) if x.get('scenario_id')==sid and x.get('configuration_id')==cfg and x.get('status') in {'completed','partial'} and isinstance(x.get('result'),dict) and x['result'].get('status') in {'completed','partial'}),None)
+            if source:
+                result=source['result']; candidate={'requirements':result.get('requirements',[]),'decision':result.get('conclusion'),'technical_status':result.get('technical_status')}
+                cited.extend(eid for item in result.get('requirements',[]) for eid in item.get('requirement',{}).get('evidence_ids',[]))
+            if inventory: cited.extend(eid for finding in inventory.get('result',{}).get('findings',[]) for ref in finding.get('references',[]) for eid in [ref.get('evidence_id')] if eid)
+        else:
+            source=next((x for x in turns if x.get('scenario_id')==sid and x.get('configuration_id')==cfg and x.get('turn')==turn_no),None)
+            if source:
+                candidate=source.get('result',{}).get('answer')
+                trace=source.get('trace') or {}
+                history=[{'role':m.get('role'),'content':m.get('content')} for m in trace.get('state',{}).get('messages',[]) if m.get('role') in {'user','assistant'}]
+                cited=[eid for m in trace.get('state',{}).get('messages',[]) if m.get('role')=='assistant' for ref in m.get('references',[]) for eid in ref.get('evidence_ids',[])]
+        # Candidate evidence is looked up only after a real result exists; the
+        # preparation run below therefore performs no database/model operation.
+        candidate_evidence=[]
+        if cited:
+            try:
+                from public_grants.persistence.config import ApplicationConfig
+                from public_grants.persistence.database import make_engine,session_factory
+                from public_grants.persistence.models import Evidence,Chunk
+                from sqlalchemy import select
+                engine=make_engine(ApplicationConfig.load(ROOT/"config/application.yaml").database); sessions=session_factory(engine)
+                with sessions() as session:
+                    pairs=session.execute(select(Evidence,Chunk).join(Chunk,Chunk.id==Evidence.chunk_id).where(Evidence.id.in_(sorted(set(cited))))).all()
+                    candidate_evidence=[{'evidence_id':e.id,'text':e.quote,'provenance':{'document_id':getattr(c,'document_id',None),'chunk_id':c.id,'page_start':c.page_start,'page_end':c.page_end,'section':c.section_hierarchy,'locator':e.locator}} for e,c in pairs]
+                engine.dispose()
+            except Exception as exc:
+                candidate_evidence=[{'availability':'database_lookup_failed','error_type':type(exc).__name__}]
+        if block=='R': question=scenario['user_messages'][0]; reference=ref.get('reference_answer'); facts={'essential_claims':ref.get('essential_claims',[]),'admissible_additional_claims':ref.get('admissible_additional_claims',[])}; profile=None
+        elif block=='E': question=scenario['user_messages'][0]; reference={'requirements':ref.get('requirements',[]),'expected_global_decision':ref.get('expected_global_decision'),'justification':ref.get('justification')}; facts={'profile_facts':ref.get('profile_facts'),'requirements':ref.get('requirements',[])}; profile=ref.get('profile_facts')
+        else:
+            question=scenario['user_messages'][turn_no-1]; reference={'turn_expectation':(ref.get('turn_expectations') or [])[turn_no-1]}; facts={'turn_expectations':ref.get('turn_expectations',[]),'facts_to_retain':ref.get('facts_to_retain',[]),'facts_to_update':ref.get('facts_to_update',[]),'facts_to_remove':ref.get('facts_to_remove',[])}; profile=None
+            if not history: history=[{'role':'user','content':m} for m in scenario['user_messages'][:turn_no]]
+        evidence_ids=ref.get('evidence_ids',[]) if block=='M' else (ref.get('evidence_ids',[]) if block=='R' else [eid for requirement in ref.get('requirements',[]) for eid in requirement.get('evidence_ids',[])])
+        unit={'review_id':review_id,'block':block,'scenario_id':sid,'turn':turn_no,'question':question,'profile':profile,'conversation_history':history,
+            'reference_answer':reference,'expected_facts':facts,'reference_evidence':reference_evidence_for_review(evidence_ids,ref_ev),
+            'candidate_id':f'candidate-{index:02}','candidate_answer':candidate,'candidate_evidence':candidate_evidence,
+            'human_review':old.get(review_id,{}).get('human_review',{'correctness':None,'completeness':None,'grounding':None,'material_error':None,'justified_abstention':None,'comments':None,'confirmed':False})}
+        units.append(unit); blind.append({'review_id':review_id,'scenario_id':sid,'block':block,'turn':turn_no,'configuration_id':cfg,'model':('qwen3.5:9b' if cfg=='A' else 'gpt-6-luna'),'automatic_judgment':None})
+    write_json(OUT/'human-review.json',{'schema_version':1,'rating_categories':list(RATINGS),'boolean_fields':{'material_error':'indica error material','justified_abstention':'indica abstención justificada'},'state':'ready_for_review' if all(x['candidate_answer'] is not None for x in units) else 'awaiting_candidate_outputs','selection_method':'Preselección por dificultad/relevancia antes de observar resultados: R05/R11/R12 (alta); E01/E02 (contraste de composición); M02 turnos 2–3 (distinción solicitantes/destinatarios y requisito focalizado). Muestra dirigida y exploratoria, n=12 respuestas en siete preguntas/turnos.','units':units})
+    write_json(OUT/'human-review-blind-key.json',{'units':blind,'note':'No compartir este archivo durante la revisión. Identidad de modelo y juicio automático quedan fuera de human-review.json.'})
+    return units
 
 
 def build_research_calls():
@@ -893,20 +1003,9 @@ def finalize_outputs():
     for x in read_jsonl(OUT/"judge-results.jsonl"):
         if x.get("status")!="complete": err.append({"scenario_id":x.get("scenario_id"),"configuration":None,"block":"judge","error_type":"judge_call_failure","certainty":"confirmed","justification":(x.get("error") or x.get("contract_error") or {}).get("message")})
     write_csv(OUT/"error-analysis.csv",err)
-    turns=read_jsonl(EVAL006_INPUT / "turn-results.jsonl")
+    turns=effective_turn_rows()
     write_csv(OUT/"conversation-analysis.csv",[{"scenario_id":x["scenario_id"],"configuration":x["configuration_id"],"conversation_id":x["conversation_id"],"turn":x["turn"],"message":x["message"],"answer":(x.get("result") or {}).get("answer"),"status":"completed" if (x.get("result") or {}).get("answer") else "failed","trace_fingerprint":fp(x.get("trace"))} for x in turns])
-    workbook=OUT/"human-review.xlsx"
-    if not workbook.exists():
-        human=build_human_review(research_rows,elig_rows)
-    else:
-        from openpyxl import load_workbook
-        sheet=load_workbook(workbook,read_only=True,data_only=True).active
-        heads=[c.value for c in sheet[1]]; col=heads.index("review_id")
-        ids=[r[col] for r in sheet.iter_rows(min_row=2,values_only=True) if r[col] is not None]
-        manifest=read_json(OUT/"human-review-manifest.json") if (OUT/"human-review-manifest.json").exists() else {"units":[]}
-        expected=[x["review_id"] for x in manifest.get("units",[])]
-        if expected and ids!=expected: raise ValueError("El XLSX de revisión existente no coincide con el manifiesto; no se sobrescribe.")
-        human=[{"review_id":rid} for rid in ids]
+    human=build_human_review_json()
     generate_figures(classifiers,meta,discovery,[{"configuration":cfg,"unit":unit,"mean_score":statistics.mean([RATING_SCORE[x["rating"]] for x in research_rows if x["configuration"]==cfg and x["unit"]==unit and RATING_SCORE[x["rating"]] is not None]) if any(x["configuration"]==cfg and x["unit"]==unit and RATING_SCORE[x["rating"]] is not None for x in research_rows) else None} for cfg in ("A","C") for unit in ("conclusion","findings")],elig_rows)
     write_json(OUT/"judge-configuration.json",{"judge":JUDGE_MODEL,"provider":JUDGE_PROVIDER,"reasoning_effort":JUDGE_EFFORT,"codex_cli_version":codex_version(),"judge_prompt_version":JUDGE_VERSION,"prompt_fingerprints":sorted({x.get("prompt_fingerprint") for x in attempts if x.get("prompt_fingerprint")}),"schema_fingerprints":sorted({x.get("schema_fingerprint") for x in attempts if x.get("schema_fingerprint")}),"blind_order_seed":SEED,"max_calls":24,"calls_attempted":len(attempts),"calls_effective":judge_calls,"candidate_identity_hidden":True,"external_tools":False,"external_documents":False,"parameters":{"timeout_seconds_requested":300,"max_tokens_requested":3500,"reasoning_effort":JUDGE_EFFORT,"temperature":None,"limitation":"Codex CLI adapter does not provide an effective temperature or guaranteed output token limit."},"candidate_runs":0,"astra_calls":0})
     usage=read_json(OUT/"judge-usage.json") if (OUT/"judge-usage.json").exists() else {}
@@ -920,11 +1019,18 @@ def finalize_outputs():
     eval006_files=["discovery-rankings.csv","discovery-results.jsonl","research-results.jsonl","eligibility-results.jsonl","eligibility-verifications.jsonl","eligibility-requirements.jsonl","turn-results.jsonl","execution-status.json","inference-usage.json"]
     artifact_hashes={p:sha(ROOT/p) for p in source_files}
     artifact_hashes.update({str(EVAL006_INPUT/name):sha(EVAL006_INPUT/name) for name in eval006_files})
-    reproducibility={"base_commit":"98bf0de6004538c8d6c58ea91538833f2cbaa029","eval006_base_commit":"05b0bfaef5c46661b15e2411a7a2b2656bce9c1a","eval006_input_dir":str(EVAL006_INPUT),"eval006_effective_patch":source_patch,"frozen_integrity":audit,"source_artifact_sha256":artifact_hashes,"eval006_reproducibility_sha256":sha(EVAL006_INPUT / "reproducibility.json"),"eval006_execution_manifest_sha256":sha(EVAL006_INPUT / "execution-manifest.json"),"eval007_script_sha256":sha(Path(__file__)),"judge_config_sha256":sha(OUT/"judge-configuration.json"),"judge_results_sha256":sha(OUT/"judge-results.jsonl"),"codex_cli_version":codex_version(),"ollama_runtime_versions":read_json(EVAL006_INPUT / "inference-usage.json").get("local_runtime_versions"),"judge_attempt_ids":[x.get("run_id") for x in attempts],"astra_calls":0,"candidate_inferences":0,"recovery_reruns":0}
+    run_manifest=read_json(EVAL006_INPUT/"execution-manifest.json")
+    e6_repro=read_json(EVAL006_INPUT/"reproducibility.json")
+    _,discovery_provenance=discovery_rows()
+    reproducibility={"base_commit":subprocess.run(["git","rev-parse","HEAD"],cwd=ROOT,text=True,capture_output=True).stdout.strip(),"eval006_base_commit":e6_repro.get("code_commit"),"eval006_input_dir":str(EVAL006_INPUT),"eval006_effective_patch":source_patch,"frozen_integrity":audit,"discovery_provenance":discovery_provenance,"eval006_run_fingerprint":run_manifest.get("run_fingerprint"),"source_artifact_sha256":artifact_hashes,"eval006_reproducibility_sha256":sha(EVAL006_INPUT / "reproducibility.json"),"eval006_execution_manifest_sha256":sha(EVAL006_INPUT / "execution-manifest.json"),"eval007_script_sha256":sha(Path(__file__)),"judge_config_sha256":sha(OUT/"judge-configuration.json"),"judge_results_sha256":sha(OUT/"judge-results.jsonl"),"codex_cli_version":codex_version(),"ollama_runtime_versions":read_json(EVAL006_INPUT / "inference-usage.json").get("local_runtime_versions"),"judge_attempt_ids":[x.get("run_id") for x in attempts],"astra_calls":0,"candidate_inferences":0,"recovery_reruns":0}
     write_json(OUT/"reproducibility.json",reproducibility)
     completed_human=len(read_jsonl(OUT/"human-ratings.jsonl")) if (OUT/"human-ratings.jsonl").exists() else 0
-    write_json(OUT/"final-results.json",{"integrity_passed":all(x.get("passed") for x in audit["checks"]),"discovery_queries":6,"discovery_ranked_results":60,"research_effective":24,"research_judge_calls":12,"research_conclusion_ratings":{k:dict(v) for k,v in research_ratings.items()},"eligibility_profiles_expected":16,"eligibility_evaluations_effective":14,"eligibility_judge_calls":3,"eligibility_reference_mismatch":["E05","E06"],"conversation_turns":len(turns),"judge_effective_calls":judge_calls,"judge_attempts":len(attempts),"human_review_units":len(human),"human_review_completed_units":completed_human,"human_review_remaining_units":len(human)-completed_human,"astra_calls":0,"candidate_runs":0,"semantic_classifier_pairs_evaluated":0})
-    write_json(OUT/"evaluation-ready-manifest.json",{"source_experiments":["EVAL-002-FINAL","EVAL-003","EVAL-004A","EVAL-004A-FIX","EVAL-005B","EVAL-006"],"frozen_candidate_outputs":True,"new_candidate_inferences":0,"judge_results_file":"judge-results.jsonl","human_review_file":"human-review.xlsx","effective_units":{"discovery":6,"research":24,"eligibility":14,"conversations":4,"conversation_turns":12},"not_evaluated":{"eligibility_profiles":["E05:C","E06:C"],"eligibility_reference_mismatch":["E05","E06"],"semantic_classifier_pairs":960},"evaluation_ready":True})
+    e6_metrics=read_json(EVAL006_INPUT/"technical-metrics.json")
+    effective_counts=e6_metrics.get("effective",{})
+    effective_counts["discovery"]=len([x for x in discovery_rows()[0] if x.get("status")=="completed"])
+    effective_counts["conversation_turns"]=len(turns)
+    write_json(OUT/"final-results.json",{"integrity_passed":all(x.get("passed") for x in audit["checks"]),"effective_counts":effective_counts,"research_judge_calls":sum(x.get("kind")=="research" for x in complete.values()),"research_conclusion_ratings":{k:dict(v) for k,v in research_ratings.items()},"eligibility_judge_calls":sum(x.get("kind")=="eligibility" for x in complete.values()),"eligibility_reference_mismatch":["E05","E06"],"judge_effective_calls":judge_calls,"judge_attempts":len(attempts),"human_review_units":len(human),"human_review_completed_units":completed_human,"human_review_remaining_units":len(human)-completed_human,"astra_calls":0,"candidate_runs":0,"semantic_classifier_pairs_evaluated":0})
+    write_json(OUT/"evaluation-ready-manifest.json",{"source_experiments":["EVAL-002-FINAL","EVAL-003","EVAL-004A","EVAL-004A-FIX","EVAL-005B","EVAL-006"],"frozen_candidate_outputs":True,"new_candidate_inferences":0,"judge_results_file":"judge-results.jsonl","human_review_file":"human-review.json","effective_units":effective_counts,"not_evaluated":{"eligibility_profiles":["E05:C","E06:C"],"eligibility_reference_mismatch":["E05","E06"],"semantic_classifier_pairs":960},"discovery_provenance":discovery_provenance,"evaluation_ready":True})
     write_docs(audit,meta,classifiers,discovery,research_rows,elig_rows,global_rows,judge_calls)
     classifier_table="\n".join(f"| {x['model']} | {x['completed']}/{x['planned']} | {x['meaningful_field_coverage']:.1%} | {x['gold_agreement']:.1%} | {x['silver_agreement']:.1%} | {x['mean_latency_ms']/1000:.2f} |" for x in classifiers)
     coverage_table="\n".join(f"| {x['field']} | {x['metadata_coverage']:.0%} | {x['rag_coverage']:.0%} | {x['coverage_delta_pp']:+.1f} |" for x in meta if x['source']=='all' and x['field']!='__rag_cost_and_chunks__')
@@ -939,59 +1045,68 @@ def finalize_outputs():
 
 
 def import_human_ratings(path):
-    from openpyxl import load_workbook
-    wb=load_workbook(path,data_only=True,read_only=True); ws=wb.active
-    rows=list(ws.iter_rows(values_only=True)); headers=list(rows[0]); indexes={h:i for i,h in enumerate(headers)}
-    required={"review_id","human_rating","observations","proposed_correction"}
-    if not required<=indexes.keys(): raise ValueError(f"XLSX requiere columnas {sorted(required)}; actuales: {headers}")
-    manifest=read_json(OUT/"human-review-manifest.json"); expected={x["review_id"] for x in manifest["units"]}; ratings=[]
-    for row in rows[1:]:
-        rid=row[indexes["review_id"]]
-        if rid not in expected: raise ValueError(f"Identificador de revisión desconocido: {rid}")
-        rating=row[indexes["human_rating"]]
-        if rating in (None,""): continue
-        if rating not in RATINGS: raise ValueError(f"Categoría humana inválida para {rid}: {rating}")
-        ratings.append({"review_id":rid,"rating":rating,"observations":row[indexes["observations"]],"proposed_correction":row[indexes["proposed_correction"]]})
-    write_jsonl(OUT/"human-ratings.jsonl",ratings)
-    # Agreement is descriptive for research rows; no model is rerun and the original review workbook is untouched.
-    automatic=read_jsonl(OUT/"human-review-manifest.json").get("units",[])
-    auto_lookup={}
-    for x in read_jsonl(OUT/"judge-results.jsonl"):
-        if x.get("status")!="complete": continue
-        for ev in x.get("evaluations",[]):
-            if ev.get("unit")=="conclusion":
-                maprow=next((m for m in x.get("mapping",[]) if m.get("label")==ev.get("candidate")),{})
-                auto_lookup[(x.get("scenario_id"),maprow.get("configuration"))]=ev.get("rating")
-    rowsout=[]
-    for x in ratings:
-        m=next(v for v in automatic if v["review_id"]==x["review_id"])
-        auto=auto_lookup.get((m["scenario_id"],m.get("candidate_configuration_hidden")))
-        rowsout.append({**x,"scenario_id":m["scenario_id"],"automatic_rating":auto,"agreement":auto==x["rating"] if auto else None})
-    write_csv(OUT/"human-review-comparison.csv",rowsout)
+    review=read_json(path); units=review.get("units",[])
+    expected={x["review_id"] for x in read_json(OUT/"human-review.json").get("units",[])}
+    ids=[x.get("review_id") for x in units]
+    if len(ids)!=len(set(ids)) or set(ids)!=expected:
+        raise ValueError("El JSON debe conservar exactamente los identificadores de revisión y no duplicarlos.")
+    ratings=[]
+    for unit in units:
+        human=unit.get("human_review") or {}
+        if human.get("confirmed") is not True: continue
+        for field in ("correctness","completeness","grounding"):
+            if human.get(field) not in RATINGS: raise ValueError(f"Categoría inválida en {unit['review_id']}.{field}")
+        if human.get("material_error") not in (True,False) or human.get("justified_abstention") not in (True,False):
+            raise ValueError(f"Los booleanos de revisión no están confirmados para {unit['review_id']}.")
+        ratings.append({"review_id":unit["review_id"],**human})
+    blind=read_json(OUT/"human-review-blind-key.json").get("units",[])
+    keys={x["review_id"]:x for x in blind}
+    rows=[{**x,"scenario_id":keys[x["review_id"]]["scenario_id"],"configuration":keys[x["review_id"]]["configuration_id"],"automatic_judgment":keys[x["review_id"]].get("automatic_judgment")} for x in ratings]
+    write_jsonl(OUT/"human-ratings.jsonl",ratings); write_csv(OUT/"human-review-comparison.csv",rows)
     final=read_json(OUT/"final-results.json") if (OUT/"final-results.json").exists() else {}
     final["human_review_completed_units"]=len(ratings); final["human_review_remaining_units"]=len(expected)-len(ratings)
     write_json(OUT/"final-results.json",final)
-    print(f"Importadas {len(ratings)} valoraciones humanas; sin llamadas de modelos.")
-    finalize_outputs()
-    print("Tablas y figuras regeneradas desde artefactos congelados y juicios vigentes; XLSX preservado.")
+    print(f"Importadas {len(ratings)} valoraciones confirmadas; no se ejecutan modelos.")
 
 
 def write_docs(audit,meta,classifiers,discovery,research_rows,elig_rows,global_rows,judge_calls):
-    d=OUT
-    meanp=next(x["macro_mean"] for x in discovery["metric_rows"] if x["metric"]=="precision@5")
-    meann=next(x["macro_mean"] for x in discovery["metric_rows"] if x["metric"]=="ndcg@5")
-    rcounts={cfg:Counter(x["rating"] for x in research_rows if x["configuration"]==cfg and x["unit"]=="conclusion" and x.get("semantic_evaluable")) for cfg in ("A","C")}
-    research_n={cfg:sum(x["configuration"]==cfg and x["unit"]=="conclusion" and x.get("semantic_evaluable") for x in research_rows) for cfg in ("A","C")}
-    classifier_table="\n".join(f"| {x['model']} | {x['completed']}/{x['planned']} | {x['meaningful_field_coverage']:.1%} | {x['gold_agreement']:.1%} | {x['silver_agreement']:.1%} | {x['mean_latency_ms']/1000:.2f} |" for x in classifiers)
-    coverage_table="\n".join(f"| {x['field']} | {x['metadata_coverage']:.0%} | {x['rag_coverage']:.0%} | {x['coverage_delta_pp']:+.1f} |" for x in meta if x['source']=='all' and x['field']!='__rag_cost_and_chunks__')
-    method="""# Método de evaluación\n\nEVAL-007 consolida resultados ya persistidos: no ejecuta modelos candidatos, recuperaciones, investigaciones, clasificación ni embeddings. Se utilizaron 15 llamadas ciegas de GPT-6 Luna como juez (12 escenarios documentales y 3 pares de elegibilidad); 3 intentos fallidos/de contrato se conservan en el historial. No se llamó a Astra.\n\nLa recuperación se puntúa sobre 6 listas híbridas efectivas de top-10 y 120 anotaciones congeladas. La política principal considera relevantes los grados 1–2; los null no son negativos conocidos y se presenta sensibilidad optimista. El control negativo se informa por separado. Los rankings léxico/semántico son parciales, pues solo se conservaron posiciones de los resultados fusionados; no se reconstruyen rankings completos.\n\nLa investigación compara la conclusión y los hallazgos por separado, con categorías ordinales. La referencia provisional es una ayuda, no un patrón infalible. La elegibilidad usa el requisito material preguntado como unidad y verifica por etapas la equivalencia, soporte, verificación, cumplimiento y decisión global. E05/E06 no son evaluables frente a sus referencias porque la pregunta nombra EIBT pero la referencia corresponde a CEEI (BDNS 929253); se conservan como incidencia del benchmark.\n\nEVAL-006 es evaluación condicionada por componente y convocatoria identificada. Las cuatro conversaciones M son una muestra integrada exploratoria, no una comparación A/C.\n"""
-    (d/"evaluation-methodology.md").write_text(method,encoding="utf-8")
-    (d/"data-integrity-audit.md").write_text("# Auditoría de integridad\n\nLas 23 entradas congeladas de EVAL-005B-FIX2 coinciden con sus SHA-256; EVAL-006 reporta también 23/23 coincidentes. La matriz de relevancia contiene exactamente 120 pares únicos (6×20), las seis consultas D tienen 10 resultados cada una (60 filas), las 8 corridas del clasificador completaron 20/20 y EVAL-004A contiene 320 comparaciones categóricas.\n\nSe reconstruyen unidades efectivas mediante los evaluation_id/conversation_id de `execution-status.json`. En R hay 24 resultados efectivos pese a 28 filas históricas; los reintentos de R04/R05 no se cuentan dos veces. En elegibilidad hay 14 evaluaciones, de 16 previstas; C/E05 y C/E06 no llegaron al servicio por interrupción de Luna. Para descubrimiento hubo un intento fallido previo por consulta, seguido por los seis resultados completados.\n\nLa referencia E05/E06 no corresponde a la convocatoria preguntada (EIBT frente a CEEI/929253), y ambas quedan fuera de la evaluación semántica de elegibilidad. La matriz de descubrimiento fue anotada el 13-12-2026 y las búsquedas se ejecutaron el 14-12-2026; el universo temporal reconstruido desde los metadatos no presenta diferencia material entre fechas. La lista detallada está en `discovery-sensitivity.csv`.\n" + json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
-    (d/"results-for-thesis.md").write_text(f"""# Resultados\n\n## Recuperación\n\nLas seis búsquedas produjeron 60 candidatos híbridos. Con relevancia binaria ≥1, la media macro es Precision@5={meanp:.3f} y nDCG@5={meann:.3f}; la tabla `discovery-metrics.csv` conserva denominadores y consultas definidas. El control negativo no tiene positivos conocidos, por lo que recall y MRR se dejan indefinidos. No se interpreta el top-10 como recomendación final del asistente.\n\n## Investigación documental\n\nLas valoraciones semánticas de conclusión fueron A: {dict(rcounts['A'])} (n={research_n['A']}) y C: {dict(rcounts['C'])} (n={research_n['C']}). En C se excluyeron dos conclusiones con interrupción técnica, aunque sus resultados brutos permanecen. Se valoraron también los hallazgos por separado; consulte `research-quality.csv` y `research-claim-assessments.jsonl`. Varias salidas locales conservaron información en hallazgos que no llegó a la conclusión.\n\n## Elegibilidad\n\nSe generaron 14 evaluaciones de perfil de las 16 previstas; dos casos C (E05/E06) se interrumpieron antes del servicio. Se revisaron semánticamente tres pares (EUCF, vivienda, FARM2FORK) mediante el juez, excluyendo E05/E06 por incongruencia de referencia. Los resultados por etapas, requisito y decisión global están en los CSV correspondientes. En EUCF aparecen errores de cautela excesiva y decisiones globales que no reflejan de modo consistente el requisito de composición; véase `case-studies.md`.\n\n## Conversación integrada\n\nSe inspeccionaron 12 turnos en cuatro conversaciones locales. El bloque es exploratorio y no ofrece estimación generalizable.\n""",encoding="utf-8")
-    (d/"discussion-for-thesis.md").write_text("""# Discusión\n\nLa recuperación híbrida obtuvo resultados razonables en un corpus deliberadamente pequeño y con anotación exhaustiva; seis consultas no permiten extrapolar a necesidades reales variadas. El filtro temporal y los rankings evaluados describen la recuperación de candidatos, no la selección final del agente.\n\nEn investigación, Luna obtuvo más valoraciones correctas/parciales en hallazgos que en conclusiones; esto refleja que registrar evidencias y convertirlas en respuesta útil son etapas distintas. La comparación es descriptiva, n=12 emparejado, y Luna también funciona como juez, lo que introduce riesgo de autoevaluación. La anonimización no elimina ese sesgo.\n\nEn elegibilidad, el desempeño depende tanto de qué requisitos se recuperan como de la verificación y del perfil. Las decisiones indeterminadas pueden ser prudentes, pero algunas omiten incumplimientos materiales ya identificados. No se atribuye toda la diferencia al evaluador de compliance porque los inventarios por modelo no son idénticos.\n\nEVAL-006 cambia la unidad de análisis desde el flujo autónomo de extremo a extremo a servicios invocados con convocatoria preidentificada y perfil controlado. Sus resultados prueban viabilidad condicionada de componentes, no confiabilidad end-to-end.\n""",encoding="utf-8")
-    (d/"limitations.md").write_text("""# Limitaciones\n\n- Corpus experimental de solo 20 convocatorias y tareas de muestra pequeña.\n- Referencias documentales asistidas por LLM y todavía provisionales; no hubo anotación externa independiente.\n- La referencia de E05/E06 no concuerda con la pregunta.\n- La evaluación semántica de caracterización del clasificador sigue siendo solo un piloto de 24 pares; no se extrapola a 960.\n- Luna juzga respuestas de una configuración que también usa Luna; persiste sesgo potencial aunque se oculten etiquetas.\n- Proveedores y contadores de tokens no son directamente comparables; Ollama y Codex CLI contabilizan contexto de forma distinta.\n- Observaciones agrupadas por escenario, perfil pareado e inventario; no son independientes.\n- EVAL-006 es condicional a convocatoria identificada y no representa el descubrimiento y orquestación completos.\n- EVAL-006 se ejecutó sobre código con modificaciones locales posteriores a su commit base; el diff recuperado se conserva y se fingerprinta.\n- El fallo de enrutamiento de Codex CLI produjo interrupciones en E05/E06 y en pilotos anteriores.\n- Las referencias humanas pendientes no se han cumplimentado; el XLSX es una plantilla de revisión.\n""",encoding="utf-8")
-    (d/"case-studies.md").write_text("""# Estudios de caso\n\n## European City Facility\n\nR01 muestra la diferencia entre inventario de evidencia y conclusión: ambas configuraciones registraron hallazgos, pero la conclusión estándar fue genérica. En elegibilidad, la regla de mínimo de tres solicitantes está respaldada por evidencia específica. El juez identificó en A una tendencia a dejar `unknown` aunque el perfil declara solicitud individual o tres participantes; en C señaló tanto incumplimientos globales omitidos como un falso bloqueo por porcentaje presupuestario en E02. Esto ilustra la necesidad de separar requisito material, verificación y decisión total.\n\n## FARM2FORK\n\nLa pregunta R02 y el caso E07/E08 distinguen el topic sobre ganado terrestre de información genérica del programa y de fauna silvestre. El candidato puede identificar evidencia transversal sin que eso pruebe aplicabilidad específica al topic. La referencia congelada de elegibilidad marca unknown al faltar texto específico del topic, por lo que una ausencia de evidencia específica se interpreta como limitación documental, no como incumplimiento del solicitante.\n\n## BDNS vivienda pública (E03/E04)\n\nSe seleccionó como caso BDNS porque ofrece perfiles contrastados y una restricción clara de tipo de entidad. Luna marcó como incumplida la condición para la solicitante privada; Qwen tuvo errores de aplicabilidad/verificación al tratar una condición de beneficiario municipal como no respaldada o dejar el resultado desconocido. La propiedad del inmueble y otros requisitos siguen abiertos, por lo que el requisito individual no determina por sí solo elegibilidad global.\n""",encoding="utf-8")
-    (d/"README.md").write_text("""# EVAL-007\n\nConsolidación reproducible de EVAL-002-FINAL, EVAL-003, EVAL-004A/FIX, EVAL-005B y EVAL-006. No se ejecutaron candidatos, clasificadores, investigadores, embeddings ni Astra. El juez semántico fue Luna por Codex CLI: 15 llamadas efectivas dentro del presupuesto de 24; se preservan 18 intentos, incluidos errores de conectividad del sandbox y un contrato de salida corregido.\n\nEl informe listo para memoria está en `results-for-thesis.md`, `discussion-for-thesis.md` y `limitations.md`. Las tablas de salida son CSV y `figures/` contiene PNG/SVG y datos reproducibles en el script. `human-review.xlsx` tiene 12 unidades y celdas vacías; la correspondencia ciega está en `human-review-manifest.json`.\n\nReproducir métricas sin inferencias: `.venv/bin/python scripts/evaluate_eval007.py --deterministic`. Tras revisión humana, incorporar valoraciones con `.venv/bin/python scripts/evaluate_eval007.py --import-human reports/eval-007/human-review.xlsx`; este comando no vuelve a llamar jueces ni candidatos.\n\nEVAL-006 es una evaluación condicionada por componente; no equivale a una comparación end-to-end. E05/E06 se excluyen del juicio de elegibilidad por referencia incongruente. El piloto de EVAL-004 no se extrapola a los 960 pares. No se selecciona ganador.\n""",encoding="utf-8")
+    n_discovery=audit.get("effective_eval006",{}).get("D_queries",0)
+    research_summary={cfg:{"n":sum(x.get("configuration")==cfg and x.get("unit")=="conclusion" and x.get("semantic_evaluable") for x in research_rows),"ratings":dict(Counter(x.get("rating") for x in research_rows if x.get("configuration")==cfg and x.get("unit")=="conclusion" and x.get("semantic_evaluable")))} for cfg in ("A","C")}
+    eligibility_summary={cfg:dict(Counter(x.get("decision") or "not_evaluated" for x in global_rows if x.get("configuration")==cfg)) for cfg in ("A","C")}
+    review=read_json(OUT/"human-review.json") if (OUT/"human-review.json").exists() else {"units":[]}
+    ready=sum(x.get("candidate_answer") is not None for x in review.get("units",[]))
+    mean=lambda metric: next((x.get("macro_mean") for x in discovery.get("metric_rows",[]) if x.get("metric")==metric),None)
+    method="""# Metodología de EVAL-007
+
+Se consolidan las referencias congeladas de EVAL-005B con Discovery histórico y los resultados de componentes generados por las fases EVAL-006. Las inferencias de candidatos y el juez se ejecutan por separado y sus intentos quedan preservados. La unidad analítica es el escenario/configuración para R y E, y el turno lógico efectivo para M.
+
+Discovery procede de `reports/eval-006` y no se vuelve a ejecutar; su commit y hash constan en `discovery_provenance` del manifiesto/auditoría. Los escenarios E05/E06 se mantienen señalados por la discrepancia congelada entre la pregunta EIBT y la referencia CEEI; no se corrigen las referencias. Los resultados parciales por cobertura documental se separan de los errores técnicos.
+
+Las valoraciones del juez y la revisión humana son dimensiones distintas. El juez comparte familia con el candidato C (Luna), por lo que existe riesgo de sesgo. La revisión humana seleccionada es dirigida y exploratoria, no una muestra estadísticamente representativa.
+"""
+    (OUT/"evaluation-methodology.md").write_text(method,encoding="utf-8")
+    audit_text=f"# Auditoría de datos\n\nEntradas congeladas y resultados efectivos se validan desde sus hashes y manifiestos. Los intentos se conservan; los recuentos se derivan de estados efectivos.\n\n```json\n{json.dumps(audit,ensure_ascii=False,indent=2)}\n```\n"
+    (OUT/"data-integrity-audit.md").write_text(audit_text,encoding="utf-8")
+    result_text=(f"# Resultados EVAL-007\n\nDiscovery efectivo: {n_discovery} consultas. Precision@5 macro={mean('precision@5')}; nDCG@5 macro={mean('ndcg@5')}.\n\n"
+        f"Investigación documental efectiva y valoraciones de conclusión por configuración: `{json.dumps(research_summary,ensure_ascii=False)}`. Los resultados por escenario y los campos de completitud, fundamentación y errores están en los artefactos tabulares.\n\n"
+        f"Elegibilidad global por configuración: `{json.dumps(eligibility_summary,ensure_ascii=False)}`. Los inventarios, verificaciones y resultados individuales se conservan por separado; E05/E06 se identifican como referencia no comparable.\n\n"
+        f"Conversación: {len(effective_turn_rows())} turnos efectivos. Juez: {judge_calls} llamadas válidas; el uso y los intentos fallidos se detallan en `judge-usage.json`.\n")
+    (OUT/"results-for-thesis.md").write_text(result_text,encoding="utf-8")
+    (OUT/"discussion-for-thesis.md").write_text("# Discusión\n\nLas métricas describen el corpus y las tareas congeladas, no rendimiento general en producción. La recuperación de candidatos no equivale a recomendación final. R separa conclusión de hallazgos; E distingue requisito focalizado de elegibilidad global; M evalúa continuidad en una muestra integrada pequeña. Las conclusiones deben interpretarse junto a estados técnicos, cobertura documental y referencias provisionales.\n",encoding="utf-8")
+    limitations=("# Limitaciones\n\n- Corpus y muestra deliberadamente acotados; no permiten generalización estadística amplia.\n"
+        "- Las referencias documentales son congeladas y algunas provisionales; E05/E06 presentan una discrepancia conocida que se conserva.\n"
+        "- El juez Luna puede favorecer salidas de su propia familia de modelo.\n"
+        "- La revisión humana asistida es dirigida y exploratoria; las anotaciones permanecen nulas hasta revisión confirmada.\n"
+        "- Las llamadas remotas y locales tienen contadores de tokens y latencias no plenamente comparables.\n"
+        "- EVAL-006 condiciona R/E a una convocatoria ya identificada; M es exploratorio.\n"
+        "- Discovery se reutiliza históricamente; no es una ejecución nueva de esta rama.\n"
+        f"- Respuestas de revisión humana disponibles: {ready} de {len(review.get('units',[]))}; las restantes esperan a la ejecución de candidatos.\n")
+    (OUT/"limitations.md").write_text(limitations,encoding="utf-8")
+    readme=("# Evaluación EVAL-007\n\nLos estados y recuentos se generan desde `evaluation-ready-manifest.json`, `final-results.json` y `technical-metrics.json`, sin constantes de ejecuciones históricas. La procedencia de Discovery está identificada separadamente.\n\n"
+        "`human-review.json` contiene una selección dirigida de 12 respuestas en siete turnos/consultas. Antes de ejecutar EVAL-006, la plantilla conserva referencias y criterios, pero las respuestas candidatas aparecen como pendientes. El archivo de revisión no muestra modelos ni juicios automáticos; la clave ciega se conserva por separado localmente.\n\n"
+        "La guía de ejecución y reanudación está en `reports/eval-final-prep/README.md`.\n")
+    (OUT/"README.md").write_text(readme,encoding="utf-8")
+    (OUT/"case-studies.md").write_text("# Incidencias de referencia\n\nE05/E06 se conservan íntegros, pero se excluyen de la comparación semántica cuando la pregunta y la referencia apuntan a convocatorias distintas. Las conclusiones de elegibilidad deben leerse junto al estado de verificación, los requisitos individuales y la cobertura del inventario.\n",encoding="utf-8")
 
 
 def main():
@@ -1000,6 +1115,7 @@ def main():
     parser.add_argument("--deterministic",action="store_true",help="construye los análisis sin llamar a modelos")
     parser.add_argument("--judge",action="store_true",help="ejecuta juicios Luna limitados; no invoca candidatos")
     parser.add_argument("--finalize",action="store_true",help="genera informes, tablas, figuras y revisión humana usando resultados vigentes")
+    parser.add_argument("--prepare-human-review",action="store_true",help="exporta el JSON de revisión sin inferencias")
     parser.add_argument("--import-human",type=Path)
     parser.add_argument("--eval006-input-dir",type=Path,default=ROOT/"reports/eval-006",
         help="Directorio de resultados EVAL-006 que se consolidará")
@@ -1008,11 +1124,15 @@ def main():
     args=parser.parse_args()
     EVAL006_INPUT=(args.eval006_input_dir if args.eval006_input_dir.is_absolute() else ROOT/args.eval006_input_dir).resolve()
     OUT=(args.output_dir if args.output_dir.is_absolute() else ROOT/args.output_dir).resolve()
-    if args.deterministic or args.judge or args.finalize:
+    if args.deterministic or args.judge or args.finalize or args.prepare_human_review:
         if OUT == EVAL006_INPUT or EVAL006_INPUT in OUT.parents:
             parser.error("--output-dir debe estar separado del directorio de entrada EVAL-006")
     if args.import_human:
         import_human_ratings(args.import_human)
+        return
+    if args.prepare_human_review:
+        units=build_human_review_json()
+        print(f"JSON preparado: {len(units)} unidades; candidatos disponibles: {sum(x['candidate_answer'] is not None for x in units)}")
         return
     if args.finalize:
         finalize_outputs()

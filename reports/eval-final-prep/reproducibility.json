@@ -1,0 +1,52 @@
+{
+  "task": "EVAL-FINAL-PREP",
+  "branch": "eval-conversational-final",
+  "worktree": "/home/ibloise/Programming/TFM/tfm-public-grants-eval-conversational-final",
+  "base_commit": "543174fb088c899c888028efc4a43549f7b54f60",
+  "rag_fix_commit": "22855716547f7b8214f2d19beba707605b6cbf87",
+  "rollback": "already present in base commit; not repeated",
+  "sqlite_backup": {
+    "method": "sqlite3.Connection.backup",
+    "sha256": "47cf02bc02bf16a4bef781fd9768ec53016f8df2639ce40ec728de510e312020",
+    "bytes": 5217316864,
+    "page_count": 1273759,
+    "page_size": 4096,
+    "versioned": false
+  },
+  "frozen_inputs": {
+    "manifest": "reports/eval-005b-fix/frozen-input-verification.json",
+    "verified": 23,
+    "matching": 23
+  },
+  "scenario_counts": {
+    "D": 6,
+    "R": 12,
+    "E": 8,
+    "M": 4,
+    "new_units": 52,
+    "discovery_historical_rows": 12
+  },
+  "configurations": {
+    "A": "Qwen 3.5 9B generation roles; classification precomputed",
+    "C": "GPT-6 Luna generation roles; reasoning medium; classification precomputed"
+  },
+  "discovery_historical_commit": "05b0bfaef5c46661b15e2411a7a2b2656bce9c1a",
+  "human_review": {
+    "path": "reports/eval-007-v2/human-review.json",
+    "units": 12,
+    "candidate_answers_available": 0,
+    "state": "awaiting_candidate_outputs",
+    "human_annotations_created": false
+  },
+  "inference_executed": false,
+  "astra_calls": 0,
+  "gpu_preflight": "unavailable: nvidia-smi could not communicate with NVIDIA driver; do not run local inference here",
+  "pytest": {
+    "selected_nodes": 4,
+    "passed": 4,
+    "duration_seconds": 0.49,
+    "timeout_seconds": 90,
+    "warning": "pytest cache could not write to read-only .pytest_cache; all selected tests passed"
+  },
+  "state": "GO CON LIMITACIONES"
+}

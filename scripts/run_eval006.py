@@ -63,8 +63,10 @@ def run_fingerprint(*, input_dir, blocks, configs, scenarios, frozen_files, conf
         'input_dir': str(input_dir.resolve()),
         'input_sha256': inputs,
         'frozen_files': frozen_files,
-        'blocks': sorted(blocks),
-        'configurations': sorted(configs),
+        # A phase is only a subset of the frozen run. Keep one stable identity
+        # so A and C can be executed sequentially in the same output directory.
+        'planned_blocks': ['R', 'E', 'M'],
+        'planned_configurations': ['A', 'C'],
         'scenarios': sorted(scenarios),
         'application_config_sha256': sha(config_path),
         'source_sha256': source_hashes,
@@ -149,10 +151,17 @@ def export_reports():
         return list(chosen.values())
     # A later failed retry must not erase a compatible completed result.
     rankings=effective(raw['discovery-results.jsonl'],('scenario_id',),lambda r:r.get('status')=='completed' and 'results' in r)
-    research=effective(raw['research-results.jsonl'],('scenario_id','configuration_id'),lambda r:r.get('status') in {'completed','partial','interrupted'} and isinstance(r.get('result'),dict))
-    inventories=effective(raw['eligibility-inventories.jsonl'],('scenario_id','configuration_id'),lambda r:isinstance(r.get('result'),dict))
-    eligibility=effective(raw['eligibility-results.jsonl'],('scenario_id','configuration_id'),lambda r:isinstance(r.get('result'),dict))
-    conversations=effective(raw['conversation-results.jsonl'],('scenario_id','configuration_id'),lambda r:r.get('state')=='completed')
+    # Keep useful document-limited partial investigations; technical
+    # interruptions and provider/contract failures are attempts, not answers.
+    research=effective(raw['research-results.jsonl'],('scenario_id','configuration_id'),lambda r:r.get('status') in {'completed','partial'} and isinstance(r.get('result'),dict) and r['result'].get('status') in {'completed','partial'})
+    inventories=effective(raw['eligibility-inventories.jsonl'],('scenario_id','configuration_id'),lambda r:r.get('status') in {'completed','partial'} and isinstance(r.get('result'),dict) and r['result'].get('status') in {'completed','partial'})
+    eligibility=effective(raw['eligibility-results.jsonl'],('scenario_id','configuration_id'),lambda r:isinstance(r.get('result'),dict) and r['result'].get('status') in {'completed','partial'} and not r['result'].get('error'))
+    status_doc=load_json(OUT/'execution-status.json') if (OUT/'execution-status.json').exists() else {'entries':{}}
+    status_entries=status_doc.get('entries',{})
+    conversations=effective(raw['conversation-results.jsonl'],('scenario_id','configuration_id'),lambda r:r.get('state')=='completed' and status_entries.get(f"M:{r.get('configuration_id')}:{r.get('scenario_id')}",{}).get('state')=='completed' and status_entries[f"M:{r.get('configuration_id')}:{r.get('scenario_id')}"] .get('conversation_id')==r.get('conversation_id'))
+    effective_conversation_ids={x.get('conversation_id') for x in conversations}
+    turns=[x for x in read_lines(OUT/'turn-results.jsonl') if x.get('conversation_id') in effective_conversation_ids]
+    write_lines(OUT/'turn-results-effective.jsonl',turns)
     evidence_rows=[]
     for row in research:
         result=row.get('result',{})
@@ -170,8 +179,7 @@ def export_reports():
         rr=[x for x in research if x.get('configuration_id')==cfg]; inv=[x for x in inventories if x.get('configuration_id')==cfg]
         er=[x.get('result',{}) for x in eligibility if x.get('configuration_id')==cfg]
         summary[cfg]={'R':{'results':len(rr),'statuses':dict(Counter(x.get('status') for x in rr)),'effective_latency_ms':sum(x.get('elapsed_ms',0) for x in rr),'iterations':sum(x.get('metrics',{}).get('iterations',0) for x in (v.get('result',{}) for v in rr)),'input_tokens':sum(x.get('metrics',{}).get('input_tokens',0) for x in (v.get('result',{}) for v in rr)),'output_tokens':sum(x.get('metrics',{}).get('output_tokens',0) for x in (v.get('result',{}) for v in rr)),'evidence_ids':sum(len(x.get('evidence_ids',[])) for x in (v.get('result',{}) for v in rr))},'E':{'profile_scenarios':len(inv),'inventories':len({x.get('result',{}).get('evaluation_id') for x in inv if x.get('result',{}).get('evaluation_id')}),'inventory_reuses':sum(bool(x.get('reused_for_profile_pair')) for x in inv)},'eligibility_totals':{'evaluations':len(er),'requirements_identified':sum(x.get('requirements_identified',0) for x in er),'requirements_evaluated':sum(x.get('requirements_evaluated',0) for x in er),'verifications':sum(len(x.get('verifications',[])) for x in er),'compliance':sum(sum(1 for q in x.get('requirements',[]) if q.get('outcome',{}).get('technical_status')=='completed') for x in er),'decisions':dict(Counter((x.get('conclusion') or {}).get('status') for x in er))}}
-    status_doc=load_json(OUT/'execution-status.json') if (OUT/'execution-status.json').exists() else {'entries':{}}
-    write_json(OUT/'technical-metrics.json',{'effective_by_configuration':summary,'effective_discovery_queries':len(rankings),'effective_discovery_results':sum(len(x.get('results',[])) for x in rankings),'attempts':{k:len(v) for k,v in raw.items()},'effective':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(read_lines(OUT/'turn-results.jsonl')) if (OUT/'turn-results.jsonl').exists() else 0},'status_entries':len(status_doc.get('entries',{})),'metric_note':'Métricas técnicas descriptivas. No se calcula calidad semántica ni puntuación global; corresponde a EVAL-007.'})
+    write_json(OUT/'technical-metrics.json',{'effective_by_configuration':summary,'effective_discovery_queries':len(rankings),'effective_discovery_results':sum(len(x.get('results',[])) for x in rankings),'attempts':{k:len(v) for k,v in raw.items()},'effective':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(effective_turns)},'status_entries':len(status_doc.get('entries',{})),'metric_note':'Métricas técnicas descriptivas. No se calcula calidad semántica ni puntuación global; corresponde a EVAL-007.'})
     errors=[]
     for name,rows in raw.items():
         for row in rows:
@@ -226,7 +234,7 @@ def export_reports():
         w=csv.DictWriter(f,fieldnames=['configuration','research_results','research_completed','research_partial','research_interrupted','research_latency_ms','research_input_tokens','research_output_tokens','eligibility_inventories','inventory_reuses','eligibility_evaluations','requirements_identified','requirements_evaluated','verifications','compliance'],lineterminator='\n');w.writeheader()
         for cfg in ('A','C'):
             x=summary.get(cfg,{}); e=x.get('eligibility_totals',{}); r=x.get('R',{}); inv=x.get('E',{}); w.writerow({'configuration':cfg,'research_results':r.get('results',0),'research_completed':r.get('statuses',{}).get('completed',0),'research_partial':r.get('statuses',{}).get('partial',0),'research_interrupted':r.get('statuses',{}).get('interrupted',0),'research_latency_ms':r.get('effective_latency_ms',0),'research_input_tokens':r.get('input_tokens',0),'research_output_tokens':r.get('output_tokens',0),'eligibility_inventories':inv.get('inventories',0),'inventory_reuses':inv.get('inventory_reuses',0),'eligibility_evaluations':e.get('evaluations',0),'requirements_identified':e.get('requirements_identified',0),'requirements_evaluated':e.get('requirements_evaluated',0),'verifications':e.get('verifications',0),'compliance':e.get('compliance',0)})
-    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007' if status_doc.get('state')=='completed' else 'partial_or_suspended','status_path':str((OUT/'execution-status.json').relative_to(ROOT)) if OUT.is_relative_to(ROOT) else str(OUT/'execution-status.json'),'outputs':['discovery-results.jsonl','research-results.jsonl','research-evidence.jsonl','investigation-actions.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl','tool-usage.json','inference-usage.json'],'effective_counts':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(read_lines(OUT/'turn-results.jsonl')) if (OUT/'turn-results.jsonl').exists() else 0},'raw_attempt_counts':{k:len(v) for k,v in raw.items()},'quality_scoring_performed':False,'metrics_path':str((OUT/'technical-metrics.json').relative_to(ROOT)) if OUT.is_relative_to(ROOT) else str(OUT/'technical-metrics.json')})
+    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007' if status_doc.get('state')=='completed' else 'partial_or_suspended','status_path':str((OUT/'execution-status.json').relative_to(ROOT)) if OUT.is_relative_to(ROOT) else str(OUT/'execution-status.json'),'outputs':['discovery-results.jsonl','research-results.jsonl','research-evidence.jsonl','investigation-actions.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl','tool-usage.json','inference-usage.json'],'effective_counts':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(effective_turns)},'raw_attempt_counts':{k:len(v) for k,v in raw.items()},'quality_scoring_performed':False,'metrics_path':str((OUT/'technical-metrics.json').relative_to(ROOT)) if OUT.is_relative_to(ROOT) else str(OUT/'technical-metrics.json')})
     frozen=load_json(OUT/'frozen-input-verification.json') if (OUT/'frozen-input-verification.json').exists() else {}
     import platform, subprocess
     try: codex_version=subprocess.run(['codex','--version'],capture_output=True,text=True,timeout=5).stdout.strip()
@@ -240,7 +248,11 @@ def export_reports():
     tracked_source_paths=['scripts/run_eval006.py','src/public_grants/assistant/tools.py','src/public_grants/eligibility/service.py','src/public_grants/investigation/controller.py']
     tracked_source_hashes={rel:sha(ROOT/rel) for rel in tracked_source_paths if (ROOT/rel).is_file()}
     artifact_hashes={p.name:sha(p) for p in OUT.iterdir() if p.is_file() and p.name not in {'reproducibility.json','README.md'} and p.name!='.runner.lock'}
-    write_json(OUT/'reproducibility.json',{'code_commit':commit,'worktree':{'dirty':bool(status_text.strip()),'tracked_diff_sha256':hashlib.sha256(diff).hexdigest(),'status_entries':status_text.splitlines(),'source_sha256':tracked_source_hashes},'runtime':{'python':platform.python_version(),'platform':platform.platform(),'codex_cli':codex_version,'provider_names':sorted(provider_names),'local_runtime_versions':sorted(runtime_versions),'gpu_processor_evidence':sorted(gpu_processors)},'frozen_inputs':{'count':frozen.get('count'),'all_match':frozen.get('all_match'),'files':frozen.get('files',[])},'experiment':{'configurations':['A','C'],'blocks':['D','R','E','M'],'effective_counts':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(read_lines(OUT/'turn-results.jsonl')) if (OUT/'turn-results.jsonl').exists() else 0},'astra_calls':0,'classifier_inferences':0,'document_embeddings_recomputed':0,'quality_scoring_performed':False},'artifact_sha256':artifact_hashes})
+    run_manifest=load_json(OUT/'execution-manifest.json')
+    phase_records=run_manifest.get('phases',[])
+    executed_configs=sorted({cfg for phase in phase_records for cfg in phase.get('configurations',[])})
+    executed_blocks=sorted({block for phase in phase_records for block in phase.get('blocks',[])})
+    write_json(OUT/'reproducibility.json',{'code_commit':commit,'execution_phases':phase_records,'historical_blocks':{'D':{'directory':'reports/eval-006','commit':load_json(ROOT/'reports/eval-006/reproducibility.json').get('code_commit'),'sha256':sha(ROOT/'reports/eval-006/discovery-results.jsonl')}},'worktree':{'dirty':bool(status_text.strip()),'tracked_diff_sha256':hashlib.sha256(diff).hexdigest(),'status_entries':status_text.splitlines(),'source_sha256':tracked_source_hashes},'runtime':{'python':platform.python_version(),'platform':platform.platform(),'codex_cli':codex_version,'provider_names':sorted(provider_names),'local_runtime_versions':sorted(runtime_versions),'gpu_processor_evidence':sorted(gpu_processors)},'frozen_inputs':{'count':frozen.get('count'),'all_match':frozen.get('all_match'),'files':frozen.get('files',[])},'experiment':{'configurations':executed_configs,'new_blocks':executed_blocks,'effective_counts':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(effective_turns)},'astra_calls':0,'classifier_inferences':0,'document_embeddings_recomputed':0,'quality_scoring_performed':False},'artifact_sha256':artifact_hashes})
     return summary
 
 def scenario_maps():
@@ -297,7 +309,9 @@ def main():
     char=load_json(INPUT/'characterization-manifest.json'); allowed={x['grant_id'] for x in char['entries']}
     selected={x['grant_id']:{'id':x['classification_id'],**{k:x[k] for k in ('context_fingerprint','model_id','prompt_version','classifier_version')}} for x in char['entries']}
     if len(allowed)!=20: raise SystemExit('No hay 20 caracterizaciones congeladas.')
-    blocks=a.block or ['D','R','E','M']; config_ids=a.config or ['A','C']; selected_scenarios=set(a.scenario or [])
+    blocks=a.block or ['R','E','M']; config_ids=a.config or ['A','C']; selected_scenarios=set(a.scenario or [])
+    if 'D' in blocks:
+        raise SystemExit('Discovery (D) se reutiliza del bloque histórico; no se repite en esta evaluación.')
     identity=run_fingerprint(input_dir=INPUT,blocks=blocks,configs=config_ids,scenarios=selected_scenarios,
         frozen_files={x['path']:x['sha256'] for x in frozen['files']},config_path=ROOT/'config/application.yaml')
     if status_path.exists():
@@ -308,7 +322,22 @@ def main():
         status={'state':'running','entries':{},'run_fingerprint':identity}
     frozen_rows=[{'path':x['path'],'sha256':x['sha256'],'matches':True} for x in frozen['files']]
     write_json(OUT/'frozen-input-verification.json',{'count':len(frozen_rows),'all_match':True,'files':frozen_rows})
-    write_json(OUT/'execution-manifest.json',{'started_at_utc':datetime.now(timezone.utc).isoformat(),'source':str(INPUT),'output':str(OUT),'run_fingerprint':identity,'configurations':config_ids,'blocks':blocks,'allowed_grant_ids':sorted(allowed),'characterization_ids':{k:v['id'] for k,v in selected.items()},'frozen_input_sha256':{x['path']:x['sha256'] for x in frozen['files']},'astra_calls':0,'classifier_inferences':0,'document_embeddings_recomputed':0})
+    manifest_path=OUT/'execution-manifest.json'
+    commit_id=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True,timeout=5).stdout.strip()
+    phase={'started_at_utc':datetime.now(timezone.utc).isoformat(),'code_commit':commit_id,'blocks':blocks,'configurations':config_ids,'scenarios':sorted(selected_scenarios) or 'all frozen scenarios'}
+    if manifest_path.exists():
+        manifest=load_json(manifest_path)
+        if manifest.get('run_fingerprint')!=identity:
+            raise SystemExit('Manifest incompatible: se rechaza mezclar ejecuciones distintas.')
+    else:
+        manifest={'source':str(INPUT),'output':str(OUT),'code_commit':commit_id,'run_fingerprint':identity,
+            'planned_configurations':['A','C'],'planned_blocks':['R','E','M'],
+            'allowed_grant_ids':sorted(allowed),'characterization_ids':{k:v['id'] for k,v in selected.items()},
+            'frozen_input_sha256':{x['path']:x['sha256'] for x in frozen['files']},
+            'astra_calls':0,'classifier_inferences':0,'document_embeddings_recomputed':0,'phases':[]}
+    manifest.setdefault('phases',[]).append(phase)
+    manifest['last_phase_at_utc']=phase['started_at_utc']
+    write_json(manifest_path,manifest)
     base=ApplicationConfig.load(ROOT/'config/application.yaml'); manifest=CorpusManifest.load(ROOT/'config/corpus.yaml')
     engine=make_engine(base.database); sessions=session_factory(engine)
     status['state']='running'; status['updated_at_utc']=datetime.now(timezone.utc).isoformat(); write_json(status_path,status)
@@ -334,7 +363,7 @@ def main():
                 key=f'D:{sid}';
                 old=status['entries'].get(key)
                 if old and old.get('state') in {'completed','partial'}: continue
-                if old and old.get('state')=='suspended' and not a.resume: continue
+                if old and old.get('state') in {'suspended','technical_error','provider_error','contract_error'} and not a.resume: continue
                 attempt=int(old.get('attempt',0))+1 if old else 1
                 q=scenarios[sid]['user_messages'][0]; start=time.perf_counter()
                 try:
@@ -376,13 +405,14 @@ def main():
             inventory_cache={}
             if block=='E' and (OUT/'eligibility-inventories.jsonl').exists():
                 for saved in read_lines(OUT/'eligibility-inventories.jsonl'):
-                    if saved.get('configuration_id')==cfgid and saved.get('grant_id') and saved.get('result'):
-                        inventory_cache[(cfgid,saved['grant_id'])]=saved['result']
+                    result=saved.get('result')
+                    if saved.get('configuration_id')==cfgid and saved.get('grant_id') and isinstance(result,dict) and result.get('status') in {'completed','partial'} and saved.get('status') in {'completed','partial'}:
+                        inventory_cache[(cfgid,saved['grant_id'])]=result
             for sid in ids:
                 key=f'{block}:{cfgid}:{sid}'
                 old=status['entries'].get(key)
                 if old and old.get('state') in {'completed','partial'}: continue
-                if old and old.get('state')=='suspended' and not a.resume: continue
+                if old and old.get('state') in {'suspended','technical_error','provider_error','contract_error'} and not a.resume: continue
                 attempt=int(old.get('attempt',0))+1 if old else 1
                 ref=refs[sid]; official=ref.get('reference_official_ids',[None])[0]
                 with sessions() as s: grant=s.scalar(select(Grant).where(Grant.official_id==official))
@@ -400,7 +430,7 @@ def main():
                         else:
                             inv=investigate(knowledge=app.knowledge,source=grant.source_id,identifier=official,objective=objective,provider=rp,model=exp['roles']['investigation'],scope='focused' if block=='R' else 'eligibility',max_iterations=12,context_window=lim.get('context_tokens',config.inference.context_tokens),max_tokens=lim.get('max_output_tokens',config.inference.max_output_tokens),conversation_id=cid)
                             if block=='E': inventory_cache[cache_key]=inv
-                        row={'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'grant_id':grant.id,'official_id':official,'objective':objective,'status':inv.get('status'),'result':inv,'elapsed_ms':(time.perf_counter()-t0)*1000}
+                        row={'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'attempt':attempt,'grant_id':grant.id,'official_id':official,'objective':objective,'status':inv.get('status'),'result':inv,'elapsed_ms':(time.perf_counter()-t0)*1000}
                         if block=='R': append_jsonl(OUT/'research-results.jsonl',row)
                         else:
                             row['reused_for_profile_pair']=reused_inventory
@@ -409,7 +439,7 @@ def main():
                             if inv.get('status') in {'completed','partial'}:
                                 vp,_=runtime.role_provider('verification',conversation_id=cid); cp,_=runtime.role_provider('compliance',conversation_id=cid)
                                 result=EligibilityService(app.knowledge,verifier_provider=vp,compliance_provider=cp).assess(inv['evaluation_id'],user_profile(sid),conversation_id=cid)
-                                append_jsonl(OUT/'eligibility-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'inventory_id':inv['evaluation_id'],'result':result})
+                                append_jsonl(OUT/'eligibility-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'attempt':attempt,'inventory_id':inv['evaluation_id'],'result':result})
                                 for v in result.get('verifications',[]): append_jsonl(OUT/'eligibility-verifications.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'verification':v})
                         status['entries'][key]={'state':inv.get('status'),'attempt':attempt,'history':([old] if old else []),'conversation_id':cid,'evaluation_id':inv.get('evaluation_id')}
                     else:
@@ -421,13 +451,18 @@ def main():
                             append_jsonl(OUT/'turn-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,**turns[-1]})
                         export=OUT/'conversation-exports'/f'{cfgid}-{sid}-{cid}.zip'; export.parent.mkdir(exist_ok=True); export.write_bytes(app.export_conversation(cid))
                         export_path=str(export.relative_to(ROOT)) if export.is_relative_to(ROOT) else str(export)
-                        append_jsonl(OUT/'conversation-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'turn_count':len(turns),'export_path':export_path,'state':'completed'})
+                        append_jsonl(OUT/'conversation-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'attempt':attempt,'turn_count':len(turns),'export_path':export_path,'state':'completed'})
                         status['entries'][key]={'state':'completed','attempt':attempt,'history':([old] if old else []),'conversation_id':cid}
                     technical_failures=conversation_failures(sessions,cid)
                     infrastructure_failures=[x for x in technical_failures if x['failure_category']=='infrastructure']
+                    technical_error=bool(technical_failures)
                     append_jsonl(OUT/'execution-attempts.jsonl',{'key':key,'attempt':attempt,
-                        'status':'suspended' if infrastructure_failures else status['entries'][key]['state'],
+                        'status':'suspended' if infrastructure_failures else 'technical_error' if technical_error else status['entries'][key]['state'],
                         'technical_failures':technical_failures})
+                    if technical_error:
+                        status['entries'][key].update(state='suspended' if infrastructure_failures else 'technical_error',
+                            failure_category='infrastructure' if infrastructure_failures else 'provider_or_contract',
+                            technical_failures=technical_failures)
                     if infrastructure_failures:
                         status['entries'][key].update(state='suspended',failure_category='infrastructure',
                             error=infrastructure_failures[0]['error'])
@@ -445,12 +480,12 @@ def main():
                 if suspended: break
             if suspended: break
         if suspended: break
-    has_errors=any(str(row.get('state','')).endswith('_error') for row in status.get('entries',{}).values())
+    has_errors=any(str(row.get('state','')).endswith('_error') or row.get('state')=='technical_error' for row in status.get('entries',{}).values())
     status['state']='suspended' if suspended else 'completed_with_failures' if has_errors else 'completed'
     status['updated_at_utc']=datetime.now(timezone.utc).isoformat(); write_json(status_path,status)
     metrics=export_reports()
     status_ref=str(status_path.relative_to(ROOT)) if status_path.is_relative_to(ROOT) else str(status_path)
-    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007' if status['state']=='completed' else 'partial_or_suspended','status_path':status_ref,'outputs':['discovery-results.jsonl','research-results.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl'],'counts':{'discovery':len(read_lines(OUT/'discovery-results.jsonl')) if (OUT/'discovery-results.jsonl').exists() else 0,'research':len(read_lines(OUT/'research-results.jsonl')) if (OUT/'research-results.jsonl').exists() else 0,'eligibility_evaluations':len(read_lines(OUT/'eligibility-results.jsonl')) if (OUT/'eligibility-results.jsonl').exists() else 0,'conversations':len(read_lines(OUT/'conversation-results.jsonl')) if (OUT/'conversation-results.jsonl').exists() else 0},'quality_scoring_performed':False,'metrics':metrics})
+    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007' if status['state']=='completed' else 'partial_or_suspended','status_path':status_ref,'outputs':['research-results.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl','turn-results-effective.jsonl'],'effective_counts':metrics.get('effective',{}),'raw_attempt_counts':metrics.get('attempts',{}),'quality_scoring_performed':False,'metrics':metrics})
     engine.dispose()
 
 if __name__=='__main__': main()
