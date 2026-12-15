@@ -1,0 +1,127 @@
+{
+  "base_commit": "98bf0de6004538c8d6c58ea91538833f2cbaa029",
+  "eval006_base_commit": "05b0bfaef5c46661b15e2411a7a2b2656bce9c1a",
+  "eval006_effective_patch": {
+    "base_commit": "98bf0de6004538c8d6c58ea91538833f2cbaa029",
+    "diff_sha256": "42b99b2b65edf91b52a21ad442d1e760405afa4bae26b96335e186b78562f982",
+    "diff_bytes": 39879,
+    "git_diff_exit": 0,
+    "stderr": "",
+    "source_patch": "reports/eval-007/eval006-effective-source.patch"
+  },
+  "frozen_integrity": {
+    "checks": [
+      {
+        "check": "EVAL-005B-FIX2 frozen 23 files",
+        "expected": 23,
+        "actual": 23,
+        "passed": true,
+        "mismatches": []
+      },
+      {
+        "check": "EVAL-006 frozen inputs",
+        "expected": 23,
+        "actual": 23,
+        "passed": true
+      },
+      {
+        "check": "discovery relevance matrix",
+        "expected": 120,
+        "actual": 120,
+        "unique_pairs": 120,
+        "all_queries_exist": true,
+        "passed": true
+      },
+      {
+        "check": "D result identities/rankings",
+        "effective_queries": 6,
+        "ranked_rows": 60,
+        "duplicate_ids": false,
+        "out_of_scope_ids": [],
+        "passed": true
+      },
+      {
+        "check": "EVAL-004A categorical comparisons",
+        "expected": 320,
+        "actual": 320,
+        "passed": true
+      },
+      {
+        "check": "EVAL-003 completed classifier runs",
+        "models": 8,
+        "each_20_of_20": true,
+        "passed": true
+      }
+    ],
+    "issues": [],
+    "effective_eval006": {
+      "D_queries": 6,
+      "R_attempt_rows": 28,
+      "R_status_entries": 24,
+      "E_profile_status_entries": 16,
+      "eligibility_result_rows": 14,
+      "M_conversations": 4,
+      "M_turns": 12
+    },
+    "limitations": [
+      "EVAL-003 Gold/Silver inputs are frozen; Silver is not an independent gold standard.",
+      "EVAL-004 semantic ratings are calibration pilots only; no extrapolation to 960 pairs.",
+      "EVAL-006 is component-conditioned; M is an exploratory integrated slice."
+    ]
+  },
+  "source_artifact_sha256": {
+    "reports/eval-002-final/metadata-vs-rag.json": "23c6a988743f47464991a63403b0744be606138aa0fc7537369643edfe4c17e0",
+    "reports/eval-002-final/quality.json": "011d0a45d7320c2f3a406c031342cd4e11a4612873b10abd22448264e2fb88cb",
+    "reports/eval-002-final/quality-cli.json": "5b5e7539d6d6ca0e0620e4cd7703ac274a95718de2ed32fb7d3fcdb190a91ddc",
+    "reports/eval-003/model-comparison.csv": "ee1b2381ed93b1635cd18553d25d84899aaff4027031be976c276983bfdca281",
+    "reports/eval-003/technical-metrics.json": "68619f8825a8f6281fe3f3b5aac4b6ac216c86d179930f33778cd243db3b515b",
+    "reports/eval-004a/categorical-metrics.json": "027fe17296567d5a34af850f1eafd6c94e457cf473fd238c083655b5d2bf5e69",
+    "reports/eval-004a-fix/calibration-before-after.csv": "599a3af23fe9af166d3a23a2aab42939efeca851c2e34bb44a9304a30f8a22b7",
+    "reports/eval-004a-fix/calibration-effective-results.jsonl": "b759b1b8d03a842e6485c621fe5278ab379ecd1b7ac9206df0b7cee0d140dd19",
+    "reports/eval-005b/scenarios.jsonl": "e14b13ba1397a51ed569fcaef568872a8a3b8da776d3d017cdbad977f3f27a84",
+    "reports/eval-005b/reference-answers.jsonl": "1b9a0d44b47a0e4b4c0de783d9ec7447f5139b9fb5244ec65d9e30f00cf234a5",
+    "reports/eval-005b/reference-evidence.jsonl": "b8b71679b50d865e29b92cc6c7ccbe78a4f8d68245a53b0034a023042a030e34",
+    "reports/eval-005b/discovery-relevance.jsonl": "0698ac012f9b27a1a85b86ce07ef7daedc3442d55db86a95f7f08ac4cae68fba",
+    "reports/eval-006/discovery-rankings.csv": "a3d2c658a66accfaa4e37137bb664c89d37c590882b02d9dd78356f8c16660b0",
+    "reports/eval-006/discovery-results.jsonl": "ee129bfdc16afa3366f69024acf7bed57051837d941654799847fb88c61db5b7",
+    "reports/eval-006/research-results.jsonl": "e1b3d3b585a1e26702717cb5f4ce70eb56d64aa1919d3e1c39b67c755a2fc824",
+    "reports/eval-006/eligibility-results.jsonl": "d0e804aeec1d900a82bed56b46a00b393d1e890203db03ba9f4d46e20bb17995",
+    "reports/eval-006/eligibility-verifications.jsonl": "e5c9bc53bc4fc63a6aa184b398da6ad99a68d197eb66e5d296b071570bc7ef83",
+    "reports/eval-006/eligibility-requirements.jsonl": "bedd90fa94213a8c606b3c053b23e1551640e6f0f42731a0ca0136b1f5d76764",
+    "reports/eval-006/turn-results.jsonl": "dff3229adc34bc469c8559612de5c9afac7ae5690c0ba29fe6249beb12aed3a0",
+    "reports/eval-006/execution-status.json": "a580963fdac0e0d8ab84c7bbb107a7772e64adfe2d6a0efa99e887891bf45131",
+    "reports/eval-006/inference-usage.json": "4d4565b53d4b896aad161077973338c0fa8052b3eb2bfc1db03c580935d3a61a"
+  },
+  "eval006_reproducibility_sha256": "c2c76ca974113687f8c313b29c22e85418a183bbf9d7ae01c36a317acc89f00b",
+  "eval006_execution_manifest_sha256": "6e5230b0b714c50e26dd5be07dc8f6c642de6f665cc61c39921ee13040986baf",
+  "eval007_script_sha256": "958cdc592630e159899a37647d30ae2cbf57667276920bf7999e56f3caaa20d5",
+  "judge_config_sha256": "ad3e056b3978a7ed7f4b04163d506ca05d5447b63f544bd97886a7fd6034b877",
+  "judge_results_sha256": "592861fe30499ed21c97fd7f78443fd1c1c027c5eee728d2b7ef127aa34bcded",
+  "codex_cli_version": "codex-cli 0.177.4",
+  "ollama_runtime_versions": [
+    "0.40.17"
+  ],
+  "judge_attempt_ids": [
+    "91d37ca8-a3d1-413a-b171-a9ae395aa437",
+    "8c23affb-8b80-45f0-9b15-67612d89243e",
+    "a597c404-010b-4a11-8939-5e5d5d6f98d4",
+    "2d95b100-9635-44c1-ad4b-4be3f0b0ad64",
+    "f4537063-f8a7-45b4-b995-69cbfb4c24b7",
+    "c602c1e0-d05b-4789-a408-e363646b6e50",
+    "d08c4284-8906-4d8b-b90f-ded63a9f01d1",
+    "543c2f12-7460-4ec4-a7f2-7a7e64ef59b5",
+    "0992ef1c-18a1-4ff9-9c49-9ee1c4453e87",
+    "03254d56-908c-485d-8129-35f65903c473",
+    "dfebd492-e78f-48a2-88db-813f85596822",
+    "858e4c82-f2fe-4962-a159-91978b0bafc3",
+    "2e659403-9a8f-49e4-b4b9-72db760159d6",
+    "93ca60de-6803-47b5-b851-71d340d0e1eb",
+    "dfb60422-01fa-4064-8f17-28d72a3f6d4a",
+    "426e2eb3-384e-4e70-8a88-df441c5ac7fe",
+    "5471a882-595f-450d-a39b-c18384578a95",
+    "9c322f4a-fa5d-4d7e-a5b5-ada6fd78a4ed"
+  ],
+  "astra_calls": 0,
+  "candidate_inferences": 0,
+  "recovery_reruns": 0
+}

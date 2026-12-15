@@ -1,0 +1,13 @@
+metric,cutoff,policy,macro_mean,defined_queries,total_queries,null_labels_total
+precision@1,1,conservative_null_as_not_relevant_for_precision,0.8333333333333334,6,6,10
+recall@1,1,conservative_null_as_not_relevant_for_precision,0.43333333333333335,5,6,10
+precision@1,1,optimistic_null_as_relevant,0.8333333333333334,6,6,10
+recall@1,1,optimistic_null_as_relevant,0.2003968253968254,6,6,10
+precision@3,3,conservative_null_as_not_relevant_for_precision,0.5,6,6,10
+recall@3,3,conservative_null_as_not_relevant_for_precision,0.6666666666666666,5,6,10
+precision@3,3,optimistic_null_as_relevant,0.5,6,6,10
+recall@3,3,optimistic_null_as_relevant,0.3134920634920635,6,6,10
+precision@5,5,conservative_null_as_not_relevant_for_precision,0.3333333333333333,6,6,10
+recall@5,5,conservative_null_as_not_relevant_for_precision,0.7,5,6,10
+precision@5,5,optimistic_null_as_relevant,0.3666666666666667,6,6,10
+recall@5,5,optimistic_null_as_relevant,0.3611111111111111,6,6,10

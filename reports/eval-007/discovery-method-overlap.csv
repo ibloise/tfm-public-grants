@@ -1,0 +1,55 @@
+query,method,candidate_set,precision@1,recall@1,hit@1,mrr,ndcg@1,known_positive_n,null_n,precision@3,recall@3,hit@3,ndcg@3,precision@5,recall@5,hit@5,ndcg@5
+D01,hybrid,full retrieved top-10,1.0,0.16666666666666666,1,1.0,1.0,6,1,,,,,,,,
+D01,hybrid,full retrieved top-10,,,,1.0,,6,1,0.6666666666666666,0.3333333333333333,1,0.7039180890341347,,,,
+D01,hybrid,full retrieved top-10,,,,1.0,,6,1,,,,,0.6,0.5,1,0.6548086577531307
+D01,lexical,partial: hybrid-returned candidates with component rank,1.0,0.16666666666666666,1,1.0,1.0,6,1,,,,,,,,
+D01,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,6,1,0.6666666666666666,0.3333333333333333,1,0.7039180890341347,,,,
+D01,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,6,1,,,,,0.6,0.5,1,0.639945385422766
+D01,semantic,partial: hybrid-returned candidates with component rank,1.0,0.16666666666666666,1,1.0,1.0,6,1,,,,,,,,
+D01,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,6,1,0.6666666666666666,0.3333333333333333,1,0.7653606369886217,,,,
+D01,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,6,1,,,,,0.6,0.5,1,0.6992148198508501
+D02,hybrid,full retrieved top-10,1.0,0.25,1,1.0,1.0,4,3,,,,,,,,
+D02,hybrid,full retrieved top-10,,,,1.0,,4,3,1.0,0.75,1,1.0,,,,
+D02,hybrid,full retrieved top-10,,,,1.0,,4,3,,,,,0.6,0.75,1,0.8318724637288826
+D02,lexical,partial: hybrid-returned candidates with component rank,1.0,0.25,1,1.0,1.0,4,3,,,,,,,,
+D02,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,4,3,1.0,0.75,1,1.0,,,,
+D02,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,4,3,,,,,0.6,0.75,1,0.8318724637288826
+D02,semantic,partial: hybrid-returned candidates with component rank,1.0,0.25,1,1.0,1.0,4,3,,,,,,,,
+D02,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,4,3,0.6666666666666666,0.5,1,0.7653606369886217,,,,
+D02,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,4,3,,,,,0.6,0.75,1,0.8048099750039491
+D03,hybrid,full retrieved top-10,1.0,1.0,1,1.0,1.0,1,1,,,,,,,,
+D03,hybrid,full retrieved top-10,,,,1.0,,1,1,0.3333333333333333,1.0,1,1.0,,,,
+D03,hybrid,full retrieved top-10,,,,1.0,,1,1,,,,,0.2,1.0,1,1.0
+D03,lexical,partial: hybrid-returned candidates with component rank,1.0,1.0,1,1.0,1.0,1,1,,,,,,,,
+D03,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,1,1,0.3333333333333333,1.0,1,1.0,,,,
+D03,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,1,1,,,,,0.2,1.0,1,1.0
+D03,semantic,partial: hybrid-returned candidates with component rank,1.0,1.0,1,1.0,1.0,1,1,,,,,,,,
+D03,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,1,1,0.3333333333333333,1.0,1,1.0,,,,
+D03,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,1,1,,,,,0.2,1.0,1,1.0
+D04,hybrid,full retrieved top-10,1.0,0.25,1,1.0,1.0,4,2,,,,,,,,
+D04,hybrid,full retrieved top-10,,,,1.0,,4,2,0.3333333333333333,0.25,1,0.46927872602275644,,,,
+D04,hybrid,full retrieved top-10,,,,1.0,,4,2,,,,,0.2,0.25,1,0.3903800499921017
+D04,lexical,partial: hybrid-returned candidates with component rank,1.0,0.25,1,1.0,1.0,4,2,,,,,,,,
+D04,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,4,2,0.3333333333333333,0.25,1,0.46927872602275644,,,,
+D04,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,4,2,,,,,0.4,0.5,1,0.5585075862632192
+D04,semantic,partial: hybrid-returned candidates with component rank,0.0,0.0,0,0.5,0.0,4,2,,,,,,,,
+D04,semantic,partial: hybrid-returned candidates with component rank,,,,0.5,,4,2,0.3333333333333333,0.25,1,0.2960819109658652,,,,
+D04,semantic,partial: hybrid-returned candidates with component rank,,,,0.5,,4,2,,,,,0.2,0.25,1,0.24630238874073
+D05,hybrid,full retrieved top-10,1.0,0.5,1,1.0,1.0,2,2,,,,,,,,
+D05,hybrid,full retrieved top-10,,,,1.0,,2,2,0.6666666666666666,1.0,1,1.0,,,,
+D05,hybrid,full retrieved top-10,,,,1.0,,2,2,,,,,0.4,1.0,1,1.0
+D05,lexical,partial: hybrid-returned candidates with component rank,1.0,0.5,1,1.0,1.0,2,2,,,,,,,,
+D05,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,2,2,0.3333333333333333,0.5,1,0.8262346571285599,,,,
+D05,lexical,partial: hybrid-returned candidates with component rank,,,,1.0,,2,2,,,,,0.4,1.0,1,0.944847956559586
+D05,semantic,partial: hybrid-returned candidates with component rank,1.0,0.5,1,1.0,0.3333333333333333,2,2,,,,,,,,
+D05,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,2,2,0.6666666666666666,1.0,1,0.7967075809905066,,,,
+D05,semantic,partial: hybrid-returned candidates with component rank,,,,1.0,,2,2,,,,,0.4,1.0,1,0.7967075809905066
+D06,hybrid,full retrieved top-10,0.0,,0,,,0,1,,,,,,,,
+D06,hybrid,full retrieved top-10,,,,,,0,1,0.0,,0,,,,,
+D06,hybrid,full retrieved top-10,,,,,,0,1,,,,,0.0,,0,
+D06,lexical,partial: hybrid-returned candidates with component rank,0.0,,0,,,0,1,,,,,,,,
+D06,lexical,partial: hybrid-returned candidates with component rank,,,,,,0,1,0.0,,0,,,,,
+D06,lexical,partial: hybrid-returned candidates with component rank,,,,,,0,1,,,,,0.0,,0,
+D06,semantic,partial: hybrid-returned candidates with component rank,0.0,,0,,,0,1,,,,,,,,
+D06,semantic,partial: hybrid-returned candidates with component rank,,,,,,0,1,0.0,,0,,,,,
+D06,semantic,partial: hybrid-returned candidates with component rank,,,,,,0,1,,,,,0.0,,0,

@@ -1,0 +1,45 @@
+{
+  "judge": "gpt-6-luna",
+  "provider": "codex_cli",
+  "reasoning_effort": "high",
+  "codex_cli_version": "codex-cli 0.177.4",
+  "judge_prompt_version": "eval007-semantic-judge-v1",
+  "prompt_fingerprints": [
+    "0e1c781a00f8d9a3c85e2d27add18baf22e6408695563fa8aad2db954e3ae68c",
+    "1a37b9f1a2a74dc0591f08549a26c84a26a23d8140ca9b598250c952a49d835c",
+    "33c40e1442e4e58d0572c96eccfa827fbfe766ddbf9033cff66d79d434641eec",
+    "3593be9f0c201499ddcb1e3dce48620e9825dc5ee09c66adb9314a74507fc6eb",
+    "3cd2be958607d5726f9e791e7662e3916aa2f0f291d9d4f078da8bef9827c0f1",
+    "4e7570346878d25c7a36d3d86deea47dc4709635d0231d1b1b50cc86de00c1d9",
+    "5317b2adaf47cdac9d718cc7f9f066e545e1e000d64b98428ce044db713e3f9c",
+    "71c38027c4419d31fd691a4a4ef7738f2e21f3346c305f9a69654140ac510eb1",
+    "77c0b55f6d3a2ec56a3ed432674da8d30084c9b12deeb50c7f87db1506628e15",
+    "7bc8483387f2854b632a6cad2a07f9bb8329f3d44d309292ac5c885c161b1fb6",
+    "868e68240d363b702cb41ddec4ef212528a757b60160ac99fd9888ba879b464b",
+    "88da39ff6ac372359168a35c6a9f81178385d8f760130320a8d468e731b54899",
+    "920344a07fe41f8932ab7d3c1442605da6a698e57ba687ee0915c7466c5b831c",
+    "cc814c877f88eb82ceb93fafaa26e5e79b4a8357abd4f2f581b070ea164b3210",
+    "e63a9b412c18d6e2e2daae97b735ead55d7bf2614d28097951f4a16a614a771c",
+    "f32627fbfeb08e47c1b8688c2399bc0e706db938e38c789cd89e85298f6d945b"
+  ],
+  "schema_fingerprints": [
+    "2afa3de4da39bd393876bfe9f731d2067108837ace4410d8f923f406af07d293",
+    "8a0339afeba31e784eb78379d88819f7eee385cae89fd9a038bb38586a23f8e9"
+  ],
+  "blind_order_seed": 20261214,
+  "max_calls": 24,
+  "calls_attempted": 18,
+  "calls_effective": 15,
+  "candidate_identity_hidden": true,
+  "external_tools": false,
+  "external_documents": false,
+  "parameters": {
+    "timeout_seconds_requested": 300,
+    "max_tokens_requested": 3500,
+    "reasoning_effort": "high",
+    "temperature": null,
+    "limitation": "Codex CLI adapter does not provide an effective temperature or guaranteed output token limit."
+  },
+  "candidate_runs": 0,
+  "astra_calls": 0
+}

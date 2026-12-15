@@ -1,0 +1,9 @@
+version,rating,n
+EVAL-004A historical resolved baseline,correcto,5
+EVAL-004A historical resolved baseline,parcialmente_correcto,9
+EVAL-004A historical resolved baseline,incorrecto,9
+EVAL-004A historical resolved baseline,indeterminado,1
+EVAL-004A-FIX effective,correcto,11
+EVAL-004A-FIX effective,parcialmente_correcto,4
+EVAL-004A-FIX effective,incorrecto,9
+EVAL-004A-FIX effective,indeterminado,0

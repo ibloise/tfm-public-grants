@@ -1,0 +1,22 @@
+{
+  "categories": [
+    "provider_error",
+    "contract_error",
+    "call_identification_error",
+    "temporal_exclusion",
+    "retrieval_error",
+    "inapplicable_evidence",
+    "relevant_omission",
+    "misinterpretation",
+    "unsupported_claim",
+    "applicant_vs_final_beneficiary_confusion",
+    "verification_error",
+    "profile_assessment_error",
+    "consolidation_error",
+    "unjustified_abstention",
+    "budget_exhaustion",
+    "tool_omission",
+    "premature_termination"
+  ],
+  "source": "system errors and blinded judge error_types; no causes inferred without trace evidence"
+}

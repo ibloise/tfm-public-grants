@@ -1,0 +1,17 @@
+scenario_id,configuration,decision,evaluation_status,reference_mapping_issue,reference_official_id,user_title_in_query
+E01,A,indeterminate,completed,False,LIFE-2025-CET-EUCF,
+E01,C,indeterminate,completed,False,LIFE-2025-CET-EUCF,
+E02,A,indeterminate,completed,False,LIFE-2025-CET-EUCF,
+E02,C,not_eligible,completed,False,LIFE-2025-CET-EUCF,
+E03,A,indeterminate,completed,False,920061,
+E03,C,indeterminate,completed,False,920061,
+E04,A,indeterminate,completed,False,920061,
+E04,C,indeterminate,completed,False,920061,
+E05,A,indeterminate,partial,True,929253,EIBT
+E05,C,,not_executed,True,929253,EIBT
+E06,A,indeterminate,partial,True,929253,EIBT
+E06,C,,not_executed,True,929253,EIBT
+E07,A,indeterminate,completed,False,HORIZON-CL6-2027-02-FARM2FORK-03,
+E07,C,indeterminate,completed,False,HORIZON-CL6-2027-02-FARM2FORK-03,
+E08,A,indeterminate,completed,False,HORIZON-CL6-2027-02-FARM2FORK-03,
+E08,C,indeterminate,completed,False,HORIZON-CL6-2027-02-FARM2FORK-03,

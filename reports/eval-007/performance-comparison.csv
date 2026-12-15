@@ -1,0 +1,40 @@
+configuration,block,role,metric,n,mean,median,q1,q3,iqr,min,max,source
+A,M,conversation,provider_latency_ms,43,4154.337949790758,2536.902096995618,1884.3114269984653,3315.9392695015413,1431.627842503076,16.83767199574504,25256.60782900377,ModelInference provider counters
+A,M,conversation,input_tokens,34,3099.4117647058824,3352.0,2373.75,3457.0,1083.25,1616,4536,ModelInference provider counters
+A,M,conversation,output_tokens,34,166,48.0,38.0,88.0,50.0,17,1113,ModelInference provider counters
+A,R,investigation total,scenario_elapsed_ms,12,236556.75709941593,132573.01890549934,76468.71228599957,429016.0274372465,352547.31515124696,54886.47620900156,630385.9614979955,EVAL-006 effective result rows
+A,R,investigation total,iterations,12,11.5,12.0,11.75,12.0,0.25,9,12,EVAL-006 effective result rows
+A,R,investigation total,investigation_input_tokens,12,36903.75,37558.0,35420.0,39868.5,4448.5,27744,43073,EVAL-006 effective result rows
+A,R,investigation total,investigation_output_tokens,12,1192.0833333333333,1031.0,845.75,1260.75,415.0,616,2607,EVAL-006 effective result rows
+C,R,investigation total,scenario_elapsed_ms,12,169677.53315633308,162498.72446350128,115951.44035500198,174954.40940775187,59002.96905274989,93696.39712799835,414057.76378699375,EVAL-006 effective result rows
+C,R,investigation total,iterations,12,10.416666666666666,10.5,9.0,12.0,3.0,8,12,EVAL-006 effective result rows
+C,R,investigation total,investigation_input_tokens,12,248163.91666666666,247054.5,185952.75,287633.25,101680.5,167858,370045,EVAL-006 effective result rows
+C,R,investigation total,investigation_output_tokens,12,2797.25,2554.5,2018.75,3993.25,1974.5,1433,4388,EVAL-006 effective result rows
+shared,D,hybrid retrieval,retrieval_latency_ms,6,77.29140616841808,49.66443949888344,49.37533525117033,51.93614550262282,2.5608102514524944,48.584153002593666,213.86305700434605,EVAL-006 deterministic discovery records
+shared,D,hybrid retrieval,retrieved_candidates,6,10,10.0,10.0,10.0,0.0,10,10,EVAL-006 deterministic discovery records
+A,E,eligibility service total,profile_evaluations,8,8,8,8,8,0,8,8,effective EVAL-006 evaluation records
+C,E,eligibility service total,profile_evaluations,6,6,6,6,6,0,6,6,effective EVAL-006 evaluation records
+A,E,investigation (requirements inventory),provider_latency_ms,4,52442.2825,59542.835,43431.255000000005,68553.86249999999,25122.607499999984,15533.37,75150.09,unique inventory result metrics
+A,E,investigation (requirements inventory),input_tokens,4,33644.5,39074.5,32953.5,39765.5,6812.0,15507,40922,unique inventory result metrics
+A,E,investigation (requirements inventory),output_tokens,4,1672,1857.5,1251.25,2278.25,1027.0,337,2636,unique inventory result metrics
+A,E,investigation (requirements inventory),unique_inventory_results,4,4,4,4,4,0,4,4,unique inventory result metrics
+A,E,verification,provider_latency_ms,15,4583.538010067908,4439.054960996145,3877.4627265011077,5132.790837003995,1255.3281105028873,3658.5429059996386,5928.352112001448,unique requirement+configuration verification records
+A,E,verification,input_tokens,15,643.5333333333333,670,526.0,741.0,215.0,461,810,unique requirement+configuration verification records
+A,E,verification,output_tokens,15,179.86666666666667,177,149.0,207.0,58.0,128,251,unique requirement+configuration verification records
+A,E,verification,llm_calls,15,15,15,15,15,0,15,15,unique requirement+configuration verification records
+A,E,compliance,provider_latency_ms,8,7569.609703000424,7502.326825502678,7042.584740502207,8217.80574775039,1175.221007248183,6424.042833998101,8596.88876799919,persisted outcomes with effective-model inference metadata
+A,E,compliance,input_tokens,8,406.5,399.5,379.5,427.5,48.0,370,457,persisted outcomes with effective-model inference metadata
+A,E,compliance,output_tokens,8,292.875,291.0,270.75,314.0,43.25,236,346,persisted outcomes with effective-model inference metadata
+A,E,compliance,llm_calls,8,8,8,8,8,0,8,8,persisted outcomes with effective-model inference metadata
+C,E,investigation (requirements inventory),provider_latency_ms,4,81582.8425,105322.25,77684.42,109220.6725,31536.252500000002,6230.36,109456.51,unique inventory result metrics
+C,E,investigation (requirements inventory),input_tokens,4,201293.25,260307.0,189239.25,272361.0,83121.75,0,284559,unique inventory result metrics
+C,E,investigation (requirements inventory),output_tokens,4,2386.75,2973.0,2133.75,3226.0,1092.25,0,3601,unique inventory result metrics
+C,E,investigation (requirements inventory),unique_inventory_results,4,4,4,4,4,0,4,4,unique inventory result metrics
+C,E,verification,provider_latency_ms,12,5298.037145916169,4618.90347499866,4424.520224749358,6475.723486999414,2051.2032622500556,4136.845975001052,7283.707903996401,unique requirement+configuration verification records
+C,E,verification,input_tokens,12,9109.833333333334,9107.5,9009.0,9224.0,215.0,8799,9398,unique requirement+configuration verification records
+C,E,verification,output_tokens,12,139.83333333333334,113.0,96.5,193.5,97.0,77,238,unique requirement+configuration verification records
+C,E,verification,llm_calls,12,12,12,12,12,0,12,12,unique requirement+configuration verification records
+C,E,compliance,provider_latency_ms,22,7261.030859317874,7225.305662497703,5793.557049250012,8203.550714750236,2409.993665500224,4985.604089000844,11801.450954997563,persisted outcomes with effective-model inference metadata
+C,E,compliance,input_tokens,22,9032.681818181818,9059.0,8955.25,9159.75,204.5,8743,9206,persisted outcomes with effective-model inference metadata
+C,E,compliance,output_tokens,22,232.22727272727272,219.5,160.0,270.25,110.25,110,506,persisted outcomes with effective-model inference metadata
+C,E,compliance,llm_calls,22,22,22,22,22,0,22,22,persisted outcomes with effective-model inference metadata

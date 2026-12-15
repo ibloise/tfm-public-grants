@@ -1,0 +1,5 @@
+configuration,unit,mean_score
+A,conclusion,0.20833333333333334
+A,findings,0.5
+C,conclusion,0.45
+C,findings,0.7

@@ -1,0 +1,33 @@
+{
+  "source_experiments": [
+    "EVAL-002-FINAL",
+    "EVAL-003",
+    "EVAL-004A",
+    "EVAL-004A-FIX",
+    "EVAL-005B",
+    "EVAL-006"
+  ],
+  "frozen_candidate_outputs": true,
+  "new_candidate_inferences": 0,
+  "judge_results_file": "judge-results.jsonl",
+  "human_review_file": "human-review.xlsx",
+  "effective_units": {
+    "discovery": 6,
+    "research": 24,
+    "eligibility": 14,
+    "conversations": 4,
+    "conversation_turns": 12
+  },
+  "not_evaluated": {
+    "eligibility_profiles": [
+      "E05:C",
+      "E06:C"
+    ],
+    "eligibility_reference_mismatch": [
+      "E05",
+      "E06"
+    ],
+    "semantic_classifier_pairs": 960
+  },
+  "evaluation_ready": true
+}

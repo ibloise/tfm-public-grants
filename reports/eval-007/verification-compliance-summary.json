@@ -1,0 +1,42 @@
+{
+  "profile_level_records": 54,
+  "unique_verifier_calls": 27,
+  "verifier_reused_records": 27,
+  "verifier_accepted_unique": 15,
+  "verifier_rejected_unique": 12,
+  "compliance_llm_calls": 30,
+  "compliance_outcomes_without_inference": 24,
+  "by_configuration": [
+    {
+      "configuration": "A",
+      "requirement_records_profile_level": 30,
+      "unique_verifier_requests": 15,
+      "reused_or_duplicate_records": 15,
+      "verifier_accepted": 4,
+      "verifier_rejected": 11,
+      "compliance_profile_rows": 30,
+      "compliance_llm_inferences": 8,
+      "compliance_without_inference": 22,
+      "compliance_states": {
+        "unknown": 30
+      }
+    },
+    {
+      "configuration": "C",
+      "requirement_records_profile_level": 24,
+      "unique_verifier_requests": 12,
+      "reused_or_duplicate_records": 12,
+      "verifier_accepted": 11,
+      "verifier_rejected": 1,
+      "compliance_profile_rows": 24,
+      "compliance_llm_inferences": 22,
+      "compliance_without_inference": 2,
+      "compliance_states": {
+        "not_met": 3,
+        "unknown": 15,
+        "met": 4,
+        "not_applicable": 2
+      }
+    }
+  ]
+}

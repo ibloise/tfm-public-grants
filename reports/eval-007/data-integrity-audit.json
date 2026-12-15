@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "check": "EVAL-005B-FIX2 frozen 23 files",
+      "expected": 23,
+      "actual": 23,
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "check": "EVAL-006 frozen inputs",
+      "expected": 23,
+      "actual": 23,
+      "passed": true
+    },
+    {
+      "check": "discovery relevance matrix",
+      "expected": 120,
+      "actual": 120,
+      "unique_pairs": 120,
+      "all_queries_exist": true,
+      "passed": true
+    },
+    {
+      "check": "D result identities/rankings",
+      "effective_queries": 6,
+      "ranked_rows": 60,
+      "duplicate_ids": false,
+      "out_of_scope_ids": [],
+      "passed": true
+    },
+    {
+      "check": "EVAL-004A categorical comparisons",
+      "expected": 320,
+      "actual": 320,
+      "passed": true
+    },
+    {
+      "check": "EVAL-003 completed classifier runs",
+      "models": 8,
+      "each_20_of_20": true,
+      "passed": true
+    }
+  ],
+  "issues": [],
+  "effective_eval006": {
+    "D_queries": 6,
+    "R_attempt_rows": 28,
+    "R_status_entries": 24,
+    "E_profile_status_entries": 16,
+    "eligibility_result_rows": 14,
+    "M_conversations": 4,
+    "M_turns": 12
+  },
+  "limitations": [
+    "EVAL-003 Gold/Silver inputs are frozen; Silver is not an independent gold standard.",
+    "EVAL-004 semantic ratings are calibration pilots only; no extrapolation to 960 pairs.",
+    "EVAL-006 is component-conditioned; M is an exploratory integrated slice."
+  ]
+}

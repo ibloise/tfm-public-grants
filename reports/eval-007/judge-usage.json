@@ -1,0 +1,20 @@
+{
+  "judge": "gpt-6-luna",
+  "provider": "codex_cli",
+  "reasoning_effort": "high",
+  "codex_cli_version": "codex-cli 0.177.4",
+  "effective_calls": 15,
+  "all_attempts": 18,
+  "input_tokens_effective": 262168,
+  "output_tokens_effective": 22355,
+  "reasoning_tokens_effective": 13070,
+  "latency_ms_effective": 445964.08671898826,
+  "calls_limit": 24,
+  "within_limit": true,
+  "configuration_fingerprint": "a3a6f08c634a53d6ff5c262f556826aae95eedd78f3638722e4212811441cfcc",
+  "failed_attempts": 3,
+  "attempts": 18,
+  "research_candidate_units": 48,
+  "eligibility_adjudications": 12,
+  "within_24_call_budget": true
+}

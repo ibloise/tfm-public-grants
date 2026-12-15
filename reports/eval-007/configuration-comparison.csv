@@ -1,0 +1,7 @@
+configuration,block,unit,n_semantically_evaluable,correct,partial,incorrect,indeterminate,mean_ordinal_score,essential_claim_coverage_mean,eligible,not_eligible,not_evaluated
+A,research,conclusion,12,0,5,7,0,0.20833333333333334,0.1597222222222222,,,
+A,research,findings,6,0,6,0,0,0.5,0.4444444444444444,,,
+A,eligibility,global decision,8,,,,8,,,0,0,0
+C,research,conclusion,10,3,3,4,0,0.45,0.31666666666666665,,,
+C,research,findings,10,5,4,1,0,0.7,0.6416666666666666,,,
+C,eligibility,global decision,6,,,,5,,,0,1,2

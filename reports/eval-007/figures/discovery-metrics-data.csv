@@ -1,0 +1,34 @@
+metric,cutoff,macro_mean,defined_queries,total_queries,threshold,control_negative_included
+precision@1,1,0.8333333333333334,6,6,relevance>=1,True
+recall@1,1,0.43333333333333335,5,6,relevance>=1,True
+hit@1,1,0.8333333333333334,6,6,relevance>=1,True
+ndcg@1,1,1.0,5,6,relevance>=1,True
+mrr,1,1.0,5,6,relevance>=1,True
+precision@3,3,0.5,6,6,relevance>=1,True
+recall@3,3,0.6666666666666666,5,6,relevance>=1,True
+hit@3,3,0.8333333333333334,6,6,relevance>=1,True
+ndcg@3,3,0.8346393630113782,5,6,relevance>=1,True
+mrr,3,1.0,5,6,relevance>=1,True
+precision@5,5,0.3333333333333333,6,6,relevance>=1,True
+recall@5,5,0.7,5,6,relevance>=1,True
+hit@5,5,0.8333333333333334,6,6,relevance>=1,True
+ndcg@5,5,0.775412234294823,5,6,relevance>=1,True
+mrr,5,1.0,5,6,relevance>=1,True
+ndcg@3,3,0.8346393630113782,5,6,graded gains (2^rel-1),True
+ndcg@5,5,0.775412234294823,5,6,graded gains (2^rel-1),True
+ndcg@10,10,0.7891072158780702,5,6,graded gains (2^rel-1),True
+precision@1,1,0.16666666666666666,6,6,relevance=2 only,True
+recall@1,1,1.0,1,6,relevance=2 only,True
+hit@1,1,0.16666666666666666,6,6,relevance=2 only,True
+mrr,1,1.0,1,6,relevance=2 only,True
+precision@3,3,0.05555555555555555,6,6,relevance=2 only,True
+recall@3,3,1.0,1,6,relevance=2 only,True
+hit@3,3,0.16666666666666666,6,6,relevance=2 only,True
+mrr,3,1.0,1,6,relevance=2 only,True
+precision@5,5,0.03333333333333333,6,6,relevance=2 only,True
+recall@5,5,1.0,1,6,relevance=2 only,True
+hit@5,5,0.16666666666666666,6,6,relevance=2 only,True
+mrr,5,1.0,1,6,relevance=2 only,True
+ndcg@3,3,0.8346393630113782,5,6,"relevance=2 only, graded gains",True
+ndcg@5,5,0.775412234294823,5,6,"relevance=2 only, graded gains",True
+ndcg@10,10,0.7891072158780702,5,6,"relevance=2 only, graded gains",True

@@ -1,0 +1,34 @@
+{
+  "integrity_passed": true,
+  "discovery_queries": 6,
+  "discovery_ranked_results": 60,
+  "research_effective": 24,
+  "research_judge_calls": 12,
+  "research_conclusion_ratings": {
+    "A": {
+      "incorrecto": 7,
+      "parcialmente_correcto": 5
+    },
+    "C": {
+      "incorrecto": 4,
+      "correcto": 3,
+      "parcialmente_correcto": 3
+    }
+  },
+  "eligibility_profiles_expected": 16,
+  "eligibility_evaluations_effective": 14,
+  "eligibility_judge_calls": 3,
+  "eligibility_reference_mismatch": [
+    "E05",
+    "E06"
+  ],
+  "conversation_turns": 12,
+  "judge_effective_calls": 15,
+  "judge_attempts": 18,
+  "human_review_units": 12,
+  "human_review_completed_units": 0,
+  "human_review_remaining_units": 12,
+  "astra_calls": 0,
+  "candidate_runs": 0,
+  "semantic_classifier_pairs_evaluated": 0
+}

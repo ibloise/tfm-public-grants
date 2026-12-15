@@ -1,0 +1,4 @@
+query,cutoff,ranked_ids,known_relevant_in_topk,unjudged_in_topk,abstention_evaluable,note
+D06,1,"[""HORIZON-CL6-2027-01-ZEROPOLLUTION-03""]",0,0,False,Recuperador devuelve candidatos; no equivale a recomendación final del asistente.
+D06,3,"[""HORIZON-CL6-2027-01-ZEROPOLLUTION-03"",""900317"",""882064""]",0,0,False,Recuperador devuelve candidatos; no equivale a recomendación final del asistente.
+D06,5,"[""HORIZON-CL6-2027-01-ZEROPOLLUTION-03"",""900317"",""882064"",""HORIZON-HLTH-2027-01-ENVHLTH-02"",""HORIZON-CL6-2027-02-FARM2FORK-03""]",0,0,False,Recuperador devuelve candidatos; no equivale a recomendación final del asistente.

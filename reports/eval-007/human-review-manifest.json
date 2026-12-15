@@ -1,0 +1,80 @@
+{
+  "units": [
+    {
+      "review_id": "HR-R01",
+      "scenario_id": "R01",
+      "candidate_configuration_hidden": "A",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-R02",
+      "scenario_id": "R01",
+      "candidate_configuration_hidden": "C",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-R03",
+      "scenario_id": "R02",
+      "candidate_configuration_hidden": "A",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-R04",
+      "scenario_id": "R02",
+      "candidate_configuration_hidden": "C",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-R05",
+      "scenario_id": "R03",
+      "candidate_configuration_hidden": "A",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-R06",
+      "scenario_id": "R03",
+      "candidate_configuration_hidden": "C",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-E01",
+      "scenario_id": "E01",
+      "candidate_configuration_hidden": "A",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-E02",
+      "scenario_id": "E01",
+      "candidate_configuration_hidden": "C",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-E03",
+      "scenario_id": "E04",
+      "candidate_configuration_hidden": "A",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-E04",
+      "scenario_id": "E04",
+      "candidate_configuration_hidden": "C",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-E05",
+      "scenario_id": "E07",
+      "candidate_configuration_hidden": "A",
+      "selection": "critical_case"
+    },
+    {
+      "review_id": "HR-E06",
+      "scenario_id": "E07",
+      "candidate_configuration_hidden": "C",
+      "selection": "critical_case"
+    }
+  ],
+  "ratings_are_blank": true,
+  "automatic_judgments_separate": true,
+  "selection_seed": 20261214,
+  "selection_note": "Seis resultados documentales (R01–R03 × A/C) y seis de elegibilidad (E01/E04/E07 × A/C); cubren EUCF, vivienda BDNS y FARM2FORK."
+}

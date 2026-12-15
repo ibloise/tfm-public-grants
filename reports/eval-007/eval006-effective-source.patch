@@ -1,0 +1,721 @@
+diff --git a/scripts/run_conversation_benchmark.py b/scripts/run_conversation_benchmark.py
+index 676ea4e..270eff8 100644
+--- a/scripts/run_conversation_benchmark.py
++++ b/scripts/run_conversation_benchmark.py
+@@ -125,14 +125,17 @@ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+     group=parser.add_mutually_exclusive_group(required=True)
+     group.add_argument("--pilot",action="store_true",help="4 escenarios, 3 configuraciones")
+-    group.add_argument("--full",action="store_true",help="30 escenarios, 3 configuraciones; reutiliza el piloto compatible")
++    group.add_argument("--micro-pilot",action="store_true",help="R01 y E01, configuraciones A y C")
++    group.add_argument("--full",action="store_true",help="30 escenarios en A/C; exige aceptación del micro-piloto FIX2")
+     group.add_argument("--status",action="store_true",help="Muestra estado persistido de ejecución")
++    group.add_argument("--export-results",action="store_true",help="Regenera métricas desde resultados persistidos")
+     parser.add_argument("--input-dir",default=str(DEFAULT_INPUT),help="Directorio de artefactos congelados EVAL-005B")
+     parser.add_argument("--output-dir",default=None,help="Directorio de resultados; permite conservar intactos los artefactos fuente")
+     parser.add_argument("--config",choices=["A","B","C"],action="append")
+     parser.add_argument("--scenario",action="append")
+     parser.add_argument("--resume",action="store_true")
+     parser.add_argument("--export",action="store_true")
++    parser.add_argument("--acceptance-file",default="reports/eval-005b-fix2/acceptance-decision.json")
+     args=parser.parse_args()
+     global OUT, INPUT, EXPORTS
+     INPUT=Path(args.input_dir).resolve()
+@@ -154,6 +157,17 @@ def main():
+     if args.status:
+         print(status_path.read_text(encoding="utf-8") if status_path.exists() else '{"state":"not_started"}')
+         return
++    if args.export_results:
++        if not status_path.exists():
++            raise SystemExit(f"No existe estado de ejecución: {status_path}")
++        status_data=load_json(status_path)
++        effective_ids={x["conversation_id"] for x in status_data.get("entries",{}).values() if x.get("conversation_id") and x.get("state") in {"completed","partial"}}
++        conv_rows=read_lines(OUT/"conversation-results.jsonl") if (OUT/"conversation-results.jsonl").exists() else []
++        turn_rows=read_lines(OUT/"turn-results.jsonl") if (OUT/"turn-results.jsonl").exists() else []
++        write_json(OUT/"technical-metrics.json",aggregate_metrics(conv_rows,turn_rows,effective_conversation_ids=effective_ids))
++        write_config_comparison(OUT/"configuration-comparison.csv",conv_rows,turn_rows,effective_conversation_ids=effective_ids)
++        print(f"Métricas exportadas desde {len(effective_ids)} conversaciones efectivas en {OUT}")
++        return
+     if not args.resume and status_path.exists():
+         raise SystemExit("Ya existe una ejecución. Utiliza --resume para continuar sin duplicar conversaciones.")
+     scenarios=read_lines(INPUT/"scenarios.jsonl")
+@@ -163,13 +177,31 @@ def main():
+     selected_chars={x["grant_id"]:{"id":x["classification_id"],**{k:x[k] for k in ("context_fingerprint","model_id","prompt_version","classifier_version")}} for x in char_manifest["entries"]}
+     if len(allowed)!=20 or len(selected_chars)!=20:raise RuntimeError("El universo experimental no tiene exactamente 20 caracterizaciones.")
+     selected_scenarios=set(args.scenario or [])
+-    if args.pilot:
++    if args.pilot or args.micro_pilot:
+         pilot_ids={"D01","R01","E01","M01"}
++        if args.micro_pilot: pilot_ids={"R01","E01"}
+         scenarios=[x for x in scenarios if x["scenario_id"] in pilot_ids]
+     elif selected_scenarios:
+         scenarios=[x for x in scenarios if x["scenario_id"] in selected_scenarios]
+     if not scenarios:raise SystemExit("No hay escenarios seleccionados.")
+-    config_ids=args.config or ["A","B","C"]
++    config_ids=args.config or (["A","C"] if args.micro_pilot or args.full else ["A","B","C"])
++    if args.micro_pilot and set(config_ids)!={"A","C"}:
++        raise SystemExit("El micro-piloto EVAL-005B-FIX2 requiere exactamente A y C.")
++    if args.full:
++        if set(config_ids)!={"A","C"}:
++            raise SystemExit("EVAL-005B-FIX2 ejecuta únicamente A y C.")
++        acceptance_path=ROOT/args.acceptance_file
++        if not acceptance_path.is_file():
++            raise SystemExit(f"Puerta cerrada: falta informe de aceptación {acceptance_path}")
++        acceptance=load_json(acceptance_path)
++        accepted=all(acceptance.get("configurations",{}).get(cid,{}).get("accepted") for cid in ("A","C"))
++        current_hashes={item["path"]:item["sha256"] for item in (frozen or load_json(frozen_path))["files"]}
++        if acceptance.get("state")!="A" or not accepted:
++            raise SystemExit("Puerta cerrada: el micro-piloto no fue aceptado en A y C.")
++        if acceptance.get("frozen_input_sha256")!=current_hashes:
++            raise SystemExit("Puerta cerrada: fingerprints de entradas distintos a los del micro-piloto.")
++        if acceptance.get("micro_pilot_output_dir")!=str(OUT.relative_to(ROOT)):
++            raise SystemExit("Puerta cerrada: el informe de aceptación corresponde a otro directorio de piloto.")
+     configs={x["id"]:x for x in configs["configurations"]}
+     base=ApplicationConfig.load(ROOT/"config/application.yaml")
+     manifest=CorpusManifest.load(ROOT/"config/corpus.yaml")
+@@ -228,6 +260,7 @@ def main():
+         app.pipeline.retrieval.selected_characterization_ids=selected_chars
+         for scenario in scenarios:
+             key=f"{config_id}:{scenario['scenario_id']}"; planned+=1
++            print(f"[{config_id}] escenario {scenario['scenario_id']} ({planned}/{len(config_ids)*len(scenarios)})",flush=True)
+             old=status["entries"].get(key)
+             if old and old.get("state") in {"completed","partial"}:
+                 completed+=1;continue
+@@ -255,6 +288,7 @@ def main():
+             status["entries"][key]=entry;write_json(status_path,status)
+             turn_ids=[];technical_error=None;partial_turn=False
+             for sequence,message in enumerate(scenario["user_messages"],1):
++                print(f"[{config_id}/{scenario['scenario_id']}] turno {sequence}/{len(scenario['user_messages'])}",flush=True)
+                 started=time.perf_counter();utc=datetime.now(timezone.utc).isoformat()
+                 try:
+                     result=app.run_assistant_turn(conversation_id=cid,message=message)
+@@ -283,12 +317,13 @@ def main():
+             conv_rows.append({"configuration_id":config_id,"scenario_id":scenario["scenario_id"],"conversation_id":cid,"state":entry["state"],"turn_count":len(scenario["user_messages"]),"turn_ids":turn_ids,"status":object_data(conversation.get("state")),"metrics":object_data(conversation.get("conversation_metrics")),"export_path":entry["export_path"],"error":technical_error,"reuse_scope":"conversation_id"})
+             status["entries"][key]=entry;status["updated_at_utc"]=datetime.now(timezone.utc).isoformat();write_json(status_path,status)
+             write_lines(OUT/"conversation-results.jsonl",conv_rows)
++            print(f"[{config_id}/{scenario['scenario_id']}] {entry['state']} conversation={cid}"+(f" error={technical_error}" if technical_error else ""),flush=True)
+             if technical_error:failed+=1
+             else:completed+=1
+     status["state"]="completed" if not failed else "completed_with_failures"
+     status["finished_at_utc"]=datetime.now(timezone.utc).isoformat();write_json(status_path,status)
+-    write_json(OUT/"pilot-results.json" if args.pilot else OUT/"full-run-results.json",{"execution_id":execution_config["id"],"state":status["state"],"planned_conversations":planned,"completed_or_reused":completed,"failed":failed,"turns_planned":sum(len(s["user_messages"]) for s in scenarios)*len(config_ids),"local_embedding_device":embedding_execution_mode(index_state),"index_state":index_state,"configuration_ids":config_ids,"scenario_ids":[x["scenario_id"] for x in scenarios],"status_path":str(status_path.relative_to(ROOT))})
+-    if not args.pilot and not selected_scenarios and len(scenarios)==30 and set(config_ids)=={"A","B","C"}:
++    write_json(OUT/"pilot-results.json" if args.pilot or args.micro_pilot else OUT/"full-run-results.json",{"execution_id":execution_config["id"],"state":status["state"],"planned_conversations":planned,"completed_or_reused":completed,"failed":failed,"turns_planned":sum(len(s["user_messages"]) for s in scenarios)*len(config_ids),"local_embedding_device":embedding_execution_mode(index_state),"index_state":index_state,"configuration_ids":config_ids,"scenario_ids":[x["scenario_id"] for x in scenarios],"status_path":str(status_path.relative_to(ROOT))})
++    if not (args.pilot or args.micro_pilot) and not selected_scenarios and len(scenarios)==30 and set(config_ids)=={"A","C"}:
+         effective_ids={x["conversation_id"] for x in status["entries"].values() if x.get("conversation_id")}
+         write_json(OUT/"technical-metrics.json",aggregate_metrics(conv_rows,turn_rows,effective_conversation_ids=effective_ids))
+         write_config_comparison(OUT/"configuration-comparison.csv",conv_rows,turn_rows,effective_conversation_ids=effective_ids)
+diff --git a/src/public_grants/assistant/context.py b/src/public_grants/assistant/context.py
+index 2a40604..85c16bb 100644
+--- a/src/public_grants/assistant/context.py
++++ b/src/public_grants/assistant/context.py
+@@ -118,13 +118,14 @@ def build_context(
+         "recent_tool_result": _context_tool_result(recent),
+         "available_tools": {
+             "search_calls": {
+-                "description": "Recupera candidatos. La búsqueda no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para BDNS usa el número oficial (se aceptan 876727, BDNS 876727, BDNS:876727 y BDNS-876727); para SEDIA/Horizon conserva el identificador completo. Incluye filters.identifier solo si tienes un identificador oficial exacto; omite filtros opcionales que no apliquen, nunca los envíes como cadena vacía o espacios. La búsqueda exacta respeta la fuente indicada y encuentra también convocatorias cerradas; nunca sustituye una identidad ausente o inválida por una coincidencia semántica. Los filtros temporales solo se aplican si se solicitan explícitamente. Las búsquedas temáticas ordinarias usan convocatorias abiertas, próximas o sin estado conocido.",
++                "description": "Recupera candidatos; no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para BDNS usa el número oficial; para SEDIA/Horizon conserva el identificador completo. Incluye filters.identifier solo si tienes un ID exacto. Si el usuario nombra una convocatoria concreta por título, denominación o acrónimo, usa search_purpose='known_call'; esto localiza la identidad aunque esté cerrada y no la sustituye por otra similar. Para necesidades temáticas o descubrimiento usa search_purpose='discovery' o déjalo omitido; prioriza convocatorias abiertas, próximas o de estado desconocido. Los filtros temporales explícitos del usuario siempre se respetan. Si la identidad conocida es ambigua o no existe, devuelve la ambigüedad/no encontrada y pide aclaración; no uses resultados temáticamente parecidos como sustituto.",
+                 "available_profiles": sorted(tools.search_profiles or []),
+                 "default_profile": tools.default_search_profile,
+                 "profile_fixed": tools.lock_search_profile,
+                 "requested_profile": tools.requested_search_profile,
+                 "arguments": {
+                     "query": "texto",
++                    "search_purpose": "discovery por defecto o known_call para una convocatoria nombrada explícitamente",
+                     "filters": {
+                         "identifier": "identificador oficial exacto opcional",
+                         "temporal": "active por defecto; any para histórico",
+diff --git a/src/public_grants/assistant/contracts.py b/src/public_grants/assistant/contracts.py
+index ed4611d..a097813 100644
+--- a/src/public_grants/assistant/contracts.py
++++ b/src/public_grants/assistant/contracts.py
+@@ -38,9 +38,11 @@ def validate_action(value):
+     if not isinstance(args, dict):
+         raise ActionValidationError("arguments debe ser un objeto JSON.")
+     if action == "search_calls":
++        has_search_purpose = "search_purpose" in args
+         query = args.get("query")
+         top = args.get("top_k", 5)
+         filters = args.get("filters", {})
++        purpose = args.get("search_purpose", "discovery")
+         if filters is None:
+             filters = {}
+         profile = args.get("index_profile")
+@@ -50,6 +52,10 @@ def validate_action(value):
+             raise ActionValidationError("top_k debe estar entre 1 y 10.")
+         if not isinstance(filters, dict):
+             raise ActionValidationError("filters debe ser un objeto.")
++        if purpose not in {"discovery", "known_call"}:
++            raise ActionValidationError(
++                "search_purpose debe ser discovery o known_call."
++            )
+         filters = dict(filters)
+         identifier = filters.get("identifier")
+         if isinstance(identifier, str) and not identifier.strip():
+@@ -68,6 +74,8 @@ def validate_action(value):
+         ):
+             raise ActionValidationError("index_profile debe ser texto.")
+         args = {"query": query.strip(), "top_k": top, "filters": filters}
++        if has_search_purpose:
++            args["search_purpose"] = purpose
+         if profile is not None:
+             args["index_profile"] = profile.strip()
+     elif action in {"get_call", "select_call", "assess_call"}:
+diff --git a/src/public_grants/assistant/controller.py b/src/public_grants/assistant/controller.py
+index 3dd7c61..6a5a768 100644
+--- a/src/public_grants/assistant/controller.py
++++ b/src/public_grants/assistant/controller.py
+@@ -29,7 +29,10 @@ SYSTEM_PROMPT = (
+     "Python conoce la procedencia técnica. Si el usuario proporciona un identificador oficial exacto, inclúyelo en "
+     "search_calls.filters.identifier. Para BDNS usa el número (por ejemplo 876727); se aceptan BDNS 876727, "
+     "BDNS:876727 y BDNS-876727. Para SEDIA/Horizon conserva el identificador oficial completo. El catálogo busca "
+-    "esa identidad directamente, incluso si está cerrada, y no la sustituye por otra similar. "
++    "esa identidad directamente, incluso si está cerrada, y no la sustituye por otra similar. Si nombra una "
++    "convocatoria concreta mediante título, denominación o acrónimo, usa search_calls.search_purpose='known_call'; "
++    "si describe una necesidad general, usa 'discovery' o deja el campo omitido. Los filtros temporales explícitos "
++    "se respetan en ambos propósitos. Una identidad ambigua o ausente no se sustituye por una convocatoria parecida. "
+     "Tras localizar una convocatoria solicitada para investigación, llama a investigate_call. Si el usuario pide "
+     "valorar si cumple un requisito concreto, comprobar requisitos o evaluar su elegibilidad, usa el servicio "
+     "especializado assess_call incluso si pregunta por un solo requisito y no solicita una decisión global. "
+@@ -37,7 +40,10 @@ SYSTEM_PROMPT = (
+     "no pidas confirmación adicional ni presentes una evaluación antes "
+     "de ejecutar el servicio. Si aún no se ha recuperado, búscala primero. get_call solo consulta la ficha y no satisface "
+     "una solicitud de investigación. "
+-    "Una investigación parcial, fallida o interrumpida devuelve su estado y los hallazgos sustentados: presenta ese resultado "
++    "Una investigación parcial terminal puede alimentar assess_call para verificar requisitos documentados con evidencia; "
++    "esto no completa la cobertura ni autoriza elegibilidad global positiva. Un requisito obligatorio aplicable, sustentado "
++    "y verificado como incumplido puede sostener una decisión negativa salvo alternativas o excepciones pendientes. "
++    "Una investigación fallida o interrumpida no se evalúa. Una investigación parcial, fallida o interrumpida devuelve su estado y los hallazgos sustentados: presenta ese resultado "
+     "y no reinicies la misma investigación con objetivo equivalente. Solo inicia otra si el usuario plantea una cuestión distinta "
+     "o aporta una razón concreta para ampliar el alcance; no repitas por no haber obtenido un resultado completo. "
+     "No repitas una operación ya completada con argumentos equivalentes; usa su resultado y avanza. "
+diff --git a/src/public_grants/assistant/tools.py b/src/public_grants/assistant/tools.py
+index 2b1cf87..1a83248 100644
+--- a/src/public_grants/assistant/tools.py
++++ b/src/public_grants/assistant/tools.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+
+ import re
++import unicodedata
+ from dataclasses import dataclass
+ from datetime import datetime, timezone
+
+@@ -11,7 +12,7 @@ from sqlalchemy import select
+ from ..catalog.temporal import temporal_status
+ from ..eligibility.service import EligibilityService
+ from ..investigation.service import investigate
+-from ..persistence.models import Investigation
++from ..persistence.models import Grant, Investigation
+ from .artifacts import (
+     _artifact_evaluation_ids,
+     _artifact_evidence_ids,
+@@ -141,11 +142,25 @@ class ConversationTools:
+             )
+         return out
+
+-    def search_calls(self, query, filters=None, top_k=10, index_profile=None):
++    def search_calls(
++        self,
++        query,
++        filters=None,
++        top_k=10,
++        index_profile=None,
++        search_purpose="discovery",
++    ):
+         normalized = self.normalize_search_arguments(
+-            {"query": query, "filters": filters or {}, "top_k": top_k, "index_profile": index_profile}
++            {
++                "query": query,
++                "filters": filters or {},
++                "top_k": top_k,
++                "index_profile": index_profile,
++                "search_purpose": search_purpose,
++            }
+         )
+         filters = dict(normalized["filters"])
++        search_purpose = normalized.get("search_purpose", "discovery")
+         identifier = filters.get("identifier")
+         if identifier is not None:
+             filters["identifier"] = identifier
+@@ -169,16 +184,140 @@ class ConversationTools:
+                 "include_historical",
+             )
+         )
+-        if not identifier and not explicit and "temporal" not in filters:
++        if (
++            not identifier
++            and search_purpose == "known_call"
++            and not explicit
++            and "temporal" not in filters
++        ):
++            filters["include_historical"] = True
++        elif not identifier and not explicit and "temporal" not in filters:
+             filters["temporal"] = "active"
+-        rows = (
+-            self._catalog_search_exact(identifier, filters, top_k)
+-            if identifier
+-            else self._search(query, filters, top_k, "catalog-search-v1")
+-        )
++        resolution = {"status": "ranked_search", "matched_identities": []}
++        if identifier and search_purpose == "known_call":
++            rows = self._catalog_search_exact(identifier, filters, top_k)
++            if rows:
++                resolution = {
++                    "status": "exact_identifier",
++                    "matched_identities": [
++                        {"source": row["source"], "identifier": row["identifier"]}
++                        for row in rows
++                    ],
++                }
++            else:
++                # Algunos modelos colocan el título en filters.identifier. Solo
++                # se interpreta como título ante una coincidencia exacta del
++                # nombre del catálogo; un ID inválido nunca cae a búsqueda temática.
++                title_matches = [
++                    grant
++                    for grant in self._known_call_matches(
++                        identifier, source=filters.get("source")
++                    )
++                    if self._normalize_call_name(grant.title)
++                    == self._normalize_call_name(identifier)
++                ]
++                if title_matches:
++                    filters.pop("identifier", None)
++                    if filters.get("temporal") == "active":
++                        filters.pop("temporal")
++                    if not any(
++                        key in filters
++                        for key in (
++                            "temporal_states", "opening_from", "opening_to",
++                            "closing_from", "closing_to", "overlaps_from",
++                            "overlaps_to", "application_period_start",
++                            "application_period_end", "include_historical",
++                        )
++                    ):
++                        filters["include_historical"] = True
++                    rows = []
++                    for grant in title_matches:
++                        rows.extend(
++                            self._catalog_search_exact(
++                                grant.official_id,
++                                {**filters, "source": grant.source_id},
++                                top_k,
++                            )
++                        )
++                    rows = rows[:top_k]
++                    resolution = {
++                        "status": (
++                            "known_call_resolved"
++                            if len(title_matches) == 1 and rows
++                            else "known_call_ambiguous"
++                            if len(title_matches) > 1 and rows
++                            else "known_call_filtered_out"
++                        ),
++                        "matched_identities": [
++                            {"source": grant.source_id, "identifier": grant.official_id, "title": grant.title}
++                            for grant in title_matches
++                        ],
++                    }
++                else:
++                    resolution = {"status": "identifier_not_found", "matched_identities": []}
++        elif identifier:
++            rows = self._catalog_search_exact(identifier, filters, top_k)
++            resolution = {
++                "status": "exact_identifier" if rows else "identifier_not_found",
++                "matched_identities": [
++                    {"source": row["source"], "identifier": row["identifier"]}
++                    for row in rows
++                ],
++            }
++        elif search_purpose == "known_call":
++            if filters.get("temporal") == "active":
++                # active es el valor predeterminado del descubrimiento; para una
++                # identidad conocida solo se conservan restricciones concretas.
++                filters.pop("temporal")
++            if not any(
++                key in filters
++                for key in (
++                    "temporal_states", "opening_from", "opening_to",
++                    "closing_from", "closing_to", "overlaps_from",
++                    "overlaps_to", "application_period_start",
++                    "application_period_end", "include_historical",
++                )
++            ):
++                filters["include_historical"] = True
++            matches = self._known_call_matches(query, source=filters.get("source"))
++            resolution["matched_identities"] = [
++                {
++                    "source": grant.source_id,
++                    "identifier": grant.official_id,
++                    "title": grant.title,
++                }
++                for grant in matches
++            ]
++            if not matches:
++                # La petición identifica una convocatoria concreta. No presentar
++                # otra convocatoria similar como sustituta silenciosa.
++                rows = []
++                resolution["status"] = "known_call_not_found"
++            else:
++                rows = []
++                for grant in matches:
++                    rows.extend(
++                        self._catalog_search_exact(
++                            grant.official_id,
++                            {**filters, "source": grant.source_id},
++                            top_k,
++                        )
++                    )
++                rows = rows[:top_k]
++                resolution["status"] = (
++                    "known_call_resolved"
++                    if len(matches) == 1 and rows
++                    else "known_call_ambiguous"
++                    if len(matches) > 1 and rows
++                    else "known_call_filtered_out"
++                )
++        else:
++            rows = self._search(query, filters, top_k, "catalog-search-v1")
+         artifact = {
+             "kind": "search",
+             "query": query,
++            "search_purpose": search_purpose,
++            "identity_resolution": resolution,
+             "requested_filters": dict(filters),
+             "effective_filters": self._effective_filters(filters),
+             "index_profile": "catalog-search-v1",
+@@ -226,12 +365,45 @@ class ConversationTools:
+         return {
+             "kind": "search",
+             "result_id": ref["result_id"],
++            "search_purpose": search_purpose,
++            "identity_resolution": resolution,
+             "candidate_count": len(compact),
+             "candidates": compact,
+             "recommendations": [],
+             "recommendation_count": 0,
+         }
+
++    @staticmethod
++    def _normalize_call_name(value):
++        normalized = unicodedata.normalize("NFKD", str(value or "").casefold())
++        normalized = "".join(
++            char for char in normalized if not unicodedata.combining(char)
++        )
++        return "".join(char for char in normalized if char.isalnum())
++
++    def _known_call_matches(self, query, *, source=None):
++        normalized = self._normalize_call_name(query)
++        if len(normalized) < 3:
++            return []
++        statement = select(Grant)
++        if source:
++            statement = statement.where(Grant.source_id == source)
++        if self.knowledge.allowed_grant_ids is not None:
++            statement = statement.where(
++                Grant.id.in_(self.knowledge.allowed_grant_ids or {"__none__"})
++            )
++        with self.knowledge.sessions() as session:
++            grants = list(session.scalars(statement))
++        matches = []
++        for grant in grants:
++            identities = (
++                self._normalize_call_name(grant.title),
++                self._normalize_call_name(grant.official_id),
++            )
++            if any(normalized == value or normalized in value for value in identities):
++                matches.append(grant)
++        return sorted(matches, key=lambda grant: (grant.source_id, grant.official_id))
++
+     @staticmethod
+     def normalize_search_arguments(arguments):
+         normalized = dict(arguments)
+@@ -532,12 +704,15 @@ class ConversationTools:
+         with self.knowledge.sessions() as s:
+             rows = list(
+                 s.scalars(
+-                    select(Investigation).where(
++                    select(Investigation)
++                    .where(
+                         Investigation.grant_id == gid,
+                         Investigation.document_fingerprint == fingerprint,
+                         Investigation.objective == objective,
+                         Investigation.configuration_fingerprint == inventory_config,
++                        Investigation.status.in_(["completed", "partial"]),
+                     )
++                    .order_by(Investigation.created_at.desc())
+                 )
+             )
+         inventory = next(
+@@ -549,8 +724,9 @@ class ConversationTools:
+                 == inventory_identity
+                 and (x.scope or {}).get("manifest", {}).get("contract_version")
+                 == "investigation-action-v1"
+-                and x.status == "completed"
+-                and (x.memory or {}).get("coverage_status") == "sufficient"
++                and isinstance((x.scope or {}).get("result"), dict)
++                and (x.scope or {}).get("result", {}).get("scope") == "eligibility"
++                and (x.scope or {}).get("result", {}).get("status") == x.status
+             ),
+             None,
+         )
+@@ -577,14 +753,15 @@ class ConversationTools:
+                 conversation_id=self.conversation_id,
+                 turn_id=self.turn.turn_id,
+             )
+-            if inventory_result.get("status") != "completed":
++            if inventory_result.get("status") not in {"completed", "partial"}:
+                 return {
+                     "status": "unknown",
+                     "inventory_status": inventory_result.get("status"),
++                    "technical_status": "not_started",
+                     "coverage_limitations": inventory_result.get(
+                         "coverage_limitations", []
+                     ),
+-                    "message": "El inventario documental no pudo completarse; no se concluye elegibilidad.",
++                    "message": "La investigación no terminó en un estado evaluable; no se inicia verificación ni se concluye elegibilidad.",
+                 }
+             with self.knowledge.sessions() as s:
+                 inventory = s.get(Investigation, inventory_result["evaluation_id"])
+@@ -612,6 +789,18 @@ class ConversationTools:
+             "kind": "assessment",
+             "result_id": ref["result_id"],
+             "status": result["status"],
++            "technical_status": result.get("technical_status"),
++            "investigation_status": result.get("investigation_status"),
++            "inventory_sufficient": result.get("inventory_sufficient"),
++            "requirements_identified": result.get("requirements_identified", 0),
++            "requirements_evaluated": result.get("requirements_evaluated", 0),
++            "verification_count": len(result.get("verifications", [])),
++            "compliance_count": sum(
++                1
++                for item in result.get("requirements", [])
++                if item.get("outcome", {}).get("technical_status") == "completed"
++            ),
++            "evaluation_id": result.get("evaluation_id"),
+             "conclusion": result["conclusion"],
+         }
+
+diff --git a/src/public_grants/eligibility/service.py b/src/public_grants/eligibility/service.py
+index f95baa0..81696d9 100644
+--- a/src/public_grants/eligibility/service.py
++++ b/src/public_grants/eligibility/service.py
+@@ -65,6 +65,60 @@ def _req_fp(item):
+     )
+
+
++def _inventory_fp(
++    investigation_id,
++    document_identity,
++    investigation_status,
++    result,
++    identified_requirements,
++    requirements,
++    evidence,
++):
++    """Identidad del inventario material evaluado, incluidos texto y cobertura."""
++    evidence_ids = sorted(
++        {
++            evidence_id
++            for requirement in requirements
++            for evidence_id in requirement.get("evidence_ids", [])
++        }
++    )
++    return _fp(
++        {
++            "investigation_id": investigation_id,
++            "document_identity": document_identity,
++            "investigation_status": investigation_status,
++            "result": {
++                key: result.get(key)
++                for key in (
++                    "scope",
++                    "status",
++                    "coverage_status",
++                    "pending_questions",
++                    "contradictions",
++                    "coverage_limitations",
++                )
++            },
++            "requirements": requirements,
++            "identified_requirements": identified_requirements,
++            "evidence": [
++                {
++                    "evidence_id": evidence_id,
++                    "text": evidence[evidence_id].get("text"),
++                    "context_text": evidence[evidence_id].get("context_text"),
++                    "locator": evidence[evidence_id].get("locator"),
++                    "section_hierarchy": evidence[evidence_id].get(
++                        "section_hierarchy"
++                    ),
++                    "document_references": evidence[evidence_id].get(
++                        "document_references"
++                    ),
++                }
++                for evidence_id in evidence_ids
++            ],
++        }
++    )
++
++
+ def _semantic_profile(value):
+     facts = value.get("facts", {}) if isinstance(value, dict) else {}
+     return {
+@@ -124,13 +178,21 @@ class EligibilityService:
+                 )
+             memory = dict(investigation.memory or {})
+             result = (investigation.scope or {}).get("result") or {}
+-            if investigation.status != "completed" or not result:
+-                raise ValueError("La investigación documental no está completada.")
++            if investigation.status not in {"completed", "partial"} or not isinstance(
++                result, dict
++            ):
++                raise ValueError(
++                    "La investigación debe ser terminal y estar persistida; no se admiten estados fallidos o en curso."
++                )
++            if result.get("status") != investigation.status:
++                raise ValueError(
++                    "El estado persistido de la investigación no coincide con su resultado terminal."
++                )
+             if result.get("scope") != "eligibility":
+                 raise ValueError(
+                     "La investigación no corresponde al inventario de elegibilidad."
+                 )
+-            requirements = [
++            identified_requirements = [
+                 x
+                 for x in memory.get("findings", [])
+                 if x.get("kind") in {"requirement", "condition"}
+@@ -146,6 +208,60 @@ class EligibilityService:
+             )
+             evidence = {x["evidence_id"]: x for x in evidence_rows}
+             doc_fp = investigation.document_fingerprint
++            terminal_findings = {
++                item.get("id"): item
++                for item in result.get("findings", [])
++                if isinstance(item, dict) and isinstance(item.get("id"), str)
++            }
++            terminal_evidence_ids = set(result.get("evidence_ids", []))
++            for item in identified_requirements:
++                persisted = terminal_findings.get(item.get("id"))
++                if (
++                    persisted is None
++                    or persisted.get("statement") != item.get("statement")
++                    or persisted.get("kind") != item.get("kind")
++                    or persisted.get("evidence_ids") != item.get("evidence_ids")
++                    or not set(item.get("evidence_ids", [])).issubset(
++                        terminal_evidence_ids
++                    )
++                ):
++                    raise ValueError(
++                        "La memoria de requisitos no coincide con los hallazgos terminales persistidos."
++                    )
++            requirements = []
++            unusable_requirements = []
++            for item in identified_requirements:
++                evidence_ids = item.get("evidence_ids")
++                if (
++                    isinstance(evidence_ids, list)
++                    and evidence_ids
++                    and all(
++                        isinstance(evidence_id, str) and evidence_id in evidence
++                        for evidence_id in evidence_ids
++                    )
++                ):
++                    requirements.append(item)
++                else:
++                    unusable_requirements.append(
++                        {
++                            "requirement_id": item.get("id"),
++                            "reason": "El requisito no tiene evidencia persistida completa y trazable.",
++                        }
++                    )
++            inventory_fingerprint = _inventory_fp(
++                investigation.id,
++                doc_fp,
++                investigation.status,
++                result,
++                identified_requirements,
++                requirements,
++                evidence,
++            )
++            inventory_sufficient = (
++                investigation.status == "completed"
++                and result.get("status") == "completed"
++                and result.get("coverage_status") == "sufficient"
++            )
+         model_cfg = self.knowledge.config.models
+         inference = self.knowledge.config.inference
+         verifier_limits = inference.per_role.get("verification", {})
+@@ -206,6 +322,7 @@ class EligibilityService:
+                 models = saved.get("models", {})
+                 if (
+                     saved.get("document_identity") == doc_fp
++                    and saved.get("inventory_fingerprint") == inventory_fingerprint
+                     and saved.get("profile_fingerprint") == profile_fp
+                     and models.get("verifier") == verifier_model
+                     and models.get("verifier_identity") == verifier_identity
+@@ -251,25 +368,36 @@ class EligibilityService:
+         conclusion = consolidate(
+             assessment_items,
+             coverage_open=(
+-                result.get("coverage_status") != "sufficient"
++                not inventory_sufficient
+                 or bool(
+                     result.get("pending_questions")
+                     or result.get("coverage_limitations")
+                 )
++                or bool(unusable_requirements)
+             ),
+             scope="eligibility",
+-            inventory_sufficient=result.get("coverage_status") == "sufficient"
+-            and result.get("status") == "completed",
++            inventory_sufficient=inventory_sufficient,
+             contradictions=result.get("contradictions", []),
+         )
+-        status = (
+-            "partial"
+-            if any(
++        if unusable_requirements:
++            conclusion["open_requirement_ids"] = list(
++                dict.fromkeys(
++                    list(conclusion.get("open_requirement_ids", []))
++                    + [item["requirement_id"] for item in unusable_requirements]
++                )
++            )
++        technical_status = (
++            "not_started"
++            if not assessment_items
++            else "partial"
++            if unusable_requirements
++            or any(
+                 x["outcome"].get("technical_status") != "completed"
+                 for x in assessment_items
+             )
+             else "completed"
+         )
++        status = "completed" if technical_status == "completed" else "partial"
+         evaluation_id = str(uuid.uuid4())
+         output = {
+             "evaluation_id": evaluation_id,
+@@ -278,12 +406,19 @@ class EligibilityService:
+             "source": grant.source_id,
+             "official_id": grant.official_id,
+             "document_identity": doc_fp,
++            "inventory_fingerprint": inventory_fingerprint,
++            "investigation_status": investigation.status,
++            "inventory_sufficient": inventory_sufficient,
++            "requirements_identified": len(identified_requirements),
++            "requirements_evaluated": len(assessment_items),
++            "unusable_requirements": unusable_requirements,
+             "profile": profile,
+             "profile_fingerprint": profile_fp,
+             "verifications": list(verifications.values()),
+             "requirements": assessment_items,
+             "conclusion": conclusion,
+             "status": status,
++            "technical_status": technical_status,
+             "models": {
+                 "verifier": verifier_model,
+                 "verifier_identity": verifier_identity,
