@@ -560,8 +560,6 @@ class CorpusRetrieval:
         from ..retrieval.applicability import (
             POLICY_VERSION,
             classify_call_applicability,
-            filter_other_call_chunks,
-            reserve_target_call_result,
         )
         from ..retrieval.query import lexical_terms
 
@@ -637,10 +635,7 @@ class CorpusRetrieval:
                 "excluded_other_call_count": 0,
                 "unknown_count": 0,
                 "included_by_classification": {},
-                "target_call_available_count": 0,
-                "target_call_prioritized_in_results": 0,
             }
-            target_call_ids = []
             if target_identifier:
                 if candidate_ids:
                     scoped_rows = s.execute(
@@ -658,19 +653,17 @@ class CorpusRetrieval:
                     for cid, scope in applicability_by_chunk.items()
                     if scope["classification"] == "other_call"
                 ]
-                included_ids = filter_other_call_chunks(candidate_ids, applicability_by_chunk)
+                excluded_set = set(excluded_ids)
+                included_ids = [cid for cid in candidate_ids if cid not in excluded_set]
                 counts = {}
                 for cid in included_ids:
                     classification = applicability_by_chunk[cid]["classification"]
                     counts[classification] = counts.get(classification, 0) + 1
-                    if classification == "target_call":
-                        target_call_ids.append(cid)
                 applicability_metrics.update(
                     included_count=len(included_ids),
                     excluded_other_call_count=len(excluded_ids),
                     unknown_count=counts.get("unknown", 0),
                     included_by_classification=counts,
-                    target_call_available_count=len(target_call_ids),
                 )
                 if included_ids:
                     connection.exec_driver_sql(
@@ -686,7 +679,6 @@ class CorpusRetrieval:
                 log_rss("document_applicability_filtered", **applicability_metrics)
             log_rss("document_candidates_selected", candidate_chunks=len(candidate_ids))
             lexical = []
-            target_lexical = []
             vector = []
             if candidate_ids and match_query:
                 candidates = base.cte("candidate_chunks")
@@ -713,29 +705,6 @@ class CorpusRetrieval:
                     (cid, float(score), float(score))
                     for cid, score in s.execute(lexical_query)
                 ]
-                if target_call_ids:
-                    target_lexical_query = (
-                        select(
-                            ChunkLexicalIndex.chunk_id,
-                            func.bm25(literal_column("chunk_fts")).label("score"),
-                        )
-                        .select_from(
-                            fts.join(
-                                ChunkLexicalIndex.__table__,
-                                literal_column("chunk_lexical_index.rowid") == fts.c.rowid,
-                            )
-                        )
-                        .where(
-                            fts.c.text.match(match_query),
-                            ChunkLexicalIndex.chunk_id.in_(target_call_ids),
-                        )
-                        .order_by(text("score"), ChunkLexicalIndex.chunk_id)
-                        .limit(self.config.retrieval.lexical_top_k)
-                    )
-                    target_lexical = [
-                        (cid, float(score), float(score))
-                        for cid, score in s.execute(target_lexical_query)
-                    ]
             log_rss(
                 "document_lexical_ranked",
                 candidate_chunks=len(candidate_ids),
@@ -793,14 +762,6 @@ class CorpusRetrieval:
         vec_order = sorted(vector, key=lambda x: (-x[1], x[0]))[
             : self.config.retrieval.vector_top_k
         ]
-        target_lex_order = sorted(target_lexical, key=lambda x: (x[1], x[0]))[
-            : self.config.retrieval.lexical_top_k
-        ]
-        target_call_set = set(target_call_ids)
-        target_vec_order = sorted(
-            (row for row in vector if row[0] in target_call_set),
-            key=lambda x: (-x[1], x[0]),
-        )[: self.config.retrieval.vector_top_k]
         lex_rank = {cid: i for i, (cid, _, _) in enumerate(lex_order, 1)}
         vec_rank = {cid: i for i, (cid, _) in enumerate(vec_order, 1)}
         lex_score = {cid: score for cid, _, score in lexical}
@@ -814,24 +775,7 @@ class CorpusRetrieval:
             scores[cid] = scores.get(cid, 0) + self.config.retrieval.vector_weight / (
                 self.config.retrieval.rrf_k + rank
             )
-        target_scope_scores = {}
-        for rank, (cid, _, _) in enumerate(target_lex_order, 1):
-            target_scope_scores[cid] = target_scope_scores.get(cid, 0) + self.config.retrieval.lexical_weight / (
-                self.config.retrieval.rrf_k + rank
-            )
-        for rank, (cid, _) in enumerate(target_vec_order, 1):
-            target_scope_scores[cid] = target_scope_scores.get(cid, 0) + self.config.retrieval.vector_weight / (
-                self.config.retrieval.rrf_k + rank
-            )
-        target_scope_order = sorted(target_scope_scores, key=lambda cid: (-target_scope_scores[cid], cid))
-        global_order = sorted(scores, key=lambda cid: (-scores[cid], cid))
-        ordered, target_call_prioritized = reserve_target_call_result(
-            global_order, target_scope_order, limit
-        )
-        if target_call_prioritized:
-            target_call_id = target_scope_order[0]
-            scores.setdefault(target_call_id, target_scope_scores[target_call_id])
-        applicability_metrics["target_call_prioritized_in_results"] = int(target_call_prioritized)
+        ordered = sorted(scores, key=lambda cid: (-scores[cid], cid))[:limit]
         results = []
         selected = {}
         if ordered:
@@ -956,7 +900,6 @@ class CorpusRetrieval:
                     **item,
                     "score": scores[cid],
                     "position": pos,
-                    "ranking_priority": "target_call_reserved" if target_call_prioritized and cid in target_call_set and cid not in global_order[:limit] else None,
                     "lexical_position": lex_rank.get(cid),
                     "vector_position": vec_rank.get(cid),
                     "lexical_score": lex_score.get(cid),

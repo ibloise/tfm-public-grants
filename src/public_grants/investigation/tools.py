@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import unicodedata
 from datetime import datetime, timezone
 
 from sqlalchemy import select
@@ -13,18 +12,7 @@ from sqlalchemy import select
 from ..documents.tokens import TokenEstimator
 from ..persistence.models import Grant
 
-TOOL_BEHAVIOR_VERSION = "document-navigation-v4-target-call-complement"
-_EXPLICIT_DOCUMENT_SCOPE = (
-    re.compile(r"\b(?:solo|unicamente|exclusivamente|limitate|cinete)\b.{0,100}\b(?:documentos?|fuentes?|archivos?|pdfs?|anexos?)\b"),
-    re.compile(r"\b(?:documentos?|fuentes?|archivos?|pdfs?|anexos?)\b.{0,60}\b(?:solo|unicamente|exclusivamente)\b"),
-    re.compile(r"\b(?:no consultes|no uses|no busques fuera de|do not use|do not search outside)\b.{0,100}\b(?:documentos?|sources?|files?|pdfs?|annexes?)\b"),
-)
-
-
-def _explicitly_restricts_documents(objective):
-    text = unicodedata.normalize("NFKD", str(objective or "").casefold())
-    text = "".join(char for char in text if not unicodedata.combining(char))
-    return any(pattern.search(text) for pattern in _EXPLICIT_DOCUMENT_SCOPE)
+TOOL_BEHAVIOR_VERSION = "document-navigation-v3"
 
 
 class InvestigationTools:
@@ -64,7 +52,6 @@ class InvestigationTools:
             if x.get("identity_key")
         }
         self.searches = {}
-        self.search_scope_notices = {}
         self.search_history = []
         self.seen_search_evidence = set(self.evidence_by_id)
         self.searched_evidence_since_update = set()
@@ -112,7 +99,6 @@ class InvestigationTools:
         key = self._query_key(query, document_ids)
         if key in self.searches:
             ids = self.searches[key]
-            scope_notice = self.search_scope_notices.get(key)
             self._record_research_action(ids)
             self.search_history.append(
                 {
@@ -127,8 +113,6 @@ class InvestigationTools:
                 "evidence_ids": ids,
                 "new_evidence_ids": [],
                 "overlap_ratio": 1.0 if ids else 0.0,
-                "scope_notice": scope_notice,
-                "limitations": [scope_notice] if scope_notice else [],
                 "instruction": "La búsqueda ya se ejecutó; interpreta y registra evidencia antes de continuar.",
             }
         status = self.knowledge.preparation(self._grant_id())
@@ -154,7 +138,6 @@ class InvestigationTools:
                 "empty_reason": "context_budget_exhausted",
             }
         representation_ids = None
-        selected_documents_unprocessed = False
         if document_ids:
             documents = [
                 self.knowledge.document(self._grant_id(), document_id)
@@ -167,47 +150,23 @@ class InvestigationTools:
                     if document["representation_ids"]
                 )
             )
-            selected_documents_unprocessed = not representation_ids
-        grant_id = self._grant_id()
+            if not representation_ids:
+                self._record_research_action()
+                return {
+                    "query": query,
+                    "document_ids": document_ids,
+                    "evidence": [],
+                    "evidence_ids": [],
+                    "new_evidence_ids": [],
+                    "candidate_count": 0,
+                    "empty_reason": "selected_documents_not_processed",
+                }
         found = self.knowledge.search_chunks(
-            query, grant_id=grant_id, representation_ids=representation_ids, limit=top_k
+            query,
+            grant_id=self._grant_id(),
+            representation_ids=representation_ids,
+            limit=top_k,
         )
-        scope_notice = None
-        if document_ids and not any(
-            (row.get("applicability") or {}).get("classification") == "target_call"
-            for row in found
-        ):
-            restricted_notice = (
-                "La búsqueda limitada a los documentos solicitados no devolvió evidencia clasificada como específica de esta convocatoria (target_call)."
-            )
-            if _explicitly_restricts_documents(self.objective):
-                scope_notice = (
-                    restricted_notice
-                    + " Se ha respetado la restricción expresa y no se han consultado otros documentos."
-                )
-            else:
-                complementary = self.knowledge.search_chunks(
-                    query, grant_id=grant_id, representation_ids=None, limit=max(1, top_k)
-                )
-                target_rows = [
-                    row for row in complementary
-                    if (row.get("applicability") or {}).get("classification") == "target_call"
-                ]
-                if target_rows:
-                    target_row = target_rows[0]
-                    found = [row for row in found if row["chunk_id"] != target_row["chunk_id"]]
-                    if top_k > 0 and len(found) >= top_k:
-                        found = found[: top_k - 1]
-                    found.append(target_row)
-                    scope_notice = (
-                        restricted_notice
-                        + " Se añadió un fragmento específico de la convocatoria mediante una búsqueda complementaria acotada al corpus indexado."
-                    )
-            if scope_notice:
-                limits.append(scope_notice)
-                self.memory["coverage_limitations"] = list(
-                    dict.fromkeys(self.memory.get("coverage_limitations", []) + [scope_notice])
-                )
         items = []
         unknown_scope = sum(
             (item.get("applicability") or {}).get("classification") == "unknown"
@@ -256,8 +215,6 @@ class InvestigationTools:
         overlap = _overlap(ids, self.seen_search_evidence)
         repeated = bool(ids) and (not new_ids or overlap >= 0.8)
         self.searches[key] = ids
-        if scope_notice:
-            self.search_scope_notices[key] = scope_notice
         self._record_research_action(ids)
         self.seen_search_evidence.update(ids)
         self.search_history.append(
@@ -278,13 +235,10 @@ class InvestigationTools:
             "repeated": repeated,
             "candidate_count": len(found),
             "limitations": limits,
-            "scope_notice": scope_notice,
             "empty_reason": None
             if found
             else (
-                "selected_documents_not_processed"
-                if selected_documents_unprocessed
-                else "incomplete_index"
+                "incomplete_index"
                 if status.get("documentary_investigation") != "ready"
                 else "no_matches"
             ),
@@ -539,10 +493,7 @@ class InvestigationTools:
                 document_ids = args.get("document_ids") or []
                 ids = list(result.get("evidence_ids", []))
                 if query:
-                    query_key = self._query_key(query, document_ids)
-                    self.searches[query_key] = ids
-                    if result.get("scope_notice"):
-                        self.search_scope_notices[query_key] = result["scope_notice"]
+                    self.searches[self._query_key(query, document_ids)] = ids
                 self.search_history.append(
                     {
                         "query": query or "",
