@@ -1,0 +1,612 @@
+{
+  "coverage": {
+    "eval004a_validation": {
+      "effective_pairs": 0,
+      "planned_pairs": 48,
+      "coverage": 0.0
+    },
+    "eval004b_validation": {
+      "effective_pairs": 47,
+      "planned_pairs": 48,
+      "coverage": 0.9791666666666666
+    },
+    "eval004a_calibration_context": {
+      "effective_pairs": 24,
+      "planned_pairs": 24,
+      "failed_attempts": 12,
+      "attempts": 48,
+      "note": "Intentos fallidos no equivalen a valoraciones efectivas ausentes: el piloto terminó con 24/24 pares efectivos."
+    }
+  },
+  "eval004a_vs_eval004b_common_pairs": {
+    "n": 0,
+    "agreement": null,
+    "cohen_kappa": null,
+    "comparison_matrix_eval004a_rows_eval004b_columns": {
+      "correcto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "eval004b_all_human_evaluable_pairs": {
+    "n": 47,
+    "multicategory": {
+      "n": 47,
+      "observed_agreement": 0.6808510638297872,
+      "observed_agreement_percent": 68.08510638297872,
+      "expected_agreement": 0.31779085559076503,
+      "cohen_kappa": 0.5321831453218314,
+      "confusion_matrix_human_rows_judge_columns": {
+        "correcto": {
+          "correcto": 15,
+          "parcialmente_correcto": 4,
+          "incorrecto": 2,
+          "indeterminado": 0
+        },
+        "parcialmente_correcto": {
+          "correcto": 1,
+          "parcialmente_correcto": 7,
+          "incorrecto": 7,
+          "indeterminado": 1
+        },
+        "incorrecto": {
+          "correcto": 0,
+          "parcialmente_correcto": 0,
+          "incorrecto": 10,
+          "indeterminado": 0
+        },
+        "indeterminado": {
+          "correcto": 0,
+          "parcialmente_correcto": 0,
+          "incorrecto": 0,
+          "indeterminado": 0
+        }
+      }
+    },
+    "dichotomous_correct_or_partial_vs_incorrect_or_undetermined": {
+      "n": 47,
+      "observed_agreement": 0.7872340425531915,
+      "observed_agreement_percent": 78.72340425531915,
+      "expected_agreement": 0.5427795382526029,
+      "cohen_kappa": 0.5346534653465348,
+      "confusion_matrix_human_rows_judge_columns": {
+        "aceptable": {
+          "aceptable": 27,
+          "no_aceptable": 10
+        },
+        "no_aceptable": {
+          "aceptable": 0,
+          "no_aceptable": 10
+        }
+      }
+    },
+    "incorrect_human_rated_acceptable_by_judge_count": 0,
+    "incorrect_human_rated_acceptable_by_judge_pair_ids": [],
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 15,
+        "parcialmente_correcto": 4,
+        "incorrecto": 2,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 1,
+        "parcialmente_correcto": 7,
+        "incorrecto": 7,
+        "indeterminado": 1
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 10,
+        "indeterminado": 0
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "cases_45_46_47": {
+    "45": {
+      "pair_id": "5bb291d679cf7ca01bea",
+      "human_rating": "incorrecto",
+      "eval004a_rating": null,
+      "eval004b_rating": "incorrecto",
+      "result": {
+        "field": "activities",
+        "rating": "incorrecto",
+        "reference_relation": "partial_overlap",
+        "error_types": [
+          "omission",
+          "unsupported_claim"
+        ],
+        "reference_issue": false,
+        "justification": "La monitorización coincide parcialmente, pero las etiquetas genéricas omiten el objeto esencial explícito en el título: monitorizar y reducir la contaminación atmosférica agrícola. La aplicación de resultados aparece como posible efecto general del programa, sin acreditarse como actividad financiada de este topic.",
+        "evidence_chunk_ids": [
+          "d8fa086d544331b68a83df30e932b63095adf6a9b88cfc12be4f3d615248687c"
+        ],
+        "score": 0.0,
+        "pair_id": "5bb291d679cf7ca01bea"
+      },
+      "note": "EVAL-004A no contiene un juicio para este pair_id."
+    },
+    "46": {
+      "pair_id": "57e6d1607a9d360bb331",
+      "human_rating": "incorrecto",
+      "eval004a_rating": null,
+      "eval004b_rating": "incorrecto",
+      "result": {
+        "field": "topics",
+        "rating": "incorrecto",
+        "reference_relation": "different",
+        "error_types": [
+          "omission"
+        ],
+        "reference_issue": false,
+        "justification": "El candidato solo reproduce un código y omite los temas sustantivos: recuperación europea y cooperación entre clústeres, identificables en el título, e innovación empresarial, respaldada por el impacto esperado en productos y procesos de las pymes.",
+        "evidence_chunk_ids": [
+          "32f45216926662aba72c584c7434a4a2e37948ebd33b247c0e09724ce32ce5f1"
+        ],
+        "score": 0.0,
+        "pair_id": "57e6d1607a9d360bb331"
+      },
+      "note": "EVAL-004A no contiene un juicio para este pair_id."
+    },
+    "47": {
+      "pair_id": "1615d9c7b3376bda9451",
+      "human_rating": "incorrecto",
+      "eval004a_rating": null,
+      "eval004b_rating": "incorrecto",
+      "result": {
+        "field": "topics",
+        "rating": "incorrecto",
+        "reference_relation": "different",
+        "error_types": [
+          "omission",
+          "field_mismatch"
+        ],
+        "reference_issue": false,
+        "justification": "El código identifica la convocatoria, pero no caracteriza sus temas. El título respalda contaminación atmosférica agrícola y su monitorización y reducción, conceptos esenciales omitidos por el candidato.",
+        "evidence_chunk_ids": [],
+        "score": 0.0,
+        "pair_id": "1615d9c7b3376bda9451"
+      },
+      "note": "EVAL-004A no contiene un juicio para este pair_id."
+    }
+  },
+  "ratings": {
+    "incorrecto": 19,
+    "correcto": 16,
+    "parcialmente_correcto": 11,
+    "indeterminado": 1
+  },
+  "failures": [
+    {
+      "call_id": "04dffeb8-a7f8-438d-bc70-6261c972b473",
+      "pair_ids": [
+        "bba9805bcd3a713e6aa1"
+      ],
+      "category": "codex_cli_failed",
+      "error": {
+        "type": "codex_cli_failed",
+        "classification": null,
+        "message": "2026-12-15T16:55:41.462837Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:55:41.555068Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:55:44.822256Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n",
+        "events": [
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "item.completed",
+            "code": null,
+            "message": "Falling back from WebSockets to HTTPS transport. workspace routing discovery failed"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 1/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "workspace routing discovery failed"
+          },
+          {
+            "event_type": "turn.failed",
+            "code": null,
+            "message": {
+              "message": "workspace routing discovery failed"
+            }
+          }
+        ],
+        "returncode": 1
+      },
+      "contract_error": null
+    },
+    {
+      "call_id": "113664c3-07e1-4893-80e6-a691a7946e71",
+      "pair_ids": [
+        "952811bddd78bacabd04"
+      ],
+      "category": "codex_cli_failed",
+      "error": {
+        "type": "codex_cli_failed",
+        "classification": null,
+        "message": "2026-12-15T16:56:00.654353Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:56:00.740001Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:56:03.951947Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n",
+        "events": [
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "item.completed",
+            "code": null,
+            "message": "Falling back from WebSockets to HTTPS transport. workspace routing discovery failed"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 1/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "workspace routing discovery failed"
+          },
+          {
+            "event_type": "turn.failed",
+            "code": null,
+            "message": {
+              "message": "workspace routing discovery failed"
+            }
+          }
+        ],
+        "returncode": 1
+      },
+      "contract_error": null
+    },
+    {
+      "call_id": "0f8a0771-9dc1-47a9-b9a7-0fdeb292478d",
+      "pair_ids": [
+        "12ba946445c4a5f089d6"
+      ],
+      "category": "codex_cli_failed",
+      "error": {
+        "type": "codex_cli_failed",
+        "classification": null,
+        "message": "2026-12-15T16:56:20.178169Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:56:20.371861Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:56:23.435556Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n",
+        "events": [
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "item.completed",
+            "code": null,
+            "message": "Falling back from WebSockets to HTTPS transport. workspace routing discovery failed"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 1/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "workspace routing discovery failed"
+          },
+          {
+            "event_type": "turn.failed",
+            "code": null,
+            "message": {
+              "message": "workspace routing discovery failed"
+            }
+          }
+        ],
+        "returncode": 1
+      },
+      "contract_error": null
+    },
+    {
+      "call_id": "14c02226-6338-4f11-9ad6-8c61e3291907",
+      "pair_ids": [
+        "1615d9c7b3376bda9451",
+        "1678d95ce8b13f73f5b2"
+      ],
+      "category": "codex_cli_failed",
+      "error": {
+        "type": "codex_cli_failed",
+        "classification": null,
+        "message": "2026-12-15T16:56:39.611060Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:56:39.840347Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:56:42.886473Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n",
+        "events": [
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "item.completed",
+            "code": null,
+            "message": "Falling back from WebSockets to HTTPS transport. workspace routing discovery failed"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 1/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "workspace routing discovery failed"
+          },
+          {
+            "event_type": "turn.failed",
+            "code": null,
+            "message": {
+              "message": "workspace routing discovery failed"
+            }
+          }
+        ],
+        "returncode": 1
+      },
+      "contract_error": null
+    },
+    {
+      "call_id": "6581807e-3cdf-4724-9380-ae3afbd3665f",
+      "pair_ids": [
+        "57e6d1607a9d360bb331"
+      ],
+      "category": "codex_cli_failed",
+      "error": {
+        "type": "codex_cli_failed",
+        "classification": null,
+        "message": "2026-12-15T16:56:58.729964Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:56:58.849634Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n2026-12-15T16:57:01.731411Z ERROR codex_models_manager::manager: failed to refresh available models: Connection failed: error sending request\n",
+        "events": [
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "item.completed",
+            "code": null,
+            "message": "Falling back from WebSockets to HTTPS transport. workspace routing discovery failed"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 1/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 2/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 3/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 4/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "Reconnecting... 5/5 (workspace routing discovery failed)"
+          },
+          {
+            "event_type": "error",
+            "code": null,
+            "message": "workspace routing discovery failed"
+          },
+          {
+            "event_type": "turn.failed",
+            "code": null,
+            "message": {
+              "message": "workspace routing discovery failed"
+            }
+          }
+        ],
+        "returncode": 1
+      },
+      "contract_error": null
+    },
+    {
+      "call_id": "8a566fa9-0a7d-476e-8f6e-7353c6595626",
+      "pair_ids": [
+        "80d7e275e4009b761d15"
+      ],
+      "category": "timeout",
+      "error": {
+        "type": "timeout",
+        "message": "Timeout tras 300 segundos."
+      },
+      "contract_error": null
+    }
+  ]
+}
