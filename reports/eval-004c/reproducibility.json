@@ -1,0 +1,124 @@
+{
+  "created_at_utc": "2026-12-15T17:33:24Z",
+  "execution_id": "7eb35104-00e8-4c2e-a4e1-0311f65fa33a",
+  "repository_commit": "aed465907abf5f1af583e66442b8f2e9bec43bb8",
+  "judge": "gpt-6-luna",
+  "provider": "codex_cli",
+  "reasoning_effort": "medium",
+  "codex_cli_version": "codex-cli 0.177.4",
+  "schema_version": "semantic-judge-v3-semantic-discovery",
+  "configuration_fingerprint": "08bf7ebf3183e035fa7847e7af1410fb04515cf2a1b476fa3357de0eba7a0d73",
+  "sample_sha256": "26bb89d638745a52a21d5f4fb3dd27d3097ea64da6770fe3b208ad921fafae2a",
+  "human_annotations_sha256": "6033db91b6dbbcf4e81adfafd984c3af14e96a84f31fe25385faa39ff09b950b",
+  "source_predictions_sha256": "3ede46da65e74c2ef3ba2c3e050a429637b5f4c5d42e0973f1da9e2a2561dc6c",
+  "source_references_sha256": "26a31a0a85428cc08f16ef850dad4c07c140874974bf4b18c9972cb821602df9",
+  "prompt_fingerprint": "32fe58616f80f815c84fa3097576169f6016d7a8cd54f641ae6c290e2d20bc1f",
+  "pairs_planned": 48,
+  "calls_planned": 41,
+  "calls_attempted": 41,
+  "calls_completed": 41,
+  "automatic_retries": 0,
+  "preflight_sandbox_failures_preserved": 0,
+  "effective_pairs": 48,
+  "input_tokens_reported": 539754,
+  "output_tokens_reported": 7486,
+  "reasoning_tokens_reported": 0,
+  "latency_ms_accumulated": 266630.2073099505,
+  "completed_at_utc": "2026-12-15T18:30:18Z",
+  "branch": "eval-004c",
+  "full_evaluation": {
+    "source": "EVAL-003 frozen predictions and run contexts",
+    "pairs_in_source": 1280,
+    "fields_supported_by_prompt_v3": 6,
+    "eligible_pairs": 960,
+    "effective_ratings": 938,
+    "coverage_eligible": 0.9770833333333333,
+    "coverage_all_pairs": 0.7328125,
+    "excluded_by_frozen_schema": {
+      "participation_mode": 160,
+      "funding_type": 160
+    },
+    "missing_ratings": 22,
+    "all_pair_status_counts": {
+      "rated": 938,
+      "unsupported_by_prompt_v3": 320,
+      "missing_rating": 22
+    },
+    "planned_model_grant_groups": 160,
+    "distinct_groups_attempted": 160,
+    "groups_with_valid_response": 156,
+    "groups_without_valid_response": 4,
+    "failed_groups": [
+      {
+        "model": "ministral-3:8b",
+        "identifier": "925729"
+      },
+      {
+        "model": "phi4-mini:latest",
+        "identifier": "IMCAP-2027-INFOME"
+      },
+      {
+        "model": "qwen3:4b",
+        "identifier": "900317"
+      },
+      {
+        "model": "qwen3:4b",
+        "identifier": "IMCAP-2027-INFOME"
+      }
+    ],
+    "attempts": 171,
+    "completed_attempts": 156,
+    "failed_attempts": 15,
+    "one_retry_max_per_group": true,
+    "retry_attempts": 11,
+    "automatic_retry_recovered_groups": 7,
+    "no_rating_imputed_for_missing": true
+  },
+  "all_experiment_calls": {
+    "calls": 212,
+    "complete_responses": 197,
+    "failed_responses": 15,
+    "input_tokens": 2842491,
+    "output_tokens": 134246,
+    "reasoning_tokens_reported": 6553,
+    "latency_ms_accumulated": 3114293.503960027,
+    "effective_model_mismatches": []
+  },
+  "input_hashes_sha256": {
+    "reports/eval-003/predictions.jsonl": "3ede46da65e74c2ef3ba2c3e050a429637b5f4c5d42e0973f1da9e2a2561dc6c",
+    "reports/eval-003/reference-gold-silver.json": "26a31a0a85428cc08f16ef850dad4c07c140874974bf4b18c9972cb821602df9",
+    "reports/eval-003/technical-metrics.json": "68619f8825a8f6281fe3f3b5aac4b6ac216c86d179930f33778cd243db3b515b",
+    "reports/eval-004a/validation-sample.json": "26bb89d638745a52a21d5f4fb3dd27d3097ea64da6770fe3b208ad921fafae2a",
+    "reports/eval-004a/human-validation-annotations.json": "6033db91b6dbbcf4e81adfafd984c3af14e96a84f31fe25385faa39ff09b950b",
+    "reports/eval-004b/judge-effective-results.jsonl": "98c9672cc16e0e6b3daa507a3ecc977c666a3bddba89f5b6a412ada404a31af8"
+  },
+  "artifact_hashes_sha256": {
+    "README.md": "b8063afab38b5aefeb2d9c25bc59a86ba944c9cecda7bff4baa6f68494f9496a",
+    "run_eval_004c.py": "5faecf1bf890ef9d58125369c6fa0f3b3d79d496c3ef7223870dc9882544dc5a",
+    "run_full_evaluation.py": "03eb8cc921a098533ed659e1ccb4ef77c77027b4d563441bd9c65430d39128a8",
+    "build_final_report.py": "89629dfe88429a285eb5bd604f9a8b00ee8d52bb4cf5dd8da8660736e1440f6b",
+    "finalize_metadata.py": "9bbd00d9ffc63fca3d68c56486eed4db7ac2cc118837c3469008c6aa92c16052",
+    "judge-configuration.json": "34184772b18a12759d23c86b71ad868f0f8cc7c31ae9d84e84382dd36ad132d8",
+    "model-preflight.json": "cc56efd977c421f1c6d8a502251aff8135f5e7d9d19121c1dee0dfde2fd5dd39",
+    "judge-results.jsonl": "90f251f3c42ce72930b02ae51718d31d23cebb7f01223fa0b8d8db55f17a3f97",
+    "judge-effective-results.jsonl": "3781f3057ffdf0eec2bee2b234486bf8181e666f0ba5db9716b63c562106645c",
+    "full-judge-results.jsonl": "6ecdfc67d82b958313b2b7f138069fa832f8d3b9afb3eb48b683291cd8229127",
+    "full-effective-results.jsonl": "319e8258d2dea4e207173d29dccec74fd852f6e2f44f6d5e201de2876f6c4d81",
+    "all-pairs-evaluation.jsonl": "37f265134dc02ac94a59aa701453dcd26708ecc6a0ce71ed31d12ed41c605920",
+    "metrics.json": "d78102bfc9eedc34d0e257a2147cebf178d644f4fdc4054ef73df3cfbe2df315",
+    "judge-comparison-48.json": "5943ea32900962a6cf1d2102a9f68f747f9a016039c0268a2248f889fe45bfe3",
+    "judge-comparison-48.csv": "d7d9fa3cc3ffd1996023a945528d0839b33ef43d20148b06903bbe0d6f51accc",
+    "definitive-metrics.json": "84f45a0adb980c2583cb829e9c69d3683662984a8bd6bd3e9dc07bfbd3f23a2b",
+    "definitive-results.csv": "2b29172c51f0547e17191709fcd556eda153b9baa683e8d9b196c0936d2e3bff",
+    "model-ranking.csv": "ad2e870d79be1fa17527e70e3ab1b6e0abc11eb123d2e7ee44a95734d83ba6da"
+  },
+  "prompt_source_sha256": "f473b3c9d26b37afee98b808c703f83e0fbcc745b106e43acf52fb0d74debde1",
+  "execution_constraints": {
+    "judge_model_only": "gpt-6-luna",
+    "reasoning_effort_only": "medium",
+    "astra_calls": 0,
+    "prompt_v3_modified": false,
+    "source_extractions_regenerated": false,
+    "external_api_or_local_database_used": false
+  }
+}

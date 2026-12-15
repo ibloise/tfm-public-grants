@@ -1,0 +1,120 @@
+{
+  "provider": "codex_cli",
+  "judge_model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "schema_version": "semantic-judge-v3-semantic-discovery",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "judgments"
+    ],
+    "properties": {
+      "judgments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "rating",
+            "reference_relation",
+            "error_types",
+            "reference_issue",
+            "justification",
+            "evidence_chunk_ids"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "enum": [
+                "summary",
+                "topics",
+                "sectors",
+                "activities",
+                "target_entities",
+                "geographic_scope"
+              ]
+            },
+            "rating": {
+              "type": "string",
+              "enum": [
+                "correcto",
+                "parcialmente_correcto",
+                "incorrecto",
+                "indeterminado"
+              ]
+            },
+            "reference_relation": {
+              "type": "string",
+              "enum": [
+                "equivalent",
+                "candidate_more_informative",
+                "candidate_less_informative",
+                "partial_overlap",
+                "different",
+                "not_assessable"
+              ]
+            },
+            "error_types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "omission",
+                  "unsupported_claim",
+                  "wrong_applicability",
+                  "contradiction",
+                  "role_confusion",
+                  "field_mismatch",
+                  "unjustified_abstention",
+                  "instruction_failure"
+                ]
+              }
+            },
+            "reference_issue": {
+              "type": "boolean"
+            },
+            "justification": {
+              "type": "string"
+            },
+            "evidence_chunk_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "system_prompt": "Evalúas caracterizaciones de convocatorias públicas usando exclusivamente el contexto documental congelado proporcionado; no uses conocimiento externo ni herramientas. Emite un juicio independiente para cada campo solicitado.\n\nEvalúa la equivalencia semántica y la utilidad para descubrir y recuperar convocatorias, no la coincidencia literal con la referencia. La referencia es una ayuda de comparación, no es necesariamente correcta ni exhaustiva. Contrasta tanto la referencia como la predicción con la evidencia y marca reference_issue si la referencia parece incompleta o incorrecta. Acepta paráfrasis, agrupaciones razonables, traducciones y diferentes niveles de granularidad.\n\nValora positivamente conceptos específicos que ayuden a identificar, recuperar o distinguir la oportunidad. No penalices enriquecimiento pertinente cuando esté respaldado por la documentación. Distingue omisiones secundarias, que pueden ser compatibles con parcialmente_correcto o correcto si la caracterización sigue siendo suficientemente informativa, de omisiones esenciales que impiden reconocer el objeto, población, actividad o alcance central. Una lista genérica, un código de convocatoria o una etiqueta amplia no sustituye los conceptos sustantivos necesarios para caracterizar el campo.\n\nPenaliza errores materiales, afirmaciones no respaldadas, inferencias injustificadas y cambios sustanciales de significado. Distingue información descriptiva del programa o del tema de requisitos efectivos de elegibilidad; no conviertas una descripción en condición de acceso ni a la inversa. Distingue solicitantes, beneficiarios directos, destinatarios finales y colaboradores. Separa información específica del topic, condiciones generales, otros topics, ejemplos y documentación de aplicabilidad incierta. No atribuyas a esta convocatoria condiciones que solo correspondan a otro topic.\n\nRating: correcto = extracción semánticamente adecuada, suficientemente completa para su finalidad y respaldada documentalmente; parcialmente_correcto = extracción aprovechable con omisiones secundarias o imprecisiones no materiales; incorrecto = errores materiales, omisiones esenciales o contenido que puede inducir a una interpretación sustancialmente equivocada; indeterminado = evidencia insuficiente para establecer la corrección. La ausencia de evidencia para un juicio fiable puede justificar indeterminado; una afirmación no respaldada no es automáticamente indeterminada si puede juzgarse como error. Abstención ante ausencia de información pertinente puede ser correcto; omitir información pertinente y explícita puede ser parcial o incorrecto según su importancia. No inventes chunk IDs.\n\nIncluye la relación semántica entre candidato y referencia separada del rating contextual. Errores permitidos: omission, unsupported_claim, wrong_applicability, contradiction, role_confusion, field_mismatch, unjustified_abstention, instruction_failure. Justificación breve y concreta.",
+  "field_definitions": {
+    "summary": "resumen corto",
+    "topics": "temas",
+    "sectors": "sectores",
+    "activities": "proyectos/actividades que financia",
+    "target_entities": "organizaciones potenciales",
+    "geographic_scope": "ámbitos indicados"
+  },
+  "parameters": {
+    "timeout_seconds_requested": 300,
+    "max_tokens_requested": 2200,
+    "max_tokens_effective": null,
+    "temperature_requested": null,
+    "reasoning_effort": "medium",
+    "limitations": [
+      "CodexCLIProvider no transmite GenerationRequest.max_tokens como límite CLI verificable.",
+      "CodexCLIProvider no fija temperatura; el valor efectivo no se expone por el adaptador."
+    ]
+  },
+  "tools_disabled": [
+    "shell_tool",
+    "apps",
+    "web_search"
+  ],
+  "grouping": "one call per candidate model and grant; all sampled fields for that group together",
+  "codex_cli_version": "codex-cli 0.177.4",
+  "configuration_fingerprint": "08bf7ebf3183e035fa7847e7af1410fb04515cf2a1b476fa3357de0eba7a0d73"
+}

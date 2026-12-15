@@ -1,0 +1,20 @@
+{
+  "checked_before_execution": true,
+  "provider": "codex_cli",
+  "codex_cli_version": "codex-cli 0.177.4",
+  "requested_model": "gpt-6-luna",
+  "catalog_model_slug": "gpt-6-luna",
+  "requested_reasoning_effort": "medium",
+  "supported_reasoning_efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "medium_supported": true,
+  "runtime_effective_identity_verified_in_responses": true,
+  "runtime_effective_parameters_verified_in_responses": true,
+  "runtime_observed_model": "gpt-6-luna",
+  "runtime_observed_reasoning_effort": "medium"
+}
