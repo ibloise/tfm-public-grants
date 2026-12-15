@@ -1,17 +1,18 @@
 """EVAL-006: invocación por componentes de los servicios operativos existentes."""
 from __future__ import annotations
 
-import argparse, fcntl, hashlib, json, time
+import argparse, fcntl, hashlib, json, os, shutil, subprocess, time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from public_grants.application import ApplicationService
 from public_grants.eligibility.service import EligibilityService
 from public_grants.investigation.service import investigate
 from public_grants.llm.runtime import ModelRuntime
+from public_grants.llm import OllamaProvider
 from public_grants.persistence.config import ApplicationConfig, CorpusManifest
 from public_grants.persistence.database import make_engine, session_factory
 from public_grants.persistence.models import Grant
@@ -20,11 +21,122 @@ from run_conversation_benchmark import activate_experimental_corpus, load_json, 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'reports/eval-006'
 INPUT=ROOT/'reports/eval-005b'
+RUNNER_VERSION='eval006-runner-v2'
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def fp(x): return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,default=str).encode()).hexdigest()
 def append_jsonl(path,row):
     with path.open('a',encoding='utf-8') as f: f.write(json.dumps(row,ensure_ascii=False,default=str,separators=(',',':'))+'\n')
+
+def failure_category(error):
+    value = str(error).casefold()
+    if any(token in value for token in (
+        'connecterror', 'connection refused', 'connectionerror', 'readtimeout',
+        'connecttimeout', 'timeout', 'cuda', 'ollama', 'gpu', 'nvidia-smi',
+        'database is locked', 'sqlite', 'no auth.json', 'no se encuentra la cli codex',
+        'provider unavailable', 'service unavailable', 'no hay proveedor de embeddings',
+    )):
+        return 'infrastructure'
+    if any(token in value for token in (
+        'jsondecodeerror', 'schema', 'contract', 'actionvalidationerror',
+        'categoría inválida', 'categoría de verificación inválida',
+    )):
+        return 'contract'
+    return 'provider'
+
+def run_fingerprint(*, input_dir, blocks, configs, scenarios, frozen_files, config_path):
+    inputs = {}
+    for name in ('scenarios.jsonl','reference-answers.jsonl','experiment-configurations.json','characterization-manifest.json'):
+        path = input_dir / name
+        inputs[name] = sha(path) if path.is_file() else None
+    source_paths = (
+        ROOT/'scripts/run_eval006.py', ROOT/'src/public_grants/eligibility/service.py',
+        ROOT/'src/public_grants/eligibility/contracts.py', ROOT/'src/public_grants/eligibility/decision.py',
+        ROOT/'src/public_grants/assistant/controller.py', ROOT/'src/public_grants/assistant/context.py',
+        ROOT/'src/public_grants/assistant/tools.py', ROOT/'src/public_grants/investigation/controller.py',
+        ROOT/'src/public_grants/investigation/tools.py', ROOT/'src/public_grants/llm/runtime.py',
+        ROOT/'scripts/run_conversation_benchmark.py',
+    )
+    source_hashes = {str(path.relative_to(ROOT)): sha(path) for path in source_paths if path.is_file()}
+    return fp({
+        'runner_version': RUNNER_VERSION,
+        'input_dir': str(input_dir.resolve()),
+        'input_sha256': inputs,
+        'frozen_files': frozen_files,
+        'blocks': sorted(blocks),
+        'configurations': sorted(configs),
+        'scenarios': sorted(scenarios),
+        'application_config_sha256': sha(config_path),
+        'source_sha256': source_hashes,
+    })
+
+def validate_resume(status, expected_fingerprint):
+    if not status or not status.get('run_fingerprint'):
+        raise ValueError('No existe fingerprint compatible; se rechaza la reanudación.')
+    if status['run_fingerprint'] != expected_fingerprint:
+        raise ValueError('Fingerprint incompatible: cambió la entrada, configuración, código o selección experimental.')
+
+def validate_output_directory(output_dir, status_path, *, resume):
+    if status_path.exists():
+        if not resume:
+            raise ValueError('Existe ejecución; utiliza --resume.')
+    elif resume:
+        raise ValueError('No existe una ejecución que pueda reanudarse en este directorio.')
+    elif output_dir.exists() and any(path.name != '.runner.lock' for path in output_dir.iterdir()):
+        raise ValueError('El directorio de salida no está vacío y no contiene estado compatible; elige otro directorio.')
+
+def suspend_execution(status, *, block, error, configuration_id=None, scenario_id=None, category='infrastructure'):
+    status['state']='suspended'
+    status['updated_at_utc']=datetime.now(timezone.utc).isoformat()
+    status['suspension']={'block':block,'configuration_id':configuration_id,
+        'scenario_id':scenario_id,'failure_category':category,'error':str(error)}
+    return status
+
+def preflight_runtime(runtime, config, roles, *, sqlite_engine):
+    with sqlite_engine.connect() as connection:
+        connection.execute(text('SELECT 1')).scalar_one()
+    models = {}
+    needs_local_gpu = config.embedding.device == 'cuda'
+    for role in roles:
+        selected = runtime.select(role)
+        model = selected['model']
+        models[role] = model
+        if model.startswith(('gpt-', 'luna')):
+            provider = runtime.provider_for_model(model)
+            command = getattr(provider, 'codex_command', None) or shutil.which('codex')
+            if not command:
+                raise RuntimeError(f'No está disponible el proveedor Codex requerido por {role}.')
+            auth = Path(os.environ.get('CODEX_HOME', Path.home()/'.codex'))/'auth.json'
+            if not auth.is_file() and not os.environ.get('OPENAI_API_KEY'):
+                raise RuntimeError(f'No hay credenciales locales para el proveedor {role}.')
+        else:
+            needs_local_gpu = True
+            provider = runtime.ollama_factory()
+            installed = {item.get('name') or item.get('model') for item in provider.list_models()}
+            if model not in installed:
+                raise RuntimeError(f'El modelo local {model} no está instalado; no se descargará.')
+    if needs_local_gpu:
+        nvidia = shutil.which('nvidia-smi')
+        if not nvidia:
+            raise RuntimeError('No está disponible nvidia-smi para confirmar CUDA/GPU.')
+        check = subprocess.run([nvidia, '-L'], capture_output=True, text=True, timeout=10)
+        if check.returncode or 'GPU' not in check.stdout:
+            raise RuntimeError(f'No se confirma una GPU CUDA disponible: {check.stderr or check.stdout}')
+    return {'sqlite': 'available', 'roles': models, 'local_gpu_required': needs_local_gpu}
+
+def conversation_failures(sessions, conversation_id):
+    from public_grants.persistence.models import ModelInference
+    with sessions() as session:
+        rows=list(session.scalars(select(ModelInference).where(
+            ModelInference.conversation_id==conversation_id,
+            ModelInference.status=='failed',
+        )))
+    return [
+        {'inference_id':row.id,'requested_model':row.requested_model,
+         'effective_model':row.effective_model,'error':row.error,
+         'failure_category':failure_category(row.error or 'provider error')}
+        for row in rows
+    ]
 
 def export_reports():
     import csv
@@ -63,8 +175,8 @@ def export_reports():
     errors=[]
     for name,rows in raw.items():
         for row in rows:
-            if row.get('status') in {'failed','interrupted'} or row.get('error'):
-                errors.append({'artifact':name,'scenario_id':row.get('scenario_id'),'configuration_id':row.get('configuration_id'),'status':row.get('status'),'error':row.get('error') or row.get('result',{}).get('error'),'attempt':row.get('attempt')})
+            if row.get('status') in {'failed','interrupted','infrastructure_error','contract_error','provider_error'} or row.get('error'):
+                errors.append({'artifact':name,'scenario_id':row.get('scenario_id'),'configuration_id':row.get('configuration_id'),'status':row.get('status'),'category':row.get('failure_category'),'error':row.get('error') or row.get('result',{}).get('error'),'attempt':row.get('attempt')})
     write_json(OUT/'error-analysis.json',{'failed_attempts':errors,'counts_by_artifact':dict(Counter(x['artifact'] for x in errors)),'effective_partial_or_interrupted_research':dict(Counter(x.get('status') for x in research if x.get('status') in {'partial','interrupted'})),'note':'Los intentos fallidos se conservan; las métricas efectivas eligen el último resultado con resultado estructurado por unidad y configuración.'})
     # Read operational tool traces for only the conversations in this experiment.
     conv_scope={}
@@ -114,7 +226,7 @@ def export_reports():
         w=csv.DictWriter(f,fieldnames=['configuration','research_results','research_completed','research_partial','research_interrupted','research_latency_ms','research_input_tokens','research_output_tokens','eligibility_inventories','inventory_reuses','eligibility_evaluations','requirements_identified','requirements_evaluated','verifications','compliance'],lineterminator='\n');w.writeheader()
         for cfg in ('A','C'):
             x=summary.get(cfg,{}); e=x.get('eligibility_totals',{}); r=x.get('R',{}); inv=x.get('E',{}); w.writerow({'configuration':cfg,'research_results':r.get('results',0),'research_completed':r.get('statuses',{}).get('completed',0),'research_partial':r.get('statuses',{}).get('partial',0),'research_interrupted':r.get('statuses',{}).get('interrupted',0),'research_latency_ms':r.get('effective_latency_ms',0),'research_input_tokens':r.get('input_tokens',0),'research_output_tokens':r.get('output_tokens',0),'eligibility_inventories':inv.get('inventories',0),'inventory_reuses':inv.get('inventory_reuses',0),'eligibility_evaluations':e.get('evaluations',0),'requirements_identified':e.get('requirements_identified',0),'requirements_evaluated':e.get('requirements_evaluated',0),'verifications':e.get('verifications',0),'compliance':e.get('compliance',0)})
-    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007','status_path':'reports/eval-006/execution-status.json','outputs':['discovery-results.jsonl','research-results.jsonl','research-evidence.jsonl','investigation-actions.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl','tool-usage.json','inference-usage.json'],'effective_counts':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(read_lines(OUT/'turn-results.jsonl')) if (OUT/'turn-results.jsonl').exists() else 0},'raw_attempt_counts':{k:len(v) for k,v in raw.items()},'quality_scoring_performed':False,'metrics_path':'reports/eval-006/technical-metrics.json'})
+    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007' if status_doc.get('state')=='completed' else 'partial_or_suspended','status_path':str((OUT/'execution-status.json').relative_to(ROOT)) if OUT.is_relative_to(ROOT) else str(OUT/'execution-status.json'),'outputs':['discovery-results.jsonl','research-results.jsonl','research-evidence.jsonl','investigation-actions.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl','tool-usage.json','inference-usage.json'],'effective_counts':{'discovery':len(rankings),'research':len(research),'eligibility_inventories':len(inventories),'eligibility_evaluations':len(eligibility),'conversations':len(conversations),'turns':len(read_lines(OUT/'turn-results.jsonl')) if (OUT/'turn-results.jsonl').exists() else 0},'raw_attempt_counts':{k:len(v) for k,v in raw.items()},'quality_scoring_performed':False,'metrics_path':str((OUT/'technical-metrics.json').relative_to(ROOT)) if OUT.is_relative_to(ROOT) else str(OUT/'technical-metrics.json')})
     frozen=load_json(OUT/'frozen-input-verification.json') if (OUT/'frozen-input-verification.json').exists() else {}
     import platform, subprocess
     try: codex_version=subprocess.run(['codex','--version'],capture_output=True,text=True,timeout=5).stdout.strip()
@@ -151,23 +263,33 @@ def user_profile(sid):
     return {'version':1,'facts':{k:{'value':v,'certainty':'explicit'} for k,v in profiles[sid].items()}}
 
 def main():
+    global OUT, INPUT
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--block',choices=['D','R','E','M'],action='append')
     p.add_argument('--config',choices=['A','C'],action='append')
     p.add_argument('--scenario',action='append')
     p.add_argument('--status',action='store_true'); p.add_argument('--resume',action='store_true')
     p.add_argument('--export',action='store_true')
-    a=p.parse_args(); OUT.mkdir(parents=True,exist_ok=True)
+    p.add_argument('--input-dir',type=Path,default=ROOT/'reports/eval-005b')
+    p.add_argument('--output-dir',type=Path,default=ROOT/'reports/eval-006')
+    a=p.parse_args()
+    INPUT=(a.input_dir if a.input_dir.is_absolute() else ROOT/a.input_dir).resolve()
+    OUT=(a.output_dir if a.output_dir.is_absolute() else ROOT/a.output_dir).resolve()
+    if not a.status and not a.export and (OUT == INPUT or INPUT in OUT.parents):
+        raise SystemExit('El directorio de salida debe ser independiente del directorio de entrada.')
     status_path=OUT/'execution-status.json'
     if a.status:
         print(status_path.read_text() if status_path.exists() else '{"state":"not_started"}'); return
     if a.export:
         print(json.dumps(export_reports(),ensure_ascii=False,indent=2)); return
+    OUT.mkdir(parents=True,exist_ok=True)
     # Prevent concurrent writers to the operational SQLite database when a
     # long-running terminal session is resumed from another shell.
     lock_handle=(OUT/'.runner.lock').open('a+',encoding='utf-8')
     try: fcntl.flock(lock_handle.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError: raise SystemExit('Ya existe una ejecución EVAL-006 activa; consulta --status y no la dupliques.')
+    try: validate_output_directory(OUT,status_path,resume=a.resume)
+    except ValueError as exc: raise SystemExit(str(exc)) from exc
     frozen=load_json(ROOT/'reports/eval-005b-fix/frozen-input-verification.json')
     bad=[x['path'] for x in frozen['files'] if not (ROOT/x['path']).is_file() or sha(ROOT/x['path'])!=x['sha256']]
     if bad: raise SystemExit('Entradas congeladas incompatibles: '+', '.join(bad))
@@ -175,44 +297,82 @@ def main():
     char=load_json(INPUT/'characterization-manifest.json'); allowed={x['grant_id'] for x in char['entries']}
     selected={x['grant_id']:{'id':x['classification_id'],**{k:x[k] for k in ('context_fingerprint','model_id','prompt_version','classifier_version')}} for x in char['entries']}
     if len(allowed)!=20: raise SystemExit('No hay 20 caracterizaciones congeladas.')
+    blocks=a.block or ['D','R','E','M']; config_ids=a.config or ['A','C']; selected_scenarios=set(a.scenario or [])
+    identity=run_fingerprint(input_dir=INPUT,blocks=blocks,configs=config_ids,scenarios=selected_scenarios,
+        frozen_files={x['path']:x['sha256'] for x in frozen['files']},config_path=ROOT/'config/application.yaml')
+    if status_path.exists():
+        status=load_json(status_path)
+        try: validate_resume(status,identity)
+        except ValueError as exc: raise SystemExit(str(exc)) from exc
+    else:
+        status={'state':'running','entries':{},'run_fingerprint':identity}
     frozen_rows=[{'path':x['path'],'sha256':x['sha256'],'matches':True} for x in frozen['files']]
     write_json(OUT/'frozen-input-verification.json',{'count':len(frozen_rows),'all_match':True,'files':frozen_rows})
-    write_json(OUT/'execution-manifest.json',{'started_at_utc':datetime.now(timezone.utc).isoformat(),'source':'reports/eval-005b','configurations':a.config or ['A','C'],'blocks':a.block or ['D','R','E','M'],'allowed_grant_ids':sorted(allowed),'characterization_ids':{k:v['id'] for k,v in selected.items()},'frozen_input_sha256':{x['path']:x['sha256'] for x in frozen['files']},'astra_calls':0,'classifier_inferences':0,'document_embeddings_recomputed':0})
-    blocks=a.block or ['D','R','E','M']; config_ids=a.config or ['A','C']; selected_scenarios=set(a.scenario or [])
+    write_json(OUT/'execution-manifest.json',{'started_at_utc':datetime.now(timezone.utc).isoformat(),'source':str(INPUT),'output':str(OUT),'run_fingerprint':identity,'configurations':config_ids,'blocks':blocks,'allowed_grant_ids':sorted(allowed),'characterization_ids':{k:v['id'] for k,v in selected.items()},'frozen_input_sha256':{x['path']:x['sha256'] for x in frozen['files']},'astra_calls':0,'classifier_inferences':0,'document_embeddings_recomputed':0})
     base=ApplicationConfig.load(ROOT/'config/application.yaml'); manifest=CorpusManifest.load(ROOT/'config/corpus.yaml')
     engine=make_engine(base.database); sessions=session_factory(engine)
-    status=load_json(status_path) if a.resume and status_path.exists() else {'state':'running','entries':{}}
-    if status_path.exists() and not a.resume: raise SystemExit('Existe ejecución; utiliza --resume.')
     status['state']='running'; status['updated_at_utc']=datetime.now(timezone.utc).isoformat(); write_json(status_path,status)
-    records={}
+    suspended=False
     for block in blocks:
         ids=([f'D{i:02}' for i in range(1,7)] if block=='D' else [f'R{i:02}' for i in range(1,13)] if block=='R' else [f'E{i:02}' for i in range(1,9)] if block=='E' else [f'M{i:02}' for i in range(1,5)])
         if selected_scenarios: ids=[x for x in ids if x in selected_scenarios]
         if block=='D':
-            app,_,index=activate_experimental_corpus(sessions,base,manifest,allowed,selected)
-            app.ensure_embedding_provider()
+            try:
+                check=preflight_runtime(ModelRuntime(base,sessions),base,[],sqlite_engine=engine)
+                append_jsonl(OUT/'execution-preflight.jsonl',{'block':block,'configuration_id':'base','status':'passed','checks':check})
+            except Exception as exc:
+                append_jsonl(OUT/'execution-preflight.jsonl',{'block':block,'configuration_id':'base','status':'suspended','failure_category':failure_category(exc),'error':repr(exc)})
+                suspend_execution(status,block=block,error=exc,category=failure_category(exc)); write_json(status_path,status); suspended=True; break
+            try:
+                app,_,index=activate_experimental_corpus(sessions,base,manifest,allowed,selected)
+                app.ensure_embedding_provider()
+            except Exception as exc:
+                category=failure_category(exc)
+                append_jsonl(OUT/'execution-preflight.jsonl',{'block':block,'configuration_id':'base','status':'suspended','failure_category':category,'error':repr(exc)})
+                suspend_execution(status,block=block,error=exc,category=category); write_json(status_path,status); suspended=True; break
             for sid in ids:
                 key=f'D:{sid}';
                 old=status['entries'].get(key)
                 if old and old.get('state') in {'completed','partial'}: continue
-                if old and old.get('attempt',1)>=2: continue
+                if old and old.get('state')=='suspended' and not a.resume: continue
                 attempt=int(old.get('attempt',0))+1 if old else 1
                 q=scenarios[sid]['user_messages'][0]; start=time.perf_counter()
                 try:
                     result=app.knowledge.search_grants(q,temporal='active',reference_date=datetime.now(timezone.utc).date().isoformat(),limit=10)
                     row={'scenario_id':sid,'query':q,'filters':{'temporal':'active','reference_date':datetime.now(timezone.utc).date().isoformat()},'results':[{'source':x['grant'].source_id,'official_id':x['grant'].official_id,'title':x['grant'].title,'rank':x['position'],'score':x['score'],'lexical_rank':x.get('lexical_position'),'semantic_rank':x.get('vector_position'),'lexical_score':x.get('lexical_score'),'semantic_score':x.get('vector_score'),'representation_id':x.get('representation_id')} for x in result],'elapsed_ms':(time.perf_counter()-start)*1000,'status':'completed'}
                     row['attempt']=attempt; append_jsonl(OUT/'discovery-results.jsonl',row); status['entries'][key]={'state':'completed','attempt':attempt,'history':([old] if old else [])}
+                    append_jsonl(OUT/'execution-attempts.jsonl',{'key':key,'attempt':attempt,'status':'completed','failure_category':None})
                 except Exception as e:
-                    append_jsonl(OUT/'discovery-results.jsonl',{'scenario_id':sid,'attempt':attempt,'status':'failed','error':repr(e)}); status['entries'][key]={'state':'failed','attempt':attempt,'history':([old] if old else []),'error':repr(e)}
+                    category=failure_category(e); state='suspended' if category=='infrastructure' else f'{category}_error'
+                    append_jsonl(OUT/'discovery-results.jsonl',{'scenario_id':sid,'attempt':attempt,'status':state,'failure_category':category,'error':repr(e)}); status['entries'][key]={'state':state,'attempt':attempt,'history':([old] if old else []),'error':repr(e),'failure_category':category}
+                    append_jsonl(OUT/'execution-attempts.jsonl',{'key':key,'attempt':attempt,'status':state,'failure_category':category,'error':repr(e)})
+                    if category=='infrastructure': suspended=True
                 write_json(status_path,status); print(f'[D] {sid}: {status["entries"][key]["state"]}',flush=True)
+                if suspended: break
+            if suspended: break
             continue
         for cfgid in (['A'] if block=='M' else config_ids):
             exp=next(x for x in configs if x['id']==cfgid); data=base.model_dump(mode='python')
             for role in ('orchestration','investigation','verification','compliance'): data['models'][role]=exp['roles'][role]
             config=ApplicationConfig.model_validate(data)
-            app,_,_=activate_experimental_corpus(sessions,config,manifest,allowed,selected); app.pipeline.retrieval.selected_characterization_ids=selected
-            if block in {'R','E'}: app.ensure_embedding_provider()
             runtime=ModelRuntime(config,sessions)
+            role_map={'R':['investigation'],'E':['investigation','verification','compliance'],'M':['orchestration']}
+            try:
+                check=preflight_runtime(runtime,config,role_map.get(block,[]),sqlite_engine=engine)
+                append_jsonl(OUT/'execution-preflight.jsonl',{'block':block,'configuration_id':cfgid,'status':'passed','checks':check})
+            except Exception as exc:
+                category=failure_category(exc)
+                append_jsonl(OUT/'execution-preflight.jsonl',{'block':block,'configuration_id':cfgid,'status':'suspended','failure_category':category,'error':repr(exc)})
+                suspend_execution(status,block=block,error=exc,configuration_id=cfgid,category=category)
+                write_json(status_path,status); suspended=True; break
+            try:
+                app,_,_=activate_experimental_corpus(sessions,config,manifest,allowed,selected); app.pipeline.retrieval.selected_characterization_ids=selected
+                if block in {'R','E'}: app.ensure_embedding_provider()
+            except Exception as exc:
+                category=failure_category(exc)
+                append_jsonl(OUT/'execution-preflight.jsonl',{'block':block,'configuration_id':cfgid,'status':'suspended','failure_category':category,'error':repr(exc)})
+                suspend_execution(status,block=block,error=exc,configuration_id=cfgid,category=category); write_json(status_path,status); suspended=True; break
+            if suspended: break
             inventory_cache={}
             if block=='E' and (OUT/'eligibility-inventories.jsonl').exists():
                 for saved in read_lines(OUT/'eligibility-inventories.jsonl'):
@@ -222,7 +382,7 @@ def main():
                 key=f'{block}:{cfgid}:{sid}'
                 old=status['entries'].get(key)
                 if old and old.get('state') in {'completed','partial'}: continue
-                if old and old.get('attempt',1)>=2: continue
+                if old and old.get('state')=='suspended' and not a.resume: continue
                 attempt=int(old.get('attempt',0))+1 if old else 1
                 ref=refs[sid]; official=ref.get('reference_official_ids',[None])[0]
                 with sessions() as s: grant=s.scalar(select(Grant).where(Grant.official_id==official))
@@ -260,16 +420,37 @@ def main():
                             turns.append({'turn':seq,'message':msg,'result':res,'trace':app.conversation_data(cid,debug_turn_id=res.get('turn_id'),include_artifacts=True)})
                             append_jsonl(OUT/'turn-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,**turns[-1]})
                         export=OUT/'conversation-exports'/f'{cfgid}-{sid}-{cid}.zip'; export.parent.mkdir(exist_ok=True); export.write_bytes(app.export_conversation(cid))
-                        append_jsonl(OUT/'conversation-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'turn_count':len(turns),'export_path':str(export.relative_to(ROOT)),'state':'completed'})
+                        export_path=str(export.relative_to(ROOT)) if export.is_relative_to(ROOT) else str(export)
+                        append_jsonl(OUT/'conversation-results.jsonl',{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'turn_count':len(turns),'export_path':export_path,'state':'completed'})
                         status['entries'][key]={'state':'completed','attempt':attempt,'history':([old] if old else []),'conversation_id':cid}
+                    technical_failures=conversation_failures(sessions,cid)
+                    infrastructure_failures=[x for x in technical_failures if x['failure_category']=='infrastructure']
+                    append_jsonl(OUT/'execution-attempts.jsonl',{'key':key,'attempt':attempt,
+                        'status':'suspended' if infrastructure_failures else status['entries'][key]['state'],
+                        'technical_failures':technical_failures})
+                    if infrastructure_failures:
+                        status['entries'][key].update(state='suspended',failure_category='infrastructure',
+                            error=infrastructure_failures[0]['error'])
+                        suspend_execution(status,block=block,error=infrastructure_failures[0]['error'],
+                            configuration_id=cfgid,scenario_id=sid)
+                        suspended=True
                 except Exception as e:
                     fname={'R':'research-results.jsonl','E':'eligibility-inventories.jsonl','M':'conversation-results.jsonl'}[block]
-                    append_jsonl(OUT/fname,{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'status':'failed','error':repr(e)})
-                    status['entries'][key]={'state':'failed','attempt':attempt,'history':([old] if old else []),'conversation_id':cid,'error':repr(e)}
+                    category=failure_category(e); state='suspended' if category=='infrastructure' else f'{category}_error'
+                    append_jsonl(OUT/fname,{'scenario_id':sid,'configuration_id':cfgid,'conversation_id':cid,'status':state,'failure_category':category,'error':repr(e),'attempt':attempt})
+                    append_jsonl(OUT/'execution-attempts.jsonl',{'key':key,'attempt':attempt,'status':state,'failure_category':category,'error':repr(e)})
+                    status['entries'][key]={'state':state,'attempt':attempt,'history':([old] if old else []),'conversation_id':cid,'error':repr(e),'failure_category':category}
+                    if category=='infrastructure': suspended=True
                 write_json(status_path,status); print(f'[{cfgid}/{sid}] {status["entries"][key]["state"]}',flush=True)
-    status['state']='completed'; status['updated_at_utc']=datetime.now(timezone.utc).isoformat(); write_json(status_path,status)
+                if suspended: break
+            if suspended: break
+        if suspended: break
+    has_errors=any(str(row.get('state','')).endswith('_error') for row in status.get('entries',{}).values())
+    status['state']='suspended' if suspended else 'completed_with_failures' if has_errors else 'completed'
+    status['updated_at_utc']=datetime.now(timezone.utc).isoformat(); write_json(status_path,status)
     metrics=export_reports()
-    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007','status_path':'reports/eval-006/execution-status.json','outputs':['discovery-results.jsonl','research-results.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl'],'counts':{'discovery':len(read_lines(OUT/'discovery-results.jsonl')) if (OUT/'discovery-results.jsonl').exists() else 0,'research':len(read_lines(OUT/'research-results.jsonl')) if (OUT/'research-results.jsonl').exists() else 0,'eligibility_evaluations':len(read_lines(OUT/'eligibility-results.jsonl')) if (OUT/'eligibility-results.jsonl').exists() else 0,'conversations':len(read_lines(OUT/'conversation-results.jsonl')) if (OUT/'conversation-results.jsonl').exists() else 0},'quality_scoring_performed':False,'metrics':metrics})
+    status_ref=str(status_path.relative_to(ROOT)) if status_path.is_relative_to(ROOT) else str(status_path)
+    write_json(OUT/'evaluation-ready-manifest.json',{'state':'ready_for_eval007' if status['state']=='completed' else 'partial_or_suspended','status_path':status_ref,'outputs':['discovery-results.jsonl','research-results.jsonl','eligibility-inventories.jsonl','eligibility-results.jsonl','eligibility-requirements.jsonl','eligibility-verifications.jsonl','conversation-results.jsonl','turn-results.jsonl'],'counts':{'discovery':len(read_lines(OUT/'discovery-results.jsonl')) if (OUT/'discovery-results.jsonl').exists() else 0,'research':len(read_lines(OUT/'research-results.jsonl')) if (OUT/'research-results.jsonl').exists() else 0,'eligibility_evaluations':len(read_lines(OUT/'eligibility-results.jsonl')) if (OUT/'eligibility-results.jsonl').exists() else 0,'conversations':len(read_lines(OUT/'conversation-results.jsonl')) if (OUT/'conversation-results.jsonl').exists() else 0},'quality_scoring_performed':False,'metrics':metrics})
     engine.dispose()
 
 if __name__=='__main__': main()

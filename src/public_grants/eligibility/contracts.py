@@ -7,8 +7,8 @@ import json
 
 from ..llm import GenerationRequest, generation_preflight
 
-VERIFY_VERSION = "eligibility-verification-v2"
-ASSESS_VERSION = "eligibility-assessment-v2"
+VERIFY_VERSION = "eligibility-verification-v3"
+ASSESS_VERSION = "eligibility-assessment-v3"
 RATING = {"supported", "partial", "unsupported", "uncertain"}
 VERIFY_SCHEMA = {
     "type": "object",

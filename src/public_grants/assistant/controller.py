@@ -47,6 +47,9 @@ SYSTEM_PROMPT = (
     "y no reinicies la misma investigación con objetivo equivalente. Solo inicia otra si el usuario plantea una cuestión distinta "
     "o aporta una razón concreta para ampliar el alcance; no repitas por no haber obtenido un resultado completo. "
     "No repitas una operación ya completada con argumentos equivalentes; usa su resultado y avanza. "
+    "Si una búsqueda temática no produce candidatos pertinentes, reformula la consulta con términos, sinónimos o "
+    "ámbitos relacionados y vuelve a usar search_calls dentro del presupuesto del turno; es una búsqueda de solo lectura "
+    "incluida en el objetivo explícito, no solicites autorización adicional. Evita repetir literalmente la misma consulta. "
     "Si una acción equivalente no progresa, intenta una sola reformulación útil y luego responde con los resultados "
     "válidos disponibles o explica explícitamente que no se recuperó información. "
     "No repitas get_call sin una finalidad concreta. Si una referencia falla, corrígela con las referencias válidas proporcionadas. Si falta información, "
@@ -54,7 +57,7 @@ SYSTEM_PROMPT = (
 )
 
 
-CHAT_BEHAVIOR_VERSION = "chat-orchestration-v2"
+CHAT_BEHAVIOR_VERSION = "chat-orchestration-v3"
 MAX_INVALID_ACTIONS = 3
 MAX_TOOL_ERRORS = 3
 MAX_REFERENCE_REPAIRS = 2

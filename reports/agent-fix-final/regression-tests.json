@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "command": ".venv/bin/python -m pytest -q",
+  "passed": 258,
+  "skipped": 7,
+  "failed": 0,
+  "additional_checks": {
+    "git_diff_check": "passed",
+    "py_compile": "passed",
+    "run_eval006_help": "passed",
+    "evaluate_eval007_help": "passed"
+  },
+  "regressions": [
+    "Compliance recibe contexto de convocatoria e identidad, separado del perfil explícito.",
+    "Las conclusiones provisionales permanecen diferenciadas de decisiones definitivas.",
+    "No se debilita la consolidación global conservadora.",
+    "EVAL-006 usa salida aislada, rechaza fingerprints incompatibles y suspende ante fallos de infraestructura.",
+    "EVAL-006 no sobrescribe directorios existentes sin estado compatible.",
+    "EVAL-007 acepta directorios EVAL-006 de entrada y salida independientes."
+  ],
+  "real_benchmarks_executed": [],
+  "post_final_runner_patch": {
+    "command": ".venv/bin/python -m pytest -q tests/test_eval_runner_isolation.py tests/test_eligibility_partial_inventory.py",
+    "passed": 16,
+    "failed": 0
+  }
+}

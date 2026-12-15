@@ -131,6 +131,30 @@ def _semantic_profile(value):
     }
 
 
+def _grant_context(grant):
+    """Project only identifying and concise grant metadata into review prompts."""
+    metadata = grant.source_metadata or {}
+    primary = metadata.get("primary", {}) if isinstance(metadata, dict) else {}
+    context = {
+        "official_id": grant.official_id,
+        "title": grant.title,
+        "source": grant.source_id,
+        "description": grant.description,
+        "program": grant.program,
+        "awarding_body": grant.awarding_body,
+    }
+    if isinstance(primary, dict):
+        summary = primary.get("summary")
+        if summary and summary != grant.description and summary != grant.title:
+            context["source_summary"] = summary
+    if isinstance(metadata, dict):
+        for key in ("tiposBeneficiarios", "sectores", "finalidad", "tipoConvocatoria"):
+            value = metadata.get(key)
+            if value not in (None, "", [], {}):
+                context[key] = value
+    return {key: value for key, value in context.items() if value not in (None, "", [], {})}
+
+
 def _model_name(provider, configured):
     return getattr(provider, "model", None) or configured
 
@@ -279,6 +303,7 @@ class EligibilityService:
         self._compliance_output = compliance_limits.get(
             "max_output_tokens", inference.max_output_tokens
         )
+        call_context = _grant_context(grant)
         verifier_config_fp = _fp(
             {
                 "model": model_cfg.verification,
@@ -286,6 +311,7 @@ class EligibilityService:
                 "max_output_tokens": self._verification_output,
                 "prompt": VERIFY_VERSION,
                 "contract": VERIFY_VERSION,
+                "call_context": call_context,
             }
         )
         compliance_config_fp = _fp(
@@ -295,6 +321,7 @@ class EligibilityService:
                 "max_output_tokens": self._compliance_output,
                 "prompt": ASSESS_VERSION,
                 "contract": ASSESS_VERSION,
+                "call_context": call_context,
             }
         )
         verifier_model = _model_name(self.verifier_provider, model_cfg.verification)
@@ -348,6 +375,7 @@ class EligibilityService:
                 verifier_model,
                 verifier_identity,
                 verifier_config_fp,
+                call_context=call_context,
                 conversation_id=conversation_id,
                 turn_id=turn_id,
             )
@@ -360,6 +388,7 @@ class EligibilityService:
                 doc_fp,
                 compliance_model,
                 compliance_identity,
+                call_context=call_context,
                 conversation_id=conversation_id,
                 turn_id=turn_id,
             )
@@ -498,6 +527,7 @@ class EligibilityService:
         verifier_identity,
         verifier_config_fp,
         *,
+        call_context=None,
         conversation_id=None,
         turn_id=None,
     ):
@@ -526,7 +556,7 @@ class EligibilityService:
             verification = previous[-1].result
         else:
             payload = {
-                "call_context": manifest.get("call_context"),
+                "call_context": call_context or manifest.get("call_context"),
                 "requirement": requirement,
                 "evidence": [
                     {
@@ -547,7 +577,13 @@ class EligibilityService:
                     VERIFY_SCHEMA,
                     context_window=self._verification_context,
                     max_tokens=self._verification_output,
-                    system="Verifica solo el requisito frente a las evidencias suministradas. No uses conocimiento externo. Distingue grounding, interpretation y applicability.",
+                    system=(
+                        "Verifica el requisito frente a las evidencias y al contexto de la convocatoria identificada, sin conocimiento externo. "
+                        "Distingue si es requisito del solicitante directo, del consorcio, de beneficiarios finales o de la entidad financiadora; "
+                        "separa obligaciones de otros actores y características descriptivas de condiciones de elegibilidad. "
+                        "No confundas ausencia de evidencia específica con prueba de inexistencia. Distingue grounding, interpretation y applicability."
+                    ),
+                    prompt_id=VERIFY_VERSION,
                 )
                 if any(
                     answer.get(k) not in RATING
@@ -649,6 +685,7 @@ class EligibilityService:
         model,
         identity,
         *,
+        call_context=None,
         conversation_id=None,
         turn_id=None,
     ):
@@ -673,6 +710,7 @@ class EligibilityService:
             }
         else:
             payload = {
+                "call_context": call_context or {},
                 "applicant_profile": profile,
                 "requirement": {
                     k: requirement.get(k)
@@ -691,7 +729,17 @@ class EligibilityService:
                     ASSESS_SCHEMA,
                     context_window=self._compliance_context,
                     max_tokens=self._compliance_output,
-                    system="Contrasta el requisito verificado solo con hechos explícitos. No infieras datos ausentes; usa unknown si falta información.",
+                    system=(
+                        "Evalúa si el requisito verificado se aplica a esta convocatoria y a este solicitante. "
+                        "No inventes hechos desconocidos ni los completes con conocimiento externo. Sí puedes deducir consecuencias lógicas "
+                        "de hechos explícitos: por ejemplo, una solicitud individual no satisface una composición mínima de varios solicitantes. "
+                        "Si los hechos conocidos demuestran el incumplimiento, indica not_met y no pidas datos que no cambiarían esa conclusión. "
+                        "Usa unknown solo si la información es realmente insuficiente. Distingue el sujeto: solicitante directo, consorcio, "
+                        "beneficiarios finales o entidad financiadora. No atribuyas obligaciones de otros actores al solicitante ni confundas "
+                        "descripciones del programa con requisitos de elegibilidad. Conserva la incertidumbre de la verificación: un resultado "
+                        "provisional no basta para una decisión definitiva."
+                    ),
+                    prompt_id=ASSESS_VERSION,
                 )
                 if answer.get("status") not in {
                     "met",

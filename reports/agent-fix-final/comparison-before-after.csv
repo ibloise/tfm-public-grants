@@ -1,0 +1,11 @@
+test_id,model,baseline_configuration,baseline_compatible,baseline_status,after_status,after_provisional,baseline_inventory_id,after_inventory_id
+T01,qwen3.5:9b,A,True,unknown,not_met,False,be91c137-7419-443c-94f9-f1f59d45ba88,be91c137-7419-443c-94f9-f1f59d45ba88
+T01,gpt-6-luna,C,False,,not_met,False,,be91c137-7419-443c-94f9-f1f59d45ba88
+T02,qwen3.5:9b,A,True,unknown,not_met,False,be91c137-7419-443c-94f9-f1f59d45ba88,be91c137-7419-443c-94f9-f1f59d45ba88
+T02,gpt-6-luna,C,False,,unknown,False,,be91c137-7419-443c-94f9-f1f59d45ba88
+T04,qwen3.5:9b,A,True,unknown,not_met,True,be91c137-7419-443c-94f9-f1f59d45ba88,be91c137-7419-443c-94f9-f1f59d45ba88
+T04,gpt-6-luna,C,False,,met,True,,be91c137-7419-443c-94f9-f1f59d45ba88
+T05,qwen3.5:9b,A,True,unknown,not_met,False,be91c137-7419-443c-94f9-f1f59d45ba88,be91c137-7419-443c-94f9-f1f59d45ba88
+T05,gpt-6-luna,C,False,,unknown,False,,be91c137-7419-443c-94f9-f1f59d45ba88
+T06,qwen3.5:9b,A,True,unknown,not_met,True,be91c137-7419-443c-94f9-f1f59d45ba88,be91c137-7419-443c-94f9-f1f59d45ba88
+T06,gpt-6-luna,C,False,,unknown,True,,be91c137-7419-443c-94f9-f1f59d45ba88

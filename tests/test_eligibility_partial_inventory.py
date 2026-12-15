@@ -42,9 +42,11 @@ class StructuredProvider:
     def __init__(self, response):
         self.response = response
         self.calls = 0
+        self.requests = []
 
     def generate(self, request):
         self.calls += 1
+        self.requests.append(request)
         return GenerationResult(
             response=json.dumps(self.response),
             provider="fixture",
@@ -261,6 +263,14 @@ def test_partial_verification_runs_provisional_compliance(tmp_path):
         assert outcome["provisional"] is True
         assert result["conclusion"]["status"] == "indeterminate"
         assert compliance.calls == 1
+        payload = json.loads(compliance.requests[0].messages[-1]["content"])
+        assert payload["call_context"]["official_id"] == "B-1"
+        assert payload["call_context"]["source"] == "bdns"
+        assert payload["call_context"]["title"]
+        assert payload["applicant_profile"]["facts"] == _profile()["facts"]
+        instruction = compliance.requests[0].messages[0]["content"]
+        assert "deducir consecuencias lógicas" in instruction
+        assert "beneficiarios finales" in instruction
     finally:
         engine.dispose()
 

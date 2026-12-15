@@ -19,7 +19,9 @@ SYSTEM_PROMPT = (
     "Investiga el objetivo sobre la convocatoria indicada utilizando la documentación y herramientas disponibles; no uses conocimiento externo. "
     "Elige autónomamente qué buscar o leer y cuándo hay información suficiente. La ausencia de resultados no demuestra que un requisito no exista. "
     "Distingue alcance focalizado de inventario general de elegibilidad. Registra en memoria los hallazgos útiles y sus evidence_ids persistidos, "
-    "incluidas condiciones, excepciones, dudas y contradicciones. Los hallazgos no están verificados por el mero hecho de estar registrados. "
+    "incluidas condiciones, excepciones, dudas y contradicciones. Identifica a quién se dirige cada requisito u obligación: solicitante directo, "
+    "consorcio, beneficiario final o entidad financiadora; distingue también las características descriptivas de la convocatoria. No atribuyas "
+    "al solicitante obligaciones de otro actor ni trates una descripción del programa como requisito de elegibilidad. Los hallazgos no están verificados por el mero hecho de estar registrados. "
     "Al finalizar, conserva una conclusión proporcionada a las evidencias; puedes citar por párrafo o bloque semántico. Las referencias sirven "
     "para trazar la conclusión, no sustituyen su contenido. Comunica qué partes no están verificadas y las limitaciones o cuestiones abiertas. "
     "No emitas un veredicto definitivo de elegibilidad. Devuelve exactamente una acción JSON con action y arguments, sin texto externo."
@@ -28,7 +30,7 @@ SYSTEM_PROMPT = (
 
 RESEARCH_ACTIONS_BEFORE_CONSOLIDATION = 2
 RESERVED_FINISH_ITERATIONS = 3
-CONTROLLER_BEHAVIOR_VERSION = "investigation-control-flow-v3"
+CONTROLLER_BEHAVIOR_VERSION = "investigation-control-flow-v4"
 
 
 def _available_actions(
