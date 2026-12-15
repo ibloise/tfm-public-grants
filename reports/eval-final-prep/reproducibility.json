@@ -5,6 +5,12 @@
   "base_commit": "543174fb088c899c888028efc4a43549f7b54f60",
   "rag_fix_commit": "22855716547f7b8214f2d19beba707605b6cbf87",
   "rollback": "already present in base commit; not repeated",
+  "effective_paths": {
+    "python_module": "/home/ibloise/Programming/TFM/tfm-public-grants-eval-conversational-final/src/public_grants/__init__.py",
+    "sqlite": "/home/ibloise/Programming/TFM/tfm-public-grants-eval-conversational-final/data/public_grants.sqlite3",
+    "storage_configured": "/home/ibloise/Programming/TFM/tfm-public-grants-eval-conversational-final/data/storage",
+    "original_storage_policy": "not copied or written; configure original storage as read-only before execution"
+  },
   "sqlite_backup": {
     "method": "sqlite3.Connection.backup",
     "sha256": "47cf02bc02bf16a4bef781fd9768ec53016f8df2639ce40ec728de510e312020",
