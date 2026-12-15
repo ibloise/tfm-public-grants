@@ -1,0 +1,11 @@
+{
+  "status": "eligible",
+  "calibration_input_tokens_reported_or_estimated": 237011,
+  "additional_calls": 160,
+  "additional_input_tokens_estimated_conservative": 1109802,
+  "total_estimated_conservative": 1346813,
+  "estimator": "utf8-bytes-div-4-v1",
+  "workers": 3,
+  "timeout_per_call_seconds": 45,
+  "time_budget_seconds": 720
+}

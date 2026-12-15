@@ -1,0 +1,219 @@
+{
+  "calls_planned": 18,
+  "estimated_input_tokens_conservative": 115079,
+  "estimator": "utf8-bytes-div-4-v1",
+  "timeout_per_call_seconds": 45,
+  "reasoning_effort": "medium",
+  "groups": [
+    {
+      "model": "gpt-6-luna",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "pair_ids": [
+        "fefeb3ef7f010bbc6019"
+      ],
+      "fields": [
+        "geographic_scope"
+      ],
+      "estimated_input_tokens_conservative": 6261
+    },
+    {
+      "model": "ministral-3:8b",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "pair_ids": [
+        "08da4f5ee3597aa47687"
+      ],
+      "fields": [
+        "topics"
+      ],
+      "estimated_input_tokens_conservative": 6363
+    },
+    {
+      "model": "phi4-mini:latest",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "pair_ids": [
+        "e6cce63691cbeda1a07f"
+      ],
+      "fields": [
+        "sectors"
+      ],
+      "estimated_input_tokens_conservative": 6245
+    },
+    {
+      "model": "qwen3:4b",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "pair_ids": [
+        "77bedb83051e6bae5534"
+      ],
+      "fields": [
+        "activities"
+      ],
+      "estimated_input_tokens_conservative": 6258
+    },
+    {
+      "model": "qwen3.5:9b",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "pair_ids": [
+        "fe25fad0ec7c1ff641ee"
+      ],
+      "fields": [
+        "summary"
+      ],
+      "estimated_input_tokens_conservative": 6579
+    },
+    {
+      "model": "qwen3.5:4b",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "pair_ids": [
+        "499827edabfa2728d8c0"
+      ],
+      "fields": [
+        "target_entities"
+      ],
+      "estimated_input_tokens_conservative": 6308
+    },
+    {
+      "model": "qwen3.5:2b",
+      "identifier": "929253",
+      "pair_ids": [
+        "018bd54a29e857b2eaad",
+        "9e1f0c77f91192bac0f8"
+      ],
+      "fields": [
+        "summary",
+        "topics"
+      ],
+      "estimated_input_tokens_conservative": 6744
+    },
+    {
+      "model": "gemma4:e4b",
+      "identifier": "929253",
+      "pair_ids": [
+        "1583ff6b5cb00865c9ac",
+        "24dc916ccbd550ffbc4d",
+        "9e795ccf563b8067fffc"
+      ],
+      "fields": [
+        "sectors",
+        "target_entities",
+        "summary"
+      ],
+      "estimated_input_tokens_conservative": 6788
+    },
+    {
+      "model": "phi4-mini:latest",
+      "identifier": "929253",
+      "pair_ids": [
+        "50365760a9535d74ef38"
+      ],
+      "fields": [
+        "topics"
+      ],
+      "estimated_input_tokens_conservative": 6621
+    },
+    {
+      "model": "qwen3.5:9b",
+      "identifier": "IMCAP-2027-INFOME",
+      "pair_ids": [
+        "a5738018a6311fa3416a",
+        "6c6a2eed56cd3212827e"
+      ],
+      "fields": [
+        "target_entities",
+        "sectors"
+      ],
+      "estimated_input_tokens_conservative": 6092
+    },
+    {
+      "model": "qwen3.5:2b",
+      "identifier": "IMCAP-2027-INFOME",
+      "pair_ids": [
+        "f2acf077583584c705d8"
+      ],
+      "fields": [
+        "geographic_scope"
+      ],
+      "estimated_input_tokens_conservative": 5924
+    },
+    {
+      "model": "qwen3:4b",
+      "identifier": "IMCAP-2027-INFOME",
+      "pair_ids": [
+        "6e3bb3cfad3ecd3f700a"
+      ],
+      "fields": [
+        "sectors"
+      ],
+      "estimated_input_tokens_conservative": 5906
+    },
+    {
+      "model": "phi4-mini:latest",
+      "identifier": "IMCAP-2027-INFOME",
+      "pair_ids": [
+        "4933b75b1e23d5ca3605"
+      ],
+      "fields": [
+        "target_entities"
+      ],
+      "estimated_input_tokens_conservative": 5984
+    },
+    {
+      "model": "gpt-6-luna",
+      "identifier": "IMCAP-2027-INFOME",
+      "pair_ids": [
+        "4cf989eb39897db229a4"
+      ],
+      "fields": [
+        "summary"
+      ],
+      "estimated_input_tokens_conservative": 5979
+    },
+    {
+      "model": "qwen3:4b",
+      "identifier": "943733",
+      "pair_ids": [
+        "7cbed745c48bfda78519"
+      ],
+      "fields": [
+        "activities"
+      ],
+      "estimated_input_tokens_conservative": 6713
+    },
+    {
+      "model": "qwen3.5:4b",
+      "identifier": "943733",
+      "pair_ids": [
+        "3cad684de8c9a669ed7f",
+        "7939eeae3690cbc9e6f8"
+      ],
+      "fields": [
+        "geographic_scope",
+        "topics"
+      ],
+      "estimated_input_tokens_conservative": 6609
+    },
+    {
+      "model": "gpt-6-luna",
+      "identifier": "943733",
+      "pair_ids": [
+        "cf5a2081db42eea6d791"
+      ],
+      "fields": [
+        "activities"
+      ],
+      "estimated_input_tokens_conservative": 6779
+    },
+    {
+      "model": "ministral-3:8b",
+      "identifier": "943733",
+      "pair_ids": [
+        "7f0634e4298a1e1f060a",
+        "79613b790c52c2f3ffa0"
+      ],
+      "fields": [
+        "geographic_scope",
+        "activities"
+      ],
+      "estimated_input_tokens_conservative": 6926
+    }
+  ]
+}

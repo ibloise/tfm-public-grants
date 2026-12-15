@@ -1,0 +1,1977 @@
+{
+  "status": "partial",
+  "metrics_including_self_evaluation": [
+    {
+      "model": "gemma4:e4b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "incorrecto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "correcto": 4,
+        "parcialmente_correcto": 11
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 3,
+        "parcialmente_correcto": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 8,
+        "parcialmente_correcto": 6
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "incorrecto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 7,
+        "incorrecto": 4,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 5,
+        "correcto": 8,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 3,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 7,
+        "parcialmente_correcto": 5,
+        "incorrecto": 2
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "incorrecto": 3,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 1,
+      "rating_counts": {
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 1,
+      "rating_counts": {
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 1,
+      "rating_counts": {
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 2,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 8,
+      "rating_counts": {
+        "correcto": 2,
+        "incorrecto": 1,
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 2,
+      "rating_counts": {
+        "incorrecto": 1,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 8,
+      "rating_counts": {
+        "correcto": 6,
+        "indeterminado": 1,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 3,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "incorrecto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 7,
+      "rating_counts": {
+        "correcto": 2,
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 2,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 3,
+      "rating_counts": {
+        "indeterminado": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 7,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "incorrecto": 1,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 2,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 9,
+      "rating_counts": {
+        "correcto": 1,
+        "parcialmente_correcto": 7,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 13,
+        "incorrecto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "indeterminado": 2,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "correcto": 8,
+        "incorrecto": 3,
+        "parcialmente_correcto": 4
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 1,
+        "incorrecto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 9,
+        "incorrecto": 5,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "correcto": 3,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 12,
+        "incorrecto": 1,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 2,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "incorrecto": 1,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "indeterminado": 2,
+        "parcialmente_correcto": 1,
+        "correcto": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 8,
+        "incorrecto": 2,
+        "parcialmente_correcto": 4
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 2,
+        "indeterminado": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 2,
+        "parcialmente_correcto": 9,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "parcialmente_correcto": 3,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 4,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "parcialmente_correcto": 9,
+        "correcto": 3,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 5,
+        "parcialmente_correcto": 8,
+        "indeterminado": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "correcto": 4,
+        "incorrecto": 2,
+        "parcialmente_correcto": 7
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "parcialmente_correcto": 8,
+        "correcto": 5
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "indeterminado": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 2,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "correcto": 5,
+        "parcialmente_correcto": 7,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 3,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 3,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "indeterminado": 1,
+        "incorrecto": 2,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "correcto": 7,
+        "parcialmente_correcto": 6,
+        "indeterminado": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 3,
+        "parcialmente_correcto": 8,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 7,
+        "correcto": 7
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "indeterminado": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 4,
+        "incorrecto": 1,
+        "parcialmente_correcto": 9
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 5,
+        "parcialmente_correcto": 9
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 1,
+        "incorrecto": 3,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 12,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 1,
+        "incorrecto": 4
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 10,
+        "correcto": 2,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 5
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 12,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 5
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 13
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 4,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 11,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "incorrecto": 11,
+        "parcialmente_correcto": 2,
+        "correcto": 1
+      }
+    }
+  ],
+  "metrics_excluding_luna_self_evaluation": [
+    {
+      "model": "gemma4:e4b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "incorrecto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "correcto": 4,
+        "parcialmente_correcto": 11
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 3,
+        "parcialmente_correcto": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 8,
+        "parcialmente_correcto": 6
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "incorrecto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 7,
+        "incorrecto": 4,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 5,
+        "correcto": 8,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 3,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 7,
+        "parcialmente_correcto": 5,
+        "incorrecto": 2
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "gemma4:e4b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "incorrecto": 3,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 2,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 8,
+      "rating_counts": {
+        "correcto": 2,
+        "incorrecto": 1,
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 2,
+      "rating_counts": {
+        "incorrecto": 1,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 8,
+      "rating_counts": {
+        "correcto": 6,
+        "indeterminado": 1,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 3,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "incorrecto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 7,
+      "rating_counts": {
+        "correcto": 2,
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 2,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 3,
+      "rating_counts": {
+        "indeterminado": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 7,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "incorrecto": 1,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 2,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "ministral-3:8b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 9,
+      "rating_counts": {
+        "correcto": 1,
+        "parcialmente_correcto": 7,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 13,
+        "incorrecto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "indeterminado": 2,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "correcto": 8,
+        "incorrecto": 3,
+        "parcialmente_correcto": 4
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 1,
+        "incorrecto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 9,
+        "incorrecto": 5,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "correcto": 3,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "phi4-mini:latest",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 12,
+        "incorrecto": 1,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 2,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "incorrecto": 1,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "indeterminado": 2,
+        "parcialmente_correcto": 1,
+        "correcto": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 8,
+        "incorrecto": 2,
+        "parcialmente_correcto": 4
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 2,
+        "indeterminado": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 11,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 2,
+        "parcialmente_correcto": 9,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "parcialmente_correcto": 3,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:2b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 4,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "parcialmente_correcto": 9,
+        "correcto": 3,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 5,
+        "parcialmente_correcto": 8,
+        "indeterminado": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 5
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "correcto": 4,
+        "incorrecto": 2,
+        "parcialmente_correcto": 7
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 2,
+        "correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "parcialmente_correcto": 8,
+        "correcto": 5
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "indeterminado": 1,
+        "correcto": 1,
+        "parcialmente_correcto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 2,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "correcto": 5,
+        "parcialmente_correcto": 7,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 3,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 10,
+        "correcto": 3,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "indeterminado": 1,
+        "incorrecto": 2,
+        "correcto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 15,
+      "rating_counts": {
+        "correcto": 7,
+        "parcialmente_correcto": 6,
+        "indeterminado": 1,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 4,
+        "incorrecto": 1
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 3,
+        "parcialmente_correcto": 8,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "correcto": 4
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "parcialmente_correcto": 7,
+        "correcto": 7
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "indeterminado": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 4,
+        "incorrecto": 1,
+        "parcialmente_correcto": 9
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 1,
+        "correcto": 2,
+        "parcialmente_correcto": 2
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "correcto": 5,
+        "parcialmente_correcto": 9
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "activities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 1,
+        "incorrecto": 3,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "activities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 12,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "geographic_scope",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "correcto": 1,
+        "incorrecto": 4
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "geographic_scope",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 10,
+        "correcto": 2,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "sectors",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 5
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "sectors",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 12,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "summary",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 5
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "summary",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 13
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "target_entities",
+      "reference_level": "gold",
+      "pairs_judged": 5,
+      "rating_counts": {
+        "incorrecto": 4,
+        "parcialmente_correcto": 1
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "target_entities",
+      "reference_level": "silver",
+      "pairs_judged": 13,
+      "rating_counts": {
+        "incorrecto": 11,
+        "correcto": 2
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "topics",
+      "reference_level": "gold",
+      "pairs_judged": 4,
+      "rating_counts": {
+        "parcialmente_correcto": 1,
+        "incorrecto": 3
+      }
+    },
+    {
+      "model": "qwen3:4b",
+      "field": "topics",
+      "reference_level": "silver",
+      "pairs_judged": 14,
+      "rating_counts": {
+        "incorrecto": 11,
+        "parcialmente_correcto": 2,
+        "correcto": 1
+      }
+    }
+  ],
+  "self_evaluation_pair_ids": [
+    "0477ebc14107dd0edaa2",
+    "0513bfc8ab8605974bfa",
+    "060cd5631c88d5fd834f",
+    "08b6761cb98d96d4ae40",
+    "0b6850aca5f7d250dae0",
+    "0cd395388b008c9cb6aa",
+    "0dda490638474e182ecf",
+    "0e0eacd0d586abb1ee99",
+    "0f569a6440aa9aa5e77a",
+    "13ee2ef64ac6d19ee011",
+    "15a79463b0c265285fe5",
+    "16ff25bb70322e31cfb3",
+    "175194c407b9d2cfa51e",
+    "17e23dd688f478ee57e0",
+    "1c5402c052573243f9bf",
+    "1def84840e0fc919bdb3",
+    "1f9d45551973199dab3b",
+    "1feeebb02387e6873835",
+    "205af0cde8d671586c51",
+    "2279475abf35eb0f9f62",
+    "258486fbd6740cc6c97a",
+    "25fc0e6e96ed611351d0",
+    "2a64ed621e3d20a839a8",
+    "2a7d159b550953c68abe",
+    "2bcb22fa84f05881f7dd",
+    "2e47b8d593028dc93dda",
+    "30a8811ca1a2d48805f1",
+    "318f2dd5008622f21b5b",
+    "31c8328ec510215ea3c7",
+    "33194bcc7d70dd187b1e",
+    "355cef9ddad348ef387d",
+    "37e860a87a7fa11e0481",
+    "3913e388f944dc3e5119",
+    "3984b364ae2278ccdc46",
+    "3a55fe81c125392e4f21",
+    "3d202724f2a1813a04c2",
+    "495f1493374644b1b22e",
+    "49f813043aaba56e8399",
+    "4a567e27f830eb192c13",
+    "4ae80ec4385e54c5c1e6",
+    "4cf989eb39897db229a4",
+    "59ef175dbcee8c0e1bb0",
+    "5b8e489ddb6f90747b03",
+    "5ee9eacd2307798e6dc9",
+    "5f15f64b15bef6716677",
+    "6114ffeeb2cbadc2d649",
+    "6385277627c3ce8aa144",
+    "642eba4d1e2fc8e487b2",
+    "64da7c5544b33b8db4f4",
+    "6ce1a227cf7916f8f8a5",
+    "6e06934bd3fc0e0ed2ff",
+    "7018b6febd0c3cd8634e",
+    "7107f80b5a31e9bd484e",
+    "71caeb0615f62202f416",
+    "72fcdd367954f7d5ac7d",
+    "818d41282d1e54e01619",
+    "82343f1fcef7e629447c",
+    "8327eb8a3c9768d90c59",
+    "84752cec35d9f8c9737a",
+    "854943a9fb0e5a856e53",
+    "85fcea8ef4b74ce834a8",
+    "862240290db46b2e88ce",
+    "86a020b0ff3bef758521",
+    "89c5d8f270130ae27ff1",
+    "8a4e4aee7820be08a43d",
+    "8e8345b02f1f85e0f4e3",
+    "91bdb3df65eb4d1ed11d",
+    "923e8d7931328f9bba17",
+    "9260aedc2539104ee83b",
+    "929eeb2433951f0d2c1f",
+    "933d44379ed07277bd55",
+    "93ec10f5331eb35e76af",
+    "93fb35e224de85fc38ad",
+    "95be8dbccdb42be456ff",
+    "99f6b76c27e98d826a0f",
+    "9a9dfcda650e2a109347",
+    "9b39c5f10ab32badccbb",
+    "a215cbabf73e2e53a40c",
+    "a45f0d8d14c4a6c6c389",
+    "a68a1b05b2064402130f",
+    "af5f7f31d8459d6e7aea",
+    "b15966f29cd8ddb6adb3",
+    "b1cbb2ac76a4c02d43c4",
+    "b401e204a5d9fed96843",
+    "b6a8c6cb56a5a1461034",
+    "b718ef3947bfb8f7a6c1",
+    "b75f6e7b446bd74fcd97",
+    "b765e145507105917c83",
+    "b8f110b7634d9a84200b",
+    "bae2a3ca441f4538db6c",
+    "bbf3566f364323b99f19",
+    "be295f5f63538d4b5a3d",
+    "c1d91cc629ef993508f7",
+    "c390148d40116c39edae",
+    "c4242e6cc9bcad80ed0e",
+    "c6bea4cdb7cb25471469",
+    "c805f94f2f4ea4d17b6e",
+    "cc36789062df9709eddd",
+    "cdb97181afa23486cfa4",
+    "cf5a2081db42eea6d791",
+    "d066893340613dbfe091",
+    "d47c0c47ec491c7893bd",
+    "da6506f144b792529860",
+    "dee6dd3760f8911305a8",
+    "df842cdb57ff52069cab",
+    "e02b9f77e7a953af4eab",
+    "e0490b3ecc4fab87ab78",
+    "e0be4ddeb1ad186223aa",
+    "e14aeceda0fe7bb63241",
+    "e20b9639fb4514b0bc6c",
+    "e31119e501115350b621",
+    "e65535ca3d96ebd633a7",
+    "ed5fe6125696a77847ed",
+    "ee3a97438873fc5de83c",
+    "f14985a0ba60dc3cac36",
+    "f3e4726ab1f175622373",
+    "f5bfdb2a37cf48afaa26",
+    "fefeb3ef7f010bbc6019",
+    "ffc106a9057b872f2214",
+    "ffe6d5dd97140f3fec2c"
+  ],
+  "independent_validation_sample": {
+    "pair_ids": [
+      "048370c50073e0cc1565",
+      "0bcf27d8f0fa727759a1",
+      "0c03f3b7dfc412888f21",
+      "12ba946445c4a5f089d6",
+      "15a79463b0c265285fe5",
+      "1615d9c7b3376bda9451",
+      "1678d95ce8b13f73f5b2",
+      "192824ff4b0583c8852d",
+      "1c5402c052573243f9bf",
+      "1e215f79e1e69d436ce3",
+      "2402f3c32eecee9eebef",
+      "33194bcc7d70dd187b1e",
+      "465e24a24f29f449e5d0",
+      "55356b4b92966bdfa163",
+      "568eec9b75cc286aedf0",
+      "57e6d1607a9d360bb331",
+      "5b346b24897aaf65c956",
+      "5bb291d679cf7ca01bea",
+      "5d8dc24aafa6f333fb12",
+      "6114ffeeb2cbadc2d649",
+      "63adb6b20feb5d7f2516",
+      "6b1c86451ae257c1844d",
+      "6cc741e10ae07423f14b",
+      "6cfc9e476aef8e39c994",
+      "78c09c1d5f17393a0ffa",
+      "80d7e275e4009b761d15",
+      "84cbed7a4309d6b21de2",
+      "88ddc776d91a0509caf3",
+      "9260aedc2539104ee83b",
+      "92bf4a3a7a13225549f7",
+      "92e224591c48199c2c08",
+      "952811bddd78bacabd04",
+      "99c3034ec24162287490",
+      "99ec77d9205b995d9031",
+      "9a03e06f001987622626",
+      "9c2bf3bb13e9090890ef",
+      "ad37cf905c8d3807e7dd",
+      "b132c65596a1032706e2",
+      "bba9805bcd3a713e6aa1",
+      "bd28debad15bedbaface",
+      "c9ee8ef531593fa87a44",
+      "d29051cf889d859188b1",
+      "d6c17ca4b97f5f491703",
+      "df660ba11a4642a3cd07",
+      "e295a686a03c57c703eb",
+      "e5c602a8d88405e7ae72",
+      "ee3a97438873fc5de83c",
+      "fd9c331e8ac35aab1c1d"
+    ],
+    "pairs": 48,
+    "evaluated_by_luna": 36,
+    "human_annotations_available": false,
+    "validation_completed": false
+  },
+  "semantic_metrics_are_reference_concordance_not_factual_correctness": true
+}

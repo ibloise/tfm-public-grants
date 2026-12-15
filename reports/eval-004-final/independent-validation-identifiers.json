@@ -1,0 +1,395 @@
+{
+  "pair_ids": [
+    "78c09c1d5f17393a0ffa",
+    "ad37cf905c8d3807e7dd",
+    "fd9c331e8ac35aab1c1d",
+    "9a03e06f001987622626",
+    "bd28debad15bedbaface",
+    "bba9805bcd3a713e6aa1",
+    "6b1c86451ae257c1844d",
+    "33194bcc7d70dd187b1e",
+    "048370c50073e0cc1565",
+    "92e224591c48199c2c08",
+    "99c3034ec24162287490",
+    "5b346b24897aaf65c956",
+    "55356b4b92966bdfa163",
+    "6cc741e10ae07423f14b",
+    "9260aedc2539104ee83b",
+    "99ec77d9205b995d9031",
+    "2402f3c32eecee9eebef",
+    "ee3a97438873fc5de83c",
+    "5d8dc24aafa6f333fb12",
+    "80d7e275e4009b761d15",
+    "92bf4a3a7a13225549f7",
+    "9c2bf3bb13e9090890ef",
+    "84cbed7a4309d6b21de2",
+    "d6c17ca4b97f5f491703",
+    "6114ffeeb2cbadc2d649",
+    "568eec9b75cc286aedf0",
+    "15a79463b0c265285fe5",
+    "0c03f3b7dfc412888f21",
+    "12ba946445c4a5f089d6",
+    "88ddc776d91a0509caf3",
+    "1c5402c052573243f9bf",
+    "465e24a24f29f449e5d0",
+    "192824ff4b0583c8852d",
+    "d29051cf889d859188b1",
+    "63adb6b20feb5d7f2516",
+    "c9ee8ef531593fa87a44",
+    "1e215f79e1e69d436ce3",
+    "e5c602a8d88405e7ae72",
+    "0bcf27d8f0fa727759a1",
+    "b132c65596a1032706e2",
+    "1678d95ce8b13f73f5b2",
+    "6cfc9e476aef8e39c994",
+    "e295a686a03c57c703eb",
+    "df660ba11a4642a3cd07",
+    "5bb291d679cf7ca01bea",
+    "57e6d1607a9d360bb331",
+    "1615d9c7b3376bda9451",
+    "952811bddd78bacabd04"
+  ],
+  "pair_count": 48,
+  "pairs": [
+    {
+      "pair_id": "78c09c1d5f17393a0ffa",
+      "model": "phi4-mini:latest",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "summary",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "ad37cf905c8d3807e7dd",
+      "model": "qwen3.5:9b",
+      "identifier": "924417",
+      "field": "activities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "fd9c331e8ac35aab1c1d",
+      "model": "qwen3.5:4b",
+      "identifier": "900317",
+      "field": "target_entities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "9a03e06f001987622626",
+      "model": "qwen3:4b",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "field": "sectors",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "bd28debad15bedbaface",
+      "model": "qwen3.5:2b",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "field": "geographic_scope",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "bba9805bcd3a713e6aa1",
+      "model": "gemma4:e4b",
+      "identifier": "900317",
+      "field": "topics",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "6b1c86451ae257c1844d",
+      "model": "ministral-3:8b",
+      "identifier": "925729",
+      "field": "summary",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "33194bcc7d70dd187b1e",
+      "model": "gpt-6-luna",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "field": "summary",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "048370c50073e0cc1565",
+      "model": "ministral-3:8b",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "field": "activities",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "92e224591c48199c2c08",
+      "model": "qwen3.5:2b",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "field": "geographic_scope",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "99c3034ec24162287490",
+      "model": "qwen3.5:4b",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "summary",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "5b346b24897aaf65c956",
+      "model": "qwen3:4b",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "field": "geographic_scope",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "55356b4b92966bdfa163",
+      "model": "phi4-mini:latest",
+      "identifier": "896999",
+      "field": "target_entities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "6cc741e10ae07423f14b",
+      "model": "qwen3.5:2b",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "field": "sectors",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "9260aedc2539104ee83b",
+      "model": "gpt-6-luna",
+      "identifier": "900317",
+      "field": "geographic_scope",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "99ec77d9205b995d9031",
+      "model": "qwen3.5:2b",
+      "identifier": "896999",
+      "field": "summary",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "2402f3c32eecee9eebef",
+      "model": "qwen3.5:4b",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "topics",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "ee3a97438873fc5de83c",
+      "model": "gpt-6-luna",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "field": "summary",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "5d8dc24aafa6f333fb12",
+      "model": "ministral-3:8b",
+      "identifier": "882064",
+      "field": "sectors",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "80d7e275e4009b761d15",
+      "model": "qwen3.5:9b",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "geographic_scope",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "92bf4a3a7a13225549f7",
+      "model": "qwen3.5:2b",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "field": "activities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "9c2bf3bb13e9090890ef",
+      "model": "qwen3:4b",
+      "identifier": "896999",
+      "field": "summary",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "84cbed7a4309d6b21de2",
+      "model": "ministral-3:8b",
+      "identifier": "943799",
+      "field": "sectors",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "d6c17ca4b97f5f491703",
+      "model": "qwen3.5:9b",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "field": "activities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "6114ffeeb2cbadc2d649",
+      "model": "gpt-6-luna",
+      "identifier": "924417",
+      "field": "activities",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "568eec9b75cc286aedf0",
+      "model": "qwen3:4b",
+      "identifier": "900317",
+      "field": "target_entities",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "15a79463b0c265285fe5",
+      "model": "gpt-6-luna",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "field": "target_entities",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "0c03f3b7dfc412888f21",
+      "model": "qwen3.5:2b",
+      "identifier": "HORIZON-CL6-2027-02-FARM2FORK-03",
+      "field": "geographic_scope",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "12ba946445c4a5f089d6",
+      "model": "gemma4:e4b",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "field": "target_entities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "88ddc776d91a0509caf3",
+      "model": "ministral-3:8b",
+      "identifier": "924417",
+      "field": "sectors",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "1c5402c052573243f9bf",
+      "model": "gpt-6-luna",
+      "identifier": "920061",
+      "field": "topics",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "465e24a24f29f449e5d0",
+      "model": "qwen3.5:9b",
+      "identifier": "943799",
+      "field": "geographic_scope",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "192824ff4b0583c8852d",
+      "model": "ministral-3:8b",
+      "identifier": "900317",
+      "field": "geographic_scope",
+      "evaluated_by_luna": false
+    },
+    {
+      "pair_id": "d29051cf889d859188b1",
+      "model": "qwen3:4b",
+      "identifier": "896999",
+      "field": "activities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "63adb6b20feb5d7f2516",
+      "model": "qwen3.5:9b",
+      "identifier": "924417",
+      "field": "target_entities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "c9ee8ef531593fa87a44",
+      "model": "qwen3.5:4b",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "field": "summary",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "1e215f79e1e69d436ce3",
+      "model": "qwen3:4b",
+      "identifier": "HORIZON-INFRA-2027-01-EOSC-02",
+      "field": "target_entities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "e5c602a8d88405e7ae72",
+      "model": "phi4-mini:latest",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "field": "sectors",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "0bcf27d8f0fa727759a1",
+      "model": "qwen3.5:4b",
+      "identifier": "HORIZON-CL2-2025-03-HERITAGE-01",
+      "field": "sectors",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "b132c65596a1032706e2",
+      "model": "qwen3.5:9b",
+      "identifier": "HORIZON-HLTH-2027-01-ENVHLTH-02",
+      "field": "target_entities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "1678d95ce8b13f73f5b2",
+      "model": "gemma4:e4b",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "field": "sectors",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "6cfc9e476aef8e39c994",
+      "model": "qwen3.5:4b",
+      "identifier": "943799",
+      "field": "topics",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "e295a686a03c57c703eb",
+      "model": "phi4-mini:latest",
+      "identifier": "925729",
+      "field": "activities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "df660ba11a4642a3cd07",
+      "model": "phi4-mini:latest",
+      "identifier": "HORIZON-CL4-2027-04-DIGITAL-EMERGING-04",
+      "field": "topics",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "5bb291d679cf7ca01bea",
+      "model": "phi4-mini:latest",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "field": "activities",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "57e6d1607a9d360bb331",
+      "model": "gemma4:e4b",
+      "identifier": "SMP-COSME-2024-CLUSTER-01",
+      "field": "topics",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "1615d9c7b3376bda9451",
+      "model": "gemma4:e4b",
+      "identifier": "HORIZON-CL6-2027-01-ZEROPOLLUTION-03",
+      "field": "topics",
+      "evaluated_by_luna": true
+    },
+    {
+      "pair_id": "952811bddd78bacabd04",
+      "model": "gemma4:e4b",
+      "identifier": "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION",
+      "field": "topics",
+      "evaluated_by_luna": true
+    }
+  ],
+  "luna_judged_pairs": 36,
+  "luna_pending_pairs": 12,
+  "human_annotations_available": false,
+  "independent_human_validation_completed": false
+}

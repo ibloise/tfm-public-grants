@@ -1,0 +1,224 @@
+{
+  "calls_attempted": 18,
+  "calls_effective": 18,
+  "pairs_effective": 24,
+  "pairs_pending": 0,
+  "elapsed_seconds": 137.98094482898887,
+  "estimated_input_tokens": 115079,
+  "reported_input_tokens": 237011,
+  "reported_output_tokens": 3901,
+  "reported_reasoning_tokens": 0,
+  "exact_matches": 17,
+  "observed_agreement": 0.7083333333333334,
+  "cohen_kappa": 0.5447154471544716,
+  "confusion_matrix_human_rows_judge_columns": {
+    "correcto": {
+      "correcto": 8,
+      "parcialmente_correcto": 4,
+      "incorrecto": 0,
+      "indeterminado": 0
+    },
+    "parcialmente_correcto": {
+      "correcto": 0,
+      "parcialmente_correcto": 7,
+      "incorrecto": 0,
+      "indeterminado": 1
+    },
+    "incorrecto": {
+      "correcto": 0,
+      "parcialmente_correcto": 1,
+      "incorrecto": 2,
+      "indeterminado": 0
+    },
+    "indeterminado": {
+      "correcto": 0,
+      "parcialmente_correcto": 1,
+      "incorrecto": 0,
+      "indeterminado": 0
+    }
+  },
+  "continuation_criterion_met": true,
+  "self_evaluation_pair_ids": [
+    "4cf989eb39897db229a4",
+    "cf5a2081db42eea6d791",
+    "fefeb3ef7f010bbc6019"
+  ],
+  "judge_results": [
+    {
+      "pair_id": "fefeb3ef7f010bbc6019",
+      "human_rating": "correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": true
+    },
+    {
+      "pair_id": "08da4f5ee3597aa47687",
+      "human_rating": "indeterminado",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "e6cce63691cbeda1a07f",
+      "human_rating": "correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "77bedb83051e6bae5534",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "fe25fad0ec7c1ff641ee",
+      "human_rating": "correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "499827edabfa2728d8c0",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "018bd54a29e857b2eaad",
+      "human_rating": "incorrecto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "9e1f0c77f91192bac0f8",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "1583ff6b5cb00865c9ac",
+      "human_rating": "correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "24dc916ccbd550ffbc4d",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "9e795ccf563b8067fffc",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "50365760a9535d74ef38",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "a5738018a6311fa3416a",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "6c6a2eed56cd3212827e",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "f2acf077583584c705d8",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "indeterminado",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "6e3bb3cfad3ecd3f700a",
+      "human_rating": "incorrecto",
+      "luna_rating": "incorrecto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "4933b75b1e23d5ca3605",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "4cf989eb39897db229a4",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": true
+    },
+    {
+      "pair_id": "7cbed745c48bfda78519",
+      "human_rating": "incorrecto",
+      "luna_rating": "incorrecto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "3cad684de8c9a669ed7f",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "7939eeae3690cbc9e6f8",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "cf5a2081db42eea6d791",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": true
+    },
+    {
+      "pair_id": "7f0634e4298a1e1f060a",
+      "human_rating": "correcto",
+      "luna_rating": "correcto",
+      "self_evaluation": false
+    },
+    {
+      "pair_id": "79613b790c52c2f3ffa0",
+      "human_rating": "parcialmente_correcto",
+      "luna_rating": "parcialmente_correcto",
+      "self_evaluation": false
+    }
+  ],
+  "non_self_evaluation_agreement": {
+    "n": 21,
+    "exact_matches": 15,
+    "observed_agreement": 0.7142857142857143,
+    "cohen_kappa": 0.5609756097560976,
+    "confusion_matrix_human_rows_judge_columns": {
+      "correcto": {
+        "correcto": 7,
+        "parcialmente_correcto": 3,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 0,
+        "parcialmente_correcto": 6,
+        "incorrecto": 0,
+        "indeterminado": 1
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 1,
+        "incorrecto": 2,
+        "indeterminado": 0
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 1,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  }
+}

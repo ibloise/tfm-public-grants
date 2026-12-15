@@ -1,0 +1,467 @@
+{
+  "ollama_version": "0.40.17",
+  "models": [
+    {
+      "requested_name": "qwen3.5:9b",
+      "effective_name": "qwen3.5:9b",
+      "provider": "ollama",
+      "identity": {
+        "name": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 5862210928,
+          "size_vram": 5862210928,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider_version": "0.40.17",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "reasoning_effort": null,
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "parameter_count": 8953803264,
+      "family": "qwen35",
+      "architecture": "qwen35",
+      "quantization": "Q4_K_M",
+      "size_bytes": 6550825550,
+      "context_window_effective": 8192,
+      "gpu_execution": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 5862210928,
+        "size_vram": 5862210928,
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "name": "qwen3.5:9b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "think_effective": false,
+      "temperature_effective": 0
+    },
+    {
+      "requested_name": "qwen3.5:4b",
+      "effective_name": "qwen3.5:4b",
+      "provider": "ollama",
+      "identity": {
+        "name": "qwen3.5:4b",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 3364911840,
+          "size_vram": 3364911840,
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "name": "qwen3.5:4b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider_version": "0.40.17",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "reasoning_effort": null,
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "parameter_count": 4205751296,
+      "family": "qwen35",
+      "architecture": "qwen35",
+      "quantization": "Q4_K_M",
+      "size_bytes": 3324173934,
+      "context_window_effective": 8192,
+      "gpu_execution": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 3364911840,
+        "size_vram": 3364911840,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "name": "qwen3.5:4b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "think_effective": false,
+      "temperature_effective": 0
+    },
+    {
+      "requested_name": "qwen3.5:2b",
+      "effective_name": "qwen3.5:2b",
+      "provider": "ollama",
+      "identity": {
+        "name": "qwen3.5:2b",
+        "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "1.9B",
+        "quantization": "Q8_0",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 2481937447,
+          "size_vram": 2481937447,
+          "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+          "name": "qwen3.5:2b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider_version": "0.40.17",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "reasoning_effort": null,
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "parameter_count": 1881825088,
+      "family": "qwen35",
+      "architecture": "qwen35",
+      "quantization": "Q8_0",
+      "size_bytes": 2683396812,
+      "context_window_effective": 8192,
+      "gpu_execution": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 2481937447,
+        "size_vram": 2481937447,
+        "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+        "name": "qwen3.5:2b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "think_effective": false,
+      "temperature_effective": 0
+    },
+    {
+      "requested_name": "qwen3:4b",
+      "effective_name": "qwen3:4b",
+      "provider": "ollama",
+      "identity": {
+        "name": "qwen3:4b",
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 3877571133,
+          "size_vram": 3877571133,
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "name": "qwen3:4b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider_version": "0.40.17",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "reasoning_effort": null,
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "parameter_count": 4022468096,
+      "family": "qwen3",
+      "architecture": "qwen3",
+      "quantization": "Q4_K_M",
+      "size_bytes": 2497293931,
+      "context_window_effective": 8192,
+      "gpu_execution": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 3877571133,
+        "size_vram": 3877571133,
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "name": "qwen3:4b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "think_effective": false,
+      "temperature_effective": 0
+    },
+    {
+      "requested_name": "phi4-mini:latest",
+      "effective_name": "phi4-mini:latest",
+      "provider": "ollama",
+      "identity": {
+        "name": "phi4-mini:latest",
+        "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+        "family": "phi3",
+        "families": [
+          "phi3"
+        ],
+        "parameter_size": "3.8B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 3725171097,
+          "size_vram": 3725171097,
+          "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+          "name": "phi4-mini:latest",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider_version": "0.40.17",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "reasoning_effort": null,
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "parameter_count": 3836021856,
+      "family": "phi3",
+      "architecture": "phi3",
+      "quantization": "Q4_K_M",
+      "size_bytes": 2491876774,
+      "context_window_effective": 8192,
+      "gpu_execution": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 3725171097,
+        "size_vram": 3725171097,
+        "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+        "name": "phi4-mini:latest",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "think_effective": false,
+      "temperature_effective": 0
+    },
+    {
+      "requested_name": "gemma4:e4b",
+      "effective_name": "gemma4:e4b",
+      "provider": "ollama",
+      "identity": {
+        "name": "gemma4:e4b",
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "family": "gemma4",
+        "families": [
+          "gemma4"
+        ],
+        "parameter_size": "7.5B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 542900222,
+          "size_vram": 542900222,
+          "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+          "name": "gemma4:e4b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider_version": "0.40.17",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "reasoning_effort": null,
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "parameter_count": 7518069290,
+      "family": "gemma4",
+      "architecture": "gemma4",
+      "quantization": "Q4_K_M",
+      "size_bytes": 6583656505,
+      "context_window_effective": 8192,
+      "gpu_execution": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 542900222,
+        "size_vram": 542900222,
+        "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+        "name": "gemma4:e4b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "think_effective": false,
+      "temperature_effective": 0
+    },
+    {
+      "requested_name": "ministral-3:8b",
+      "effective_name": "ministral-3:8b",
+      "provider": "ollama",
+      "identity": {
+        "name": "ministral-3:8b",
+        "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+        "family": "mistral3",
+        "families": [
+          "mistral3"
+        ],
+        "parameter_size": "8.9B",
+        "quantization": "Q4_K_M",
+        "context_length": null,
+        "provider_version": "0.40.17",
+        "gpu_execution": {
+          "processor": "100% GPU",
+          "method": "ollama_api_ps_size_vram_over_size",
+          "size": 6356048280,
+          "size_vram": 6356048280,
+          "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+          "name": "ministral-3:8b",
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      },
+      "provider_version": "0.40.17",
+      "effective_parameters": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 1200,
+        "num_ctx": 8192,
+        "think": false,
+        "format": "json_schema",
+        "schema_sha256": "5ef82dfae4a7ded294e893bc7abf3cf6d32403abcb3118b5e15193201c8af5f8"
+      },
+      "reasoning_effort": null,
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "parameter_count": 8918026240,
+      "family": "mistral3",
+      "architecture": "mistral3",
+      "quantization": "Q4_K_M",
+      "size_bytes": 6022236616,
+      "context_window_effective": 8192,
+      "gpu_execution": {
+        "processor": "100% GPU",
+        "method": "ollama_api_ps_size_vram_over_size",
+        "size": 6356048280,
+        "size_vram": 6356048280,
+        "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+        "name": "ministral-3:8b",
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      "think_effective": false,
+      "temperature_effective": 0
+    },
+    {
+      "requested_name": "gpt-6-luna",
+      "effective_name": "gpt-6-luna",
+      "provider": "codex-cli",
+      "identity": {
+        "name": "gpt-6-luna",
+        "cli_version": "codex-cli 0.177.3"
+      },
+      "provider_version": "codex-cli 0.177.3",
+      "effective_parameters": {
+        "reasoning_effort": "medium",
+        "sandbox": "read-only",
+        "shell_tool": false,
+        "apps": false,
+        "web_search": false,
+        "mcp": false,
+        "temporary_working_directory": true,
+        "ignore_rules": true,
+        "ignore_user_config": true,
+        "ephemeral": true,
+        "approval_policy": "never",
+        "schema_sha256": "5c31e1ec24275624684c4e27a0bcde7c17ee0c5eef3ca04c6152c76f3dc7139c",
+        "transport_schema_sha256": "c1cfedbdca4e959ebd97865499605c9764b1c9d6806e0caf8e54c7812b863ea3",
+        "schema_adaptations": [],
+        "schema_adapter_version": "codex-json-schema-v3",
+        "events": [
+          "thread.started",
+          "turn.started",
+          "item.completed",
+          "turn.completed"
+        ],
+        "tool_events": []
+      },
+      "reasoning_effort": "medium",
+      "context_window_requested": 8192,
+      "temperature_requested": 0,
+      "benchmark_context_mode": "rag",
+      "context_fingerprints_verified": true,
+      "context_window_effective": "not reported by Codex CLI; 8192 is the common context construction budget only",
+      "temperature_effective": "not reported/guaranteed by Codex CLI",
+      "tools_disabled": true
+    }
+  ]
+}

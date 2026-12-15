@@ -1,0 +1,21 @@
+{
+  "calibration_calls": 18,
+  "full_additional_calls_attempted": 132,
+  "full_additional_calls_complete": 123,
+  "full_additional_calls_errors": 9,
+  "calibration_input_tokens_reported_or_estimated": 237011,
+  "full_input_tokens_reported": 1762267,
+  "total_input_tokens_reported_or_estimated": 1999278,
+  "calibration_output_tokens_reported": 3901,
+  "full_output_tokens_reported": 98262,
+  "total_output_tokens_reported": 102163,
+  "calibration_reasoning_tokens_reported": 0,
+  "full_reasoning_tokens_reported": 3672,
+  "total_reasoning_tokens_reported": 3672,
+  "calibration_latency_seconds": 137.69245925999712,
+  "full_latency_sum_seconds": 2172.7290964749263,
+  "full_elapsed_wall_seconds": 729.1671324479976,
+  "time_limit_seconds": 900,
+  "per_call_timeout_seconds": 45,
+  "uncounted_completed_work_if_any": "La suma de latencias de llamadas concurrentes no equivale al tiempo de pared."
+}

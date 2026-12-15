@@ -1,0 +1,721 @@
+{
+  "qwen3.5:9b|participation_mode|bdns|silver": {
+    "both": {
+      "both": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 3,
+      "unknown": 5
+    }
+  },
+  "qwen3.5:9b|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 8
+    }
+  },
+  "qwen3.5:9b|participation_mode|sedia|silver": {
+    "consortium": {
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "consortium": 5,
+      "unknown": 1
+    }
+  },
+  "qwen3.5:9b|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 3,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 4,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:9b|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 2,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:9b|participation_mode|sedia|gold": {
+    "consortium": {
+      "consortium": 2,
+      "unknown": 0
+    },
+    "unknown": {
+      "consortium": 1,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:9b|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 2
+    }
+  },
+  "qwen3.5:9b|participation_mode|bdns|gold": {
+    "both": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 1
+    }
+  },
+  "qwen3.5:4b|participation_mode|bdns|silver": {
+    "both": {
+      "both": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "individual": {
+      "both": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 2,
+      "individual": 1,
+      "unknown": 5
+    }
+  },
+  "qwen3.5:4b|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 8
+    }
+  },
+  "qwen3.5:4b|participation_mode|sedia|silver": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 1,
+      "consortium": 2,
+      "unknown": 3
+    }
+  },
+  "qwen3.5:4b|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 3,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 4,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:4b|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 0,
+      "mixed": 1,
+      "unknown": 0
+    },
+    "mixed": {
+      "grant": 0,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 2,
+      "mixed": 0,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:4b|participation_mode|sedia|gold": {
+    "consortium": {
+      "consortium": 2,
+      "unknown": 0
+    },
+    "unknown": {
+      "consortium": 0,
+      "unknown": 1
+    }
+  },
+  "qwen3.5:4b|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 2
+    }
+  },
+  "qwen3.5:4b|participation_mode|bdns|gold": {
+    "both": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 1
+    }
+  },
+  "qwen3.5:2b|participation_mode|bdns|silver": {
+    "both": {
+      "both": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "individual": {
+      "both": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 2,
+      "individual": 3,
+      "unknown": 3
+    }
+  },
+  "qwen3.5:2b|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 8
+    }
+  },
+  "qwen3.5:2b|participation_mode|sedia|silver": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 3,
+      "consortium": 3,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:2b|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 3,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 4,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:2b|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 2,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:2b|participation_mode|sedia|gold": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 1,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 1,
+      "consortium": 0,
+      "unknown": 0
+    }
+  },
+  "qwen3.5:2b|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 2
+    }
+  },
+  "qwen3.5:2b|participation_mode|bdns|gold": {
+    "both": {
+      "both": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "unknown": 1
+    }
+  },
+  "qwen3:4b|participation_mode|bdns|silver": {
+    "individual": {
+      "individual": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "individual": 6,
+      "unknown": 2
+    }
+  },
+  "qwen3:4b|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 7,
+      "unknown": 1
+    },
+    "unknown": {
+      "grant": 0,
+      "unknown": 0
+    }
+  },
+  "qwen3:4b|participation_mode|sedia|silver": {
+    "consortium": {
+      "consortium": 0,
+      "unknown": 1
+    },
+    "unknown": {
+      "consortium": 0,
+      "unknown": 6
+    }
+  },
+  "qwen3:4b|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 1,
+      "unknown": 2
+    },
+    "unknown": {
+      "grant": 0,
+      "unknown": 4
+    }
+  },
+  "qwen3:4b|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 0,
+      "unknown": 1
+    },
+    "unknown": {
+      "grant": 2,
+      "unknown": 0
+    }
+  },
+  "qwen3:4b|participation_mode|sedia|gold": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 1,
+      "consortium": 0,
+      "individual": 1,
+      "unknown": 0
+    },
+    "individual": {
+      "both": 0,
+      "consortium": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "consortium": 0,
+      "individual": 0,
+      "unknown": 1
+    }
+  },
+  "qwen3:4b|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 1,
+      "unknown": 1
+    },
+    "unknown": {
+      "grant": 0,
+      "unknown": 0
+    }
+  },
+  "qwen3:4b|participation_mode|bdns|gold": {
+    "both": {
+      "both": 0,
+      "individual": 1,
+      "unknown": 0
+    },
+    "individual": {
+      "both": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "individual": 1,
+      "unknown": 0
+    }
+  },
+  "phi4-mini:latest|participation_mode|bdns|silver": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 1,
+      "consortium": 7,
+      "unknown": 0
+    }
+  },
+  "phi4-mini:latest|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 8
+    }
+  },
+  "phi4-mini:latest|participation_mode|sedia|silver": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 4,
+      "consortium": 2,
+      "unknown": 0
+    }
+  },
+  "phi4-mini:latest|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 3,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 4,
+      "unknown": 0
+    }
+  },
+  "phi4-mini:latest|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 2,
+      "unknown": 0
+    }
+  },
+  "phi4-mini:latest|participation_mode|sedia|gold": {
+    "consortium": {
+      "consortium": 2,
+      "unknown": 0
+    },
+    "unknown": {
+      "consortium": 1,
+      "unknown": 0
+    }
+  },
+  "phi4-mini:latest|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 2
+    }
+  },
+  "phi4-mini:latest|participation_mode|bdns|gold": {
+    "both": {
+      "both": 1,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    }
+  },
+  "gemma4:e4b|participation_mode|bdns|silver": {
+    "both": {
+      "both": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 1,
+      "unknown": 7
+    }
+  },
+  "gemma4:e4b|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 7,
+      "mixed": 1
+    },
+    "mixed": {
+      "grant": 0,
+      "mixed": 0
+    }
+  },
+  "gemma4:e4b|participation_mode|sedia|silver": {
+    "consortium": {
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "consortium": 2,
+      "unknown": 4
+    }
+  },
+  "gemma4:e4b|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 3,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 4,
+      "unknown": 0
+    }
+  },
+  "gemma4:e4b|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 0,
+      "mixed": 1,
+      "unknown": 0
+    },
+    "mixed": {
+      "grant": 0,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 2,
+      "mixed": 0,
+      "unknown": 0
+    }
+  },
+  "gemma4:e4b|participation_mode|sedia|gold": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 2,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 1,
+      "consortium": 0,
+      "unknown": 0
+    }
+  },
+  "gemma4:e4b|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 2
+    }
+  },
+  "gemma4:e4b|participation_mode|bdns|gold": {
+    "both": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 1
+    }
+  },
+  "ministral-3:8b|participation_mode|bdns|silver": {
+    "both": {
+      "both": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "individual": {
+      "both": 0,
+      "individual": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 4,
+      "individual": 4,
+      "unknown": 0
+    }
+  },
+  "ministral-3:8b|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 8
+    }
+  },
+  "ministral-3:8b|participation_mode|sedia|silver": {
+    "both": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 2,
+      "consortium": 4,
+      "unknown": 0
+    }
+  },
+  "ministral-3:8b|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 3,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 4,
+      "unknown": 0
+    }
+  },
+  "ministral-3:8b|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 0,
+      "mixed": 1,
+      "unknown": 0
+    },
+    "mixed": {
+      "grant": 0,
+      "mixed": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 2,
+      "mixed": 0,
+      "unknown": 0
+    }
+  },
+  "ministral-3:8b|participation_mode|sedia|gold": {
+    "consortium": {
+      "consortium": 2,
+      "unknown": 0
+    },
+    "unknown": {
+      "consortium": 1,
+      "unknown": 0
+    }
+  },
+  "ministral-3:8b|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 2
+    }
+  },
+  "ministral-3:8b|participation_mode|bdns|gold": {
+    "both": {
+      "both": 0,
+      "consortium": 1,
+      "unknown": 0
+    },
+    "consortium": {
+      "both": 0,
+      "consortium": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 1,
+      "consortium": 0,
+      "unknown": 0
+    }
+  },
+  "gpt-6-luna|participation_mode|bdns|silver": {
+    "unknown": {
+      "unknown": 8
+    }
+  },
+  "gpt-6-luna|funding_type|bdns|silver": {
+    "grant": {
+      "grant": 8
+    }
+  },
+  "gpt-6-luna|participation_mode|sedia|silver": {
+    "consortium": {
+      "consortium": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "consortium": 1,
+      "unknown": 5
+    }
+  },
+  "gpt-6-luna|funding_type|sedia|silver": {
+    "grant": {
+      "grant": 3,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 4,
+      "unknown": 0
+    }
+  },
+  "gpt-6-luna|funding_type|sedia|gold": {
+    "grant": {
+      "grant": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "grant": 1,
+      "unknown": 1
+    }
+  },
+  "gpt-6-luna|participation_mode|sedia|gold": {
+    "consortium": {
+      "consortium": 0,
+      "unknown": 2
+    },
+    "unknown": {
+      "consortium": 0,
+      "unknown": 1
+    }
+  },
+  "gpt-6-luna|funding_type|bdns|gold": {
+    "grant": {
+      "grant": 2
+    }
+  },
+  "gpt-6-luna|participation_mode|bdns|gold": {
+    "both": {
+      "both": 1,
+      "unknown": 0
+    },
+    "unknown": {
+      "both": 0,
+      "unknown": 1
+    }
+  }
+}

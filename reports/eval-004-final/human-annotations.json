@@ -1,0 +1,218 @@
+[
+  {
+    "case": 1,
+    "pair_id": "fefeb3ef7f010bbc6019",
+    "model": "gpt-6-luna",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "geographic_scope",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 2,
+    "pair_id": "08da4f5ee3597aa47687",
+    "model": "ministral-3:8b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "topics",
+    "human_rating": "indeterminado",
+    "observation": null
+  },
+  {
+    "case": 3,
+    "pair_id": "e6cce63691cbeda1a07f",
+    "model": "phi4-mini:latest",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "sectors",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 4,
+    "pair_id": "77bedb83051e6bae5534",
+    "model": "qwen3:4b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "activities",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 5,
+    "pair_id": "fe25fad0ec7c1ff641ee",
+    "model": "qwen3.5:9b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "summary",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 6,
+    "pair_id": "499827edabfa2728d8c0",
+    "model": "qwen3.5:4b",
+    "identifier": "LIFE-2025-CET-EUCF",
+    "field": "target_entities",
+    "human_rating": "parcialmente_correcto",
+    "observation": null
+  },
+  {
+    "case": 7,
+    "pair_id": "018bd54a29e857b2eaad",
+    "model": "qwen3.5:2b",
+    "identifier": "929253",
+    "field": "summary",
+    "human_rating": "incorrecto",
+    "observation": "El valor de referencia es más rico y detallado."
+  },
+  {
+    "case": 8,
+    "pair_id": "1583ff6b5cb00865c9ac",
+    "model": "gemma4:e4b",
+    "identifier": "929253",
+    "field": "sectors",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 9,
+    "pair_id": "9e1f0c77f91192bac0f8",
+    "model": "qwen3.5:2b",
+    "identifier": "929253",
+    "field": "topics",
+    "human_rating": "parcialmente_correcto",
+    "observation": "Mejor la referencia."
+  },
+  {
+    "case": 10,
+    "pair_id": "24dc916ccbd550ffbc4d",
+    "model": "gemma4:e4b",
+    "identifier": "929253",
+    "field": "target_entities",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 11,
+    "pair_id": "50365760a9535d74ef38",
+    "model": "phi4-mini:latest",
+    "identifier": "929253",
+    "field": "topics",
+    "human_rating": "parcialmente_correcto",
+    "observation": "La referencia es más rica."
+  },
+  {
+    "case": 12,
+    "pair_id": "9e795ccf563b8067fffc",
+    "model": "gemma4:e4b",
+    "identifier": "929253",
+    "field": "summary",
+    "human_rating": "parcialmente_correcto",
+    "observation": "La referencia está más enriquecida."
+  },
+  {
+    "case": 13,
+    "pair_id": "a5738018a6311fa3416a",
+    "model": "qwen3.5:9b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "target_entities",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 14,
+    "pair_id": "6c6a2eed56cd3212827e",
+    "model": "qwen3.5:9b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "sectors",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 15,
+    "pair_id": "f2acf077583584c705d8",
+    "model": "qwen3.5:2b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "geographic_scope",
+    "human_rating": "parcialmente_correcto",
+    "observation": null
+  },
+  {
+    "case": 16,
+    "pair_id": "6e3bb3cfad3ecd3f700a",
+    "model": "qwen3:4b",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "sectors",
+    "human_rating": "incorrecto",
+    "observation": null
+  },
+  {
+    "case": 17,
+    "pair_id": "4933b75b1e23d5ca3605",
+    "model": "phi4-mini:latest",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "target_entities",
+    "human_rating": "parcialmente_correcto",
+    "observation": null
+  },
+  {
+    "case": 18,
+    "pair_id": "4cf989eb39897db229a4",
+    "model": "gpt-6-luna",
+    "identifier": "IMCAP-2027-INFOME",
+    "field": "summary",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 19,
+    "pair_id": "7cbed745c48bfda78519",
+    "model": "qwen3:4b",
+    "identifier": "943733",
+    "field": "activities",
+    "human_rating": "incorrecto",
+    "observation": null
+  },
+  {
+    "case": 20,
+    "pair_id": "3cad684de8c9a669ed7f",
+    "model": "qwen3.5:4b",
+    "identifier": "943733",
+    "field": "geographic_scope",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 21,
+    "pair_id": "cf5a2081db42eea6d791",
+    "model": "gpt-6-luna",
+    "identifier": "943733",
+    "field": "activities",
+    "human_rating": "parcialmente_correcto",
+    "observation": null
+  },
+  {
+    "case": 22,
+    "pair_id": "7939eeae3690cbc9e6f8",
+    "model": "qwen3.5:4b",
+    "identifier": "943733",
+    "field": "topics",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 23,
+    "pair_id": "7f0634e4298a1e1f060a",
+    "model": "ministral-3:8b",
+    "identifier": "943733",
+    "field": "geographic_scope",
+    "human_rating": "correcto",
+    "observation": null
+  },
+  {
+    "case": 24,
+    "pair_id": "79613b790c52c2f3ffa0",
+    "model": "ministral-3:8b",
+    "identifier": "943733",
+    "field": "activities",
+    "human_rating": "parcialmente_correcto",
+    "observation": null
+  }
+]

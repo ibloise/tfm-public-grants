@@ -1,0 +1,3108 @@
+{
+  "status": "partial",
+  "expected_pairs": 960,
+  "effective_pairs": 742,
+  "additional_calls_planned": 160,
+  "additional_calls_attempted": 132,
+  "additional_calls_complete": 123,
+  "additional_calls_error": 9,
+  "calibration_pairs_reused": 24,
+  "pairs_pending": 218,
+  "elapsed_additional_seconds": 729.1671324479976,
+  "estimated_input_tokens_additional": 913356,
+  "reported_input_tokens_additional": 1762267,
+  "reported_output_tokens_additional": 98262,
+  "reported_reasoning_tokens_additional": 3672,
+  "self_evaluation_pairs": [
+    "72fcdd367954f7d5ac7d",
+    "b6a8c6cb56a5a1461034",
+    "64da7c5544b33b8db4f4",
+    "0477ebc14107dd0edaa2",
+    "a215cbabf73e2e53a40c",
+    "e20b9639fb4514b0bc6c",
+    "16ff25bb70322e31cfb3",
+    "1def84840e0fc919bdb3",
+    "b1cbb2ac76a4c02d43c4",
+    "8a4e4aee7820be08a43d",
+    "0cd395388b008c9cb6aa",
+    "2279475abf35eb0f9f62",
+    "4cf989eb39897db229a4",
+    "355cef9ddad348ef387d",
+    "318f2dd5008622f21b5b",
+    "929eeb2433951f0d2c1f",
+    "13ee2ef64ac6d19ee011",
+    "4ae80ec4385e54c5c1e6",
+    "b75f6e7b446bd74fcd97",
+    "933d44379ed07277bd55",
+    "d066893340613dbfe091",
+    "b401e204a5d9fed96843",
+    "f14985a0ba60dc3cac36",
+    "df842cdb57ff52069cab",
+    "c6bea4cdb7cb25471469",
+    "8e8345b02f1f85e0f4e3",
+    "ffc106a9057b872f2214",
+    "cdb97181afa23486cfa4",
+    "15a79463b0c265285fe5",
+    "e02b9f77e7a953af4eab",
+    "7018b6febd0c3cd8634e",
+    "f3e4726ab1f175622373",
+    "3a55fe81c125392e4f21",
+    "91bdb3df65eb4d1ed11d",
+    "862240290db46b2e88ce",
+    "fefeb3ef7f010bbc6019",
+    "060cd5631c88d5fd834f",
+    "0f569a6440aa9aa5e77a",
+    "dee6dd3760f8911305a8",
+    "ffe6d5dd97140f3fec2c",
+    "bbf3566f364323b99f19",
+    "59ef175dbcee8c0e1bb0",
+    "b765e145507105917c83",
+    "1c5402c052573243f9bf",
+    "99f6b76c27e98d826a0f",
+    "b15966f29cd8ddb6adb3",
+    "c4242e6cc9bcad80ed0e",
+    "c1d91cc629ef993508f7",
+    "e0be4ddeb1ad186223aa",
+    "31c8328ec510215ea3c7",
+    "8327eb8a3c9768d90c59",
+    "cf5a2081db42eea6d791",
+    "85fcea8ef4b74ce834a8",
+    "08b6761cb98d96d4ae40",
+    "89c5d8f270130ae27ff1",
+    "e65535ca3d96ebd633a7",
+    "0b6850aca5f7d250dae0",
+    "5f15f64b15bef6716677",
+    "f5bfdb2a37cf48afaa26",
+    "c805f94f2f4ea4d17b6e",
+    "af5f7f31d8459d6e7aea",
+    "82343f1fcef7e629447c",
+    "205af0cde8d671586c51",
+    "642eba4d1e2fc8e487b2",
+    "1f9d45551973199dab3b",
+    "3d202724f2a1813a04c2",
+    "854943a9fb0e5a856e53",
+    "93fb35e224de85fc38ad",
+    "cc36789062df9709eddd",
+    "b8f110b7634d9a84200b",
+    "5b8e489ddb6f90747b03",
+    "2bcb22fa84f05881f7dd",
+    "49f813043aaba56e8399",
+    "1feeebb02387e6873835",
+    "2a7d159b550953c68abe",
+    "495f1493374644b1b22e",
+    "e31119e501115350b621",
+    "93ec10f5331eb35e76af",
+    "b718ef3947bfb8f7a6c1",
+    "7107f80b5a31e9bd484e",
+    "17e23dd688f478ee57e0",
+    "6e06934bd3fc0e0ed2ff",
+    "2e47b8d593028dc93dda",
+    "c390148d40116c39edae",
+    "95be8dbccdb42be456ff",
+    "9a9dfcda650e2a109347",
+    "e0490b3ecc4fab87ab78",
+    "4a567e27f830eb192c13",
+    "258486fbd6740cc6c97a",
+    "818d41282d1e54e01619",
+    "0513bfc8ab8605974bfa",
+    "71caeb0615f62202f416",
+    "d47c0c47ec491c7893bd",
+    "e14aeceda0fe7bb63241",
+    "84752cec35d9f8c9737a",
+    "9260aedc2539104ee83b",
+    "2a64ed621e3d20a839a8",
+    "5ee9eacd2307798e6dc9",
+    "a68a1b05b2064402130f",
+    "3984b364ae2278ccdc46",
+    "0dda490638474e182ecf",
+    "25fc0e6e96ed611351d0",
+    "33194bcc7d70dd187b1e",
+    "175194c407b9d2cfa51e",
+    "86a020b0ff3bef758521",
+    "be295f5f63538d4b5a3d",
+    "ed5fe6125696a77847ed",
+    "30a8811ca1a2d48805f1",
+    "0e0eacd0d586abb1ee99",
+    "bae2a3ca441f4538db6c",
+    "37e860a87a7fa11e0481",
+    "6114ffeeb2cbadc2d649",
+    "923e8d7931328f9bba17",
+    "9b39c5f10ab32badccbb",
+    "ee3a97438873fc5de83c",
+    "6385277627c3ce8aa144",
+    "6ce1a227cf7916f8f8a5",
+    "3913e388f944dc3e5119",
+    "a45f0d8d14c4a6c6c389",
+    "da6506f144b792529860"
+  ],
+  "judge_results": [
+    {
+      "pair_id": "705802c756824037ae98",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "14a7ad3125c1eb6fe488",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "bdda1ed498cb5781ca73",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8b630ff64f9f86833470",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "92cc6156d910fd8089fd",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7b03a99473d8e45bae40",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c046b43bd753733b4961",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f85d9cbaece103af8583",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b132c65596a1032706e2",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1e396cc814022a2a7e89",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "3455df68499342eeaa10",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "bcb08e0354cf3e96aa9d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "819e9044e9e82873ca79",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "0e1fa1b6f31040259788",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d0d0d83970347e28b464",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "09dfac8ae7b70a70fd76",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d68f5e91edb123074ee0",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "08df2f0a119a7a28d253",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "270df333c3cdf19965cc",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d597d1475553acb48735",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f8c001aa575852d07f44",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "5bbb8b28e98d60f520cf",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "069403b82c47ad3b7204",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9d6e07402de01b2f3c35",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d6c17ca4b97f5f491703",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "458e05dfcafc13a1af66",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "5249b8a69409ea28a4fc",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "358f1f5a5721175f4dfd",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "710569ef338b59e2afdb",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0bf1f892817a0088d45f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1e32ca56b07e06de31d3",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "19deabc0100132f38d3b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "37cdad052c7d72d9a32c",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "8747c17b410c4926cc04",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e955409dad1ffdce8a47",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "4fc8863ac5af648e0563",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d9ffc5e39532567236e8",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "2fb65b156475bd9f2513",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "aab65f6efc0247688c86",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c6de9d6d2a4b740a3b67",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f62c91041b885e44cbec",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c6db36891be6eb4d2d59",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "cfaf999298a4e6954c83",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "115a9ab189784321dd1c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f9a97362053533ae68af",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3acda80ca5a9021dfc6b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "4f30a1015b671e4beb9b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "330ca819df24cba6fc6b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e53b4680dec05dba474b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "000c73f2b8580b138eb4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4588946ff1dd8f236724",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "943edeb26f6471d56520",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "fdb897bc441106395c32",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "bd236192755f2cc8a89e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "be5e023928a68e38a844",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "301173b5f8ee58dc7b36",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "3a7445a79aa7e4544158",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "696038bc99147ece7b6f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f6405e02e05a1b4d8ef2",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e600b7a445283258117f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b529c4508193f55f048a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9ed9c1e5a81c7ce04d5b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "df109dce0be4260da4f1",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "3287810a4005c00966a6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ea0d42841b23bb047f21",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7fc75213957ec4a63d75",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "358fbe8ce4753aad5208",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "307f25b5fa948a974d81",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4872de89d86b2a0209a5",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d794c97dbc9550cc3a37",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "6f08a69735ee590685ae",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3252bad06b83ca1e55ea",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e28aa6662233dfb80c53",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2a450b941b7dcbc7ae5b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "68719581874a8c4e3a5e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "6557937a13fe23d1ec5a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "976b7500a6d1ca41deb3",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f3615b6f3fa2671a2f9c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "45c5b0d40df76e2bdd2f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1c05be794a105999287c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "465e24a24f29f449e5d0",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "439994227a3dedc83f4b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "640a09e352ee6be0316e",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "34b787bc42f6f45ac865",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "84fda557ce07c8c031d9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f1594b3df834e6b1f7dc",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "80d7e275e4009b761d15",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "77be6cbc5ea4e5ec9c3b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f15d464505e60a98064f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "9831137de48092a3735c",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f39c6f2742bf411fa3f2",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "fc99aee4c200bed65a92",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7066a70c9bd895c61bf1",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "931cfc1f76bc6ffca726",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e153047a365e1be446fa",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f4bc5d06a1c284a87590",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "9eed511b40c7d82fa2cb",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e864e3e57be6c555254e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a70d8c1b68509204e085",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a53c24abe841ad994cfe",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "b582748aad385ec9180f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "32a3b43edf2694ee8101",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "487fa84678aef668460a",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "bac7b2ec20905b3d4ad4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7498b959f640cbff682b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "78ae6f2fcf540593ae7c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d2f57cd265f5d0571299",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7ef85044ec81dc9dc71a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "8d07441708a510c490af",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a426ceb7c1ea929b5245",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "11c6bbbaabb16214532f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "63640b0836a23b8cbc84",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "9456c5010a9556388c7e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e4e684578b2eb258dff5",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ad37cf905c8d3807e7dd",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "63adb6b20feb5d7f2516",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e6cd7fc239b2ae8f0bee",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "a7ec5cced312f511a2f7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b08bf356bc1643d7ad4d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "57e5aada6522fbff6de9",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "09c42bdb8454342b5af8",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ed3629ac6f54f52d27be",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "f4bc53db375ab0814ee7",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "f225188501ce37fe7660",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "2f6ed06ae35fbc458e43",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1c70028ab15a47060f92",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2a1fdaf2479b3df73c67",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "15c15e7594316e12cffa",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2a4da734a519ad6ab121",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c9ee8ef531593fa87a44",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "61bdad433b2f6592a090",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "ab8ea90e78e9812e9acc",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ccbdbc64c5843b3e2844",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8b64487cdc6a87575040",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "be5362b38cdbd382fe9e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ba095198f02656f82692",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "532bc287a40e48650b94",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "98dc836b7ebdf02f932f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b2c951fa6269f98dc68a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "fa04743500a172c15a77",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8a5e35d5035f6f0ee679",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "825f81066b87cbbd757e",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "43d30f56ebbda662944a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "94307548ab51c1796569",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "3016d589328517107464",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b2fee8511bdfc75db5cb",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6574cc120789f0033bd8",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e6d436a1c81f212629df",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "603121b0d81e972d72ba",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9434b9776c3289ead1c2",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "dae4f7d9e2642a9c93b9",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "68a52f7506000f387868",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "31fab482e1c5f712a8ed",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "767c85ffea462ddbd0ac",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e05e46065207f547a5fb",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f1d35f17b4c527fd82db",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1dd1bb950992180ea78a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "67579d0b517ee9c92dd2",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "a98a0e91f91ecc70e8f5",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "879eaee8071564453f4b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8020caa8ac0f48d15444",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "316c26d5aca0fa0fa7fe",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f2ace1184af9b34c7247",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "6303499abad3fd84fcbe",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "baca8c8719279313963d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "18cd109bad7520698d0d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0a9ef57d496b3a86a60c",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "94d3fb55d384c235365d",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "3c70f7db9d3c9a5f873f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "6cfc9e476aef8e39c994",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "872c39947d4f8a0bbf4d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a35df5ab61c608fe7476",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e8ae13713bde1fc7b180",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1d9bdb938208bbe82d78",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "04d55cf40cfeb5003252",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c873178f342f8cdd9318",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3168c214523d702bf629",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9556fdd8006666d200a6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9811e3610dfc372ce61d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8aafa6b346132c841edc",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "99c3034ec24162287490",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2402f3c32eecee9eebef",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "3bac548747d5294910ac",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ef4414686f9a8ae01430",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f64b1deefb9dd7d81053",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "eab8f662f9b37cf6dd96",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b6f7cd219b15829e2799",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7e7fb704510e2b7aa831",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c54b28e4291dde8a68f7",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e6884f2338a23e37572f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "fd9c331e8ac35aab1c1d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "03f6d96fbf33bb41a7cb",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "d6c2501c066fa1ba316a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c2161743ae5eff2574df",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f9c72fdab62e3e5a94c1",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "a695184285e8ee270b0e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "db5e3d4151cf155c1f61",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c335a4488ba8c13aec9d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "dda87652ae2e34dba0ef",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d77af5677ecef7920379",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "2edcbddc563c9ebfda53",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "42f4caecb00fc676a8f5",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "5688850f2aa5e1610d81",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1e8d471036d2d5b3d127",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "556acaa6bb76bea0a4ba",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3f6927f9c762c6906e8e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0bcf27d8f0fa727759a1",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1684ffddd3856c45948f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1760c75047c715215b46",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "195a15c26dcaa6fa87d1",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "849a5e6f07c2899771d7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "01ac1f99adc8e4872ea9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3ee364663cb8880e6134",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7a3addbc5900e6207b39",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1083e287bb8dbfdc9dd6",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e1f86093e29e111da8bc",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "41d7bfbba20878a97746",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "41926d137cdcdb66654c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9451e4b46bf1e0c41a9e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "55c635219fd242ec496b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "77c2f52dd3f278827a34",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f181884b834060e86f73",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "182caff5b246c8bb5992",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "76279cab598825d978bb",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "0e175fad230b587c0d09",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "7b322972b014996cb8e3",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "8cadc1c72616cf004ea4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "77a83f78b849f991877e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "859ae7c9535cf25cd130",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "a611abf7f923945918de",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b1a2cbdb4deade055a63",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "fc61e0b5e5e1b63ba352",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "bb742904e85bb42caa65",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ec7da0a2b5c5f6774129",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "98c12fa4d0a146f06be4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "153ab430c1f127f07b31",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ad74fdbadec1db36329a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c7a3c31273bad1ea1c2d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0b145dedec55dcbc2aea",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "b4bf07445e75ad1534ac",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "92bf4a3a7a13225549f7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ca8b0ff2163f0e3899a8",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "614e3ca848936b7a5236",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b14f65a8f57484847758",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "05fe0ab0d3f733ca4636",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6cc741e10ae07423f14b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c9a271f2b2a9a2c29e1f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "fb248d13b968fcf6ee39",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "bd28debad15bedbaface",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "f7c8664482958dfc42e8",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a0f364bccc4a8fdc7fcb",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "803dfb7d92bc14353657",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "31ab333626e68fc19b6f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1ec4eb9b8bb84e89fb70",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "65aa105006fa45d6f986",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2886149568c98f1bd95a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "b895799e996e4f4804b1",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "dcd48a0b1c6e9fc84b9e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2d896ffd9f0e4305c777",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a80dd1400a8492cbaa3b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "8da88fa0e4f8ebb0d38c",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "17937c7e3ee7cf07c612",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d988fece704aadfb5848",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "933c7444bd775adb66da",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b04d6aab487dd330ffb9",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "0bbc83f4212d28981814",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f6b8c2308ec93d928c2a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "40c8e9e365eb1bc28573",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "8a34307b95539afe7033",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "815bc7e760f278da451c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c384a19ae4568f0c46ba",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c5eab4289f62cf76ba53",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7fb11f8dc0649898a7e3",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "99ec77d9205b995d9031",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "806f9de619ce558767ae",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8fe097d9c8a126dc250e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "0b526623e8d2bd69d585",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "bc9ff9ec31d636338f6b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "452b0cce0d3bc2caccb3",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "11c38ebcaa58e0881b55",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4a07f96dcfc192c46160",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "461678f12846b28a2597",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "0876d08ff74214d55ed4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "26a21e4dafa083c1866e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9ddaf01e2a7bc1bad909",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "34fd055341e9f4a2c090",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4821b774a99cec8a74b3",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "000a0a5d30b1e6ec25ac",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "8c9b530b7967d253363a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ffeac65a9cb8f1330531",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "65359469c5469992f370",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "e8a18e949b7db69e1f1e",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "258e9c0ae44e66789713",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4a7786ae02ec4b53902e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4a1f71de5210b4d1f546",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "aeda56a57f63007987ea",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "2d39c12c754ba7d632d3",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "29eed35e8985f5d15b86",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "607691e094c873c33ce7",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "9dbd852b9234ebc76d47",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4a299fff223d113f5753",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "54537dfd1a9418459a32",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0c03f3b7dfc412888f21",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "02cdf4cb782e2034590f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8b974f8074efa8fea2de",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a33c8ef4daf30318c40b",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "46c88a58f5a7e36a406f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0884a99da7f1c187b264",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "dd5537cadeb5463a080f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "4841ffd81ce6f32172e1",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "3a323acea51ee648d798",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "edfb757bd245c87fd748",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "dd575ed1bb3dd0d63288",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8e57f80bbf890210fcc4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "28ce08867475fad8f9fb",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "152776066596e35690a7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6a2b32876036891e0fee",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7af3ba13d792f66f39ac",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c6867be67e653683539a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b8a3ce04c632e04a974a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c7074952a4773d7db5e0",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "af9e7e18cb6998ef7328",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "562d9a60ced0d2f75e6a",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "210103b83f8f6ecc647e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "e97ef264a93c92538a20",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "16e757e8b3b33f087508",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "5316545b4c9a8d911d09",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "233c0006cddeaa3f2df9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "fd890108e7d180984d75",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "25c702a87b184e445cfe",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "608bba46404c5e40416e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e9bff3cf7153d824bcfa",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "92e224591c48199c2c08",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "352b9ecbbb9c4e80ed3b",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "94879573f387adeb9a43",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "264cd3a2a629f668fa6a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "5570ac06ad599d6ffe9b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "71d107bc19f509e69d79",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e4184a2eea19f4a62456",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "449c625dc3cccce71f70",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "5aa411d4b237c964adc5",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "7d4cb2144c559b7a628a",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "d95a054490c2d03fa1b2",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "0a2cca919f53c8a7b018",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "f67eec9db6825c4f26de",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "8c7a91c9aaf91df6c41c",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "c8455b3c2ba194432140",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1c51de72ac39e6f969e2",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "ca5322d8769cb5941dc7",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "287592f4b8add998672c",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "bf00ee5a6959b9c996b6",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "e6d3b3496bcd2eeea78f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "9a03e06f001987622626",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "584a839ea3ad41069b38",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "f3dc1b38047ff16ac2fa",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "452b17008fad50efd7bf",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "37226e3455036f7bb10f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "61a94375bb420d62bcd6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6a33c921c2a0f7bc7d21",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "8ac0c9b5a5a641cb7a0e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "4dd6448d74bfc5455960",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "420f7a5793e2a942ba20",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "0c67d594b2cbbe8839bb",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "6d61f52a4fe0630ef7cf",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a0c708b0aea810770c90",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "64814dbf71a247341f9f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "5c4c15ab45a9d2fb5500",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "7e28e5a9468781c357b9",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "dccd9935591d0c066c37",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "ed265c90dd175d9fbb24",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "70d79032e5a711ce8995",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "304219214d6d2300644e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "94e33cbb7f06f2cc1dfc",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "9c2bf3bb13e9090890ef",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "6c596169821af322bf51",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "e84897621e31b709e7df",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "d29051cf889d859188b1",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "86ac5a0e95330b7970d9",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "6cafa7d4baa9e4da3dd2",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "aee854baca0f045baf53",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "cb30a8e37a8f62533294",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "3b88567fe04a1c36c294",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "af61fa009599dfdeffd8",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "6e22996ebe7797aab741",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "8d880632a0add0fe5d72",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "d7fc5c1c92393c397fd5",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "acecb68543da72c4b6a7",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b0a61a14f93b79f29873",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "40861241c25e09a68420",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "ef284925a6a9e9291e33",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b4cd7f4bf3aff6c37d3b",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b2f7ffb5686de395d710",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "fecf1fcf236babcbb9cd",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "61523be9744d8ae16b09",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "a696f7c1f91fe9bd887b",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1c793cdc009985447a5a",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "818b2e38371850bf3938",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "c795a2ceeca150f813e5",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "759cd2285305223c79f1",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "625cf3d2720acbee2919",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "21f739a826e846c1fe61",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "0c2b5bf558dab4234274",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "4a9378c13cb253ec5cc3",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b0df27196d04cbbf7817",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "4fe84d8b1cd959271549",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "440b13af9a0a9d176df1",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "85675ba023a4ef484b89",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "96e933a5654d2c8c4134",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "9a3efeee30ff97dcf9be",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "6715983f81608e017fe1",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "60eba3eac3ed15416305",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "6104b1175f4b4e067750",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b80faa5bc56ad0c7b4a2",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7085c26bc978943d7bee",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "59dd0d1e26e0b28a581f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "fe77f2fbaf8f84a98510",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "a59cbf9449c867c57246",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "ad82c1c78d3b1cb1f36f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1e215f79e1e69d436ce3",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "5b346b24897aaf65c956",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "c7b2c62847ea9def335b",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "b40364f53a709e2f7cfc",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "07e9dbadd1a37109c00f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "e18b39c6ddb4d51aeefa",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "31b68a5e78a95c43edfa",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "3cddba7f4550317957c5",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "d02244c35269065a74fb",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "d6d880304f1b2428ba4c",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1bdb187153a2978df09c",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "60dbf2bf9d339c3cc372",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "72bc27d64e03404602db",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "93dcd284f81e6da2ed9e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "c5fbe004e52b0fb0bcf7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "62aacef279ac44360780",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "86cb3af18e1b4fb4ce02",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e295a686a03c57c703eb",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "cfca74ef29ed0d06bc5c",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c727049ae5013fba4920",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "feee7409fcdde63dd154",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "cd02200e855baa95584d",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "f1a5236a05424ddc5020",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b24b43829cc52110fc2d",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "70e0a36087d4ef2648fa",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "58bb200266adb77012b2",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "ef81d5d76bf23513be44",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "546a83ab55bf2e8df184",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e83d5c1820f288273ba3",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "7fa2245519774c1f998a",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "0333a4c50dde47cd8901",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "134a011b1c0c31a565f3",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "dd4ade92ef064137fe89",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "c4e847889cf11c97df3e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "504f50e4c83b2651ceaa",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "fdd5671806b6e89ce901",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "22e82f8be9e13e81b901",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "df660ba11a4642a3cd07",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b63676848a48f4853131",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "46c98ee768742adac387",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d87e40878d0b0c53c0a3",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "7eab6ef70eaa348cdd46",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "cf7c820e7b3ae40c829d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "de7b181d0bc363d17b44",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4b1407752033d876e8d1",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0c057d78566cda28880d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4fd2ab34a5438e4592e8",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "73459a96c789ed69f3ed",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "663b396ffa6d99844f46",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e5c602a8d88405e7ae72",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "5bb291d679cf7ca01bea",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "57eea5b946a345aca49f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3120e7b7d898cdfd19c8",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a341ce92486e32e158ee",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "b40c9aacdb08b2ad0341",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f47b8aad4dea150c6fc9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "dc2e91442100084595f7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8126778a72a626352613",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "edb2e2e334ef479ecbe8",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f5993ad76ee36e1dd76a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "296b45b76242a7822317",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c8c79369e770c6680c6e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "4612045ce25afb549fee",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c62bba7f260e0e6bd67d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7221d6daab0d10df6b36",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "425b3c395b4eb130f189",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "068966c011d9dd2f80b9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2567399a1d65722d7191",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8718a4fffb9343679149",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "43e836ffc2905b90b3d0",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2a4cabbe08069c3ef5c5",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "9b0177cdc43dfabcd377",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9d8a3b07a4f59d444c15",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "def706d1506853a1c2ee",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "3ce6e36b2868a9128701",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "55356b4b92966bdfa163",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "070359427f63c8c97ca7",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "78c09c1d5f17393a0ffa",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b39c9453356d4c134a7e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9be5fd9a3e8f701af8f5",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "a3a2359bb29a9f1a289e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c610c375ade71948fbaf",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d608df67dd625ab7ea9c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4b3b8d4e0b2492ba70d6",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "ef7b2c9dea14ea836f78",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0427bbafee3120a27c08",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "63bfe1e4ba741f772511",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7f5ce91562fb9cf0c9a2",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7176b97b998fb448589f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "615fc561b23b62327d4e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7decbe1f206a67114d0e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c5b61ceb791da6c44e33",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c2a9d59488e1b978f9c0",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b42905b14bbe87d3e430",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a1bf04e93cb1ac91479b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "5858905c208e6b73b04c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2a851281f1b9adb29fa6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "60b3e1fef874ebdf61aa",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1175d1b484ed5f5fa31d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a63347e0feb1050f2c27",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b97a0c191f1638cebc55",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9beeea82ad7ad60ea62e",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "df32b046d563f77bb6c1",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0bdad9c6581e249611e4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "89d9b8de842670fb8152",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8226a68046132112703e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f3925b838fdb92f3675e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "64fded690243d2f216e1",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9113512b09963fa77b5e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "33d02fd973c92db24ddf",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "53f7e4045e79b1474951",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0994cd74d09b78587d05",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "019996e190096ff253ef",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "faf38afad6f220254086",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d5a45419a98dc6f032b4",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1dfdbaff2e4a2a4d831b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3c08c18caa1caae02f19",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "effc2eb41e486d572b9b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "66f1410d053ab70db0e8",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7f6c877bdb0003e28781",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "bd96bd194ff9692e1528",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e9a2504af344df6879aa",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "3421a83feaf0b6bde863",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f574c9550bcbc490addc",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "56db32ed645ccbad476b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "ca37632f68751b2f9875",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "148fb99c511881491155",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "754c042dd8a7502e6c2b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "661a2fe2c929d59c62a7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d3017d07896e96e042c9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7eea77f8e7cda926c032",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "0f75c367dc0496fa912e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "32ca4b0fb3c80e740ced",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "069d665db8ad7f78bca8",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "89cbcbbe9c099a30bddb",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "409a2530daa471c77ea8",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "e05aa2d316003336650b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d124ada4c4e66c2a6c59",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7a5ad0c493001ea908f5",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "f32d7a1e57b0a340fc5e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "97a4d73ead16c28c8a5d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8f4f81097ae70d72c332",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "6f54ac9c93bf3e201209",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "276849ef88be51db16d6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ab432d6db9a2efb22e7b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "09123a6e92825b8fdf08",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "12de3d7439d67cafd93a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d004e0905199fa17b072",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "c1dbf02243fc8cfe2fc4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "34316bafc744d8591c4d",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "085d828117b842d0d190",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ed4cae55213f30144b90",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "836cb2738c8da4270e77",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "ee19eea6cde483aad3ab",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9812ae0db3ce0250e5e9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c699fbfd28b3ed8ba609",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "51eb77a49db498d66c59",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e76b3fbd7ad0cb87d51a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "90d0d9a3654b0df6e004",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1615d9c7b3376bda9451",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1678d95ce8b13f73f5b2",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a069138edc5b28465701",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "0ae65bc7bc630162ef53",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d46e6b4fc149355b1b94",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "4c5cb781212f3737b377",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "cc51482cac31196811c9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6e4c95bb75a5af1cae27",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "be3944d40b6fd165c561",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "1017fa802e8c6b834d29",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "59449d9888ea4878f228",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "361c2d24139fee5f1980",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "749d6a929a3d0af9f075",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "eca15cc0bb092600b359",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "83395e6cc6153998c5f4",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "2a07f9cfc75fb169cbcd",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d3d4fe09022969be8382",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f9efd4fa1c410035d849",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1c7ac050af639b5ec537",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7ddbbc460ee138cc7ded",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "aa7157080b3bee0ab54d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "654ab6f486862c81d83f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "bd8a42113ea4db1ee57b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "98e51579218782102191",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "4ab23f48e1c2ec521e9c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6c8c5a3c5ca7f60877ed",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "969b2beba9d16de274b4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "2622803157ee5f853675",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c82bee72ade5a05f4b62",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "7b2ed549161bd427ffc6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "952811bddd78bacabd04",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "dd1c3d90bc27f1f86f45",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "2a45fd38db545ee49548",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "904d737ef9d3d897d655",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "51ca2aff26de2e563ca0",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8900c2c87aaaf5d32f00",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "04acb731d91d9e84b41a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "faf3ed4f84a3cc7b3ee1",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "18cb0cc36192c87e0cc4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e20210e52cd5facd5ef0",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "3ece655a3feca6c147f5",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "91571c03c6a48d7a6d6e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f146f6b621a84943d71d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "683830a2ab47731d40eb",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1607b331b87315c0ee1d",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6b870b60cc7fd3668c28",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "d5b56fce2316e94a549f",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "e57e0c4c47af936ab585",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "63c0a1690cf0a8dac304",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "817626f087521b00bfd9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "995ba16663b713ad5c2b",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "88414ebfc83b5e516f3f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "c6ad5ac1227ee8abf373",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1e55351690f21f627212",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "57e6d1607a9d360bb331",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "650f3e0e1fecb6d80945",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "faa26591e685b4ecf7db",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "dc6dbde9bd491ec05fb0",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a79972780d175f3940a9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f458a638572c5d7ab730",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "bba9805bcd3a713e6aa1",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ed60207c934b03cbc1ec",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "b60f3bf95707934c2302",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "60fe49d69c04987dde50",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "8d0659af15227df3034b",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "27161dc3e2356cdac4b9",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "204090830fa271f4f8e1",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7ca1d33d5638f22039b7",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0a9844f2db4f5a16d414",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "18a28be2b176e80adcb2",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ece8dd910f7d55e308a5",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6b1c86451ae257c1844d",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "bdad6a24b1a99965b386",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "7b17adeda2dab2ca7040",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "1069a6c82415bd9395af",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "765a3f7864ff22d8b004",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f9a76abe9e65903b1ffe",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "a7ed627ef01acd7054ac",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "727a2ca41e818773bca0",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "2c10d95e6b086945ec8a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e0a2bf5bbb33d73d89a6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "24be7ebf0103390169cf",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "6531c2e1539231f91d49",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "5ef3d386a1f03def2e70",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "6885a9b5043800b6d5e8",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1a0b0ad2905b85e7f91e",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "bd7d2fefa64cb62d1d60",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "12ba946445c4a5f089d6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "5c35df09770754addd0f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "ca40c68c1970ab92dd78",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8d658e1b76b5e719f328",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "505c9168e98b1f93a227",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b67658d3a8faa98da182",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "34548a7c5d40bbeb8d84",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "af4c7ea202cd11d33178",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "261e0886da4cf6ee6031",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "be0e5b1527d168ae4b52",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4f51dc0bfe9a360098d4",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9e58c5ab7ed75269e0d3",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "9661032aa10971caaaa9",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "426ca86e3df1c7096070",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "88fa322c9cb21cf7bfbd",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "044e74d586ea2b80a24a",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "3ae88910e1e88134279f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "fdec8687f22737090007",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "44fb87a4caaf7811b14c",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "e1be662cfabe2f62787d",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "f00b94486ab07b376a7e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "416cb985a4800d2b0d79",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "89f47c1404b07fd9b06e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "73acd72b892f6a5c2334",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "840882c4ed4ce90f7567",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9f202faad088ec776c01",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "382bf12990f9b620d49f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "d5a4e8bae48bb357c594",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e354338c8f3d6ab00e6f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c7643a59b1957b773d49",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "ee1d42ae3535224784d8",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "502df73f478461ef2ac5",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "a6c4dbd9aa7060ab8b2a",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "469aa67c123f1b7d41b8",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "51329e23db51dfbd7c9e",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "10c39332fbb4f0549886",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "84cff151f6fbef6d6223",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "74e253950388cd00dbc6",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "66736aabca7d5a2dc7ed",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "ca996569befb66bd88f9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "b57532aa31cfd47bdb65",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "4f321695b3890e6739cf",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c7b303bd6167158ea2b7",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "efa760f47e39c4b1c4f6",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "4a3c067dcbce597d8cb5",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "8f44d95475af0dc84ca5",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "c000022aa14b74578ccb",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f677c401722f00e87a85",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e040c5bd57dfcede7a0e",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4afda105a2b2797423c9",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "72df15e6db7fe8bb5762",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "0614819b6ef2f5298f32",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f1d36579a067ec8a860c",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "f32de9a10faedcf16ed8",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "fefeb3ef7f010bbc6019",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "08da4f5ee3597aa47687",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "e6cce63691cbeda1a07f",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "77bedb83051e6bae5534",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "fe25fad0ec7c1ff641ee",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "499827edabfa2728d8c0",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "018bd54a29e857b2eaad",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "9e1f0c77f91192bac0f8",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "1583ff6b5cb00865c9ac",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "24dc916ccbd550ffbc4d",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "9e795ccf563b8067fffc",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "50365760a9535d74ef38",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "a5738018a6311fa3416a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "6c6a2eed56cd3212827e",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "f2acf077583584c705d8",
+      "rating": "indeterminado"
+    },
+    {
+      "pair_id": "6e3bb3cfad3ecd3f700a",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "4933b75b1e23d5ca3605",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "4cf989eb39897db229a4",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "7cbed745c48bfda78519",
+      "rating": "incorrecto"
+    },
+    {
+      "pair_id": "3cad684de8c9a669ed7f",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "7939eeae3690cbc9e6f8",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "cf5a2081db42eea6d791",
+      "rating": "parcialmente_correcto"
+    },
+    {
+      "pair_id": "7f0634e4298a1e1f060a",
+      "rating": "correcto"
+    },
+    {
+      "pair_id": "79613b790c52c2f3ffa0",
+      "rating": "parcialmente_correcto"
+    }
+  ]
+}
