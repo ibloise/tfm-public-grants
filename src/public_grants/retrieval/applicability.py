@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-POLICY_VERSION = "call-section-applicability-v2"
+POLICY_VERSION = "call-section-applicability-v3-target-priority"
 _CALL_KEY = re.compile(
     r"(?<![A-Z0-9])(?:HORIZON-[A-Z0-9]+-(?P<year>\d{4})-\d{2}-)?(?P<family>[A-Z][A-Z0-9]{2,})-(?P<number>\d{2})(?:-[A-Z0-9]+)*(?![A-Z0-9])",
     re.IGNORECASE,
@@ -50,6 +50,28 @@ def classify_call_applicability(identifier, section_hierarchy=None, locator=None
     return _classification(
         "unknown", "no_explicit_call_scope_in_section_or_context", None
     )
+
+
+def reserve_target_call_result(ranked_ids, target_ranked_ids, limit):
+    """Keep the best target-call chunk in a bounded result when available."""
+    ranked = list(dict.fromkeys(ranked_ids))
+    selected = ranked[: max(0, limit)]
+    target = next(iter(dict.fromkeys(target_ranked_ids)), None)
+    if target is None or target in selected or limit <= 0:
+        return selected, False
+    if selected:
+        selected[-1] = target
+    else:
+        selected.append(target)
+    return selected, True
+
+
+def filter_other_call_chunks(candidate_ids, applicability_by_chunk):
+    """Keep target, general, and unknown chunks; exclude only other calls."""
+    return [
+        chunk_id for chunk_id in candidate_ids
+        if (applicability_by_chunk.get(chunk_id) or {}).get("classification") != "other_call"
+    ]
 
 
 def _classification(name, basis, directly_applicable):
