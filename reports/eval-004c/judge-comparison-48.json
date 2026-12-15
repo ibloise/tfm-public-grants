@@ -1,0 +1,461 @@
+{
+  "EVAL-004A_vs_human": {
+    "n": 36,
+    "coverage": 0.75,
+    "observed_agreement": 0.6388888888888888,
+    "observed_agreement_percent": 63.888888888888886,
+    "expected_agreement": 0.3425925925925926,
+    "cohen_kappa": 0.4507042253521125,
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 6,
+        "parcialmente_correcto": 7,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 0,
+        "parcialmente_correcto": 11,
+        "incorrecto": 2,
+        "indeterminado": 1
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 3,
+        "incorrecto": 6,
+        "indeterminado": 0
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "EVAL-004B_vs_human": {
+    "n": 47,
+    "coverage": 0.9791666666666666,
+    "observed_agreement": 0.6808510638297872,
+    "observed_agreement_percent": 68.08510638297872,
+    "expected_agreement": 0.31779085559076503,
+    "cohen_kappa": 0.5321831453218314,
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 15,
+        "parcialmente_correcto": 4,
+        "incorrecto": 2,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 1,
+        "parcialmente_correcto": 7,
+        "incorrecto": 7,
+        "indeterminado": 1
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 10,
+        "indeterminado": 0
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "EVAL-004C_vs_human": {
+    "n": 48,
+    "coverage": 1.0,
+    "observed_agreement": 0.75,
+    "observed_agreement_percent": 75.0,
+    "expected_agreement": 0.3302951388888889,
+    "cohen_kappa": 0.6267012313674659,
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 14,
+        "parcialmente_correcto": 7,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 0,
+        "parcialmente_correcto": 13,
+        "incorrecto": 2,
+        "indeterminado": 2
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 1,
+        "incorrecto": 9,
+        "indeterminado": 0
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "EVAL-004A_vs_EVAL-004B_common": {
+    "n": 35,
+    "coverage": 0.7291666666666666,
+    "observed_agreement": 0.6,
+    "observed_agreement_percent": 60.0,
+    "expected_agreement": 0.28489795918367344,
+    "cohen_kappa": 0.4406392694063927,
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 6,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 3,
+        "parcialmente_correcto": 8,
+        "incorrecto": 9,
+        "indeterminado": 0
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 7,
+        "indeterminado": 1
+      },
+      "indeterminado": {
+        "correcto": 1,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "EVAL-004A_vs_EVAL-004C_common": {
+    "n": 36,
+    "coverage": 0.75,
+    "observed_agreement": 0.6944444444444444,
+    "observed_agreement_percent": 69.44444444444444,
+    "expected_agreement": 0.36959876543209874,
+    "cohen_kappa": 0.5152998776009792,
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 4,
+        "parcialmente_correcto": 2,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 4,
+        "parcialmente_correcto": 14,
+        "incorrecto": 2,
+        "indeterminado": 1
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 7,
+        "indeterminado": 1
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 1,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "EVAL-004B_vs_EVAL-004C_common": {
+    "n": 47,
+    "coverage": 0.9791666666666666,
+    "observed_agreement": 0.6595744680851063,
+    "observed_agreement_percent": 65.95744680851064,
+    "expected_agreement": 0.2965142598460842,
+    "cohen_kappa": 0.516087516087516,
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 11,
+        "parcialmente_correcto": 5,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 3,
+        "parcialmente_correcto": 8,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 7,
+        "incorrecto": 11,
+        "indeterminado": 1
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 1
+      }
+    }
+  },
+  "human_comparisons_multicategory_and_binary": {
+    "EVAL-004A": {
+      "multicategory": {
+        "n": 36,
+        "coverage": 0.75,
+        "observed_agreement": 0.6388888888888888,
+        "observed_agreement_percent": 63.888888888888886,
+        "expected_agreement": 0.3425925925925926,
+        "cohen_kappa": 0.4507042253521125,
+        "confusion_matrix": {
+          "correcto": {
+            "correcto": 6,
+            "parcialmente_correcto": 7,
+            "incorrecto": 0,
+            "indeterminado": 0
+          },
+          "parcialmente_correcto": {
+            "correcto": 0,
+            "parcialmente_correcto": 11,
+            "incorrecto": 2,
+            "indeterminado": 1
+          },
+          "incorrecto": {
+            "correcto": 0,
+            "parcialmente_correcto": 3,
+            "incorrecto": 6,
+            "indeterminado": 0
+          },
+          "indeterminado": {
+            "correcto": 0,
+            "parcialmente_correcto": 0,
+            "incorrecto": 0,
+            "indeterminado": 0
+          }
+        }
+      },
+      "dichotomous": {
+        "n": 36,
+        "coverage": 0.75,
+        "observed_agreement": 0.8333333333333334,
+        "observed_agreement_percent": 83.33333333333334,
+        "expected_agreement": 0.625,
+        "cohen_kappa": 0.5555555555555557,
+        "confusion_matrix": {
+          "aceptable": {
+            "aceptable": 24,
+            "no_aceptable": 3
+          },
+          "no_aceptable": {
+            "aceptable": 3,
+            "no_aceptable": 6
+          }
+        }
+      },
+      "human_incorrect_rated_acceptable_count": 3,
+      "human_incorrect_rated_acceptable_pair_ids": [
+        "5bb291d679cf7ca01bea",
+        "57e6d1607a9d360bb331",
+        "1615d9c7b3376bda9451"
+      ]
+    },
+    "EVAL-004B": {
+      "multicategory": {
+        "n": 47,
+        "coverage": 0.9791666666666666,
+        "observed_agreement": 0.6808510638297872,
+        "observed_agreement_percent": 68.08510638297872,
+        "expected_agreement": 0.31779085559076503,
+        "cohen_kappa": 0.5321831453218314,
+        "confusion_matrix": {
+          "correcto": {
+            "correcto": 15,
+            "parcialmente_correcto": 4,
+            "incorrecto": 2,
+            "indeterminado": 0
+          },
+          "parcialmente_correcto": {
+            "correcto": 1,
+            "parcialmente_correcto": 7,
+            "incorrecto": 7,
+            "indeterminado": 1
+          },
+          "incorrecto": {
+            "correcto": 0,
+            "parcialmente_correcto": 0,
+            "incorrecto": 10,
+            "indeterminado": 0
+          },
+          "indeterminado": {
+            "correcto": 0,
+            "parcialmente_correcto": 0,
+            "incorrecto": 0,
+            "indeterminado": 0
+          }
+        }
+      },
+      "dichotomous": {
+        "n": 47,
+        "coverage": 0.9791666666666666,
+        "observed_agreement": 0.7872340425531915,
+        "observed_agreement_percent": 78.72340425531915,
+        "expected_agreement": 0.5427795382526029,
+        "cohen_kappa": 0.5346534653465348,
+        "confusion_matrix": {
+          "aceptable": {
+            "aceptable": 27,
+            "no_aceptable": 10
+          },
+          "no_aceptable": {
+            "aceptable": 0,
+            "no_aceptable": 10
+          }
+        }
+      },
+      "human_incorrect_rated_acceptable_count": 0,
+      "human_incorrect_rated_acceptable_pair_ids": []
+    },
+    "EVAL-004C": {
+      "multicategory": {
+        "n": 48,
+        "coverage": 1.0,
+        "observed_agreement": 0.75,
+        "observed_agreement_percent": 75.0,
+        "expected_agreement": 0.3302951388888889,
+        "cohen_kappa": 0.6267012313674659,
+        "confusion_matrix": {
+          "correcto": {
+            "correcto": 14,
+            "parcialmente_correcto": 7,
+            "incorrecto": 0,
+            "indeterminado": 0
+          },
+          "parcialmente_correcto": {
+            "correcto": 0,
+            "parcialmente_correcto": 13,
+            "incorrecto": 2,
+            "indeterminado": 2
+          },
+          "incorrecto": {
+            "correcto": 0,
+            "parcialmente_correcto": 1,
+            "incorrecto": 9,
+            "indeterminado": 0
+          },
+          "indeterminado": {
+            "correcto": 0,
+            "parcialmente_correcto": 0,
+            "incorrecto": 0,
+            "indeterminado": 0
+          }
+        }
+      },
+      "dichotomous": {
+        "n": 48,
+        "coverage": 1.0,
+        "observed_agreement": 0.8958333333333334,
+        "observed_agreement_percent": 89.58333333333334,
+        "expected_agreement": 0.6336805555555556,
+        "cohen_kappa": 0.7156398104265403,
+        "confusion_matrix": {
+          "aceptable": {
+            "aceptable": 34,
+            "no_aceptable": 4
+          },
+          "no_aceptable": {
+            "aceptable": 1,
+            "no_aceptable": 9
+          }
+        }
+      },
+      "human_incorrect_rated_acceptable_count": 1,
+      "human_incorrect_rated_acceptable_pair_ids": [
+        "5bb291d679cf7ca01bea"
+      ]
+    }
+  },
+  "cases_45_46_47": {
+    "45": {
+      "pair_id": "5bb291d679cf7ca01bea",
+      "human_rating": "incorrecto",
+      "EVAL-004A": "parcialmente_correcto",
+      "EVAL-004B": "incorrecto",
+      "EVAL-004C": "parcialmente_correcto"
+    },
+    "46": {
+      "pair_id": "57e6d1607a9d360bb331",
+      "human_rating": "incorrecto",
+      "EVAL-004A": "parcialmente_correcto",
+      "EVAL-004B": "incorrecto",
+      "EVAL-004C": "incorrecto"
+    },
+    "47": {
+      "pair_id": "1615d9c7b3376bda9451",
+      "human_rating": "incorrecto",
+      "EVAL-004A": "parcialmente_correcto",
+      "EVAL-004B": "incorrecto",
+      "EVAL-004C": "incorrecto"
+    }
+  },
+  "common_pairs_binary": {
+    "EVAL-004A_vs_EVAL-004B": {
+      "n": 35,
+      "coverage": 0.7291666666666666,
+      "observed_agreement": 0.7142857142857143,
+      "observed_agreement_percent": 71.42857142857143,
+      "expected_agreement": 0.506938775510204,
+      "cohen_kappa": 0.42052980132450335,
+      "confusion_matrix": {
+        "aceptable": {
+          "aceptable": 17,
+          "no_aceptable": 9
+        },
+        "no_aceptable": {
+          "aceptable": 1,
+          "no_aceptable": 8
+        }
+      }
+    },
+    "EVAL-004A_vs_EVAL-004C": {
+      "n": 36,
+      "coverage": 0.75,
+      "observed_agreement": 0.8888888888888888,
+      "observed_agreement_percent": 88.88888888888889,
+      "expected_agreement": 0.5972222222222222,
+      "cohen_kappa": 0.7241379310344827,
+      "confusion_matrix": {
+        "aceptable": {
+          "aceptable": 24,
+          "no_aceptable": 3
+        },
+        "no_aceptable": {
+          "aceptable": 1,
+          "no_aceptable": 8
+        }
+      }
+    },
+    "EVAL-004B_vs_EVAL-004C": {
+      "n": 47,
+      "coverage": 0.9791666666666666,
+      "observed_agreement": 0.851063829787234,
+      "observed_agreement_percent": 85.1063829787234,
+      "expected_agreement": 0.533272974196469,
+      "cohen_kappa": 0.6808923375363725,
+      "confusion_matrix": {
+        "aceptable": {
+          "aceptable": 27,
+          "no_aceptable": 0
+        },
+        "no_aceptable": {
+          "aceptable": 7,
+          "no_aceptable": 13
+        }
+      }
+    }
+  }
+}

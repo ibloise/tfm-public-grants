@@ -1,0 +1,204 @@
+{
+  "coverage": {
+    "eval004a_validation": {
+      "effective_pairs": 36,
+      "planned_pairs": 48,
+      "coverage": 0.75
+    },
+    "eval004c_validation": {
+      "effective_pairs": 48,
+      "planned_pairs": 48,
+      "coverage": 1.0
+    }
+  },
+  "eval004a_vs_eval004c_common_pairs": {
+    "n": 36,
+    "agreement": 0.6944444444444444,
+    "cohen_kappa": 0.5152998776009792,
+    "comparison_matrix_eval004a_rows_eval004b_columns": {
+      "correcto": {
+        "correcto": 4,
+        "parcialmente_correcto": 2,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 4,
+        "parcialmente_correcto": 14,
+        "incorrecto": 2,
+        "indeterminado": 1
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 7,
+        "indeterminado": 1
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 1,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "eval004c_all_human_evaluable_pairs": {
+    "n": 48,
+    "multicategory": {
+      "n": 48,
+      "observed_agreement": 0.75,
+      "observed_agreement_percent": 75.0,
+      "expected_agreement": 0.3302951388888889,
+      "cohen_kappa": 0.6267012313674659,
+      "confusion_matrix_human_rows_judge_columns": {
+        "correcto": {
+          "correcto": 14,
+          "parcialmente_correcto": 7,
+          "incorrecto": 0,
+          "indeterminado": 0
+        },
+        "parcialmente_correcto": {
+          "correcto": 0,
+          "parcialmente_correcto": 13,
+          "incorrecto": 2,
+          "indeterminado": 2
+        },
+        "incorrecto": {
+          "correcto": 0,
+          "parcialmente_correcto": 1,
+          "incorrecto": 9,
+          "indeterminado": 0
+        },
+        "indeterminado": {
+          "correcto": 0,
+          "parcialmente_correcto": 0,
+          "incorrecto": 0,
+          "indeterminado": 0
+        }
+      }
+    },
+    "dichotomous_correct_or_partial_vs_incorrect_or_undetermined": {
+      "n": 48,
+      "observed_agreement": 0.8958333333333334,
+      "observed_agreement_percent": 89.58333333333334,
+      "expected_agreement": 0.6336805555555556,
+      "cohen_kappa": 0.7156398104265403,
+      "confusion_matrix_human_rows_judge_columns": {
+        "aceptable": {
+          "aceptable": 34,
+          "no_aceptable": 4
+        },
+        "no_aceptable": {
+          "aceptable": 1,
+          "no_aceptable": 9
+        }
+      }
+    },
+    "incorrect_human_rated_acceptable_by_judge_count": 1,
+    "incorrect_human_rated_acceptable_by_judge_pair_ids": [
+      "5bb291d679cf7ca01bea"
+    ],
+    "confusion_matrix": {
+      "correcto": {
+        "correcto": 14,
+        "parcialmente_correcto": 7,
+        "incorrecto": 0,
+        "indeterminado": 0
+      },
+      "parcialmente_correcto": {
+        "correcto": 0,
+        "parcialmente_correcto": 13,
+        "incorrecto": 2,
+        "indeterminado": 2
+      },
+      "incorrecto": {
+        "correcto": 0,
+        "parcialmente_correcto": 1,
+        "incorrecto": 9,
+        "indeterminado": 0
+      },
+      "indeterminado": {
+        "correcto": 0,
+        "parcialmente_correcto": 0,
+        "incorrecto": 0,
+        "indeterminado": 0
+      }
+    }
+  },
+  "cases_45_46_47": {
+    "45": {
+      "pair_id": "5bb291d679cf7ca01bea",
+      "human_rating": "incorrecto",
+      "eval004a_rating": "parcialmente_correcto",
+      "eval004c_rating": "parcialmente_correcto",
+      "result": {
+        "field": "activities",
+        "rating": "parcialmente_correcto",
+        "reference_relation": "partial_overlap",
+        "error_types": [
+          "omission",
+          "unsupported_claim"
+        ],
+        "reference_issue": false,
+        "justification": "Monitorización coincide con la actividad explícita del título, y la I+D+i es compatible con el marco general del programa. Omite reducir la contaminación atmosférica agrícola y «Implementation of results» no está respaldado por la evidencia específica del topic.",
+        "evidence_chunk_ids": [
+          "d8fa086d544331b68a83df30e932b63095adf6a9b88cfc12be4f3d615248687c"
+        ],
+        "score": 0.5,
+        "pair_id": "5bb291d679cf7ca01bea"
+      },
+      "note": null
+    },
+    "46": {
+      "pair_id": "57e6d1607a9d360bb331",
+      "human_rating": "incorrecto",
+      "eval004a_rating": "parcialmente_correcto",
+      "eval004c_rating": "incorrecto",
+      "result": {
+        "field": "topics",
+        "rating": "incorrecto",
+        "reference_relation": "candidate_less_informative",
+        "error_types": [
+          "omission",
+          "field_mismatch"
+        ],
+        "reference_issue": false,
+        "justification": "El código identifica la convocatoria, pero no expresa sus temas sustantivos. El contexto apunta a iniciativas conjuntas EUROCLUSTERS para la recuperación europea; la referencia añade cooperación e innovación empresarial, mientras que los fragmentos disponibles no desarrollan esos temas con suficiente detalle para validar la lista completa.",
+        "evidence_chunk_ids": [
+          "5baf97e15928d26bece034f44fcfe557b2c653200c3b2a840c26036a63ae6d50"
+        ],
+        "score": 0.0,
+        "pair_id": "57e6d1607a9d360bb331"
+      },
+      "note": null
+    },
+    "47": {
+      "pair_id": "1615d9c7b3376bda9451",
+      "human_rating": "incorrecto",
+      "eval004a_rating": "parcialmente_correcto",
+      "eval004c_rating": "incorrecto",
+      "result": {
+        "field": "topics",
+        "rating": "incorrecto",
+        "reference_relation": "candidate_less_informative",
+        "error_types": [
+          "omission",
+          "field_mismatch"
+        ],
+        "reference_issue": false,
+        "justification": "El identificador de la convocatoria no caracteriza los temas centrales explícitos en el título: contaminación atmosférica agrícola y su monitorización y reducción. La referencia recoge esos temas; el código aporta una etiqueta amplia de programa, no un sustituto sustantivo.",
+        "evidence_chunk_ids": [],
+        "score": 0.0,
+        "pair_id": "1615d9c7b3376bda9451"
+      },
+      "note": null
+    }
+  },
+  "ratings": {
+    "parcialmente_correcto": 21,
+    "incorrecto": 11,
+    "correcto": 14,
+    "indeterminado": 2
+  },
+  "failures": []
+}
