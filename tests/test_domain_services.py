@@ -246,7 +246,7 @@ def test_investigation_iteration_budget_is_shared_by_the_conversational_turn(tmp
     engine.dispose()
 
 
-def test_failed_investigation_can_resume_from_a_later_conversation(tmp_path):
+def test_interrupted_investigation_can_resume_from_a_later_conversation(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     with knowledge.sessions.begin() as s:
         first_conversation=Conversation(id='conversation-before-retry',state={})
@@ -257,7 +257,7 @@ def test_failed_investigation_can_resume_from_a_later_conversation(tmp_path):
     failed=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
         provider=ActionSequenceProvider([{'action':'unknown','arguments':{}} for _ in range(3)]),
         model='synthetic-agent',max_iterations=5,conversation_id='conversation-before-retry',turn_id='turn-before-retry')
-    assert failed['status']=='failed'
+    assert failed['status']=='interrupted'
     same_turn_provider=ActionSequenceProvider([])
     same_turn=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
         provider=same_turn_provider,model='synthetic-agent',max_iterations=5,
@@ -277,7 +277,7 @@ def test_failed_investigation_can_resume_from_a_later_conversation(tmp_path):
     engine.dispose()
 
 
-def test_investigator_records_supported_partial_findings_and_rejects_unsupported_conclusion(tmp_path):
+def test_investigator_preserves_unverified_conclusion_and_marks_grounding_issue(tmp_path):
     pipe,engine=build(tmp_path);pipe.acquire();pipe.sync();knowledge=KnowledgeService(retrieval=pipe.retrieval, storage=pipe.storage)
     grant=knowledge.get_grant('bdns','B-1');rows=knowledge.search_chunks('requisitos memoria',grant_id=grant['id'],limit=3)
     knowledge.search_chunks=lambda query,**filters: rows
@@ -287,13 +287,16 @@ def test_investigator_records_supported_partial_findings_and_rejects_unsupported
             'kind':'requirement','obligation':'mandatory','evidence_ids':['E001']}],
             'pending_questions':['¿Qué formato debe tener?'],'coverage_status':'insufficient'}}},
         {'action':'finish_evaluation','arguments':{'status':'partial',
-            'conclusion':'La documentación solicita una memoria técnica según F001.'}}])
+            'conclusion':'La documentación solicita una memoria técnica según F001.\n\nEl plazo no consta en el fragmento consultado (F999).'}}])
     result=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='Investigar memoria técnica',
         provider=provider,model='synthetic-agent',max_iterations=5)
     assert result['status']=='partial'
     assert result['findings'][0]['references'][0]['evidence_id']=='E001'
     assert result['pending_questions']==['¿Qué formato debe tener?']
     assert 'F001' in result['conclusion']
+    assert 'El plazo no consta' in result['conclusion']
+    assert 'F999' in result['conclusion']
+    assert result['grounding_issues']
 
     unsupported=ActionSequenceProvider([
         _search_action('requisitos memoria'),
@@ -304,7 +307,9 @@ def test_investigator_records_supported_partial_findings_and_rejects_unsupported
     rejected=investigate(knowledge=knowledge,source='bdns',identifier='B-1',objective='¿Se prohíben entidades extranjeras?',
         provider=unsupported,model='synthetic-agent',max_iterations=5)
     assert rejected['status']=='partial'
-    assert 'prohíbe entidades extranjeras' not in rejected['conclusion']
+    assert 'prohíbe entidades extranjeras' in rejected['conclusion']
+    assert 'quedan sin verificar' in rejected['conclusion']
+    assert rejected['grounding_issues']
     assert rejected['findings']
     engine.dispose()
 

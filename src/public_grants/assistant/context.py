@@ -118,13 +118,14 @@ def build_context(
         "recent_tool_result": _context_tool_result(recent),
         "available_tools": {
             "search_calls": {
-                "description": "Recupera candidatos. La búsqueda no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para BDNS usa el número oficial (se aceptan 876727, BDNS 876727, BDNS:876727 y BDNS-876727); para SEDIA/Horizon conserva el identificador completo. Incluye filters.identifier solo si tienes un identificador oficial exacto; omite filtros opcionales que no apliquen, nunca los envíes como cadena vacía o espacios. La búsqueda exacta respeta la fuente indicada y encuentra también convocatorias cerradas; nunca sustituye una identidad ausente o inválida por una coincidencia semántica. Los filtros temporales solo se aplican si se solicitan explícitamente. Las búsquedas temáticas ordinarias usan convocatorias abiertas, próximas o sin estado conocido.",
+                "description": "Recupera candidatos; no los selecciona ni recomienda. Cada convocatoria recibe una referencia C... estable. Para BDNS usa el número oficial; para SEDIA/Horizon conserva el identificador completo. Incluye filters.identifier solo si tienes un ID exacto. Si el usuario nombra una convocatoria concreta por título, denominación o acrónimo, usa search_purpose='known_call'; esto localiza la identidad aunque esté cerrada y no la sustituye por otra similar. Para necesidades temáticas o descubrimiento usa search_purpose='discovery' o déjalo omitido; prioriza convocatorias abiertas, próximas o de estado desconocido. Los filtros temporales explícitos del usuario siempre se respetan. Si la identidad conocida es ambigua o no existe, devuelve la ambigüedad/no encontrada y pide aclaración; no uses resultados temáticamente parecidos como sustituto.",
                 "available_profiles": sorted(tools.search_profiles or []),
                 "default_profile": tools.default_search_profile,
                 "profile_fixed": tools.lock_search_profile,
                 "requested_profile": tools.requested_search_profile,
                 "arguments": {
                     "query": "texto",
+                    "search_purpose": "discovery por defecto o known_call para una convocatoria nombrada explícitamente",
                     "filters": {
                         "identifier": "identificador oficial exacto opcional",
                         "temporal": "active por defecto; any para histórico",
@@ -154,8 +155,8 @@ def build_context(
                 }
             },
             "assess_call": {
-                "arguments": {"call_ref": "C001"},
-                    "description": "Ejecuta la evaluación de elegibilidad con el perfil actual y los requisitos documentados. Úsala cuando se pida valorar si cumple un requisito concreto, comprobar requisitos o evaluar elegibilidad, aunque no se solicite una decisión global. Si la convocatoria ya se recuperó, usa select_call primero como selección correspondiente a la petición; no pidas confirmación. Conserva los datos faltantes y no infieras elegibilidad global de un único requisito.",
+                "arguments": {"call_ref": "C001", "scope": "focused|eligibility", "objective": "opcional"},
+                    "description": "Evalúa requisitos con el perfil actual y la evidencia disponible. Para una pregunta concreta usa scope='focused' y un objective específico; para una decisión global usa scope='eligibility'. La identidad oficial basta; select_call es opcional. Conserva incertidumbre y no infieras elegibilidad global de un requisito focalizado.",
             },
             "read_profile": {"arguments": {}},
             "update_profile": {
@@ -312,17 +313,13 @@ def build_context(
 
 def _compact_profile_value(value, limit=240):
     if isinstance(value, str):
-        return (
-            value
-            if len(value) <= limit
-            else value[:limit].rsplit(" ", 1)[0] + " [recortado]"
-        )
+        return value
     if isinstance(value, list):
-        return [_compact_profile_value(item, limit) for item in value[:8]]
+        return [_compact_profile_value(item, limit) for item in value]
     if isinstance(value, dict):
         return {
             str(key): _compact_profile_value(item, limit)
-            for key, item in list(value.items())[:8]
+            for key, item in value.items()
         }
     return value
 
@@ -384,6 +381,16 @@ def _safe_context_value(value, depth=0):
         "evidence_ids",
         "evidence_id",
         "evidence_references",
+        "evidence_refs",
+        "technical_status",
+        "completion_status",
+        "grounding_status",
+        "grounding_issues",
+        "omitted_finding_ids",
+        "investigation_status",
+        "requirements_identified",
+        "verification_count",
+        "compliance_count",
         "references",
         "document_references",
         "locator",
@@ -439,21 +446,36 @@ def _safe_context_value(value, depth=0):
         "call_context",
         "evaluation_id",
         "description_truncated",
+        "technical_status",
+        "completion_status",
+        "grounding_status",
+        "provisional",
+        "verification",
+        "outcome",
+        "policy_accepted",
+        "verification_usable",
+        "interpretation",
+        "applicability",
+        "grounding",
+        "condition_status",
+        "condition_unresolved",
+        "unresolved_alternatives",
+        "exceptions_unresolved",
+        "justification",
+        "profile_facts_used",
+        "additional_information_needed",
+        "blocking_requirement_ids",
+        "open_requirement_ids",
+        "qualification",
+        "inventory_sufficient",
+        "requirements_evaluated",
     }
     if isinstance(value, str):
-        return (
-            value
-            if len(value) <= 800
-            else value[:800].rsplit(" ", 1)[0] + " [recortado]"
-        )
+        return value
     if isinstance(value, list):
-        return (
-            [_safe_context_value(item, depth + 1) for item in value[:10]]
-            if depth < 5
-            else []
-        )
+        return [_safe_context_value(item, depth + 1) for item in value] if depth < 8 else []
     if isinstance(value, dict):
-        if depth >= 5:
+        if depth >= 8:
             return {}
         return {
             key: _safe_context_value(item, depth + 1)
@@ -462,7 +484,7 @@ def _safe_context_value(value, depth=0):
         }
     if value is None or isinstance(value, (int, float, bool)):
         return value
-    return str(value)[:200]
+    return str(value)
 
 
 def _context_tool_result(value):
@@ -633,12 +655,6 @@ def _shrink_context_tool_result(value):
     def shrink(node):
         if isinstance(node, dict):
             for key, item in node.items():
-                if key in text_keys and isinstance(item, str) and len(item) > 160:
-                    node[key] = (
-                        item[: max(80, len(item) // 2)].rsplit(" ", 1)[0]
-                        + " [recortado]"
-                    )
-                    return True
                 if key not in identity_keys and shrink(item):
                     return True
             for key in (
@@ -653,9 +669,13 @@ def _shrink_context_tool_result(value):
             ):
                 items = node.get(key)
                 if isinstance(items, list) and items:
-                    items.pop()
+                    removed = items.pop()
                     counter = f"omitted_{key}"
                     node[counter] = node.get(counter, 0) + 1
+                    omitted_id = (removed.get("id") or removed.get("evidence_id") or removed.get("requirement", {}).get("id")) if isinstance(removed, dict) else None
+                    if omitted_id:
+                        ids_key = f"omitted_{key}_ids"
+                        node.setdefault(ids_key, []).append(omitted_id)
                     return True
         elif isinstance(node, list):
             for item in node:

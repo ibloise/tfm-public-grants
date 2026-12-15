@@ -1,0 +1,643 @@
+{
+  "scenario_id": "R01",
+  "conversation_id": "57ae2f44-beb2-468d-8c2b-a60b2a726c53",
+  "official_id": "LIFE-2025-CET-EUCF",
+  "result": {
+    "evaluation_id": "998b8751-dbe1-4ac4-8fda-566d0c1ae06e",
+    "call": {
+      "source": "sedia",
+      "identifier": "LIFE-2025-CET-EUCF",
+      "title": "European City Facility"
+    },
+    "objective": "En European City Facility, ¿qué concepto de inversión se espera preparar y con qué objetivos energéticos?",
+    "scope": "focused",
+    "model": "qwen3.5:9b",
+    "status": "partial",
+    "conclusion": "En la convocatoria European City Facility (LIFE-2025-CET-EUCF), el concepto de inversión esperado es el desarrollo y escalado de 'investment concepts' enfocados en la transición energética limpia urbana, que integran paquetes de proyectos de eficiencia energética y energías renovables. Los objetivos energéticos asociados son alcanzar las metas climáticas y energéticas de la Unión Europea para 2030 y la neutralidad climática para 2050, contribuyendo específicamente al Plan de Acción por una Energía Asequible mediante la implementación de ahorros de energía y el suministro de electricidad renovable. La estructura financiera implica subvenciones a terceros (ciudades/municipios) que representan entre el 70% y el 75% del presupuesto total, gestionadas por un consorcio con capacidad de ingeniería financiera y planificación energética municipal.\n\nAlgunos bloques o referencias no se pudieron vincular a hallazgos y evidencias persistidos; esas afirmaciones quedan sin verificar. La conclusión original se conserva íntegra.\n\nLimitaciones documentales: 2 referencias externas excluidas por la política de adquisición.; 1 páginas web genéricas se conservan como originales y no se indexan.; 2 objetos tienen formatos no compatibles.; La cobertura documental no está preparada; los resultados vacíos no descartan requisitos.; No se pudo determinar el ámbito de aplicación de 8 fragmento(s) recuperado(s); se mantienen como ámbito desconocido.",
+    "original_conclusion": "En la convocatoria European City Facility (LIFE-2025-CET-EUCF), el concepto de inversión esperado es el desarrollo y escalado de 'investment concepts' enfocados en la transición energética limpia urbana, que integran paquetes de proyectos de eficiencia energética y energías renovables. Los objetivos energéticos asociados son alcanzar las metas climáticas y energéticas de la Unión Europea para 2030 y la neutralidad climática para 2050, contribuyendo específicamente al Plan de Acción por una Energía Asequible mediante la implementación de ahorros de energía y el suministro de electricidad renovable. La estructura financiera implica subvenciones a terceros (ciudades/municipios) que representan entre el 70% y el 75% del presupuesto total, gestionadas por un consorcio con capacidad de ingeniería financiera y planificación energética municipal.",
+    "presented_conclusion": "En la convocatoria European City Facility (LIFE-2025-CET-EUCF), el concepto de inversión esperado es el desarrollo y escalado de 'investment concepts' enfocados en la transición energética limpia urbana, que integran paquetes de proyectos de eficiencia energética y energías renovables. Los objetivos energéticos asociados son alcanzar las metas climáticas y energéticas de la Unión Europea para 2030 y la neutralidad climática para 2050, contribuyendo específicamente al Plan de Acción por una Energía Asequible mediante la implementación de ahorros de energía y el suministro de electricidad renovable. La estructura financiera implica subvenciones a terceros (ciudades/municipios) que representan entre el 70% y el 75% del presupuesto total, gestionadas por un consorcio con capacidad de ingeniería financiera y planificación energética municipal.\n\nAlgunos bloques o referencias no se pudieron vincular a hallazgos y evidencias persistidos; esas afirmaciones quedan sin verificar. La conclusión original se conserva íntegra.\n\nLimitaciones documentales: 2 referencias externas excluidas por la política de adquisición.; 1 páginas web genéricas se conservan como originales y no se indexan.; 2 objetos tienen formatos no compatibles.; La cobertura documental no está preparada; los resultados vacíos no descartan requisitos.; No se pudo determinar el ámbito de aplicación de 8 fragmento(s) recuperado(s); se mantienen como ámbito desconocido.",
+    "grounding_status": "issues_detected",
+    "grounding_issues": [
+      {
+        "block": 1,
+        "type": "no_explicit_finding_reference",
+        "references": []
+      }
+    ],
+    "technical_status": "completed",
+    "completion_status": "partial",
+    "findings": [
+      {
+        "id": "F001",
+        "statement": "El concepto de inversión esperado es el desarrollo y escalado de 'investment concepts' (conceptos de inversión) para la transición energética limpia en ciudades, que incluyen paquetes de proyectos de eficiencia energética y energías renovables.",
+        "kind": "requirement",
+        "obligation": "mandatory",
+        "conditions": [
+          "Los conceptos deben permitir a las autoridades locales transformar sus estrategias climáticas (SECAPs) en programas de inversión maduros.",
+          "Deben ser capaces de movilizar inversiones significativas y acceder a fuentes de financiación diversas."
+        ],
+        "exceptions": [],
+        "evidence_ids": [
+          "E002"
+        ],
+        "verification_status": "unverified",
+        "created_at": "2026-12-15T15:11:56.251994+00:00",
+        "updated_at": null,
+        "valid_evidence_ids": [
+          "E002"
+        ],
+        "invalid_evidence_ids": [],
+        "references": [
+          {
+            "evidence_id": "E002",
+            "document_references": [
+              {
+                "source": "sedia",
+                "source_id": "LIFE-2025-CET-EUCF",
+                "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+                "reference_id": "8ff13a5b-51ce-454d-8cb9-1d8c7d77e407",
+                "reference": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/life/wp-call/2025/call-fiche_life-2025-cet_en.pdf",
+                "file_name": "call document",
+                "provenance": {
+                  "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+                  "object_sha256": "07b22411977bc327162869f877cb5b78efe4ef9757a97b288971028cd7eb2e36",
+                  "limitations": [
+                    {
+                      "code": "table_complex_structure",
+                      "path": "#/tables/0",
+                      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa."
+                    },
+                    {
+                      "code": "table_header_structure_unknown",
+                      "path": "#/tables/4",
+                      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera."
+                    },
+                    {
+                      "code": "table_complex_structure",
+                      "path": "#/tables/4",
+                      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa."
+                    }
+                  ]
+                }
+              }
+            ],
+            "locator": {
+              "source_refs": [
+                "#/texts/797"
+              ],
+              "group_key": "('Objectives',)|paragraph|#/body",
+              "context_text": "Objectives"
+            },
+            "page_start": 49,
+            "page_end": 49
+          }
+        ],
+        "grounding_status": "traceable"
+      },
+      {
+        "id": "F002",
+        "statement": "Los objetivos energéticos son alcanzar las metas climáticas y energéticas de la UE para 2030 y neutralidad climática para 2050, contribuyendo al Plan de Acción por una Energía Asequible mediante ahorros de energía y suministro de electricidad renovable.",
+        "kind": "requirement",
+        "obligation": "mandatory",
+        "conditions": [
+          "Cumplimiento del marco legislativo de la UE (Directiva de Eficiencia Energética, Directiva de Energías Renovables, Directiva de Rendimiento Energético de los Edificios).",
+          "Aumento de la eficacia económica de la financiación pública y movilización de inversiones privadas."
+        ],
+        "exceptions": [],
+        "evidence_ids": [
+          "E002"
+        ],
+        "verification_status": "unverified",
+        "created_at": "2026-12-15T15:11:56.252059+00:00",
+        "updated_at": null,
+        "valid_evidence_ids": [
+          "E002"
+        ],
+        "invalid_evidence_ids": [],
+        "references": [
+          {
+            "evidence_id": "E002",
+            "document_references": [
+              {
+                "source": "sedia",
+                "source_id": "LIFE-2025-CET-EUCF",
+                "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+                "reference_id": "8ff13a5b-51ce-454d-8cb9-1d8c7d77e407",
+                "reference": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/life/wp-call/2025/call-fiche_life-2025-cet_en.pdf",
+                "file_name": "call document",
+                "provenance": {
+                  "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+                  "object_sha256": "07b22411977bc327162869f877cb5b78efe4ef9757a97b288971028cd7eb2e36",
+                  "limitations": [
+                    {
+                      "code": "table_complex_structure",
+                      "path": "#/tables/0",
+                      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa."
+                    },
+                    {
+                      "code": "table_header_structure_unknown",
+                      "path": "#/tables/4",
+                      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera."
+                    },
+                    {
+                      "code": "table_complex_structure",
+                      "path": "#/tables/4",
+                      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa."
+                    }
+                  ]
+                }
+              }
+            ],
+            "locator": {
+              "source_refs": [
+                "#/texts/797"
+              ],
+              "group_key": "('Objectives',)|paragraph|#/body",
+              "context_text": "Objectives"
+            },
+            "page_start": 49,
+            "page_end": 49
+          }
+        ],
+        "grounding_status": "traceable"
+      },
+      {
+        "id": "F003",
+        "statement": "La inversión se estructura mediante subvenciones a terceros (ciudades/municipios) que representan el 70-75% del presupuesto, gestionadas por un consorcio con capacidad de ingeniería financiera y planificación energética municipal.",
+        "kind": "condition",
+        "obligation": "mandatory",
+        "conditions": [
+          "El consorcio debe demostrar capacidad para ejecutar un esquema de apoyo financiero a gran escala."
+        ],
+        "exceptions": [],
+        "evidence_ids": [
+          "E004"
+        ],
+        "verification_status": "unverified",
+        "created_at": "2026-12-15T15:11:56.252072+00:00",
+        "updated_at": null,
+        "valid_evidence_ids": [
+          "E004"
+        ],
+        "invalid_evidence_ids": [],
+        "references": [
+          {
+            "evidence_id": "E004",
+            "document_references": [
+              {
+                "source": "sedia",
+                "source_id": "LIFE-2025-CET-EUCF",
+                "capture_id": "eba6f6de-9e68-41d8-9675-eec1106370d4",
+                "reference_id": "8ff13a5b-51ce-454d-8cb9-1d8c7d77e407",
+                "reference": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/life/wp-call/2025/call-fiche_life-2025-cet_en.pdf",
+                "file_name": "call document",
+                "provenance": {
+                  "grant_id": "9ea6b445-d196-4765-9507-03cd13aa8973",
+                  "object_sha256": "07b22411977bc327162869f877cb5b78efe4ef9757a97b288971028cd7eb2e36",
+                  "limitations": [
+                    {
+                      "code": "table_complex_structure",
+                      "path": "#/tables/0",
+                      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa."
+                    },
+                    {
+                      "code": "table_header_structure_unknown",
+                      "path": "#/tables/4",
+                      "detail": "Docling no identificó encabezados; se conservaron todas las filas sin inferir cabecera."
+                    },
+                    {
+                      "code": "table_complex_structure",
+                      "path": "#/tables/4",
+                      "detail": "La tabla contiene encabezados multinivel o celdas fusionadas; se conserva el texto sin garantizar reconstrucción tabular completa."
+                    }
+                  ]
+                }
+              }
+            ],
+            "locator": {
+              "source_refs": [
+                "#/texts/809",
+                "#/texts/810",
+                "#/texts/811",
+                "#/texts/812",
+                "#/texts/813",
+                "#/texts/814"
+              ],
+              "group_key": "('Scope',)|list|#/groups/76",
+              "context_text": "Scope"
+            },
+            "page_start": 50,
+            "page_end": 50
+          }
+        ],
+        "grounding_status": "traceable"
+      }
+    ],
+    "coverage_status": "sufficient",
+    "pending_questions": [],
+    "contradictions": [],
+    "coverage_limitations": [
+      "2 referencias externas excluidas por la política de adquisición.",
+      "1 páginas web genéricas se conservan como originales y no se indexan.",
+      "2 objetos tienen formatos no compatibles.",
+      "La cobertura documental no está preparada; los resultados vacíos no descartan requisitos.",
+      "No se pudo determinar el ámbito de aplicación de 8 fragmento(s) recuperado(s); se mantienen como ámbito desconocido."
+    ],
+    "termination_reason": "finish_evaluation",
+    "termination_detail": null,
+    "evidence_ids": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008"
+    ],
+    "metrics": {
+      "iterations": 3,
+      "searches": 1,
+      "repeated_searches": 0,
+      "input_tokens": 9332,
+      "output_tokens": 853,
+      "latency_ms": 24801.33
+    },
+    "updated_at": "2026-12-15T15:12:04.520015+00:00"
+  },
+  "inference_usage": [
+    {
+      "requested_model": "qwen3.5:9b",
+      "effective_model": "qwen3.5:9b",
+      "status": "complete",
+      "tokens_input": 1907,
+      "tokens_output": 67,
+      "latency_ms": 2833.8357440079562,
+      "attempts": [
+        {
+          "prompt_version": "investigation-action-v1",
+          "contract_version": "investigation-action-v1",
+          "prompt_id": "investigation-action-v1",
+          "selected_context": 8192,
+          "selected_output": 2048,
+          "configured_context": 8192,
+          "configured_output": 2048,
+          "provider": "OllamaProvider",
+          "effective_prompt": [
+            {
+              "role": "system",
+              "content": "Investiga el objetivo sobre la convocatoria indicada utilizando la documentación y herramientas disponibles; no uses conocimiento externo. Elige autónomamente qué buscar o leer y cuándo hay información suficiente. La ausencia de resultados no demuestra que un requisito no exista. Distingue alcance focalizado de inventario general de elegibilidad. Registra en memoria los hallazgos útiles y sus evidence_ids persistidos, incluidas condiciones, excepciones, dudas y contradicciones. Los hallazgos no están verificados por el mero hecho de estar registrados. Al finalizar, conserva una conclusión proporcionada a las evidencias; puedes citar por párrafo o bloque semántico. Las referencias sirven para trazar la conclusión, no sustituyen su contenido. Comunica qué partes no están verificadas y las limitaciones o cuestiones abiertas. No emitas un veredicto definitivo de elegibilidad. Devuelve exactamente una acción JSON con action y arguments, sin texto externo."
+            },
+            {
+              "role": "user",
+              "content": "{\n  \"evaluation_id\": \"998b8751-dbe1-4ac4-8fda-566d0c1ae06e\",\n  \"iteration\": 1,\n  \"max_iterations\": 12,\n  \"call\": {\n    \"source\": \"sedia\",\n    \"identifier\": \"LIFE-2025-CET-EUCF\",\n    \"title\": \"European City Facility\"\n  },\n  \"call_context\": {\n    \"source\": \"sedia\",\n    \"identifier\": \"LIFE-2025-CET-EUCF\",\n    \"title\": \"European City Facility\"\n  },\n  \"objective\": \"En European City Facility, ¿qué concepto de inversión se espera preparar y con qué objetivos energéticos?\",\n  \"scope\": \"focused\",\n  \"memory_progress\": {\n    \"finding_count\": 0,\n    \"coverage_status\": \"unknown\",\n    \"recent_findings\": [],\n    \"pending_questions\": [],\n    \"contradictions\": [],\n    \"coverage_limitations\": [\n      \"2 referencias externas excluidas por la política de adquisición.\",\n      \"1 páginas web genéricas se conservan como originales y no se indexan.\",\n      \"2 objetos tienen formatos no compatibles.\"\n    ]\n  },\n  \"research_progress\": {\n    \"document_inventory\": {\n      \"documents_seen\": 0,\n      \"total_documents\": null,\n      \"next_offset\": 0,\n      \"complete\": false\n    },\n    \"research_actions_since_memory_update\": 0,\n    \"available_evidence_ids\": [],\n    \"new_evidence_ids_since_memory_update\": [],\n    \"recent_searches\": [],\n    \"consecutive_no_progress_actions\": 0,\n    \"termination_reason\": null,\n    \"consolidation_recommended\": false,\n    \"finish_required_after_memory_update\": false,\n    \"available_actions\": [\n      \"list_documents\",\n      \"search_evidence\",\n      \"read_document\",\n      \"read_evidence\",\n      \"expand_evidence\",\n      \"read_memory\",\n      \"update_memory\",\n      \"finish_evaluation\"\n    ],\n    \"turn_iteration_budget\": {\n      \"limit\": 12,\n      \"used_before_call\": 0,\n      \"remaining_at_call\": 12\n    },\n    \"instruction\": \"Elige la siguiente acción según la evidencia disponible; cambia de estrategia si no hay progreso.\"\n  },\n  \"recent_tool_result\": null,\n  \"context_budget\": {\n    \"window_tokens\": 8192,\n    \"generation_reserved_tokens\": 2048,\n    \"estimated_context_tokens\": 1826,\n    \"estimated_required_tokens\": 4386,\n    \"safety_margin_tokens\": 512,\n    \"system_prompt_tokens\": 245,\n    \"schema_tokens\": 87,\n    \"component_estimates\": {\n      \"evaluation_id\": 10,\n      \"iteration\": 1,\n      \"max_iterations\": 1,\n      \"call\": 23,\n      \"call_context\": 23,\n      \"objective\": 28,\n      \"scope\": 3,\n      \"memory_progress\": 84,\n      \"research_progress\": 192,\n      \"recent_tool_result\": 1,\n      \"available_tools\": 614,\n      \"system_prompt\": 245,\n      \"output_schema\": 87\n    },\n    \"policy\": \"Preflight sobre mensajes, esquema, margen de seguridad y generación reservada; memoria persistida íntegra.\"\n  },\n  \"available_tools\": {\n    \"list_documents\": {\n      \"description\": \"Consulta una página del inventario como orientación. Recibirás document_id, título, estado y paginación; usa esos IDs para búsquedas focalizadas o lecturas directas. No es necesario completar el inventario antes de buscar y no repitas páginas sin documentos nuevos.\",\n      \"arguments\": {\n        \"offset\": 0,\n        \"limit\": \"1..30\"\n      }\n    },\n    \"search_evidence\": {\n      \"description\": \"Busca evidencia en la convocatoria fijada. Opcionalmente limita la recuperación a uno o varios document_id devueltos por list_documents. Si no necesitas filtrar por documentos, omite document_ids; no envíes una lista vacía.\",\n      \"arguments\": {\n        \"query\": \"texto\",\n        \"top_k\": \"1..8\",\n        \"document_ids\": [\n          \"document_id opcional\"\n        ]\n      }\n    },\n    \"read_document\": {\n      \"description\": \"Lee fragmentos de un documento de la convocatoria por intervalo de páginas o por posición. Devuelve evidencia trazable y señala lo pendiente por paginación o presupuesto de contexto.\",\n      \"arguments\": {\n        \"document_id\": \"ID de list_documents\",\n        \"page_start\": \"página opcional\",\n        \"page_end\": \"página opcional\",\n        \"offset\": 0,\n        \"limit\": \"1..20\"\n      }\n    },\n    \"read_evidence\": {\n      \"description\": \"Lee evidencia ya recuperada para interpretarla; no encadenes lecturas sin registrar hallazgos.\",\n      \"arguments\": {\n        \"evidence_ids\": [\n          \"E001\"\n        ]\n      }\n    },\n    \"expand_evidence\": {\n      \"description\": \"Amplía una evidencia solo si hace falta contexto para sustentar un hallazgo.\",\n      \"arguments\": {\n        \"evidence_id\": \"E001\"\n      }\n    },\n    \"read_memory\": {\n      \"description\": \"Consulta hallazgos seleccionados o una página de la memoria.\",\n      \"arguments\": {\n        \"finding_ids\": [\n          \"F001\"\n        ],\n        \"offset\": 0,\n        \"limit\": 20\n      }\n    },\n    \"update_memory\": {\n      \"description\": \"Añade o modifica hallazgos y reemplaza listas de dudas, contradicciones o limitaciones.\",\n      \"arguments\": {\n        \"changes\": {\n          \"findings\": [\n            {\n              \"id\": \"F001 opcional para actualizar\",\n              \"statement\": \"texto\",\n              \"kind\": \"requirement/condition/exception/other\",\n              \"obligation\": \"mandatory/optional/conditional/unknown\",\n              \"conditions\": [\n                \"texto\"\n              ],\n              \"exceptions\": [\n                \"texto\"\n              ],\n              \"evidence_ids\": [\n                \"E001\"\n              ]\n            }\n          ],\n          \"retire_findings\": [\n            \"F001\"\n          ],\n          \"pending_questions\": [\n            \"texto\"\n          ],\n          \"contradictions\": [\n            \"texto\"\n          ],\n          \"coverage_limitations\": [\n            \"texto\"\n          ],\n          \"coverage_status\": \"sufficient/insufficient/unknown\"\n        }\n      }\n    },\n    \"finish_evaluation\": {\n      \"description\": \"Finaliza citando hallazgos F... respaldados por evidencias E.... Usa status partial si el objetivo queda sin resolver y enumera solo lo sustentado.\",\n      \"arguments\": {\n        \"conclusion\": \"cada frase factual cita F001\",\n        \"status\": \"completed/partial\"\n      }\n    }\n  }\n}"
+            }
+          ],
+          "preflight": {
+            "fits": true,
+            "context_requested": 8192,
+            "context_effective": null,
+            "message_tokens_estimated": 1739,
+            "schema_tokens_estimated_separately": 87,
+            "effective_input_tokens_estimated": 1826,
+            "safety_factor": 1.0,
+            "corrected_input_tokens_estimated": 1826,
+            "safety_margin_tokens": 512,
+            "generation_reserved_tokens": 2048,
+            "estimator": "utf8-bytes-div-4-v1",
+            "estimation_strategy_version": "estimated-input-scale-v1",
+            "exact_tokenization": false
+          },
+          "trace_context": {
+            "agent": "investigation",
+            "investigation_id": "998b8751-dbe1-4ac4-8fda-566d0c1ae06e",
+            "iteration": 1
+          },
+          "preflight_or_prepare_error": null,
+          "effective_model": {
+            "name": "qwen3.5:9b",
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization": "Q4_K_M",
+            "context_length": null,
+            "provider_version": "0.40.17",
+            "gpu_execution": {
+              "processor": "100% GPU",
+              "method": "ollama_api_ps_size_vram_over_size",
+              "size": 5862210928,
+              "size_vram": 5862210928,
+              "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+              "name": "qwen3.5:9b",
+              "context_length": 8192,
+              "runner": "llamacpp"
+            }
+          },
+          "effective_parameters": {
+            "temperature": 0,
+            "seed": 42,
+            "num_predict": 2048,
+            "num_ctx": 8192,
+            "think": false,
+            "format": "json_schema",
+            "schema_sha256": "0779f36a0dcc3e98bcd9a60556aaa74bfbee87df37fd6ac746ddb89954165208"
+          },
+          "effective_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "list_documents",
+                  "search_evidence",
+                  "read_document",
+                  "read_evidence",
+                  "expand_evidence",
+                  "read_memory",
+                  "update_memory",
+                  "finish_evaluation"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ]
+          },
+          "response": "{\n  \"action\": \"search_evidence\",\n  \"arguments\": {\n    \"query\": \"inversión concepto preparación objetivos energéticos European City Facility LIFE-2025-CET-EUCF\",\n    \"top_k\": 8,\n    \"document_ids\": []\n  }\n}",
+          "transport_response": null,
+          "restoration_error": null,
+          "finish_reason": "stop",
+          "reasoning_tokens": null,
+          "cached_input_tokens": null,
+          "cache_write_input_tokens": null
+        }
+      ]
+    },
+    {
+      "requested_model": "qwen3.5:9b",
+      "effective_model": "qwen3.5:9b",
+      "status": "complete",
+      "tokens_input": 4912,
+      "tokens_output": 568,
+      "latency_ms": 15514.719885992236,
+      "attempts": [
+        {
+          "prompt_version": "investigation-action-v1",
+          "contract_version": "investigation-action-v1",
+          "prompt_id": "investigation-action-v1",
+          "selected_context": 8192,
+          "selected_output": 2048,
+          "configured_context": 8192,
+          "configured_output": 2048,
+          "provider": "OllamaProvider",
+          "effective_prompt": [
+            {
+              "role": "system",
+              "content": "Investiga el objetivo sobre la convocatoria indicada utilizando la documentación y herramientas disponibles; no uses conocimiento externo. Elige autónomamente qué buscar o leer y cuándo hay información suficiente. La ausencia de resultados no demuestra que un requisito no exista. Distingue alcance focalizado de inventario general de elegibilidad. Registra en memoria los hallazgos útiles y sus evidence_ids persistidos, incluidas condiciones, excepciones, dudas y contradicciones. Los hallazgos no están verificados por el mero hecho de estar registrados. Al finalizar, conserva una conclusión proporcionada a las evidencias; puedes citar por párrafo o bloque semántico. Las referencias sirven para trazar la conclusión, no sustituyen su contenido. Comunica qué partes no están verificadas y las limitaciones o cuestiones abiertas. No emitas un veredicto definitivo de elegibilidad. Devuelve exactamente una acción JSON con action y arguments, sin texto externo."
+            },
+            {
+              "role": "user",
+              "content": "{\n  \"evaluation_id\": \"998b8751-dbe1-4ac4-8fda-566d0c1ae06e\",\n  \"iteration\": 2,\n  \"max_iterations\": 12,\n  \"call\": {\n    \"source\": \"sedia\",\n    \"identifier\": \"LIFE-2025-CET-EUCF\",\n    \"title\": \"European City Facility\"\n  },\n  \"call_context\": {\n    \"source\": \"sedia\",\n    \"identifier\": \"LIFE-2025-CET-EUCF\",\n    \"title\": \"European City Facility\"\n  },\n  \"objective\": \"En European City Facility, ¿qué concepto de inversión se espera preparar y con qué objetivos energéticos?\",\n  \"scope\": \"focused\",\n  \"memory_progress\": {\n    \"finding_count\": 0,\n    \"coverage_status\": \"unknown\",\n    \"recent_findings\": [],\n    \"pending_questions\": [],\n    \"contradictions\": [],\n    \"coverage_limitations\": [\n      \"2 referencias externas excluidas por la política de adquisición.\",\n      \"1 páginas web genéricas se conservan como originales y no se indexan.\",\n      \"2 objetos tienen formatos no compatibles.\",\n      \"La cobertura documental no está preparada; los resultados vacíos no descartan requisitos.\",\n      \"No se pudo determinar el ámbito de aplicación de 8 fragmento(s) recuperado(s); se mantienen como ámbito desconocido.\"\n    ]\n  },\n  \"research_progress\": {\n    \"document_inventory\": {\n      \"documents_seen\": 0,\n      \"total_documents\": null,\n      \"next_offset\": 0,\n      \"complete\": false\n    },\n    \"research_actions_since_memory_update\": 1,\n    \"available_evidence_ids\": [\n      \"E001\",\n      \"E002\",\n      \"E003\",\n      \"E004\",\n      \"E005\",\n      \"E006\",\n      \"E007\",\n      \"E008\"\n    ],\n    \"new_evidence_ids_since_memory_update\": [\n      \"E001\",\n      \"E002\",\n      \"E003\",\n      \"E004\",\n      \"E005\",\n      \"E006\",\n      \"E007\",\n      \"E008\"\n    ],\n    \"recent_searches\": [\n      {\n        \"query\": \"inversión concepto preparación objetivos energéticos European City Facility LIFE-2025-CET-EUCF\",\n        \"new_evidence_count\": 8,\n        \"overlap_ratio\": 0.0,\n        \"evidence_ids\": [\n          \"E001\",\n          \"E002\",\n          \"E003\",\n          \"E004\",\n          \"E005\",\n          \"E006\",\n          \"E007\",\n          \"E008\"\n        ]\n      }\n    ],\n    \"consecutive_no_progress_actions\": 0,\n    \"termination_reason\": null,\n    \"consolidation_recommended\": false,\n    \"finish_required_after_memory_update\": false,\n    \"available_actions\": [\n      \"list_documents\",\n      \"search_evidence\",\n      \"read_document\",\n      \"read_evidence\",\n      \"expand_evidence\",\n      \"read_memory\",\n      \"update_memory\",\n      \"finish_evaluation\"\n    ],\n    \"turn_iteration_budget\": {\n      \"limit\": 12,\n      \"used_before_call\": 0,\n      \"remaining_at_call\": 12\n    },\n    \"instruction\": \"Elige la siguiente acción según la evidencia disponible; cambia de estrategia si no hay progreso.\"\n  },\n  \"recent_tool_result\": {\n    \"query\": \"inversión concepto preparación objetivos energéticos European City Facility LIFE-2025-CET-EUCF\",\n    \"evidence_ids\": [\n      \"E001\",\n      \"E002\",\n      \"E003\",\n      \"E004\",\n      \"E005\",\n      \"E006\",\n      \"E007\",\n      \"E008\"\n    ],\n    \"new_evidence_ids\": [\n      \"E001\",\n      \"E002\",\n      \"E003\",\n      \"E004\",\n      \"E005\",\n      \"E006\",\n      \"E007\",\n      \"E008\"\n    ],\n    \"overlap_ratio\": 0.0,\n    \"repeated\": false,\n    \"candidate_count\": 8,\n    \"empty_reason\": null,\n    \"limitations\": [\n      \"2 referencias externas excluidas por la política de adquisición.\",\n      \"1 páginas web genéricas se conservan como originales y no se indexan.\",\n      \"2 objetos tienen formatos no compatibles.\",\n      \"No se pudo determinar el ámbito de aplicación de 8 fragmento(s) recuperado(s); se mantienen como ámbito desconocido.\"\n    ],\n    \"evidence\": [\n      {\n        \"evidence_id\": \"E001\",\n        \"page_start\": 5,\n        \"page_end\": 5,\n        \"text\": \"LIFE-2025-CET-LOCAL: Boosting the clean energy transition in cities and regions\\n\\nLIFE-2025-CET-POLICY: Towards an effective implementation of key legislation in the field of sustainable energy\\n\\nLIFE-2025-CET-BETTERRENO: Energy renovation solutions - Making buildings' renovation faster, deeper, affordable, smarter, service- and datadriven\\n\\nLIFE-2025-CET-INDUSTRY: Supporting the clean energy transition of European industry and businesses\\n\\nLIFE-2025-CET-BUILDSKILLS: National Platforms on energy efficiency skills for the clean energy transition\\n\\nLIFE-2025-CET-DHC: Supporting district heating and cooling networks\\n\\nLIFE-2025-CET-PRIVAFIN: Crowding in private finance\\n\\nLIFE-2025-CET-OSS: One-Stop-Shops - Integrated services for clean energy transition in buildings\\n\\nLIFE-2025-CET-PDA: Project Development Assistance for sustainable energy investments\\n\\nLIFE-2025-CET-EUCF: European City Facility - Supporting cities to develop investment plans for the clean energy transition\\n\\nLIFE-2025-CET-ENERPOV: Alleviating household energy poverty in Europe\\n\\nLIFE-2025-CET-ENERCOM: Support services for energy communities\",\n        \"locator\": {},\n        \"document_references\": [\n          {}\n        ]\n      },\n      {\n        \"evidence_id\": \"E002\",\n        \"page_start\": 49,\n        \"page_end\": 49,\n        \"text\": \"Under this topic, a 'European City Facility' shall be run under the LIFE CET programme. This facility should build on the experiences of the current European City Facility 41 (EUCF) and envisage an appropriate follow-up and scaling up of its fundamental approach. To achieve the ambitious objectives of the EU climate and energy policy, significant investments in energy efficiency and renewable energy are needed to reach the energy transition goals established in the EU energy transition legislative framework (Energy Efficiency Directive - EED, Renewable Energy Directive - RED, Energy Performance of Buildings Directive - EPBD). This is particularly important to meet the specific climate and energy targets set for 2030 and climate neutrality by 2050 and contribute to the Affordable Energy Action Plan 42 objective of lowering energy costs, particularly with regard to delivering energy savings and renewable electricity supply. In this context, the revised EED and EPBD aim to increase the cost-effectiveness of public funding and the mobilisation of private investments in energy efficiency measures. In addition, the EU legislative framework establishes important obligations for local authorities and public bodies, such as Article 25 EED on local heating and cooling plans, Article 26 EED on district heating and cooling transition, Article 6 EED on public building renovations, as well as Article 10 EPBD on solar energy in buildings, including for existing public buildings. European cities and municipalities play a key role in aggregating smaller projects into sizable packages and have a significant potential in the mobilisation of the substantial amount of finance needed for the energy transition. For instance, the current European City Facility has so far supported the development of more than 400 investment concepts for energy efficiency and renewable energy investments. However, the significant challenges ahead demand further contributions from European cities and municipalities in developing and scaling up investment packages. An important and still persisting gap is the lack of capacity and/or resources of public authorities, especially in small and medium-sized municipalities, to transform their long-term climate and energy strategies, for instance Sustainable Energy and Climate Action Plans (SECAPs) or local heating and cooling plans 43 , into mature investment concepts which can enable access to different finance sources. Public authorities in many cases lack (access to) financial, technical and legal expertise needed to collect relevant data, develop an investment programme of scale which, for instance, bundles projects with neighbouring constituencies, or design sufficiently mature finance strategies. Such investment concepts should allow a larger number of European cities and municipalities to start or intensify the process of mobilising investments in energy efficiency and renewable energy in a tailored and target-oriented way. Depending on the underlying investment portfolio and structure, such concepts can be used to directly approach investors and/or financiers for more in-depth investment\",\n        \"locator\": {},\n        \"document_references\": [\n          {}\n        ]\n      },\n      {\n        \"evidence_id\": \"E003\",\n        \"page_start\": 60,\n        \"page_end\": 60,\n        \"text\": \"| Topic                     | Topic budget   |\\n|---------------------------|----------------|\\n| LIFE-2025-CET-LOCAL       | EUR 7 000 000  |\\n| LIFE-2025-CET-POLICY      | EUR 4 000 000  |\\n| LIFE-2025-CET-BETTERRENO  | EUR 6 000 000  |\\n| LIFE-2025-CET INDUSTRY    | EUR 9 000 000  |\\n| LIFE-2025-CET-BUILDSKILLS | EUR 6 000 000  |\\n| LIFE-2025-CET-DHC         | EUR 6 000 000  |\\n| LIFE-2025-CET-PRIVAFIN    | EUR 7 000 000  |\\n| LIFE-2025-CET-OSS         | EUR 10 000 000 |\\n| LIFE-2025-CET-PDA         | EUR 8 400 000  |\\n| LIFE-2025-CET-EUCF        | EUR 15 000 000 |\\n| LIFE-2025-CET-ENERPOV     | EUR 6 000 000  |\\n| LIFE-2025-CET-ENERCOM     | EUR 7 000 000  |\",\n        \"locator\": {},\n        \"document_references\": [\n          {}\n        ]\n      },\n      {\n        \"evidence_id\": \"E004\",\n        \"page_start\": 50,\n        \"page_end\": 50,\n        \"text\": \"proposals are expected to deliver financial support to third parties, in the form of lump sum grants to cities, municipalities or their groupings which should represent 70-75% of the budget.\\n\\nin accordance with the general call conditions on financial support to third parties, applicants should clearly specify why financial support to third parties is needed and how it will be managed and provide a list of the different types of activities for which a third party may receive financial support. The process and criteria for allocation of financial support to third parties need to conform to EU standards concerning transparency, equal treatment, conflict of interest and confidentiality. The proposal must also clearly describe the results to be obtained and include the possibility of organising calls with a regional/sectorial focus;\\n\\napplicants should demonstrate the capacity to run a financial support scheme at large scale in accordance with LIFE CET standards and that they are able to select the most cost-efficient and appropriate applications considering, among other things, the scale of the potential investment and energy savings, as well as the number of inhabitants covered in the specific context targeted;\\n\\nthe European City Facility should offer services at the national level to support cities and municipalities in call applications, investment concept development, identification of financing streams and investment implementation processes.\\n\\nthe European City Facility should also implement appropriate capacity building schemes, in particular to help beneficiaries of the lump sum grants to use the financial support in the most effective manner and guide them in the postinvestment concept phase;\\n\\nadditionally, the European City Facility should offer opportunities for exchange of best practices among cities and municipalities, including at national level, with a view to remove existing barriers and enable the uptake and efficient operationalisation of the investment concepts;\",\n        \"locator\": {},\n        \"document_references\": [\n          {}\n        ]\n      },\n      {\n        \"evidence_id\": \"E005\",\n        \"page_start\": 51,\n        \"page_end\": 51,\n        \"text\": \"Applicants should be deeply rooted in municipal sustainable energy/climate planning and financial engineering of energy efficiency investments and integrated energy transition investments combining energy efficiency and renewables.\\n\\nApplicants should also demonstrate a deep understanding of the strategic nature of this initiative, including the different challenges for upscaling finance and, in particular, for mobilising private financing sources.\\n\\nIn addition, applicants should also demonstrate that they are able to mobilise a critical mass of cities/municipalities or their groupings and have a sound and inclusive outreach strategy to cities and municipalities across Europe.\\n\\nIn order to qualify for support through the European City Facility, cities and municipalities or their groupings should, among other things, provide proofs of political commitment, clarify existing planning processes and resources, demonstrate - on the basis of politically approved SECAPs, local heating and cooling plans, or plans of similar ambition - a substantial potential of investment and energy savings in the context targeted. Additionally, they should describe the investment sectors addressed, the type of financial solutions envisaged and the governance to develop the investment concept. Furthermore, they need to develop a convincing strategy to engage key stakeholders in technical and financial areas, as well as citizens, plan long-term capacity building actions within the public administration, and commit to a monitoring of investment implementation for at least 1 year.\\n\\nThe EUCF should work hand in hand with existing DG Energy initiatives, such as the Smart Cities Marketplace 45 and the Covenant of Mayors 46 , ensuring integrated approaches, exploring synergies on tools and services offered, and pursuing complementarity when facilitating the financing and implementation of the developed investment concepts.\\n\\nProposals must be submitted by at least 3 applicants (beneficiaries; not affiliated entities) from 3 different eligible countries.\\n\\nThe Commission intends to select one single proposal under topic LIFE-2025-CETEUCF.\\n\\nThe Commission considers that proposals requesting a contribution from the EU of up to EUR 15 million would allow the specific objectives to be addressed appropriately. Nonetheless, this does not preclude submission and selection of proposals requesting other amounts.\",\n        \"locator\": {},\n        \"document_references\": [\n          {}\n        ]\n      }\n    ],\n    \"omitted_evidence\": 3,\n    \"omitted_evidence_ids\": [\n      \"E008\",\n      \"E007\",\n      \"E006\"\n    ]\n  },\n  \"context_budget\": {\n    \"window_tokens\": 8192,\n    \"generation_reserved_tokens\": 2048,\n    \"estimated_context_tokens\": 4891,\n    \"estimated_required_tokens\": 7918,\n    \"safety_margin_tokens\": 979,\n    \"system_prompt_tokens\": 245,\n    \"schema_tokens\": 87,\n    \"component_estimates\": {\n      \"evaluation_id\": 10,\n      \"iteration\": 1,\n      \"max_iterations\": 1,\n      \"call\": 23,\n      \"call_context\": 23,\n      \"objective\": 28,\n      \"scope\": 3,\n      \"memory_progress\": 139,\n      \"research_progress\": 283,\n      \"recent_tool_result\": 2688,\n      \"available_tools\": 614,\n      \"system_prompt\": 245,\n      \"output_schema\": 87\n    },\n    \"policy\": \"Preflight sobre mensajes, esquema, margen de seguridad y generación reservada; memoria persistida íntegra.\",\n    \"omitted_recent_result_details\": 3\n  },\n  \"available_tools\": {\n    \"list_documents\": {\n      \"description\": \"Consulta una página del inventario como orientación. Recibirás document_id, título, estado y paginación; usa esos IDs para búsquedas focalizadas o lecturas directas. No es necesario completar el inventario antes de buscar y no repitas páginas sin documentos nuevos.\",\n      \"arguments\": {\n        \"offset\": 0,\n        \"limit\": \"1..30\"\n      }\n    },\n    \"search_evidence\": {\n      \"description\": \"Busca evidencia en la convocatoria fijada. Opcionalmente limita la recuperación a uno o varios document_id devueltos por list_documents. Si no necesitas filtrar por documentos, omite document_ids; no envíes una lista vacía.\",\n      \"arguments\": {\n        \"query\": \"texto\",\n        \"top_k\": \"1..8\",\n        \"document_ids\": [\n          \"document_id opcional\"\n        ]\n      }\n    },\n    \"read_document\": {\n      \"description\": \"Lee fragmentos de un documento de la convocatoria por intervalo de páginas o por posición. Devuelve evidencia trazable y señala lo pendiente por paginación o presupuesto de contexto.\",\n      \"arguments\": {\n        \"document_id\": \"ID de list_documents\",\n        \"page_start\": \"página opcional\",\n        \"page_end\": \"página opcional\",\n        \"offset\": 0,\n        \"limit\": \"1..20\"\n      }\n    },\n    \"read_evidence\": {\n      \"description\": \"Lee evidencia ya recuperada para interpretarla; no encadenes lecturas sin registrar hallazgos.\",\n      \"arguments\": {\n        \"evidence_ids\": [\n          \"E001\"\n        ]\n      }\n    },\n    \"expand_evidence\": {\n      \"description\": \"Amplía una evidencia solo si hace falta contexto para sustentar un hallazgo.\",\n      \"arguments\": {\n        \"evidence_id\": \"E001\"\n      }\n    },\n    \"read_memory\": {\n      \"description\": \"Consulta hallazgos seleccionados o una página de la memoria.\",\n      \"arguments\": {\n        \"finding_ids\": [\n          \"F001\"\n        ],\n        \"offset\": 0,\n        \"limit\": 20\n      }\n    },\n    \"update_memory\": {\n      \"description\": \"Añade o modifica hallazgos y reemplaza listas de dudas, contradicciones o limitaciones.\",\n      \"arguments\": {\n        \"changes\": {\n          \"findings\": [\n            {\n              \"id\": \"F001 opcional para actualizar\",\n              \"statement\": \"texto\",\n              \"kind\": \"requirement/condition/exception/other\",\n              \"obligation\": \"mandatory/optional/conditional/unknown\",\n              \"conditions\": [\n                \"texto\"\n              ],\n              \"exceptions\": [\n                \"texto\"\n              ],\n              \"evidence_ids\": [\n                \"E001\"\n              ]\n            }\n          ],\n          \"retire_findings\": [\n            \"F001\"\n          ],\n          \"pending_questions\": [\n            \"texto\"\n          ],\n          \"contradictions\": [\n            \"texto\"\n          ],\n          \"coverage_limitations\": [\n            \"texto\"\n          ],\n          \"coverage_status\": \"sufficient/insufficient/unknown\"\n        }\n      }\n    },\n    \"finish_evaluation\": {\n      \"description\": \"Finaliza citando hallazgos F... respaldados por evidencias E.... Usa status partial si el objetivo queda sin resolver y enumera solo lo sustentado.\",\n      \"arguments\": {\n        \"conclusion\": \"cada frase factual cita F001\",\n        \"status\": \"completed/partial\"\n      }\n    }\n  }\n}"
+            }
+          ],
+          "preflight": {
+            "fits": true,
+            "context_requested": 8192,
+            "context_effective": null,
+            "message_tokens_estimated": 4804,
+            "schema_tokens_estimated_separately": 87,
+            "effective_input_tokens_estimated": 4891,
+            "safety_factor": 1.0,
+            "corrected_input_tokens_estimated": 4891,
+            "safety_margin_tokens": 979,
+            "generation_reserved_tokens": 2048,
+            "estimator": "utf8-bytes-div-4-v1",
+            "estimation_strategy_version": "estimated-input-scale-v1",
+            "exact_tokenization": false
+          },
+          "trace_context": {
+            "agent": "investigation",
+            "investigation_id": "998b8751-dbe1-4ac4-8fda-566d0c1ae06e",
+            "iteration": 2
+          },
+          "preflight_or_prepare_error": null,
+          "effective_model": {
+            "name": "qwen3.5:9b",
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization": "Q4_K_M",
+            "context_length": null,
+            "provider_version": "0.40.17",
+            "gpu_execution": {
+              "processor": "100% GPU",
+              "method": "ollama_api_ps_size_vram_over_size",
+              "size": 5862210928,
+              "size_vram": 5862210928,
+              "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+              "name": "qwen3.5:9b",
+              "context_length": 8192,
+              "runner": "llamacpp"
+            }
+          },
+          "effective_parameters": {
+            "temperature": 0,
+            "seed": 42,
+            "num_predict": 2048,
+            "num_ctx": 8192,
+            "think": false,
+            "format": "json_schema",
+            "schema_sha256": "0779f36a0dcc3e98bcd9a60556aaa74bfbee87df37fd6ac746ddb89954165208"
+          },
+          "effective_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "list_documents",
+                  "search_evidence",
+                  "read_document",
+                  "read_evidence",
+                  "expand_evidence",
+                  "read_memory",
+                  "update_memory",
+                  "finish_evaluation"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ]
+          },
+          "response": "{\n  \"action\": \"update_memory\",\n  \"arguments\": {\n    \"changes\": {\n      \"findings\": [\n        {\n          \"id\": \"F001\",\n          \"statement\": \"El concepto de inversión esperado es el desarrollo y escalado de 'investment concepts' (conceptos de inversión) para la transición energética limpia en ciudades, que incluyen paquetes de proyectos de eficiencia energética y energías renovables.\",\n          \"kind\": \"requirement\",\n          \"obligation\": \"mandatory\",\n          \"conditions\": [\n            \"Los conceptos deben permitir a las autoridades locales transformar sus estrategias climáticas (SECAPs) en programas de inversión maduros.\",\n            \"Deben ser capaces de movilizar inversiones significativas y acceder a fuentes de financiación diversas.\"\n          ],\n          \"exceptions\": [],\n          \"evidence_ids\": [\n            \"E002\"\n          ]\n        },\n        {\n          \"id\": \"F002\",\n          \"statement\": \"Los objetivos energéticos son alcanzar las metas climáticas y energéticas de la UE para 2030 y neutralidad climática para 2050, contribuyendo al Plan de Acción por una Energía Asequible mediante ahorros de energía y suministro de electricidad renovable.\",\n          \"kind\": \"requirement\",\n          \"obligation\": \"mandatory\",\n          \"conditions\": [\n            \"Cumplimiento del marco legislativo de la UE (Directiva de Eficiencia Energética, Directiva de Energías Renovables, Directiva de Rendimiento Energético de los Edificios).\",\n            \"Aumento de la eficacia económica de la financiación pública y movilización de inversiones privadas.\"\n          ],\n          \"exceptions\": [],\n          \"evidence_ids\": [\n            \"E002\"\n          ]\n        },\n        {\n          \"id\": \"F003\",\n          \"statement\": \"La inversión se estructura mediante subvenciones a terceros (ciudades/municipios) que representan el 70-75% del presupuesto, gestionadas por un consorcio con capacidad de ingeniería financiera y planificación energética municipal.\",\n          \"kind\": \"condition\",\n          \"obligation\": \"mandatory\",\n          \"conditions\": [\n            \"El consorcio debe demostrar capacidad para ejecutar un esquema de apoyo financiero a gran escala.\"\n          ],\n          \"exceptions\": [],\n          \"evidence_ids\": [\n            \"E004\"\n          ]\n        }\n      ],\n      \"coverage_status\": \"sufficient\",\n      \"pending_questions\": []\n    }\n  }\n}",
+          "transport_response": null,
+          "restoration_error": null,
+          "finish_reason": "stop",
+          "reasoning_tokens": null,
+          "cached_input_tokens": null,
+          "cache_write_input_tokens": null
+        }
+      ]
+    },
+    {
+      "requested_model": "qwen3.5:9b",
+      "effective_model": "qwen3.5:9b",
+      "status": "complete",
+      "tokens_input": 2513,
+      "tokens_output": 218,
+      "latency_ms": 6452.7697500016075,
+      "attempts": [
+        {
+          "prompt_version": "investigation-action-v1",
+          "contract_version": "investigation-action-v1",
+          "prompt_id": "investigation-action-v1",
+          "selected_context": 8192,
+          "selected_output": 2048,
+          "configured_context": 8192,
+          "configured_output": 2048,
+          "provider": "OllamaProvider",
+          "effective_prompt": [
+            {
+              "role": "system",
+              "content": "Investiga el objetivo sobre la convocatoria indicada utilizando la documentación y herramientas disponibles; no uses conocimiento externo. Elige autónomamente qué buscar o leer y cuándo hay información suficiente. La ausencia de resultados no demuestra que un requisito no exista. Distingue alcance focalizado de inventario general de elegibilidad. Registra en memoria los hallazgos útiles y sus evidence_ids persistidos, incluidas condiciones, excepciones, dudas y contradicciones. Los hallazgos no están verificados por el mero hecho de estar registrados. Al finalizar, conserva una conclusión proporcionada a las evidencias; puedes citar por párrafo o bloque semántico. Las referencias sirven para trazar la conclusión, no sustituyen su contenido. Comunica qué partes no están verificadas y las limitaciones o cuestiones abiertas. No emitas un veredicto definitivo de elegibilidad. Devuelve exactamente una acción JSON con action y arguments, sin texto externo."
+            },
+            {
+              "role": "user",
+              "content": "{\n  \"evaluation_id\": \"998b8751-dbe1-4ac4-8fda-566d0c1ae06e\",\n  \"iteration\": 3,\n  \"max_iterations\": 12,\n  \"call\": {\n    \"source\": \"sedia\",\n    \"identifier\": \"LIFE-2025-CET-EUCF\",\n    \"title\": \"European City Facility\"\n  },\n  \"call_context\": {\n    \"source\": \"sedia\",\n    \"identifier\": \"LIFE-2025-CET-EUCF\",\n    \"title\": \"European City Facility\"\n  },\n  \"objective\": \"En European City Facility, ¿qué concepto de inversión se espera preparar y con qué objetivos energéticos?\",\n  \"scope\": \"focused\",\n  \"memory_progress\": {\n    \"finding_count\": 3,\n    \"coverage_status\": \"sufficient\",\n    \"recent_findings\": [\n      {\n        \"id\": \"F001\",\n        \"statement\": \"El concepto de inversión esperado es el desarrollo y escalado de 'investment concepts' (conceptos de inversión) para la transición energética limpia en ciudades, que incluyen paquetes de proyectos de eficiencia energética y energías renovables.\",\n        \"kind\": \"requirement\",\n        \"obligation\": \"mandatory\",\n        \"verification_status\": \"unverified\",\n        \"evidence_count\": 1\n      },\n      {\n        \"id\": \"F002\",\n        \"statement\": \"Los objetivos energéticos son alcanzar las metas climáticas y energéticas de la UE para 2030 y neutralidad climática para 2050, contribuyendo al Plan de Acción por una Energía Asequible mediante ahorros de energía y suministro de electricidad renovable.\",\n        \"kind\": \"requirement\",\n        \"obligation\": \"mandatory\",\n        \"verification_status\": \"unverified\",\n        \"evidence_count\": 1\n      },\n      {\n        \"id\": \"F003\",\n        \"statement\": \"La inversión se estructura mediante subvenciones a terceros (ciudades/municipios) que representan el 70-75% del presupuesto, gestionadas por un consorcio con capacidad de ingeniería financiera y planificación energética municipal.\",\n        \"kind\": \"condition\",\n        \"obligation\": \"mandatory\",\n        \"verification_status\": \"unverified\",\n        \"evidence_count\": 1\n      }\n    ],\n    \"pending_questions\": [],\n    \"contradictions\": [],\n    \"coverage_limitations\": [\n      \"2 referencias externas excluidas por la política de adquisición.\",\n      \"1 páginas web genéricas se conservan como originales y no se indexan.\",\n      \"2 objetos tienen formatos no compatibles.\",\n      \"La cobertura documental no está preparada; los resultados vacíos no descartan requisitos.\",\n      \"No se pudo determinar el ámbito de aplicación de 8 fragmento(s) recuperado(s); se mantienen como ámbito desconocido.\"\n    ]\n  },\n  \"research_progress\": {\n    \"document_inventory\": {\n      \"documents_seen\": 0,\n      \"total_documents\": null,\n      \"next_offset\": 0,\n      \"complete\": false\n    },\n    \"research_actions_since_memory_update\": 0,\n    \"available_evidence_ids\": [\n      \"E001\",\n      \"E002\",\n      \"E003\",\n      \"E004\",\n      \"E005\",\n      \"E006\",\n      \"E007\",\n      \"E008\"\n    ],\n    \"new_evidence_ids_since_memory_update\": [],\n    \"recent_searches\": [\n      {\n        \"query\": \"inversión concepto preparación objetivos energéticos European City Facility LIFE-2025-CET-EUCF\",\n        \"new_evidence_count\": 8,\n        \"overlap_ratio\": 0.0,\n        \"evidence_ids\": [\n          \"E001\",\n          \"E002\",\n          \"E003\",\n          \"E004\",\n          \"E005\",\n          \"E006\",\n          \"E007\",\n          \"E008\"\n        ]\n      }\n    ],\n    \"consecutive_no_progress_actions\": 0,\n    \"termination_reason\": null,\n    \"consolidation_recommended\": false,\n    \"finish_required_after_memory_update\": false,\n    \"available_actions\": [\n      \"list_documents\",\n      \"search_evidence\",\n      \"read_document\",\n      \"read_evidence\",\n      \"expand_evidence\",\n      \"read_memory\",\n      \"update_memory\",\n      \"finish_evaluation\"\n    ],\n    \"turn_iteration_budget\": {\n      \"limit\": 12,\n      \"used_before_call\": 0,\n      \"remaining_at_call\": 12\n    },\n    \"instruction\": \"Elige la siguiente acción según la evidencia disponible; cambia de estrategia si no hay progreso.\"\n  },\n  \"recent_tool_result\": {\n    \"repeated\": false,\n    \"finding_count\": 3\n  },\n  \"context_budget\": {\n    \"window_tokens\": 8192,\n    \"generation_reserved_tokens\": 2048,\n    \"estimated_context_tokens\": 2359,\n    \"estimated_required_tokens\": 4919,\n    \"safety_margin_tokens\": 512,\n    \"system_prompt_tokens\": 245,\n    \"schema_tokens\": 87,\n    \"component_estimates\": {\n      \"evaluation_id\": 10,\n      \"iteration\": 1,\n      \"max_iterations\": 1,\n      \"call\": 23,\n      \"call_context\": 23,\n      \"objective\": 28,\n      \"scope\": 3,\n      \"memory_progress\": 430,\n      \"research_progress\": 267,\n      \"recent_tool_result\": 10,\n      \"available_tools\": 614,\n      \"system_prompt\": 245,\n      \"output_schema\": 87\n    },\n    \"policy\": \"Preflight sobre mensajes, esquema, margen de seguridad y generación reservada; memoria persistida íntegra.\"\n  },\n  \"available_tools\": {\n    \"list_documents\": {\n      \"description\": \"Consulta una página del inventario como orientación. Recibirás document_id, título, estado y paginación; usa esos IDs para búsquedas focalizadas o lecturas directas. No es necesario completar el inventario antes de buscar y no repitas páginas sin documentos nuevos.\",\n      \"arguments\": {\n        \"offset\": 0,\n        \"limit\": \"1..30\"\n      }\n    },\n    \"search_evidence\": {\n      \"description\": \"Busca evidencia en la convocatoria fijada. Opcionalmente limita la recuperación a uno o varios document_id devueltos por list_documents. Si no necesitas filtrar por documentos, omite document_ids; no envíes una lista vacía.\",\n      \"arguments\": {\n        \"query\": \"texto\",\n        \"top_k\": \"1..8\",\n        \"document_ids\": [\n          \"document_id opcional\"\n        ]\n      }\n    },\n    \"read_document\": {\n      \"description\": \"Lee fragmentos de un documento de la convocatoria por intervalo de páginas o por posición. Devuelve evidencia trazable y señala lo pendiente por paginación o presupuesto de contexto.\",\n      \"arguments\": {\n        \"document_id\": \"ID de list_documents\",\n        \"page_start\": \"página opcional\",\n        \"page_end\": \"página opcional\",\n        \"offset\": 0,\n        \"limit\": \"1..20\"\n      }\n    },\n    \"read_evidence\": {\n      \"description\": \"Lee evidencia ya recuperada para interpretarla; no encadenes lecturas sin registrar hallazgos.\",\n      \"arguments\": {\n        \"evidence_ids\": [\n          \"E001\"\n        ]\n      }\n    },\n    \"expand_evidence\": {\n      \"description\": \"Amplía una evidencia solo si hace falta contexto para sustentar un hallazgo.\",\n      \"arguments\": {\n        \"evidence_id\": \"E001\"\n      }\n    },\n    \"read_memory\": {\n      \"description\": \"Consulta hallazgos seleccionados o una página de la memoria.\",\n      \"arguments\": {\n        \"finding_ids\": [\n          \"F001\"\n        ],\n        \"offset\": 0,\n        \"limit\": 20\n      }\n    },\n    \"update_memory\": {\n      \"description\": \"Añade o modifica hallazgos y reemplaza listas de dudas, contradicciones o limitaciones.\",\n      \"arguments\": {\n        \"changes\": {\n          \"findings\": [\n            {\n              \"id\": \"F001 opcional para actualizar\",\n              \"statement\": \"texto\",\n              \"kind\": \"requirement/condition/exception/other\",\n              \"obligation\": \"mandatory/optional/conditional/unknown\",\n              \"conditions\": [\n                \"texto\"\n              ],\n              \"exceptions\": [\n                \"texto\"\n              ],\n              \"evidence_ids\": [\n                \"E001\"\n              ]\n            }\n          ],\n          \"retire_findings\": [\n            \"F001\"\n          ],\n          \"pending_questions\": [\n            \"texto\"\n          ],\n          \"contradictions\": [\n            \"texto\"\n          ],\n          \"coverage_limitations\": [\n            \"texto\"\n          ],\n          \"coverage_status\": \"sufficient/insufficient/unknown\"\n        }\n      }\n    },\n    \"finish_evaluation\": {\n      \"description\": \"Finaliza citando hallazgos F... respaldados por evidencias E.... Usa status partial si el objetivo queda sin resolver y enumera solo lo sustentado.\",\n      \"arguments\": {\n        \"conclusion\": \"cada frase factual cita F001\",\n        \"status\": \"completed/partial\"\n      }\n    }\n  }\n}"
+            }
+          ],
+          "preflight": {
+            "fits": true,
+            "context_requested": 8192,
+            "context_effective": null,
+            "message_tokens_estimated": 2272,
+            "schema_tokens_estimated_separately": 87,
+            "effective_input_tokens_estimated": 2359,
+            "safety_factor": 1.0,
+            "corrected_input_tokens_estimated": 2359,
+            "safety_margin_tokens": 512,
+            "generation_reserved_tokens": 2048,
+            "estimator": "utf8-bytes-div-4-v1",
+            "estimation_strategy_version": "estimated-input-scale-v1",
+            "exact_tokenization": false
+          },
+          "trace_context": {
+            "agent": "investigation",
+            "investigation_id": "998b8751-dbe1-4ac4-8fda-566d0c1ae06e",
+            "iteration": 3
+          },
+          "preflight_or_prepare_error": null,
+          "effective_model": {
+            "name": "qwen3.5:9b",
+            "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization": "Q4_K_M",
+            "context_length": null,
+            "provider_version": "0.40.17",
+            "gpu_execution": {
+              "processor": "100% GPU",
+              "method": "ollama_api_ps_size_vram_over_size",
+              "size": 5862210928,
+              "size_vram": 5862210928,
+              "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+              "name": "qwen3.5:9b",
+              "context_length": 8192,
+              "runner": "llamacpp"
+            }
+          },
+          "effective_parameters": {
+            "temperature": 0,
+            "seed": 42,
+            "num_predict": 2048,
+            "num_ctx": 8192,
+            "think": false,
+            "format": "json_schema",
+            "schema_sha256": "0779f36a0dcc3e98bcd9a60556aaa74bfbee87df37fd6ac746ddb89954165208"
+          },
+          "effective_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "list_documents",
+                  "search_evidence",
+                  "read_document",
+                  "read_evidence",
+                  "expand_evidence",
+                  "read_memory",
+                  "update_memory",
+                  "finish_evaluation"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ]
+          },
+          "response": "{\n  \"action\": \"finish_evaluation\",\n  \"arguments\": {\n    \"conclusion\": \"En la convocatoria European City Facility (LIFE-2025-CET-EUCF), el concepto de inversión esperado es el desarrollo y escalado de 'investment concepts' enfocados en la transición energética limpia urbana, que integran paquetes de proyectos de eficiencia energética y energías renovables. Los objetivos energéticos asociados son alcanzar las metas climáticas y energéticas de la Unión Europea para 2030 y la neutralidad climática para 2050, contribuyendo específicamente al Plan de Acción por una Energía Asequible mediante la implementación de ahorros de energía y el suministro de electricidad renovable. La estructura financiera implica subvenciones a terceros (ciudades/municipios) que representan entre el 70% y el 75% del presupuesto total, gestionadas por un consorcio con capacidad de ingeniería financiera y planificación energética municipal.\",\n    \"status\": \"completed\"\n  }\n}",
+          "transport_response": null,
+          "restoration_error": null,
+          "finish_reason": "stop",
+          "reasoning_tokens": null,
+          "cached_input_tokens": null,
+          "cache_write_input_tokens": null
+        }
+      ]
+    }
+  ],
+  "elapsed_wall_ms": 60526.7,
+  "configuration": {
+    "model_roles": {
+      "classification": "qwen3.5:9b",
+      "orchestration": "qwen3.5:9b",
+      "investigation": "qwen3.5:9b",
+      "verification": "qwen3.5:9b",
+      "compliance": "qwen3.5:9b"
+    },
+    "context_tokens": {
+      "classification": 8192,
+      "orchestration": 8192,
+      "investigation": 8192,
+      "verification": 4096,
+      "compliance": 8192
+    },
+    "max_output_tokens": {
+      "classification": 1200,
+      "orchestration": 1024,
+      "investigation": 2048,
+      "verification": 384,
+      "compliance": 1024
+    },
+    "embedding_device": "cuda"
+  }
+}

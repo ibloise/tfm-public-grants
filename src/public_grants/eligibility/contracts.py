@@ -7,8 +7,8 @@ import json
 
 from ..llm import GenerationRequest, generation_preflight
 
-VERIFY_VERSION = "eligibility-verification-v1"
-ASSESS_VERSION = "eligibility-assessment-v1"
+VERIFY_VERSION = "eligibility-verification-v2"
+ASSESS_VERSION = "eligibility-assessment-v2"
 RATING = {"supported", "partial", "unsupported", "uncertain"}
 VERIFY_SCHEMA = {
     "type": "object",
@@ -118,8 +118,8 @@ def generate_json(
         return request, check, components
 
     request, preflight, components = refresh()
-    while not preflight["fits"] and _shrink_prompt(context):
-        request, preflight, components = refresh()
+    # Do not silently assess excerpts of requirements or evidence. If the full
+    # coherent evidence units do not fit, report a technical budget failure.
     if not preflight["fits"]:
         used = (
             preflight["effective_input_tokens_estimated"]
@@ -168,42 +168,5 @@ def generate_json(
 
 
 def _shrink_prompt(value):
-    """Recorta texto descriptivo largo o retira evidencia secundaria preservando IDs."""
-    text_fields = {
-        "text",
-        "context_text",
-        "statement",
-        "summary",
-        "description",
-        "justification",
-        "explanation",
-        "conditions",
-        "exceptions",
-        "objective",
-        "conclusion",
-        "document_text",
-        "excerpt",
-    }
-    if isinstance(value, dict):
-        for key, item in value.items():
-            if key in text_fields and isinstance(item, str) and len(item) > 180:
-                value[key] = (
-                    item[: max(100, len(item) // 2)].rsplit(" ", 1)[0] + " [recortado]"
-                )
-                return True
-            if isinstance(item, (dict, list)) and _shrink_prompt(item):
-                return True
-        for key, item in value.items():
-            if (
-                key in {"evidence", "evidences", "chunks"}
-                and isinstance(item, list)
-                and len(item) > 1
-            ):
-                item.pop()
-                value["omitted_" + key] = value.get("omitted_" + key, 0) + 1
-                return True
-    elif isinstance(value, list):
-        for item in value:
-            if isinstance(item, (dict, list)) and _shrink_prompt(item):
-                return True
+    """Retained for compatibility; semantic evidence is never truncated."""
     return False

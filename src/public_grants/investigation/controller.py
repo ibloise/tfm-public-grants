@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import datetime, timezone
 
@@ -15,41 +16,19 @@ from .contracts import (
 )
 
 SYSTEM_PROMPT = (
-    "Eres un evaluador documental de una única convocatoria. Investiga el objetivo usando solo las herramientas disponibles y "
-    "la documentación devuelta por ellas. No uses conocimiento externo ni concluyas que una condición no existe porque no haya "
-    "aparecido en una búsqueda. Utiliza las herramientas disponibles para resolver el objetivo antes de declarar insuficiencia. "
-    "Si identificas un documento pertinente y necesitas contenido que aún no tienes, intenta una búsqueda focalizada en ese documento "
-    "o léelo directamente; si se solicita una página concreta, puedes usar read_document con ese intervalo. Considera resoluciones "
-    "modificativas posteriores cuando puedan cambiar la información vigente. Las lecturas dentro de la convocatoria autorizada no "
-    "requieren pedir permiso. Pide aclaraciones solo si falta un dato que realmente deba aportar el usuario. "
-    "Identifica requisitos, condiciones, excepciones y dudas con citas evidence_ids. Los hallazgos "
-    "registrados siguen sin verificar. Al finalizar, identifica los IDs de hallazgos sustentadores (F001, etc.); una conclusión "
-    "sin referencias válidas no se tratará como respaldada. No emitas un veredicto definitivo de elegibilidad. En cada turno devuelve exactamente una "
-    "acción JSON con action y arguments; no añadas razonamiento ni texto fuera del JSON. Respeta scope: focused responde una "
-    "cuestión concreta y no representa un inventario general de elegibilidad. Solo para scope eligibility, actualiza coverage_status "
-    "a sufficient si se ha investigado razonablemente el inventario general del objetivo y no quedan limitaciones relevantes; "
-    "usa insufficient o unknown cuando no puedas sostener esa cobertura. Puedes finalizar cuando la investigación "
-    "sea suficiente o cuando la documentación no permita resolver el objetivo. No es necesario inventariar todos los documentos "
-    "antes de buscar: usa el inventario solo para orientar la navegación. Cuando list_documents devuelve document_id, título y "
-    "metadatos, puedes pasar directamente a search_evidence o read_document. No repitas una página ya examinada; si next_offset "
-    "es null o no aparecen documentos nuevos, continúa con búsqueda/lectura o consolida. Elige de forma autónoma entre inventariar documentos, "
-    "buscar en el corpus o en documentos concretos, leer páginas o avanzar secuencialmente, ampliar contexto y actualizar la memoria. "
-    "Registra en update_memory los hallazgos sustentados antes de finalizar. "
-    "Usa la consolidación periódica como orientación cuando ya haya evidencia útil; inventariar documentos sirve para orientar la "
-    "navegación, mientras que buscar o leer recupera evidencias, y update_memory consolida solo hallazgos respaldados. Si una "
-    "búsqueda no encuentra resultados o una actualización falla por falta de referencias, cambia de estrategia de recuperación "
-    "mientras quede presupuesto. Una repetición sin progreso requiere probar otra herramienta, documento o consulta. Reserva las "
-    "últimas iteraciones para consolidar hallazgos disponibles y finalizar, sin abandonar la recuperación cuando aún no haya evidencia. "
-    "Si quedan dudas o faltan "
-    "documentos, finaliza con status partial y limita la conclusión a hallazgos sustentados; no conviertas la falta de evidencia "
-    "en una conclusión normativa negativa. Cada frase factual de la conclusión debe citar un hallazgo F... cuya evidencia E... "
-    "esté registrada."
+    "Investiga el objetivo sobre la convocatoria indicada utilizando la documentación y herramientas disponibles; no uses conocimiento externo. "
+    "Elige autónomamente qué buscar o leer y cuándo hay información suficiente. La ausencia de resultados no demuestra que un requisito no exista. "
+    "Distingue alcance focalizado de inventario general de elegibilidad. Registra en memoria los hallazgos útiles y sus evidence_ids persistidos, "
+    "incluidas condiciones, excepciones, dudas y contradicciones. Los hallazgos no están verificados por el mero hecho de estar registrados. "
+    "Al finalizar, conserva una conclusión proporcionada a las evidencias; puedes citar por párrafo o bloque semántico. Las referencias sirven "
+    "para trazar la conclusión, no sustituyen su contenido. Comunica qué partes no están verificadas y las limitaciones o cuestiones abiertas. "
+    "No emitas un veredicto definitivo de elegibilidad. Devuelve exactamente una acción JSON con action y arguments, sin texto externo."
 )
 
 
 RESEARCH_ACTIONS_BEFORE_CONSOLIDATION = 2
 RESERVED_FINISH_ITERATIONS = 3
-CONTROLLER_BEHAVIOR_VERSION = "investigation-control-flow-v2"
+CONTROLLER_BEHAVIOR_VERSION = "investigation-control-flow-v3"
 
 
 def _available_actions(
@@ -327,7 +306,10 @@ class InvestigationController:
                         "at": _now(),
                     },
                 )
-                self._record_terminal("partial", message)
+                self._record_terminal(
+                    "partial", message, "context_preflight_rejected",
+                    technical_status="context_budget_exceeded",
+                )
                 print(f"[{iteration}/{max_iterations}] contexto · límite · {reason}")
                 return self.store.result(self.evaluation_id)
             started = time.perf_counter()
@@ -385,9 +367,12 @@ class InvestigationController:
                 self.store.append_action(
                     self.evaluation_id, {"iteration": iteration, **action, "at": _now()}
                 )
+                recovered = bool(self.memory.get("findings") or self.store.evidences(self.evaluation_id))
                 self._record_terminal(
-                    "interrupted",
+                    "partial" if recovered else "interrupted",
                     f"Error operativo del proveedor: {result.error.get('type')}: {result.error.get('message')}",
+                    "provider_error",
+                    technical_status="error",
                 )
                 print(
                     f"[{iteration}/{max_iterations}] proveedor · error · {result.error.get('type')}"
@@ -420,11 +405,12 @@ class InvestigationController:
                 }
                 print(f"[{iteration}/{max_iterations}] acción inválida · {message}")
                 if self.invalid_actions >= 3:
-                    self._record_terminal(
-                        "failed",
-                        "Tres acciones inválidas consecutivas impidieron continuar.",
-                    )
-                    return self.store.result(self.evaluation_id)
+                    self.force_finish = True
+                    self.termination_reason = "invalid_actions_exhausted"
+                    recent_result = {
+                        "error": message,
+                        "instruction": "La acción no cumplió el contrato. Sintetiza ahora los hallazgos y evidencias ya disponibles.",
+                    }
                 continue
             self.invalid_actions = 0
             signature = self._action_signature(action["action"], action["arguments"])
@@ -480,12 +466,7 @@ class InvestigationController:
                     )
                 if attempts >= 2:
                     self.termination_reason = "repeated_blocked_action_without_progress"
-                    self._record_terminal(
-                        "partial",
-                        "No se alcanzó una conclusión documental adicional tras bloquear acciones repetidas sin progreso.",
-                        self.termination_reason,
-                    )
-                    return self.store.result(self.evaluation_id)
+                    self.force_finish = True
                 continue
             if action["action"] == "finish_evaluation":
                 self.store.append_action(
@@ -597,11 +578,11 @@ class InvestigationController:
                     "instruction": "Corrige argumentos o IDs y vuelve a intentarlo.",
                 }
                 if tool_errors >= 3:
-                    self._record_terminal(
-                        "partial",
-                        "Tres errores corregibles consecutivos impidieron avanzar.",
+                    self.force_finish = True
+                    self.termination_reason = "recoverable_tool_errors_exhausted"
+                    recent_result["instruction"] = (
+                        "No repitas la operación fallida. Sintetiza los hallazgos y evidencias disponibles; identifica lo no resuelto."
                     )
-                    return self.store.result(self.evaluation_id)
                 continue
             else:
                 tool_errors = 0
@@ -610,11 +591,12 @@ class InvestigationController:
                 action["action"], status, tool_result, reserve_phase=reserve_phase
             )
             if status == "error":
-                self._record_terminal(
-                    "interrupted",
-                    f"La herramienta {action['action']} falló: {tool_result['error']}",
-                )
-                return self.store.result(self.evaluation_id)
+                self.termination_reason = "nonrecoverable_tool_error"
+                self.force_finish = True
+                recent_result = {
+                    "tool_error": tool_error,
+                    "instruction": "La herramienta tuvo un error. No la repitas; sintetiza los resultados persistidos y señala la limitación técnica.",
+                }
         if self.manifest.get("status") not in {
             "completed",
             "interrupted",
@@ -627,7 +609,12 @@ class InvestigationController:
                 conclusion or f"Se alcanzó el límite de {max_iterations} iteraciones; no se pudo resolver el objetivo con las evidencias disponibles.",
                 "equivalent_actions_without_progress"
                 if self.consecutive_no_progress_actions >= 2
-                else "iteration_budget_exhausted",
+                else (self.termination_reason or "iteration_budget_exhausted"),
+                technical_status=(
+                    "iteration_budget_exhausted"
+                    if not self.termination_reason
+                    else "limited"
+                ),
             )
         return self.store.result(self.evaluation_id)
 
@@ -659,13 +646,13 @@ class InvestigationController:
         progress = [
             {
                 "id": x.get("id"),
-                "statement": _short(x.get("statement"), 500),
+                "statement": x.get("statement"),
                 "kind": x.get("kind"),
                 "obligation": x.get("obligation"),
                 "verification_status": x.get("verification_status"),
                 "evidence_count": len(x.get("evidence_ids", [])),
             }
-            for x in findings[-20:]
+            for x in findings
         ]
         context = {
             "evaluation_id": self.evaluation_id,
@@ -696,15 +683,13 @@ class InvestigationController:
                 "coverage_status": self.memory.get("coverage_status", "unknown"),
                 "recent_findings": progress,
                 "pending_questions": [
-                    _short(x, 300)
-                    for x in self.memory.get("pending_questions", [])[:12]
+                    x for x in self.memory.get("pending_questions", [])
                 ],
                 "contradictions": [
-                    _short(x, 300) for x in self.memory.get("contradictions", [])[:8]
+                    x for x in self.memory.get("contradictions", [])
                 ],
                 "coverage_limitations": [
-                    _short(x, 300)
-                    for x in self.memory.get("coverage_limitations", [])[:8]
+                    x for x in self.memory.get("coverage_limitations", [])
                 ],
             },
             "research_progress": {
@@ -946,25 +931,27 @@ class InvestigationController:
                 "at": _now(),
             },
         )
+        recovered = bool(self.memory.get("findings") or self.store.evidences(self.evaluation_id))
         self._record_terminal(
-            "interrupted",
+            "partial" if recovered else "interrupted",
             f"Error operativo del proveedor: {message['type']}: {message['message']}",
         )
         print(
             f"[{iteration}/{self.manifest['max_iterations']}] proveedor · error · {message['type']}"
         )
 
-    def _record_terminal(self, status, conclusion, reason=None):
+    def _record_terminal(
+        self, status, conclusion, reason=None, *, technical_status=None
+    ):
         evidence = {
             item["evidence_id"]: item
             for item in self.store.evidences(self.evaluation_id)
         }
         findings = []
         for item in self.memory.get("findings", []):
-            if not item.get("evidence_ids") or any(
-                eid not in evidence for eid in item.get("evidence_ids", [])
-            ):
-                continue
+            evidence_ids = list(dict.fromkeys(item.get("evidence_ids", [])))
+            valid_evidence_ids = [eid for eid in evidence_ids if eid in evidence]
+            invalid_evidence_ids = [eid for eid in evidence_ids if eid not in evidence]
             refs = [
                 {
                     "evidence_id": eid,
@@ -975,28 +962,76 @@ class InvestigationController:
                     "page_start": evidence.get(eid, {}).get("page_start"),
                     "page_end": evidence.get(eid, {}).get("page_end"),
                 }
-                for eid in item.get("evidence_ids", [])
+                for eid in valid_evidence_ids
             ]
-            findings.append({**item, "references": refs})
-        import re
-
-        cited = set(re.findall(r"\bF\d{3,}\b", conclusion))
-        valid = {item["id"] for item in findings}
-        sentences = [
-            sentence.strip()
-            for sentence in re.split(r"(?<=[.!?])\s+|\n+", conclusion)
-            if sentence.strip()
+            findings.append(
+                {
+                    **item,
+                    "valid_evidence_ids": valid_evidence_ids,
+                    "invalid_evidence_ids": invalid_evidence_ids,
+                    "references": refs,
+                    "grounding_status": "traceable" if refs else "unverified",
+                }
+            )
+        original_conclusion = str(conclusion or "").strip()
+        valid_findings = {
+            item["id"]: item for item in findings if item.get("valid_evidence_ids")
+        }
+        blocks = [
+            block.strip()
+            for block in re.split(r"\n\s*\n", original_conclusion)
+            if block.strip()
         ]
-        supported = (
-            bool(cited)
-            and cited.issubset(valid)
-            and all(re.search(r"\bF\d{3,}\b", sentence) for sentence in sentences)
-        )
+        grounding_issues = []
+        for index, block in enumerate(blocks, 1):
+            cited = set(re.findall(r"\bF\d{3,}\b", block))
+            unknown = sorted(cited - set(valid_findings))
+            if unknown:
+                grounding_issues.append(
+                    {"block": index, "type": "invalid_or_untraceable_finding_reference", "references": unknown}
+                )
+            if not cited:
+                grounding_issues.append(
+                    {"block": index, "type": "no_explicit_finding_reference", "references": []}
+                )
+        for finding in findings:
+            if finding["invalid_evidence_ids"]:
+                grounding_issues.append(
+                    {
+                        "finding_id": finding.get("id"),
+                        "type": "missing_persisted_evidence",
+                        "evidence_ids": finding["invalid_evidence_ids"],
+                    }
+                )
+        presented_conclusion = original_conclusion
+        if not presented_conclusion:
+            available = [
+                f"{item.get('id')}: {item.get('statement')}"
+                for item in findings
+                if item.get("valid_evidence_ids") and item.get("statement")
+            ]
+            if available:
+                presented_conclusion = (
+                    "No se pudo obtener una síntesis final del investigador. Hallazgos registrados: "
+                    + " ".join(available)
+                )
+            elif evidence:
+                presented_conclusion = (
+                    "No se pudo obtener una síntesis final. Se recuperaron evidencias documentales "
+                    "persistidas, pero no se registraron hallazgos que las interpreten."
+                )
+            else:
+                presented_conclusion = "No se recuperaron hallazgos ni evidencias documentales utilizables."
+        if grounding_issues:
+            issue_note = (
+                "Algunos bloques o referencias no se pudieron vincular a hallazgos y evidencias persistidos; "
+                "esas afirmaciones quedan sin verificar. La conclusión original se conserva íntegra."
+            )
+            presented_conclusion += "\n\n" + issue_note
         if status in {"completed", "partial"}:
-            if not supported:
+            if grounding_issues:
                 status = "partial"
-                conclusion = "No se pudo formular una conclusión documental sustentada; los hallazgos disponibles se conservan para revisión."
-            elif status == "completed" and (
+            if status == "completed" and (
                 self.memory.get("pending_questions")
                 or self.memory.get("contradictions")
                 or (
@@ -1005,8 +1040,19 @@ class InvestigationController:
                 )
             ):
                 status = "partial"
-                conclusion = "La investigación queda parcial: los hallazgos citados están documentados, pero persisten cuestiones abiertas."
-        reason = reason or conclusion
+        limitation_notes = []
+        if self.memory.get("pending_questions"):
+            limitation_notes.append("Cuestiones pendientes: " + "; ".join(self.memory["pending_questions"]))
+        if self.memory.get("contradictions"):
+            limitation_notes.append("Contradicciones pendientes: " + "; ".join(self.memory["contradictions"]))
+        if self.memory.get("coverage_limitations"):
+            limitation_notes.append("Limitaciones documentales: " + "; ".join(self.memory["coverage_limitations"]))
+        if status == "partial" and limitation_notes:
+            presented_conclusion += "\n\n" + "\n".join(limitation_notes)
+        reason = reason or status
+        technical_status = technical_status or (
+            "error" if status in {"failed", "interrupted"} else "completed"
+        )
         self.manifest.update(
             status=status,
             updated_at=_now(),
@@ -1020,13 +1066,20 @@ class InvestigationController:
             "scope": self.manifest.get("scope", "focused"),
             "model": self.manifest["model"],
             "status": status,
-            "conclusion": conclusion,
+            "conclusion": presented_conclusion,
+            "original_conclusion": original_conclusion,
+            "presented_conclusion": presented_conclusion,
+            "grounding_status": "issues_detected" if grounding_issues else "no_syntactic_issues_detected",
+            "grounding_issues": grounding_issues,
+            "technical_status": technical_status,
+            "completion_status": "partial" if status == "partial" else "complete",
             "findings": findings,
             "coverage_status": self.memory.get("coverage_status", "unknown"),
             "pending_questions": self.memory.get("pending_questions", []),
             "contradictions": self.memory.get("contradictions", []),
             "coverage_limitations": self.memory.get("coverage_limitations", []),
             "termination_reason": reason,
+            "termination_detail": reason if technical_status != "completed" else None,
             "evidence_ids": list(evidence),
             "metrics": {
                 "iterations": self.iterations,
@@ -1132,7 +1185,7 @@ def _compact_recent_result(value):
         if not isinstance(rows, list):
             continue
         compact = []
-        for item in rows[:6]:
+        for item in rows:
             if not isinstance(item, dict):
                 continue
             row = {
@@ -1140,9 +1193,7 @@ def _compact_recent_result(value):
                 for key in ("evidence_id", "page_start", "page_end")
                 if item.get(key) is not None
             }
-            row["text"] = _short(
-                item.get("text") or item.get("context_text") or "", 900
-            )
+            row["text"] = item.get("text") or item.get("context_text") or ""
             locator = item.get("locator")
             if isinstance(locator, dict):
                 row["locator"] = {
@@ -1174,8 +1225,12 @@ def _compact_recent_result(value):
         result[collection] = compact
         if len(rows) > len(compact):
             result["omitted_" + collection] = len(rows) - len(compact)
+            result["omitted_" + collection + "_ids"] = [
+                x.get("evidence_id") for x in rows[len(compact):]
+                if isinstance(x, dict) and x.get("evidence_id")
+            ]
     if "evidence_ids" in result:
-        result["evidence_ids"] = result["evidence_ids"][:30]
+        result["evidence_ids"] = result["evidence_ids"]
     return result
 
 
@@ -1192,14 +1247,13 @@ def _shrink_recent_result(value):
         "instruction",
     ):
         text = value.get(key)
-        if isinstance(text, str) and len(text) > 120:
-            value[key] = _short(text, max(80, len(text) // 2))
-            return True
     for collection in ("evidence", "expanded_evidence"):
         rows = value.get(collection)
         if isinstance(rows, list) and rows:
-            rows.pop()
+            removed = rows.pop()
             value["omitted_" + collection] = value.get("omitted_" + collection, 0) + 1
+            if isinstance(removed, dict) and removed.get("evidence_id"):
+                value.setdefault("omitted_" + collection + "_ids", []).append(removed["evidence_id"])
             return True
     for item in value.values():
         if isinstance(item, dict) and _shrink_recent_result(item):

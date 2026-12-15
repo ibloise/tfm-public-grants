@@ -12,7 +12,7 @@ from sqlalchemy import select
 from ..documents.tokens import TokenEstimator
 from ..persistence.models import Grant
 
-TOOL_BEHAVIOR_VERSION = "document-navigation-v2"
+TOOL_BEHAVIOR_VERSION = "document-navigation-v3"
 
 
 class InvestigationTools:
@@ -43,7 +43,6 @@ class InvestigationTools:
         self.context_window = context_window
         self.max_generation_tokens = max_generation_tokens
         self.token_estimator = TokenEstimator()
-        self.evidence_read_budget = 3000
         self.evidence_by_id = {
             x["evidence_id"]: x for x in store.evidences(evaluation_id)
         }
@@ -539,10 +538,10 @@ class InvestigationTools:
                     "obligation": x.get("obligation"),
                     "evidence_count": len(x.get("evidence_ids", [])),
                 }
-                for x in self.memory.get("findings", [])[-20:]
+                for x in self.memory.get("findings", [])
             ],
-            "pending_questions": self.memory.get("pending_questions", [])[:20],
-            "contradictions": self.memory.get("contradictions", [])[:10],
+            "pending_questions": self.memory.get("pending_questions", []),
+            "contradictions": self.memory.get("contradictions", []),
         }
         call_context = getattr(
             self.call_context, "to_dict", lambda: self.call_context
@@ -562,10 +561,7 @@ class InvestigationTools:
             )
             + 700
         )
-        return min(
-            self.evidence_read_budget,
-            self.context_window - self.max_generation_tokens - 512 - fixed,
-        )
+        return self.context_window - self.max_generation_tokens - 512 - fixed
 
     def read_evidence(self, evidence_ids: list[str]) -> dict:
         missing = [item for item in evidence_ids if item not in self.evidence_by_id]

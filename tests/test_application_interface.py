@@ -25,6 +25,19 @@ class FailedOnceProvider:
             effective_model={'name':'synthetic-chat'},error={'type':'fixture','message':'interrupción simulada'},total_ms=1)
 
 
+class GetCallThenFailureProvider:
+    model_identity={'model':'synthetic-chat'}
+    def __init__(self): self.calls=0
+    def generate(self,request):
+        self.calls+=1
+        if self.calls==1:
+            response={'action':'get_call','arguments':{'source':'bdns','call_id':'B-1'}}
+            return GenerationResult(response=json.dumps(response),provider='fixture',requested_model=request.model,
+                effective_model={'name':'synthetic-chat'},input_tokens=10,output_tokens=5,total_ms=1)
+        return GenerationResult(response='',provider='fixture',requested_model=request.model,
+            effective_model={'name':'synthetic-chat'},error={'type':'fixture','message':'fallo posterior'},total_ms=1)
+
+
 def test_conversation_view_defers_artifacts_until_requested(tmp_path):
     pipe,engine=build(tmp_path);store=ConversationStore(pipe.sessions)
     state=store.create();cid=state['conversation_id'];turn_id='artifact-turn'
@@ -90,6 +103,57 @@ def test_retry_keeps_user_message_and_conversation_bundle_is_complete(tmp_path):
     with pipe.sessions() as session:
         assert session.scalar(select(func.count()).select_from(Message).where(Message.conversation_id==initial['conversation_id'],Message.role=='user'))==2
         assert session.scalar(select(func.count()).select_from(ConversationResult).where(ConversationResult.conversation_id==initial['conversation_id']))>=1
+    engine.dispose()
+
+
+def test_post_tool_error_preserves_result_and_retry_reuses_compatible_action(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
+    knowledge=KnowledgeService(retrieval=pipe.retrieval,storage=pipe.storage)
+    failed=run_turn(knowledge=knowledge,conversation_id=None,message='Consulta la convocatoria B-1',
+        provider=GetCallThenFailureProvider(),model='synthetic-chat',investigator_provider=ScriptedProvider(),
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
+    assert failed['status']=='partial'
+    assert 'Ficha oficial' in failed['answer']
+    assert failed['result_ids']
+    retried=run_turn(knowledge=knowledge,conversation_id=failed['conversation_id'],
+        retry_turn_id=failed['turn_id'],provider=ChatProvider([
+            {'action':'get_call','arguments':{'source':'bdns','call_id':'B-1'}},
+            {'action':'respond','arguments':{'answer':'La ficha de B-1 está disponible en C001.',
+                'references':['C001'],'pending_questions':[],'recommended_refs':[]}},
+        ]),model='synthetic-chat',investigator_provider=ScriptedProvider(),
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
+    assert retried['status']=='completed',retried
+    with pipe.sessions() as session:
+        rows=list(session.scalars(select(ActionExecution).where(
+            ActionExecution.conversation_id==failed['conversation_id'],ActionExecution.name=='get_call')))
+        assert [row.status for row in rows]==['completed','reused']
+    engine.dispose()
+
+
+def test_retry_does_not_reuse_action_from_previous_behavior_version(tmp_path):
+    pipe,engine=build(tmp_path);pipe.acquire();pipe.sync()
+    knowledge=KnowledgeService(retrieval=pipe.retrieval,storage=pipe.storage)
+    failed=run_turn(knowledge=knowledge,conversation_id=None,message='Consulta la convocatoria B-1',
+        provider=GetCallThenFailureProvider(),model='synthetic-chat',investigator_provider=ScriptedProvider(),
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
+    with pipe.sessions.begin() as session:
+        row=session.scalar(select(ActionExecution).where(
+            ActionExecution.conversation_id==failed['conversation_id'],ActionExecution.name=='get_call'))
+        attempts=list(row.attempts)
+        attempts[0]={**attempts[0],'behavior_version':'chat-orchestration-v1'}
+        row.attempts=attempts
+    retried=run_turn(knowledge=knowledge,conversation_id=failed['conversation_id'],
+        retry_turn_id=failed['turn_id'],provider=ChatProvider([
+            {'action':'get_call','arguments':{'source':'bdns','call_id':'B-1'}},
+            {'action':'respond','arguments':{'answer':'La ficha de B-1 está disponible en C001.',
+                'references':['C001'],'pending_questions':[],'recommended_refs':[]}},
+        ]),model='synthetic-chat',investigator_provider=ScriptedProvider(),
+        verifier_provider=StructuredProvider({}),compliance_provider=StructuredProvider({}),max_iterations=3)
+    assert retried['status']=='completed',retried
+    with pipe.sessions() as session:
+        rows=list(session.scalars(select(ActionExecution).where(
+            ActionExecution.conversation_id==failed['conversation_id'],ActionExecution.name=='get_call')))
+        assert [row.status for row in rows]==['completed','completed']
     engine.dispose()
 
 

@@ -29,15 +29,21 @@ SYSTEM_PROMPT = (
     "Python conoce la procedencia técnica. Si el usuario proporciona un identificador oficial exacto, inclúyelo en "
     "search_calls.filters.identifier. Para BDNS usa el número (por ejemplo 876727); se aceptan BDNS 876727, "
     "BDNS:876727 y BDNS-876727. Para SEDIA/Horizon conserva el identificador oficial completo. El catálogo busca "
-    "esa identidad directamente, incluso si está cerrada, y no la sustituye por otra similar. "
+    "esa identidad directamente, incluso si está cerrada, y no la sustituye por otra similar. Si nombra una "
+    "convocatoria concreta mediante título, denominación o acrónimo, usa search_calls.search_purpose='known_call'; "
+    "si describe una necesidad general, usa 'discovery' o deja el campo omitido. Los filtros temporales explícitos "
+    "se respetan en ambos propósitos. Una identidad ambigua o ausente no se sustituye por una convocatoria parecida. "
     "Tras localizar una convocatoria solicitada para investigación, llama a investigate_call. Si el usuario pide "
     "valorar si cumple un requisito concreto, comprobar requisitos o evaluar su elegibilidad, usa el servicio "
     "especializado assess_call incluso si pregunta por un solo requisito y no solicita una decisión global. "
-    "Usa select_call para la convocatoria como selección correspondiente a la petición y después llama a assess_call; "
-    "no pidas confirmación adicional ni presentes una evaluación antes "
-    "de ejecutar el servicio. Si aún no se ha recuperado, búscala primero. get_call solo consulta la ficha y no satisface "
+    "Usa assess_call directamente cuando la identidad de la convocatoria sea conocida; no se exige select_call. "
+    "Elige scope='focused' y un objective concreto para preguntas sobre un requisito; usa scope='eligibility' "
+    "solo cuando se solicite una valoración global. Si aún no se ha recuperado la convocatoria, búscala primero. get_call solo consulta la ficha y no satisface "
     "una solicitud de investigación. "
-    "Una investigación parcial, fallida o interrumpida devuelve su estado y los hallazgos sustentados: presenta ese resultado "
+    "Una investigación parcial terminal puede alimentar assess_call para verificar requisitos documentados con evidencia; "
+    "esto no completa la cobertura ni autoriza elegibilidad global positiva. Un requisito obligatorio aplicable, sustentado "
+    "y verificado como incumplido puede sostener una decisión negativa salvo alternativas o excepciones pendientes. "
+    "Una investigación fallida o interrumpida no se evalúa. Una investigación parcial, fallida o interrumpida devuelve su estado y los hallazgos sustentados: presenta ese resultado "
     "y no reinicies la misma investigación con objetivo equivalente. Solo inicia otra si el usuario plantea una cuestión distinta "
     "o aporta una razón concreta para ampliar el alcance; no repitas por no haber obtenido un resultado completo. "
     "No repitas una operación ya completada con argumentos equivalentes; usa su resultado y avanza. "
@@ -48,6 +54,7 @@ SYSTEM_PROMPT = (
 )
 
 
+CHAT_BEHAVIOR_VERSION = "chat-orchestration-v2"
 MAX_INVALID_ACTIONS = 3
 MAX_TOOL_ERRORS = 3
 MAX_REFERENCE_REPAIRS = 2
@@ -169,7 +176,7 @@ class ChatController:
                 ],
                 json_schema=schema,
                 parameters={"temperature": 0, "seed": 42, "think": False},
-                prompt_id="assistant-action-v1",
+                prompt_id=CHAT_BEHAVIOR_VERSION,
                 context_window=self.context_window,
                 max_tokens=self.max_tokens,
             )
@@ -285,12 +292,7 @@ class ChatController:
                     {"error": recent["tool_error"]},
                 )
                 if self.attempts.invalid_actions >= MAX_INVALID_ACTIONS:
-                    return self._finish(
-                        "failed",
-                        "No se pudo interpretar una acción válida del orquestador.",
-                        [],
-                        [],
-                    )
+                    return self._finish_with_recovered("failed", "No se pudo interpretar una acción válida del orquestador.")
                 continue
             self.attempts.invalid_actions = 0
             name = action["action"]
@@ -299,12 +301,7 @@ class ChatController:
                 self._action(iteration, name, args, "blocked_during_finalization", {
                     "reason": "finalization_schema_only_allows_respond"
                 })
-                return self._finish(
-                    "partial",
-                    self._grounded_partial_message(),
-                    [],
-                    ["No se pudieron ejecutar más acciones; puedes continuar con una consulta más concreta."],
-                )
+                return self._finish_with_recovered("partial", self._grounded_partial_message(), ["No se pudieron ejecutar más acciones; puedes continuar con una consulta más concreta."])
             if name == "respond":
                 recent, response = self._respond(iteration, args)
                 if response is not None:
@@ -414,19 +411,9 @@ class ChatController:
                 },
             )
             if status == "error":
-                return self._finish(
-                    "interrupted",
-                    f"La herramienta {name} tuvo un error operativo: {error['message']}",
-                    [],
-                    [],
-                )
+                return self._finish_with_recovered("interrupted", f"La herramienta {name} tuvo un error operativo.")
             if self.attempts.tool_errors >= MAX_TOOL_ERRORS:
-                return self._finish(
-                    "partial",
-                    "La conversación se detuvo tras tres errores consecutivos de herramientas.",
-                    [],
-                    [],
-                )
+                return self._finish_with_recovered("partial", "La conversación se detuvo tras tres errores consecutivos de herramientas.")
         return self._finish(
             "partial",
             "Se alcanzó el límite de acciones de este turno. Los resultados disponibles se conservaron.",
@@ -435,13 +422,7 @@ class ChatController:
         )
 
     def _grounded_partial_message(self):
-        refs = self.tools.available_references()
-        return (
-            "No pude recuperar información para responder con fundamento. "
-            "La búsqueda no produjo candidatos y no puedo confirmar el dato solicitado."
-            if not refs
-            else "La respuesta queda parcial. Solo puedo respaldar afirmaciones con los resultados y referencias disponibles; no se obtuvo información suficiente para confirmar el dato solicitado."
-        )
+        return "La respuesta queda parcial por una limitación del turno. Se conservarán los resultados, referencias y cuestiones pendientes que estén disponibles."
 
     def _respond(self, iteration: int, args: dict) -> tuple[dict | None, dict | None]:
         name = "respond"
@@ -558,7 +539,7 @@ class ChatController:
         rows = self.store.action_logs(self.conversation_id)
         matches = []
         for row in rows:
-            if row.get("turn_id") in prior_ids and row.get("status") in {
+            if row.get("turn_id") in prior_ids and row.get("behavior_version") == CHAT_BEHAVIOR_VERSION and row.get("status") in {
                 "completed",
                 "repeated",
                 "reused",
@@ -692,6 +673,7 @@ class ChatController:
                 "result": _small(result),
                 "error": error,
                 "elapsed_ms": time_ms,
+                "behavior_version": CHAT_BEHAVIOR_VERSION,
             },
         )
 
@@ -736,15 +718,36 @@ class ChatController:
                 "details": {"type": kind, "message": str(exc)},
             },
         )
+        recovered = self._recovered_results_message()
         status = (
             "failed"
             if kind
             in {"model_initialization_error", "inference_error", "provider_error"}
             else "interrupted"
         )
-        return self._finish(
-            status, f"No pude completar este turno: {type(exc).__name__}: {exc}", [], []
-        )
+        message = f"No pude completar técnicamente el turno ({type(exc).__name__})."
+        if recovered:
+            status = "partial"
+            message += "\n\n" + recovered
+        return self._finish(status, message, [], [])
+
+    def _recovered_results_message(self):
+        data = self.store.load(self.conversation_id)
+        rows = [x for x in data.get("results", []) if x.get("turn_id") == self.turn_id]
+        if not rows:
+            return ""
+        lines = ["Resultados recuperados y persistidos antes del error:"]
+        for item in rows[-5:]:
+            lines.append(f"- {item.get('kind', 'resultado')} {item.get('result_id')}: {item.get('summary', 'Consulta el resultado persistido.')}")
+        lines.append("Los detalles y evidencias siguen disponibles mediante sus referencias de resultado.")
+        return "\n".join(lines)
+
+    def _finish_with_recovered(self, status, message, questions=None):
+        recovered = self._recovered_results_message()
+        if recovered:
+            message = f"{message}\n\n{recovered}"
+            status = "partial"
+        return self._finish(status, message, [], questions or [])
 
 
 def _small(value):

@@ -38,9 +38,11 @@ def validate_action(value):
     if not isinstance(args, dict):
         raise ActionValidationError("arguments debe ser un objeto JSON.")
     if action == "search_calls":
+        has_search_purpose = "search_purpose" in args
         query = args.get("query")
         top = args.get("top_k", 5)
         filters = args.get("filters", {})
+        purpose = args.get("search_purpose", "discovery")
         if filters is None:
             filters = {}
         profile = args.get("index_profile")
@@ -50,6 +52,10 @@ def validate_action(value):
             raise ActionValidationError("top_k debe estar entre 1 y 10.")
         if not isinstance(filters, dict):
             raise ActionValidationError("filters debe ser un objeto.")
+        if purpose not in {"discovery", "known_call"}:
+            raise ActionValidationError(
+                "search_purpose debe ser discovery o known_call."
+            )
         filters = dict(filters)
         identifier = filters.get("identifier")
         if isinstance(identifier, str) and not identifier.strip():
@@ -68,6 +74,8 @@ def validate_action(value):
         ):
             raise ActionValidationError("index_profile debe ser texto.")
         args = {"query": query.strip(), "top_k": top, "filters": filters}
+        if has_search_purpose:
+            args["search_purpose"] = purpose
         if profile is not None:
             args["index_profile"] = profile.strip()
     elif action in {"get_call", "select_call", "assess_call"}:
@@ -85,6 +93,17 @@ def validate_action(value):
             ):
                 raise ActionValidationError(f"{action} requiere call_ref.")
             args = {"source": source, "call_id": call_id}
+        if action == "assess_call":
+            scope = args.get("scope", "eligibility")
+            objective = args.get("objective")
+            if scope not in {"eligibility", "focused"}:
+                raise ActionValidationError("scope debe ser eligibility o focused.")
+            if objective is not None and (not isinstance(objective, str) or not objective.strip()):
+                raise ActionValidationError("objective debe ser texto no vacío.")
+            if "scope" in args:
+                args["scope"] = scope
+            if objective is not None:
+                args["objective"] = objective.strip()
     elif action == "investigate_call":
         call_ref = args.get("call_ref")
         objective = args.get("objective")
@@ -111,9 +130,9 @@ def validate_action(value):
             }
     elif action == "update_profile":
         changes = args.get("changes")
-        if not isinstance(changes, list) or not changes:
+        if not isinstance(changes, list):
             raise ActionValidationError(
-                "update_profile requiere changes como lista no vacía."
+                "update_profile requiere changes como lista."
             )
         # La procedencia se fija en ejecución; no se acepta un ID producido por el modelo.
         fields = ("field", "value", "certainty", "operation")

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -11,7 +12,7 @@ from sqlalchemy import select
 from ..catalog.temporal import temporal_status
 from ..eligibility.service import EligibilityService
 from ..investigation.service import investigate
-from ..persistence.models import Investigation
+from ..persistence.models import Grant, Investigation
 from .artifacts import (
     _artifact_evaluation_ids,
     _artifact_evidence_ids,
@@ -141,11 +142,25 @@ class ConversationTools:
             )
         return out
 
-    def search_calls(self, query, filters=None, top_k=10, index_profile=None):
+    def search_calls(
+        self,
+        query,
+        filters=None,
+        top_k=10,
+        index_profile=None,
+        search_purpose="discovery",
+    ):
         normalized = self.normalize_search_arguments(
-            {"query": query, "filters": filters or {}, "top_k": top_k, "index_profile": index_profile}
+            {
+                "query": query,
+                "filters": filters or {},
+                "top_k": top_k,
+                "index_profile": index_profile,
+                "search_purpose": search_purpose,
+            }
         )
         filters = dict(normalized["filters"])
+        search_purpose = normalized.get("search_purpose", "discovery")
         identifier = filters.get("identifier")
         if identifier is not None:
             filters["identifier"] = identifier
@@ -169,16 +184,140 @@ class ConversationTools:
                 "include_historical",
             )
         )
-        if not identifier and not explicit and "temporal" not in filters:
+        if (
+            not identifier
+            and search_purpose == "known_call"
+            and not explicit
+            and "temporal" not in filters
+        ):
+            filters["include_historical"] = True
+        elif not identifier and not explicit and "temporal" not in filters:
             filters["temporal"] = "active"
-        rows = (
-            self._catalog_search_exact(identifier, filters, top_k)
-            if identifier
-            else self._search(query, filters, top_k, "catalog-search-v1")
-        )
+        resolution = {"status": "ranked_search", "matched_identities": []}
+        if identifier and search_purpose == "known_call":
+            rows = self._catalog_search_exact(identifier, filters, top_k)
+            if rows:
+                resolution = {
+                    "status": "exact_identifier",
+                    "matched_identities": [
+                        {"source": row["source"], "identifier": row["identifier"]}
+                        for row in rows
+                    ],
+                }
+            else:
+                # Algunos modelos colocan el título en filters.identifier. Solo
+                # se interpreta como título ante una coincidencia exacta del
+                # nombre del catálogo; un ID inválido nunca cae a búsqueda temática.
+                title_matches = [
+                    grant
+                    for grant in self._known_call_matches(
+                        identifier, source=filters.get("source")
+                    )
+                    if self._normalize_call_name(grant.title)
+                    == self._normalize_call_name(identifier)
+                ]
+                if title_matches:
+                    filters.pop("identifier", None)
+                    if filters.get("temporal") == "active":
+                        filters.pop("temporal")
+                    if not any(
+                        key in filters
+                        for key in (
+                            "temporal_states", "opening_from", "opening_to",
+                            "closing_from", "closing_to", "overlaps_from",
+                            "overlaps_to", "application_period_start",
+                            "application_period_end", "include_historical",
+                        )
+                    ):
+                        filters["include_historical"] = True
+                    rows = []
+                    for grant in title_matches:
+                        rows.extend(
+                            self._catalog_search_exact(
+                                grant.official_id,
+                                {**filters, "source": grant.source_id},
+                                top_k,
+                            )
+                        )
+                    rows = rows[:top_k]
+                    resolution = {
+                        "status": (
+                            "known_call_resolved"
+                            if len(title_matches) == 1 and rows
+                            else "known_call_ambiguous"
+                            if len(title_matches) > 1 and rows
+                            else "known_call_filtered_out"
+                        ),
+                        "matched_identities": [
+                            {"source": grant.source_id, "identifier": grant.official_id, "title": grant.title}
+                            for grant in title_matches
+                        ],
+                    }
+                else:
+                    resolution = {"status": "identifier_not_found", "matched_identities": []}
+        elif identifier:
+            rows = self._catalog_search_exact(identifier, filters, top_k)
+            resolution = {
+                "status": "exact_identifier" if rows else "identifier_not_found",
+                "matched_identities": [
+                    {"source": row["source"], "identifier": row["identifier"]}
+                    for row in rows
+                ],
+            }
+        elif search_purpose == "known_call":
+            if filters.get("temporal") == "active":
+                # active es el valor predeterminado del descubrimiento; para una
+                # identidad conocida solo se conservan restricciones concretas.
+                filters.pop("temporal")
+            if not any(
+                key in filters
+                for key in (
+                    "temporal_states", "opening_from", "opening_to",
+                    "closing_from", "closing_to", "overlaps_from",
+                    "overlaps_to", "application_period_start",
+                    "application_period_end", "include_historical",
+                )
+            ):
+                filters["include_historical"] = True
+            matches = self._known_call_matches(query, source=filters.get("source"))
+            resolution["matched_identities"] = [
+                {
+                    "source": grant.source_id,
+                    "identifier": grant.official_id,
+                    "title": grant.title,
+                }
+                for grant in matches
+            ]
+            if not matches:
+                # La petición identifica una convocatoria concreta. No presentar
+                # otra convocatoria similar como sustituta silenciosa.
+                rows = []
+                resolution["status"] = "known_call_not_found"
+            else:
+                rows = []
+                for grant in matches:
+                    rows.extend(
+                        self._catalog_search_exact(
+                            grant.official_id,
+                            {**filters, "source": grant.source_id},
+                            top_k,
+                        )
+                    )
+                rows = rows[:top_k]
+                resolution["status"] = (
+                    "known_call_resolved"
+                    if len(matches) == 1 and rows
+                    else "known_call_ambiguous"
+                    if len(matches) > 1 and rows
+                    else "known_call_filtered_out"
+                )
+        else:
+            rows = self._search(query, filters, top_k, "catalog-search-v1")
         artifact = {
             "kind": "search",
             "query": query,
+            "search_purpose": search_purpose,
+            "identity_resolution": resolution,
             "requested_filters": dict(filters),
             "effective_filters": self._effective_filters(filters),
             "index_profile": "catalog-search-v1",
@@ -226,11 +365,44 @@ class ConversationTools:
         return {
             "kind": "search",
             "result_id": ref["result_id"],
+            "search_purpose": search_purpose,
+            "identity_resolution": resolution,
             "candidate_count": len(compact),
             "candidates": compact,
             "recommendations": [],
             "recommendation_count": 0,
         }
+
+    @staticmethod
+    def _normalize_call_name(value):
+        normalized = unicodedata.normalize("NFKD", str(value or "").casefold())
+        normalized = "".join(
+            char for char in normalized if not unicodedata.combining(char)
+        )
+        return "".join(char for char in normalized if char.isalnum())
+
+    def _known_call_matches(self, query, *, source=None):
+        normalized = self._normalize_call_name(query)
+        if len(normalized) < 3:
+            return []
+        statement = select(Grant)
+        if source:
+            statement = statement.where(Grant.source_id == source)
+        if self.knowledge.allowed_grant_ids is not None:
+            statement = statement.where(
+                Grant.id.in_(self.knowledge.allowed_grant_ids or {"__none__"})
+            )
+        with self.knowledge.sessions() as session:
+            grants = list(session.scalars(statement))
+        matches = []
+        for grant in grants:
+            identities = (
+                self._normalize_call_name(grant.title),
+                self._normalize_call_name(grant.official_id),
+            )
+            if any(normalized == value or normalized in value for value in identities):
+                matches.append(grant)
+        return sorted(matches, key=lambda grant: (grant.source_id, grant.official_id))
 
     @staticmethod
     def normalize_search_arguments(arguments):
@@ -466,11 +638,11 @@ class ConversationTools:
             findings.append(
                 {
                     "id": item.get("id"),
-                    "statement": str(item.get("statement") or "")[:1000],
+                    "statement": str(item.get("statement") or ""),
                     "kind": item.get("kind"),
                     "obligation": item.get("obligation"),
-                    "conditions": (item.get("conditions") or [])[:8],
-                    "exceptions": (item.get("exceptions") or [])[:8],
+                    "conditions": item.get("conditions") or [],
+                    "exceptions": item.get("exceptions") or [],
                     "evidence_ids": list(
                         dict.fromkeys(
                             evidence_refs[eid]
@@ -486,30 +658,32 @@ class ConversationTools:
             "result_id": ref["result_id"],
             "evaluation_id": result["evaluation_id"],
             "status": result["status"],
+            "technical_status": result.get("technical_status"),
+            "completion_status": result.get("completion_status"),
+            "grounding_status": result.get("grounding_status"),
             "conclusion": result["conclusion"],
+            "grounding_issues": result.get("grounding_issues", []),
             "findings": findings,
             "evidence_ids": list(evidence_refs.values()),
             "evidence_references": list(evidence_refs.values()),
             "additional_findings_available": max(
                 0, len(result.get("findings", [])) - len(findings)
             ),
+            "omitted_finding_ids": [x.get("id") for x in result.get("findings", [])[len(findings):] if x.get("id")],
             "coverage_limitations": result["coverage_limitations"],
             "reused": bool(result.get("reused")),
             "instruction": "Resultado terminal. No reinicies un objetivo equivalente; usa estos hallazgos sustentados y comunica las limitaciones.",
             "call_ref": call_ref,
         }
 
-    def assess_call(self, source: str, call_id: str) -> dict:
+    def assess_call(self, source: str, call_id: str, scope="eligibility", objective=None) -> dict:
+        if scope not in {"eligibility", "focused"}:
+            raise ValueError("scope debe ser eligibility o focused.")
+        objective = (objective or ("Investigar requisitos de elegibilidad" if scope == "eligibility" else "Evaluar el requisito solicitado por el usuario")).strip()
         profile = self.read_profile()
         state = self.store.load(self.conversation_id)
-        if not any(
-            x.get("source") == source and str(x.get("call_id")) == str(call_id)
-            for x in state.get("selected_calls", [])
-        ):
-            raise ValueError(
-                "Selecciona explícitamente la convocatoria antes de evaluar elegibilidad."
-            )
-        objective = "Investigar requisitos de elegibilidad"
+        # La identidad oficial es suficiente para operar; seleccionar la llamada
+        # en un paso separado no aporta coherencia ni evidencia.
         fingerprint = None
         from ..investigation.service import (
             investigation_configuration_fingerprint,
@@ -525,32 +699,36 @@ class ConversationTools:
         inventory_config, inventory_identity = investigation_configuration_fingerprint(
             self.knowledge,
             model=inventory_model,
-            scope="eligibility",
+            scope=scope,
             provider=self.investigator_provider,
             reuse_scope_id=(self.conversation_id if self.knowledge.conversation_scoped_investigation_reuse else None),
         )
         with self.knowledge.sessions() as s:
             rows = list(
                 s.scalars(
-                    select(Investigation).where(
+                    select(Investigation)
+                    .where(
                         Investigation.grant_id == gid,
                         Investigation.document_fingerprint == fingerprint,
                         Investigation.objective == objective,
                         Investigation.configuration_fingerprint == inventory_config,
+                        Investigation.status.in_(["completed", "partial"]),
                     )
+                    .order_by(Investigation.created_at.desc())
                 )
             )
         inventory = next(
             (
                 x
                 for x in rows
-                if (x.scope or {}).get("manifest", {}).get("scope") == "eligibility"
+                if (x.scope or {}).get("manifest", {}).get("scope") == scope
                 and (x.scope or {}).get("manifest", {}).get("model_identity")
                 == inventory_identity
                 and (x.scope or {}).get("manifest", {}).get("contract_version")
                 == "investigation-action-v1"
-                and x.status == "completed"
-                and (x.memory or {}).get("coverage_status") == "sufficient"
+                and isinstance((x.scope or {}).get("result"), dict)
+                and (x.scope or {}).get("result", {}).get("scope") == scope
+                and (x.scope or {}).get("result", {}).get("status") == x.status
             ),
             None,
         )
@@ -563,7 +741,7 @@ class ConversationTools:
                 objective=objective,
                 provider=self.investigator_provider,
                 model=self.evaluator_model,
-                scope="eligibility",
+                scope=scope,
                 on_event=lambda x: self._emit(
                     x["event"], x["status"], x.get("details")
                 ),
@@ -577,14 +755,15 @@ class ConversationTools:
                 conversation_id=self.conversation_id,
                 turn_id=self.turn.turn_id,
             )
-            if inventory_result.get("status") != "completed":
+            if inventory_result.get("status") not in {"completed", "partial"}:
                 return {
                     "status": "unknown",
                     "inventory_status": inventory_result.get("status"),
+                    "technical_status": "not_started",
                     "coverage_limitations": inventory_result.get(
                         "coverage_limitations", []
                     ),
-                    "message": "El inventario documental no pudo completarse; no se concluye elegibilidad.",
+                    "message": "La investigación no terminó en un estado evaluable; no se inicia verificación ni se concluye elegibilidad.",
                 }
             with self.knowledge.sessions() as s:
                 inventory = s.get(Investigation, inventory_result["evaluation_id"])
@@ -608,10 +787,44 @@ class ConversationTools:
             profile_version=profile.get("version"),
             turn_id=self.turn.turn_id,
         )
+        call_ref = self.store.call_reference(self.conversation_id, source, str(call_id))
+        requirement_rows = []
+        for item in result.get("requirements", [])[:12]:
+            req = item.get("requirement", {})
+            evidence_refs = []
+            for evidence_id in req.get("evidence_ids", []):
+                try:
+                    evidence_refs.append(self.store.evidence_reference(
+                        self.conversation_id, result["investigation_id"], evidence_id,
+                        ref["result_id"], call_ref=call_ref,
+                    ))
+                except (KeyError, ValueError):
+                    continue
+            requirement_rows.append({
+                "id": req.get("id"), "statement": req.get("statement"),
+                "obligation": req.get("obligation"), "conditions": req.get("conditions", []),
+                "exceptions": req.get("exceptions", []), "evidence_refs": evidence_refs,
+                "verification": item.get("verification"), "outcome": item.get("outcome"),
+            })
         return {
             "kind": "assessment",
             "result_id": ref["result_id"],
+            "scope": scope,
             "status": result["status"],
+            "technical_status": result.get("technical_status"),
+            "investigation_status": result.get("investigation_status"),
+            "inventory_sufficient": result.get("inventory_sufficient"),
+            "requirements_identified": result.get("requirements_identified", 0),
+            "requirements_evaluated": result.get("requirements_evaluated", 0),
+            "requirements": requirement_rows,
+            "additional_requirements_available": max(0, len(result.get("requirements", [])) - len(requirement_rows)),
+            "verification_count": len(result.get("verifications", [])),
+            "compliance_count": sum(
+                1
+                for item in result.get("requirements", [])
+                if item.get("outcome", {}).get("technical_status") == "completed"
+            ),
+            "evaluation_id": result.get("evaluation_id"),
             "conclusion": result["conclusion"],
         }
 
@@ -710,10 +923,12 @@ class ConversationTools:
         return added
 
     def update_profile(self, changes):
-        if not isinstance(changes, list) or not changes:
-            raise ValueError("changes debe ser una lista no vacía.")
+        if not isinstance(changes, list):
+            raise ValueError("changes debe ser una lista.")
         data = self.store.load(self.conversation_id)
         profile = data["profile"]
+        if not changes:
+            return {"updated_fields": [], "profile_version": profile.get("version", 0), "no_op": True}
         facts = dict(profile.get("facts", {}))
         validated = []
         user_messages = {

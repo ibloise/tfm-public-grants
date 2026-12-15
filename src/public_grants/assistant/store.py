@@ -484,7 +484,11 @@ class ConversationStore:
                 .where(ActionExecution.conversation_id == cid)
                 .order_by(ActionExecution.created_at)
             )
-            return [x.attempts[0] for x in rows if x.attempts]
+            return [
+                {**x.attempts[0], "turn_id": x.turn_id}
+                for x in rows
+                if x.attempts
+            ]
 
     def list(self):
         with self.sessions() as s:

@@ -69,13 +69,6 @@ def consolidate(
             blockers.append(req.get("id"))
         elif outcome != "met":
             unresolved.append(req.get("id"))
-    if contradictions:
-        return {
-            "status": "indeterminate",
-            "blocking_requirement_ids": [],
-            "open_requirement_ids": list(dict.fromkeys(unresolved)),
-            "qualification": "La evaluación es indeterminada porque existen contradicciones documentales relevantes pendientes de resolución.",
-        }
     if blockers:
         return {
             "status": "not_eligible",

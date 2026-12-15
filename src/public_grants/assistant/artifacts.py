@@ -106,7 +106,11 @@ def _compact(kind, artifact):
             "call": artifact.get("call"),
             "scope": artifact.get("scope", "focused"),
             "status": artifact.get("status"),
+            "technical_status": artifact.get("technical_status"),
+            "completion_status": artifact.get("completion_status"),
+            "grounding_status": artifact.get("grounding_status"),
             "conclusion": artifact.get("conclusion"),
+            "grounding_issues": artifact.get("grounding_issues", []),
             "finding_count": len(artifact.get("findings", [])),
             "findings": artifact.get("findings", [])[:12],
             "additional_findings_available": max(
@@ -119,6 +123,9 @@ def _compact(kind, artifact):
         return {
             "call": artifact.get("call"),
             "scope": artifact.get("scope"),
+            "status": artifact.get("status"),
+            "technical_status": artifact.get("technical_status"),
+            "inventory_sufficient": artifact.get("inventory_sufficient"),
             "conclusion": artifact.get("conclusion"),
             "requirement_count": len(artifact.get("requirements", [])),
             "requirements": artifact.get("requirements", [])[:20],

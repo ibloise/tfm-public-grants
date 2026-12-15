@@ -65,6 +65,60 @@ def _req_fp(item):
     )
 
 
+def _inventory_fp(
+    investigation_id,
+    document_identity,
+    investigation_status,
+    result,
+    identified_requirements,
+    requirements,
+    evidence,
+):
+    """Identidad del inventario material evaluado, incluidos texto y cobertura."""
+    evidence_ids = sorted(
+        {
+            evidence_id
+            for requirement in requirements
+            for evidence_id in requirement.get("evidence_ids", [])
+        }
+    )
+    return _fp(
+        {
+            "investigation_id": investigation_id,
+            "document_identity": document_identity,
+            "investigation_status": investigation_status,
+            "result": {
+                key: result.get(key)
+                for key in (
+                    "scope",
+                    "status",
+                    "coverage_status",
+                    "pending_questions",
+                    "contradictions",
+                    "coverage_limitations",
+                )
+            },
+            "requirements": requirements,
+            "identified_requirements": identified_requirements,
+            "evidence": [
+                {
+                    "evidence_id": evidence_id,
+                    "text": evidence[evidence_id].get("text"),
+                    "context_text": evidence[evidence_id].get("context_text"),
+                    "locator": evidence[evidence_id].get("locator"),
+                    "section_hierarchy": evidence[evidence_id].get(
+                        "section_hierarchy"
+                    ),
+                    "document_references": evidence[evidence_id].get(
+                        "document_references"
+                    ),
+                }
+                for evidence_id in evidence_ids
+            ],
+        }
+    )
+
+
 def _semantic_profile(value):
     facts = value.get("facts", {}) if isinstance(value, dict) else {}
     return {
@@ -118,19 +172,28 @@ class EligibilityService:
                 raise KeyError(f"No existe la investigación {investigation_id}.")
             grant = s.get(Grant, investigation.grant_id)
             manifest = (investigation.scope or {}).get("manifest", {})
-            if manifest.get("scope") != "eligibility":
+            evaluation_scope = manifest.get("scope", "eligibility")
+            if evaluation_scope not in {"eligibility", "focused"}:
                 raise ValueError(
                     "La evaluación requiere un inventario de requisitos con scope eligibility."
                 )
             memory = dict(investigation.memory or {})
             result = (investigation.scope or {}).get("result") or {}
-            if investigation.status != "completed" or not result:
-                raise ValueError("La investigación documental no está completada.")
-            if result.get("scope") != "eligibility":
+            if investigation.status not in {"completed", "partial"} or not isinstance(
+                result, dict
+            ):
+                raise ValueError(
+                    "La investigación debe ser terminal y estar persistida; no se admiten estados fallidos o en curso."
+                )
+            if result.get("status") != investigation.status:
+                raise ValueError(
+                    "El estado persistido de la investigación no coincide con su resultado terminal."
+                )
+            if result.get("scope") != evaluation_scope:
                 raise ValueError(
                     "La investigación no corresponde al inventario de elegibilidad."
                 )
-            requirements = [
+            identified_requirements = [
                 x
                 for x in memory.get("findings", [])
                 if x.get("kind") in {"requirement", "condition"}
@@ -146,6 +209,60 @@ class EligibilityService:
             )
             evidence = {x["evidence_id"]: x for x in evidence_rows}
             doc_fp = investigation.document_fingerprint
+            terminal_findings = {
+                item.get("id"): item
+                for item in result.get("findings", [])
+                if isinstance(item, dict) and isinstance(item.get("id"), str)
+            }
+            terminal_evidence_ids = set(result.get("evidence_ids", []))
+            for item in identified_requirements:
+                persisted = terminal_findings.get(item.get("id"))
+                if (
+                    persisted is None
+                    or persisted.get("statement") != item.get("statement")
+                    or persisted.get("kind") != item.get("kind")
+                    or persisted.get("evidence_ids") != item.get("evidence_ids")
+                    or not set(item.get("evidence_ids", [])).issubset(
+                        terminal_evidence_ids
+                    )
+                ):
+                    raise ValueError(
+                        "La memoria de requisitos no coincide con los hallazgos terminales persistidos."
+                    )
+            requirements = []
+            unusable_requirements = []
+            for item in identified_requirements:
+                evidence_ids = item.get("evidence_ids")
+                if (
+                    isinstance(evidence_ids, list)
+                    and evidence_ids
+                    and all(
+                        isinstance(evidence_id, str) and evidence_id in evidence
+                        for evidence_id in evidence_ids
+                    )
+                ):
+                    requirements.append(item)
+                else:
+                    unusable_requirements.append(
+                        {
+                            "requirement_id": item.get("id"),
+                            "reason": "El requisito no tiene evidencia persistida completa y trazable.",
+                        }
+                    )
+            inventory_fingerprint = _inventory_fp(
+                investigation.id,
+                doc_fp,
+                investigation.status,
+                result,
+                identified_requirements,
+                requirements,
+                evidence,
+            )
+            inventory_sufficient = (
+                investigation.status == "completed"
+                and result.get("status") == "completed"
+                and result.get("coverage_status") == "sufficient"
+            )
         model_cfg = self.knowledge.config.models
         inference = self.knowledge.config.inference
         verifier_limits = inference.per_role.get("verification", {})
@@ -206,6 +323,7 @@ class EligibilityService:
                 models = saved.get("models", {})
                 if (
                     saved.get("document_identity") == doc_fp
+                    and saved.get("inventory_fingerprint") == inventory_fingerprint
                     and saved.get("profile_fingerprint") == profile_fp
                     and models.get("verifier") == verifier_model
                     and models.get("verifier_identity") == verifier_identity
@@ -251,25 +369,36 @@ class EligibilityService:
         conclusion = consolidate(
             assessment_items,
             coverage_open=(
-                result.get("coverage_status") != "sufficient"
+                not inventory_sufficient
                 or bool(
                     result.get("pending_questions")
                     or result.get("coverage_limitations")
                 )
+                or bool(unusable_requirements)
             ),
-            scope="eligibility",
-            inventory_sufficient=result.get("coverage_status") == "sufficient"
-            and result.get("status") == "completed",
+            scope=evaluation_scope,
+            inventory_sufficient=inventory_sufficient,
             contradictions=result.get("contradictions", []),
         )
-        status = (
-            "partial"
-            if any(
+        if unusable_requirements:
+            conclusion["open_requirement_ids"] = list(
+                dict.fromkeys(
+                    list(conclusion.get("open_requirement_ids", []))
+                    + [item["requirement_id"] for item in unusable_requirements]
+                )
+            )
+        technical_status = (
+            "not_started"
+            if not assessment_items
+            else "partial"
+            if unusable_requirements
+            or any(
                 x["outcome"].get("technical_status") != "completed"
                 for x in assessment_items
             )
             else "completed"
         )
+        status = "completed" if technical_status == "completed" else "partial"
         evaluation_id = str(uuid.uuid4())
         output = {
             "evaluation_id": evaluation_id,
@@ -278,12 +407,19 @@ class EligibilityService:
             "source": grant.source_id,
             "official_id": grant.official_id,
             "document_identity": doc_fp,
+            "inventory_fingerprint": inventory_fingerprint,
+            "investigation_status": investigation.status,
+            "inventory_sufficient": inventory_sufficient,
+            "requirements_identified": len(identified_requirements),
+            "requirements_evaluated": len(assessment_items),
+            "unusable_requirements": unusable_requirements,
             "profile": profile,
             "profile_fingerprint": profile_fp,
             "verifications": list(verifications.values()),
             "requirements": assessment_items,
             "conclusion": conclusion,
             "status": status,
+            "technical_status": technical_status,
             "models": {
                 "verifier": verifier_model,
                 "verifier_identity": verifier_identity,
@@ -431,7 +567,10 @@ class EligibilityService:
                     "technical_status": "completed",
                     **answer,
                     "global_status": global_status,
-                    "policy_accepted": global_status == "supported",
+                # partial/uncertain findings are usable for provisional checks;
+                # only supported evidence can support a definitive decision.
+                "policy_accepted": global_status == "supported",
+                "verification_usable": global_status in {"supported", "partially_supported", "indeterminate"},
                     "metrics": metrics,
                 }
                 status = "completed"
@@ -515,17 +654,21 @@ class EligibilityService:
     ):
         metrics = {}
         error = None
-        if (
-            not verification.get("policy_accepted")
-            or verification.get("technical_status") != "completed"
-        ):
+        usable = verification.get("verification_usable") or verification.get("policy_accepted")
+        if verification.get("technical_status") != "completed":
             outcome = {
                 "status": "unknown",
-                "justification": "El requisito no tiene verificación documental supported.",
+                "justification": "La verificación documental no se completó técnicamente.",
                 "profile_facts_used": [],
-                "additional_information_needed": [
-                    "Revisar o verificar el requisito documental."
-                ],
+                "additional_information_needed": [],
+                "technical_status": "error",
+            }
+        elif not usable:
+            outcome = {
+                "status": "unknown",
+                "justification": "La verificación no permite fundamentar una evaluación de cumplimiento.",
+                "profile_facts_used": [],
+                "additional_information_needed": ["Revisar la fundamentación documental."],
                 "technical_status": "completed",
             }
         else:
@@ -580,6 +723,7 @@ class EligibilityService:
                     )
                 outcome = {
                     **answer,
+                    "provisional": not bool(verification.get("policy_accepted")),
                     "technical_status": "completed",
                     "metrics": metrics,
                     "model_identity": identity,

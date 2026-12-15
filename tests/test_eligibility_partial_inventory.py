@@ -1,0 +1,366 @@
+import json
+
+import pytest
+from sqlalchemy import select
+
+from corpus_fixture import build
+from public_grants.assistant.store import ConversationStore
+from public_grants.assistant.tools import ConversationTools
+from public_grants.eligibility.decision import consolidate
+from public_grants.eligibility.service import EligibilityService
+from public_grants.investigation.service import InvestigationStore, investigate
+from public_grants.knowledge import KnowledgeService
+from public_grants.llm import GenerationResult
+from public_grants.persistence.models import Investigation
+
+
+class ActionProvider:
+    model = "synthetic-investigator"
+    model_identity = {"model": "synthetic-investigator"}
+
+    def __init__(self, actions):
+        self.actions = iter(actions)
+        self.calls = 0
+
+    def generate(self, request):
+        self.calls += 1
+        return GenerationResult(
+            response=json.dumps(next(self.actions)),
+            provider="fixture",
+            requested_model=request.model,
+            effective_model={"name": "synthetic-investigator"},
+            input_tokens=20,
+            output_tokens=10,
+            total_ms=2,
+            finish_reason="stop",
+        )
+
+
+class StructuredProvider:
+    model_identity = {"model": "synthetic-reviewer"}
+
+    def __init__(self, response):
+        self.response = response
+        self.calls = 0
+
+    def generate(self, request):
+        self.calls += 1
+        return GenerationResult(
+            response=json.dumps(self.response),
+            provider="fixture",
+            requested_model=request.model,
+            effective_model={"name": "synthetic-reviewer"},
+            input_tokens=22,
+            output_tokens=12,
+            total_ms=3,
+            finish_reason="stop",
+        )
+
+
+def _verifier(answer="supported"):
+    return StructuredProvider(
+        {
+            "grounding": answer,
+            "interpretation": answer,
+            "applicability": answer,
+            "explanation": "El texto del fragmento permite contrastar la condición.",
+        }
+    )
+
+
+def _compliance(status="met"):
+    return StructuredProvider(
+        {
+            "status": status,
+            "applicability": "applicable",
+            "condition_status": "satisfied",
+            "justification": "Resultado sintético según el perfil explícito.",
+            "profile_facts_used": ["tipo_entidad"],
+            "additional_information_needed": [],
+            "condition_unresolved": False,
+            "unresolved_alternatives": False,
+            "exceptions_unresolved": False,
+        }
+    )
+
+
+def _partial_investigation(tmp_path, *, with_requirement=True):
+    pipeline, engine = build(tmp_path)
+    pipeline.acquire()
+    pipeline.sync()
+    knowledge = KnowledgeService(retrieval=pipeline.retrieval, storage=pipeline.storage)
+    conversation_id = ConversationStore(knowledge.sessions).create()["conversation_id"]
+    actions = [
+        {"action": "search_evidence", "arguments": {"query": "memoria técnica requisito"}},
+    ]
+    if with_requirement:
+        actions.append(
+            {
+                "action": "update_memory",
+                "arguments": {
+                    "changes": {
+                        "findings": [
+                            {
+                                "statement": "La entidad debe presentar una memoria técnica.",
+                                "kind": "requirement",
+                                "obligation": "mandatory",
+                                "evidence_ids": ["E001"],
+                            }
+                        ],
+                        "coverage_status": "insufficient",
+                        "coverage_limitations": ["El inventario documental quedó incompleto."],
+                        "pending_questions": ["Quedan documentos sin examinar."],
+                    }
+                },
+            }
+        )
+    else:
+        actions.append(
+            {
+                "action": "update_memory",
+                "arguments": {
+                    "changes": {
+                        "coverage_status": "insufficient",
+                        "coverage_limitations": ["El inventario documental quedó incompleto."],
+                        "pending_questions": ["Quedan documentos sin examinar."],
+                    }
+                },
+            }
+        )
+    actions.append(
+        {
+            "action": "finish_evaluation",
+            "arguments": {
+                "status": "partial",
+                "conclusion": (
+                    "El requisito se documenta en F001."
+                    if with_requirement
+                    else "No se identificaron requisitos utilizables."
+                ),
+            },
+        }
+    )
+    investigator = ActionProvider(actions)
+    result = investigate(
+        knowledge=knowledge,
+        source="bdns",
+        identifier="B-1",
+        objective="Investigar requisitos de elegibilidad",
+        provider=investigator,
+        model="synthetic-investigator",
+        scope="eligibility",
+        max_iterations=4,
+        conversation_id=conversation_id,
+    )
+    assert result["status"] == "partial", result
+    return pipeline, engine, knowledge, conversation_id, result, investigator
+
+
+def _profile():
+    return {
+        "version": 1,
+        "facts": {"tipo_entidad": {"value": "municipio", "certainty": "explicit"}},
+    }
+
+
+def test_partial_inventory_with_met_requirement_runs_both_roles_but_global_is_indeterminate(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        verifier, compliance = _verifier(), _compliance("met")
+        result = EligibilityService(
+            knowledge, verifier_provider=verifier, compliance_provider=compliance
+        ).assess(
+            investigation["evaluation_id"],
+            _profile(),
+            conversation_id=conversation_id,
+        )
+        assert result["investigation_status"] == "partial"
+        assert result["inventory_sufficient"] is False
+        assert result["technical_status"] == "completed"
+        assert result["requirements_identified"] == result["requirements_evaluated"] == 1
+        assert verifier.calls == compliance.calls == 1
+        assert result["conclusion"]["status"] == "indeterminate"
+    finally:
+        engine.dispose()
+
+
+def test_partial_inventory_with_confirmed_mandatory_failure_can_conclude_not_eligible(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        result = EligibilityService(
+            knowledge,
+            verifier_provider=_verifier(),
+            compliance_provider=_compliance("not_met"),
+        ).assess(investigation["evaluation_id"], _profile(), conversation_id=conversation_id)
+        assert result["conclusion"]["status"] == "not_eligible"
+        assert result["conclusion"]["blocking_requirement_ids"] == ["F001"]
+        assert result["inventory_sufficient"] is False
+    finally:
+        engine.dispose()
+
+
+def test_partial_inventory_with_unresolved_exception_stays_indeterminate():
+    row = {
+        "requirement": {"id": "F001", "obligation": "mandatory"},
+        "verification": {"policy_accepted": True},
+        "outcome": {
+            "technical_status": "completed",
+            "applicability": "applicable",
+            "status": "not_met",
+            "exceptions_unresolved": True,
+        },
+    }
+    result = consolidate(
+        [row],
+        coverage_open=True,
+        inventory_sufficient=False,
+    )
+    assert result["status"] == "indeterminate"
+    assert result["blocking_requirement_ids"] == []
+
+
+def test_confirmed_blocker_survives_unrelated_document_contradiction():
+    row = {
+        "requirement": {"id": "F001", "obligation": "mandatory"},
+        "verification": {"policy_accepted": True},
+        "outcome": {
+            "technical_status": "completed",
+            "applicability": "applicable",
+            "status": "not_met",
+        },
+    }
+    result = consolidate([row], contradictions=["Contradicción de cobertura ajena a F001"], coverage_open=True)
+    assert result["status"] == "not_eligible"
+    assert result["blocking_requirement_ids"] == ["F001"]
+
+
+def test_unaccepted_evidence_keeps_unknown_and_skips_compliance(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        verifier, compliance = _verifier("unsupported"), _compliance()
+        result = EligibilityService(
+            knowledge, verifier_provider=verifier, compliance_provider=compliance
+        ).assess(investigation["evaluation_id"], _profile(), conversation_id=conversation_id)
+        assert result["requirements"][0]["outcome"]["status"] == "unknown"
+        assert result["conclusion"]["status"] == "indeterminate"
+        assert verifier.calls == 1
+        assert compliance.calls == 0
+    finally:
+        engine.dispose()
+
+
+def test_partial_verification_runs_provisional_compliance(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        verifier, compliance = _verifier("partial"), _compliance()
+        result = EligibilityService(
+            knowledge, verifier_provider=verifier, compliance_provider=compliance
+        ).assess(investigation["evaluation_id"], _profile(), conversation_id=conversation_id)
+        outcome = result["requirements"][0]["outcome"]
+        assert outcome["status"] == "met"
+        assert outcome["provisional"] is True
+        assert result["conclusion"]["status"] == "indeterminate"
+        assert compliance.calls == 1
+    finally:
+        engine.dispose()
+
+
+def test_partial_inventory_without_usable_requirements_does_not_call_reviewers(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(
+        tmp_path, with_requirement=False
+    )
+    try:
+        verifier, compliance = _verifier(), _compliance()
+        result = EligibilityService(
+            knowledge, verifier_provider=verifier, compliance_provider=compliance
+        ).assess(investigation["evaluation_id"], _profile(), conversation_id=conversation_id)
+        assert result["technical_status"] == "not_started"
+        assert result["status"] == "partial"
+        assert result["requirements_evaluated"] == 0
+        assert result["conclusion"]["status"] == "indeterminate"
+        assert verifier.calls == compliance.calls == 0
+    finally:
+        engine.dispose()
+
+
+def test_failed_investigation_is_rejected(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        with knowledge.sessions.begin() as session:
+            row = session.get(Investigation, investigation["evaluation_id"])
+            row.status = "failed"
+            scope = dict(row.scope)
+            scope["result"] = {**scope["result"], "status": "failed"}
+            row.scope = scope
+        with pytest.raises(ValueError, match="terminal y estar persistida"):
+            EligibilityService(
+                knowledge, verifier_provider=_verifier(), compliance_provider=_compliance()
+            ).assess(investigation["evaluation_id"], _profile(), conversation_id=conversation_id)
+    finally:
+        engine.dispose()
+
+
+def test_expanded_inventory_has_a_different_fingerprint_and_is_not_reused(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        verifier, compliance = _verifier(), _compliance()
+        service = EligibilityService(
+            knowledge, verifier_provider=verifier, compliance_provider=compliance
+        )
+        first = service.assess(
+            investigation["evaluation_id"], _profile(), conversation_id=conversation_id
+        )
+        store = InvestigationStore(knowledge.sessions, knowledge)
+        memory = store.memory(investigation["evaluation_id"])
+        memory["findings"].append(
+            {
+                **memory["findings"][0],
+                "id": "F002",
+                "statement": "La memoria técnica debe incluir presupuesto.",
+            }
+        )
+        store.save_memory(investigation["evaluation_id"], memory)
+        persisted = store.result(investigation["evaluation_id"])
+        store.save_result(
+            investigation["evaluation_id"],
+            {
+                **persisted,
+                "findings": memory["findings"],
+                "coverage_limitations": ["Se amplió el inventario; aún quedan documentos."],
+            },
+        )
+        second = service.assess(
+            investigation["evaluation_id"], _profile(), conversation_id=conversation_id
+        )
+        assert first["inventory_fingerprint"] != second["inventory_fingerprint"]
+        assert second.get("reused") is not True
+        assert second["requirements_identified"] == 2
+        assert verifier.calls == 2
+    finally:
+        engine.dispose()
+
+
+def test_assess_call_hands_off_terminal_partial_inventory(tmp_path):
+    pipeline, engine, knowledge, conversation_id, investigation, investigator = _partial_investigation(tmp_path)
+    try:
+        store = ConversationStore(knowledge.sessions)
+        state = store.load(conversation_id)
+        state["profile"] = _profile()
+        store.save(conversation_id, state)
+        tools = ConversationTools(
+            knowledge=knowledge,
+            store=store,
+            conversation_id=conversation_id,
+            investigator_provider=investigator,
+            verifier_provider=_verifier(),
+            compliance_provider=_compliance(),
+        )
+        result = tools.assess_call("bdns", "B-1")
+        assert result["investigation_status"] == "partial"
+        assert result["inventory_sufficient"] is False
+        assert result["requirements_identified"] == 1
+        assert result["requirements_evaluated"] == 1
+        assert result["verification_count"] == result["compliance_count"] == 1
+        assert result["conclusion"]["status"] == "indeterminate"
+    finally:
+        engine.dispose()
