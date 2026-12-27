@@ -1,6 +1,7 @@
 """Integridad sintética del esquema operativo DATA-001."""
 import sqlite3
 import uuid
+from contextlib import closing
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 import pytest
@@ -56,7 +57,7 @@ def test_init_is_empty_idempotent_and_creates_only_selected_database(tmp_path):
     initialize_application(database,storage)
     assert database.stat().st_size==before
     assert (storage/'originals').is_dir() and (storage/'derived').is_dir()
-    with sqlite3.connect(database) as db:
+    with closing(sqlite3.connect(database)) as db:
         names={r[0] for r in db.execute("select name from sqlite_master where type='table'")}
         assert 'grants' in names and 'document_fts' in names and 'grant_fts' in names
         assert 'corpus/index.sqlite3' not in names

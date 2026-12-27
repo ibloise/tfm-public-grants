@@ -196,7 +196,11 @@ class SentenceTransformerProvider:
         self.last_document_stats: list[dict[str, int]] = []
         self.last_query_stats: list[dict[str, int]] = []
         self._semantic_config = {
-            "adapter_version": self.ADAPTER_VERSION,
+            "adapter_version": (
+                "sentence-transformers-adapter-v2"
+                if length_policy == "truncate"
+                else self.ADAPTER_VERSION
+            ),
             "input_policy": input_policy,
             "document_prefix": document_prefix,
             "query_prefix": query_prefix,
@@ -307,10 +311,20 @@ class SentenceTransformerProvider:
                 f"Input de {total_tokens} tokens supera max_sequence_length={self.max_sequence_length}"
             )
         if self.length_policy == "truncate":
-            truncated = self.tokenizer.decode(
-                encoded[: self.max_sequence_length], skip_special_tokens=True
+            width = self.max_sequence_length - self.tokenizer.num_special_tokens_to_add(
+                pair=False
             )
-            return [truncated], total_tokens, 1
+            input_ids = self.tokenizer.encode(prefix + text, add_special_tokens=False)
+            for end in range(width, -1, -1):
+                truncated = self.tokenizer.decode(
+                    input_ids[:end], skip_special_tokens=True
+                )
+                token_count = len(
+                    self.tokenizer.encode(truncated, add_special_tokens=True)
+                )
+                if token_count <= self.max_sequence_length:
+                    return [truncated], total_tokens, 1
+            raise ValueError("No se pudo truncar el input al límite del modelo")
         prefix_ids = self.tokenizer.encode(prefix, add_special_tokens=False)
         content_ids = self.tokenizer.encode(text, add_special_tokens=False)
         special = self.tokenizer.num_special_tokens_to_add(pair=False)

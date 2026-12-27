@@ -111,10 +111,14 @@ def test_review_sample_is_reproducible_balanced_and_contains_abstentions(tmp_pat
     second = ClassificationEvaluation._export_review_xlsx(rows, second_path, seed=1234)
     assert first["annotations"] == 40
     assert first["by_source"] == {"sedia": 20, "bdns": 20}
+    from contextlib import closing
+
     from openpyxl import load_workbook
-    sheet = load_workbook(path, read_only=True)["Revisión humana"]
-    values = list(sheet.iter_rows(values_only=True))
-    other_values = list(load_workbook(second_path, read_only=True)["Revisión humana"].iter_rows(values_only=True))
+
+    with closing(load_workbook(path, read_only=True)) as workbook:
+        values = list(workbook["Revisión humana"].iter_rows(values_only=True))
+    with closing(load_workbook(second_path, read_only=True)) as workbook:
+        other_values = list(workbook["Revisión humana"].iter_rows(values_only=True))
     assert len(values) == 41
     assert [row[0] for row in values[1:]] == [row[0] for row in other_values[1:]]
     assert {field: sum(row[4] == field for row in values[1:]) for field in FIELDS} == {field: 5 for field in FIELDS}

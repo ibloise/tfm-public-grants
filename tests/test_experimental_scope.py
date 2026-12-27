@@ -17,7 +17,8 @@ def test_experimental_scope_limits_search_and_direct_identifier_but_default_is_g
     pipe, engine = build(tmp_path / "scoped")
     pipe.acquire()
     pipe.sync()
-    grants = {g.official_id: g.id for g in pipe.sessions().scalars(select(Grant))}
+    with pipe.sessions() as session:
+        grants = {g.official_id: g.id for g in session.scalars(select(Grant))}
     outside = next(key for key in grants if key not in {"B-1"})
 
     normal_pipe, normal_engine = build(tmp_path / "normal")

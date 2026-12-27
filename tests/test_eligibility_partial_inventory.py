@@ -374,3 +374,112 @@ def test_assess_call_hands_off_terminal_partial_inventory(tmp_path):
         assert result["conclusion"]["status"] == "indeterminate"
     finally:
         engine.dispose()
+
+
+def test_invalid_verification_is_persisted_and_can_be_retried(tmp_path):
+    _, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        verifier, compliance = _verifier("invalid"), _compliance()
+        service = EligibilityService(
+            knowledge, verifier_provider=verifier, compliance_provider=compliance
+        )
+        failed = service.assess(
+            investigation["evaluation_id"], _profile(), conversation_id=conversation_id
+        )
+        assert failed["technical_status"] == "partial"
+        verification, = failed["verifications"]
+        assert verification["technical_status"] == "error"
+        assert verification["error"]["type"] == "ValueError"
+        assert failed["conclusion"]["open_requirement_ids"] == ["F001"]
+        assert failed["requirements"][0]["outcome"]["status"] == "unknown"
+        assert compliance.calls == 0
+
+        verifier.response = _verifier().response
+        retried = service.assess(
+            investigation["evaluation_id"], _profile(), conversation_id=conversation_id
+        )
+        assert retried["technical_status"] == "completed"
+        assert retried["evaluation_id"] != failed["evaluation_id"]
+        assert retried["verifications"][0]["policy_accepted"] is True
+        assert retried["requirements"][0]["outcome"]["status"] == "met"
+        assert verifier.calls == 2 and compliance.calls == 1
+
+        from public_grants.persistence.models import Verification
+
+        with knowledge.sessions() as session:
+            rows = list(session.scalars(select(Verification).where(
+                Verification.investigation_id == investigation["evaluation_id"]
+            )))
+            assert {row.status for row in rows} == {"error", "completed"}
+            assert all(row.result["evidence_ids"] == ["E001"] for row in rows)
+    finally:
+        engine.dispose()
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("status", "eligible", "Estado de cumplimiento"),
+        ("applicability", "maybe", "Aplicabilidad"),
+        ("condition_status", "maybe", "Estado de condición"),
+        ("profile_facts_used", [123], "Listas de perfil"),
+    ],
+)
+def test_invalid_compliance_keeps_document_verification_and_open_requirement(
+    tmp_path, field, value, message
+):
+    _, engine, knowledge, conversation_id, investigation, _ = _partial_investigation(tmp_path)
+    try:
+        verifier, compliance = _verifier(), _compliance()
+        compliance.response[field] = value
+        result = EligibilityService(
+            knowledge, verifier_provider=verifier, compliance_provider=compliance
+        ).assess(investigation["evaluation_id"], _profile(), conversation_id=conversation_id)
+
+        item, = result["requirements"]
+        assert item["verification"]["policy_accepted"] is True
+        assert item["outcome"]["technical_status"] == "error"
+        assert item["outcome"]["status"] == "unknown"
+        assert message in item["outcome"]["justification"]
+        assert result["conclusion"]["blocking_requirement_ids"] == []
+        assert result["conclusion"]["open_requirement_ids"] == ["F001"]
+    finally:
+        engine.dispose()
+
+
+@pytest.mark.parametrize(
+    ("obligation", "applicability", "condition", "outcome", "expected", "open_ids"),
+    [
+        ("optional", "applicable", "satisfied", "not_met", "eligible", []),
+        ("conditional", "applicable", "not_satisfied", "not_met", "eligible", []),
+        ("conditional", "applicable", "unresolved", "not_met", "indeterminate", ["F002"]),
+        ("conditional", "unknown", "satisfied", "not_met", "indeterminate", ["F002"]),
+        ("mandatory", "not_applicable", "satisfied", "not_met", "eligible", []),
+        ("mandatory", "applicable", "satisfied", "unknown", "indeterminate", ["F002"]),
+        ("unknown", "applicable", "satisfied", "met", "indeterminate", ["F002"]),
+    ],
+)
+def test_eligibility_distinguishes_unmet_requirement_from_open_or_inapplicable(
+    obligation, applicability, condition, outcome, expected, open_ids
+):
+    verified = {"policy_accepted": True}
+    rows = [
+        {
+            "requirement": {"id": "F001", "obligation": "mandatory"},
+            "verification": verified,
+            "outcome": {"status": "met", "applicability": "applicable"},
+        },
+        {
+            "requirement": {"id": "F002", "obligation": obligation},
+            "verification": verified,
+            "outcome": {
+                "status": outcome, "applicability": applicability, "condition_status": condition,
+            },
+        },
+    ]
+
+    result = consolidate(rows)
+
+    assert result["status"] == expected
+    assert result["open_requirement_ids"] == open_ids
+    assert result["blocking_requirement_ids"] == []

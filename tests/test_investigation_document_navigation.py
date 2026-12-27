@@ -593,3 +593,72 @@ def test_document_inventory_projection_keeps_ids_and_pagination_for_next_action(
         "inventory_seen_count": 1, "inventory_complete": False,
     }
     assert "private_payload" not in json.dumps(projected)
+
+
+@pytest.mark.parametrize("with_evidence", [False, True])
+def test_provider_reported_error_preserves_recovered_evidence(tmp_path, with_evidence):
+    pipe, engine, knowledge, _, _, _, _ = _tools(tmp_path)
+    try:
+        class UnavailableProvider(ActionProvider):
+            def generate(self, request):
+                if with_evidence and not self.requests:
+                    return super().generate(request)
+                self.requests.append(request)
+                return GenerationResult(
+                    response="",
+                    provider="fixture",
+                    requested_model=request.model,
+                    error={"type": "Unavailable", "message": "Servicio simulado caído"},
+                )
+
+        provider = UnavailableProvider([
+            {"action": "search_evidence", "arguments": {"query": "memoria técnica"}},
+        ])
+        result = investigate(
+            knowledge=knowledge,
+            source="bdns",
+            identifier="B-1",
+            objective="Investigar la memoria técnica",
+            provider=provider,
+            model="synthetic-agent",
+            max_iterations=4,
+        )
+
+        assert result["status"] == ("partial" if with_evidence else "interrupted")
+        assert result["termination_reason"] == "provider_error"
+        assert len(provider.requests) == (2 if with_evidence else 1)
+        store = InvestigationStore(pipe.sessions, knowledge)
+        assert store.result(result["evaluation_id"]) == result
+        evidence = store.evidences(result["evaluation_id"])
+        assert bool(evidence) is with_evidence
+        assert store.actions(result["evaluation_id"])[-1]["error"]["type"] == "Unavailable"
+    finally:
+        engine.dispose()
+
+
+def test_investigation_rejects_context_before_calling_provider(tmp_path):
+    pipe, engine, knowledge, _, _, _, _ = _tools(tmp_path)
+    try:
+        provider = ActionProvider([])
+        result = investigate(
+            knowledge=knowledge,
+            source="bdns",
+            identifier="B-1",
+            objective="Investigar requisitos documentales",
+            provider=provider,
+            model="synthetic-agent",
+            context_window=256,
+            max_tokens=128,
+        )
+
+        assert provider.requests == []
+        assert result["status"] == "partial"
+        assert result["technical_status"] == "context_budget_exceeded"
+        assert result["coverage_limitations"]
+        store = InvestigationStore(pipe.sessions, knowledge)
+        assert store.manifest(result["evaluation_id"])["status"] == "partial"
+        action, = store.actions(result["evaluation_id"])
+        assert action["action"] == "context_preflight_rejected"
+        assert action["error"]["preflight"]["fits"] is False
+    finally:
+        engine.dispose()

@@ -59,10 +59,12 @@ def initialize_application(database, storage):
     )
     command.upgrade(cfg, "head")
     engine = make_engine(database_path)
-    with engine.connect() as conn:
-        conn.exec_driver_sql("PRAGMA foreign_keys=ON")
-        missing = conn.exec_driver_sql("PRAGMA foreign_key_check").fetchall()
-        if missing:
-            raise RuntimeError(f"La base de datos contiene violaciones FK: {missing!r}")
-    engine.dispose()
+    try:
+        with engine.connect() as conn:
+            conn.exec_driver_sql("PRAGMA foreign_keys=ON")
+            missing = conn.exec_driver_sql("PRAGMA foreign_key_check").fetchall()
+            if missing:
+                raise RuntimeError(f"La base de datos contiene violaciones FK: {missing!r}")
+    finally:
+        engine.dispose()
     return database_path.resolve()

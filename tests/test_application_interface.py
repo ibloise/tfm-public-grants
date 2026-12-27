@@ -649,3 +649,65 @@ def test_search_recovers_after_incorrect_identifier_and_keeps_citation(tmp_path)
     searches=[item for item in actions if item['action']=='search_calls']
     assert [item['result']['candidate_count'] for item in searches]==[0,1]
     engine.dispose()
+
+
+def test_investigation_export_keeps_citation_and_document_provenance(tmp_path):
+    import csv
+    from io import StringIO
+
+    from public_grants.investigation.store import InvestigationStore
+
+    pipeline, engine = build(tmp_path)
+    try:
+        pipeline.acquire()
+        pipeline.sync()
+        application = ApplicationService(
+            pipeline.config, pipeline.manifest, pipeline.sessions, pipeline=pipeline,
+        )
+        provider = ActionSequenceProvider([
+            {
+                "action": "investigate_call",
+                "arguments": {
+                    "source": "bdns", "call_id": "B-1", "objective": "Investigar la memoria técnica",
+                },
+            },
+            {
+                "action": "respond",
+                "arguments": {
+                    "answer": "La convocatoria exige una memoria técnica.",
+                    "references": ["E001"],
+                    "pending_questions": [],
+                },
+            },
+        ])
+        result = run_turn(
+            knowledge=application.knowledge, conversation_id=None, message="¿Qué memoria se exige?",
+            provider=provider, max_iterations=3, **_providers(),
+        )
+        assert result["status"] == "completed", result
+        citation, = result["references"]
+        assert citation["conversation_ref"] == "E001"
+
+        with zipfile.ZipFile(BytesIO(application.export_conversation(result["conversation_id"]))) as archive:
+            exported = [json.loads(line) for line in archive.read("evidence.jsonl").splitlines()]
+            snapshot = json.loads(archive.read("corpus_snapshot.json"))["investigations"]
+            requirements = list(csv.DictReader(StringIO(archive.read("requirements.csv").decode("utf-8-sig"))))
+        persisted = InvestigationStore(application.sessions, application.knowledge).evidences(
+            citation["evaluation_id"]
+        )
+        cited, = [row for row in persisted if row["evidence_id"] in citation["evidence_ids"]]
+        evidence, = [row for row in exported if row["evidence_id"] == cited["identity_key"]]
+        occurrence, = cited["occurrences"]
+        requirement, = requirements
+        assert requirement["requirement_id"] == "F001"
+        assert json.loads(requirement["evidence_ids"]) == ["E001"]
+        assert evidence["investigation_id"] == requirement["investigation_id"]
+        assert evidence["chunk_id"] == cited["chunk_ids"][0]
+        assert evidence["capture_id"] == occurrence["capture_id"]
+        assert evidence["reference_id"] == occurrence["reference_id"]
+        assert evidence["representation_id"] == cited["representation_id"]
+        assert evidence["original_sha256"]
+        assert evidence["chunk_text"] == cited["text"]
+        assert snapshot[evidence["investigation_id"]]["fingerprint"]
+    finally:
+        engine.dispose()

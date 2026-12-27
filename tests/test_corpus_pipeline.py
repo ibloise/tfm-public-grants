@@ -18,8 +18,9 @@ from public_grants.retrieval.embeddings import DeterministicEmbeddingProvider, E
 from corpus_fixture import BDNS, build, seed_search_scale
 
 
-def test_synthetic_multisource_build_is_incremental_and_searchable(tmp_path):
+def test_synthetic_multisource_build_is_incremental_and_searchable(tmp_path, request):
     pipe,engine=build(tmp_path)
+    request.addfinalizer(engine.dispose)
     assert pipe.acquire(dry_run=True)['count']==2
     acquired=pipe.acquire()
     assert acquired['acquired']==2 and not acquired['errors']

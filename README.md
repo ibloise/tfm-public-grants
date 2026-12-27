@@ -155,9 +155,11 @@ localmente lo ya adquirido. No se adquiere ni procesa corpus al abrir Streamlit.
 ## Pruebas
 
 ```sh
-.venv/bin/python -m pytest -q
+PYTHONPATH=scripts .venv/bin/python -m pytest -q -m 'not integration'
 ```
 
-La suite unitaria usa transportes y proveedores simulados. Las pruebas bajo
-`tests/integration/` consultan servicios reales y son opcionales; no forman parte
-del comando anterior salvo selección explícita.
+La suite ordinaria usa transportes y proveedores simulados. Para medir también
+la cobertura de líneas y ramas, instala `pytest-cov` en el entorno de pruebas y
+añade `--cov=src/public_grants --cov-branch`. Las pruebas de
+`tests/integration/` consultan servicios reales y requieren una ejecución
+explícita con `TFM_INTEGRATION=1`.
